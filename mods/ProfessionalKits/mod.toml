@@ -1,18 +1,35 @@
+# ProfessionalKits: kits and crests of real football clubs, one part per league (a module of its own on the Mods
+# screen), sold in the General Store of Victory Road Deluxe. Starts switched off.
+# Plan: docs/plans/mods/professionalkits-port.md.
 id = "ProfessionalKits"
 name = "Professional Kits"
-version = "0.3.0"
+version = "0.4.0"
+vrfw = "0.4.0"
+description.en = "New kits of real football clubs, one module per league."
+description.es = "Equipaciones nuevas de clubes de fútbol reales, un módulo por liga."
+description.fr = "Nouvelles tenues de vrais clubs de football, un module par championnat."
+description.de = "Neue Trikots echter Fußballvereine, ein Modul pro Liga."
+description.it = "Nuove divise di club di calcio reali, un modulo per campionato."
+description.pt = "Novos equipamentos de clubes de futebol reais, um módulo por liga."
+description.ja = "実在するサッカークラブの新しいユニフォーム。リーグごとに1つのモジュールです。"
+description.zh_hans = "加入真实足球俱乐部的全新球衣，每个联赛一个模块。"
+description.zh_hant = "加入真實足球俱樂部的全新球衣，每個聯賽一個模組。"
+icon = "#/menu/200_icon/16_icon_list_tab/icon_list_tab.g4tx:icon_list_tab_uniform01"
 author = "@ohluck_, @pugliah, Dexter ZSP"
-description = "New kits of real football clubs, one module per league."
-priority = 0
 tags = ["Teams"]
-updated = "2026-11-09"
-prefix = "ProfessionalKits"
-folder = "ProfessionalKits"
-requires = ["VRFW>=0.3.0"]
-optional = ["InazumaFantasy"]
-conflicts = []
-# starts switched OFF: the player turns it on in the Mods screen (its league modules come on with it)
+updated = "2026-11-18"
+# starts switched OFF: the player turns it on in the Mods screen (its league parts come on with it)
 default_enabled = false
 
+# the leagues are a large download the public update may leave out
 [release]
 download = "optional"
+
+[dependencies]
+VRFW = ">=0.4.0"
+
+# Parts/<League>/Items/Shops/kits.toml (`if_mod = "VictoryRoadDeluxe"`) sell the kits and crests in its General Store (each
+# league part lists the mod too): they load after that
+# mod when both are enabled.
+[dependencies.VictoryRoadDeluxe]
+optional = true

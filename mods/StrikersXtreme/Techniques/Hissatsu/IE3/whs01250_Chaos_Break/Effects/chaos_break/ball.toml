@@ -1,0 +1,18 @@
+type = "VRFW.Effect"
+# Chaos Break: in-flight shot aura; its objects are frozen built files beside this file.
+schema = 1
+
+[[add]]
+id = "chaos_break"
+base = "ega0075d"
+object = "ev6125cb00/ev6125cb00.objbin"
+
+[[VRFW.EffectShotAura]]
+id = "chaos_break"
+when = { techniques = ["whs01250", "whs01250_or"] }
+aura = "chaos_break"
+like = "ega0075d"
+
+[[VRFW.Game.File]]
+folder = "ev6125cb00"
+game_path = "effect/event/ev60/ev6125cb00"

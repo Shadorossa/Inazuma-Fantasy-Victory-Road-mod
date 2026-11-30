@@ -1,0 +1,20 @@
+type = "VRFW.Framework.Migration"
+# The formation card spread now works on every formation screen (owner 2026-11-25): its pitch bounds pitch_side / pitch_top /
+# pitch_bottom (absolute positions on the formation screens' frame) became margin_side / margin_top / margin_bottom inside each
+# screen's own pitch corners. An old value has no meaning as a margin, so a player's config.toml override of it is removed and
+# the shipped margins apply.
+schema = 1
+number = 23
+id = "BasicQOL.formation_card_spread_margins"
+description = "The config overrides of formation_card_spread.pitch_side / pitch_top / pitch_bottom are removed (now margins)"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.BasicQOL.formation_card_spread.pitch_*"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "BasicQOL.formation_card_spread.pitch_*"

@@ -1,0 +1,10 @@
+type = "VRFW.Menu"
+# The team dock's header keys (graft basicqol_dock_panel, Panel.draw_keys; places in its layout SQUAD_KEYS): the V key
+# of "set as active team" with its caption, the squad list strip (N key, caption, squad numbers) and its plate. Six
+# copies of the game's key guide plate (the layer the tab bar caps use); no opening group (flags [0, 0, 0, 0, 1, 0]):
+# the graft opens each instance itself.
+schema = 2
+
+[[VRFW.MenuPatch]]
+menu = "soccer_team_dock_menu"
+add_layer = { name = "basicqol_dock_keys", object = "team00_40_change_page_guide", count = 6, groups = [{ group = "soccer_team_dock_menu", flags = [0, 0, 0, 0, 1, 0] }] }

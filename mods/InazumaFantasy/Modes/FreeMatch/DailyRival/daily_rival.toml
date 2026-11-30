@@ -1,0 +1,23 @@
+type = "VRFW.Team.StandInRival"
+schema = 1
+# The Daily Legendary Rival (docs/framework/stand-in-rival.md): the first row of the «Inazuma Eleven Fantasy» free-match
+# section plays, each UTC day, another team of the free-match list's LEGENDARY HERO class (one with at least 11 players),
+# every player at the row's level (its class and level: the row's VRFW.Difficulties in Modes/FreeMatch/free_match_sections.toml).
+# Beating it pays 10 Passion Points once a day and sends the signal the achievement daily_rival_beaten counts
+# (Modes/Achievements/achievements.toml). The list hides its players and says when the next rival comes.
+
+[[add]]
+id = "daily_legendary_rival"
+game = "inazuma_fantasy_daily_legendary_rival"
+slot = "evt_ct_ft_daily_legendary_rival"  # Modes/FreeMatch/DailyRival/ct_ft_daily_legendary_rival_Rival_of_the_Day.toml
+class = 9
+refresh = "day"
+min_players = 11
+flat_level = true
+hide_players = true
+signal = "InazumaFantasy.daily_rival_beaten"
+reward_item = "tk_bb000001"  # Passion Points
+reward_count = 10
+guide_text = "InazumaFantasy.daily_rival_guide"  # Modes/FreeMatch/DailyRival/daily_rival_texts.toml
+open_text = "InazumaFantasy.daily_rival_open"
+beaten_text = "InazumaFantasy.daily_rival_done"

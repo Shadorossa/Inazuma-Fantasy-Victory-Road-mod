@@ -1,0 +1,40 @@
+type = "VRFW.Game.Table"
+schema = 1
+game_path = "gamedata/post/advent_calendar_config"
+# The advent calendar's Fantasy cards: a big card on 2026-11-05 and another on 2026-11-25, each with its own date row; the row keys are the crc32 of their names, as in 0.3.1.
+
+# The card: a copy of a game update card with the mod's pictures (Modes/Events/AdventCalendar/advent_card) and no title or detail text.
+[[VRFW.Game.TableKeyed]]
+list = "m_NewsInfoList"
+
+[[VRFW.Game.TableKeyed.add]]
+key = "InazumaFantasy_advent_card"
+from = 0x94182F35
+cells = { headline_small_text_id = 0, headline_large_text_id = 0, detail_text_id = 0, banner_start_res_name = "inazuma_fantasy_advent_card", detail_window_res_name = "inazuma_fantasy_advent_detail" }
+
+# Its date row: a copy of a game big-card date, on 2026-11-05 with read mark 8.
+[[VRFW.Game.TableKeyed]]
+list = "m_AdventCalendarInfoList"
+
+[[VRFW.Game.TableKeyed.add]]
+key = "InazumaFantasy_advent_card_date"
+from = 0xCD417C2D
+cells = { flag_no = 8, time_start = [2026, 11, 5, 0, 0, 0], time_end = [2026, 11, 5, 0, 0, 0], data_id_crc = "InazumaFantasy_advent_card" }
+
+# The second card, on 2026-11-25: the Song of Remembrance update banner (Modes/Events/AdventCalendar/advent_card), built like the first one.
+[[VRFW.Game.TableKeyed]]
+list = "m_NewsInfoList"
+
+[[VRFW.Game.TableKeyed.add]]
+key = "InazumaFantasy_advent_song_of_remembrance"
+from = 0x94182F35
+cells = { headline_small_text_id = 0, headline_large_text_id = 0, detail_text_id = 0, banner_start_res_name = "inazuma_fantasy_advent_song_of_remembrance_card", detail_window_res_name = "inazuma_fantasy_advent_song_of_remembrance_detail" }
+
+# Its date row: a copy of a game big-card date, on 2026-11-25 with read mark 9 (8 is the first card's).
+[[VRFW.Game.TableKeyed]]
+list = "m_AdventCalendarInfoList"
+
+[[VRFW.Game.TableKeyed.add]]
+key = "InazumaFantasy_advent_song_of_remembrance_date"
+from = 0xCD417C2D
+cells = { flag_no = 9, time_start = [2026, 11, 25, 0, 0, 0], time_end = [2026, 11, 25, 0, 0, 0], data_id_crc = "InazumaFantasy_advent_song_of_remembrance" }

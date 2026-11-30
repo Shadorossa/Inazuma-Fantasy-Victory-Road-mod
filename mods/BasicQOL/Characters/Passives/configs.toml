@@ -1,0 +1,21 @@
+type = "VRFW.Passive.Config"
+# BasicQOL turns the VRFW passive configuration service on (docs/mods/basicqol.md B13): its tunables are [config.passives] of options.toml.
+schema = 1
+
+[VRFW.Passive.ConfigPolicy]
+config = "passives"
+
+# A player carries 3 archetype passives, in slots 1-3 (where the game draws its first three passives), besides his own
+# passive's separate slot; slots 4-5 stay empty. Coaches and managers keep their 5 slots of role passives.
+# The place a card occupies decides its layout, not the card (owner 2026-11-25): in a manager or the coach place the
+# staff layout (5 slots of the role's passives: the plate's second page), in a pitch, bench or reserve place the player
+# layout above, a staff card too. Each card keeps the choices of each layout. A card in no team (album, card lists)
+# carries no passive at all: no plate offers it a passive page (owner 2026-11-26).
+[VRFW.Passive.ConfigSlots]
+kinds = ["archetype", "archetype", "archetype", "none", "none"]
+place_layouts = { player = "player", staff = "staff", outside = "none" }
+
+# The archetype icon and build of a player come from the archetype passives of his archetype slots; without one, the game's own archetype.
+[VRFW.Passive.ConfigPlayerArchetype]
+derive = true
+without = "game"

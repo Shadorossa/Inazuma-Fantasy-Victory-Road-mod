@@ -1,0 +1,26 @@
+# BasicQOL team lists: two rows of the formation's team commands window open the goal celebration list as a list of the
+# whole team where each row edits one value: the shirt numbers, or the AI roles (docs/mods/basicqol.md, B6).
+# The per-player shirt number row is hidden: the team list replaces it.
+name = "basicqol_team_lists"
+mod = "BasicQOL"
+order = 346
+module = "lua_bridge"
+requires = []
+conflicts = []
+# Dock side: VRFW.host handlers and VRFW.list_rows rules. List side: the celebration menu's globals, wrapped once each.
+wraps = ["OnInit", "InitPerformanceChangeMenuInfo", "OnSetupLayer", "UpdateListItem", "OnDecideFocus"]
+description = "BasicQOL: shirt numbers and AI roles of the whole team from the team commands window"
+
+[[hooks]]
+stem = "team_dock_formation_menu"
+source = "basicqol_team_lists_dock.lua"
+include = { "@TEAM_LISTS@" = "basicqol_team_lists_keys.lua" }
+
+[[files]]
+stem = "soccer_performance_change_menu"
+
+  [[files.ops]]
+  type = "bytecode_child"
+  source = "basicqol_team_lists_menu.lua"
+  marker = "basicqol team_lists"
+  include = { "@TEAM_LISTS@" = "basicqol_team_lists_keys.lua" }

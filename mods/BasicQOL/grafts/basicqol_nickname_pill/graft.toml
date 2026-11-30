@@ -1,0 +1,17 @@
+# BasicQOL nickname pill: the cards always show full names; the nickname pill and its key are gone (docs/mods/basicqol.md, B6).
+name = "basicqol_nickname_pill"
+mod = "BasicQOL"
+order = 342
+module = "lua_bridge"
+requires = []
+conflicts = []
+wraps = []   # VRFW.host handlers of the two hosted screens
+description = "BasicQOL: full names on the cards, no nickname pill"
+
+[[hooks]]
+stem = "soccer_team_dock_menu"
+source = "basicqol_nickname_pill.lua"
+
+[[hooks]]
+stem = "soccer_vs_cpu_list_menu"
+source = "basicqol_nickname_pill.lua"

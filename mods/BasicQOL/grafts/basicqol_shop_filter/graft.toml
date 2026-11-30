@@ -1,0 +1,25 @@
+# BasicQOL: Tab in shop tabs opens the item filter window for that tab's goods; the shop banner stays hidden.
+name = "basicqol_shop_filter"
+mod = "BasicQOL"
+order = 320
+module = "lua_bridge"
+requires = []
+conflicts = []
+wraps = ["OnInit", "UpdateItemCount", "OnFunction", "OnAfterReceiveFilterParam", "Step"]
+description = "BasicQOL: shop tab filter through the game's item filter window"
+
+[[hooks]]
+stem = "shop_menu_buy"
+source = "basicqol_sf_shop.lua"
+
+[[hooks]]
+stem = "shop_menu_basara_top"
+source = "basicqol_sf_banner_basara.lua"
+
+[[files]]
+stem = "item_filter_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "basicqol_sf_window.lua"
+  marker = "basicqol_shop_filter window"

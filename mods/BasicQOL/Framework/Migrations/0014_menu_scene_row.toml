@@ -1,0 +1,15 @@
+type = "VRFW.Framework.Migration"
+# The row clubhouse_menu (Off / On) became the list menu_scene (Original / Clubhouse / Locker room): the stored 1 of an
+# old On is the Clubhouse value of the list, so the choice moves unchanged.
+schema = 1
+number = 14
+id = "BasicQOL.menu_scene_row"
+description = "The row clubhouse_menu becomes the list menu_scene; an old On is its Clubhouse value"
+phase = "data"
+
+# keep_target: a choice made on the new row wins over an older one left beside it.
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_option_row"
+from = "BasicQOL.clubhouse_menu"
+to = "BasicQOL.menu_scene"
+if_target = "keep_target"

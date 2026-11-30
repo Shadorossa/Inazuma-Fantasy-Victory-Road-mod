@@ -1,0 +1,17 @@
+type = "VRFW.Character.MiximaxPalette"
+if_mod = "VictoryRoadDeluxe"
+read_order = "4VictoryRoadDeluxe"
+# Ryusuke Kyubi's miximax colours: his own model has no game character to lend him colour keys, so this mod declares them.
+# His silver hair is the hair colour, his pale skin the face and body skin, and the golden iris his iris (each the most
+# common colour of its zone, measured by the model build).
+schema = 1
+
+[[add]]
+character = "c90720000"
+head = "_face/90_FANTASY/c90720000/c90720000.g4tx"
+hair = "#EFE7FF"
+face = "#FFE7BD"
+iris = "#C6B208"
+skin = "#FFE7BD"
+# The painted zones of his head: skin and eyes on the face atlas, the hair on the head texture.
+zones = { face = "zones/c90720000_face.png", hair = "zones/c90720000_hair.png" }

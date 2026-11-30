@@ -1,0 +1,72 @@
+type = "VRFW.Menu"
+schema = 2
+
+# The team template bank basicqol_template_bank_menu (its script basicqol_template_bank_menu.lua beside this file;
+# docs/mods/basicqol.md B4): a large window over the team dock, opened by R3 / N (graft basicqol_team_templates). Left:
+# a page of grid_cols x grid_rows template cells, VRFW's emblem grid (VRFW.emblem_grid: the Battle Bay team tile with
+# the crest, two labels under it). Right: the preview of the focused template (its crest, name, formation, level, a
+# small pitch with its players' places, kit and player count). Plates are cmn01_10 quads (vrfw_pc_plate) with the flat
+# colours of screen art `template_bank`, every free text line a save list item (save01_02_list_item). Every layer of
+# the window shares one anchor (left, rate 0.2), so the window keeps its inner places at 16:9 and 21:9. Pool sizes:
+# BasicQOL's options.toml [config.template_bank] plate_pool, text_pool and grid_cols x grid_rows cells (two labels each).
+[[VRFW.MenuScreen]]
+name = "basicqol_template_bank_menu"
+like = "language_option_menu"
+# input priority 240 as VRFW's list panel: above the team dock (whose input is off meanwhile), under the question windows
+set = { priority = 240 }
+base = "savedata_management_menu"
+script = "basicqol_template_bank_menu.lua"
+
+[VRFW.MenuScreen.rows]
+layer = [
+    { layer = "save01_01_list_attach_base", object = "vrfw_pr_rows" },
+    { layer = "save01_02_list_item", count = 1 },
+    { layer = "mainmenu90_00_background" },
+    { layer = "basicqol_template_bank_plate", object = "vrfw_pc_plate", count = 48, align = [1, 8], scale = 0.20000000298023224 },
+    { layer = "basicqol_template_bank_tile", object = "vrfw_emblem_tile", count = 12, align = [1, 8], scale = 0.20000000298023224 },
+    { layer = "basicqol_template_bank_label", object = "vrfw_tile_label", count = 24, align = [1, 8], scale = 0.20000000298023224 },
+    { layer = "basicqol_template_bank_crest", object = "vrfw_emblem_tile", count = 1, align = [1, 8], scale = 0.20000000298023224 },
+    { layer = "basicqol_template_bank_text", object = "save01_02_list_item", count = 8, align = [1, 8], scale = 0.20000000298023224 },
+    { layer = "mainmenu90_01_header" },
+    { layer = "mainmenu90_05_content_guide_line01" },
+    { layer = "cmn05_01_cursor" },
+    { layer = "mainmenu01_10_return_arrow_button_guide" },
+    { layer = "mainmenu01_06_base_button_guide" },
+    { layer = "mainmenu01_07_button_guide" },
+]
+# No layer commands: the emblem grid reads the menu controls itself (arrows, Accept, Back, L1 / R1, L2 / R2 = Q / E,
+# the pointer and the wheel).
+commands = []
+# the Battle Bay team tile and the label card (emblem grid), the header's own pictures
+resources = [
+    "#/menu/107_vs/vs01/vs01_43/vs01_43.g4tx",
+    "#/menu/107_vs/vs01/vs01_43/<LG>/vs01_43.g4tx",
+    "#/menu/102_team/team00/team00_01/team00_01.g4tx",
+    "#/menu/102_team/team00/team00_01/<LG>/team00_01.g4tx",
+    "#/menu/100_mainmenu/mainmenu90/mainmenu90_01/<LG>/mainmenu90_01.g4tx",
+]
+group_base = [
+    { layer = "mainmenu90_00_background", flags = [0, 1, 1, 0, 1, 0] },
+    { layer = "mainmenu90_01_header", flags = [0, 1, 1, 0, 1, 0] },
+    { layer = "cmn05_01_cursor", flags = [0, 0, 1, 0, 1, 0] },
+    { layer = "save01_01_list_attach_base", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "save01_02_list_item", flags = [1, 1, 0, 0, 1, 0] },
+    { layer = "mainmenu90_05_content_guide_line01", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "mainmenu01_10_return_arrow_button_guide", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "mainmenu01_06_base_button_guide", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "mainmenu01_07_button_guide", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "basicqol_template_bank_plate", flags = [0, 0, 0, 0, 1, 0] },
+    { layer = "basicqol_template_bank_tile", flags = [0, 0, 0, 0, 1, 0] },
+    { layer = "basicqol_template_bank_label", flags = [0, 0, 0, 0, 1, 0] },
+    { layer = "basicqol_template_bank_crest", flags = [0, 0, 0, 0, 1, 0] },
+    { layer = "basicqol_template_bank_text", flags = [0, 0, 0, 0, 1, 0] },
+]
+group = [
+    { group = "common", slice = [0, 3] },
+    { group = "basicqol_template_bank_menu", flags = [1], slice = [3, 11] },
+]
+focus_group = [
+    { layer = "save01_02_list_item", flags = [0, 0, 0], slice = [0, 1] },
+]
+shift_base = []
+shift = []

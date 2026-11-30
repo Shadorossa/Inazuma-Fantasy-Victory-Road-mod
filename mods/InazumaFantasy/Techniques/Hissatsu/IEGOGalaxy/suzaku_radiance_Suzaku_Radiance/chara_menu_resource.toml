@@ -1,0 +1,13 @@
+type = "VRFW.Game.Table"
+schema = 1
+game_path = "gamedata/menu/chara_menu_resource"
+
+# The menu pictures of this mod's totems: Suzaku's is a copy of the Phoenichias totem's row
+# with its own portrait (Techniques/Hissatsu/IEGOGalaxy/suzaku_radiance_Suzaku_Radiance/aura_soul) and soul effect (Techniques/Hissatsu/IEGOGalaxy/suzaku_radiance_Suzaku_Radiance/soul_effect); its small icon path follows the
+# retail rows (the game ships no small icon for a000180 either).
+[[VRFW.Game.TableKeyed]]
+table = "menu/chara_menu_resource_info"
+[[VRFW.Game.TableKeyed.add]]
+key = "a900010"
+from = "a000180"
+cells = { c14 = "200_icon/10_icon_chr/aura_soul/a900010.g4tx", c15 = "200_icon/10_icon_chr/aura_soul/a900010_l.g4tx", c16 = "220_img/soul_effect/ef_wso_fantasy_a900010.g4tx" }

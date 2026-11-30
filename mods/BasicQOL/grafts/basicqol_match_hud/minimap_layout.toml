@@ -1,0 +1,37 @@
+# The minimap graft data of the BasicQOL match HUD (minimap_anchor.lua, minimap.lua): layer and joint names and the
+# layout facts of the game's own layout files they rely on, written into the Lua by graft.toml (op key `tables`;
+# `{ crc = "<name>" }` is the CRC-32 of the name, docs/internal/graft-compiler.md). Menu space is y up; a quad's joint
+# is the quad's top-left corner (its layout translation), the quad hangs right and down from it.
+# The player's tunables are BasicQOL options.toml [config.hud_layout] minimap_*.
+
+# ---- the anchor the match HUD menu (soccer_menu, soccer_battle_menu) hands over: the bottom of the rival's TENSION bar
+# and kizuna % plate (top right), and the bar's right end
+[anchor]
+tension_layer = { crc = "soccer08_03_tension_meter_enemy" }
+# soccer08_03.g4pkm: the bar base quad _tension_bar_base01 (304 x 28) hangs from its joint at (19, 11) of
+# _pos_tension01; the two joints' measured distance over that offset is the layer's drawn scale.
+tension_origin = { crc = "_pos_tension01" }
+tension_bar = { crc = "_tension_bar_base01" }
+tension_bar_dx = 19
+tension_bar_dy = 11
+tension_bar_w = 304
+tension_bar_h = 28
+kizuna_layer = { crc = "soccer08_04_kizuna_power_enemy" }
+# soccer08_04.g4pkm: the plate quad _kizuna_base01 (192 x 36) hangs from its joint 18 above _pos_offset01, so the
+# plate's bottom is as far under _pos_offset01 as its top is above it.
+kizuna_top = { crc = "_kizuna_base01" }
+kizuna_centre = { crc = "_pos_offset01" }
+event = "BasicQOL.MinimapAnchor"                              # the menu event that carries it (VRFW.menu_event)
+
+# The constant menu that draws the minimap and takes the event (the 5 v 5 match runs the battle one).
+[constant_menu]
+match = { crc = "soccer_constant_menu" }
+battle = { crc = "soccer_battle_constant_menu" }
+
+# ---- the minimap layer of the constant menu (soccer00_03.g4pkm: the game turns _rot_base01 to show the map vertical)
+[minimap]
+layer = { crc = "soccer00_03_minimap" }
+# The pitch quad _map_bg01 (288 x 192) hangs from its joint at (-144, 96) of _rot_base01: it is centred on the turn
+# joint, so _rot_base01 is the map's centre and _map_bg01 one of its corners, whichever way the map is turned.
+centre = { crc = "_rot_base01" }
+corner = { crc = "_map_bg01" }

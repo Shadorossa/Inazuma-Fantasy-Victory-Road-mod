@@ -1,0 +1,18 @@
+# BasicQOL team templates (hook files): on the team dock L1 / R1 walk the templates 1..N and R3 / N opens the template bank;
+# in the free match «Compete against my team» L2 / R2 page the rival list over every template (docs/mods/basicqol.md, B4).
+name = "basicqol_team_templates"
+mod = "BasicQOL"
+order = 320
+module = "lua_bridge"
+requires = []
+conflicts = []
+wraps = []
+description = "BasicQOL: team templates on the team dock (walk, list) and as rivals of «Compete against my team»"
+
+[[hooks]]
+stem = "soccer_team_dock_menu"
+source = "basicqol_team_templates_dock.lua"
+
+[[hooks]]
+stem = "soccer_vs_mydock_menu"
+source = "basicqol_team_templates_rival.lua"

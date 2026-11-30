@@ -1,0 +1,14 @@
+type = "VRFW.Menu.Input"
+# Shop stock view key (Items/Shops/shop_menu_buy/910_stock_view.lua): keyboard H, pad SELECT (View; L2 / R2 are the Mercado shortcuts), polled only in the shop's list:
+# it steps the rows with a purchase limit through every row / sold-out hidden / only never bought.
+schema = 1
+
+[[VRFW.Menu.InputAction]]
+id = "BasicQOL.ShopStockView.Step"
+command = "CMD_BASICQOL_SHOP_STOCK_VIEW"
+ctrl = ["MENU_CTRL", "MENU_CTRL_WITH_ANALOG_MOVE_FOCUS"]
+category = "basic"
+label = "basicqol_shop_stock_view_action"
+pad = "SELECT"
+keyboard = "H"
+screens = ["shop_menu_buy"]

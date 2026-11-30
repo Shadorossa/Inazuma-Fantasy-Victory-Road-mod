@@ -1,0 +1,47 @@
+type = "VRFW.Sound"
+schema = 1
+# Japanese special-move call-outs the game lacks: every <bank>_<cue>.flac of the folder is that cue of that voice bank.
+# The lines come from GO Strikers 2013 and from the Voice Plus pack of Andrea Calvaruso; the FLAC files (lossless) are frozen
+# built data (tools/BasicQOL/japanese_callouts_frozen_assets.tsv), their generator stays in the scratch repo.
+# A line VictoryRoadDeluxe CrossSeries ships as a Cross recording (Sounds/cross_callouts) is not in the folder: one
+# owner per cue, and that mod's voice fill gives the Cross line to the other cards of the person.
+
+[[edit]]
+kind = "voice"
+folder = "japanese_voices"
+lang = "ja"
+normalize = "none"
+
+# The other cards of the same character: a line of the first bank also goes to their banks.
+[edit.also_banks]
+c01000010 = ["c07110020"]
+c01000020 = ["c02024300", "c07070120"]
+c01000050 = ["c02024250"]
+c01000100 = ["c07050010"]
+c01000110 = ["c02024310", "c07090140"]
+c01000300 = ["c01010970", "c07020120"]
+c01010910 = ["c07120060"]
+c02023290 = ["c02023370", "c02023380", "c07090010", "c11902360"]
+c02023700 = ["c03030050", "c07070110"]
+c03030070 = ["c07100040"]
+c04000050 = ["c05028070"]
+c04000080 = ["c05028030"]
+c04002900 = ["c05028060"]
+c04003500 = ["c05028140"]
+c05021890 = ["c05028490"]
+c07010020 = ["c08010030"]
+
+# The alternate keys of a move: a line of the first cue also plays as these cues.
+[edit.also_cues]
+whd00170 = ["whd00170_or"]
+whd00390 = ["whd00390_or"]
+whk00380 = ["whk00380_or"]
+whk01710 = ["whk00010", "whk00480"]
+who00360 = ["who00360_or"]
+whs00350 = ["whs00350_or"]
+whs00600 = ["whs00600_mm"]
+whs00770 = ["whs00770_or"]
+whs00780 = ["whs00780_or"]
+whs00940 = ["whs00850"]
+whs02010 = ["whs02010_or"]
+whs03290 = ["whs03290_cro"]

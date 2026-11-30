@@ -1,0 +1,13 @@
+type = "VRFW.Framework.Migration"
+# The row start_place («Loading a save opens») is gone (owner 2026-11-20): the South Cirrus school is only a mode of
+# the main menu, entered from its own tile; loading a save opens the main menu as always. Migration 0016 moved the
+# school out of «Main menu scene» into that row; a stored value of it now has no reader, so it is removed.
+schema = 1
+number = 17
+id = "BasicQOL.school_hub_start_place_removed"
+description = "The row start_place is removed: the South Cirrus school is entered only from its main menu tile"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_option_row"
+id = "BasicQOL.start_place"

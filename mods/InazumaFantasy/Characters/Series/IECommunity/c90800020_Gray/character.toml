@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 2
+language = "en"
+
+# Gray: goalkeeper of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the game's
+# character editor and sent as her avatar code. The code is decoded at build time (docs/formats/avatar-code.md); she is
+# a player drawn from that recipe, not an avatar: no avatar save slot is read or written. Stats and moves as the
+# supporter asked.
+[[add]]
+id = "gray"
+base = "c01000210"  # template: Joseph King (goalkeeper), like Meunandes
+order = 301
+gender = "female"
+name.ja = "Gray"
+name.en = "Gray"
+name.zh_hans = "Gray"
+name.zh_hant = "Gray"
+name.es = "Gray"
+name.fr = "Gray"
+name.de = "Gray"
+name.it = "Gray"
+name.pt = "Gray"
+short.ja = "Gray"
+short.en = "Gray"
+short.zh_hans = "Gray"
+short.zh_hant = "Gray"
+short.es = "Gray"
+short.fr = "Gray"
+short.de = "Gray"
+short.it = "Gray"
+short.pt = "Gray"
+upper = "GRAY"
+description.ja = "Inazuma Fantasyの\nコミュニティの選手。"
+description.en = "A player of the\nInazuma Fantasy community."
+description.es = "Una jugadora de la comunidad\nde Inazuma Fantasy."
+description.fr = "Une joueuse de la communauté\nd'Inazuma Fantasy."
+description.de = "Eine Spielerin der\nInazuma-Fantasy-Community."
+description.it = "Una giocatrice della comunità\ndi Inazuma Fantasy."
+description.pt = "Uma jogadora da comunidade\nde Inazuma Fantasy."
+description.zh_hans = "Inazuma Fantasy\n社区的球员。"
+description.zh_hant = "Inazuma Fantasy\n社群的球員。"
+
+[add.base_row]
+id = 0xE7E70061  # crc32("c90800020")
+name = "c90800020"
+name_text = 0x1AC6F3EE  # crc32("c90800020_name")
+short_name_text = 0x21BD1F65  # crc32("c90800020_short")
+upper_name_text = 0xC0CA505B  # crc32("c90800020_upper")
+description_text = 0x0BC72895  # crc32("c90800020_description")
+model = 0x7900FD1E
+  # album only: not on any team, so Joseph King's belong teams are cleared
+team_1 = 0
+team_2 = 0
+team_3 = 0x5AA01EAF  # crc32("evt_belong_team_community"): the bank's Community tab
+
+# Her look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
+# code, a head model with the face texture baked from the code (ears included) and the hair as extra meshes
+# (Characters/Series/IECommunity/c90800020_Gray/Model, Models/h90800020N, Characters/Series/IECommunity/c90800020_Gray/c90800020_Gray.looks.toml; scratch avatar baker, docs/guides/community-character.md).
+[add.new_model]
+id = 0x7900FD1E  # crc32("c90800020_model")
+from = "c01000210"
+avatar_code = "D&v- 7MYy #*TD wi?j bWcF QjEW 5W-X Vk=7 tAJU HNJE bdXQ F3!p WGCj +ap8 wjwD wqpD wi3h jTnH rpFe V"
+[add.new_model.cells]
+body = 0xDF68296A  # body_female (skeleton c000101): the retail twin of the code's body type edit_body_female, as the game's own editor-made characters (the edit_ rigs belong to the avatar editor's composite)
+head_mesh_path = "_face/20_EDIT/c90800020/c90800020.g4md"  # face51_nose01 + ear001
+head_texture_path = "_face/20_EDIT/c90800020/c90800020.g4tx"
+skin_color = 0xF7E4CCFF  # the code's skin colour (6, 11, 62)
+exmesh_1 = 0x416EA28E  # crc32("h908000201"): hairF053
+exmesh_2 = 0xD867F334  # crc32("h908000202"): hairB014
+exmesh_3 = 0  # two hair models
+facial_motion = 0  # the baked head has no face joints (as the game's editor-made characters' rows)
+
+[[add.cards]]
+id = 0x52F1153B  # crc32("c90800020_card")
+from = 0x33D11B4C  # template: Joseph King's card
+order = 301
+position = "gk"
+element = "forest"
+stats = { kick = 244, control = 194, technique = 174, pressure = 234, physical = 206, intelligence = 217, agility = 265 }
+moves = [
+    { move = "whk93045", level = 1 },                     # Fuego vacío / Void Fire (Techniques/Hissatsu/void_fire)
+    { move = "whk00800", level = 20 },                    # Presa de sombras / Shadow Catch
+    { move = "whk01450", level = 38 },                    # Craterclismo
+    { move = "whk01600", level = 60 },                    # Escudo sombrío / Shadow Shield
+  ]

@@ -1,36 +1,49 @@
+# InazumaFantasy: the Inazuma Fantasy content mod (docs/mods/inazumafantasy.md, port plan docs/plans/mods/inazumafantasy-port.md).
 id = "InazumaFantasy"
-# name / description: English fallback of the text keys mod_name / mod_description (text\keys.toml)
 name = "Inazuma Fantasy"
+version = "0.4.0"
+vrfw = "0.4.0"
+description.en = "Arion Sherwind, Tezcat x Arion and the Yo-kai join the game. It adds the Inazuma Fantasy title screen, a free match section with its own teams and a daily legendary rival, the advent calendar, redeem codes and new special moves."
+description.es = "Llegan Arion Sherwind, Tezcat x Arion y los Yo-kai. Añade la pantalla de título de Inazuma Fantasy, una sección de partido libre con equipos propios y un rival legendario diario, el calendario de adviento, códigos de canje y supertécnicas nuevas."
+description.fr = "Arion Sherwind, Tezcat x Arion et les Yo-kai arrivent dans le jeu. Il ajoute l'écran-titre d'Inazuma Fantasy, une section de match libre avec ses propres équipes et un rival légendaire quotidien, le calendrier de l'Avent, des codes à échanger et de nouvelles supertechniques."
+description.de = "Arion Sherwind, Tezcat x Arion und die Yo-kai kommen ins Spiel. Dazu kommen der Titelbildschirm von Inazuma Fantasy, ein Bereich für freie Spiele mit eigenen Teams und einem täglichen legendären Rivalen, der Adventskalender, Einlösecodes und neue Spezialtechniken."
+description.it = "Arrivano Arion Sherwind, Tezcat x Arion e gli Yo-kai. Aggiunge la schermata del titolo di Inazuma Fantasy, una sezione di partita libera con squadre proprie e un rivale leggendario giornaliero, il calendario dell'Avvento, codici da riscattare e nuove supertecniche."
+description.pt = "Chegam Arion Sherwind, Tezcat x Arion e os Yo-kai. Acrescenta o ecrã de título de Inazuma Fantasy, uma secção de jogo livre com equipas próprias e um rival lendário diário, o calendário do Advento, códigos de resgate e novas supertécnicas."
+description.ja = "天馬、シュウ×天馬のミキシマックス、妖怪たちが登場します。Inazuma Fantasyのタイトル画面、専用チームと毎日のレジェンドライバルがいるフリーマッチ、アドベントカレンダー、引き換えコード、新しい必殺技も追加されます。"
+description.zh_hans = "天马、周×天马的化身合体和妖怪们加入游戏。新增 Inazuma Fantasy 标题画面、拥有专属球队和每日传奇对手的自由比赛分区、降临历、兑换码和新的必杀技。"
+description.zh_hant = "天馬、周×天馬的化身合體和妖怪們加入遊戲。新增 Inazuma Fantasy 標題畫面、擁有專屬球隊和每日傳奇對手的自由比賽分區、降臨曆、兌換碼和新的必殺技。"
 icon = "#/menu/200_icon/16_icon_list_tab/icon_list_tab.g4tx:icon_list_tab_token01"
-version = "0.3.1"
 author = "Fantasy Team"
-description = "The Market gets its own shops priced in Passion Points that every match pays: a general store, a training shop and two special move shops. It adds Fantasy Idol cards, the Inazuma Fantasy title screen, a free match section with two mod teams and a daily legendary rival, and sells new special moves, including 30 by LegendaryAd and God Strike, and an Arion military outfit."
+author_steam = "76561199013321372"
 priority = 0
-type = "gameplay"
-tags = ["Gameplay"]
-updated = "2026-11-09"
-prefix = "InazumaFantasy"
-folder = "InazumaFantasy"
-requires = ["VRFW>=0.3.0"]
-optional = ["BattleBayDeluxe", "BetterMenu", "BetterQoL", "CharacterReforged", "ClassicRecruitment"]
-conflicts = []
-# native access of content\game: [[VRFW.Command]] (the Daily Legendary Rival commands)
-permissions = ["command"]
-loader_modules = ["lua_bridge"]
-loader_min = "1.7.0"
-# its graft patches market_menu's merge path; early, the later wrappers of that script stay on top of it
-lua_early = true
-# File map: docs/game/mods/inazuma-fantasy.md
+tags = ["Gameplay", "Characters"]
+updated = "2026-11-16"
 
 # The game build this mod is made for: the launcher's Game version page offers this Steam depot manifest for download.
 [recommended_game]
 label = "v7.2.1"
 manifest = "5864006674348129563"
 
+[dependencies]
+VRFW = ">=0.4.0"
+# Its moves, teams and shop content build on VictoryRoadDeluxe's systems; its album row and shop shortcuts on BasicQOL.
+VictoryRoadDeluxe = ">=0.4.0"
+BasicQOL = ">=0.4.0"
+
 # The saga row of this mod's moves in the move filter's series tab.
 [saga]
 text = "InazumaFantasy.saga_name"
 
-[exports]
-functions = []
-keys = []
+# Texts several things share (docs/framework/mod-layout-v2.md section 7).
+[text]
+saga_name.en = "Inazuma Eleven Fantasy"
+saga_name.es = "Inazuma Eleven Fantasy"
+saga_name.fr = "Inazuma Eleven Fantasy"
+saga_name.de = "Inazuma Eleven Fantasy"
+saga_name.it = "Inazuma Eleven Fantasy"
+saga_name.pt = "Inazuma Eleven Fantasy"
+saga_name.ja = "イナズマイレブン ファンタジー"
+saga_name.zh_hans = "闪电十一人 Fantasy"
+saga_name.zh_hant = "閃電十一人 Fantasy"
+title_background_key_art.en = "Inazuma Fantasy"
+title_background_key_art.same_in_all = true

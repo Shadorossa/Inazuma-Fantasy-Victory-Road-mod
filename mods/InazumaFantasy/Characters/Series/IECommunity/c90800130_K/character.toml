@@ -1,0 +1,87 @@
+type = "VRFW.Character"
+schema = 2
+language = "en"
+
+# k.: forward of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the
+# game's character editor and sent as her avatar code. The code is decoded at build time (docs/formats/avatar-code.md);
+# she is a player drawn from that recipe, not an avatar: no avatar save slot is read or written. Stats, moves and the
+# description as the supporter asked; her passive Samford's Rising Star: Characters/Passives.
+[[add]]
+id = "k"
+base = "c01000290"  # template: Daniel Hatch (forward of Joseph King's team)
+order = 312
+gender = "female"
+name.ja = "k."
+name.en = "k."
+name.zh_hans = "k."
+name.zh_hant = "k."
+name.es = "k."
+name.fr = "k."
+name.de = "k."
+name.it = "k."
+name.pt = "k."
+short.ja = "k."
+short.en = "k."
+short.zh_hans = "k."
+short.zh_hant = "k."
+short.es = "k."
+short.fr = "k."
+short.de = "k."
+short.it = "k."
+short.pt = "k."
+upper = "K."
+description.ja = "佐久間に引き取られて以来、\n恩返しのためにサッカーを\n生きがいにしている。"
+description.en = "After being adopted by Samford, she made\nfootball her reason for living to repay him."
+description.zh_hans = "被佐久间收养后，\n她把足球当作人生的意义，\n以此报答他。"
+description.zh_hant = "被佐久間收養後，\n她把足球當作人生的意義，\n以此報答他。"
+description.es = "Tras ser adoptada por Samford, hizo del fútbol\nsu razón de vivir para devolverle el favor."
+description.fr = "Adoptée par Samford, elle a fait du football\nsa raison de vivre pour le remercier."
+description.de = "Von Samford adoptiert, machte sie den Fußball\nzu ihrem Lebenssinn, um es ihm zu vergelten."
+description.it = "Adottata da Samford, ha fatto del calcio\nla sua ragione di vita per ripagarlo."
+description.pt = "Depois de ser adotada por Samford, fez do\nfutebol a sua razão de viver para lhe retribuir."
+
+[add.base_row]
+id = 0xFF3E5B17  # crc32("c90800130")
+name = "c90800130"
+name_text = 0x701BF8C4  # crc32("c90800130_name")
+short_name_text = 0xFA6C0BB8  # crc32("c90800130_short")
+upper_name_text = 0x1B1B4486  # crc32("c90800130_upper")
+description_text = 0x2F33120B  # crc32("c90800130_description")
+model = 0xA2D1E9C3
+  # album only: not on any team, so the template's belong teams are cleared
+team_1 = 0
+team_2 = 0
+team_3 = 0x5AA01EAF  # crc32("evt_belong_team_community"): the bank's Community tab
+
+# Her look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
+# code, a head model with the face texture baked from the code and the hair as extra meshes
+# (Characters/Series/IECommunity/c90800130_K/Model, Models/h90800130N, Characters/Series/IECommunity/c90800130_K/c90800130_K.looks.toml; scratch avatar baker, docs/guides/community-character.md).
+[add.new_model]
+id = 0xA2D1E9C3  # crc32("c90800130_model")
+from = "c01000290"
+avatar_code = "D&+D DM3= t>qH >ph3 B3pD wqDw chtX r5Fx 8EMq pDwq k4yR F6$p WGCD gDqD #jx5 wtxD gxF3 #dPi rpHW D"
+[add.new_model.cells]
+body = 0xDF68296A  # body_female (skeleton c000101): the retail twin of the code's body type edit_body_female, as the game's own editor-made characters (the edit_ rigs belong to the avatar editor's composite)
+head_mesh_path = "_face/20_EDIT/c90800130/c90800130.g4md"  # face51_nose02
+head_texture_path = "_face/20_EDIT/c90800130/c90800130.g4tx"
+skin_color = 0xEFAB70FF  # the code's skin colour
+exmesh_1 = 0xF810AFDC  # crc32("h908001301"): hairU018
+exmesh_2 = 0  # one hair model
+exmesh_3 = 0
+facial_motion = 0  # the baked head has no face joints (as the game's editor-made characters' rows)
+
+[[add.cards]]
+id = 0x382C1E11  # crc32("c90800130_card")
+from = 0xFB089144  # template: Daniel Hatch's card
+order = 312
+position = "fw"
+element = "fire"
+stats = { kick = 300, control = 250, technique = 217, pressure = 196, physical = 189, intelligence = 215, agility = 180 }
+moves = [
+    { move = "whs00820", level = 1 },                     # Pingüino espacial / Space Penguin
+    { move = "whs00610", level = 20 },                    # Pingüino emperador n.º1 / Emperor Penguin No. 1
+    { move = "whs00470", level = 38 },                    # Triángulo letal 2 / Death Zone 2
+    { move = "whs01050", level = 60 },                    # Pingüino emperador n.º 3 / Emperor Penguin No. 3
+    { move = "whd00880", level = 80 },                    # Salto dimensional / Side Swipe
+    { move = "who00320", level = 100 },                   # Pompa de chicle / Bubble Gum
+  ]

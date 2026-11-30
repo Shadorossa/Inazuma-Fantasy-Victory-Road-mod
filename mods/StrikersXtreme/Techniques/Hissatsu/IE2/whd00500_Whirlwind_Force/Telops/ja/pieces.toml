@@ -1,0 +1,43 @@
+type = "VRFW.TelopPieces"
+schema = 1
+# DF/102490_senpujin (scn.bin@0xBF04000): the pane tree and keys of the GO Strikers 2013 telop; frames at `fps`, layout units (y up).
+fps = 60
+length = 100
+canvas = [640.0, 480.0]
+picture = "telop.png"
+
+[[node]]
+name = "RootPane"
+position = [0.0, 0.0]
+size = [640.0, 480.0]
+
+[[node]]
+name = "Master"
+parent = "RootPane"
+position = [0.0, 0.0]
+size = [852.0, 436.0]
+inherit_alpha = true
+
+[[node]]
+name = "102490_001sen"
+parent = "Master"
+box = [0, 0, 142, 134]
+position = [-189.0, -62.0]
+size = [142.0, 134.0]
+keys.alpha = [[0.0, 0.0, 0.1111], [9.0, 1.0, 0.1111]]
+
+[[node]]
+name = "102490_002puu"
+parent = "Master"
+box = [268, 0, 156, 124]
+position = [-9.0, -100.0]
+size = [156.0, 124.0]
+keys.alpha = [[0.0, 0.0, 0.1111], [9.0, 1.0, 0.1111]]
+
+[[node]]
+name = "102490_003jin"
+parent = "Master"
+box = [144, 0, 122, 134]
+position = [190.0, -59.0]
+size = [121.0, 133.0]
+keys.alpha = [[0.0, 0.0, 0.1111], [9.0, 1.0, 0.1111]]

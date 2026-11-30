@@ -1,0 +1,87 @@
+type = "VRFW.Character"
+schema = 2
+language = "en"
+
+# Ranto Kirigakure: midfielder, wind, on the retail c000101 (normal) skeleton, wearing his own clothes (Characters/Series/IEYokaiWatch/c90700000_Ranto_Kirigakure/Kits/ranto_outfit.toml; force_kit 1: no team kit replaces them).
+# Authored stats, inside the range of the 15 midfielder cards of this mod: technique, intelligence and agility in their upper half, the rest in their lower half.
+[[add]]
+id = "ranto"
+base = "c05029720"  # template: Luke Triton (own clothes, no kit)
+order = 208
+name.ja = "Ranto Kirigakure"
+name.en = "Ranto Kirigakure"
+name.zh_hans = "Ranto Kirigakure"
+name.zh_hant = "Ranto Kirigakure"
+name.es = "Ranto Kirigakure"
+name.fr = "Ranto Kirigakure"
+name.de = "Ranto Kirigakure"
+name.it = "Ranto Kirigakure"
+name.pt = "Ranto Kirigakure"
+short.ja = "Ranto"
+short.en = "Ranto"
+short.zh_hans = "Ranto"
+short.zh_hant = "Ranto"
+short.es = "Ranto"
+short.fr = "Ranto"
+short.de = "Ranto"
+short.it = "Ranto"
+short.pt = "Ranto"
+upper.ja = "RANTO KIRIGAKURE"
+upper.en = "RANTO KIRIGAKURE"
+upper.zh_hans = "RANTO KIRIGAKURE"
+upper.zh_hant = "RANTO KIRIGAKURE"
+upper.es = "RANTO KIRIGAKURE"
+upper.fr = "RANTO KIRIGAKURE"
+upper.de = "RANTO KIRIGAKURE"
+upper.it = "RANTO KIRIGAKURE"
+upper.pt = "RANTO KIRIGAKURE"
+description.ja = "[霧/きり]に[隠/かく]れて[動/うご]く[少年/しょうねん]。\n[気/き]づいた[時/とき]にはもうボールを[運/はこ]んでいる。"
+description.en = "A boy who moves hidden in the mist:\nby the time you notice him, the ball is gone."
+description.es = "Un chico que se mueve oculto en la niebla:\ncuando lo ves, ya se ha llevado el balón."
+description.fr = "Un garçon qui se déplace caché dans la brume :\nquand on le remarque, le ballon a disparu."
+description.de = "Ein Junge, der sich im Nebel verborgen bewegt:\nwenn man ihn bemerkt, ist der Ball schon weg."
+description.it = "Un ragazzo che si muove nascosto nella nebbia:\nquando lo noti, la palla è già sparita."
+description.pt = "Um rapaz que se move escondido na névoa:\nquando damos por ele, a bola já se foi."
+description.zh_hans = "隐身于雾中行动的少年，\n察觉到他时，球已被带走。"
+description.zh_hant = "隱身於霧中行動的少年，\n察覺到他時，球已被帶走。"
+
+[add.base_row]
+id = 0x2487D036  # crc32("c90700000")
+name = "c90700000"
+name_text = 0x1EA11601  # crc32("c90700000_name")
+short_name_text = 0x110C8769  # crc32("c90700000_short")
+upper_name_text = 0xF07BC857  # crc32("c90700000_upper")
+description_text = 0x1CD64850  # crc32("c90700000_description")
+model = 0x49B16512
+  # album only: not on any team, so Luke's belong team is cleared
+team_1 = 0
+team_2 = 0
+team_3 = 0x81320030  # crc32("inazuma_fantasy_belong_team_yokai_watch"): the bank's and album's Yo-kai Watch tab
+
+[add.new_model]
+id = 0x49B16512  # crc32("c90700000_model")
+from = "c05029720"
+[add.new_model.cells]
+body = 0x9B2A63B5  # crc32("c90700000_body"), Tables/guest_bodies.toml
+head_mesh_path = "_face/90_FANTASY/c90700000/c90700000.g4md"
+clothes = 0x49028507  # crc32("u90700000_10"), his outfit, Characters/Series/IEYokaiWatch/c90700000_Ranto_Kirigakure/Kits/ranto_outfit.toml
+skin_color = 0xF7DFC6FF  # his skin: the most common colour of his face texture between mouth and eyes (the outfit's skin part draws the wearer's skin colour)
+shoes = 0
+gloves = 0
+force_kit = 1
+
+[[add.cards]]
+id = 0x5696F0D4  # crc32("c90700000_card")
+from = 0xEDB0B29D  # template: Luke Triton's card
+order = 208
+element = "wind"
+position = "mf"
+rank = 3
+growth = "normal"
+stats = { kick = 240, control = 262, technique = 290, pressure = 180, physical = 165, intelligence = 270, agility = 215, luck = 200, freedom = 0 }
+moves = [
+    { move = "who00180", level = 1 },                     # Whirlwind Cut (dribble, wind, 360)
+    { move = "whs02440", level = 20 },                    # Parkour Power (shot, wind, 440)
+    { move = "who00200", level = 38 },                    # Heaven's Time (dribble, wind, 540)
+    { move = "whs02680", level = 60 },                    # Twister Tornado (shot, wind, 640)
+  ]

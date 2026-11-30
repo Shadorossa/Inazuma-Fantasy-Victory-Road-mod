@@ -1,0 +1,25 @@
+# BasicQOL shop shortcuts: in a shop opened from the Mercado, L2 / R2 (Q / E) open the previous / next Mercado entry.
+name = "basicqol_shop_shortcuts"
+order = 960
+module = "lua_bridge"
+mod = "BasicQOL"
+requires = []
+conflicts = []
+wraps = ["OnFunction", "Step", "OnDecideFocus", "UpdateButtonGuide", "funcLuaMenuCommand", "OnInit"]
+description = "BasicQOL: L2/R2 (Q/E) switch straight to the previous / next Mercado shop"
+
+[[files]]
+stem = "shop_menu_buy"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "basicqol_ss_buy.lua"
+  marker = "basicqol_shop_shortcuts shop"
+
+[[files]]
+stem = "market_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "basicqol_ss_market.lua"
+  marker = "basicqol_shop_shortcuts market"

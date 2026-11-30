@@ -1,0 +1,88 @@
+type = "VRFW.Character"
+schema = 2
+language = "en"
+
+# Enma Awoken: forward, neutral (no element, like the retail spirit tokens), on the retail tall c000301 skeleton, wearing his own outfit (Characters/Series/IEYokaiWatch/c90680000_Lord_Enma__awoken/Kits/enma_awoken_outfit.toml; force_kit 1: no team kit replaces it).
+# Authored stats, inside the range of the 22 forward cards of this mod: kick and agility in their upper half, the rest in their lower half.
+[[add]]
+id = "enma_awoken"
+base = "c05029720"  # template: Luke Triton (own clothes, no kit)
+order = 206
+name.ja = "覚醒エンマ"
+name.en = "Enma Awoken"
+name.zh_hans = "觉醒阎魔"
+name.zh_hant = "覺醒閻魔"
+name.es = "Enma Despertado"
+name.fr = "Enma Éveillé"
+name.de = "Erwachter Enma"
+name.it = "Enma Risvegliato"
+name.pt = "Enma Desperto"
+short.ja = "覚醒エンマ"
+short.en = "Enma Awoken"
+short.zh_hans = "觉醒阎魔"
+short.zh_hant = "覺醒閻魔"
+short.es = "Enma Despertado"
+short.fr = "Enma Éveillé"
+short.de = "Erwachter Enma"
+short.it = "Enma Risvegliato"
+short.pt = "Enma Desperto"
+upper.ja = "KAKUSEI ENMA"
+upper.en = "ENMA AWOKEN"
+upper.es = "ENMA DESPERTADO"
+upper.fr = "ENMA ÉVEILLÉ"
+upper.de = "ERWACHTER ENMA"
+upper.it = "ENMA RISVEGLIATO"
+upper.pt = "ENMA DESPERTO"
+upper.zh_hans = "觉醒阎魔"
+upper.zh_hant = "覺醒閻魔"
+description.ja = "[妖魔界/ようまかい]を[統/す]べる[大王/だいおう]\nエンマが[覚醒/かくせい]した[姿/すがた]。"
+description.en = "Enma, the great king who rules the\nYo-kai world, in his awakened form."
+description.es = "Enma, el gran rey que gobierna el mundo\nyo-kai, en su forma despertada."
+description.fr = "Enma, le grand roi qui règne sur le monde\nyo-kai, sous sa forme éveillée."
+description.de = "Enma, der große König der Yo-kai-Welt,\nin seiner erwachten Gestalt."
+description.it = "Enma, il grande re che governa il mondo\nyo-kai, nella sua forma risvegliata."
+description.pt = "Enma, o grande rei que governa o mundo\nyo-kai, na sua forma despertada."
+description.zh_hans = "统治妖魔界的大王\n阎魔觉醒后的姿态。"
+description.zh_hant = "統治妖魔界的大王\n閻魔覺醒後的姿態。"
+
+[add.base_row]
+id = 0xDFAB4852  # crc32("c90680000")
+name = "c90680000"
+name_text = 0xCCF88935  # crc32("c90680000_name")
+short_name_text = 0x306A2A43  # crc32("c90680000_short")
+upper_name_text = 0xD11D657D  # crc32("c90680000_upper")
+description_text = 0x1594B12F  # crc32("c90680000_description")
+model = 0x68D7C838
+  # album only: not on any team, so Luke's belong team is cleared
+team_1 = 0
+team_2 = 0
+team_3 = 0x81320030  # crc32("inazuma_fantasy_belong_team_yokai_watch"): the bank's and album's Yo-kai Watch tab
+sort_order = 153  # Yo-kai Watch 4 Ukiukipedia No. 153 (Yo-kai list): the album lists the Yo-kai Watch tab by it
+
+[add.new_model]
+id = 0x68D7C838  # crc32("c90680000_model")
+from = "c05029720"
+[add.new_model.cells]
+body = 0x4973FC81  # crc32("c90680000_body"), Characters/Series/IEYokaiWatch/yokai_bodies.toml
+head_mesh_path = "_face/90_FANTASY/c90680000/c90680000.g4md"
+clothes = 0x8D9C8AF1  # crc32("u90680000_10"), his outfit, Characters/Series/IEYokaiWatch/c90680000_Lord_Enma__awoken/Kits/enma_awoken_outfit.toml
+skin_color = 0xC57168FF  # his red skin: the outfit's skin part draws the wearer's skin colour
+shoes = 0
+gloves = 0
+force_kit = 1
+
+[[add.cards]]
+id = 0x84CF6FE0  # crc32("c90680000_card")
+from = 0xEDB0B29D  # template: Luke Triton's card
+order = 206
+element = "neutral"
+position = "fw"
+rank = 3
+growth = "normal"
+stats = { kick = 354, control = 230, technique = 261, pressure = 185, physical = 188, intelligence = 210, agility = 216, luck = 124, freedom = 0 }
+moves = [
+    { move = "whs00990", level = 1 },                     # The Typhoon (shot, wind, 360)
+    { move = "who00950", level = 20 },                    # Tornado Tunnel (dribble, wind, 440)
+    { move = "whs02260", level = 38 },                    # Majestic Radiance (shot, wind, 540)
+    { move = "whs02900", level = 60 },                    # God Alone Knows (shot, wind, 640)
+  ]

@@ -1,0 +1,33 @@
+type = "VRFW.Framework.Migration"
+# The South Cirrus school left the list «Main menu scene» (menu_scene value 3) to become a main menu entry of its own
+# (the SchoolHub folders (`<kind>/SchoolHub/`)); the row start_place says whether loading a save walks into it. A player who had the school as
+# the main menu scene keeps walking in after a save loads (start_place 1), and the scene row goes back to the game's
+# own main menu (0): the school is no value of it any more.
+schema = 1
+number = 16
+id = "BasicQOL.school_hub_start_place"
+description = "Main menu scene «South Cirrus school» becomes the row start_place (loading a save walks into the school)"
+phase = "data"
+
+# The school chosen as the scene becomes start_place = 1; the scene row stays for the next step. keep_target: a
+# choice already made on start_place wins.
+[[VRFW.Framework.MigrationStep]]
+kind = "merge_option_rows"
+rows = ["BasicQOL.menu_scene"]
+to = "BasicQOL.start_place"
+keep_rows = true
+if_target = "keep_target"
+cases = [
+    { when = { "BasicQOL.menu_scene" = 3 }, value = 1 },
+]
+
+# The scene row keeps the Clubhouse (1) and the Locker room (2); the school (3) is the game's own main menu (0).
+[[VRFW.Framework.MigrationStep]]
+kind = "merge_option_rows"
+rows = ["BasicQOL.menu_scene"]
+to = "BasicQOL.menu_scene"
+cases = [
+    { when = { "BasicQOL.menu_scene" = 1 }, value = 1 },
+    { when = { "BasicQOL.menu_scene" = 2 }, value = 2 },
+    { when = { "BasicQOL.menu_scene" = 3 }, value = 0 },
+]

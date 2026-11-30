@@ -1,0 +1,36 @@
+type = "VRFW.TelopPieces"
+schema = 1
+# MF/wko0005_pegasus_break (scn.bin@0xC184000): the pane tree and keys of the GO Strikers 2013 telop; frames at `fps`, layout units (y up).
+fps = 60
+length = 100
+canvas = [640.0, 480.0]
+picture = "telop.png"
+
+[[node]]
+name = "RootPane"
+position = [0.0, 0.0]
+size = [640.0, 480.0]
+
+[[node]]
+name = "Master"
+parent = "RootPane"
+position = [0.0, 0.0]
+size = [852.0, 436.0]
+
+[[node]]
+name = "002bg"
+parent = "Master"
+box = [0, 0, 568, 162]
+position = [-293.0, 4.0]
+size = [568.0, 162.0]
+origin = 0
+keys.alpha = [[10.0, 0.0, 1.0], [11.0, 1.0, 1.0]]
+
+[[node]]
+name = "001all"
+parent = "Master"
+box = [0, 164, 568, 162]
+position = [-293.0, 4.0]
+size = [568.0, 162.0]
+origin = 0
+keys.alpha = [[0.0, 0.0, 0.1111], [9.0, 1.0, 0.1111]]

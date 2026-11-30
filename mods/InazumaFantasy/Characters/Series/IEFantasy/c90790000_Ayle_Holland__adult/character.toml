@@ -1,0 +1,93 @@
+type = "VRFW.Character"
+schema = 2
+language = "en"
+
+# Ayle Holland (園崎 アイル, c11270010) grown up, as a woman: the retail head moved onto the normal skeleton (c000101,
+# Characters/Series/IEFantasy/c90790000_Ayle_Holland__adult/Model; scratch research/scripts/retail_head_rebody.py) on the standard boy player body (chara_body
+# 0x00095CCB, the male twin of the girl body 0xDF68296A on the same skeleton; owner 2026-11-20) through Eleanor
+# Estrella's model row (her team kit, which then takes the male body's clothes rows).
+# The retail row is male (gender 1, child body c000201); this card is the owner's female version of her.
+# Base row from Ayle Holland: her own voice bank c11270010 (Japanese), no borrowed voice.
+# Authored stats, inside the band of the forward cards of the Fantasy tab (1711-1837 with luck): an adult Ayle
+# keeps her kick and gains physical and pressure. Moves: the six of her retail and VictoryRoadDeluxe card.
+[[add]]
+id = "ayle_holland_adult"
+base = "c11270010"  # template: Ayle Holland (voice, year)
+order = 315
+gender = "female"
+name.ja = "園崎 アイル"
+name.en = "Airu Sonozaki"
+name.zh_hans = "园崎 英里"
+name.zh_hant = "園崎 英里"
+name.es = "Airu Sonozaki"
+name.fr = "Airu Sonozaki"
+name.de = "Airu Sonozaki"
+name.it = "Airu Sonozaki"
+name.pt = "Airu Sonozaki"
+short.ja = "アイル"
+short.en = "Airu"
+short.zh_hans = "英里"
+short.zh_hant = "英里"
+short.es = "Airu"
+short.fr = "Airu"
+short.de = "Airu"
+short.it = "Airu"
+short.pt = "Airu"
+upper.ja = "AIRU SONOZAKI"
+upper.en = "AIRU SONOZAKI"
+upper.zh_hans = "AIRU SONOZAKI"
+upper.zh_hant = "AIRU SONOZAKI"
+upper.es = "AIRU SONOZAKI"
+upper.fr = "AIRU SONOZAKI"
+upper.de = "AIRU SONOZAKI"
+upper.it = "AIRU SONOZAKI"
+upper.pt = "AIRU SONOZAKI"
+description.ja = "[大人/おとな]になったアイル。\n[今/いま]も[風/かぜ]とともに[舞/ま]い、\n[誰/だれ]よりも[速/はや]くゴールへ[向/む]かう。"
+description.en = "Airu, all grown up.\nShe still dances with the wind\nand races to goal faster than anyone."
+description.es = "Airu, ya adulta.\nSigue bailando con el viento\ny corre hacia la portería más rápido que nadie."
+description.fr = "Airu, devenue adulte.\nElle danse toujours avec le vent\net fonce vers le but plus vite que quiconque."
+description.de = "Airu, erwachsen geworden.\nSie tanzt noch immer mit dem Wind\nund stürmt schneller als alle aufs Tor."
+description.it = "Airu, ormai adulta.\nDanza ancora con il vento\ne corre verso la porta più veloce di tutti."
+description.pt = "Airu, já adulta.\nContinua a dançar com o vento\ne corre para a baliza mais depressa do que ninguém."
+description.zh_hans = "长大成人的英里。\n如今依然与风共舞，\n比任何人都更快冲向球门。"
+description.zh_hant = "長大成人的英里。\n如今依然與風共舞，\n比任何人都更快衝向球門。"
+
+[add.base_row]
+id = 0x2997B247  # crc32("c90790000")
+name = "c90790000"
+name_text = 0xE2B43DCB  # crc32("c90790000_name")
+short_name_text = 0x6A41B9EC  # crc32("c90790000_short")
+upper_name_text = 0x8B36F6D2  # crc32("c90790000_upper")
+description_text = 0x7D60CC8D  # crc32("c90790000_description")
+  # album only: not on any team, so Ayle Holland's belong team is cleared
+team_1 = 0
+team_2 = 0
+team_3 = 0x5595D5FA  # crc32("evt_belong_team_fantasy"): the bank's Fantasy tab
+
+# Eleanor Estrella's model row (her kit and shoes) on the standard boy player body instead of her girl body.
+[add.new_model]
+id = 0x32FC5B97  # crc32("c90790000_model")
+from = "c11020080"  # template: Eleanor Estrella
+[add.new_model.cells]
+body = 0x00095CCB  # body_male (skeleton c000101), body profile 0: the clothes and the match kit take its rows
+head_mesh_path = "_face/90_FANTASY/c90790000/c90790000.g4md"
+skin_color = 0xFECBB8FF  # Ayle Holland's own skin colour (her retail model row), so the body matches the face
+
+[[add.cards]]
+id = 0xAA83DB1E  # crc32("c90790000_card")
+from = 0x0317B2A7  # template: Ayle Holland's card (FW / DF, wind)
+order = 315
+element = "wind"
+position = "fw"
+sub_position = "df"
+rank = 3
+growth = "normal"
+stats = { kick = 345, control = 255, technique = 262, pressure = 195, physical = 185, intelligence = 215, agility = 200, luck = 135, freedom = 0 }
+moves = [
+    { move = 0x8B90AAAC, level = 1 },                     # Fortissimo
+    { move = 0x1F0836D6, level = 13 },                    # Comet Shot
+    { move = 0x530CDFC1, level = 20 },                    # Mystifying Mist
+    { move = 0x2354CA2D, level = 30 },                    # Wind God's Dance
+    { move = 0xA37D1A41, level = 38 },                    # Hyper-Swiper
+    { move = 0xB501FE5D, level = 43 },                    # Holy Roller
+  ]

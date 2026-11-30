@@ -1,0 +1,61 @@
+type = "VRFW.Image"
+schema = 1
+
+# The pause prompts: the retire prompt plate and the restart button take a slimmer plate of the retail command art.
+
+[[VRFW.ImageRecipe]]
+id = "cmd"
+game = "#/menu/00_soccer/soccer08/soccer08_08/soccer08_08.g4tx"
+texture = "cmd_base01"
+
+[[VRFW.ImageRecipe]]
+id = "body"
+from = "cmd"
+ops = [{ op = "crop", box = [20, 20, 168, 72] }]
+
+[[VRFW.ImageRecipe]]
+id = "core"
+from = "body"
+ops = [{ op = "crop", box = [26, 0, 122, 52] }]
+
+[[VRFW.ImageRecipe]]
+id = "cap_l"
+from = "core"
+ops = [{ op = "crop", box = [0, 0, 28, 52] }]
+
+[[VRFW.ImageRecipe]]
+id = "cap_m"
+from = "core"
+ops = [{ op = "crop", box = [44, 0, 52, 52] }]
+
+[[VRFW.ImageRecipe]]
+id = "cap_r"
+from = "core"
+ops = [{ op = "crop", box = [68, 0, 96, 52] }]
+
+[[VRFW.ImageRecipe]]
+id = "text_plate"
+canvas = [64, 52]
+ops = [
+    { op = "paste", image = "cap_l", at = [0, 0] },
+    { op = "paste", image = "cap_m", at = [28, 0] },
+    { op = "paste", image = "cap_r", at = [36, 0] },
+    { op = "round_corners", radius = 4 },
+]
+
+[[VRFW.ImageRecipe]]
+id = "restart_plate"
+from = "core"
+ops = [{ op = "resize", size = [440, 96] }, { op = "round_corners", radius = 6 }]
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/00_soccer/soccer01/soccer01_33/soccer01_33.g4tx"
+id = "replay_guide_base01"
+recipe = "text_plate"
+size = [64, 52]
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/00_soccer/soccer00/soccer00_27/soccer00_27.g4tx"
+id = "restart_btn_base01"
+recipe = "restart_plate"
+size = [440, 96]

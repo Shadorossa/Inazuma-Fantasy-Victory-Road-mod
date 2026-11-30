@@ -1,0 +1,32 @@
+type = "VRFW.Team"
+schema = 2
+language = "en"
+
+# ---- Inazuma Battle Eleven
+[[add]]
+id = "ct_ft_inazuma_battle_eleven_bb"
+key = "evt_ct_ft_inazuma_battle_eleven_bb"
+order = 2  # creation order of this mod's new teams (Battle Bay grid, member rows): the order the files had before the series folders
+based_on = "evt_ct_ft_inazuma_battle_eleven"  # VictoryRoadDeluxe, part StrikersSeries
+level = 40
+card_moves = 6  # every player plays the first 6 moves of its card, all at level 1
+same_as = ["evt_ct_ft_inazuma_battle_eleven"]
+appears = [{ list = "bb_stadium", season = "series_11", row = { copy = false } }]  # the Fantasy season of the grid
+
+[[edit]]
+id = "InazumaFantasy.ct_ft_inazuma_battle_eleven_bb"
+member = [
+  { slot = 0, patch = true, rarity_step = 4, level_offset = 0, c14_19 = [-1, -1, -1, -1, -1, -1], rates = [1, 1, 1, 1, 1, 1, 1, 1] },
+  { slot = 1, patch = true, rarity_step = 4, level_offset = 0, c14_19 = [-1, -1, -1, -1, -1, -1], rates = [1, 1, 1, 1, 1, 1, 1, 1] },
+  { slot = 2, patch = true, rarity_step = 4, level_offset = 0, c14_19 = [-1, -1, -1, -1, -1, -1], rates = [1, 1, 1, 1, 1, 1, 1, 1] },
+  { slot = 3, patch = true, rarity_step = 4, level_offset = 0, c14_19 = [-1, -1, -1, -1, -1, -1], rates = [1, 1, 1, 1, 1, 1, 1, 1] },
+  { slot = 4, patch = true, rarity_step = 4, level_offset = 0, c14_19 = [-1, -1, -1, -1, -1, -1], rates = [1, 1, 1, 1, 1, 1, 1, 1] },
+  { slot = 5, patch = true, rarity_step = 4, level_offset = 0, c14_19 = [-1, -1, -1, -1, -1, -1], rates = [1, 1, 1, 1, 1, 1, 1, 1] },
+  { slot = 6, patch = true, rarity_step = 4, level_offset = 0, c14_19 = [-1, -1, -1, -1, -1, -1], rates = [1, 1, 1, 1, 1, 1, 1, 1] },
+  { slot = 7, patch = true, rarity_step = 4, level_offset = 0, c14_19 = [-1, -1, -1, -1, -1, -1], rates = [1, 1, 1, 1, 1, 1, 1, 1] },
+  { slot = 8, patch = true, rarity_step = 4, level_offset = 0, c14_19 = [-1, -1, -1, -1, -1, -1], rates = [1, 1, 1, 1, 1, 1, 1, 1] },
+  { slot = 9, patch = true, rarity_step = 4, level_offset = 0, c14_19 = [-1, -1, -1, -1, -1, -1], rates = [1, 1, 1, 1, 1, 1, 1, 1] },
+  { slot = 10, patch = true, rarity_step = 4, level_offset = 0, c14_19 = [-1, -1, -1, -1, -1, -1], rates = [1, 1, 1, 1, 1, 1, 1, 1] },
+  { slot = 11, patch = true, rarity_step = 4, level_offset = 0, c14_19 = [-1, -1, -1, -1, -1, -1], rates = [1, 1, 1, 1, 1, 1, 1, 1] },
+  { slot = 19, patch = true, rarity_step = 4, level_offset = 0, c14_19 = [-1, -1, -1, -1, -1, -1], rates = [1, 1, 1, 1, 1, 1, 1, 1] },
+]

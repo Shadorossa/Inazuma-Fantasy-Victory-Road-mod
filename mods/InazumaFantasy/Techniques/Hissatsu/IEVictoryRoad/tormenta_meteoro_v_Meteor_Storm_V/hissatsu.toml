@@ -1,0 +1,68 @@
+type = "VRFW.Hissatsu"
+schema = 3
+# Tormenta meteoro V: Nike's (wks02060) keshin shot in place of Meteoric Fire Tornado V. Its cut-in opens with Fireball
+# Storm with Surtur (whs01770, ev60_01770: the spirit rises in the fire, the leap and the ball in the flames) with Nike
+# in Surtur's place, and ends with Meteoric Fire Tornado V (whs10160, ev60_10160: the kick in the air and the meteor's
+# dive). Power and TP: its base's final values (whs10160 and whs01770 sit on the same
+# power tier), so `base` = whs10160 (fire, solo). Nike's packs (Techniques/Hissatsu/IEVictoryRoad/tormenta_meteoro_v_Meteor_Storm_V/ev60_01770, Techniques/Hissatsu/IEVictoryRoad/tormenta_meteoro_v_Meteor_Storm_V/ev60_10160)
+# are built in the old scratch repository (research/tools/InazumaFantasy/tormenta_meteoro_v_build.py) and frozen:
+# tools/InazumaFantasy/release_assets.tsv.
+
+[[add]]
+id = "tormenta_meteoro_v"
+base = "whs10160"
+manual = true
+users = 1
+element = "fire"
+name.es = "Tormenta meteoro V"
+name.en = "Meteor Storm V"
+name.fr = "Tempête météore V"
+name.de = "Meteorsturm V"
+name.it = "Tempesta Meteora V"
+name.pt = "Tempestade Meteoro V"
+name.ja = "メテオストームＶ"
+name.zh_hans = "流星风暴V"
+name.zh_hant = "流星風暴V"
+description.es = "Niké alza una tormenta de fuego y\nel balón cae como un meteoro ardiente."
+description.en = "Niké raises a storm of fire and the\nball falls like a blazing meteor."
+description.fr = "Niké soulève une tempête de feu et le\nballon tombe comme un météore ardent."
+description.de = "Niké entfacht einen Feuersturm und der\nBall stürzt wie ein glühender Meteor."
+description.it = "Niké scatena una tempesta di fuoco e il\npallone cade come una meteora ardente."
+description.pt = "Niké ergue uma tempestade de fogo e a\nbola cai como um meteoro em chamas."
+description.ja = "ニケが炎の嵐を巻き起こし\nボールが燃える流星となって落ちる！"
+description.zh_hans = "尼刻掀起烈焰风暴，\n球化作燃烧的流星坠落。"
+description.zh_hant = "尼刻掀起烈焰風暴，\n球化作燃燒的流星墜落。"
+  # The first three cuts are ev60_01770's own with Nike's packs (`assigned`); the move name shouts of both sources are
+  # left out (neither is this move's name). In the launch (c0030) Fireball Storm's fireball (ev60017700 and the ball's
+  # ball_aura_bakunetsu_storm) is left out: the fire tornado rises with the shooter there (Techniques/Hissatsu/IEVictoryRoad/tormenta_meteoro_v_Meteor_Storm_V/tormenta_meteoro_v_Meteor_Storm_V.effects.toml).
+  # The splice: the launch (c0030's last frame) cuts straight to the kick in the air (ev60_10160 c0400); its c0300 (the
+  # camera following the shooter as he flies up) is left out. The last two cuts come whole from ev60_10160 (its fire
+  # tornado, effects and sounds) in their own placement; in its
+  # kick (c0400) Nike kicks behind the shooter as Surtur does in ev60_01770 c0040 (the packs the build ships there).
+[add.animation]
+from = "ev60_01770"
+id = "ev60_81770"
+telop = "whs91016"  # its own banner (Telops/telops.toml), laid out as whs10160's
+sound_cue = "ev60_81770_me"
+assigned = ["k002060"]
+cuts = [
+    "c0010",
+    "c0020",
+    { cut = "c0030", hide = ["whs00450", "ev60017700", "ball_aura_bakunetsu_storm"] },
+    { from_event = "ev60_10160", cut = "c0400", slot = "c0030", whole = true },
+    { from_event = "ev60_10160", cut = "c0500", slot = "c0030", whole = true },
+  ]
+
+# Nike's keshin shot (its story variant too) becomes Tormenta meteoro V: every bearer of Nike gets it.
+[[VRFW.HissatsuAura]]
+aura = "wks02060"
+technique = "tormenta_meteoro_v"
+
+[[VRFW.HissatsuAura]]
+aura = "wks02060_st0901"
+technique = "tormenta_meteoro_v"
+
+# The cut-in's spirit is the performer's own Nike, whose packs the event ships.
+[[VRFW.HissatsuEventEnv]]
+event = "ev60_81770"
+tag_words = { set = { k002060 = "k002060" } }

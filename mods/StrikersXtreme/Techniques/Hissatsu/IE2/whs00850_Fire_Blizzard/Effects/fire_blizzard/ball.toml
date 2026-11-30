@@ -1,0 +1,24 @@
+type = "VRFW.Effect"
+# Fire Blizzard: in-flight shot aura; its objects are frozen built files beside this file.
+schema = 1
+
+[[add]]
+id = "fire_blizzard"
+base = "ega0075b"
+object = "ev6085fb00/ev6085fb00.objbin"
+
+[[VRFW.EffectShotAura]]
+id = "fire_blizzard"
+when = { techniques = ["whs00850"] }
+aura = "fire_blizzard"
+like = "ega0075b"
+
+[[VRFW.EffectShotAura]]
+id = "fire_blizzard_fire"
+when = { techniques = ["whs00940"] }
+aura = "fire_blizzard"
+like = "ega0075c"
+
+[[VRFW.Game.File]]
+folder = "ev6085fb00"
+game_path = "effect/event/ev60/ev6085fb00"

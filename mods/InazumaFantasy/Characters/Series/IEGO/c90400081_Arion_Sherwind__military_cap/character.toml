@@ -1,0 +1,37 @@
+type = "VRFW.Character"
+schema = 2
+# Arion with his military cap: the look Arion takes in his military uniform (Characters/Series/IEGO/c90400081_Arion_Sherwind__military_cap/uniform_transform.toml); never a player.
+language = "en"
+
+[[add]]
+id = "arion_military_cap"
+base = "c04000080"
+
+[add.base_row]
+id = 0x1DCD1806
+name = "c90400081"
+team_1 = 0
+team_2 = 0
+team_3 = 0
+flag_31 = 1
+
+[add.new_model]
+id = 0xAF6C3C75
+from = "c04000080"
+[add.new_model.cells]
+head_mesh_path = "_face/04_GO1/c90400081/c90400081.g4md"
+exmesh_1 = 0x88E39298  # crc32("i90400081"): the cap
+
+[[add.cards]]
+id = 0xD4B19B55
+moves = [
+    { move = "rho10030", level = 1 },                     # Heel Flick
+    { move = "who00740", level = 13 },                    # Easy Breezy
+    { move = 0, level = 0 },                              # (empty)
+    { move = "whs01460", level = 30 },                    # Zephyr Shot
+    { move = "whd00780", level = 38 },                    # Cyclone Sprint
+    { move = 0, level = 0 },                              # (empty)
+    { move = "whs01700", level = 30 },                    # Triple Threat
+    { move = "whs02350", level = 38 },
+    { move = "wmm00100", level = 43 },
+  ]

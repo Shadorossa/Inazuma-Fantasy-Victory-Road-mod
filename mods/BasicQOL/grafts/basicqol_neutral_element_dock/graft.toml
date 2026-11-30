@@ -1,0 +1,13 @@
+# BasicQOL: neutral element icon in the team dock chara status (hook file).
+name = "basicqol_neutral_element_dock"
+order = 300
+mod = "BasicQOL"
+module = "lua_bridge"
+requires = []
+conflicts = []
+wraps = []
+description = "BasicQOL: neutral element icon in the team dock chara status"
+
+[[hooks]]
+stem = "team_dock_menu_rpg_battle"
+source = "basicqol_ne_team_dock_rpg.lua"

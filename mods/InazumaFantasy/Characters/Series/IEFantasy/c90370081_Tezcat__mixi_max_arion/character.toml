@@ -1,0 +1,123 @@
+type = "VRFW.Character"
+schema = 2
+language = "en"
+
+[[add]]
+id = "tezcat_arion_miximax"
+base = "c04003700"
+
+[add.base_row]
+id = 0xC5EFC438
+name = "c90370080"
+series = 0x0B90D0B5
+in_ie1 = 0
+in_ie2 = 0
+in_ie3 = 0
+in_go1 = 0
+in_go2 = 1
+in_go3 = 0
+in_ares = 0
+in_orion = 0
+in_victory_road = 0
+flag_31 = 1
+flag_32 = 0
+
+[add.new_model]
+id = 0x9E1AEAE6
+from = "c04003700"
+[add.new_model.cells]
+head_mesh_path = "_face/05_GO2/c90370080/c90370080.g4md"
+skin_color = 0xE4A363FF
+
+[[add.cards]]
+id = 0xCCE9E7FB
+from = 0x6C8C68AF
+moves = [
+    { move = 0x00000000, level = 0 },
+    { move = 0x00000000, level = 0 },
+    { move = 0x00000000, level = 0 },
+    { move = 0x00000000, level = 0 },
+    { move = 0x00000000, level = 0 },
+    { move = 0x00000000, level = 0 },
+    { move = 0x00000000, level = 0 },
+    { move = 0x00000000, level = 0 },
+    { move = 0x00000000, level = 0 },
+  ]
+
+[[add]]
+id = "tezcat_mixi_max_arion"
+base = "c04003700"
+name.ja = "シュウ"
+name.en = "Tezcat"
+name.zh_hans = "周"
+name.zh_hant = "周"
+name.es = "Tezcat"
+name.fr = "Tezcat"
+name.de = "Tezcat"
+name.it = "Tezcat"
+name.pt = "Tezcat"
+short.ja = "シュウ"
+short.en = "Tezcat"
+short.zh_hans = "周"
+short.zh_hant = "周"
+short.es = "Tezcat"
+short.fr = "Tezcat"
+short.de = "Tezcat"
+short.it = "Tezcat"
+short.pt = "Tezcat"
+upper.ja = "SHUU"
+upper.en = "TEZCAT"
+upper.zh_hans = "SHUU"
+upper.zh_hant = "SHUU"
+upper.es = "TEZCAT"
+upper.fr = "TEZCAT"
+upper.de = "TEZCAT"
+upper.it = "TEZCAT"
+upper.pt = "TEZCAT"
+description.ja = "[天馬/てんま]とミキシマックスした姿。\n[天馬/てんま]の力を宿したシュウ。"
+description.en = "Miximaxed with Arion:\nTezcat wielding Arion's power."
+description.es = "Miximax con Arion:\nTezcat con el poder de Arion."
+description.fr = "Miximax avec Arion :\nTezcat avec la puissance de Arion."
+description.de = "Miximax mit Arion:\nTezcat mit der Kraft von Arion."
+description.it = "Miximax con Arion:\nTezcat con il potere di Arion."
+description.pt = "Miximax com Arion:\nTezcat com o poder de Arion."
+description.zh_hans = "与天马混合最大化的姿态：\n拥有天马力量的周。"
+description.zh_hant = "與天馬混合最大化的姿態：\n擁有天馬力量的周。"
+
+[add.base_row]
+id = 0xB2E8F4AE
+name = "c90370081"
+team_3 = 0x5595D5FA  # crc32("evt_belong_team_fantasy"): the bank's Fantasy tab
+model = 0x9E1AEAE6
+name_text = 0xC5204792
+short_name_text = 0x78D1C4C6
+upper_name_text = 0x99A68BF8
+description_text = 0x90B695C0
+series = 0x0B90D0B5
+in_ie1 = 0
+in_ie2 = 0
+in_ie3 = 0
+in_go1 = 0
+in_go2 = 1
+in_go3 = 0
+in_ares = 0
+in_orion = 0
+in_victory_road = 0
+
+[[add.cards]]
+id = 0x8D17A147
+from = 0x6C8C68AF
+moves = [
+    { move = 0x6B4A7B35, level = 1 },
+    { move = 0xEC78BBC6, level = 13 },
+    { move = 0x00000000, level = 0 },                       # (an aura never goes in a technique slot)
+    { move = 0xDA3FF6C9, level = 30 },
+    { move = 0xA2BF7076, level = 38 },
+    { move = 0x7C1494CF, level = 43 },
+    { move = 0x84385EE2, level = 30 },
+    { move = 0x7DD6FEF8, level = 38 },
+    { move = 0xD67B0DE4, level = 43 },
+  ]
+
+[add.recruit]
+beside = "c04003700"

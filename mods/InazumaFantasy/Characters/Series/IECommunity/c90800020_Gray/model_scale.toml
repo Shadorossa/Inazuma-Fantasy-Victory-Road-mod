@@ -1,0 +1,13 @@
+type = "VRFW.Game.TableEdit"
+schema = 1
+game_path = "common/gamedata/character/chara_scale"
+list = "m_charaScaleList"
+# Gray's model scale: the avatar's body height setting (recipe field 2 = 7, setting +3) makes the game draw
+# the avatar at 1 + setting / 100 = 1.03 in every mode (nie.exe FUN_1418165c0: the body row's scale times the editor
+# component's scale; docs/guides/community-character.md section 8.4). The character's own row: the twin body's row (body_female, 1.0 in
+# every scale column) times 1.03.
+
+[[add]]
+id = 0xE7E70061  # crc32("c90800020")
+from = 0xDF68296A  # body_female
+cells = { field = 1.03, soccer = 1.03, menu = 1.03, menuLooksFirst = 1.03, follower = 1.03, addchara = 1.03, rpgBattle = 1.03, menuLooksVS = 1.03 }

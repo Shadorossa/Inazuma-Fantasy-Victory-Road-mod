@@ -1,0 +1,37 @@
+type = "VRFW.Menu"
+schema = 2
+
+[[VRFW.ExtensionPoint]]
+id = "BasicQOL.view_forms"
+label.es = "Cambiar forma"
+label.en = "Change form"
+label.fr = "Changer de forme"
+label.de = "Form wechseln"
+label.it = "Cambia forma"
+label.pt = "Mudar forma"
+label.ja = "フォーム切り替え"
+label.zh_hans = "切换形态"
+label.zh_hant = "切換形態"
+
+[[VRFW.MenuObject]]
+name = "basicqol_vf_tile"
+from = "cmn01_10_new_icon"
+set = [{ parameter = "m_drawPriority", match = { 1 = 999 }, values = { 1 = 690 } }]
+
+# The indicator layers open with no group: the graft opens them while «Ver apariencia» shows a player with forms
+# (opened by the group they showed the retail «!» quad at the screen's top-left corner).
+[[VRFW.MenuPatch]]
+menu = "soccer_formation_menu"
+add_layer = { name = "basicqol_vf_tile", object = "basicqol_vf_tile", count = 2, align = [1, 8], scale = 0.2, after = "team02_01_attach_formation_frame", groups = [{ group = "team_dock_formation_menu", flags = [0, 0, 0, 0, 1, 0], after = "team02_01_attach_formation_frame" }] }
+resources = ["#/menu/102_team/basicqol_view_forms/basicqol_view_forms.g4tx"]
+
+[[VRFW.MenuPatch]]
+menu = "soccer_formation_menu"
+add_layer = { name = "basicqol_vf_badge", object = "team00_40_change_page_guide", count = 1, align = [0, 0], scale = 1, after = "basicqol_vf_tile", groups = [{ group = "team_dock_formation_menu", flags = [0, 0, 0, 0, 1, 0], after = "basicqol_vf_tile" }] }
+
+# the retail «Ver apariencia» of the team dock: graft basicqol_view_forms builds the picked form
+[[add]]
+host = "BasicQOL.view_forms"
+id = "appearance"
+menus = ["team_dock_formation_menu"]
+action = { lua = "BasicQOL.view_forms.appearance" }

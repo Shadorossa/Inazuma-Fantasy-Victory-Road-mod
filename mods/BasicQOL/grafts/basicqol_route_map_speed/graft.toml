@@ -1,0 +1,13 @@
+# BasicQOL: declares the route map cursor speed prompt to the framework footer prompts (hook file).
+name = "basicqol_route_map_speed"
+mod = "BasicQOL"
+order = 330
+module = "lua_bridge"
+requires = []
+conflicts = []
+wraps = []
+description = "BasicQOL: Chronicle route map cursor speed prompt"
+
+[[hooks]]
+stem = "vs_route_town_menu"
+source = "basicqol_rms_board.lua"

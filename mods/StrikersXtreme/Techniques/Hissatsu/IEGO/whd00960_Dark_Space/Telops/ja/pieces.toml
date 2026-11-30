@@ -1,0 +1,35 @@
+type = "VRFW.TelopPieces"
+schema = 1
+# DF/wkd0005_dark_space (scn.bin@0xBF14000): the pane tree and keys of the GO Strikers 2013 telop; frames at `fps`, layout units (y up).
+fps = 60
+length = 100
+canvas = [640.0, 480.0]
+picture = "telop.png"
+
+[[node]]
+name = "RootPane"
+position = [0.0, 0.0]
+size = [640.0, 480.0]
+
+[[node]]
+name = "Master"
+parent = "RootPane"
+position = [0.0, 0.0]
+size = [852.0, 436.0]
+
+[[node]]
+name = "shadow"
+parent = "Master"
+box = [0, 0, 608, 164]
+position = [-20.0, -113.0]
+size = [608.0, 164.0]
+alpha = 0.0
+keys.alpha = [[0.0, 0.0, 0.0]]
+
+[[node]]
+name = "top"
+parent = "Master"
+box = [0, 166, 586, 162]
+position = [-18.0, -109.0]
+size = [586.0, 162.0]
+keys.alpha = [[0.0, 0.0, 0.1111], [9.0, 1.0, 0.1111]]

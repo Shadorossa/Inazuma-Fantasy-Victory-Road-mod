@@ -1,0 +1,32 @@
+type = "VRFW.Menu"
+schema = 2
+
+# The soft dark backing of the shot chain prompt (graft basicqol_match_hud, chain_prompt.lua): one plate under the game's
+# shot chain telop of soccer_zone_menu, opened and closed with it.
+
+# the plate mesh at the size of the backing sprite (image.toml), centred on the object's origin
+[[VRFW.MenuLayout]]
+file = "common/menu/20_cmn/cmn03/basicqol_chain_prompt_back/basicqol_chain_prompt_back.g4pkm"
+from = "common/menu/20_cmn/cmn03/cmn03_01/cmn03_01.g4pkm"
+
+[[VRFW.MenuLayout]]
+file = "common/menu/20_cmn/cmn03/basicqol_chain_prompt_back/basicqol_chain_prompt_back.g4pkm"
+joint = "_cmd_back_base01"
+translate = [-64.0, 24.0, 0.0]
+scale = [128.0, 48.0, 1.0]
+
+# drawn under the telop (draw priority 301)
+[[VRFW.MenuObject]]
+name = "basicqol_chain_prompt_back"
+from = "cmn03_01_cmd_back"
+remove_block = ["MenuCollisionSetting", "MenuAnchorComponent"]
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/20_cmn/cmn03/cmn03_01/cmn03_01.g4pkm" }, values = { 1 = "common/menu/20_cmn/cmn03/basicqol_chain_prompt_back/basicqol_chain_prompt_back.g4pkm" } },
+    { parameter = "m_drawPriority", match = { 1 = 301 }, values = { 1 = 300 } },
+]
+add = [{ block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/20_cmn/cmn03/cmn03_01/cmn03_01.g4tx"] }]
+
+[[VRFW.MenuPatch]]
+menu = "soccer_zone_menu"
+resources = ["#/menu/00_soccer/basicqol_chain_prompt/basicqol_chain_prompt.g4tx"]
+add_layer = { name = "basicqol_chain_prompt_back", object = "basicqol_chain_prompt_back", count = 1, groups = [{ group = "soccer_zone_menu", flags = [0, 0, 0, 0, 1, 0] }] }

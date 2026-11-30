@@ -1,0 +1,10 @@
+type = "VRFW.Menu"
+schema = 2
+
+[[VRFW.MenuObject]]
+name = "basicqol_tp_hint"
+from = "team00_40_change_page_guide"
+
+[[VRFW.MenuPatch]]
+menu = "ability_list_menu"
+add_layer = { name = "basicqol_tp_hint", object = "basicqol_tp_hint", count = 1, align = [0, 0], scale = 1, after = "team00_40_change_page_guide", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "team00_40_change_page_guide" }] }

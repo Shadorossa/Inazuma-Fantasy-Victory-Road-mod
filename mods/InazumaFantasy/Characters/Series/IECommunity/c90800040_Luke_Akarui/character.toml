@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 2
+language = "en"
+
+# Luke Akarui: forward of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the
+# game's character editor and sent as his avatar code. The code is decoded at build time (docs/formats/avatar-code.md);
+# he is a player drawn from that recipe, not an avatar: no avatar save slot is read or written. Stats and moves as the
+# supporter asked.
+[[add]]
+id = "luke_akarui"
+base = "c01000290"  # template: Daniel Hatch (forward of Joseph King's team)
+order = 303
+gender = "male"
+name.ja = "Luke Akarui"
+name.en = "Luke Akarui"
+name.zh_hans = "Luke Akarui"
+name.zh_hant = "Luke Akarui"
+name.es = "Luke Akarui"
+name.fr = "Luke Akarui"
+name.de = "Luke Akarui"
+name.it = "Luke Akarui"
+name.pt = "Luke Akarui"
+short.ja = "Luke"
+short.en = "Luke"
+short.zh_hans = "Luke"
+short.zh_hant = "Luke"
+short.es = "Luke"
+short.fr = "Luke"
+short.de = "Luke"
+short.it = "Luke"
+short.pt = "Luke"
+upper = "LUKE AKARUI"
+description.ja = "恐るべきパワーを持つフォワード。\n病を抱えながらも全力でプレーする。"
+description.en = "A forward with terrifying power.\nHe gives his all despite his illness."
+description.es = "Delantero con una potencia aterradora.\nJuega con todo a pesar de su enfermedad."
+description.fr = "Un attaquant à la puissance terrifiante.\nIl donne tout malgré sa maladie."
+description.de = "Ein Stürmer mit furchterregender Kraft.\nTrotz seiner Krankheit gibt er alles."
+description.it = "Un attaccante dalla potenza terrificante.\nDà tutto nonostante la sua malattia."
+description.pt = "Um avançado com uma potência aterradora.\nDá tudo apesar da sua doença."
+description.zh_hans = "拥有可怕力量的前锋。\n尽管身患疾病，依然全力比赛。"
+description.zh_hant = "擁有可怕力量的前鋒。\n儘管身患疾病，依然全力比賽。"
+
+[add.base_row]
+id = 0xB1BDA7E7  # crc32("c90800040")
+name = "c90800040"
+name_text = 0x7916C6D4  # crc32("c90800040_name")
+short_name_text = 0xE7D216E2  # crc32("c90800040_short")
+upper_name_text = 0x06A559DC  # crc32("c90800040_upper")
+description_text = 0xF3056323  # crc32("c90800040_description")
+model = 0xBF6FF499
+  # album only: not on any team, so the template's belong teams are cleared
+team_1 = 0
+team_2 = 0
+team_3 = 0x5AA01EAF  # crc32("evt_belong_team_community"): the bank's Community tab
+
+# His look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
+# code, a head model with the face texture baked from the code and the hair as extra meshes
+# (Characters/Series/IECommunity/c90800040_Luke_Akarui/Model, Models/h90800040N, Characters/Series/IECommunity/c90800040_Luke_Akarui/c90800040_Luke_Akarui.looks.toml; scratch avatar baker, docs/guides/community-character.md).
+[add.new_model]
+id = 0xBF6FF499  # crc32("c90800040_model")
+from = "c01000290"
+avatar_code = "Dx=c 95!= w6*4 4!>b jkpD cqD? c9Jg QLsE R6wq tnwk XU#Q 5=pp WGte uq6C pexD wqpD wqD+ ic9e rpC$ X"
+[add.new_model.cells]
+body = 0x00095CCB  # body_male (skeleton c000101): the retail twin of the code's body type edit_body_male, as the game's own editor-made characters (the edit_ rigs belong to the avatar editor's composite)
+head_mesh_path = "_face/20_EDIT/c90800040/c90800040.g4md"  # face51_nose01
+head_texture_path = "_face/20_EDIT/c90800040/c90800040.g4tx"
+skin_color = 0xFBDED3FF  # the code's skin colour (3, 10, 63)
+exmesh_1 = 0x45E3DE3C  # crc32("h908000401"): hairF011
+exmesh_2 = 0xDCEA8F86  # crc32("h908000402"): hairB022
+exmesh_3 = 0  # two hair models
+facial_motion = 0  # the baked head has no face joints (as the game's editor-made characters' rows)
+
+[[add.cards]]
+id = 0x31212001  # crc32("c90800040_card")
+from = 0xFB089144  # template: Daniel Hatch's card
+order = 303
+position = "fw"
+element = "forest"
+stats = { kick = 265, control = 243, technique = 211, pressure = 160, physical = 145, intelligence = 175, agility = 140 }
+moves = [
+    { move = "whs00430", level = 1 },                     # Tornado oscuro / Dark Tornado
+    { move = "who00930", level = 20 },                    # Ritmo agresivo / Heart Beat
+    { move = "whs02480", level = 38 },                    # Chilena fulminante / Bicycle Slash
+    { move = "whs02180", level = 60 },                    # Gran explosión / Great Blaster
+  ]

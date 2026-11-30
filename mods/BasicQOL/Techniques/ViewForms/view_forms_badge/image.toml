@@ -1,0 +1,167 @@
+type = "VRFW.Image"
+schema = 1
+
+[[VRFW.ImageTexture]]
+atlas = "#/menu/102_team/basicqol_view_forms/basicqol_view_forms.g4tx"
+id = "basicqol_view_forms"
+size = [204, 136]
+
+# ---- the tiles (64 x 64 each, 3 per row) -----------------------------------------------------------------------------
+[[VRFW.ImageSprite]]
+atlas = "#/menu/102_team/basicqol_view_forms/basicqol_view_forms.g4tx"
+id = "basicqol_vf_tile_normal"
+texture = "basicqol_view_forms"
+x = 0
+y = 0
+size = [64, 64]
+recipe = "tile_normal"
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/102_team/basicqol_view_forms/basicqol_view_forms.g4tx"
+id = "basicqol_vf_tile_miximax"
+texture = "basicqol_view_forms"
+x = 68
+y = 0
+size = [64, 64]
+recipe = "tile_miximax"
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/102_team/basicqol_view_forms/basicqol_view_forms.g4tx"
+id = "basicqol_vf_tile_armour"
+texture = "basicqol_view_forms"
+x = 136
+y = 0
+size = [64, 64]
+recipe = "tile_armour"
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/102_team/basicqol_view_forms/basicqol_view_forms.g4tx"
+id = "basicqol_vf_tile_armour_miximax"
+texture = "basicqol_view_forms"
+x = 0
+y = 68
+size = [64, 64]
+recipe = "tile_armour_miximax"
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/102_team/basicqol_view_forms/basicqol_view_forms.g4tx"
+id = "basicqol_vf_tile_mode"
+texture = "basicqol_view_forms"
+x = 68
+y = 68
+size = [64, 64]
+recipe = "tile_mode"
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/102_team/basicqol_view_forms/basicqol_view_forms.g4tx"
+id = "basicqol_vf_tile_key"
+texture = "basicqol_view_forms"
+x = 136
+y = 68
+size = [64, 64]
+recipe = "tile_key"
+
+[[VRFW.ImageRecipe]]
+id = "dark_plate"
+canvas = [64, 64]
+ops = [
+    { op = "opaque" },
+    { op = "fill", rgb = [22, 22, 26] },
+    { op = "round_corners", radius = 6 },
+]
+
+# the key's tile: the same square, light (the key glyphs, pad and keyboard, are dark keycaps)
+[[VRFW.ImageRecipe]]
+id = "tile_key"
+canvas = [64, 64]
+ops = [
+    { op = "opaque" },
+    { op = "fill", rgb = [236, 236, 240] },
+    { op = "round_corners", radius = 6 },
+]
+
+# a tab glyph of the skill list (white rounded tile, the figure cut out): its 80 x 80 tile, fitted to 48 x 48
+[[VRFW.ImageRecipe]]
+id = "glyph_miximax"
+game = "#/menu/200_icon/16_icon_list_tab/icon_list_tab.g4tx"
+sprite = "icon_list_tab_sp_area07"
+ops = [
+    { op = "crop", box = [32, 8, 112, 88] },
+    { op = "fit", box = [48, 48] },
+]
+
+[[VRFW.ImageRecipe]]
+id = "glyph_armour"
+game = "#/menu/200_icon/16_icon_list_tab/icon_list_tab.g4tx"
+sprite = "icon_list_tab_sp_area06"
+ops = [
+    { op = "crop", box = [32, 8, 112, 88] },
+    { op = "fit", box = [48, 48] },
+]
+
+[[VRFW.ImageRecipe]]
+id = "glyph_mode"
+game = "#/menu/200_icon/16_icon_list_tab/icon_list_tab.g4tx"
+sprite = "icon_list_tab_sp_area11"
+ops = [
+    { op = "crop", box = [32, 8, 112, 88] },
+    { op = "fit", box = [48, 48] },
+]
+
+# the player bust (white silhouette): its drawn box, fitted to 40 x 40
+[[VRFW.ImageRecipe]]
+id = "glyph_player"
+game = "#/menu/200_icon/16_icon_list_tab/icon_list_tab.g4tx"
+sprite = "icon_list_tab_datafile05"
+ops = [
+    { op = "alpha_crop" },
+    { op = "fit", box = [40, 40] },
+]
+
+[[VRFW.ImageRecipe]]
+id = "tile_normal"
+from = "dark_plate"
+ops = [{ op = "paste", image = "glyph_player", centre = [32, 32] }]
+
+[[VRFW.ImageRecipe]]
+id = "tile_miximax"
+from = "dark_plate"
+ops = [{ op = "paste", image = "glyph_miximax", centre = [32, 32] }]
+
+[[VRFW.ImageRecipe]]
+id = "tile_armour"
+from = "dark_plate"
+ops = [{ op = "paste", image = "glyph_armour", centre = [32, 32] }]
+
+[[VRFW.ImageRecipe]]
+id = "tile_mode"
+from = "dark_plate"
+ops = [{ op = "paste", image = "glyph_mode", centre = [32, 32] }]
+
+[[VRFW.ImageRecipe]]
+id = "glyph_armour_small"
+from = "glyph_armour"
+ops = [{ op = "fit", box = [42, 42] }]
+
+[[VRFW.ImageRecipe]]
+id = "glyph_miximax_mark"
+from = "glyph_miximax"
+ops = [{ op = "fit", box = [24, 24] }]
+
+[[VRFW.ImageRecipe]]
+id = "mark_rim"
+canvas = [28, 28]
+ops = [
+    { op = "opaque" },
+    { op = "fill", rgb = [22, 22, 26] },
+    { op = "round_corners", radius = 4 },
+]
+
+[[VRFW.ImageRecipe]]
+id = "tile_armour_miximax"
+from = "dark_plate"
+ops = [
+    { op = "paste", image = "glyph_armour_small", centre = [27, 27] },
+    { op = "paste", image = "mark_rim", centre = [46, 46] },
+    { op = "paste", image = "glyph_miximax_mark", centre = [46, 46] },
+]

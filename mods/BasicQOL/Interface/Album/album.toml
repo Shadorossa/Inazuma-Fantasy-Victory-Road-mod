@@ -1,0 +1,45 @@
+type = "VRFW.Game.Code"
+# Player album commands (screen basicqol_album_menu; logic scripts\album.lua).
+schema = 2
+
+# (max) -> { teams, building, reread }: at most max teams not asked about yet whose roster still holds a locked row
+# (lib/album_unlocks); building while the team index is made; reread once when the opening came before it; or false
+[[VRFW.Command]]
+name = "CMND_BASICQOL_ALBUM_TEAMS"
+handler = "BasicQOL.Album.Teams"
+
+# (wins "team:chronicle:story,..." of teams ALBUM_TEAMS gave) -> the teams and players added to the save's unlocks
+[[VRFW.Command]]
+name = "CMND_BASICQOL_ALBUM_WINS"
+handler = "BasicQOL.Album.Wins"
+
+# (lang, name groups text, other-names label, specials label, other-teams label) -> { total, owned, groups,
+# lock_text, teams_per_frame } or false; the club's players are added to the save's unlocks first
+[[VRFW.Command]]
+name = "CMND_BASICQOL_ALBUM_OPEN"
+handler = "BasicQOL.Album.Open"
+
+# (kind 1 name / 2 game, group, page, rows per page) -> { page, pages, total, owned, rows }
+[[VRFW.Command]]
+name = "CMND_BASICQOL_ALBUM_PAGE"
+handler = "BasicQOL.Album.Page"
+
+# (text) -> count of players whose name holds it; then read with ALBUM_PAGE kind 4
+[[VRFW.Command]]
+name = "CMND_BASICQOL_ALBUM_SEARCH"
+handler = "BasicQOL.Album.Search"
+
+# () -> { total, sagas } of the filter window, or false
+[[VRFW.Command]]
+name = "CMND_BASICQOL_ALBUM_FILTER_INFO"
+handler = "BasicQOL.Album.FilterInfo"
+
+# (selection) -> the album's players that pass it
+[[VRFW.Command]]
+name = "CMND_BASICQOL_ALBUM_FILTER_COUNT"
+handler = "BasicQOL.Album.FilterCount"
+
+# (selection; empty lifts the filter) -> { groups } of the lists under it
+[[VRFW.Command]]
+name = "CMND_BASICQOL_ALBUM_FILTER_SET"
+handler = "BasicQOL.Album.FilterSet"

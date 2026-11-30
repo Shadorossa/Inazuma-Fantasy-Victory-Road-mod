@@ -1,0 +1,34 @@
+# BasicQOL team parameter guide: the «team bonus» entry is drawn like the other footer prompts: no pill, no build
+# icon, no colour tags (docs/mods/basicqol.md, B6).
+name = "basicqol_team_param_guide"
+mod = "BasicQOL"
+order = 344
+module = "lua_bridge"
+requires = []
+conflicts = []
+wraps = ["OnSetupLayer", "OnOpenLayer"]
+description = "BasicQOL: the team bonus entry drawn like the other footer prompts"
+
+[[files]]
+stem = "team_dock_formation_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "basicqol_team_param_guide.lua"
+  marker = "basicqol team_param_guide"
+
+[[files]]
+stem = "soccer_team_dock_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "basicqol_team_param_guide.lua"
+  marker = "basicqol team_param_guide"
+
+[[files]]
+stem = "soccer_formation_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "basicqol_team_param_guide.lua"
+  marker = "basicqol team_param_guide"

@@ -1,0 +1,26 @@
+# BasicQOL move type pill (docs/mods/basicqol.md «Move type pill»): the single-move detail card (team02_02, drawn by
+# personal_plate_inc's SetupPersonalPlateSkillDetailInfo / SetupPersonalPlateSkillEnptyDetailInfo) no longer shows the
+# technique type pill under the name band (the «Tiro» / «Regate» / «Bloqueo» / «Portero» plate `_area_base01` and its
+# word `_text_area01`). Every hissatsu detail window goes through those two functions (Habilidades and the blue-bg
+# list, player page, mode change plate, formation, match pause parameters, Training Shop, skill board, item use box,
+# received items), so one wrap covers them all and only the menus that include personal_plate_inc carry it.
+# TENSIÓN, the property tag, the element icon and the banner stay. Always on. Wrappers only (retail first, its results
+# returned); no engine call at load. The wraps go through VRFW.host.wrap (library/vrfw_early_wrap.lua queues them when
+# the include runs before the menu library).
+name = "basicqol_move_type_pill"
+mod = "BasicQOL"
+order = 347
+module = ""
+requires = []
+conflicts = []
+wraps = ["SetupPersonalPlateSkillDetailInfo", "SetupPersonalPlateSkillEnptyDetailInfo"]
+description = "BasicQOL: no technique type pill on the special move detail cards"
+
+[[files]]
+stem = "personal_plate_inc"
+
+  [[files.ops]]
+  type = "bytecode_child"
+  source = "basicqol_move_type_pill.lua"
+  include = { "@EARLY_WRAP@" = "../library/vrfw_early_wrap.lua" }
+  marker = "move_type_pill personal_plate"

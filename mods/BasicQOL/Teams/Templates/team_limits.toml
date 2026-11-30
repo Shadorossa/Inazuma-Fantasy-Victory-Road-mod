@@ -1,0 +1,63 @@
+type = "VRFW.Game.Code"
+# Team limits: no cap on Hero (rarity 5-7) and Diamond (rarity 8) cards in a team; each edit skips one retail check.
+schema = 2
+
+# ------------------------------------------------------------------------------------------------ Hero (rarity 5-7)
+
+[[VRFW.Patch]]
+name = "BasicQOL.TeamLimits.HeroCount"
+edit = "Squad.CountHeroCards.Skip"
+
+[[VRFW.Patch]]
+name = "BasicQOL.TeamLimits.HeroTeamTest"
+edit = "Squad.HeroCardsInTeamTest.Skip"
+
+[[VRFW.Patch]]
+name = "BasicQOL.TeamLimits.HeroValidate"
+edit = "Squad.HeroCardsValidate.Skip"
+
+[[VRFW.Patch]]
+name = "BasicQOL.TeamLimits.HeroMatchTest"
+edit = "Squad.HeroCardsInMatchTest.Skip"
+
+[[VRFW.Patch]]
+name = "BasicQOL.TeamLimits.HeroMatchValidate"
+edit = "Squad.HeroCardsInMatchValidate.Skip"
+
+[[VRFW.Patch]]
+name = "BasicQOL.TeamLimits.HeroSwap"
+edit = "Squad.HeroCardsInSwap.Skip"
+
+# ------------------------------------------------------------------------------------------------ Diamond (rarity 8)
+
+[[VRFW.Patch]]
+name = "BasicQOL.TeamLimits.DiamondCount"
+edit = "Squad.CountDiamondCards.Skip"
+
+[[VRFW.Patch]]
+name = "BasicQOL.TeamLimits.DiamondStaffCount"
+edit = "Squad.CountDiamondStaff.Skip"
+
+[[VRFW.Patch]]
+name = "BasicQOL.TeamLimits.DiamondStaffCount2"
+edit = "Squad.CountDiamondStaffInSwap.Skip"
+
+[[VRFW.Patch]]
+name = "BasicQOL.TeamLimits.DiamondTeamTest"
+edit = "Squad.DiamondCardsInTeamTest.Skip"
+
+[[VRFW.Patch]]
+name = "BasicQOL.TeamLimits.DiamondValidate"
+edit = "Squad.DiamondCardsValidate.Skip"
+
+[[VRFW.Patch]]
+name = "BasicQOL.TeamLimits.DiamondMatchTest"
+edit = "Squad.DiamondCardsInMatchTest.Skip"
+
+[[VRFW.Patch]]
+name = "BasicQOL.TeamLimits.DiamondMatchValidate"
+edit = "Squad.DiamondCardsInMatchValidate.Skip"
+
+[[VRFW.Patch]]
+name = "BasicQOL.TeamLimits.DiamondSwap"
+edit = "Squad.DiamondCardsInSwap.Skip"

@@ -1,0 +1,16 @@
+type = "VRFW.Script"
+# BasicQOL's scripts of the technique preview (docs/mods/basicqol.md).
+schema = 1
+
+[settings]
+allow = []
+# The budget and memory of every script below that names none.
+budget = 2000000
+memory_kb = 32768
+
+# Technique preview: reads skill, chara_base and chara_model / chara_body at load; a query reads the active squad.
+[[add]]
+file = "tech_preview.lua"
+budget = 2000000
+memory_kb = 65536
+allow = []

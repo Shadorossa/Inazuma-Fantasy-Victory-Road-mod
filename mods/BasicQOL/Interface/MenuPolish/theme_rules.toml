@@ -1,0 +1,29 @@
+type = "VRFW.Menu.ThemeRule"
+schema = 1
+theme = "dark"
+# The plates and icons of the four Chronicle boxes (atlas Interface/CharaList/better_ui_chr_box) follow the theme.
+include = ["dx11/menu/100_mainmenu/mainmenu90/better_ui_chr_box"]
+
+# The idle box plate takes the card colour, and the focused and chosen plates take the accent.
+[[VRFW.Menu.ThemeRuleSprite]]
+match = "bui_comp_box_tex_off"
+class = "surface"
+file = "better_ui_chr_box/"
+[[VRFW.Menu.ThemeRuleSprite]]
+match = "bui_comp_box_tex_on"
+class = "accent"
+file = "better_ui_chr_box/"
+[[VRFW.Menu.ThemeRuleSprite]]
+match = "bui_comp_box_tex_ok"
+class = "accent"
+file = "better_ui_chr_box/"
+# The cyan focus frame keeps its colour.
+[[VRFW.Menu.ThemeRuleSprite]]
+match = "bui_comp_box_tex_ol"
+class = "keep"
+file = "better_ui_chr_box/"
+# The dark grey ink of the box icons becomes the text colour of the theme, and the white stays.
+[[VRFW.Menu.ThemeRuleSprite]]
+match = "*"
+class = "ink"
+file = "better_ui_chr_box/"

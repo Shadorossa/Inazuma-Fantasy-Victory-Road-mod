@@ -1,0 +1,92 @@
+type = "VRFW.TelopPieces"
+schema = 1
+# SH/100450_tsunami_boost (scn_sh.bin@0xB880000): the pane tree and keys of the GO Strikers 2013 telop; frames at `fps`, layout units (y up).
+fps = 60
+length = 100
+canvas = [640.0, 480.0]
+picture = "telop.png"
+
+[[node]]
+name = "RootPane"
+position = [0.0, 0.0]
+size = [640.0, 480.0]
+
+[[node]]
+name = "Master"
+parent = "RootPane"
+position = [0.0, 0.0]
+size = [852.0, 436.0]
+inherit_alpha = true
+
+[[node]]
+name = "bg_all"
+parent = "Master"
+box = [0, 0, 498, 232]
+position = [-245.0, 77.0]
+size = [498.0, 232.0]
+origin = 0
+alpha = 0.749
+keys.alpha = [[23.0, 0.0, 0.0], [24.0, 0.0, 0.0], [24.0, 0.749, 0.0]]
+
+[[node]]
+name = "001_tsu"
+parent = "Master"
+box = [0, 376, 142, 96]
+position = [-253.0, 76.0]
+size = [142.0, 96.0]
+origin = 0
+keys.alpha = [[0.0, 0.0, 0.0], [1.0, 0.0, 0.0], [1.0, 1.0, 0.0]]
+
+[[node]]
+name = "002_na"
+parent = "Master"
+box = [144, 376, 112, 90]
+position = [-163.0, 27.0]
+size = [112.0, 90.0]
+origin = 0
+keys.alpha = [[4.0, 0.0, 0.0], [5.0, 0.0, 0.0], [5.0, 1.0, 0.0]]
+
+[[node]]
+name = "003_mi"
+parent = "Master"
+box = [202, 234, 80, 130]
+position = [-92.0, -12.0]
+size = [80.0, 130.0]
+origin = 0
+keys.alpha = [[7.0, 0.0, 0.0], [8.0, 0.0, 0.0], [8.0, 1.0, 0.0]]
+
+[[node]]
+name = "004_bo"
+parent = "Master"
+box = [284, 234, 100, 114]
+position = [-16.0, -21.0]
+size = [100.0, 114.0]
+origin = 0
+keys.alpha = [[11.0, 0.0, 0.0], [12.0, 0.0, 0.0], [12.0, 1.0, 0.0]]
+
+[[node]]
+name = "005_o"
+parent = "Master"
+box = [258, 376, 64, 52]
+position = [49.0, -64.0]
+size = [64.0, 52.0]
+origin = 0
+keys.alpha = [[15.0, 0.0, 0.0], [16.0, 0.0, 0.0], [16.0, 1.0, 0.0]]
+
+[[node]]
+name = "006_s"
+parent = "Master"
+box = [82, 234, 118, 134]
+position = [91.0, 18.0]
+size = [118.0, 134.0]
+origin = 0
+keys.alpha = [[19.0, 0.0, 0.0], [20.0, 0.0, 0.0], [20.0, 1.0, 0.0]]
+
+[[node]]
+name = "007_t"
+parent = "Master"
+box = [0, 234, 80, 140]
+position = [158.0, 86.0]
+size = [80.0, 140.0]
+origin = 0
+keys.alpha = [[23.0, 0.0, 0.0], [24.0, 0.0, 0.0], [24.0, 1.0, 0.0]]

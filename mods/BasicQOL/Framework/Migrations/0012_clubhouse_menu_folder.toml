@@ -1,0 +1,11 @@
+type = "VRFW.Framework.Migration"
+# The installer removes the folder of the former clubroom main menu mod (now the BasicQOL part Clubhouse), backed up first.
+schema = 1
+number = 12
+id = "BasicQOL.clubhouse_menu_folder"
+description = "The former clubroom main menu mod folder is removed from the game, with a backup"
+phase = "installer"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_folder"
+path = "{game}/mods/BetterMenu"

@@ -1,0 +1,15 @@
+type = "VRFW.Match.FieldMode"
+if_option = "menu_scene"
+if_option_value = 2
+# Entered by the locker room scene while its map is loaded under the main menu, left at the game reset that ends the scene.
+schema = 1
+
+# The Kizuna field setup (play mode 3) puts the save's avatar on the map as the walker; nothing autosaves the locker room
+# as the current place and no field menu opens.
+[[add]]
+id = "locker_room"
+play_mode = 3
+walker = "avatar"
+block_autosave = true
+[add.menus]
+default = "none"

@@ -1,0 +1,55 @@
+type = "VRFW.Menu"
+schema = 2
+
+[[VRFW.MenuLayout]]
+file = "common/menu/20_cmn/cmn03/basicqol_power_counter_label/basicqol_power_counter_label.g4pkm"
+from = "common/menu/20_cmn/cmn03/cmn03_01/cmn03_01.g4pkm"
+
+# the plate mesh at the size of the «critical» tag sprite (the tag layer shows it)
+[[VRFW.MenuLayout]]
+file = "common/menu/20_cmn/cmn03/basicqol_power_counter_label/basicqol_power_counter_label.g4pkm"
+joint = "_cmd_back_base01"
+scale = [180.0, 96.0, 1.0]
+
+[[VRFW.MenuObject]]
+name = "basicqol_power_counter_label"
+from = "cmn03_01_cmd_back"
+remove_block = ["MenuCollisionSetting", "MenuAnchorComponent"]
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/20_cmn/cmn03/cmn03_01/cmn03_01.g4pkm" }, values = { 1 = "common/menu/20_cmn/cmn03/basicqol_power_counter_label/basicqol_power_counter_label.g4pkm" } },
+    { parameter = "m_drawPriority", match = { 1 = 301 }, values = { 1 = 312 } },
+]
+add = [{ block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/20_cmn/cmn03/cmn03_01/cmn03_01.g4tx"] }]
+
+[[VRFW.MenuScreen]]
+name = "basicqol_power_counter_menu"
+like = "soccer_shoot_catch_info_menu"
+base = "soccer_shoot_catch_info_menu"
+script = "basicqol_power_counter_menu.lua"
+
+[VRFW.MenuScreen.rows]
+layer = [
+    { layer = "soccer10_25_at_kp_power_info_telop_self" },
+    { layer = "soccer10_25_at_kp_power_info_telop_enemy" },
+    { layer = "basicqol_power_counter_crit", object = "basicqol_power_counter_label", count = 2 },
+]
+group_base = [
+    { layer = "soccer10_25_at_kp_power_info_telop_self", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "soccer10_25_at_kp_power_info_telop_enemy", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "basicqol_power_counter_crit", flags = [0, 0, 0, 0, 1, 0] },
+]
+group = [
+    { group = "basicqol_power_counter_menu", flags = [1], slice = [0, 3] },
+]
+
+# the TOTAL DF picture and the «critical» tag (content/images/menu/00_soccer/power_counter.toml)
+[[VRFW.MenuPatch]]
+menu = "basicqol_power_counter_menu"
+resources = ["#/menu/00_soccer/basicqol_power_counter/basicqol_power_counter.g4tx",
+    "#/menu/00_soccer/basicqol_power_counter/<LG>/basicqol_power_counter_crit.g4tx"]
+
+# the shot readout's «critical» tags (graft basicqol_shot_readout)
+[[VRFW.MenuPatch]]
+menu = "soccer_shoot_catch_info_menu"
+resources = ["#/menu/00_soccer/basicqol_power_counter/<LG>/basicqol_power_counter_crit.g4tx"]
+add_layer = { name = "basicqol_power_counter_crit", object = "basicqol_power_counter_label", count = 2, groups = [{ group = "soccer_shoot_catch_info_menu", flags = [0, 0, 0, 0, 1, 0] }] }

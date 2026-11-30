@@ -1,0 +1,36 @@
+# The area activation banner data of the BasicQOL match HUD (hud_area_title.lua sends where the «ZONA DE ÁREA» title
+# ends, hud_zone.lua puts the banner under it): layer and joint names and the layout facts of the game's layout files
+# they rely on, written into the Lua by graft.toml (op key `tables`; `{ crc = "<name>" }` is the CRC-32 of the name,
+# docs/internal/graft-compiler.md). Menu space is y up; a quad's joint is the quad's top-left corner (its layout
+# translation), the quad hangs right and down from it. The player's tunables: options.toml [config.hud_layout] zone_exec_*.
+
+# ---- the anchor the area title menu (soccer_area_title_menu) hands over: the bottom of the title and its time line,
+# while the zone title shows
+[anchor]
+# soccer00_14.g4pkm: the title quad _mode_title01 (456 x 76) hangs from its joint at (-31, -129) of _pos_title; the two
+# joints' measured distance over that offset is the layer's drawn scale. The time line is the quad _speed01 (same
+# parent), drawn by hud_area_title.lua.
+origin = { crc = "_pos_title" }
+title = { crc = "_mode_title01" }
+line = { crc = "_speed01" }
+title_dy = -129
+title_h = 76
+event = "BasicQOL.ZoneTitleAnchor"                            # the menu event that carries it (VRFW.menu_event)
+# The menu that takes the event.
+zone_menu = { crc = "soccer_zone_menu" }
+
+# ---- the area activation banner of the zone menu (BasicQOL's soccer08_18.g4pkm, Match/Presentation/HudLayout)
+[banner]
+layer = { crc = "soccer08_18_zone_exec_chara" }
+# Under _pos_chr01 (x 0 of the layer's left anchor, the screen's left edge): the band _status_base01 (364 x 60) at
+# (-28, 26), its sprite status_base_sub01 / _sub02 opaque from row 2 (the banner's drawn top); the face quad
+# _icon_chr_dmy01 (204 x 204) at (-24, 122), the face drawn inside its mask (icon_chr_msk_sub01, opaque from column
+# 12 and rows 98 to 145, so the quad's top is far above the band). The band left of the face is the dark lead. The face
+# joint's measured height over _pos_chr01 over 122 is the layer's drawn scale.
+origin = { crc = "_pos_chr01" }
+band = { crc = "_status_base01" }
+face = { crc = "_icon_chr_dmy01" }
+face_dy = 122
+band_top_inset = 2
+face_x = -24
+face_w = 204

@@ -1,0 +1,360 @@
+type = "VRFW.Passive"
+if_mod = "VictoryRoadDeluxe"
+read_order = "4VictoryRoadDeluxe"
+schema = 1
+
+# Jibanyan: Paws of Fury — each duel he wins, his shot technique power +3 % (max 4, back to 0 each half)
+[[add]]
+id = "c90620000_paws_of_fury"
+blocks = ["jibanyan_when_duel_won_by_self", "jibanyan_stack_max4_per_half", "jibanyan_techniquepower_self_shoot_3", "jibanyan_card_c90620000"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+# Komasan: Shrine Guardian — in his own half, his block and dribble technique power +6 %
+[[add]]
+id = "c90640000_shrine_guardian"
+blocks = ["komasan_zone_own_half", "komasan_techniquepower_self_block_dribble_6", "komasan_card_c90640000"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+# Komajiro: Lightning Brother — in the rival half, his block and dribble technique power +6 %
+[[add]]
+id = "c90690000_lightning_brother"
+blocks = ["komajiro_zone_rival_half", "komajiro_techniquepower_self_block_dribble_6", "komajiro_card_c90690000"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+# Yami Enma: Power of Darkness — while his team is trailing, his shot technique power +8 % and his Kick +4 %
+[[add]]
+id = "c90650000_power_of_darkness"
+blocks = ["yami_enma_score_trailing", "yami_enma_techniquepower_self_shoot_8", "yami_enma_stat_self_kick_4", "yami_enma_card_c90650000"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+# Yasha Enma: Yasha's Wrath — in the last third of each half, the power of his fire techniques +8 %
+[[add]]
+id = "c90660000_yasha_s_wrath"
+blocks = ["yasha_enma_clock_last_third", "yasha_enma_move_element_fire", "yasha_enma_techniquepower_self_8", "yasha_enma_card_c90660000"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+# Lord Enma: King of the Yo-kai — in the 2nd half, Kick and Control +3 % for the Yo-kai of his team, him included
+[[add]]
+id = "c90670000_king_of_the_yo_kai"
+blocks = ["enma_half_2", "enma_stat_team_kick_control_3_yokai", "enma_card_c90670000"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+# Enma Awoken: The King Awakens — each goal of his team, all his technique power +4 % (max 3)
+[[add]]
+id = "c90680000_the_king_awakens"
+blocks = ["enma_awoken_when_goal_by_team", "enma_awoken_stack_max3", "enma_awoken_techniquepower_self_4", "enma_awoken_card_c90680000"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+# Tezcat Mixi Max Arion: Two Souls, One Wind — holding the ball in the rival half, his shot and dribble technique power +6 %
+[[add]]
+id = "c90370081_two_souls_one_wind"
+blocks = ["tezcat_arion_holds_ball", "tezcat_arion_zone_rival_half", "tezcat_arion_techniquepower_self_shoot_dribble_6", "tezcat_mixi_max_arion_card_c90370081"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+# Ranto Kirigakure: Hidden in the Mist — holding the ball in the rival half, his dribble technique power +8 %
+[[add]]
+id = "c90700000_hidden_in_the_mist"
+blocks = ["ranto_holds_ball", "ranto_zone_rival_half", "ranto_techniquepower_self_dribble_8", "ranto_card_c90700000"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+# Ryusuke Kyubi: Fox Fire — in the 2nd half, the power of his fire techniques +6 %
+[[add]]
+id = "c90720000_fox_fire"
+blocks = ["ryusuke_half_2", "ryusuke_move_element_fire", "ryusuke_techniquepower_self_6", "ryusuke_card_c90720000"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+# Fubuki Himekawa: Blizzard — each goal of her team, her shot technique power +3 % (max 3)
+[[add]]
+id = "c90710000_blizzard"
+blocks = ["fubuki_when_goal_by_team", "fubuki_stack_max3", "fubuki_techniquepower_self_shoot_3", "fubuki_card_c90710000"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+# Meunandes: King of Kings — per game-team captain of his team on the pitch, his save technique power +5 % (max 3)
+[[add]]
+id = "c90800010_king_of_kings"
+blocks = ["meunandes_count_captains", "meunandes_techniquepower_self_catch_punch_5", "meunandes_card_c90800010"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+# Gray: Shadow Barrier — power of her Shadow Shield and Void Fire +10 % (like Alix La Fontaine's Grace on Ice)
+[[add]]
+id = "c90800020_shadow_barrier"
+blocks = ["gray_move_whk01600_whk93045", "gray_techniquepower_self_10", "gray_card_c90800020"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+# White: WonderLand — tension cost -4 % for his whole team (like Byron Love's Serene Will)
+[[add]]
+id = "c90800030_wonderland"
+blocks = ["white_tensioncost_team_minus4", "white_card_c90800030"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+# Luke Akarui: Second Wind — in the 2nd half, his shot technique power +10 %
+[[add]]
+id = "c90800040_second_wind"
+blocks = ["luke_akarui_half_2", "luke_akarui_techniquepower_self_shoot_10", "luke_akarui_card_c90800040"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+# Mr_Lupo: The Power of Lupippa — power of his Wolf Legend, Silver Wolf Legend and The Monsters +30 % (built like Gray's
+# Shadow Barrier)
+[[add]]
+id = "c90800050_the_power_of_lupippa"
+blocks = ["mr_lupo_move_whs00600_whs10170_whs02310", "mr_lupo_techniquepower_self_30", "mr_lupo_card_c90800050"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+# Vinny Dicta: Royal Tempo — with another Royal Academy player of his team on the pitch, his recast time -20 %
+[[add]]
+id = "c90800060_royal_tempo"
+blocks = ["vinny_dicta_present_royal_academy_team", "vinny_dicta_recasttime_self_minus20", "vinny_dicta_card_c90800060"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+# Finn: Shining Saves — each save of his team's goalkeeper, his team's tension +20
+[[add]]
+id = "c90800070_shining_saves"
+blocks = ["finn_when_keeper_save_by_team", "finn_tension_20", "finn_card_c90800070"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+# Dranty: Dragon's Wrath — power of his Bahamut Crash and Dragon Slayer +20 % (built like Mr_Lupo's The Power of Lupippa)
+[[add]]
+id = "c90800080_dragons_wrath"
+blocks = ["dranty_move_whs10120_whs01030", "dranty_techniquepower_self_20", "dranty_card_c90800080"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+# Parker French: Hunter's Howl — each goal he scores, his team's tension +15 (built like Finn's Shining Saves)
+[[add]]
+id = "c90800090_hunters_howl"
+blocks = ["parker_french_when_goal_by_self", "parker_french_tension_15", "parker_french_card_c90800090"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+# Arna: Titan's Wall — each duel he wins, his team's tension +10 (built like Finn's Shining Saves)
+[[add]]
+id = "c90800100_titans_wall"
+blocks = ["arna_when_duel_won_by_self", "arna_tension_10", "arna_card_c90800100"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+# Mary Time: Fish Out of Water — Agility +10 % in his own penalty box, Kick +10 % outside it
+[[add]]
+id = "c90800110_fish_out_of_water"
+blocks = ["mary_time_stat_agility_10_in_own_box", "mary_time_stat_kick_10_out_of_own_box", "mary_time_card_c90800110"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+# Syanna Storm: Sunlight Angel — power of her White Rose +10 % (built like Gray's Shadow Barrier)
+[[add]]
+id = "c90800120_sunlight_angel"
+blocks = ["syanna_storm_move_whs90009", "syanna_storm_techniquepower_self_10", "syanna_storm_card_c90800120"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+# k.: Samford's Rising Star — with David Samford in her team on the pitch, the power of her Emperor Penguin moves +30 %
+[[add]]
+id = "c90800130_samfords_rising_star"
+blocks = ["k_present_david_samford_team", "k_family_penguin", "k_techniquepower_self_30", "k_card_c90800130"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+# Freya Mane: Moon Lover — power of her Lunar Eclipse and Crescent Cross +10 % (built like Gray's Shadow Barrier)
+[[add]]
+id = "c90800140_moon_lover"
+blocks = ["freya_mane_move_whk01460_whk01110", "freya_mane_techniquepower_self_10", "freya_mane_card_c90800140"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+# Nineb: ShapeShifter — while he is in a miximax form, move speed +10 % for his whole team, him included
+[[add]]
+id = "c90800150_shapeshifter"
+blocks = ["nineb_aura_miximax_self", "nineb_movespeed_team_10", "nineb_card_c90800150"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+# Scarlet Love: In Her Brother's Shadow — with any Byron Love on the pitch (either team), the power of her techniques +20 %
+[[add]]
+id = "c90810000_in_her_brothers_shadow"
+blocks = ["scarlet_love_present_byron_love_any", "scarlet_love_techniquepower_self_20", "scarlet_love_card_c90810000"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+# Suzaku: Vermilion Rebirth — once a match, when the rival scores, Kick and Agility +8 % for 60 s for the fire players
+# of his team, him included
+[[add]]
+id = "c90730000_vermilion_rebirth"
+blocks = ["suzaku_when_goal_by_opponent", "suzaku_once_a_match", "suzaku_stack_max1_60s", "suzaku_stat_team_kick_agility_8_fire", "suzaku_card_c90730000"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+# Komashura: Legendary Guardian — with Komasan or Komajiro of his team on the pitch, his block and dribble technique
+# power +6 %
+[[add]]
+id = "c90740000_legendary_guardian"
+blocks = ["komashura_brothers_present", "komashura_techniquepower_self_block_dribble_6", "komashura_card_c90740000"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+[[VRFW.Character]]
+character = "c90620000"
+passive = "c90620000_paws_of_fury"
+
+[[VRFW.Character]]
+character = "c90640000"
+passive = "c90640000_shrine_guardian"
+
+[[VRFW.Character]]
+character = "InazumaFantasy.komajiro"
+passive = "c90690000_lightning_brother"
+
+[[VRFW.Character]]
+character = "InazumaFantasy.komashura"
+passive = "c90740000_legendary_guardian"
+
+[[VRFW.Character]]
+character = "c90650000"
+passive = "c90650000_power_of_darkness"
+
+[[VRFW.Character]]
+character = "c90660000"
+passive = "c90660000_yasha_s_wrath"
+
+[[VRFW.Character]]
+character = "c90670000"
+passive = "c90670000_king_of_the_yo_kai"
+
+[[VRFW.Character]]
+character = "c90680000"
+passive = "c90680000_the_king_awakens"
+
+[[VRFW.Character]]
+character = "c90370081"
+passive = "c90370081_two_souls_one_wind"
+
+[[VRFW.Character]]
+character = "c90700000"
+passive = "c90700000_hidden_in_the_mist"
+
+[[VRFW.Character]]
+character = "c90720000"
+passive = "c90720000_fox_fire"
+
+[[VRFW.Character]]
+character = "c90710000"
+passive = "c90710000_blizzard"
+
+[[VRFW.Character]]
+character = "c90730000"
+passive = "c90730000_vermilion_rebirth"
+
+# Byron Love of the Fire Dragons carries the own passive and the tags of the Byron Love he is based on.
+
+# byron_love_idol (based on c01001900)
+[[VRFW.Character]]
+character = "InazumaFantasy.byron_love_idol"
+passive = "VictoryRoadDeluxe.c01001900_divine_dribble"
+
+[[VRFW.CharacterTags]]
+character = "c90620000"
+tags = ["beast", "striker"]
+
+[[VRFW.CharacterTags]]
+character = "c90640000"
+tags = ["guardian", "rookie"]
+
+[[VRFW.CharacterTags]]
+character = "InazumaFantasy.komajiro"
+tags = ["guardian", "rookie"]
+
+[[VRFW.CharacterTags]]
+character = "InazumaFantasy.komashura"
+tags = ["guardian", "mystic"]
+
+[[VRFW.CharacterTags]]
+character = "c90650000"
+tags = ["divine", "mystic"]
+
+[[VRFW.CharacterTags]]
+character = "c90660000"
+tags = ["divine", "beast"]
+
+[[VRFW.CharacterTags]]
+character = "c90670000"
+tags = ["divine", "captain"]
+
+[[VRFW.CharacterTags]]
+character = "c90680000"
+tags = ["divine", "mystic"]
+
+[[VRFW.CharacterTags]]
+character = "c90370081"
+tags = ["mystic", "captain"]
+
+[[VRFW.CharacterTags]]
+character = "c90700000"
+tags = ["mystic", "rookie"]
+
+[[VRFW.CharacterTags]]
+character = "c90730000"
+tags = ["divine", "speedster"]
+
+[[VRFW.CharacterTags]]
+character = "c90720000"
+tags = ["mystic", "striker"]
+
+[[VRFW.CharacterTags]]
+character = "c90710000"
+tags = ["rookie", "striker"]
+
+[[VRFW.CharacterTags]]
+character = "InazumaFantasy.byron_love_idol"
+tags = ["captain", "divine", "noble"]
+
+[[VRFW.Character]]
+character = "InazumaFantasy.meunandes"
+passive = "c90800010_king_of_kings"
+
+[[VRFW.Character]]
+character = "InazumaFantasy.gray"
+passive = "c90800020_shadow_barrier"
+
+[[VRFW.Character]]
+character = "InazumaFantasy.white"
+passive = "c90800030_wonderland"
+
+[[VRFW.Character]]
+character = "InazumaFantasy.luke_akarui"
+passive = "c90800040_second_wind"
+
+[[VRFW.Character]]
+character = "InazumaFantasy.mr_lupo"
+passive = "c90800050_the_power_of_lupippa"
+
+[[VRFW.Character]]
+character = "InazumaFantasy.vinny_dicta"
+passive = "c90800060_royal_tempo"
+
+[[VRFW.Character]]
+character = "InazumaFantasy.finn"
+passive = "c90800070_shining_saves"
+
+[[VRFW.Character]]
+character = "InazumaFantasy.dranty"
+passive = "c90800080_dragons_wrath"
+
+[[VRFW.Character]]
+character = "InazumaFantasy.parker_french"
+passive = "c90800090_hunters_howl"
+
+[[VRFW.Character]]
+character = "InazumaFantasy.arna"
+passive = "c90800100_titans_wall"
+
+[[VRFW.Character]]
+character = "InazumaFantasy.mary_time"
+passive = "c90800110_fish_out_of_water"
+
+[[VRFW.Character]]
+character = "InazumaFantasy.syanna_storm"
+passive = "c90800120_sunlight_angel"
+
+[[VRFW.Character]]
+character = "InazumaFantasy.k"
+passive = "c90800130_samfords_rising_star"
+
+[[VRFW.Character]]
+character = "InazumaFantasy.freya_mane"
+passive = "c90800140_moon_lover"
+
+[[VRFW.Character]]
+character = "InazumaFantasy.nineb"
+passive = "c90800150_shapeshifter"
+
+[[VRFW.Character]]
+character = "InazumaFantasy.scarlet_love"
+passive = "c90810000_in_her_brothers_shadow"

@@ -1,0 +1,27 @@
+type = "VRFW.TelopPieces"
+schema = 1
+# DF/102040_quick_draw (scn.bin@0xBE5C000): the pane tree and keys of the GO Strikers 2013 telop; frames at `fps`, layout units (y up).
+fps = 60
+length = 100
+canvas = [640.0, 480.0]
+picture = "telop.png"
+
+[[node]]
+name = "RootPane"
+position = [0.0, 0.0]
+size = [640.0, 480.0]
+
+[[node]]
+name = "Master"
+parent = "RootPane"
+position = [0.0, 0.0]
+size = [852.0, 436.0]
+inherit_alpha = true
+
+[[node]]
+name = "quick_draw"
+parent = "Master"
+box = [0, 0, 522, 290]
+position = [-9.0, -20.0]
+size = [522.0, 290.0]
+keys.alpha = [[0.0, 0.0, 0.1429], [7.0, 1.0, 0.1429]]

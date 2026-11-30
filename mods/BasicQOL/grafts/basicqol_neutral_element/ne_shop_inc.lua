@@ -1,0 +1,4 @@
+-- this script includes shop_inc: BasicQOL's neutral element wraps its element icon functions (BasicQOL Interface/ElementIcons/all_scripts/basicqol_neutral_element.lua)
+BasicQOL = BasicQOL or {}
+BasicQOL.neutral_element_includes = BasicQOL.neutral_element_includes or {}
+BasicQOL.neutral_element_includes.shop_inc = true

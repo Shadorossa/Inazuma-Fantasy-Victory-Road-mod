@@ -1,0 +1,41 @@
+type = "VRFW.Image"
+schema = 1
+
+[[VRFW.ImageTexture]]
+atlas = "#/font/gaiji_game.g4tx"
+id = "gaiji_game"
+size = [908, 928]
+
+[[VRFW.ImageSprite]]
+atlas = "#/font/gaiji_game.g4tx"
+id = "gaiji_cmd_type00"
+texture = "gaiji_game"
+x = 4
+y = 860
+size = [64, 64]
+recipe = "gaiji"
+
+[[VRFW.ImageRecipe]]
+id = "enso"
+png = "neutral/enso_gaiji.png"
+
+# the glyph in the navy the retail element tiles show their glyphs in (0, 25, 96)
+[[VRFW.ImageRecipe]]
+id = "enso_navy"
+from = "enso"
+ops = [{ op = "affine", mul = [1.0, 1.0, 1.0], add = [0.0, 25.0, 96.0] }]
+
+[[VRFW.ImageRecipe]]
+id = "wind"
+game = "#/menu/200_icon/15_icon_common/icon_common.g4tx"
+sprite = "icon_cmd_type01"
+
+[[VRFW.ImageRecipe]]
+id = "strip"
+from = "wind"
+ops = [{ op = "crop", box = [8, 0, 10, 64] }, { op = "resize", size = [46, 64] }]
+
+[[VRFW.ImageRecipe]]
+id = "gaiji"
+from = "wind"
+ops = [{ op = "paste", image = "strip", at = [9, 0] }, { op = "fill", rgb = [173, 81, 234] }, { op = "paste", image = "enso_navy", at = [0, 0] }]

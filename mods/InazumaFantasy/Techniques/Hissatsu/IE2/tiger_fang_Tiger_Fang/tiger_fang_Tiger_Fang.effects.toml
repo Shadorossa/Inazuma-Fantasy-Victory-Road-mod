@@ -1,0 +1,17 @@
+type = "VRFW.Effect"
+schema = 1
+# Tiger Fang: its events load the tiger model ev63_86020 (Models/tiger_fang) in place of the panther.
+
+[[VRFW.EffectEventCommand]]
+event = "ev63_86020"
+list = "evt"
+command = "CMD_799A1EBA"  # LOAD_ACTOR_RESOURCE
+args = ["ev63_00300_s00_p<VARIATION>"]
+set = ["ev63_00300_s00_p<VARIATION>", "ev63_86020"]
+
+[[VRFW.EffectEventCommand]]
+event = "ev63_86021"
+list = "evt"
+command = "CMD_799A1EBA"  # LOAD_ACTOR_RESOURCE
+args = ["ev63_00300_s00_p<VARIATION>"]
+set = ["ev63_00300_s00_p<VARIATION>", "ev63_86020"]

@@ -1,0 +1,8 @@
+type = "VRFW.Hissatsu"
+schema = 3
+# A save without a move from a shot that took at most 15 % of the gauge plays the effortless save cut-in.
+
+[[VRFW.HissatsuKeeperScene]]
+save = "effortless_save"  # event ev71_80030 (Animations/effortless_save.toml of this part)
+max_gauge_damage = 0.15  # the shot took at most 15 % of the keeper's full gauge
+keeper_save = ["front", "low"]

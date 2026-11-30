@@ -1,0 +1,15 @@
+type = "VRFW.Script"
+# BasicQOL's scripts of the extra formations (docs/mods/basicqol.md).
+schema = 1
+
+[settings]
+allow = []
+# The budget and memory of every script below that names none.
+budget = 2000000
+memory_kb = 32768
+
+# Reads formation_config, item_formation and item_text once (cached between starts) for the extra formations.
+[[add]]
+file = "formations.lua"
+budget = 2000000
+memory_kb = 32768

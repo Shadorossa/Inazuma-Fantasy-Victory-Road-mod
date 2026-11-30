@@ -1,0 +1,17 @@
+# BasicQOL: the match HUD and the half-time / result menu feed CMND_BASICQOL_CAREER_MATCH (hook files).
+name = "basicqol_career_match"
+mod = "BasicQOL"
+order = 300
+module = "lua_bridge"
+requires = []
+conflicts = []
+wraps = []
+description = "BasicQOL: match HUD and half-time / result feed the career stats"
+
+[[hooks]]
+stem = "soccer_menu"
+source = "basicqol_cs_hud.lua"
+
+[[hooks]]
+stem = "soccer_half_time_menu"
+source = "basicqol_cs_result.lua"

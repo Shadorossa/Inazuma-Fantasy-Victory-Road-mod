@@ -1,0 +1,37 @@
+type = "VRFW.Game.Code"
+# Avatar files: the avatar being edited written to a player file (VRFW.share kind "player", Scripts/avatar_file.lua;
+# docs/mods/basicqol.md «Avatar file», docs/framework/share-files.md «Player files»).
+schema = 2
+
+# Arguments: the avatar's character handle (kind 7), the editor's mode id, the avatar code text the game made for it;
+# results: true, file, area and the folder the player sees, or false and why.
+[[VRFW.Command]]
+name = "CMND_BASICQOL_AVATAR_FILE_EXPORT"
+handler = "BasicQOL.AvatarFile.Export"
+
+# [[g_gameRoot] + Game.RootKizunaTown]: the avatar editor's store; its saved editor entries start at Kizuna.Entries.
+[[VRFW.Global]]
+name = "basicqol_avatar_edit_store"
+base = "game_root"
+chain = ["Game.RootKizunaTown"]
+
+# The game records an avatar file reads (Profiles/v7.2.1/structs.toml).
+[[VRFW.Struct]]
+name = "BasicQOL.AvatarRecord"
+game = "EditCharaData"
+
+[[VRFW.Struct]]
+name = "BasicQOL.AvatarEditEntry"
+game = "CharaEditEntry"
+
+[[VRFW.Struct]]
+name = "BasicQOL.AvatarEditPart"
+game = "CharaEditPart"
+
+[[VRFW.Struct]]
+name = "BasicQOL.AvatarEditLayer"
+game = "CharaEditLayer"
+
+[[VRFW.Struct]]
+name = "BasicQOL.AvatarEditSetting"
+game = "CharaEditSetting"

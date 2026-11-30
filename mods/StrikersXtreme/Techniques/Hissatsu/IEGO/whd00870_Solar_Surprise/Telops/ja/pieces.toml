@@ -1,0 +1,50 @@
+type = "VRFW.TelopPieces"
+schema = 1
+# DF/whd0018_crazy_sunlight_S (scn.bin@0xBE70000): the pane tree and keys of the GO Strikers 2013 telop; frames at `fps`, layout units (y up).
+fps = 60
+length = 100
+canvas = [640.0, 480.0]
+picture = "telop.png"
+
+[[node]]
+name = "RootPane"
+position = [0.0, 0.0]
+size = [640.0, 480.0]
+
+[[node]]
+name = "Master"
+parent = "RootPane"
+position = [0.0, 0.0]
+size = [852.0, 436.0]
+
+[[node]]
+name = "002bg"
+parent = "Master"
+box = [538, 0, 412, 116]
+position = [-43.0, -113.0]
+size = [412.0, 116.0]
+keys.alpha = [[0.0, 0.0, 0.125], [8.0, 1.0, 0.125]]
+
+[[node]]
+name = "003bg"
+parent = "Master"
+box = [0, 142, 468, 94]
+position = [-7.0, -121.0]
+size = [468.0, 94.0]
+keys.alpha = [[0.0, 0.0, 0.125], [8.0, 1.0, 0.125]]
+
+[[node]]
+name = "004bg"
+parent = "Master"
+box = [470, 142, 508, 74]
+position = [12.0, -131.0]
+size = [508.0, 74.0]
+keys.alpha = [[0.0, 0.0, 0.125], [8.0, 1.0, 0.125]]
+
+[[node]]
+name = "001top"
+parent = "Master"
+box = [0, 0, 536, 140]
+position = [3.0, -103.0]
+size = [536.0, 140.0]
+keys.alpha = [[0.0, 0.0, 0.125], [8.0, 1.0, 0.125]]

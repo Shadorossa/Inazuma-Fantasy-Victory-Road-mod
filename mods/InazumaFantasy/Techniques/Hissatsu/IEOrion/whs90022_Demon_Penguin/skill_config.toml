@@ -1,0 +1,15 @@
+type = "VRFW.Game.Table"
+schema = 1
+game_path = "gamedata/skill/skill_config"
+# The ball colour rows of this mod's shots: the aura a ball carries in flight (shot, chain shot, long shot).
+# The status cells name the rows of eff_chr_trigger.toml.
+
+[[VRFW.Game.TableKeyed]]
+list = "m_skillColorInfoList"
+key_columns = ["colorIdx"]
+
+# Demon Penguin: row 12, a copy of row 2 (as in the scratch repository) with the auras rw90022a / b / c.
+[[VRFW.Game.TableKeyed.add]]
+key = 12
+from = 2
+cells = { effectTag = "rw90022", skillShootEffStatus = 0xAC312E5F, skillShootChainEffStatus = 0x600F7A34, skillLongShootEffStatus = 0xFCC8E8FB }

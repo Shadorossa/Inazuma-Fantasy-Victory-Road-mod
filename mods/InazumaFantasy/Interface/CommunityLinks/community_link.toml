@@ -1,0 +1,10 @@
+type = "VRFW.Menu"
+# The Inazuma Post window: Accept or a left click opens the community link (Interface/CommunityLinks/discord.toml); Back and a right click still close it.
+schema = 2
+
+[[VRFW.MenuPatch]]
+menu = "qrcode_menu"
+remove_commands = [{ layer = "general_win", input = "CMD_ENTER_CLICK", command = "CMD_BACK" }]
+add_commands = [
+    { layer = "general_win", input = "CMD_ENTER_CLICK", command = "CMD_FUNCTION", arg = "vrfw_community_open" },
+]

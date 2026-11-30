@@ -1,0 +1,87 @@
+type = "VRFW.Character"
+schema = 2
+language = "en"
+
+# Fubuki Himekawa: forward, wind, on the retail c000201 (small) skeleton, girls' group, wearing her own clothes (Characters/Series/IEYokaiWatch/c90710000_Fubuki_Himekawa/Kits/fubuki_outfit.toml; force_kit 1: no team kit replaces them).
+# Authored stats, inside the range of the 26 forward cards of this mod: kick in their lower half, technique, agility and luck in their upper half.
+[[add]]
+id = "fubuki"
+base = "c05029720"  # template: Luke Triton (own clothes, no kit)
+order = 210
+name.ja = "Fubuki Himekawa"
+name.en = "Fubuki Himekawa"
+name.zh_hans = "Fubuki Himekawa"
+name.zh_hant = "Fubuki Himekawa"
+name.es = "Fubuki Himekawa"
+name.fr = "Fubuki Himekawa"
+name.de = "Fubuki Himekawa"
+name.it = "Fubuki Himekawa"
+name.pt = "Fubuki Himekawa"
+short.ja = "Fubuki"
+short.en = "Fubuki"
+short.zh_hans = "Fubuki"
+short.zh_hant = "Fubuki"
+short.es = "Fubuki"
+short.fr = "Fubuki"
+short.de = "Fubuki"
+short.it = "Fubuki"
+short.pt = "Fubuki"
+upper.ja = "FUBUKI HIMEKAWA"
+upper.en = "FUBUKI HIMEKAWA"
+upper.zh_hans = "FUBUKI HIMEKAWA"
+upper.zh_hant = "FUBUKI HIMEKAWA"
+upper.es = "FUBUKI HIMEKAWA"
+upper.fr = "FUBUKI HIMEKAWA"
+upper.de = "FUBUKI HIMEKAWA"
+upper.it = "FUBUKI HIMEKAWA"
+upper.pt = "FUBUKI HIMEKAWA"
+description.ja = "[吹雪/ふぶき]のように[舞/ま]う[少女/しょうじょ]。\n[冷/つめ]たい[風/かぜ]のシュートでゴールを[狙/ねら]う。"
+description.en = "A girl who dances like a snowstorm\nand aims for goal with icy wind shots."
+description.es = "Una chica que baila como una ventisca\ny busca la portería con tiros de viento helado."
+description.fr = "Une fille qui danse comme une tempête de neige\net vise le but avec des tirs de vent glacé."
+description.de = "Ein Mädchen, das wie ein Schneesturm tanzt\nund mit eisigen Windschüssen aufs Tor zielt."
+description.it = "Una ragazza che danza come una bufera\ne punta alla porta con tiri di vento gelido."
+description.pt = "Uma rapariga que dança como uma nevasca\ne procura a baliza com remates de vento gelado."
+description.zh_hans = "如暴风雪般起舞的少女，\n用冰冷的风之射门瞄准球门。"
+description.zh_hant = "如暴風雪般起舞的少女，\n用冰冷的風之射門瞄準球門。"
+
+[add.base_row]
+id = 0x19E7F986  # crc32("c90710000")
+name = "c90710000"
+name_text = 0xF1637D3F  # crc32("c90710000_name")
+short_name_text = 0xD08258A9  # crc32("c90710000_short")
+upper_name_text = 0x31F51797  # crc32("c90710000_upper")
+description_text = 0x9B708313  # crc32("c90710000_description")
+model = 0x883FBAD2
+  # album only: not on any team, so Luke's belong team is cleared
+team_1 = 0
+team_2 = 0
+team_3 = 0x81320030  # crc32("inazuma_fantasy_belong_team_yokai_watch"): the bank's and album's Yo-kai Watch tab
+
+[add.new_model]
+id = 0x883FBAD2  # crc32("c90710000_model")
+from = "c05029720"
+[add.new_model.cells]
+body = 0x74E8088B  # crc32("c90710000_body"), Tables/guest_bodies.toml
+head_mesh_path = "_face/90_FANTASY/c90710000/c90710000.g4md"
+clothes = 0x85A88599  # crc32("u90710000_10"), her outfit, Characters/Series/IEYokaiWatch/c90710000_Fubuki_Himekawa/Kits/fubuki_outfit.toml
+skin_color = 0xFFE3C6FF  # her skin: the most common colour of her face texture between mouth and eyes (the outfit's skin part draws the wearer's skin colour)
+shoes = 0
+gloves = 0
+force_kit = 1
+
+[[add.cards]]
+id = 0xB9549BEA  # crc32("c90710000_card")
+from = 0xEDB0B29D  # template: Luke Triton's card
+order = 210
+element = "wind"
+position = "fw"
+rank = 3
+growth = "normal"
+stats = { kick = 300, control = 240, technique = 270, pressure = 165, physical = 150, intelligence = 220, agility = 205, luck = 210, freedom = 0 }
+moves = [
+    { move = "whs00440", level = 1 },                     # Eternal Blizzard (shot, wind, 360)
+    { move = "who00950", level = 20 },                    # Tornado Tunnel (dribble, wind, 440)
+    { move = "whs02810", level = 38 },                    # Polar Pike (shot, wind, 540)
+    { move = "whs02590", level = 60 },                    # Stargazer (shot, wind, 640)
+  ]

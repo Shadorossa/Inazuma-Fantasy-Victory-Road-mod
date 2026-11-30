@@ -1,0 +1,19 @@
+# BasicQOL extra formations: the formation pickers list the formations the game never offers (its own and the ones
+# the mods declare), ordered by the numbers of their names (mods/BasicQOL/Teams/Formations/Scripts/formations.lua, docs/mods/basicqol.md B7).
+name = "basicqol_formations"
+mod = "BasicQOL"
+order = 360
+module = "lua_bridge"
+requires = []
+conflicts = []
+wraps = ["OnInitFormationCommon", "OnOpenGeneralSubListLayer", "UpdateListItem", "OnMoveListItem"]
+description = "BasicQOL: the game's unoffered and the mods' formations in the formation pickers"
+
+[[files]]
+stem = "soccer_formation_menu_inc"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "basicqol_formations.lua"
+  marker = "basicqol formations"
+  include = { "@UPV@" = "../library/vrfw_upvalues.lua", "@EARLY_WRAP@" = "../library/vrfw_early_wrap.lua" }

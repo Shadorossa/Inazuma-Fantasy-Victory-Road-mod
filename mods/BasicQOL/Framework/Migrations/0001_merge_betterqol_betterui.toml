@@ -1,0 +1,84 @@
+type = "VRFW.Framework.Migration"
+# BetterQoL and BetterUI became BasicQOL (docs/mods/basicqol.md): the mod lists, options, save folders and ids keep their values.
+schema = 1
+number = 1
+id = "BasicQOL.merge_betterqol_betterui"
+description = "BetterQoL and BetterUI become BasicQOL: mod lists, options, save folders and ids keep their values"
+phase = "data"
+
+# The BetterUI rows (duel and shot counters, rival gauges) are features that are always on now.
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_option_row"
+id = "BetterUI.*"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_mod_id"
+from = "BetterQoL"
+to = "BasicQOL"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_mod_id"
+from = "BetterUI"
+to = "BasicQOL"
+if_target = "keep_target"
+
+# The old mods' changelogs are not BasicQOL's: the player sees BasicQOL's once.
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{state}/changelog_seen.json"
+key = "mods.BetterQoL"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{state}/changelog_seen.json"
+key = "mods.BetterUI"
+
+# The record of the utilities -> BetterQoL save import follows the folder it describes.
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+file = "{saves}/global/VRFW/save_imports.json"
+from = 'done."BetterQoL<-utilities"'
+to = 'done."BasicQOL<-utilities"'
+if_target = "keep_target"
+
+# The team loadout keys of the templates: the key without a number, then every numbered key.
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+file = "{saves}/slot*/VRFW/vrfw_team_loadouts.json"
+from = 'teams."BetterQoL.template"'
+to = 'teams."BasicQOL.template"'
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+file = "{saves}/slot*/VRFW/vrfw_team_loadouts.json"
+from = 'teams."BetterQoL.template:*"'
+to = 'teams."BasicQOL.template:*"'
+if_target = "keep_target"
+
+# The active loadout names one of those keys.
+[[VRFW.Framework.MigrationStep]]
+kind = "replace_value"
+files = ["{saves}/slot*/VRFW/vrfw_team_loadouts.json"]
+key = "active.key"
+from = "BetterQoL.template"
+to = "BasicQOL.template"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "replace_value"
+files = ["{saves}/slot*/VRFW/vrfw_team_loadouts.json"]
+key = "active.key"
+from = "BetterQoL.template:*"
+to = "BasicQOL.template:*"
+
+# The old mods' caches are rebuilt by nobody: they are removed without a backup.
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_folder"
+path = "{data}/cache/mods/BetterQoL"
+cache = true
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_folder"
+path = "{data}/cache/mods/BetterUI"
+cache = true

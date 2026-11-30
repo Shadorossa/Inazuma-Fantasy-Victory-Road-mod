@@ -1,0 +1,22 @@
+# BasicQOL shout badges (docs/mods/basicqol.md, shout badges): a microphone on every special move the row's player
+# shouts (his voice bank has the move's call-out in the voice the game speaks: CMND_VRFW_SOUND_SHOUT). One badge of the
+# VRFW move badges (graft vrfw_move_badges): one badge of the row's badge strip, laid out right to left by priority
+# (options.toml [config.move_badges] shout: first, so it takes the row's badge quad and the move's tags sit to its left).
+# Sprite: mods/BasicQOL/Characters/CardBadges/shout_badges (picture by alber, from his VoiceMic mod). Always on; nothing runs at
+# chunk load but the registration.
+name = "basicqol_shout_badges"
+mod = "BasicQOL"
+order = 310
+module = ""
+requires = []
+conflicts = []
+wraps = []
+description = "BasicQOL: the shout badge (microphone) on the move rows"
+
+[[files]]
+stem = "soccer_common"
+
+  [[files.ops]]
+  type = "bytecode_child"
+  source = "shout_badges.lua"
+  marker = "basicqol_shout_badges"

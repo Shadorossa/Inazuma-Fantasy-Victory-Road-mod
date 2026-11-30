@@ -1,0 +1,19 @@
+type = "VRFW.Script"
+# BasicQOL's scripts of the team templates (docs/mods/basicqol.md).
+schema = 1
+
+[settings]
+allow = []
+# The budget and memory of every script below that names none.
+budget = 2000000
+memory_kb = 32768
+
+# Templates of the team dock and the team files; staging re-encodes the template file (up to 999 templates of ~3 KB).
+[[add]]
+file = "team_templates.lua"
+budget = 5000000
+memory_kb = 65536
+allow = ["save"]
+
+[[add]]
+file = "team_name.lua"

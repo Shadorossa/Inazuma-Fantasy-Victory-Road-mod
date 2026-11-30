@@ -1,0 +1,13 @@
+type = "VRFW.Framework.Migration"
+# The row menu_scene (the main menu over a 3D room) is locked off (owner 2026-11-25): it stays declared, shown greyed at
+# Original, and its value in force is Original whatever is stored. A stored Clubhouse or Locker room choice is removed, so
+# no reader of the stored file (the parts' option switch) sees it on.
+schema = 1
+number = 21
+id = "BasicQOL.menu_scene_locked"
+description = "The row menu_scene is locked at Original: a stored scene choice is removed"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_option_row"
+id = "BasicQOL.menu_scene"

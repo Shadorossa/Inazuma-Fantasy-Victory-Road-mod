@@ -1,0 +1,80 @@
+type = "VRFW.Hissatsu"
+schema = 3
+# Genbu Totem: a new mountain totem, Genbu (Celestial) of Yo-kai Watch 4++ on its OWN Yo-kai Watch 4
+# skeleton (model a900030, Techniques/Hissatsu/IEGOGalaxy/genbu_bulwark_Genbu_Bulwark/Models/a900030, row Characters/move_models.toml), posed by its own Yo-kai Watch 4 battle clips.
+# It plays in the events of the Grizzly totem (wso000150, model a000150): the summon cut of ev83_00010
+# (its battle idle flourish) and its move's cut-in ev61_01350
+# (c0100 charge; c0200 special and its loop; c0300 its return),
+# each clip fitted to its cut's length, at the Grizzly totem's place in the event (its body's travel;
+# Techniques/Hissatsu/IEGOGalaxy/suzaku_radiance_Suzaku_Radiance/ev83_00010, Techniques/Hissatsu/IEGOGalaxy/genbu_bulwark_Genbu_Bulwark/ev61_01350). Built by tools/InazumaFantasy/yw4/celestial_totems.py of the scratch
+# repo (outputs frozen: tools/InazumaFantasy/release_assets.tsv). Owner to confirm: element, the move and its names, offensive totem.
+
+[[add]]
+id = "genbu_bulwark"
+base = "who01350"  # the Grizzly totem's move: the same cut-in, power and TP
+users = 1
+element = "mountain"
+name.es = "Muralla de Genbu"
+name.en = "Genbu Bulwark"
+name.fr = "Rempart de Genbu"
+name.de = "Genbu-Bollwerk"
+name.it = "Baluardo di Genbu"
+name.pt = "Baluarte de Genbu"
+name.ja = "ゲンブ・ブルワーク"
+name.zh_hans = "玄武壁垒"
+name.zh_hant = "玄武壁壘"
+description.es = "Genbu planta sus patas en la tierra\ny nada puede moverlo de su sitio."
+description.en = "Genbu plants its feet in the earth\nand nothing can move it from its place."
+description.fr = "Genbu ancre ses pattes dans la terre\net rien ne peut le faire bouger."
+description.de = "Genbu stemmt seine Beine in die Erde\nund nichts kann es von der Stelle rücken."
+description.it = "Genbu pianta le zampe nella terra\ne niente può spostarlo."
+description.pt = "Genbu finca as patas na terra\ne nada o consegue mover."
+description.ja = "ゲンブが大地に足をふんばり\nなにものにも動かされない！"
+description.zh_hans = "玄武四足扎根大地，\n任何力量都无法撼动它。"
+description.zh_hant = "玄武四足紮根大地，\n任何力量都無法撼動它。"
+  # The whole cut-in with Genbu's packs (`assigned`) and its own banner.
+[add.animation]
+from = "ev61_01350"
+id = "ev61_91350"
+telop = "genbu_bulwark"  # its own banner (Telops/telops.toml)
+assigned = ["a900030"]
+
+# The totem: a copy of the Grizzly totem's command with its own model, name, element and move. It gets its own
+# manual item (redeem code Items/RedeemCodes/genbuftsy.toml).
+[[VRFW.HissatsuAuraCommand]]
+id = "wso_fantasy_a900030"
+from = "wso000150"
+manual = true
+technique = "genbu_bulwark"
+name.es = "Tótem Genbu"
+name.en = "Genbu Totem"
+name.fr = "Totem Genbu"
+name.de = "Genbu-Totem"
+name.it = "Totem di Genbu"
+name.pt = "Totem: Genbu"
+name.ja = "ソウル・ゲンブ"
+name.zh_hans = "魂兽·玄武"
+name.zh_hant = "魂獸·玄武"
+description.es = "Una tortuga celestial que guarda el norte.\nSobre su caparazón crece un bosque entero."
+description.en = "A celestial tortoise that guards the north.\nA whole forest grows on its shell."
+description.fr = "Une tortue céleste qui garde le nord.\nUne forêt entière pousse sur sa carapace."
+description.de = "Eine Himmelsschildkröte, die den Norden bewacht.\nAuf ihrem Panzer wächst ein ganzer Wald."
+description.it = "Una tartaruga celeste che protegge il nord.\nSul suo guscio cresce un'intera foresta."
+description.pt = "Uma tartaruga celeste que guarda o norte.\nNa sua carapaça cresce uma floresta inteira."
+description.ja = "北を守る霊亀。\nその甲羅には森がまるごと茂っている。"
+description.zh_hans = "守护北方的神龟。\n龟甲上生长着一整片森林。"
+description.zh_hant = "守護北方的神龜。\n龜甲上生長著一整片森林。"
+# aura_chara = its model; element 4 = mountain; order after the Grizzly totem.
+cells = { aura_chara = { crc = "a900030" }, element = 4, order = 2101 }
+
+# The cut-in's totem is the performer's own Genbu, whose packs the event ships; its cries are the Grizzly
+# totem's sounds (the game's sound groups name a sound set per totem model, and a900030 has none of its own).
+[[VRFW.HissatsuEventEnv]]
+event = "ev61_91350"
+tag_words = { set = { a900030 = "a900030" } }
+snd_tag_words = { set = { a900030 = "a000150" } }
+
+# The totem summon (ev83_00010_1): a900030 plays its own pack (Techniques/Hissatsu/IEGOGalaxy/suzaku_radiance_Suzaku_Radiance/ev83_00010); its sounds as above.
+[[VRFW.HissatsuEventEnv]]
+event = "ev83_00010_1"
+snd_tag_words = { set = { a900030 = "a000150" } }

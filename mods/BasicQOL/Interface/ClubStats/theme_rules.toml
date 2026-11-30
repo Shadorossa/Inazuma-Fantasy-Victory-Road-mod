@@ -1,0 +1,56 @@
+type = "VRFW.Menu.ThemeRule"
+schema = 1
+theme = "dark"
+# the club stats panel and the album rows (their own atlas inside the art folder)
+include = ["dx11/menu/220_img/basicqol_club_stats"]
+
+# club stats panel: rows take the card colour, bands / selection / focus the accent, panel the background
+[[VRFW.Menu.ThemeRuleSprite]]
+match = "basicqol_club_stats_row*"
+class = "surface"
+file = "basicqol_club_stats/"
+[[VRFW.Menu.ThemeRuleSprite]]
+match = "basicqol_club_stats_album_row*"
+class = "surface"
+file = "basicqol_club_stats/"
+# the album row's status bar: its blue and red mean owned and not owned
+[[VRFW.Menu.ThemeRuleSprite]]
+match = "basicqol_club_stats_album_*_bar"
+class = "keep"
+file = "basicqol_club_stats/"
+[[VRFW.Menu.ThemeRuleSprite]]
+match = "basicqol_club_stats_panel"
+class = "bg"
+file = "basicqol_club_stats/"
+[[VRFW.Menu.ThemeRuleSprite]]
+match = "basicqol_club_stats_head"
+class = "accent"
+file = "basicqol_club_stats/"
+[[VRFW.Menu.ThemeRuleSprite]]
+match = "basicqol_club_stats_section_*"
+class = "accent"
+file = "basicqol_club_stats/"
+[[VRFW.Menu.ThemeRuleSprite]]
+match = "basicqol_club_stats_sel"
+class = "accent"
+file = "basicqol_club_stats/"
+[[VRFW.Menu.ThemeRuleSprite]]
+match = "basicqol_club_stats_focus*"
+class = "accent"
+file = "basicqol_club_stats/"
+[[VRFW.Menu.ThemeRuleSprite]]
+match = "basicqol_club_stats_facebox"
+class = "panel"
+file = "basicqol_club_stats/"
+[[VRFW.Menu.ThemeRuleSprite]]
+match = "basicqol_club_stats_sbar"
+class = "accent"
+file = "basicqol_club_stats/"
+[[VRFW.Menu.ThemeRuleSprite]]
+match = "basicqol_club_stats_sthumb"
+class = "accent"
+file = "basicqol_club_stats/"
+[[VRFW.Menu.ThemeRuleSprite]]
+match = "basicqol_club_stats_cursor"
+class = "keep"
+file = "basicqol_club_stats/"

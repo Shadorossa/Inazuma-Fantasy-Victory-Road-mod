@@ -1,0 +1,44 @@
+type = "VRFW.Image"
+# Match kizuna plate: the capsule redrawn slanted; the retail icon bands pasted back on it.
+schema = 1
+
+[[VRFW.ImageRecipe]]
+id = "capsule"
+game = "#/menu/00_soccer/soccer08/soccer08_04/soccer08_04.g4tx"
+sprite = "kizuna_base01"
+
+[[VRFW.ImageRecipe]]
+id = "icon_band_0"
+from = "capsule"
+ops = [{ op = "crop", box = [33, 5, 96, 34] }]
+
+[[VRFW.ImageRecipe]]
+id = "icon_band_1"
+from = "capsule"
+ops = [{ op = "crop", box = [20, 34, 92, 64] }]
+
+[[VRFW.ImageRecipe]]
+id = "icon_band_2"
+from = "capsule"
+ops = [{ op = "crop", box = [47, 64, 51, 67] }]
+
+[[VRFW.ImageRecipe]]
+id = "icon_band_3"
+from = "capsule"
+ops = [{ op = "crop", box = [47, 67, 49, 68] }]
+
+[[VRFW.ImageRecipe]]
+id = "kizuna_plate"
+png = "kizuna_plate.png"
+ops = [
+    { op = "paste", image = "icon_band_0", at = [27, 5] },
+    { op = "paste", image = "icon_band_1", at = [14, 34] },
+    { op = "paste", image = "icon_band_2", at = [41, 64] },
+    { op = "paste", image = "icon_band_3", at = [41, 67] },
+]
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/00_soccer/soccer08/soccer08_04/<LG>/soccer08_04.g4tx"
+id = "kizuna_base01"
+recipe = "kizuna_plate"
+size = [384, 72]

@@ -1,0 +1,71 @@
+type = "VRFW.Effect"
+schema = 1
+# triple_god_hand_red: its base's effect object recoloured, loaded by its own events.
+
+# ---- triple_god_hand_red (whk00380, red): ev63860140
+[[VRFW.EffectRecolor]]
+object = "ev63003800"
+copy = "ev63860140"
+hue = 0.0
+mode = "set"
+textures = ["hand_01", "hand_03", "hand_06", "ef_05", "ef_46"]
+[VRFW.EffectRecolor.per_texture.hand_01]
+hue = 0.0
+mode = "set"
+saturation = 0.623
+value = 1.0
+[VRFW.EffectRecolor.per_texture.hand_03]
+hue = 0.0
+mode = "set"
+saturation = 1.0
+value = 0.996
+[VRFW.EffectRecolor.per_texture.hand_06]
+hue = 0.0
+mode = "set"
+saturation = 0.696
+value = 1.004
+[VRFW.EffectRecolor.per_texture.ef_05]
+hue = 8.6
+mode = "set"
+saturation = 1.993
+value = 1.072
+[VRFW.EffectRecolor.per_texture.ef_46]
+hue = 0.0
+mode = "set"
+saturation = 0.757
+value = 1.004
+
+[[VRFW.EffectRecolor]]
+object = "ev63860140"
+textures = ["ev63860140_ef_47"]
+hue = 358.9
+mode = "set"
+saturation = 1.0
+value = 1.533
+colorize = 0.229
+
+[[VRFW.EffectRecolor]]
+object = "ev63860140"
+textures = "none"
+hue = 0.0
+mode = "set"
+vertex_colors = ["_150_hand_light_orange_A", "_200_hand_light_orange_B", "_200_hand_light_orange_C", "_300_handlight_a", "_300_handlight_b", "_300_handlight_c", "_300_handlight_d", "_300_handlight_e", "_315_handlight1", "_440_charge_ring", "_440_charge_ring1", "_506_hand_around_spark_1_1", "_506_hand_around_spark_1_2", "_506_hand_around_spark_1_3", "_506_hand_around_spark_2_1", "_506_hand_light_spark_A1", "_506_hand_light_spark_A2", "_507_hand_light_spark_B1", "_507_hand_light_spark_B2"]
+
+[[VRFW.EffectRecolor]]
+object = "ev63860140"
+textures = "none"
+hue = 0.0
+mode = "set"
+vertex_colors = ["_400_hand_light_yellow_A", "_400_hand_light_yellow_B", "_400_hand_light_yellow_C", "_600_hit_ring_Z1"]
+
+[[VRFW.EffectEventCommand]]
+event = "ev63_86014"
+command = "CMD_799A1EBA"  # LOAD_ACTOR_RESOURCE
+args = ["ev63003800"]
+set = ["ev63003800", "common/effect/event/ev63/ev63860140/ev63860140.objbin"]
+
+[[VRFW.EffectEventCommand]]
+event = "ev63_86015"
+command = "CMD_799A1EBA"  # LOAD_ACTOR_RESOURCE
+args = ["ev63003800"]
+set = ["ev63003800", "common/effect/event/ev63/ev63860140/ev63860140.objbin"]

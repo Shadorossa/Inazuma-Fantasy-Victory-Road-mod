@@ -1,0 +1,14 @@
+type = "VRFW.Framework.Migration"
+# The passive choices of 0.3.1 belong to the VRFW passive configuration service now (docs/framework/passive-config.md, docs/mods/basicqol.md B13).
+schema = 1
+number = 7
+id = "BasicQOL.passive_choices"
+description = "Each slot's passive choices move to the VRFW passive configuration service unchanged"
+phase = "saves"
+
+# The document keeps its format (version, slot, watermark, players); the folder is BasicQOL's since migration 1.
+[[VRFW.Framework.MigrationStep]]
+kind = "move_file"
+from = "{saves}/*/BasicQOL/passive_config.json"
+to = "{saves}/*/VRFW/passive_config.json"
+if_target = "keep_target"

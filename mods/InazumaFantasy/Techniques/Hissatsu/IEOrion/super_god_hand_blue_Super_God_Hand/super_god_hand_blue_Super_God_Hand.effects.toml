@@ -1,0 +1,99 @@
+type = "VRFW.Effect"
+schema = 1
+# super_god_hand_blue: its base's effect object recoloured, loaded by its own events.
+
+# ---- super_god_hand_blue (whk01720, blue): ev63860160
+[[VRFW.EffectRecolor]]
+object = "ev63017200"
+copy = "ev63860160"
+hue = 191.6
+mode = "set"
+textures = ["hand_01", "hand_03", "hand_06", "ef_05", "ef_46", "ef_53"]
+[VRFW.EffectRecolor.per_texture.hand_01]
+hue = 191.6
+mode = "set"
+saturation = 0.973
+value = 0.965
+[VRFW.EffectRecolor.per_texture.hand_03]
+hue = 185.8
+mode = "set"
+saturation = 1.0
+value = 1.0
+[VRFW.EffectRecolor.per_texture.hand_06]
+hue = 187.4
+mode = "set"
+saturation = 1.0
+value = 1.0
+[VRFW.EffectRecolor.per_texture.ef_05]
+hue = 205.2
+mode = "set"
+saturation = 1.0
+value = 1.0
+[VRFW.EffectRecolor.per_texture.ef_46]
+hue = 192.5
+mode = "set"
+saturation = 0.808
+value = 0.984
+[VRFW.EffectRecolor.per_texture.ef_53]
+hue = 187.4
+mode = "set"
+saturation = 1.0
+value = 1.0
+
+[[VRFW.EffectRecolor]]
+object = "ev63860160"
+textures = ["ev63860160_ef_47"]
+hue = 211.1
+mode = "set"
+saturation = 1.0
+value = 0.718
+mask_hue = [0, 45]
+
+[[VRFW.EffectRecolor]]
+object = "ev63860160"
+textures = ["ev63860160_ef_47"]
+hue = 178.3
+mode = "set"
+saturation = 0.978
+value = 0.995
+mask_hue = [45, 90]
+
+[[VRFW.EffectRecolor]]
+object = "ev63860160"
+textures = "none"
+hue = 213.4
+mode = "set"
+vertex_colors = ["_100_handlight_1_1", "_300_God_hand_light1", "_300_God_hand_light2", "_300_God_hand_light3", "_300_God_hand_light4", "_300_God_hand_light5", "_300_God_hand_light6", "_800_Godhand_spark_1_1", "_800_Godhand_spark_1_2", "_800_Godhand_spark_2_1", "_800_Godhand_spark_2_2", "_979_inazuma_sub_1_3", "_979_inazuma_sub_1_4"]
+
+[[VRFW.EffectRecolor]]
+object = "ev63860160"
+textures = "none"
+hue = 184.7
+mode = "set"
+vertex_colors = ["_325_handlight_1_2"]
+
+[[VRFW.EffectRecolor]]
+object = "ev63860160"
+textures = "none"
+hue = 213.4
+mode = "set"
+materials = ["Effect_T1_21", "Effect_T1_low_08", "Effect_T1_20"]
+
+[[VRFW.EffectRecolor]]
+object = "ev63860160"
+textures = "none"
+hue = 184.7
+mode = "set"
+materials = ["Effect_T1_low_37", "Effect_T1_low_16", "Effect_T1_22", "Effect_SolidToon1_01"]
+
+[[VRFW.EffectEventCommand]]
+event = "ev63_86016"
+command = "CMD_799A1EBA"  # LOAD_ACTOR_RESOURCE
+args = ["ev63017200"]
+set = ["ev63017200", "common/effect/event/ev63/ev63860160/ev63860160.objbin"]
+
+[[VRFW.EffectEventCommand]]
+event = "ev63_86017"
+command = "CMD_799A1EBA"  # LOAD_ACTOR_RESOURCE
+args = ["ev63017200"]
+set = ["ev63017200", "common/effect/event/ev63/ev63860160/ev63860160.objbin"]

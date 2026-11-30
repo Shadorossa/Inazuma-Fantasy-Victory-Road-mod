@@ -1,0 +1,21 @@
+type = "VRFW.Game.LuaPatch"
+# The market stalls of the school hub (Menus/Scenes/school_stalls.toml): setting_top_menu asks who sells at the stalls
+# before w10 loads (one seller per open stall); the field HUD runs the talk to a seller (his stall's shop). Both share
+# the namespace, its log and a stall's shop id (common).
+schema = 1
+
+[[add]]
+script = "setting_top_menu"
+folder = "common"
+
+[[add]]
+script = "rpg_info_window"
+folder = "common"
+
+[[add]]
+script = "setting_top_menu"
+folder = "setting_top_menu"
+
+[[add]]
+script = "rpg_info_window"
+folder = "rpg_info_window"

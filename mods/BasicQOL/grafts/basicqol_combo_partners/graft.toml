@@ -1,0 +1,30 @@
+# BasicQOL: combo partner picker on the game's ability board and on VictoryRoadDeluxe's skill board (which replaces that
+# board while it is on), plus the performer cards in its confirm popup. Both boards include the shared picker
+# basicqol_cp_core.lua in their hook file.
+name = "basicqol_combo_partners"
+mod = "BasicQOL"
+order = 320
+module = "lua_bridge"
+requires = []
+conflicts = []
+wraps = []
+description = "BasicQOL: X «Compañeros» combo partner picker on the ability board and on the skill board that replaces it, with performer cards in the confirm popup"
+
+[[hooks]]
+stem = "ability_learning_board_menu"
+source = "basicqol_cp_board.lua"
+include = { "@CORE@" = "basicqol_cp_core.lua" }
+
+# VictoryRoadDeluxe's skill board: its X action and the move detail's performer faces. The screen is a new script of
+# that mod, so the hook names the same fingerprint as its owner's [[hooks]] (graft victoryroaddeluxe_skill_board); without
+# VictoryRoadDeluxe no script matches it and the file never runs. VictoryRoadDeluxe's Techniques/SkillBoard/combo_partners_*.toml (if_mod = "BasicQOL") declare the
+# action and the layers.
+[[hooks]]
+stem = "victoryroaddeluxe_skill_board_menu"
+source = "basicqol_cp_skill_board.lua"
+require = ["VictoryRoadDeluxe_skill_board_menu_screen"]
+include = { "@CORE@" = "basicqol_cp_core.lua" }
+
+[[hooks]]
+stem = "general_window"
+source = "basicqol_cp_gw.lua"

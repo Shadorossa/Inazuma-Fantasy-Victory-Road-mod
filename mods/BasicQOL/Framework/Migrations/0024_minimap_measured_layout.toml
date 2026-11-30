@@ -1,0 +1,81 @@
+type = "VRFW.Framework.Migration"
+# The pitch minimap is placed from its own joints and the rival's TENSION bar and kizuna plate joints, measured in the
+# game (owner report 2026-11-28: the map covered the TENSION header). The hand-picked hud_layout.minimap_half_w /
+# minimap_half_h / minimap_right_dx / minimap_plate_height / minimap_tension_height / minimap_plate_dx /
+# minimap_screen_down have no reader any more (minimap_bar_right_dx replaces minimap_right_dx with another origin), so a
+# player's config.toml override of them is removed.
+schema = 1
+number = 24
+id = "BasicQOL.minimap_measured_layout"
+description = "The config overrides of the hand-picked minimap sizes and offsets are removed (the minimap is placed from measured joints)"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.BasicQOL.hud_layout.minimap_half_w"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "BasicQOL.hud_layout.minimap_half_w"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.BasicQOL.hud_layout.minimap_half_h"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "BasicQOL.hud_layout.minimap_half_h"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.BasicQOL.hud_layout.minimap_right_dx"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "BasicQOL.hud_layout.minimap_right_dx"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.BasicQOL.hud_layout.minimap_plate_height"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "BasicQOL.hud_layout.minimap_plate_height"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.BasicQOL.hud_layout.minimap_tension_height"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "BasicQOL.hud_layout.minimap_tension_height"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.BasicQOL.hud_layout.minimap_plate_dx"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "BasicQOL.hud_layout.minimap_plate_dx"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.BasicQOL.hud_layout.minimap_screen_down"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "BasicQOL.hud_layout.minimap_screen_down"

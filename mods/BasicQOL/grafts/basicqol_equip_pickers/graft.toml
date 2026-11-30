@@ -1,0 +1,47 @@
+# BasicQOL equip pickers (docs/mods/basicqol.md, B3): the kit picker (honeycomb of kit icons beside the four models,
+# Y = Home / Away, X = the kit's variant) and the emblem picker (full-width honeycomb of whole rows, the series tab
+# row under it stepped with LB / RB over the game's and the mods' tabs, the info line under the row), both on
+# VRFW.equip_grid.
+name = "basicqol_equip_pickers"
+mod = "BasicQOL"
+order = 310
+module = "lua_bridge"
+requires = []
+conflicts = []
+wraps = ["CheckTeamDockUniformEquip", "FinalizeMenu", "OnChangeFocus", "OnEnter", "OnFunction", "OnInit", "OnOpenLayer", "OnSetupLayer", "Step", "UpdateCharaModel", "UpdateItemEquipLine", "UpdateItemEquipMenu"]
+description = "BasicQOL: kit and emblem pickers"
+
+[[files]]
+stem = "equip_uniform_menu_list"
+
+  # The list's first focus: a team wearing the away twin of its kit item starts on that item's row.
+  [[files.ops]]
+  type = "insert_before"
+  point = "equip_uniform_menu_list.OnSetupLayer.KitPickerFocus"
+  text = '''
+      team_set_info2 = BasicQOL.kit_picker.focus_uniform(team_set_info2)
+'''
+  crc = "none"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "picker_common.lua"
+  marker = "basicqol_equip_pickers_common"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "kit_picker.lua"
+  marker = "basicqol_equip_pickers_kit"
+
+[[files]]
+stem = "equip_emblem_menu_list"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "picker_common.lua"
+  marker = "basicqol_equip_pickers_common"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "emblem_picker.lua"
+  marker = "basicqol_equip_pickers_emblem"

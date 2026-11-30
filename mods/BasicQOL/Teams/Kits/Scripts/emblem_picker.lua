@@ -1,0 +1,117 @@
+-- Emblem picker data (docs/mods/basicqol.md, B3): the team and series names the picker's info line shows for an
+-- emblem, and the emblems of a series tab, both from the game tables (belong_team, item_config, chara_series).
+BasicQOL = BasicQOL or {}
+
+local T = require "lib/original_names_tables"
+local Catalogue = VRFW.catalogue
+local u32 = VRFW.ids.unsigned
+local log, warn = VRFW.logger("emblem_picker")
+
+local team_text_of = nil
+-- Emblem -> the name text of the first belong_team row that wears it in any era, read once.
+local function emblem_teams()
+  if team_text_of then
+    return team_text_of
+  end
+  team_text_of = {}
+  local found = 0
+  for _, row in ipairs(Catalogue.teams() or {}) do
+    for _, emblem in pairs(row.emblems or {}) do
+      if emblem ~= 0 and row.name_text ~= 0 and team_text_of[emblem] == nil then
+        team_text_of[emblem] = row.name_text
+        found = found + 1
+      end
+    end
+  end
+  log(string.format("%d emblem(s) named after their team", found))
+  return team_text_of
+end
+
+local series_text_of = nil
+-- Series type -> its name text, read once.
+local function series_texts()
+  if series_text_of then
+    return series_text_of
+  end
+  series_text_of = {}
+  for _, series in ipairs(Catalogue.series()) do
+    if series_text_of[series.ty] == nil then
+      series_text_of[series.ty] = series.name_text
+    end
+  end
+  return series_text_of
+end
+
+-- The text `id` of game text table `tbl` in the game's language (English when the language lacks the table); nil
+-- when there is none.
+local function game_text(tbl, id)
+  if id == nil or id == 0 then
+    return nil
+  end
+  local ok_lang, lang = pcall(VRFW.files.game_language)
+  for _, l in ipairs({ ok_lang and lang or "en", "en" }) do
+    local ok, rows = pcall(VRFW.files.text_rows, T.text_key(l, tbl), { id })
+    local row = ok and type(rows) == "table" and rows[id] or nil
+    local s = row and row[0]
+    if type(s) == "string" and s ~= "" and s:sub(1, 1) ~= "<" then
+      return T.strip_furigana(s)
+    end
+  end
+  return nil
+end
+
+-- The first series type of `emblem` in item_config's series rows; nil when it has none.
+local function series_of(emblem)
+  local types = Catalogue.item_series()[emblem]
+  local first = nil
+  for ty in pairs(types or {}) do
+    if first == nil or ty < first then
+      first = ty
+    end
+  end
+  return first
+end
+
+--- CMND_BASICQOL_EMBLEM_NAMES (emblem) -> { team, series }: texts in the game's language, "" for one the tables do
+--- not give (the picker then shows the emblem item's own name).
+function BasicQOL.EmblemNames(emblem)
+  if type(emblem) ~= "number" then
+    return { team = "", series = "" }
+  end
+  emblem = u32(emblem)
+  local ok, team = pcall(function()
+    return game_text(T.TEAM, emblem_teams()[emblem])
+  end)
+  if not ok then
+    warn("team name of emblem " .. tostring(emblem) .. " not read (" .. tostring(team) .. ")")
+    team = nil
+  end
+  local ok_series, series = pcall(function()
+    local ty = series_of(emblem)
+    return ty and game_text(T.SERIES_TEXT, series_texts()[ty]) or nil
+  end)
+  if not ok_series then
+    warn("series name of emblem " .. tostring(emblem) .. " not read (" .. tostring(series) .. ")")
+    series = nil
+  end
+  return { team = team or "", series = series or "" }
+end
+
+-- Series type -> the number of emblems item_config gives it (0 = every emblem of the emblem table), read once.
+local totals = nil
+
+--- CMND_BASICQOL_EMBLEM_TOTAL (series type, 0 = every series) -> the emblems the game has in that series.
+function BasicQOL.EmblemTotal(series_type)
+  if totals == nil then
+    totals = { [0] = 0 }
+    local series = Catalogue.item_series()
+    for emblem in pairs(Catalogue.emblem_ids() or {}) do
+      totals[0] = totals[0] + 1
+      for ty in pairs(series[emblem] or {}) do
+        totals[ty] = (totals[ty] or 0) + 1
+      end
+    end
+    log(string.format("%d emblem(s) in the emblem table", totals[0]))
+  end
+  return totals[type(series_type) == "number" and series_type or 0] or 0
+end

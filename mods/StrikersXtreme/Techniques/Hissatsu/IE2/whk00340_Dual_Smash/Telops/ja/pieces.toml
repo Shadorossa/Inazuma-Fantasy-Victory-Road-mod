@@ -1,0 +1,53 @@
+type = "VRFW.TelopPieces"
+schema = 1
+# GK/103340_dual_smash (scn.bin@0xC2F0000): the pane tree and keys of the GO Strikers 2013 telop; frames at `fps`, layout units (y up).
+fps = 60
+length = 100
+canvas = [640.0, 480.0]
+picture = "telop.png"
+
+[[node]]
+name = "RootPane"
+position = [0.0, 0.0]
+size = [640.0, 480.0]
+
+[[node]]
+name = "Master"
+parent = "RootPane"
+position = [0.0, 0.0]
+size = [852.0, 436.0]
+inherit_alpha = true
+
+[[node]]
+name = "003_btm_1"
+parent = "Master"
+box = [430, 0, 426, 190]
+position = [-65.0, 68.0]
+size = [426.0, 190.0]
+alpha = 0.749
+keys.alpha = [[0.0, 0.0, 0.0832], [9.0, 0.749, 0.0832]]
+
+[[node]]
+name = "001_top_1"
+parent = "Master"
+box = [0, 0, 428, 190]
+position = [-74.0, 67.0]
+size = [428.0, 190.0]
+keys.alpha = [[0.0, 0.0, 0.1111], [9.0, 1.0, 0.1111]]
+
+[[node]]
+name = "004_btm_2"
+parent = "Master"
+box = [380, 192, 376, 146]
+position = [102.0, -90.0]
+size = [376.0, 146.0]
+alpha = 0.749
+keys.alpha = [[0.0, 0.0, 0.0832], [9.0, 0.749, 0.0832]]
+
+[[node]]
+name = "002_top_2"
+parent = "Master"
+box = [0, 192, 378, 146]
+position = [92.0, -91.0]
+size = [378.0, 146.0]
+keys.alpha = [[0.0, 0.0, 0.1111], [9.0, 1.0, 0.1111]]

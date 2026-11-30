@@ -1,0 +1,79 @@
+type = "VRFW.Character"
+schema = 2
+language = "en"
+
+# Suzaku: forward, fire, on the retail tall c000301 skeleton, wearing his own outfit (Characters/Series/IEYokaiWatch/c90730000_Suzaku/Kits/suzaku_outfit.toml; force_kit 1: no team kit replaces it).
+# Authored stats, inside the range of the rank-3 forward cards of this mod (rolled with seed 20261118): kick and agility in their upper half, the rest in their lower half.
+[[add]]
+id = "suzaku"
+base = "c05029720"  # template: Luke Triton (own clothes, no kit)
+order = 211
+name.ja = "朱雀"
+name.en = "Suzaku"
+name.es = "Suzaku"
+name.fr = "Suzaku"
+name.de = "Suzaku"
+name.it = "Suzaku"
+name.pt = "Suzaku"
+name.zh_hans = "朱雀"
+name.zh_hant = "朱雀"
+short.ja = "朱雀"
+short.en = "Suzaku"
+short.es = "Suzaku"
+short.fr = "Suzaku"
+short.de = "Suzaku"
+short.it = "Suzaku"
+short.pt = "Suzaku"
+short.zh_hans = "朱雀"
+short.zh_hant = "朱雀"
+upper = "SUZAKU"
+description.ja = "[剣/けん]を[携/たずさ]える[妖怪/ようかい]の[一人/ひとり]、\n[炎/ほのお]をまとう[朱/しゅ]の[霊鳥/れいちょう]。"
+description.en = "One of the Sword Bearers: the vermilion\nbird of the south, wrapped in flames."
+description.es = "Uno de los Portadores de la Espada: el ave\nbermellón del sur, envuelta en llamas."
+description.fr = "L'un des Porteurs d'épée : l'oiseau\nvermillon du sud, drapé de flammes."
+description.de = "Einer der Schwertträger: der zinnoberrote\nVogel des Südens, in Flammen gehüllt."
+description.it = "Uno dei Portatori di Spada: l'uccello\nvermiglio del sud, avvolto dalle fiamme."
+description.pt = "Um dos Portadores da Espada: a ave\nvermelhão do sul, envolta em chamas."
+description.zh_hans = "持剑妖怪之一，\n身披烈焰的南方朱红灵鸟。"
+description.zh_hant = "持劍妖怪之一，\n身披烈焰的南方朱紅靈鳥。"
+
+[add.base_row]
+id = 0x6327AAE6  # crc32("c90730000")
+name = "c90730000"
+name_text = 0xF596AD02  # crc32("c90730000_name")
+short_name_text = 0x88EEE168  # crc32("c90730000_short")
+upper_name_text = 0x6999AE56  # crc32("c90730000_upper")
+description_text = 0x4F4C13D4  # crc32("c90730000_description")
+model = 0xD0530313
+  # album only: not on any team, so Luke's belong team is cleared
+team_1 = 0
+team_2 = 0
+team_3 = 0x81320030  # crc32("inazuma_fantasy_belong_team_yokai_watch"): the bank's and album's Yo-kai Watch tab
+
+[add.new_model]
+id = 0xD0530313  # crc32("c90730000_model")
+from = "c05029720"
+[add.new_model.cells]
+body = 0x701DD8B6  # crc32("c90730000_body"), Characters/Series/IEYokaiWatch/yokai_bodies.toml
+head_mesh_path = "_face/90_FANTASY/c90730000/c90730000.g4md"
+clothes = 0xC78D82E4  # crc32("u90730000_10"), his outfit, Characters/Series/IEYokaiWatch/c90730000_Suzaku/Kits/suzaku_outfit.toml
+skin_color = 0xFCDFDBFF  # his skin: the most common colour of his face texture between mouth and eyes (the outfit's skin part draws the wearer's skin colour)
+shoes = 0
+gloves = 0
+force_kit = 1
+
+[[add.cards]]
+id = 0xBDA14BD7  # crc32("c90730000_card")
+from = 0xEDB0B29D  # template: Luke Triton's card
+order = 211
+element = "fire"
+position = "fw"
+rank = 3
+growth = "normal"
+stats = { kick = 376, control = 256, technique = 244, pressure = 162, physical = 151, intelligence = 190, agility = 226, luck = 106, freedom = 0 }
+moves = [
+    { move = "whs03190", level = 1 },                     # Flaming Firebird (shot, fire, 360)
+    { move = "who00270", level = 20 },                    # Gale Dash (dribble, fire, 440): his running move
+    { move = "who01230", level = 38 },                    # Magmire (dribble, fire, 540)
+    { move = "whs02570", level = 60 },                    # Volcanic Lightning (shot, fire, 640)
+  ]

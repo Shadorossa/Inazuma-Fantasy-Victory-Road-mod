@@ -1,0 +1,20 @@
+type = "VRFW.Image"
+# Formation description box (soccer11_13, «4-4-2 F-Fantasma ...»): square flat box, no drop shadow. The box
+# interior is stretched over the old 20 px shadow margin, which turns transparent.
+schema = 1
+
+[[VRFW.ImageRecipe]]
+id = "box_flat"
+game = "#/menu/00_soccer/soccer11/soccer11_13/soccer11_13.g4tx"
+sprite = "win_formation01"
+ops = [
+    { op = "crop", box = [32, 32, 888, 288] },
+    { op = "resize", size = [880, 280] },
+    { op = "crop", box = [-20, -20, 900, 300] },
+]
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/00_soccer/soccer11/soccer11_13/soccer11_13.g4tx"
+id = "win_formation01"
+recipe = "box_flat"
+size = [920, 320]

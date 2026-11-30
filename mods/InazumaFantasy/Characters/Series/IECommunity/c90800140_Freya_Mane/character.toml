@@ -1,0 +1,87 @@
+type = "VRFW.Character"
+schema = 2
+language = "en"
+
+# Freya Mane: goalkeeper of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the
+# game's character editor and sent as her avatar code. The code is decoded at build time (docs/formats/avatar-code.md);
+# she is a player drawn from that recipe, not an avatar: no avatar save slot is read or written. Stats, moves and the
+# description as the supporter asked; her passive Moon Lover: Characters/Passives.
+[[add]]
+id = "freya_mane"
+base = "c01000210"  # template: Joseph King (goalkeeper)
+order = 313
+gender = "female"
+name.ja = "Freya Mane"
+name.en = "Freya Mane"
+name.zh_hans = "Freya Mane"
+name.zh_hant = "Freya Mane"
+name.es = "Freya Mane"
+name.fr = "Freya Mane"
+name.de = "Freya Mane"
+name.it = "Freya Mane"
+name.pt = "Freya Mane"
+short.ja = "Freya Mane"
+short.en = "Freya Mane"
+short.zh_hans = "Freya Mane"
+short.zh_hant = "Freya Mane"
+short.es = "Freya Mane"
+short.fr = "Freya Mane"
+short.de = "Freya Mane"
+short.it = "Freya Mane"
+short.pt = "Freya Mane"
+upper = "FREYA MANE"
+description.ja = "ルナフレイヤ学園のキャプテン。\n満月の日はいつも以上に\nやる気に満ちている。"
+description.en = "Captain of Lunafreya High. On full-moon\ndays she is more fired up than usual."
+description.zh_hans = "月芙蕾雅学园的队长。\n满月之日，她比平时更有干劲。"
+description.zh_hant = "月芙蕾雅學園的隊長。\n滿月之日，她比平時更有幹勁。"
+description.es = "Capitana del Instituto Lunafreya. Los días de\nluna llena está más motivada de lo normal."
+description.fr = "Capitaine du lycée Lunafreya. Les jours de\npleine lune, elle est plus motivée que jamais."
+description.de = "Kapitänin der Lunafreya-Schule. Bei Vollmond\nist sie noch motivierter als sonst."
+description.it = "Capitana dell'Istituto Lunafreya. Nei giorni\ndi luna piena è più motivata del solito."
+description.pt = "Capitã do Instituto Lunafreya. Nos dias de\nlua cheia está mais motivada do que o normal."
+
+[add.base_row]
+id = 0xB07FCDD0  # crc32("c90800140")
+name = "c90800140"
+name_text = 0xB5BCC64A  # crc32("c90800140_name")
+short_name_text = 0xF0A902A1  # crc32("c90800140_short")
+upper_name_text = 0x11DE4D9F  # crc32("c90800140_upper")
+description_text = 0x4AFEB8CB  # crc32("c90800140_description")
+model = 0xA814E0DA
+  # album only: not on any team, so the template's belong teams are cleared
+team_1 = 0
+team_2 = 0
+team_3 = 0x5AA01EAF  # crc32("evt_belong_team_community"): the bank's Community tab
+
+# Her look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
+# code, a head model with the face texture baked from the code and the hair as extra meshes
+# (Characters/Series/IECommunity/c90800140_Freya_Mane/Model, Models/h90800140N, Characters/Series/IECommunity/c90800140_Freya_Mane/c90800140_Freya_Mane.looks.toml; scratch avatar baker, docs/guides/community-character.md).
+[add.new_model]
+id = 0xA814E0DA  # crc32("c90800140_model")
+from = "c01000210"
+avatar_code = "D&vE 3D!7 uNXD wYf* HepD cqD? =8># V#M7 <F#t 93v4 tiXY Au5k VG+v rDqD K95H 5UND ws6A t9Jw rpHJ g"
+[add.new_model.cells]
+body = 0xDF68296A  # body_female (skeleton c000101): the retail twin of the code's body type edit_body_female, as the game's own editor-made characters (the edit_ rigs belong to the avatar editor's composite)
+head_mesh_path = "_face/20_EDIT/c90800140/c90800140.g4md"  # face51_nose01
+head_texture_path = "_face/20_EDIT/c90800140/c90800140.g4tx"
+skin_color = 0xFBD6C8FF  # the code's skin colour
+exmesh_1 = 0xFD5FB959  # crc32("h908001401"): hairF049
+exmesh_2 = 0x6456E8E3  # crc32("h908001402"): hairB037
+exmesh_3 = 0  # two hair models
+facial_motion = 0  # the baked head has no face joints (as the game's editor-made characters' rows)
+
+[[add.cards]]
+id = 0xFD8B209F  # crc32("c90800140_card")
+from = 0x33D11B4C  # template: Joseph King's card
+order = 313
+position = "gk"
+element = "forest"
+stats = { kick = 145, control = 163, technique = 191, pressure = 237, physical = 260, intelligence = 175, agility = 294 }
+moves = [
+    { move = "whk01460", level = 1 },                     # Escudo lunar / Lunar Eclipse
+    { move = "whk01110", level = 20 },                    # Despeje medialuna / Crescent Cross
+    { move = "whk93027", level = 38 },                    # El anochecer / Nightfall (Techniques/Hissatsu/nightfall)
+    { move = "who00630", level = 60 },                    # Ultraluna / Ultra Moon
+    { move = "whs03320", level = 80 },                    # Chut de luna llena / Crescent Kick
+    { move = "whk01500", level = 100 },                   # Dimensión Kamakura / Diamond Igloo
+  ]

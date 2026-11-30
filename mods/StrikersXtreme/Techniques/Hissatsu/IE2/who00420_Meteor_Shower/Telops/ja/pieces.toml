@@ -1,0 +1,35 @@
+type = "VRFW.TelopPieces"
+schema = 1
+# MF/101410_meteor_shower (scn.bin@0xC1BC000): the pane tree and keys of the GO Strikers 2013 telop; frames at `fps`, layout units (y up).
+fps = 60
+length = 100
+canvas = [640.0, 480.0]
+picture = "telop.png"
+
+[[node]]
+name = "RootPane"
+position = [0.0, 0.0]
+size = [640.0, 480.0]
+
+[[node]]
+name = "Master"
+parent = "RootPane"
+position = [0.0, 0.0]
+size = [852.0, 436.0]
+inherit_alpha = true
+
+[[node]]
+name = "001_L"
+parent = "Master"
+box = [0, 0, 226, 124]
+position = [-130.0, -104.0]
+size = [226.0, 124.0]
+keys.alpha = [[0.0, 0.0, 0.125], [8.0, 1.0, 0.125]]
+
+[[node]]
+name = "002_R"
+parent = "Master"
+box = [228, 0, 236, 104]
+position = [115.0, -113.0]
+size = [236.0, 104.0]
+keys.alpha = [[0.0, 0.0, 0.125], [8.0, 1.0, 0.125]]

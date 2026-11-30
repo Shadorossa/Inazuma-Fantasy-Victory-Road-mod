@@ -1,0 +1,35 @@
+type = "VRFW.TelopPieces"
+schema = 1
+# MF/101570_echo_ball (scn.bin@0xC02C000): the pane tree and keys of the GO Strikers 2013 telop; frames at `fps`, layout units (y up).
+fps = 60
+length = 100
+canvas = [640.0, 480.0]
+picture = "telop.png"
+
+[[node]]
+name = "RootPane"
+position = [0.0, 0.0]
+size = [640.0, 480.0]
+
+[[node]]
+name = "Master"
+parent = "RootPane"
+position = [0.0, 0.0]
+size = [852.0, 436.0]
+inherit_alpha = true
+
+[[node]]
+name = "top_001echo"
+parent = "Master"
+box = [0, 82, 142, 66]
+position = [-82.0, -93.0]
+size = [142.0, 66.0]
+keys.alpha = [[0.0, 0.0, 0.1429], [7.0, 1.0, 0.1429]]
+
+[[node]]
+name = "top_002ball"
+parent = "Master"
+box = [0, 0, 164, 80]
+position = [71.0, -90.0]
+size = [164.0, 80.0]
+keys.alpha = [[0.0, 0.0, 0.1429], [7.0, 1.0, 0.1429]]

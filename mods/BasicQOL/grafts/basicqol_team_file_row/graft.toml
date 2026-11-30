@@ -1,0 +1,14 @@
+# BasicQOL «Export» | «Import» on the team dock (hook file): the last list row, below «Bench», two half-width cells of
+# VRFW.team_dock.half_rows (docs/framework/team-dock.md). It shows while the team templates are on (graft basicqol_team_templates).
+name = "basicqol_team_file_row"
+mod = "BasicQOL"
+order = 321
+module = "lua_bridge"
+requires = ["basicqol_team_templates"]
+conflicts = []
+wraps = []
+description = "BasicQOL: the team dock row «Export» | «Import» runs BasicQOL.team_file.export / import"
+
+[[hooks]]
+stem = "soccer_team_dock_menu"
+source = "basicqol_team_file_row.lua"

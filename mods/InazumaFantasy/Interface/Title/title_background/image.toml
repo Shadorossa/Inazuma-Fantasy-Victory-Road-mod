@@ -1,0 +1,71 @@
+type = "VRFW.Image"
+# The press-start key art: this mod's background of the title screen and the save slot list, one value of the
+# framework's «Title background» row and the default one while this mod is on (docs/framework/title-background.md).
+schema = 1
+
+[[VRFW.TitleBackground]]
+Name = "key_art"
+Text = "title_background_key_art"
+Order = 30
+Default = true
+
+# ---- the press-start key art (title_menu layer title00_01_title_top_st) ---------------------------------------------
+
+# the whole picture is the background; the two character sprites, the green light and the sun flare are emptied
+[[VRFW.ImageSprite]]
+atlas = "#/menu/50_title/title00/title00_01_st/title00_01_st.g4tx"
+id = "bg_sky01_st"
+recipe = "key_art"
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/50_title/title00/title00_01_st/title00_01_st.g4tx"
+id = "bg_chr02_st"
+recipe = "no_left_character"
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/50_title/title00/title00_01_st/title00_01_st.g4tx"
+id = "bg_chr01_st"
+recipe = "no_right_character"
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/50_title/title00/title00_01_st/title00_01_st.g4tx"
+id = "bg_green_eff01_st"
+recipe = "no_green_light"
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/50_title/title00/title00_01_st/title00_01_st.g4tx"
+id = "bg_lens_flare01_st"
+recipe = "no_flare"
+
+[[VRFW.ImageTexture]]
+atlas = "#/menu/50_title/title00/title00_01_st/title00_01_st.g4tx"
+id = "bg_cloud01_st"
+png = "pictures/star_ring.png"
+
+[[VRFW.ImageTexture]]
+atlas = "#/menu/50_title/title00/title00_01_st/title00_01_st.g4tx"
+id = "bg_cloud02_st"
+png = "pictures/star_frame.png"
+
+# ---- recipes ---------------------------------------------------------------------------------------------------------
+
+[[VRFW.ImageRecipe]]
+id = "key_art"
+png = "pictures/key_art.png"
+ops = [{ op = "resize", size = [5280, 2400] }, { op = "opaque" }]
+
+[[VRFW.ImageRecipe]]
+id = "no_left_character"
+canvas = [2008, 2384]
+
+[[VRFW.ImageRecipe]]
+id = "no_right_character"
+canvas = [1760, 1992]
+
+[[VRFW.ImageRecipe]]
+id = "no_green_light"
+canvas = [2640, 1200]
+
+[[VRFW.ImageRecipe]]
+id = "no_flare"
+canvas = [2356, 1200]

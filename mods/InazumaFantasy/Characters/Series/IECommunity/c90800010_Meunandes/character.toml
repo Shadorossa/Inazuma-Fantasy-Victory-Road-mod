@@ -1,0 +1,82 @@
+type = "VRFW.Character"
+schema = 2
+language = "en"
+
+# Meunandes: goalkeeper of the Community tab (how-to: docs/guides/community-character.md), made by a Patreon supporter in the game's character editor and sent as
+# its avatar code. The code is decoded at build time (docs/formats/avatar-code.md); he is a player drawn from that
+# recipe, not an avatar: no avatar save slot is read or written. Stats and moves as the supporter asked.
+[[add]]
+id = "meunandes"
+base = "c01000210"  # template: Joseph King (goalkeeper)
+order = 300
+name.ja = "Meunandes"
+name.en = "Meunandes"
+name.zh_hans = "Meunandes"
+name.zh_hant = "Meunandes"
+name.es = "Meunandes"
+name.fr = "Meunandes"
+name.de = "Meunandes"
+name.it = "Meunandes"
+name.pt = "Meunandes"
+short.ja = "Meunandes"
+short.en = "Meunandes"
+short.zh_hans = "Meunandes"
+short.zh_hant = "Meunandes"
+short.es = "Meunandes"
+short.fr = "Meunandes"
+short.de = "Meunandes"
+short.it = "Meunandes"
+short.pt = "Meunandes"
+upper = "MEUNANDES"
+description.ja = "Inazuma Fantasyの\nコミュニティの選手。"
+description.en = "A player of the\nInazuma Fantasy community."
+description.es = "Un jugador de la comunidad\nde Inazuma Fantasy."
+description.fr = "Un joueur de la communauté\nd'Inazuma Fantasy."
+description.de = "Ein Spieler der\nInazuma-Fantasy-Community."
+description.it = "Un giocatore della comunità\ndi Inazuma Fantasy."
+description.pt = "Um jogador da comunidade\nde Inazuma Fantasy."
+description.zh_hans = "Inazuma Fantasy\n社区的球员。"
+description.zh_hant = "Inazuma Fantasy\n社群的球員。"
+
+[add.base_row]
+id = 0xCCCA53A2  # crc32("c90800010")
+name = "c90800010"
+name_text = 0x2B2EE973  # crc32("c90800010_name")
+short_name_text = 0xAF321886  # crc32("c90800010_short")
+upper_name_text = 0x4E4557B8  # crc32("c90800010_upper")
+description_text = 0x77A60D4E  # crc32("c90800010_description")
+model = 0xF78FFAFD
+  # album only: not on any team, so Joseph King's belong teams are cleared
+team_1 = 0
+team_2 = 0
+team_3 = 0x5AA01EAF  # crc32("evt_belong_team_community"): the bank's Community tab
+
+# His look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
+# code, a head model with the face texture baked from the code (ears included) and the hair as extra meshes
+# (Characters/Series/IECommunity/c90800010_Meunandes/Model, Models/h90800010N, Characters/Series/IECommunity/c90800010_Meunandes/c90800010_Meunandes.looks.toml; scratch avatar baker, docs/guides/community-character.md).
+[add.new_model]
+id = 0xF78FFAFD  # crc32("c90800010_model")
+from = "c01000210"
+avatar_code = "Dvu# jw!7 xacG dNse HepD VqD# hW$e #Pyi N8Mq pDwq !4PR 5EKp WGEe ?avC GhBM BxND wi5N jTT? rp8& d"
+[add.new_model.cells]
+body = 0x46F67529  # body_tallmuscle (skeleton c000301): the retail twin of the code's body type edit_body_tallmuscle, as the game's own editor-made characters (the edit_ rigs belong to the avatar editor's composite)
+head_mesh_path = "_face/20_EDIT/c90800010/c90800010.g4md"  # face55_nose02 + ear001
+head_texture_path = "_face/20_EDIT/c90800010/c90800010.g4tx"
+skin_color = 0xFBD6C8FF  # the code's skin colour (3, 13, 63)
+exmesh_1 = 0x43281CD7  # crc32("h908000101"): hairF003
+exmesh_2 = 0xDA214D6D  # crc32("h908000102"): hairB018
+exmesh_3 = 0  # two hair models
+facial_motion = 0  # the baked head has no face joints (as the game's editor-made characters' rows)
+
+[[add.cards]]
+id = 0x63190FA6  # crc32("c90800010_card")
+from = 0x33D11B4C  # template: Joseph King's card
+order = 300
+position = "gk"
+stats = { kick = 279, control = 311, technique = 294, pressure = 337, physical = 347, intelligence = 311, agility = 366, luck = 306 }
+moves = [
+    { move = "whk00550", level = 1 },                     # Parada celestial / God Catch
+    { move = "whk01120", level = 20 },                    # Mano de pingüinos / Penguin the Hand
+    { move = "whk01510", level = 38 },                    # Anillo de Artemisa / Force Shield
+    { move = "whk01480", level = 60 },                    # Colmillo salvaje / Savage Beast Fang
+  ]

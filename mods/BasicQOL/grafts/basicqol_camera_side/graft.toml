@@ -1,0 +1,27 @@
+# BasicQOL side camera: at each match start the option row `camera` asks the framework camera service for the
+# preset BasicQOL.side (Match/Cameras/side.toml) or releases it (docs/framework/camera.md).
+name = "basicqol_camera_side"
+mod = "BasicQOL"
+order = 300
+module = "lua_bridge"
+requires = []
+conflicts = []
+wraps = ["OnInit", "Step"]
+description = "BasicQOL: requests the side camera preset at the match start"
+
+[[files]]
+stem = "soccer_constant_menu"
+expect = ['^function OnInit\(\)$', '^function Step\(\)$']
+
+  [[files.ops]]
+  type = "append_block"
+  source = "basicqol_camera_side.lua"
+
+# A 5 v 5 match runs soccer_battle_constant_menu (the same OnInit and Step).
+[[files]]
+stem = "soccer_battle_constant_menu"
+expect = ['^function OnInit\(\)$', '^function Step\(\)$']
+
+  [[files.ops]]
+  type = "append_block"
+  source = "basicqol_camera_side.lua"

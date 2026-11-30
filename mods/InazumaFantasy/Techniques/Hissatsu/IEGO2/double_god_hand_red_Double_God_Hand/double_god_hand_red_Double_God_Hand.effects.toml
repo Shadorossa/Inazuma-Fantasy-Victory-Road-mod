@@ -1,0 +1,76 @@
+type = "VRFW.Effect"
+schema = 1
+# double_god_hand_red: its base's effect object recoloured, loaded by its own events.
+
+# ---- double_god_hand_red (whk01090, red): ev63860100
+[[VRFW.EffectRecolor]]
+object = "ev63010900"
+copy = "ev63860100"
+hue = 0.0
+mode = "set"
+textures = ["hand_01", "hand_03", "hand_06", "whk0035_ef_05", "whk0035_ef_24", "whk0035_ef_46"]
+[VRFW.EffectRecolor.per_texture.hand_01]
+hue = 0.0
+mode = "set"
+saturation = 0.623
+value = 1.0
+[VRFW.EffectRecolor.per_texture.hand_03]
+hue = 0.0
+mode = "set"
+saturation = 1.0
+value = 0.996
+[VRFW.EffectRecolor.per_texture.hand_06]
+hue = 0.0
+mode = "set"
+saturation = 0.696
+value = 1.004
+[VRFW.EffectRecolor.per_texture.whk0035_ef_05]
+hue = 8.6
+mode = "set"
+saturation = 1.993
+value = 1.072
+[VRFW.EffectRecolor.per_texture.whk0035_ef_24]
+hue = 0.0
+mode = "set"
+saturation = 0.623
+value = 1.0
+[VRFW.EffectRecolor.per_texture.whk0035_ef_46]
+hue = 0.0
+mode = "set"
+saturation = 0.757
+value = 1.004
+
+[[VRFW.EffectRecolor]]
+object = "ev63860100"
+textures = ["whk0035_ef_47"]
+hue = 358.9
+mode = "set"
+saturation = 1.0
+value = 1.533
+colorize = 0.229
+
+[[VRFW.EffectRecolor]]
+object = "ev63860100"
+textures = "none"
+hue = 0.0
+mode = "set"
+vertex_colors = ["_200_c4_handlight_A_1", "_200_c4_handlight_A_2", "_201_c4_handlight_A_2", "_201_c4_handlight_A_3", "_250_c52_handlight_L_1_1", "_251_c3_handlight_L_1_2", "_252__05_handlight_R_1_1", "_253__05_handlight_R_1_2_Z", "_350_c4_09_c_hit_4_1", "_500__12_C_handlight1_1", "_503__12_C_handlight2_1_Z", "_506__12_L_hand_spark_1_1_new_Z1", "_506__12_L_hand_spark_1_1_new_Z2", "_507__12_L_hand_spark_1_2_new_Z1", "_507__12_L_hand_spark_1_2_new_Z2", "_550__13_C_hand_spark_1_1_new_Z", "_551__13_C_hand_spark_1_2_new_Z", "_552__13_C_hand_spark_2_1_new", "_553__13_C_hand_spark_2_2_new"]
+
+[[VRFW.EffectRecolor]]
+object = "ev63860100"
+textures = "none"
+hue = 0.0
+mode = "set"
+vertex_colors = ["_400_c52_handlight_L_2_1", "_401_c3_handlight_L_2_2_Z", "_402__10_handlight_R_2_1", "_403__10_handlight_R_2_2_Z", "_501__12_C_handlight1_2", "_504__12_C_handlight2_2_Z", "_558_c4_13_c_hit_3_1", "_559_c4_13_c_hit_3_2", "_607_c4_14_c_hit_5_1", "_750__26_a_hit_1_1_Z", "_751__26_a_hit_2_1_Z"]
+
+[[VRFW.EffectEventCommand]]
+event = "ev63_86010"
+command = "CMD_799A1EBA"  # LOAD_ACTOR_RESOURCE
+args = ["ev63010900"]
+set = ["ev63010900", "common/effect/event/ev63/ev63860100/ev63860100.objbin"]
+
+[[VRFW.EffectEventCommand]]
+event = "ev63_86011"
+command = "CMD_799A1EBA"  # LOAD_ACTOR_RESOURCE
+args = ["ev63010900"]
+set = ["ev63010900", "common/effect/event/ev63/ev63860100/ev63860100.objbin"]

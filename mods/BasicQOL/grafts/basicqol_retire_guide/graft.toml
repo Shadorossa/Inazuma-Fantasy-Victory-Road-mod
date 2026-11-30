@@ -1,0 +1,25 @@
+# BasicQOL: the pause «End match» prompt moves to the bottom right; the end-of-match prompt sits at the restart button height.
+name = "basicqol_retire_guide"
+order = 907
+module = "lua_bridge"
+mod = "BasicQOL"
+requires = []
+conflicts = []
+wraps = ["UpdateRetireButtonGuide", "UpdateGameEndButtonGuide"]
+description = "BasicQOL: retire prompt at the bottom right, end-of-match prompt at the restart button height"
+
+[[files]]
+stem = "soccer_constant_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "retire_guide.lua"
+  marker = "BasicQOL retire guide"
+
+[[files]]
+stem = "soccer_battle_constant_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "retire_guide.lua"
+  marker = "BasicQOL retire guide"

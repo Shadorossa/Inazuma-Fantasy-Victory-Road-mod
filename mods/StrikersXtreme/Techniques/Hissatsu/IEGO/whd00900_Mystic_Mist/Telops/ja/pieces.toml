@@ -1,0 +1,36 @@
+type = "VRFW.TelopPieces"
+schema = 1
+# DF/whd0021_deep_mist (scn.bin@0xBF28000): the pane tree and keys of the GO Strikers 2013 telop; frames at `fps`, layout units (y up).
+fps = 60
+length = 100
+canvas = [640.0, 480.0]
+picture = "telop.png"
+
+[[node]]
+name = "RootPane"
+position = [0.0, 0.0]
+size = [640.0, 480.0]
+
+[[node]]
+name = "Master"
+parent = "RootPane"
+position = [0.0, 0.0]
+size = [852.0, 436.0]
+
+[[node]]
+name = "bg"
+parent = "Master"
+box = [0, 132, 532, 100]
+position = [0.5, -92.0]
+size = [532.0, 100.0]
+alpha = 0.0
+keys.alpha = [[0.0, 0.0, 0.1111], [9.0, 1.0, 0.1111]]
+
+[[node]]
+name = "top"
+parent = "Master"
+box = [0, 0, 506, 130]
+position = [-2.0, -89.0]
+size = [506.0, 130.0]
+alpha = 0.0
+keys.alpha = [[0.0, 0.0, 0.1111], [9.0, 1.0, 0.1111]]

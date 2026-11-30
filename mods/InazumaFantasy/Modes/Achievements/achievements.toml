@@ -1,0 +1,19 @@
+type = "VRFW.Achievement"
+# The achievements of Inazuma Fantasy. They stand on Victory Road Deluxe's Logros screen (a required mod): its grades
+# (difficulty "VictoryRoadDeluxe.<letter>", its pedestals and rewards) and its SD figures (the SDSeries folders (`<kind>/SDSeries/`), dark while
+# locked through its [[silhouette]]); the category is Victory Road Deluxe's «Matches» (docs/framework/achievements.md).
+schema = 1
+
+# The Daily Legendary Rival of the free matches beaten once: counted on the signal the daily rival sends at the first win
+# of each day (the row's game won at its class; Modes/FreeMatch/DailyRival/daily_rival.toml `signal`).
+# Reward: the grade's (A) and the player card Fubuki Himekawa (Characters/Series/IEYokaiWatch/c90710000_Fubuki_Himekawa, card c90710000_card) at level 1.
+[[add]]
+id = "daily_rival_beaten"
+category = "evt_achievement_category_matches"
+order = 20
+title = "evt_achievement_daily_rival_beaten_title"
+description = "evt_achievement_daily_rival_beaten_description"
+figure = "VictoryRoadDeluxe.sd490221500"
+difficulty = "VictoryRoadDeluxe.a"
+on = "script:signal:InazumaFantasy.daily_rival_beaten"
+reward_cards = { c90710000_card = 1 }

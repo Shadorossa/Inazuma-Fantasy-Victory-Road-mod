@@ -1,0 +1,12 @@
+type = "VRFW.Framework.Migration"
+# The row obtained_to_bank is gone (owner 2026-11-17): obtained players go to the bank as one part of VictoryRoadDeluxe's
+# row duplicate_players while it is off. A stored choice of the old row has no reader, so it is removed.
+schema = 1
+number = 13
+id = "BasicQOL.obtained_to_bank_row_removed"
+description = "The row obtained_to_bank is removed: the behaviour belongs to VictoryRoadDeluxe's duplicate players row"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_option_row"
+id = "BasicQOL.obtained_to_bank"

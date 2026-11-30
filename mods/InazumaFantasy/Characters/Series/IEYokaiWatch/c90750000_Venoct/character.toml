@@ -1,0 +1,81 @@
+type = "VRFW.Character"
+schema = 2
+language = "en"
+
+# Venocto (Venoct), the serpent ninja Yo-kai in his small Yo-kai Watch 4 form: wind forward, his own body (model row with force_kit 1: no team kit replaces his own clothes),
+# built as Komasan from the owner's Yo-kai Watch 4 dump. Stats: Komasan's card total, kick-led.
+[[add]]
+id = "venocto"
+base = "c05029720"  # template: Luke Triton (own clothes, no kit)
+order = 213
+name.ja = "オロチ"
+name.en = "Venoct"
+name.es = "Venocto"
+name.fr = "Venoct"
+name.de = "Venoct"
+name.it = "Venoct"
+name.pt = "Venoct"
+name.zh_hans = "大蛇"
+name.zh_hant = "大蛇"
+short.ja = "オロチ"
+short.en = "Venoct"
+short.es = "Venocto"
+short.fr = "Venoct"
+short.de = "Venoct"
+short.it = "Venoct"
+short.pt = "Venoct"
+short.zh_hans = "大蛇"
+short.zh_hant = "大蛇"
+upper = "VENOCT"
+description.ja = "[忍/しの]びの[術/じゅつ]を[操/あやつ]る\n[蛇/へび]の[妖怪/ようかい]。"
+description.en = "A serpent Yo-kai\nwho wields ninja arts."
+description.es = "Un yo-kai serpiente\nque domina las artes ninja."
+description.fr = "Un Yo-kai serpent\nmaître des arts ninja."
+description.de = "Ein Schlangen-Yo-kai,\nder Ninjakünste beherrscht."
+description.it = "Uno Yo-kai serpente\nesperto di arti ninja."
+description.pt = "Um Yo-kai serpente\nque domina as artes ninja."
+description.zh_hans = "精通忍术的\n蛇之妖怪。"
+description.zh_hant = "精通忍術的\n蛇之妖怪。"
+
+[add.base_row]
+id = 0xEC675F46  # crc32("c90750000")
+name = "c90750000"
+name_text = 0xF888DD45  # crc32("c90750000_name")
+short_name_text = 0x605B2B2B  # crc32("c90750000_short")
+upper_name_text = 0x812C6415  # crc32("c90750000_upper")
+description_text = 0xE878A4DC  # crc32("c90750000_description")
+model = 0x38E6C950
+  # album only: not on any team, so Luke's belong team is cleared
+team_1 = 0
+team_2 = 0
+team_3 = 0x81320030  # crc32("inazuma_fantasy_belong_team_yokai_watch"): the bank's and album's Yo-kai Watch tab
+sort_order = 23  # Yo-kai Watch 4 Ukiukipedia No. 23 (Yo-kai list): the album lists the Yo-kai Watch tab by it
+
+[add.new_model]
+id = 0x38E6C950  # crc32("c90750000_model")
+from = "c05029720"
+[add.new_model.cells]
+skeleton_path = "_face/90_FANTASY/c90750000/c90750000.objbin"
+body = 0x7D03A8F1  # crc32("c90750000_body"), Characters/Series/IEYokaiWatch/yokai_bodies.toml
+head_mesh_path = "_face/90_FANTASY/c90750000/c90750000.g4md"
+clothes = 0x01E28B63  # crc32("u90750000_10"), Characters/Series/IEYokaiWatch/c90750000_Venoct/c90750000_Venoct.looks.toml
+shoes = 0
+gloves = 0
+force_kit = 1
+skin_color = 0xEFF0D3FF  # the skin around his eyes: the colour the menu tints the neck of the kit bust.
+
+[[add.cards]]
+id = 0xB0BF3B90  # crc32("c90750000_card")
+from = 0xEDB0B29D  # template: Luke Triton's card
+order = 213
+element = "wind"
+position = "fw"
+rank = 3
+growth = "normal"
+stats = { kick = 360, control = 250, technique = 265, pressure = 150, physical = 190, intelligence = 220, agility = 230, luck = 172, freedom = 0 }
+moves = [
+    { move = "who00180", level = 1 },                     # Whirlwind Cut (dribble, wind, 360)
+    { move = "whs02440", level = 20 },                    # Parkour Power (shot, wind, 440)
+    { move = "who01450", level = 38 },                    # Starstruck (dribble, wind, 540)
+    { move = "whs02680", level = 60 },                    # Twister Tornado (shot, wind, 640)
+  ]

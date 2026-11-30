@@ -1,23 +1,19 @@
-
+# The update channel of the Inazuma Fantasy release from 0.4.0 on (docs/framework/auto-update.md, "Update channels").
+# A channel's mod list can never grow, so the 0.4.0 mod set is a new channel with its index on its own branch; the
+# 0.3.x channel (id InazumaFantasy, branch main) stays as it was, and the installer moves 0.3.x players here.
 [[VRFW.UpdateChannel]]
-id = "InazumaFantasy"
+id = "InazumaFantasyPack"
 title = "Inazuma Fantasy"
 raw_url = "https://raw.githubusercontent.com/Shadorossa/Inazuma-Fantasy-Victory-Road-mod/"
-index_ref = "main"
+index_ref = "inazuma-fantasy"
 public_key = "311b04b838548b75bb1c281dedd058d02215f3498a588a83022d245f4165691f"
-baseline = "update_baseline.signed"
+baseline = "inazuma_fantasy_baseline.signed"
 loader = true
 mods = [
     "VRFW",
+    "BasicQOL",
+    "StrikersXtreme",
+    "VictoryRoadDeluxe",
     "InazumaFantasy",
-    "BattleBayDeluxe",
-    "BetterQoL",
-    "BetterUI",
-    "CharacterReforged",
-    "ChronicleDeluxe",
-    "FootballReforged",
-    "HissatsuReforged",
-    "IECross",
-    "MissingContent",
 ]
-logo = 'content\images\menu\50_title\title_art\logo_{lang}.png'
+logo = 'Interface\Title\title_art\logos\logo_{lang}.png'

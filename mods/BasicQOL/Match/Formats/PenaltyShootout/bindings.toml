@@ -1,0 +1,9 @@
+type = "VRFW.Rule.Binding"
+read_order = "PenaltyShootout"
+schema = 1
+# Chronicle battles with the player's own team (match mode chronicle: play mode 4, the user's own team; heroic battles,
+# gates, route nodes) get the shoot-out ruleset of this part over VRFW's base «chronicle». The story-team battles
+# (chronicle_story_team) keep the base one: their rows run their own scripts.
+[edit.modes]
+chronicle = "chronicle_tie_break"
+chronicle_small = "chronicle_tie_break"

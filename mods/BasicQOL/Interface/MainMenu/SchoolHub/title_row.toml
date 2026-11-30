@@ -1,0 +1,24 @@
+type = "VRFW.Menu"
+# The main menu's «South Cirrus school» entry (docs/framework/title-row.md, docs/plans/mods/basicqol-school-hub.md):
+# the press asks the framework to walk into the school scene (CMND_VRFW_MENU_SCENE_WALK with the entry's key, which is
+# the scene's key BasicQOL.school_hub): the game resets straight to the title, which walks in at the place kept last
+# time (else at the main gate). Pressed on the main menu over the school, it walks again. Its order puts it right after
+# «Game modes» (250) and before Kizuna Station (300).
+# Locked for now (owner 2026-11-26: the school cannot be played yet): the button shows greyed and a press only buzzes and
+# says so. `state = "shown"` (or deleting the line) opens it again; everything else stays as it is.
+schema = 2
+
+[[add]]
+host = "title_menu_2.upper"
+id = "school_hub"
+text = "BasicQOL.SchoolHub"
+icon = "title00_07:basicqol_school_hub_icon_btn"
+order = 260
+action = { command = "CMND_VRFW_MENU_SCENE_WALK" }
+state = "locked"
+
+[add.title]
+plate = ["basicqol_school_hub_btn_base_on", "basicqol_school_hub_btn_base_off"]
+flavor = "BasicQOL.SchoolHubFlavor"
+players = 1
+locked_text = "BasicQOL.SchoolHubLocked"

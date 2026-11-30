@@ -1,0 +1,11 @@
+type = "VRFW.Menu"
+# The avatar attribute screen's Select row (docs/mods/basicqol.md «Avatar file»): Select (CMD_FUNC2, Tab on the keyboard;
+# free on this layer, the screen's own keys are CMD_FUNC3 «Código de avatar» and CMD_FUNC4) writes the avatar to a player
+# file through avatar_file/chara_edit_recipe_menu/100_avatar_file.lua.
+schema = 2
+
+[[VRFW.MenuPatch]]
+menu = "chara_edit_recipe_menu"
+add_commands = [
+    { layer = "avatar01_60_recipe_window", input = "CMD_FUNC2", command = "CMD_FUNCTION", arg = "basicqol_avatar_file_export", flag = 1 },
+]

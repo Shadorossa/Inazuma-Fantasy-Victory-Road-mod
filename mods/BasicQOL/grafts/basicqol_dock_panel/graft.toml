@@ -1,0 +1,17 @@
+# BasicQOL dock panel: «Plantilla de equipo» (soccer_team_dock_menu) re-laid out: the left panel, the header bar, the
+# dock number arrows, the attack / defense block under the goalkeeper, mods' dock buttons and the team editor's icons
+# under the synergy buttons, the pad over the new layout, and no team settings / formation rows in the list
+# (docs/mods/basicqol.md, B6). The layout tables are the frozen output of the old layout builder.
+name = "basicqol_dock_panel"
+mod = "BasicQOL"
+order = 340
+module = "lua_bridge"
+requires = []
+conflicts = []
+wraps = []   # VRFW.host handlers of the hosted soccer_team_dock_menu
+description = "BasicQOL: the team dock re-laid out (panel, header bar, dock buttons, pad)"
+
+[[hooks]]
+stem = "soccer_team_dock_menu"
+source = "basicqol_dock_panel.lua"
+include = { "@DOCK_LAYOUT@" = "basicqol_dock_panel_layout.lua" }

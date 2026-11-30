@@ -1,0 +1,33 @@
+type = "VRFW.Menu"
+# Free match team list («Partido libre», soccer_vs_cpu_list_menu, «Elige un equipo …»): one column, 10 rows on
+# screen instead of 9, in the empty band the retail list leaves above the help bar.
+# * The list layout team05_03_evt_fm10.g4pkm is the retail team05_03 with one more row joint after _list10, the rows
+#   at the pitch that fits the new view and the scissor / scrollbar grown to it; built once from the retail layout
+#   and mViewNum below, frozen in Menus/team05_03.
+# * Navigation, scrolling (one row per step), the scrollbar, the cursor and the focus stay native: mViewNum is the
+#   view, mLocatorNum the row locators (view + one above + one below), the row layers one per locator.
+# * The object names the retail atlas team05_03.g4tx (scroll line and knob sprites) with a Texture row: the retail
+#   object has none, because the game loads the atlas of the layout's own stem; the copy's stem has no atlas, and
+#   without that row the scroll bar and the formation board's pitch lines were not drawn (owner A/B test 2026-11-25).
+schema = 2
+
+[[VRFW.MenuObjectSet]]
+object = "team05_03_soccer_cpu_opponent_list"
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team05/team05_03/team05_03.g4pkm" }, values = { 1 = "common/menu/102_team/team05/team05_03/team05_03_evt_fm10.g4pkm" } },
+    { parameter = "mViewNum", values = { 1 = 10 } },
+    { parameter = "mLocatorNum", values = { 1 = 12 } },
+]
+add = [
+    { block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/102_team/team05/team05_03/team05_03.g4tx"], after = { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team05/team05_03/team05_03_evt_fm10.g4pkm" } } },
+]
+
+[[VRFW.MenuPatch]]
+menu = "soccer_vs_cpu_list_menu"
+layer = "mainmenu90_19_vs_cpu_list_item"
+count = 12
+
+[[VRFW.MenuPatch]]
+menu = "soccer_vs_cpu_list_menu"
+layer = "vsroute01_06b_town_map_piece_clear_icon"
+count = 12

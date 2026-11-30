@@ -1,0 +1,81 @@
+type = "VRFW.Character"
+schema = 2
+language = "en"
+
+# Shadow Venocto (Kage Orochi), Venocto's shadow self (white hair, dark skin, purple spectral arms): wind forward, his own body (model row with force_kit 1: no team kit replaces his own clothes),
+# built as Komasan from the owner's Yo-kai Watch 4 dump. Stats: Komasan's card total, kick-led.
+[[add]]
+id = "venocto_shadow"
+base = "c05029720"  # template: Luke Triton (own clothes, no kit)
+order = 214
+name.ja = "影オロチ"
+name.en = "Shadow Venoct"
+name.es = "Venocto sombra"
+name.fr = "Venoct Ombre"
+name.de = "Schatten-Venoct"
+name.it = "Venoct Ombra"
+name.pt = "Venoct Sombrio"
+name.zh_hans = "影大蛇"
+name.zh_hant = "影大蛇"
+short.ja = "影オロチ"
+short.en = "Shadow Venoct"
+short.es = "Venocto sombra"
+short.fr = "Venoct Ombre"
+short.de = "Schatten-Venoct"
+short.it = "Venoct Ombra"
+short.pt = "Venoct Sombrio"
+short.zh_hans = "影大蛇"
+short.zh_hant = "影大蛇"
+upper = "SHADOW VENOCT"
+description.ja = "[影/かげ]に[染/そ]まった\nもうひとりのオロチ。"
+description.en = "Venoct's other self,\nsteeped in shadow."
+description.es = "El otro yo de Venocto,\nteñido de sombra."
+description.fr = "L'autre Venoct,\nimprégné d'ombre."
+description.de = "Venocts anderes Ich,\nin Schatten getaucht."
+description.it = "L'altro Venoct,\nimmerso nell'ombra."
+description.pt = "O outro Venoct,\nmergulhado na sombra."
+description.zh_hans = "被暗影浸染的\n另一个大蛇。"
+description.zh_hant = "被暗影浸染的\n另一個大蛇。"
+
+[add.base_row]
+id = 0xABC72596  # crc32("c90760000")
+name = "c90760000"
+name_text = 0x13BF6646  # crc32("c90760000_name")
+short_name_text = 0xF9B94D2A  # crc32("c90760000_short")
+upper_name_text = 0x18CE0214  # crc32("c90760000_upper")
+description_text = 0xBBE2FF58  # crc32("c90760000_description")
+model = 0xA104AF51
+  # album only: not on any team, so Luke's belong team is cleared
+team_1 = 0
+team_2 = 0
+team_3 = 0x81320030  # crc32("inazuma_fantasy_belong_team_yokai_watch"): the bank's and album's Yo-kai Watch tab
+sort_order = 24  # Yo-kai Watch 4 Ukiukipedia No. 24 (Yo-kai list): the album lists the Yo-kai Watch tab by it
+
+[add.new_model]
+id = 0xA104AF51  # crc32("c90760000_model")
+from = "c05029720"
+[add.new_model.cells]
+skeleton_path = "_face/90_FANTASY/c90760000/c90760000.objbin"
+body = 0x963413F2  # crc32("c90760000_body"), Characters/Series/IEYokaiWatch/yokai_bodies.toml
+head_mesh_path = "_face/90_FANTASY/c90760000/c90760000.g4md"
+clothes = 0x8F6D8C80  # crc32("u90760000_10"), Characters/Series/IEYokaiWatch/c90750000_Venoct/c90750000_Venoct.looks.toml
+shoes = 0
+gloves = 0
+force_kit = 1
+skin_color = 0x68695DFF  # the skin around his eyes: the colour the menu tints the neck of the kit bust.
+
+[[add.cards]]
+id = 0x5B888093  # crc32("c90760000_card")
+from = 0xEDB0B29D  # template: Luke Triton's card
+order = 214
+element = "wind"
+position = "fw"
+rank = 3
+growth = "normal"
+stats = { kick = 375, control = 240, technique = 255, pressure = 175, physical = 200, intelligence = 205, agility = 225, luck = 162, freedom = 0 }
+moves = [
+    { move = "whs00650", level = 1 },                     # Gungnir (shot, wind, 360)
+    { move = "who00950", level = 20 },                    # Tornado Tunnel (dribble, wind, 440)
+    { move = "whs00900", level = 38 },                    # God Break (shot, wind, 540)
+    { move = "who01260", level = 60 },                    # Jackknife (dribble, wind, 640)
+  ]

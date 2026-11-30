@@ -1,0 +1,33 @@
+# BasicQOL red cards: one red card icon (the game's icon_card_r01 of team00_01.g4tx) per player of a side sent off,
+# beside that side's plate on the match scoreboard, as a real football scoreboard shows them. Counts: the native table
+# BasicQOL.RedCards that Match/Gameplay/Scripts/red_cards.lua writes at each red card; icons: the layer basicqol_red_card
+# (Interface/Menus/red_cards/menu.toml), placed from the keeper bar locators through the VRFW hud:quad kit, clear of any gauge
+# a mod declares in */Hud.ScoreboardEdge (VictoryRoadDeluxe's Furor). Layout values: options.toml [config.red_cards].
+# Wrapper only (UpdateScoreboardKeeperHp, every frame from StepSoccerConstantMenu); nothing at chunk load but globals.
+name = "basicqol_red_cards"
+mod = "BasicQOL"
+order = 915
+module = "lua_bridge"
+requires = []
+conflicts = []
+wraps = ["UpdateScoreboardKeeperHp"]
+description = "BasicQOL: red card icons beside each team's plate on the match scoreboard"
+
+[[files]]
+stem = "soccer_constant_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "red_cards.lua"
+  include = { "@HUD_FRAME@" = "../library/vrfw_hud_frame.lua", "@HUD_QUAD@" = "../library/vrfw_hud_quad.lua", "@PAINT_EVERY@" = "../library/vrfw_paint_every.lua" }
+  marker = "basicqol red cards"
+
+# 5v5 / pachanga / battle matches: their HUD is soccer_battle_constant_menu (own script, same include)
+[[files]]
+stem = "soccer_battle_constant_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "red_cards.lua"
+  include = { "@HUD_FRAME@" = "../library/vrfw_hud_frame.lua", "@HUD_QUAD@" = "../library/vrfw_hud_quad.lua", "@PAINT_EVERY@" = "../library/vrfw_paint_every.lua" }
+  marker = "basicqol red cards"

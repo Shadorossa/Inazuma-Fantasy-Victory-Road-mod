@@ -1,0 +1,14 @@
+type = "VRFW.Framework.SaveAdjust"
+schema = 1
+
+# Options › «Ajustar save»: the away kit items the game updates added leave the save (Teams/Kits/Scripts/kit_picker.lua); the away
+# look stays in the kit picker (Y).
+[[add]]
+id = "remove_away_kits"
+label = "BasicQOL.save_adjust_away_kits"
+description = "BasicQOL.save_adjust_away_kits_description"
+result = "BasicQOL.save_adjust_away_kits_done"
+order = 140
+script = "kit_picker.lua"
+run = "BasicQOL.SaveAdjust.remove_away_kits"
+available = "BasicQOL.SaveAdjust.can_remove_away_kits"

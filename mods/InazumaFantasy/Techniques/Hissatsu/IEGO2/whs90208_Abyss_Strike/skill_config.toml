@@ -1,0 +1,15 @@
+type = "VRFW.Game.Table"
+schema = 1
+game_path = "gamedata/skill/skill_config"
+# The ball colour rows of this mod's shots: the aura a ball carries in flight (shot, chain shot, long shot).
+# The status cells name the rows of eff_chr_trigger.toml.
+
+[[VRFW.Game.TableKeyed]]
+list = "m_skillColorInfoList"
+key_columns = ["colorIdx"]
+
+# Abyss Strike: row 10, a copy of the void row with the auras rw90208a / b / c.
+[[VRFW.Game.TableKeyed.add]]
+key = 10
+from = 4
+cells = { effectTag = "rw90208", skillShootEffStatus = 0x1C3B48D5, skillShootChainEffStatus = 0x6C4651B6, skillLongShootEffStatus = 0x03F85230 }

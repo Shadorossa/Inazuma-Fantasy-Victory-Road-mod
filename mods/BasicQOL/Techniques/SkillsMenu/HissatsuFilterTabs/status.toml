@@ -1,0 +1,16 @@
+type = "VRFW.Menu.HissatsuFilterTab"
+schema = 1
+
+# The move filter window gets a status tab: owned, unequipped and can learn. The «Habilidades» list applies
+# these rows itself (Techniques/TechniqueSearch/ability_list_menu/900_technique_search.lua reads them by name), so the tab is `listed`.
+[[add]]
+id = "status"
+rows = "listed"
+text = "BasicQOL.filter_tab_status"
+icon = "icon_list_tab_filter14"
+symbol = "filter_symbol14"
+list = [
+    { name = "owned", text = "BasicQOL.filter_row_owned" },
+    { name = "unequipped", text = "BasicQOL.filter_row_unequipped" },
+    { name = "can_learn", text = "BasicQOL.filter_row_can_learn" },
+]

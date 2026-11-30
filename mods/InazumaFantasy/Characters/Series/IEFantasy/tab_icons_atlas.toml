@@ -1,0 +1,21 @@
+type = "VRFW.Game.SpriteRedirect"
+schema = 1
+# The Fantasy tab icon lives in the mod's own atlas (tab_icons.toml), so the game's tab atlases get no entry.
+
+[[add]]
+id = "inazuma_fantasy_icon_list_tab"  # the per-language tab atlas: player bank and free-match section
+atlas = "#/menu/200_icon/16_icon_list_tab/<LG>/icon_list_tab.g4tx"
+own_atlas = "#/menu/200_icon/inazuma_fantasy_own/inazuma_fantasy_icon_list_tab.g4tx"
+sprites = [
+    "icon_list_tab_series11",
+    "icon_list_tab_series11_off",
+]
+
+[[add]]
+id = "inazuma_fantasy_icon_list_tab_common"  # the common tab atlas: Battle Bay season carousel
+atlas = "#/menu/200_icon/16_icon_list_tab/icon_list_tab.g4tx"
+own_atlas = "#/menu/200_icon/inazuma_fantasy_own/inazuma_fantasy_icon_list_tab.g4tx"
+sprites = [
+    "icon_list_tab_series11",
+    "icon_list_tab_series11_off",
+]

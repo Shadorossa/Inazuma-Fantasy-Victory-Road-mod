@@ -1,0 +1,19 @@
+type = "VRFW.Framework.Migration"
+# Two save files of the slots lose the old mod name in their file name (the folder is BasicQOL's since migration 1).
+schema = 1
+number = 3
+id = "BasicQOL.save_file_names"
+description = "The set links and template ids files of each slot lose the old mod name"
+phase = "saves"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "move_file"
+from = "{saves}/slot*/BasicQOL/betterqol_set_links.json"
+to = "{saves}/slot*/BasicQOL/set_links.json"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "move_file"
+from = "{saves}/slot*/BasicQOL/betterqol_template_ids.json"
+to = "{saves}/slot*/BasicQOL/template_ids.json"
+if_target = "keep_target"

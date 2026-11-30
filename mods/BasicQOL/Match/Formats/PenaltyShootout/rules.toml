@@ -1,0 +1,29 @@
+type = "VRFW.Rule"
+read_order = "PenaltyShootout"
+schema = 1
+
+[[add]]
+# A Chronicle battle with the player's own team as the match row plays it; level at full time it asks for a penalty
+# shoot-out, which Match/Gameplay/Scripts/advantage_judgement.lua plays only when the row «tie_break» says Penalties (with the Advantage
+# Judgement the match stays a draw: options.toml [config.tie_break] draw_rulesets).
+id = "chronicle_tie_break"
+name = "Chronicle (penalties when level)"  # fallback; text key ruleset_chronicle_tie_break
+version = 1
+
+[add.time]
+half_minutes = "row"
+halves = "row"
+
+[add.teams]
+players = "row"
+
+[add.end]
+extra_time = false
+golden_goal = false
+penalties = true
+penalties_kicks = 5
+penalties_sudden_death = true
+penalties_order = "forwards_first"
+penalties_first = "user"
+penalties_final_score = "winner_plus_one"
+extended_vgoal = "row"

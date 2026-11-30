@@ -1,0 +1,90 @@
+type = "VRFW.Character"
+schema = 2
+language = "en"
+
+# Parker French: forward of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the
+# game's character editor and sent as his avatar code. The code is decoded at build time (docs/formats/avatar-code.md);
+# he is a player drawn from that recipe, not an avatar: no avatar save slot is read or written. Moves as the supporter
+# asked; stats picked at random by the owner's choice, in the range of the other community forwards.
+[[add]]
+id = "parker_french"
+base = "c01000290"  # template: Daniel Hatch (forward of Joseph King's team)
+order = 308
+gender = "male"
+name.ja = "Parker French"
+name.en = "Parker French"
+name.zh_hans = "Parker French"
+name.zh_hant = "Parker French"
+name.es = "Parker French"
+name.fr = "Parker French"
+name.de = "Parker French"
+name.it = "Parker French"
+name.pt = "Parker French"
+short.ja = "Parker"
+short.en = "Parker"
+short.zh_hans = "Parker"
+short.zh_hant = "Parker"
+short.es = "Parker"
+short.fr = "Parker"
+short.de = "Parker"
+short.it = "Parker"
+short.pt = "Parker"
+upper = "PARKER FRENCH"
+description.ja = "Inazuma Fantasyの\nコミュニティの選手。"
+description.en = "A player of the\nInazuma Fantasy community."
+description.es = "Un jugador de la comunidad\nde Inazuma Fantasy."
+description.fr = "Un joueur de la communauté\nd'Inazuma Fantasy."
+description.de = "Ein Spieler der\nInazuma-Fantasy-Community."
+description.it = "Un giocatore della comunità\ndi Inazuma Fantasy."
+description.pt = "Um jogador da comunidade\nde Inazuma Fantasy."
+description.zh_hans = "Inazuma Fantasy\n社区的球员。"
+description.zh_hant = "Inazuma Fantasy\n社群的球員。"
+
+[add.base_row]
+id = 0x0413D9AA  # crc32("c90800090")
+name = "c90800090"
+name_text = 0x18C1A714  # crc32("c90800090_name")
+short_name_text = 0x7CD70333  # crc32("c90800090_short")
+upper_name_text = 0x9DA04C0D  # crc32("c90800090_upper")
+description_text = 0x44FF1378  # crc32("c90800090_description")
+model = 0x246AE148
+  # album only: not on any team, so the template's belong teams are cleared
+team_1 = 0
+team_2 = 0
+team_3 = 0x5AA01EAF  # crc32("evt_belong_team_community"): the bank's Community tab
+
+# His look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
+# code, a head model with the face texture baked from the code and the hair as extra meshes
+# (Characters/Series/IECommunity/c90800090_Parker_French/Model, Characters/Series/IECommunity/c90800090_Parker_French/Models/h908000901, Characters/Series/IECommunity/c90800090_Parker_French/c90800090_Parker_French.looks.toml; scratch avatar baker, docs/guides/community-character.md).
+[add.new_model]
+id = 0x246AE148  # crc32("c90800090_model")
+from = "c01000290"
+avatar_code = "DuXu jw!= vsqC auk5 HepD cqD? DW$+ jFW$ EHwq tnwk QiHR 6jMp WGrp Une9 sgfD wqpD wi5E k&3H rpDj p"
+[add.new_model.cells]
+body = 0x54C4FC7A  # body_tall (skeleton c000301): the retail twin of the code's body type edit_body_tall, as the game's own editor-made characters (the edit_ rigs belong to the avatar editor's composite)
+head_mesh_path = "_face/20_EDIT/c90800090/c90800090.g4md"  # face55_nose02
+head_texture_path = "_face/20_EDIT/c90800090/c90800090.g4tx"
+skin_color = 0xFBDED3FF  # the code's skin colour (3, 10, 63)
+exmesh_1 = 0x4D3B4D6F  # crc32("h908000901"): hairU024
+exmesh_2 = 0  # one hair model
+exmesh_3 = 0  # one hair model
+facial_motion = 0  # the baked head has no face joints (as the game's editor-made characters' rows)
+
+[[add.cards]]
+id = 0x50F641C1  # crc32("c90800090_card")
+from = 0xFB089144  # template: Daniel Hatch's card
+order = 308
+position = "fw"
+element = "fire"
+stats = { kick = 262, control = 241, technique = 208, pressure = 158, physical = 149, intelligence = 177, agility = 152 }
+moves = [
+    { move = "whs02290", level = 1 },                     # Werewolf Howl
+    { move = "whs10110", level = 20 },                    # Meteoric Fire Tornado
+    { move = "whd00610", level = 38 },                    # Racing Flame
+    { move = 0x00000000, level = 0 },                     # (empty, slot 4)
+    { move = 0x00000000, level = 0 },                     # (empty, slot 5)
+    { move = 0x00000000, level = 0 },                     # (empty, slot 6)
+    { move = 0x00000000, level = 0 },                     # (empty, slot 7)
+    { move = 0x00000000, level = 0 },                     # (empty, slot 8)
+    { move = "wko00810", level = 20 },                    # slot 9, the aura slot: Jigoku no Gouen Igni / Fiery Hellhound Dire Wolf (Wolfram Vulpeen's spirit, its move Burning Claws)
+  ]

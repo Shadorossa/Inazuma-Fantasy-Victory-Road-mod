@@ -1,0 +1,8 @@
+type = "VRFW.Framework.Flow"
+schema = 1
+
+# The pre-kick-off team editor does not open in an offline, non-observer match: the flow goes on to the walk-in
+# (docs/framework/flow.md). The lineup screens' «Edit» button opens it on demand (graft basicqol_prematch_lineups).
+[[add]]
+id = "prematch_editor"
+value = "skip_offline"

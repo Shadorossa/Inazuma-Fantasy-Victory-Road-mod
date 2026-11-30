@@ -1,0 +1,36 @@
+type = "VRFW.TelopPieces"
+schema = 1
+# MF/who0020_melody_wave (scn.bin@0xC1C0000): the pane tree and keys of the GO Strikers 2013 telop; frames at `fps`, layout units (y up).
+fps = 60
+length = 100
+canvas = [640.0, 480.0]
+picture = "telop.png"
+
+[[node]]
+name = "RootPane"
+position = [0.0, 0.0]
+size = [640.0, 480.0]
+
+[[node]]
+name = "Master"
+parent = "RootPane"
+position = [0.0, 0.0]
+size = [852.0, 436.0]
+
+[[node]]
+name = "002bg"
+parent = "Master"
+box = [0, 0, 442, 88]
+position = [7.0, -142.0]
+size = [442.0, 88.0]
+alpha = 0.0
+keys.alpha = [[0.0, 0.0, 0.0936], [8.0, 0.749, 0.0936]]
+
+[[node]]
+name = "001all"
+parent = "Master"
+box = [0, 90, 442, 88]
+position = [4.0, -139.0]
+size = [442.0, 88.0]
+alpha = 0.0
+keys.alpha = [[0.0, 0.0, 0.125], [8.0, 1.0, 0.125]]

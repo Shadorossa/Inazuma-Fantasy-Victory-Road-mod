@@ -1,0 +1,31 @@
+type = "VRFW.Game.Code"
+schema = 2
+
+# Kit picker and inventory order (docs/mods/basicqol.md, B3): the commands the picker grafts ask (handlers in
+# Teams/Kits/Scripts/kit_picker.lua) and the inventory sort hook (Teams/Kits/Scripts/inventory_order.lua).
+
+# (uniform) -> its away twin, or the kit of a twin; 0 = none
+[[VRFW.Command]]
+name = "CMND_BASICQOL_KIT_AWAY_TWIN"
+handler = "BasicQOL.KitAwayTwin"
+
+# -> array of { id = charaSeriesId, ty = series type } of the series with at least one kit
+[[VRFW.Command]]
+name = "CMND_BASICQOL_KIT_TABS"
+handler = "BasicQOL.KitTabs"
+
+# -> array of { id = charaSeriesId, ty = series type } of the series with at least one emblem
+[[VRFW.Command]]
+name = "CMND_BASICQOL_EMBLEM_TABS"
+handler = "BasicQOL.EmblemTabs"
+
+# The inventory list's sort: the hooked `call` is `offset` bytes into the pattern (the same ItemListSort target as
+# VRFW.EquipPickerListBuilt): mov edx, [rbx + 19F1Ch] (the sort); xor r9d, r9d; mov r8b, 1; mov rcx, rdi (the list); call
+[[VRFW.Hook]]
+name = "BasicQOL.InventoryOrder"
+kind = "call"
+pattern = "8B 93 1C 9F 01 00 45 33 C9 41 B0 01 48 8B CF E8 ?? ?? ?? ?? 48 8B 5C 24 70"
+offset = 15
+rva = 0x10A3128
+target_rva = 0xD9AE30
+arguments = ["ptr", "u32", "u8", "ptr"]

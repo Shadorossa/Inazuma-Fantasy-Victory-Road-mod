@@ -1,0 +1,67 @@
+type = "VRFW.Game.Code"
+# Team planner: ghost cards in the dock's squads, the plan bank and the automatic assignment. The menu side is the
+# Teams/Planner/team_planner module and graft basicqol_team_planner; the logic is Teams/Planner/Scripts/team_planner.lua.
+schema = 2
+
+# () -> usable (the planner works in this save slot), ghost alpha, display rarity
+[[VRFW.Command]]
+name = "CMND_BASICQOL_TP_INFO"
+handler = "BasicQOL.TeamPlanner.Info"
+
+# (set, type) -> "slot:param,..." of the squad in that team set ("" = none), display rarity
+[[VRFW.Command]]
+name = "CMND_BASICQOL_TP_LIST"
+handler = "BasicQOL.TeamPlanner.List"
+
+# (set, type, slot, param) -> ok; param 0 removes the slot's plan
+[[VRFW.Command]]
+name = "CMND_BASICQOL_TP_SET"
+handler = "BasicQOL.TeamPlanner.Set"
+
+# (from set, from type, from slot, to set, to type, to slot) -> ok; a plan already on the target slot swaps places
+[[VRFW.Command]]
+name = "CMND_BASICQOL_TP_MOVE"
+handler = "BasicQOL.TeamPlanner.Move"
+
+# (param) -> "h,h,..." the owned copies of that card the rarity rule accepts, best first
+[[VRFW.Command]]
+name = "CMND_BASICQOL_TP_CANDIDATES"
+handler = "BasicQOL.TeamPlanner.Candidates"
+
+# (set, type, slot, handle) -> ok: the menu placed a real copy in the ghost's slot (the plan is removed)
+[[VRFW.Command]]
+name = "CMND_BASICQOL_TP_ASSIGNED"
+handler = "BasicQOL.TeamPlanner.Assigned"
+
+# () -> "set:type,..." the squads now in a team set that hold plans
+[[VRFW.Command]]
+name = "CMND_BASICQOL_TP_PENDING"
+handler = "BasicQOL.TeamPlanner.Pending"
+
+# (on) -> on: the bank opened to plan a slot also lists every character not owned (their number); off: 0
+[[VRFW.Command]]
+name = "CMND_BASICQOL_TP_BANK_PLAN"
+handler = "BasicQOL.TeamPlanner.BankPlan"
+
+# (row) -> the card param of that row of the plan bank's list when it is a character not owned, else 0
+[[VRFW.Command]]
+name = "CMND_BASICQOL_TP_BANK_ENTRY"
+handler = "BasicQOL.TeamPlanner.BankEntry"
+
+# ---------------------------------------------------------------- the plan bank's list
+
+# 1 while the bank opened to plan a slot is open
+[[VRFW.State]]
+key = "BasicQOL.tp_bank_plan"
+
+[[VRFW.Function]]
+name = "BasicQOL.TpBankFilter"
+game = "Card.BankFilter"
+
+[[VRFW.Hook]]
+name = "BasicQOL.TpBankSort"
+game = "Card.BankListSort"
+kind = "function"
+arguments = ["ptr", "u32", "u8"]
+pre_when = [{ state = "BasicQOL.tp_bank_plan", equals = 1 }]
+post_when = [{ state = "BasicQOL.tp_bank_plan", equals = 1 }]

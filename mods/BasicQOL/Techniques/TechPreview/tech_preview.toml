@@ -1,0 +1,18 @@
+type = "VRFW.Game.Code"
+# Technique cut-in preview: the active squad read for the performers (logic scripts\tech_preview.lua).
+schema = 2
+
+# The party block [[g_gameRoot]+ROOT_PARTY]: the squads and the active one.
+[[VRFW.Global]]
+name = "basicqol_party"
+base = "game_root"
+chain = ["ROOT_PARTY"]
+
+[[VRFW.Command]]
+name = "CMND_BASICQOL_TECH_PREVIEW"
+handler = "BasicQOL.TechPreview.Plan"
+needs = ["Party.LogicalToPhysical", "basicqol_party"]
+
+[[VRFW.Command]]
+name = "CMND_BASICQOL_TECH_PREVIEW_CFG"
+handler = "BasicQOL.TechPreview.Config"

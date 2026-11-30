@@ -1,0 +1,22 @@
+type = "VRFW.Menu"
+# The team dock's header bar (docs/mods/basicqol.md, B6): its own layout copy (team01_04_bui_bui, built once and
+# frozen) with room for a three-digit dock number; the dock panel graft places the crest, team name, kit and player
+# plate on it.
+schema = 2
+
+[[VRFW.MenuObject]]
+name = "team01_04_team_name_bar_basicqol"
+from = "team01_04_team_name_bar"
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team01/team01_04/team01_04.g4pkm" }, values = { 1 = "common/menu/102_team/team01/team01_04/team01_04_bui_bui.g4pkm" } },
+    { parameter = "DispMaxValue", values = { 2 = 999 } },
+]
+
+[[VRFW.MenuRedirect]]
+object = "team01_04_team_name_bar"
+to = "team01_04_team_name_bar_basicqol"
+menus = ["soccer_team_dock_menu"]
+
+[[VRFW.Game.File]]
+folder = "team01_04"
+game_path = "menu/102_team/team01/team01_04"

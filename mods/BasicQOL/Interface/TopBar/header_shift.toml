@@ -1,0 +1,52 @@
+type = "VRFW.Menu.HeaderShift"
+schema = 1
+
+# Every menu moves up by the same height, options.toml [config.header_shift] dy, under the compact header
+# (Interface/TopBar/header_shift turns the shift on in each menu).
+
+[[add]]
+id = "soccer_top"
+stem = "soccer_top_menu"
+dy = "header_shift.dy"
+layers = ["mainmenu90_20_list_item_locator"]
+stretch = [{ layer = "mainmenu90_00_p1_background", scale = 1.06182, x = -122.72, y = 66.77 }]
+
+[[add]]
+id = "market"
+stem = "market_menu"
+dy = "header_shift.dy"
+layers = ["shop01_00_p1_market_background", "shop01_03_token_list", "shop01_20_market_list_base"]
+
+[[add]]
+id = "settings"
+stem = "setting_top_menu"
+dy = "header_shift.dy"
+layers = ["option03_01_list_locator", "option03_01_list_locator_key_config", "save01_05_user_info"]
+
+[[add]]
+id = "play_guide"
+stem = "play_guide_top_menu"
+dy = "header_shift.dy"
+layers = ["playguide01_01_list_item_locator"]
+
+[[add]]
+id = "chronicle"
+stem = "chronicle_mode_top_menu"
+dy = "header_shift.dy"
+layers = ["vsroute04_02_chronicle_top_locator"]
+
+[[add]]
+id = "victory_road"
+stem = "victory_road_top_menu"
+dy = "header_shift.dy"
+layers = ["vroad01_05c1_top_attach_center_upper", "vroad01_05l1_top_attach_left_upper", "vroad01_05r1_top_attach_right_upper"]
+
+# Free match («Partido libre»): the series tab bar, the team list and the formation card (the pitch frame is attached to
+# its heading); the help line at the bottom stays. The team list is a list view: it moves by its root node, so its rows
+# stay inside its scissor.
+[[add]]
+id = "free_match"
+stem = "soccer_vs_cpu_list_menu"
+dy = "header_shift.dy"
+layers = ["cmn06_01_list_tab_attach", "mainmenu90_34_cpu_team_formation"]
+lists = [{ layer = "team05_03_soccer_cpu_opponent_list", node = "team05_03_output" }]

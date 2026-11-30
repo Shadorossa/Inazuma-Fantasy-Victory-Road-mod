@@ -1,0 +1,51 @@
+type = "VRFW.Menu.Scene"
+if_option = "menu_scene"
+if_option_value = 2
+# The locker room in the active team's kit: the map w40i002 was drawn for Raimon (reference kit IE1_raimon), so its
+# Raimon yellow and blue take the kit's two main colours and the hanging shirts take the kit's own shirt texture
+# (docs/framework/menu-scene.md, «Team paint»). Rectangles are pixels of the atlas textures of w40i002.g4tx.
+schema = 1
+
+[[VRFW.Menu.ScenePaint]]  # the lockers: yellow doors, blue frames and the bins over them
+scene = "locker_room"
+texture = "w40i002f01_ar01.1"
+rule = "recolour"
+rect = [512, 512, 512, 512]
+
+[[VRFW.Menu.ScenePaint]]  # a hanging shirt, front: the kit's front body with its emblem
+scene = "locker_room"
+texture = "w40i002f01_ar02.1"
+rule = "shirt"
+rect = [655, 190, 157, 212]
+from = [0.0, 0.42, 0.5, 0.58]
+
+[[VRFW.Menu.ScenePaint]]  # a hanging shirt, back
+scene = "locker_room"
+texture = "w40i002f01_ar02.1"
+rule = "shirt"
+rect = [812, 190, 146, 212]
+from = [0.5, 0.42, 0.5, 0.58]
+
+[[VRFW.Menu.ScenePaint]]  # the folded shirts beside them
+scene = "locker_room"
+texture = "w40i002f01_ar02.1"
+rule = "recolour"
+rect = [950, 180, 74, 240]
+
+[[VRFW.Menu.ScenePaint]]  # the Raimon lightning on the school jacket: painted out
+scene = "locker_room"
+texture = "w40i002f01_ar02.1"
+rule = "erase"
+rect = [305, 220, 90, 80]
+
+[[VRFW.Menu.ScenePaint]]  # the storage boxes under the lockers
+scene = "locker_room"
+texture = "w40i002f01_ar02.1"
+rule = "recolour"
+rect = [0, 770, 345, 254]
+
+[[VRFW.Menu.ScenePaint]]  # the baskets on the shelves
+scene = "locker_room"
+texture = "w40i002f01_ar04.1"
+rule = "recolour"
+rect = [0, 505, 620, 95]

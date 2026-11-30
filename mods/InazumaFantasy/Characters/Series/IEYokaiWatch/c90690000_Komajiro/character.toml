@@ -1,0 +1,81 @@
+type = "VRFW.Character"
+schema = 2
+language = "en"
+
+# Komajiro, Komasan's younger brother: midfielder, wind (his lightning), his own body (model row with force_kit 1: no team kit replaces his own clothes).
+# Stats: Komasan's card with the same total, a little less kick, control, technique, physical and intelligence for more agility and pressure.
+[[add]]
+id = "komajiro"
+base = "c05029720"  # template: Luke Triton (own clothes, no kit)
+order = 207
+name.ja = "コマじろう"
+name.en = "Komajiro"
+name.es = "Komajiro"
+name.fr = "Komajiro"
+name.de = "Komajiro"
+name.it = "Komajiro"
+name.pt = "Komajiro"
+name.zh_hans = "狛次郎"
+name.zh_hant = "狛次郎"
+short.ja = "コマじろう"
+short.en = "Komajiro"
+short.es = "Komajiro"
+short.fr = "Komajiro"
+short.de = "Komajiro"
+short.it = "Komajiro"
+short.pt = "Komajiro"
+short.zh_hans = "狛次郎"
+short.zh_hant = "狛次郎"
+upper = "KOMAJIRO"
+description.ja = "[都会/とかい]に[憧/あこが]れる\nコマさんの[弟/おとうと]の[狛犬/こまいぬ][妖怪/ようかい]。"
+description.en = "Komasan's little brother, a lion-dog\nYo-kai who longs for the big city."
+description.es = "El hermano pequeño de Komasan, un yo-kai\nperro guardián que sueña con la ciudad."
+description.fr = "Le petit frère de Komasan, un yo-kai\nchien-lion qui rêve de la grande ville."
+description.de = "Komasans kleiner Bruder, ein Löwenhund-\nYo-kai, der von der Großstadt träumt."
+description.it = "Il fratellino di Komasan, uno yo-kai\ncane-leone che sogna la grande città."
+description.pt = "O irmão mais novo de Komasan, um yo-kai\ncão-leão que sonha com a cidade grande."
+description.zh_hans = "向往大城市的\nKomasan的弟弟狛犬妖怪。"
+description.zh_hant = "嚮往大城市的\nKomasan的弟弟狛犬妖怪。"
+
+[add.base_row]
+id = 0xE2CB61E2  # crc32("c90690000")
+name = "c90690000"
+name_text = 0x233AE20B  # crc32("c90690000_name")
+short_name_text = 0xF1E4F583  # crc32("c90690000_short")
+upper_name_text = 0x1093BABD  # crc32("c90690000_upper")
+description_text = 0x92327A6C  # crc32("c90690000_description")
+model = 0xA95917F8
+  # album only: not on any team, so Luke's belong team is cleared
+team_1 = 0
+team_2 = 0
+team_3 = 0x81320030  # crc32("inazuma_fantasy_belong_team_yokai_watch"): the bank's and album's Yo-kai Watch tab
+sort_order = 35  # Yo-kai Watch 4 Ukiukipedia No. 35 (Yo-kai list): the album lists the Yo-kai Watch tab by it
+
+[add.new_model]
+id = 0xA95917F8  # crc32("c90690000_model")
+from = "c05029720"
+[add.new_model.cells]
+skeleton_path = "_face/90_FANTASY/c90690000/c90690000.objbin"
+body = 0xA6B197BF  # crc32("c90690000_body"), Characters/Series/IEYokaiWatch/yokai_bodies.toml
+head_mesh_path = "_face/90_FANTASY/c90690000/c90690000.g4md"
+clothes = 0x41368A6F  # crc32("u90690000_10"), Characters/Series/IEYokaiWatch/c90690000_Komajiro/c90690000_Komajiro.looks.toml
+shoes = 0
+gloves = 0
+force_kit = 1
+skin_color = 0xEFC568FF  # his orange fur is the colour the menu tints the neck of the kit bust.
+
+[[add.cards]]
+id = 0x6B0D04DE  # crc32("c90690000_card")
+from = 0xEDB0B29D  # template: Luke Triton's card
+order = 207
+element = "wind"
+position = "mf"
+rank = 3
+growth = "normal"
+stats = { kick = 330, control = 270, technique = 268, pressure = 160, physical = 196, intelligence = 204, agility = 222, luck = 187, freedom = 0 }
+moves = [
+    { move = "who00080", level = 1 },                     # Zigzag Spark (dribble, wind, 300)
+    { move = "whd01500", level = 20 },                    # Dynamic Dash (block, wind, 440)
+    { move = "who01450", level = 38 },                    # Starstruck (dribble, wind, 540)
+    { move = "who01260", level = 60 },                    # Jackknife (dribble, wind, 640)
+  ]

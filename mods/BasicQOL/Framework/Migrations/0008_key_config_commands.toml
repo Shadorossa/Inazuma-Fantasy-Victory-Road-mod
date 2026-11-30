@@ -1,0 +1,17 @@
+type = "VRFW.Framework.Migration"
+schema = 1
+number = 8
+id = "BasicQOL.key_config_commands"
+description = "Remapped BetterQoL commands keep their keys under the BasicQOL names"
+phase = "game_save"
+
+# The keys a player remapped for the technique search (B8), the view forms key and the technique preview (B9).
+# XSKIP_HOLD joins this list with the pre-match piece (B14), which declares CMD_BASICQOL_XSKIP_HOLD.
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-SYSTEMLIVE"
+entry = "SYSTEM_data.bin"
+records = ["m_Permanent.m_keyConfigAssignRpg", "m_Permanent.m_keyConfigAssignSoccer", "m_Permanent.m_keyConfigAssignKizunaTown"]
+from = "CMD_BETTERQOL_*"
+to = "CMD_BASICQOL_*"
+names = ["TECHNIQUE_SEARCH", "VIEW_FORMS", "TECH_PREVIEW"]

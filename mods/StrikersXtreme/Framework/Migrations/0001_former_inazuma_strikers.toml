@@ -1,0 +1,20 @@
+type = "VRFW.Framework.Migration"
+# The mod InazumaStrikers is now StrikersXtreme: its enabled state, load order, option values, save folders and id keys move to the new id.
+# The public 0.3.0e still had the negative row skip_goal_scene: it becomes goal_scene with its stored value inverted.
+schema = 1
+number = 1
+id = "StrikersXtreme.former_inazuma_strikers"
+description = "The mod InazumaStrikers is renamed StrikersXtreme: its player data moves to the new id"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_mod_id"
+from = "InazumaStrikers"
+to = "StrikersXtreme"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "invert_option_row"
+from = "StrikersXtreme.skip_goal_scene"
+to = "StrikersXtreme.goal_scene"
+if_target = "keep_target"

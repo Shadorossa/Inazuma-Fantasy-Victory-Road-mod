@@ -1,0 +1,25 @@
+# BasicQOL: RS on a special move card of the ability list plays its cut-in full screen.
+name = "basicqol_tech_preview"
+mod = "BasicQOL"
+order = 330
+module = "lua_patch"
+requires = []
+conflicts = []
+wraps = ["UpdateSkillDetailWindow", "OnChangeFocus", "OnSetupLayer", "OnFunction", "Step"]
+description = "BasicQOL: special move cut-in preview from the ability list"
+
+[[files]]
+stem = "ability_list_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "basicqol_tp_card.lua"
+  marker = "basicqol_tech_preview"
+
+[[files]]
+stem = "ability_list_menu_on_bluebg"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "basicqol_tp_card.lua"
+  marker = "basicqol_tech_preview"

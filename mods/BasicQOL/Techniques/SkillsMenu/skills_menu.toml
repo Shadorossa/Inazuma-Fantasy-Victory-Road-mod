@@ -1,0 +1,10 @@
+type = "VRFW.Game.Code"
+# «Habilidades» list data for the «Estado» tab of the move filter window (logic scripts\skills_menu.lua, read by
+# Techniques/TechniqueSearch/ability_list_menu/900_technique_search.lua; docs/mods/basicqol.md B8).
+schema = 2
+
+# ("move,move,...") -> "learnable,..." in the same order (1 when a member of the active squad learns the move, else 0)
+[[VRFW.Command]]
+name = "CMND_BASICQOL_SKILLS_MENU_FACTS"
+handler = "BasicQOL.SkillsMenu.Facts"
+needs = ["Party.LogicalToPhysical", "basicqol_party"]

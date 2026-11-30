@@ -1,0 +1,90 @@
+type = "VRFW.Character"
+schema = 2
+language = "en"
+
+# Nineb: midfielder of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the
+# game's character editor and sent as his avatar code. The code is decoded at build time (docs/formats/avatar-code.md);
+# he is a player drawn from that recipe, not an avatar: no avatar save slot is read or written. Stats, moves, spirit and
+# the description as the supporter asked; his passive ShapeShifter: Characters/Passives.
+[[add]]
+id = "nineb"
+base = "c01000280"  # template: Derek Swing (midfielder of Joseph King's team)
+order = 314
+gender = "male"
+name.ja = "Nineb"
+name.en = "Nineb"
+name.zh_hans = "Nineb"
+name.zh_hant = "Nineb"
+name.es = "Nineb"
+name.fr = "Nineb"
+name.de = "Nineb"
+name.it = "Nineb"
+name.pt = "Nineb"
+short.ja = "Nineb"
+short.en = "Nineb"
+short.zh_hans = "Nineb"
+short.zh_hant = "Nineb"
+short.es = "Nineb"
+short.fr = "Nineb"
+short.de = "Nineb"
+short.it = "Nineb"
+short.pt = "Nineb"
+upper = "NINEB"
+description.ja = "未来から来た傭兵。\n本物の変身者のように\n誰にでも成りすませる！"
+description.en = "Mercenary from the future, he can mimic\nanyone like a true shapeshifter!"
+description.zh_hans = "来自未来的雇佣兵，\n能像真正的变形者一样\n模仿任何人！"
+description.zh_hant = "來自未來的傭兵，\n能像真正的變形者一樣\n模仿任何人！"
+description.es = "Mercenario del futuro, ¡puede imitar\na cualquiera como un auténtico cambiaformas!"
+description.fr = "Mercenaire venu du futur, il peut imiter\nn'importe qui, tel un vrai métamorphe !"
+description.de = "Ein Söldner aus der Zukunft, der wie ein echter\nGestaltwandler jeden nachahmen kann!"
+description.it = "Mercenario dal futuro, sa imitare\nchiunque come un vero mutaforma!"
+description.pt = "Mercenário do futuro, consegue imitar\nqualquer um como um verdadeiro metamorfo!"
+
+[add.base_row]
+id = 0xA964FC91  # crc32("c90800150")
+name = "c90800150"
+name_text = 0x13CBCDFE  # crc32("c90800150_name")
+short_name_text = 0x3C03023F  # crc32("c90800150_short")
+upper_name_text = 0xDD744D01  # crc32("c90800150_upper")
+description_text = 0xD7F159BD  # crc32("c90800150_description")
+model = 0x64BEE044
+  # album only: not on any team, so the template's belong teams are cleared
+team_1 = 0
+team_2 = 0
+team_3 = 0x5AA01EAF  # crc32("evt_belong_team_community"): the bank's Community tab
+
+# His look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
+# code, a head model with the face texture baked from the code and the hair as extra meshes
+# (Characters/Series/IECommunity/c90800150_Nineb/Model, Models/h90800150N, Characters/Series/IECommunity/c90800150_Nineb/c90800150_Nineb.looks.toml; scratch avatar baker, docs/guides/community-character.md).
+[add.new_model]
+id = 0x64BEE044  # crc32("c90800150_model")
+from = "c01000280"
+avatar_code = "Dx#B Uwu8 V?=E A5kj !=nQ nr3f PWCe ryMw rG<F RjML Q&BQ 5kLp WGgs yss4 N#x5 SNpE 9N9x cDFs rp7m q"
+[add.new_model.cells]
+body = 0x00095CCB  # body_male (skeleton c000101): the retail twin of the code's body type edit_body_male, as the game's own editor-made characters (the edit_ rigs belong to the avatar editor's composite)
+head_mesh_path = "_face/20_EDIT/c90800150/c90800150.g4md"  # face51_nose01
+head_texture_path = "_face/20_EDIT/c90800150/c90800150.g4tx"
+skin_color = 0xC77454FF  # the code's skin colour
+exmesh_1 = 0xFC9DD36E  # crc32("h908001501"): hairF007
+exmesh_2 = 0x659482D4  # crc32("h908001502"): hairB003
+exmesh_3 = 0  # two hair models
+facial_motion = 0  # the baked head has no face joints (as the game's editor-made characters' rows)
+
+[[add.cards]]
+id = 0x5BFC2B2B  # crc32("c90800150_card")
+from = 0xE213A005  # template: Derek Swing's card
+order = 314
+position = "mf"
+element = "fire"
+stats = { kick = 290, control = 260, technique = 217, pressure = 196, physical = 189, intelligence = 230, agility = 180 }
+moves = [
+    { move = "whs01330", level = 1 },                     # X Blast
+    { move = "whd01250", level = 20 },                    # Copy Cut
+    { move = "whs03230", level = 38 },                    # Starstriker
+    { move = "who00930", level = 60 },                    # Heart Beat
+    { move = "whs01430", level = 80 },                    # Celestial Smash
+    { move = "whd01120", level = 100 },                   # Skytree Hop
+    { move = 0x00000000, level = 0 },                     # (empty, slot 7)
+    { move = 0x00000000, level = 0 },                     # (empty, slot 8)
+    { move = "wko00810", level = 20 },                    # slot 9, the aura slot: Dire Wolf (Wolfram Vulpeen's spirit, as Mr_Lupo)
+  ]

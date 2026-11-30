@@ -1,0 +1,24 @@
+type = "VRFW.Team.KitVariant"
+
+schema = 1
+
+# The game's Guardians of Queen kits (and their twins) and the same kits without the knee and elbow weights, field and
+# goalkeeper kits alike (Teams/Kits/guardians_of_queen_no_weights_looks.toml). 0xBDB748DF is the game's twin of 0xC6DF30D4 and
+# BasicQOL.gq_kit_bdb748df the twin of BasicQOL.gq_kit_c6df30d4; kit_twin adds the others, named after the kit they
+# flip: 0x39700CB5 = BasicQOL.gq_kit_7cc937de.
+[[add]]
+id = "no_weights"
+label = "BasicQOL.weights_on"
+variant_label = "BasicQOL.weights_off"
+kits = [
+    0xC6DF30D4,
+    0xBDB748DF,
+    0x7CC937DE,
+    "kit_twin.7CC937DE",
+]
+variants = [
+    "BasicQOL.gq_kit_c6df30d4",
+    "BasicQOL.gq_kit_bdb748df",
+    "BasicQOL.gq_kit_7cc937de",
+    "kit_twin.39700CB5",
+]

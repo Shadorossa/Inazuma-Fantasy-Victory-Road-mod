@@ -1,0 +1,28 @@
+type = "VRFW.Framework.Migration"
+# The game save stores a player's celebration as the crc of its id: the Strikers celebrations of MissingContent now have StrikersXtreme ids.
+schema = 1
+number = 2
+id = "StrikersXtreme.missingcontent_celebration_picks"
+description = "Players who picked a Strikers celebration of MissingContent keep it"
+phase = "game_save"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["performanceId"]
+from = "MissingContent.*"
+to = "StrikersXtreme.*"
+names = [
+    "strikers_vs_boy_fine", "strikers_vs_boy_cool", "strikers_vs_boy_dark", "strikers_vs_girl_fine",
+    "strikers_vs_girl_cool", "strikers_vs_girl_dark", "strikers_airplane_run", "strikers_fist_run",
+    "strikers_sad_head_down", "strikers_sad_collapse", "strikers_sad_hands_on_knees", "strikers_sad_slumped",
+    "strikers_win_boy_01", "strikers_win_boy_02", "strikers_win_boy_03", "strikers_win_boy_04", "strikers_win_boy_05",
+    "strikers_win_boy_06", "strikers_win_boy_07", "strikers_win_boy_08", "strikers_win_boy_09", "strikers_win_boy_10",
+    "strikers_win_girl_01", "strikers_win_girl_02", "strikers_win_girl_03", "strikers_win_girl_04",
+    "strikers_win_girl_05", "strikers_win_girl_06", "strikers_win_girl_07", "strikers_win_girl_08",
+    "strikers_win_girl_09", "strikers_win_girl_10",
+]
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"

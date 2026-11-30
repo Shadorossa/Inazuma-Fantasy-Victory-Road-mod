@@ -1,0 +1,81 @@
+type = "VRFW.Game.Code"
+schema = 2
+
+# Pre-match X skip and the technique cut-in skip (Match/Prematch/Scripts/prematch_skip.lua, Match/Prematch/Scripts/cutin_skip.lua, Match/Prematch/Scripts/lib/running_event.lua;
+# grafts basicqol_prematch_skip and basicqol_cutin_skip). docs/mods/basicqol.md, piece B14.
+
+# ------------------------------------------------------------------------------------------------ the running event
+
+# The game's event manager: the index of the slot playing now (its slots follow it, Match/Prematch/Scripts/lib/running_event.lua).
+[[VRFW.Struct]]
+name = "BasicQOL.EventManager"
+size = 0x9158
+fields = { current = { at = 0x9154, type = "u32" } }
+
+# One event slot: state 1 loading ... 8 playing, 10 finished; the timeline; the cut table Event.Seek needs; the name row.
+[[VRFW.Struct]]
+name = "BasicQOL.EventSlot"
+size = 0x7E0
+fields = { timeline = { at = 0x4E8, type = "ptr" }, name_row = { at = 0x500, type = "ptr" }, state = { at = 0x508, type = "u8" }, cuts = { at = 0x5B0, type = "ptr" }, cut_count = { at = 0x5B8, type = "u32" }, skip_to = { at = 0x7BC, type = "f32" }, free_seek = { at = 0x7C0, type = "u8" } }
+
+# The event_env_config row of an event: its id (crc32 of the name) and its name.
+[[VRFW.Struct]]
+name = "BasicQOL.EventNameRow"
+size = 0x10
+fields = { id = { at = 0x00, type = "u32" }, name = { at = 0x08, type = "ptr" } }
+
+# An event timeline: its commands, the next one to run, its clock (s) and its state (1 loaded, 2 playing, 4 ended).
+[[VRFW.Struct]]
+name = "BasicQOL.EventTimeline"
+size = 0x4C
+fields = { command_count = { at = 0x10, type = "u32" }, next_command = { at = 0x3C, type = "u32" }, clock = { at = 0x40, type = "f32" }, state = { at = 0x4B, type = "u8" } }
+
+# ------------------------------------------------------------------------------------------------ pre-match X skip
+
+# Held: layer 1's start and target colours (8 floats from obj + 0x3C) = (0, 0, 0, 1), (0, 0, 0, 1).
+[[VRFW.Hook]]
+name = "BasicQOL.CoverLayer"
+game = "Render.BrightFadeLayer"
+kind = "function"
+
+[[VRFW.Hook.answer]]
+phase = "post"
+when = [
+  { value = "args[2]", equals = 1 },
+  { value = "args[1]", in_table = "BasicQOL.XSkipCover" },
+]
+each = { count = "8", max = 8 }
+value = "if(i == 3, 1, if(i == 7, 1, 0))"
+write = "[args[1] + 0x3C + i * 4]:f32"
+
+# The flow's second entrance event; skipped once the direct jump ended the first one.
+[[VRFW.Hook]]
+name = "BasicQOL.PrematchSecondEntrance"
+game = "Event.PrematchSecondEntrance"
+kind = "mid"
+
+# (on) -> 1 when done (1 = hold layer 1 black, 0 = release); 0 to a hold while the hook is off.
+[[VRFW.Command]]
+name = "CMND_BASICQOL_XSKIP_COVER"
+handler = "BasicQOL.XSkipCover"
+needs = ["Render.BrightFade"]
+
+# (on) -> 1 when the running pre-match event was ended (1) or the jump disarmed (0); 0 = use the cover path.
+[[VRFW.Command]]
+name = "CMND_BASICQOL_XSKIP_JUMP"
+handler = "BasicQOL.XSkipJump"
+needs = ["Event.Manager", "BasicQOL.EventManager", "Event.Seek", "Audio.StopEventSounds", "Event.TimelineSeek"]
+
+# () -> the seconds X must be held (options.toml [config.prematch_skip]; 0 = no prompt).
+[[VRFW.Command]]
+name = "CMND_BASICQOL_XSKIP_HOLD"
+handler = "BasicQOL.XSkipHold"
+
+# ------------------------------------------------------------------------------------------------ technique cut-in skip
+
+# () -> 1 ended, 2 ask again next Step, 0 nothing done (a fresh press in event_menu).
+[[VRFW.Command]]
+name = "CMND_BASICQOL_CUTIN_SKIP"
+handler = "BasicQOL.CutinSkip"
+needs = ["Event.Manager", "BasicQOL.EventManager", "Event.Seek", "Audio.StopEventSounds", "Event.TimelineSeek"]
+

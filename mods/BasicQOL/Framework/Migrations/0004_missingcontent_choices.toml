@@ -1,0 +1,16 @@
+type = "VRFW.Framework.Migration"
+# MissingContent's stairs title background is VictoryRoadDeluxe's now (its menus are BasicQOL's part RetailPresentation):
+# the chosen title background keeps its picture. The stairs gallery picture is stored by an id that names no mod (the
+# gallery row key), so it needs no step.
+schema = 1
+number = 4
+id = "BasicQOL.missingcontent_choices"
+description = "The stairs title background chosen under MissingContent stays chosen under VictoryRoadDeluxe"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rehash_name"
+files = ["{data}/mod_options/mod_options.json"]
+key = "values.title_background"
+from = "MissingContent.stairs"
+to = "VictoryRoadDeluxe.stairs"

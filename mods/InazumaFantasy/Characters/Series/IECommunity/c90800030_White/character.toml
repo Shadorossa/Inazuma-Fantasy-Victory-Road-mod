@@ -1,0 +1,90 @@
+type = "VRFW.Character"
+schema = 2
+language = "en"
+
+# White: midfielder of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the
+# game's character editor and sent as his avatar code. The code is decoded at build time (docs/formats/avatar-code.md);
+# he is a player drawn from that recipe, not an avatar: no avatar save slot is read or written. Stats and moves as the
+# supporter asked.
+[[add]]
+id = "white"
+base = "c01000280"  # template: Derek Swing (wind midfielder of Joseph King's team)
+order = 302
+gender = "male"
+name.ja = "White"
+name.en = "White"
+name.zh_hans = "White"
+name.zh_hant = "White"
+name.es = "White"
+name.fr = "White"
+name.de = "White"
+name.it = "White"
+name.pt = "White"
+short.ja = "White"
+short.en = "White"
+short.zh_hans = "White"
+short.zh_hant = "White"
+short.es = "White"
+short.fr = "White"
+short.de = "White"
+short.it = "White"
+short.pt = "White"
+upper = "WHITE"
+description.ja = "Inazuma Fantasyの\nコミュニティの選手。"
+description.en = "A player of the\nInazuma Fantasy community."
+description.es = "Un jugador de la comunidad\nde Inazuma Fantasy."
+description.fr = "Un joueur de la communauté\nd'Inazuma Fantasy."
+description.de = "Ein Spieler der\nInazuma-Fantasy-Community."
+description.it = "Un giocatore della comunità\ndi Inazuma Fantasy."
+description.pt = "Um jogador da comunidade\nde Inazuma Fantasy."
+description.zh_hans = "Inazuma Fantasy\n社区的球员。"
+description.zh_hant = "Inazuma Fantasy\n社群的球員。"
+
+[add.base_row]
+id = 0xFEFC3120  # crc32("c90800030")
+name = "c90800030"
+name_text = 0xBCB1F85A  # crc32("c90800030_name")
+short_name_text = 0xED171FFB  # crc32("c90800030_short")
+upper_name_text = 0x0C6050C5  # crc32("c90800030_upper")
+description_text = 0x96C8C9E3  # crc32("c90800030_description")
+model = 0xB5AAFD80
+  # album only: not on any team, so the template's belong teams are cleared
+team_1 = 0
+team_2 = 0
+team_3 = 0x5AA01EAF  # crc32("evt_belong_team_community"): the bank's Community tab
+
+# His look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
+# code, a head model with the face texture baked from the code and the hair as extra meshes
+# (Characters/Series/IECommunity/c90800030_White/Model, Models/h90800030N, Characters/Series/IECommunity/c90800030_White/c90800030_White.looks.toml; scratch avatar baker, docs/guides/community-character.md).
+[add.new_model]
+id = 0xB5AAFD80  # crc32("c90800030_model")
+from = "c01000280"
+avatar_code = "Dx=B 95!= ujyD wWe4 $fYh EV4F y8tY CB!S J8Mi rn#n V4yQ G&Wp WGx= YaqD 8jxD SNpD wi5v gTBn rp3R -"
+[add.new_model.cells]
+body = 0x00095CCB  # body_male (skeleton c000101): the retail twin of the code's body type edit_body_male, as the game's own editor-made characters (the edit_ rigs belong to the avatar editor's composite)
+head_mesh_path = "_face/20_EDIT/c90800030/c90800030.g4md"  # face51_nose01
+head_texture_path = "_face/20_EDIT/c90800030/c90800030.g4tx"
+skin_color = 0xFBDED3FF  # the code's skin colour (3, 10, 63)
+exmesh_1 = 0x40ACC8B9  # crc32("h908000301"): hairF012
+exmesh_2 = 0xD9A59903  # crc32("h908000302"): hairB032
+exmesh_3 = 0  # two hair models
+facial_motion = 0  # the baked head has no face joints (as the game's editor-made characters' rows)
+
+[[add.cards]]
+id = 0xF4861E8F  # crc32("c90800030_card")
+from = 0xE213A005  # template: Derek Swing's card
+order = 302
+position = "mf"
+element = "wind"
+stats = { kick = 231, control = 240, technique = 234, pressure = 196, physical = 196, intelligence = 215, agility = 180, luck = 212 }
+moves = [
+    { move = "who00930", level = 1 },                     # Ritmo agresivo / Heart Beat
+    { move = "whd00270", level = 20 },                    # Gravedad grave / Heavy Mettle
+    { move = "who01450", level = 38 },                    # Fulgor fugaz / Starstruck
+    { move = "whd10130", level = 60 },                    # Robo teatral / Dramatic Swipe
+    { move = "whs01380", level = 80 },                    # Cometa legendario / Prime Legend
+    { move = "whs01240", level = 100 },                   # Disparo valiente / Brave Shot
+    { move = 0x00000000, level = 0 },                     # (empty, slot 7)
+    { move = 0x00000000, level = 0 },                     # (empty, slot 8)
+    { move = "wks00760", level = 20 },                    # slot 9, the aura slot: Robin, caballero ultraveloz / Light-Speed Knight Sir Rabby (Fey Rune's spirit)
+  ]

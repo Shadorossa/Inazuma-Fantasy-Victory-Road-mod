@@ -1,0 +1,648 @@
+type = "VRFW.Game.Text"
+# Player album texts (graft basicqol_clubroom_rows, page basicqol_album_menu; read with CMND_TEXT_GET(crc32(id))).
+schema = 2
+table = "menu_text"
+
+[[add]]
+id = "BasicQOL.Album.Row"
+text.en = "Player album"
+text.es = "Álbum de jugadores"
+text.fr = "Album des joueurs"
+text.de = "Spieleralbum"
+text.it = "Album dei giocatori"
+text.pt = "Álbum de jogadores"
+text.ja = "選手アルバム"
+text.zh_hans = "球员图鉴"
+text.zh_hant = "球員圖鑑"
+
+# the row's help line
+[[add]]
+id = "BasicQOL.Album.RowHelp"
+text.en = "Every player in the game; the ones already in your club are ticked."
+text.es = "Todos los jugadores del juego; los que ya están en tu club, marcados."
+text.fr = "Tous les joueurs du jeu ; ceux déjà dans ton club sont cochés."
+text.de = "Alle Spieler des Spiels; die schon in deinem Verein sind abgehakt."
+text.it = "Tutti i giocatori del gioco; quelli già nel tuo club sono spuntati."
+text.pt = "Todos os jogadores do jogo; os que já estão no teu clube, marcados."
+text.ja = "ゲームの全選手。クラブにいる選手にはチェックが付きます。"
+text.zh_hans = "游戏中的全部球员；已在俱乐部的球员带勾选标记。"
+text.zh_hant = "遊戲中的全部球員；已在俱樂部的球員帶勾選標記。"
+
+# the grouping types (L2 / R2)
+[[add]]
+id = "BasicQOL.Album.TypeName"
+text.en = "Name"
+text.es = "Nombre"
+text.fr = "Nom"
+text.it = "Nome"
+text.pt = "Nome"
+text.ja = "名前"
+text.zh_hans = "名称"
+text.zh_hant = "名稱"
+text.de = "Name"
+
+[[add]]
+id = "BasicQOL.Album.TypeSeries"
+text.en = "Game"
+text.es = "Juego"
+text.fr = "Jeu"
+text.de = "Spiel"
+text.it = "Gioco"
+text.pt = "Jogo"
+text.ja = "作品"
+text.zh_hans = "作品"
+text.zh_hant = "作品"
+
+[[add]]
+id = "BasicQOL.Album.Specials"
+text.en = "Specials"
+text.es = "Especiales"
+text.fr = "Spéciaux"
+text.de = "Spezial"
+text.it = "Speciali"
+text.pt = "Especiais"
+text.ja = "スペシャル"
+text.zh_hans = "特别"
+text.zh_hant = "特別"
+
+[[add]]
+id = "BasicQOL.Album.TypeTeam"
+text.en = "Team"
+text.es = "Equipo"
+text.fr = "Équipe"
+text.it = "Squadra"
+text.pt = "Equipa"
+text.ja = "チーム"
+text.zh_hans = "队伍"
+text.zh_hant = "隊伍"
+text.de = "Team"
+
+# the «Equipo» group tab: the team's name and its place among the teams
+[[add]]
+id = "BasicQOL.Album.TeamTab"
+text = "{1}  ({2})"
+
+# Empty in Chinese on purpose: the game has no reading for hanzi names (chara_text_roma repeats them), so all fall in OtherGroup.
+[[add]]
+id = "BasicQOL.Album.NameGroups"
+text.en = "ABCD,EFGH,IJKL,MNOP,QRST,UVWXYZ"
+text.es = "ABCD,EFGH,IJKL,MNÑOP,QRST,UVWXYZ"
+text.ja = "あいうえおぁぃぅぇアイウエオァィゥェォヴぉ,かきくけこがぎぐげカキクケコガギグゲゴヵヶご,さしすせそざじずぜサシスセソザジズゼゾぞ,たちつてとだぢづでどタチツテトダヂヅデドッっ,なにぬねナニヌネノの,はひふへほばびぶべぼぱぴぷぺハヒフヘホバビブベボパピプペポぽ,まみむめマミムメモも,やゆよゃゅヤユヨャュョょ,らりるれろわをラリルレロワヲンん"
+text.zh_hans = ""
+text.zh_hant = ""
+text.fr = "ABCD,EFGH,IJKL,MNOP,QRST,UVWXYZ"
+text.de = "ABCD,EFGH,IJKL,MNOP,QRST,UVWXYZ"
+text.it = "ABCD,EFGH,IJKL,MNOP,QRST,UVWXYZ"
+text.pt = "ABCD,EFGH,IJKL,MNOP,QRST,UVWXYZ"
+
+# the label of the names in no group
+[[add]]
+id = "BasicQOL.Album.OtherGroup"
+text.en = "#"
+text.zh_hans = "全部"
+text.zh_hant = "全部"
+text.es = "#"
+text.fr = "#"
+text.de = "#"
+text.it = "#"
+text.pt = "#"
+text.ja = "#"
+
+# «Equipo»: the page of a game's teams with few players (config.toml [album] team_page_min_players)
+[[add]]
+id = "BasicQOL.Album.OtherTeams"
+text.en = "Other teams"
+text.es = "Otros equipos"
+text.fr = "Autres équipes"
+text.de = "Weitere Teams"
+text.it = "Altre squadre"
+text.pt = "Outras equipas"
+text.ja = "その他のチーム"
+text.zh_hans = "其他球队"
+text.zh_hant = "其他球隊"
+
+# the band over the list: the type and group, how many of the group the club has, the page
+[[add]]
+id = "BasicQOL.Album.Owned"
+text.en = "You have {1} / {2}"
+text.es = "Tienes {1} / {2}"
+text.fr = "Tu en as {1} / {2}"
+text.de = "Du hast {1} / {2}"
+text.it = "Ne hai {1} / {2}"
+text.pt = "Tens {1} / {2}"
+text.ja = "所持 {1} / {2}"
+text.zh_hans = "已拥有 {1} / {2}"
+text.zh_hant = "已擁有 {1} / {2}"
+
+[[add]]
+id = "BasicQOL.Album.Page"
+text.en = "Page {1}/{2}"
+text.es = "Página {1}/{2}"
+text.de = "Seite {1}/{2}"
+text.it = "Pagina {1}/{2}"
+text.pt = "Página {1}/{2}"
+text.ja = "ページ {1}/{2}"
+text.zh_hans = "第 {1}/{2} 页"
+text.zh_hant = "第 {1}/{2} 頁"
+text.fr = "Page {1}/{2}"
+
+# the button guide
+[[add]]
+id = "BasicQOL.Album.GuideType"
+text.en = "Type"
+text.es = "Tipo"
+text.de = "Art"
+text.it = "Tipo"
+text.pt = "Tipo"
+text.ja = "分類"
+text.zh_hans = "分类"
+text.zh_hant = "分類"
+text.fr = "Type"
+
+[[add]]
+id = "BasicQOL.Album.GuideGroup"
+text.en = "Group"
+text.es = "Grupo"
+text.fr = "Groupe"
+text.de = "Gruppe"
+text.it = "Gruppo"
+text.pt = "Grupo"
+text.ja = "グループ"
+text.zh_hans = "分组"
+text.zh_hant = "分組"
+
+# the content guide line: the page's description (fixed)
+[[add]]
+id = "BasicQOL.Album.Line"
+text.en = "Browse every player in the saga and the ones you own."
+text.es = "Consulta a todos los jugadores de la saga y los que ya tienes."
+text.fr = "Consulte tous les joueurs de la saga et ceux que tu possèdes déjà."
+text.de = "Sieh dir alle Spieler der Saga und die, die du schon hast, an."
+text.it = "Consulta tutti i giocatori della saga e quelli che possiedi già."
+text.pt = "Consulta todos os jogadores da saga e os que já tens."
+text.ja = "シリーズの全選手と、すでに持っている選手を確認できる。"
+text.zh_hans = "查看系列中的所有球员以及你已拥有的球员。"
+text.zh_hant = "查看系列中的所有球員以及你已擁有的球員。"
+
+[[add]]
+id = "BasicQOL.Album.Empty"
+text.en = "No players in this group."
+text.es = "No hay jugadores en este grupo."
+text.fr = "Aucun joueur dans ce groupe."
+text.de = "Keine Spieler in dieser Gruppe."
+text.it = "Nessun giocatore in questo gruppo."
+text.pt = "Não há jogadores neste grupo."
+text.ja = "このグループには選手がいません。"
+text.zh_hans = "此分组没有球员。"
+text.zh_hant = "此分組沒有球員。"
+
+# the list and the guide line when the album's data cannot be read (its script is off or its roster failed: the log
+# says why); the album needs no save, a club with no card shows every player as not obtained
+[[add]]
+id = "BasicQOL.Album.Unavailable"
+text.en = "The album could not be read (the log says why)."
+text.es = "No se pudo leer el álbum (el registro dice por qué)."
+text.fr = "Impossible de lire l'album (le journal indique pourquoi)."
+text.de = "Das Album konnte nicht gelesen werden (das Protokoll nennt den Grund)."
+text.it = "Impossibile leggere l'album (il registro spiega perché)."
+text.pt = "Não foi possível ler o álbum (o registo diz porquê)."
+text.ja = "アルバムを読み込めませんでした（理由はログに記録されています）。"
+text.zh_hans = "无法读取图鉴（原因见日志）。"
+text.zh_hant = "無法讀取圖鑑（原因見日誌）。"
+
+# the badge under the player plate of a player the club does not have
+[[add]]
+id = "BasicQOL.Album.NotOwned"
+text.en = "Not obtained"
+text.es = "No obtenido"
+text.fr = "Non obtenu"
+text.de = "Nicht erhalten"
+text.it = "Non ottenuto"
+text.pt = "Não obtido"
+text.ja = "未所持"
+text.zh_hans = "未拥有"
+text.zh_hant = "未擁有"
+
+# the same badge for a locked row (Interface/Album/Scripts/lib/album_unlocks.lua; the key follows [config.album_unlock] sources)
+[[add]]
+id = "BasicQOL.Album.LockChronicle"
+text.en = "Beat his team in Chronicle Mode to reveal him"
+text.es = "Vence a su equipo en Crónicas para descubrirlo"
+text.fr = "Bats son équipe en mode Chronique pour le découvrir"
+text.de = "Besiege sein Team im Chronik-Modus, um ihn aufzudecken"
+text.it = "Batti la sua squadra in modalità Cronaca per scoprirlo"
+text.pt = "Vence a sua equipa no modo Crónica para o descobrir"
+text.ja = "クロニクルモードで所属チームに勝つと判明"
+text.zh_hans = "在编年史模式中击败其所属球队即可解锁"
+text.zh_hant = "在編年史模式中擊敗其所屬球隊即可解鎖"
+
+[[add]]
+id = "BasicQOL.Album.LockStory"
+text.en = "Beat his team in Story Mode to reveal him"
+text.es = "Vence a su equipo en el modo Historia para descubrirlo"
+text.fr = "Bats son équipe en mode Histoire pour le découvrir"
+text.de = "Besiege sein Team im Story-Modus, um ihn aufzudecken"
+text.it = "Batti la sua squadra in modalità Storia per scoprirlo"
+text.pt = "Vence a sua equipa no modo História para o descobrir"
+text.ja = "ストーリーモードで所属チームに勝つと判明"
+text.zh_hans = "在故事模式中击败其所属球队即可解锁"
+text.zh_hant = "在故事模式中擊敗其所屬球隊即可解鎖"
+
+[[add]]
+id = "BasicQOL.Album.LockBoth"
+text.en = "Beat his team in Chronicle or Story Mode to reveal him"
+text.es = "Vence a su equipo en Crónicas o en el modo Historia para descubrirlo"
+text.fr = "Bats son équipe en mode Chronique ou Histoire pour le découvrir"
+text.de = "Besiege sein Team im Chronik- oder Story-Modus, um ihn aufzudecken"
+text.it = "Batti la sua squadra in modalità Cronaca o Storia per scoprirlo"
+text.pt = "Vence a sua equipa no modo Crónica ou História para o descobrir"
+text.ja = "クロニクルかストーリーで所属チームに勝つと判明"
+text.zh_hans = "在编年史或故事模式中击败其所属球队即可解锁"
+text.zh_hant = "在編年史或故事模式中擊敗其所屬球隊即可解鎖"
+
+[[add]]
+id = "BasicQOL.Album.LockClub"
+text.en = "Sign him to reveal him"
+text.es = "Fíchalo para descubrirlo"
+text.fr = "Recrute-le pour le découvrir"
+text.de = "Verpflichte ihn, um ihn aufzudecken"
+text.it = "Ingaggialo per scoprirlo"
+text.pt = "Contrata-o para o descobrir"
+text.ja = "スカウトすると判明"
+text.zh_hans = "签下他即可解锁"
+text.zh_hant = "簽下他即可解鎖"
+
+[[add]]
+id = "BasicQOL.Album.LockMatch"
+text.en = "Beat his team in a match to reveal him"
+text.es = "Vence a su equipo en un partido para descubrirlo"
+text.fr = "Bats son équipe en match pour le découvrir"
+text.de = "Besiege sein Team in einem Spiel, um ihn aufzudecken"
+text.it = "Batti la sua squadra in una partita per scoprirlo"
+text.pt = "Vence a sua equipa numa partida para o descobrir"
+text.ja = "試合で所属チームに勝つと判明"
+text.zh_hans = "在比赛中击败其所属球队即可解锁"
+text.zh_hant = "在比賽中擊敗其所屬球隊即可解鎖"
+
+# the name, team and team page title of a locked row
+[[add]]
+id = "BasicQOL.Album.HiddenName"
+text.en = "???"
+text.es = "???"
+text.fr = "???"
+text.de = "???"
+text.it = "???"
+text.pt = "???"
+text.ja = "？？？"
+text.zh_hans = "？？？"
+text.zh_hant = "？？？"
+
+# the button guide: the player plate's pages
+[[add]]
+id = "BasicQOL.Album.GuidePlate"
+text.en = "Profile"
+text.es = "Ficha"
+text.fr = "Fiche"
+text.de = "Profil"
+text.it = "Scheda"
+text.pt = "Ficha"
+text.ja = "プロフィール"
+text.zh_hans = "资料"
+text.zh_hant = "資料"
+
+# the guide's keys (the game's button tags): type (Y toggles «Nombre» / «Juego»)
+[[add]]
+id = "BasicQOL.Album.KeysType"
+text = "<CMD_FUNC3>"
+
+# the guide's keys: group
+[[add]]
+id = "BasicQOL.Album.KeysGroup"
+text = "<CMD_FUNCL1><CMD_FUNCR1>"
+
+[[add]]
+id = "BasicQOL.Album.KeysPage"
+text = "<CMD_LEFT><CMD_RIGHT>"
+
+
+# the guide's keys: the player plate's pages (L2 / R2, Q / E); also the bar's page keys in its end caps
+[[add]]
+id = "BasicQOL.Album.KeysPlate"
+text = "<CMD_FUNCL2><CMD_FUNCR2>"
+
+# the player search (X): the title of the game's text entry
+[[add]]
+id = "BasicQOL.Album.SearchTitle"
+text.en = "Search player"
+text.es = "Buscar jugador"
+text.fr = "Rechercher un joueur"
+text.de = "Spieler suchen"
+text.it = "Cerca giocatore"
+text.pt = "Procurar jogador"
+text.ja = "選手を検索"
+text.zh_hans = "搜索球员"
+text.zh_hant = "搜尋球員"
+
+# the list when no player passes the filter
+[[add]]
+id = "BasicQOL.Album.FilterEmpty"
+text.en = "No players match the filter."
+text.es = "Ningún jugador coincide con el filtro."
+text.fr = "Aucun joueur ne correspond au filtre."
+text.de = "Kein Spieler entspricht dem Filter."
+text.it = "Nessun giocatore corrisponde al filtro."
+text.pt = "Nenhum jogador corresponde ao filtro."
+text.ja = "フィルターに一致する選手はいません。"
+text.zh_hans = "没有符合筛选条件的球员。"
+text.zh_hant = "沒有符合篩選條件的球員。"
+
+# the group bar while a search is on: {1} the text, {2} the players found
+[[add]]
+id = "BasicQOL.Album.SearchBand"
+text.en = "Search: {1} ({2})"
+text.es = "Búsqueda: {1} ({2})"
+text.fr = "Recherche : {1} ({2})"
+text.de = "Suche: {1} ({2})"
+text.it = "Ricerca: {1} ({2})"
+text.pt = "Procura: {1} ({2})"
+text.ja = "検索: {1} ({2})"
+text.zh_hans = "搜索: {1} ({2})"
+text.zh_hant = "搜尋: {1} ({2})"
+
+# the button guide's glyph of the search
+[[add]]
+id = "BasicQOL.Album.SearchKey"
+text = "<CMD_FUNC4>"
+
+# the album's footer
+[[add]]
+id = "BasicQOL.Album.MultiSelect"
+text.en = "Multiple selection"
+text.es = "Selección múltiple"
+text.fr = "Sélection multiple"
+text.de = "Mehrfachauswahl"
+text.it = "Selezione multipla"
+text.pt = "Seleção múltipla"
+text.ja = "複数選択"
+text.zh_hans = "多选"
+text.zh_hant = "多選"
+
+[[add]]
+id = "BasicQOL.Album.Mark"
+text.en = "Mark"
+text.es = "Marcar"
+text.fr = "Marquer"
+text.de = "Markieren"
+text.it = "Seleziona"
+text.pt = "Marcar"
+text.ja = "選択"
+text.zh_hans = "选择"
+text.zh_hant = "選擇"
+
+[[add]]
+id = "BasicQOL.Album.MultiExit"
+text.en = "Exit"
+text.es = "Salir"
+text.fr = "Quitter"
+text.de = "Beenden"
+text.it = "Esci"
+text.pt = "Sair"
+text.ja = "終了"
+text.zh_hans = "退出"
+text.zh_hant = "退出"
+
+# the help line in multiple selection: {1} marked, {2} total cost, {3} the balance
+[[add]]
+id = "BasicQOL.Album.MarkedLine"
+text.en = "Marked: {1}  ·  Total cost: {2}  ·  You have: {3}"
+text.es = "Marcados: {1}  ·  Coste total: {2}  ·  Tienes: {3}"
+text.fr = "Sélection : {1}  ·  Coût total : {2}  ·  Tu as : {3}"
+text.de = "Markiert: {1}  ·  Gesamtkosten: {2}  ·  Du hast: {3}"
+text.it = "Selezionati: {1}  ·  Costo totale: {2}  ·  Hai: {3}"
+text.pt = "Marcados: {1}  ·  Custo total: {2}  ·  Tens: {3}"
+text.ja = "選択中：{1}  ·  合計：{2}  ·  所持：{3}"
+text.zh_hans = "已选：{1}  ·  总价：{2}  ·  拥有：{3}"
+text.zh_hant = "已選：{1}  ·  總價：{2}  ·  擁有：{3}"
+
+# the filter window's tab of the club rows (options.toml [config.album] filter_facts)
+[[add]]
+id = "BasicQOL.Album.FilterClub"
+text.en = "Club"
+text.es = "Club"
+text.fr = "Club"
+text.de = "Verein"
+text.it = "Club"
+text.pt = "Clube"
+text.ja = "クラブ"
+text.zh_hans = "俱乐部"
+text.zh_hant = "俱樂部"
+
+# a player already in the club
+[[add]]
+id = "BasicQOL.Album.FilterInClub"
+text.en = "In my club"
+text.es = "En mi club"
+text.fr = "Dans mon club"
+text.de = "In meinem Verein"
+text.it = "Nel mio club"
+text.pt = "No meu clube"
+text.ja = "クラブにいる"
+text.zh_hans = "已在俱乐部"
+text.zh_hant = "已在俱樂部"
+
+# a player not in the club yet
+[[add]]
+id = "BasicQOL.Album.FilterNotInClub"
+text.en = "Not in my club"
+text.es = "Aún no en mi club"
+text.fr = "Pas encore dans mon club"
+text.de = "Noch nicht im Verein"
+text.it = "Non ancora nel club"
+text.pt = "Ainda não no clube"
+text.ja = "クラブにいない"
+text.zh_hans = "未在俱乐部"
+text.zh_hant = "未在俱樂部"
+
+# the filter window's tab of the archetype rows
+[[add]]
+id = "BasicQOL.Album.FilterTags"
+text.en = "Archetype"
+text.es = "Arquetipo"
+text.fr = "Archétype"
+text.de = "Archetyp"
+text.it = "Archetipo"
+text.pt = "Arquétipo"
+text.ja = "アーキタイプ"
+text.zh_hans = "原型"
+text.zh_hant = "原型"
+
+# the filter window's tab of the rows naming the mod of each player
+[[add]]
+id = "BasicQOL.Album.FilterMods"
+text.en = "Added by"
+text.es = "Añadido por"
+text.fr = "Ajouté par"
+text.de = "Hinzugefügt von"
+text.it = "Aggiunto da"
+text.pt = "Adicionado por"
+text.ja = "追加元"
+text.zh_hans = "添加来源"
+text.zh_hant = "新增來源"
+
+# Album recruiting (option row album_recruit, Interface/Album/all_scripts/105_album_recruit.lua).
+
+# the album's button guide entry on A (row album_recruit)
+[[add]]
+id = "BasicQOL.Album.RecruitGuide"
+text.en = "Recruit"
+text.es = "Fichar"
+text.fr = "Recruter"
+text.de = "Verpflichten"
+text.it = "Ingaggia"
+text.pt = "Contratar"
+text.ja = "スカウト"
+text.zh_hans = "招募"
+text.zh_hant = "招募"
+
+# the album's button guide entry on Start while players are marked
+[[add]]
+id = "BasicQOL.Album.RecruitMarked"
+text.en = "Recruit marked"
+text.es = "Fichar marcados"
+text.fr = "Recruter la sélection"
+text.de = "Auswahl verpflichten"
+text.it = "Ingaggia selezionati"
+text.pt = "Contratar marcados"
+text.ja = "選択した選手をスカウト"
+text.zh_hans = "招募已选球员"
+text.zh_hant = "招募已選球員"
+
+# %s = the player's name, %d = the price, %d = the points the player has (always in this order)
+[[add]]
+id = "BasicQOL.Album.RecruitAsk"
+text.en = "Recruit %s for %d Friendship Points? (you have %d)"
+text.es = "¿Fichar a %s por %d Puntos de amistad? (tienes %d)"
+text.fr = "Recruter %s pour %d points d'amitié ? (tu en as %d)"
+text.de = "%s für %d Freundschaftspunkte verpflichten? (du hast %d)"
+text.it = "Ingaggiare %s per %d Punti Carisma? (ne hai %d)"
+text.pt = "Contratar %s por %d pontos de amizade? (tens %d)"
+text.ja = "%sを友情ポイント%dでスカウトしますか？（所持：%d）"
+text.zh_hans = "要招募%s吗？需要%d友情点数（你有%d）"
+text.zh_hant = "要招募%s嗎？需要%d友情點數（你有%d）"
+
+# %s = the player's name, %d = the price, %d = the points the player has (always in this order)
+[[add]]
+id = "BasicQOL.Album.RecruitPoor"
+text.en = "You do not have enough Friendship Points to recruit %s: it costs %d and you have %d."
+text.es = "No tienes Puntos de amistad suficientes para fichar a %s: cuesta %d y tienes %d."
+text.fr = "Tu n'as pas assez de points d'amitié pour recruter %s : il coûte %d et tu en as %d."
+text.de = "Du hast nicht genug Freundschaftspunkte, um %s zu verpflichten: Er kostet %d, du hast %d."
+text.it = "Non hai abbastanza Punti Carisma per ingaggiare %s: costa %d e ne hai %d."
+text.pt = "Não tens pontos de amizade suficientes para contratar %s: custa %d e tens %d."
+text.ja = "%sをスカウトするには友情ポイントが足りません：必要%d、所持%d。"
+text.zh_hans = "友情点数不足，无法招募%s：需要%d，你有%d。"
+text.zh_hant = "友情點數不足，無法招募%s：需要%d，你有%d。"
+
+# %s = the player's name
+[[add]]
+id = "BasicQOL.Album.RecruitOwned"
+text.en = "%s is already in your club."
+text.es = "%s ya está en tu club."
+text.fr = "%s est déjà dans ton club."
+text.de = "%s ist schon in deinem Verein."
+text.it = "%s è già nel tuo club."
+text.pt = "%s já está no teu clube."
+text.ja = "%sはすでにクラブにいます。"
+text.zh_hans = "%s已经在你的俱乐部了。"
+text.zh_hant = "%s已經在你的俱樂部了。"
+
+# %s = the player's name
+[[add]]
+id = "BasicQOL.Album.RecruitFull"
+text.en = "There is no room in the bank for %s."
+text.es = "No hay sitio en el banco para %s."
+text.fr = "Il n'y a plus de place dans la banque pour %s."
+text.de = "In der Bank ist kein Platz für %s."
+text.it = "Non c'è posto nella banca per %s."
+text.pt = "Não há lugar no banco para %s."
+text.ja = "バンクに%sを入れる空きがありません。"
+text.zh_hans = "仓库没有空位容纳%s。"
+text.zh_hant = "倉庫沒有空位容納%s。"
+
+# %s = the player's name
+[[add]]
+id = "BasicQOL.Album.RecruitFailed"
+text.en = "%s could not be recruited."
+text.es = "No se ha podido fichar a %s."
+text.fr = "Impossible de recruter %s."
+text.de = "%s konnte nicht verpflichtet werden."
+text.it = "Non è stato possibile ingaggiare %s."
+text.pt = "Não foi possível contratar %s."
+text.ja = "%sをスカウトできませんでした。"
+text.zh_hans = "无法招募%s。"
+text.zh_hant = "無法招募%s。"
+
+# %d = the players, %d = the total, %d = the points the player has, %d = the points left (always in this order)
+[[add]]
+id = "BasicQOL.Album.RecruitAskMany"
+text.en = "Recruit %d players for %d Friendship Points? (you have %d, %d will remain)"
+text.es = "¿Fichar a %d jugadores por %d Puntos de amistad? (tienes %d, te quedarán %d)"
+text.fr = "Recruter %d joueurs pour %d points d'amitié ? (tu en as %d, il t'en restera %d)"
+text.de = "%d Spieler für %d Freundschaftspunkte verpflichten? (du hast %d, es bleiben %d)"
+text.it = "Ingaggiare %d giocatori per %d Punti Carisma? (ne hai %d, ne resteranno %d)"
+text.pt = "Contratar %d jogadores por %d pontos de amizade? (tens %d, ficarás com %d)"
+text.ja = "%d人の選手を友情ポイント%dでスカウトしますか？（所持：%d、残り：%d）"
+text.zh_hans = "要招募%d名球员吗？需要%d友情点数（你有%d，剩余%d）"
+text.zh_hant = "要招募%d名球員嗎？需要%d友情點數（你有%d，剩餘%d）"
+
+# %d = the players, %d = the total, %d = the points the player has (always in this order)
+[[add]]
+id = "BasicQOL.Album.RecruitPoorMany"
+text.en = "Not enough: %d players cost %d Friendship Points and you have %d. Nobody was recruited."
+text.es = "No te llega: %d jugadores cuestan %d Puntos de amistad y tienes %d. No se ha fichado a nadie."
+text.fr = "Pas assez : %d joueurs coûtent %d points d'amitié et tu en as %d. Personne n'a été recruté."
+text.de = "Nicht genug: %d Spieler kosten %d Freundschaftspunkte und du hast %d. Niemand wurde verpflichtet."
+text.it = "Non bastano: %d giocatori costano %d Punti Carisma e ne hai %d. Nessuno è stato ingaggiato."
+text.pt = "Não chega: %d jogadores custam %d pontos de amizade e tens %d. Ninguém foi contratado."
+text.ja = "足りません：%d人の選手に友情ポイント%dが必要で、所持は%dです。誰もスカウトされませんでした。"
+text.zh_hans = "点数不足：%d名球员需要%d友情点数，你有%d。没有招募任何球员。"
+text.zh_hant = "點數不足：%d名球員需要%d友情點數，你有%d。沒有招募任何球員。"
+
+# %d = the players, %d = the free places
+[[add]]
+id = "BasicQOL.Album.RecruitFullMany"
+text.en = "There is no room in the bank for %d players: %d places left."
+text.es = "No hay sitio en el banco para %d jugadores: quedan %d huecos."
+text.fr = "Pas assez de place dans la banque pour %d joueurs : il reste %d places."
+text.de = "In der Bank ist kein Platz für %d Spieler: noch %d Plätze frei."
+text.it = "Non c'è posto nella banca per %d giocatori: restano %d posti."
+text.pt = "Não há lugar no banco para %d jogadores: restam %d lugares."
+text.ja = "バンクに%d人分の空きがありません（残り%d人分）。"
+text.zh_hans = "仓库没有%d名球员的空位：还剩%d个位置。"
+text.zh_hant = "倉庫沒有%d名球員的空位：還剩%d個位置。"
+
+# no player could be signed
+[[add]]
+id = "BasicQOL.Album.RecruitFailedMany"
+text.en = "No player could be recruited."
+text.es = "No se ha podido fichar a ningún jugador."
+text.fr = "Aucun joueur n'a pu être recruté."
+text.de = "Es konnte kein Spieler verpflichtet werden."
+text.it = "Non è stato possibile ingaggiare nessun giocatore."
+text.pt = "Não foi possível contratar nenhum jogador."
+text.ja = "選手をスカウトできませんでした。"
+text.zh_hans = "未能招募任何球员。"
+text.zh_hant = "未能招募任何球員。"
+
+# %d = the signed players, %d = the marked players
+[[add]]
+id = "BasicQOL.Album.RecruitPartial"
+text.en = "%d of %d players recruited. The others stay marked and were not charged."
+text.es = "Fichados %d de %d jugadores. Los demás siguen marcados y no se les ha cobrado."
+text.fr = "%d joueurs recrutés sur %d. Les autres restent sélectionnés et n'ont pas été facturés."
+text.de = "%d von %d Spielern verpflichtet. Die anderen bleiben markiert und wurden nicht berechnet."
+text.it = "Ingaggiati %d giocatori su %d. Gli altri restano selezionati e non sono stati addebitati."
+text.pt = "Contratados %d de %d jogadores. Os restantes continuam marcados e não foram cobrados."
+text.ja = "%d人をスカウトしました（全%d人）。残りの選手は選択されたままで、支払いはありません。"
+text.zh_hans = "已招募%d名球员（共%d名）。其余球员仍保持选中，未被扣费。"
+text.zh_hant = "已招募%d名球員（共%d名）。其餘球員仍保持選中，未被扣費。"

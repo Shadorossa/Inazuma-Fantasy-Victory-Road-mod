@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 2
+language = "en"
+
+# Mary Time: goalkeeper of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the
+# game's character editor and sent as his avatar code. The code is decoded at build time (docs/formats/avatar-code.md);
+# he is a player drawn from that recipe, not an avatar: no avatar save slot is read or written. Stats, moves and the
+# description as the supporter asked; his passive Fish Out of Water: Characters/Passives (VRFW Stat `area`).
+[[add]]
+id = "mary_time"
+base = "c01000210"  # template: Joseph King (goalkeeper)
+order = 310
+gender = "male"
+name.ja = "Mary Time"
+name.en = "Mary Time"
+name.zh_hans = "Mary Time"
+name.zh_hant = "Mary Time"
+name.es = "Mary Time"
+name.fr = "Mary Time"
+name.de = "Mary Time"
+name.it = "Mary Time"
+name.pt = "Mary Time"
+short.ja = "Mary Time"
+short.en = "Mary Time"
+short.zh_hans = "Mary Time"
+short.zh_hant = "Mary Time"
+short.es = "Mary Time"
+short.fr = "Mary Time"
+short.de = "Mary Time"
+short.it = "Mary Time"
+short.pt = "Mary Time"
+upper = "MARY TIME"
+description.ja = "攻守ともに\n究極の魚。"
+description.en = "The ultimate fish in terms\nof attack and defense."
+description.zh_hans = "攻守兼备的\n终极之鱼。"
+description.zh_hant = "攻守兼備的\n終極之魚。"
+description.es = "El pez definitivo en\nataque y defensa."
+description.fr = "Le poisson ultime en\nattaque comme en défense."
+description.de = "Der ultimative Fisch in\nAngriff und Verteidigung."
+description.it = "Il pesce definitivo in\nattacco e difesa."
+description.pt = "O peixe definitivo em\nataque e defesa."
+
+[add.base_row]
+id = 0xCD083995  # crc32("c90800110")
+name = "c90800110"
+name_text = 0xE784E9ED  # crc32("c90800110_name")
+short_name_text = 0xB8490CC5  # crc32("c90800110_short")
+upper_name_text = 0x593E43FB  # crc32("c90800110_upper")
+description_text = 0xCE5DD6A6  # crc32("c90800110_description")
+model = 0xE0F4EEBE
+  # album only: not on any team, so Joseph King's belong teams are cleared
+team_1 = 0
+team_2 = 0
+team_3 = 0x5AA01EAF  # crc32("evt_belong_team_community"): the bank's Community tab
+
+# His look is the supporter's avatar recipe, baked like the game's own editor-made characters: the retail twin of the
+# code's body type, a head model with the face texture baked from the code and the hair as an extra mesh
+# (Characters/Series/IECommunity/c90800110_Mary_Time/Model, Characters/Series/IECommunity/c90800110_Mary_Time/Models/h908001101, Characters/Series/IECommunity/c90800110_Mary_Time/c90800110_Mary_Time.looks.toml; scratch avatar baker, docs/guides/community-character.md).
+[add.new_model]
+id = 0xE0F4EEBE  # crc32("c90800110_model")
+from = "c01000210"
+avatar_code = "DwK3 94Hs jesE rJpd $ep! Fq8G G8tX qpTw qHMq tnwk B4yL GpWp QG$? +aDB BbxD wr&6 WQAu rHR> rp7e P"
+[add.new_model.cells]
+body = 0xD6AC6EDB  # body_small (skeleton c000201): the retail twin of the code's body type edit_body_small, as the game's own editor-made characters (the edit_ rigs belong to the avatar editor's composite)
+head_mesh_path = "_face/20_EDIT/c90800110/c90800110.g4md"  # face53_nose05
+head_texture_path = "_face/20_EDIT/c90800110/c90800110.g4tx"
+skin_color = 0x86B3A2FF  # the code's skin colour
+exmesh_1 = 0xFB947BB2  # crc32("h908001101"): hairU045
+exmesh_2 = 0  # one hair model: a hairU style with no front hair
+exmesh_3 = 0
+facial_motion = 0  # the baked head has no face joints (as the game's editor-made characters' rows)
+
+[[add.cards]]
+id = 0xAFB30F38  # crc32("c90800110_card")
+from = 0x33D11B4C  # template: Joseph King's card
+order = 310
+position = "gk"
+element = "wind"
+stats = { kick = 250, control = 250, technique = 250, pressure = 250, physical = 250, intelligence = 250, agility = 250 }
+moves = [
+    { move = "whd10040", level = 1 },                     # Deep Diver (block)
+    { move = "who10060", level = 20 },                    # Niagara Falls (dribble)
+    { move = "whs95010", level = 38 },                    # Ocean Birth (shot; VictoryRoadDeluxe CrossSeries)
+    { move = "whk01620", level = 60 },                    # Majin the Wave (catch)
+  ]

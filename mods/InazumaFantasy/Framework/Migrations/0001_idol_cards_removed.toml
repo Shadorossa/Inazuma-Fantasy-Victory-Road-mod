@@ -1,0 +1,628 @@
+type = "VRFW.Framework.Migration"
+# The Idol cards of Inazuma Fantasy were removed (owner 2026-11-19, docs/mods/inazumafantasy.md «Removed: the Idol cards»).
+# An owned copy of one of them becomes a copy of the game card it was made from (its `from`; Nakata's Idol: his normal
+# VictoryRoadDeluxe card 0xFFF7C4EE, Characters/Series/IE3/c02024760_Hidetoshi_Nakata): that game Idol card's
+# chara_param row stays in every build and VictoryRoadDeluxe hides it with every game Idol
+# (Characters/game_idol_cards_hidden.toml), so the copy is hidden, never a row of a card that no longer exists. The
+# player rows and team captains move (param_id_crc, captainParamId); the record keeps its level, experience, rarity and
+# equipment. The game's save allows several rows of one card, so a player who also owns that game card keeps both.
+# The spirit stock rows are left on the old ids: they are unique per card and the step cannot merge them.
+# The three cards with a pinned id (Nakata, Tom Skipper, David Samford Idols) have no name: their ids are written as
+# `0x…`, the id itself.
+schema = 1
+number = 1
+id = "InazumaFantasy.idol_cards_removed"
+description = "Owned Inazuma Fantasy Idol cards become the hidden game Idol cards they were made from"
+phase = "game_save"
+
+# axel_blaze_idol: to Axel Blaze Idol card, rarity 6
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["param_id_crc", "captainParamId"]
+from = "InazumaFantasy.axel_blaze_idol_card"
+to = "0x9634AFB0"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# nathan_swift_idol: to Nathan Swift Idol card, rarity 6
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["param_id_crc", "captainParamId"]
+from = "InazumaFantasy.nathan_swift_idol_card"
+to = "0xA5C0A705"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# arion_sherwind_idol: to Arion Sherwind Idol card, rarity 6
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["param_id_crc", "captainParamId"]
+from = "InazumaFantasy.arion_sherwind_idol_card"
+to = "0x0D176028"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# victor_blade_idol: to Victor Blade Idol card, rarity 6
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["param_id_crc", "captainParamId"]
+from = "InazumaFantasy.victor_blade_idol_card"
+to = "0xEDC434E5"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# hector_helio_idol: to Hector Helio Idol card, rarity 6
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["param_id_crc", "captainParamId"]
+from = "InazumaFantasy.hector_helio_idol_card"
+to = "0xDE973728"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# byron_love_idol: to Byron Love Idol card, rarity 7
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["param_id_crc", "captainParamId"]
+from = "InazumaFantasy.byron_love_idol_card"
+to = "0x209B996D"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# mark_evans_idol: to Mark Evans Idol card, rarity 6
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["param_id_crc", "captainParamId"]
+from = "InazumaFantasy.mark_evans_idol_card"
+to = "0x8EEDF4C6"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# joseph_king_idol: to Joseph King Idol card, rarity 7
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["param_id_crc", "captainParamId"]
+from = "InazumaFantasy.joseph_king_idol_card"
+to = "0x8D6920A8"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# zanark_avalonic_idol: to Zanark Avalonic Idol card, rarity 5
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["param_id_crc", "captainParamId"]
+from = "InazumaFantasy.zanark_avalonic_idol_card"
+to = "0xA70E177A"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# nakata_hidetoshi_idol: to Hidetoshi Nakata's normal card of VictoryRoadDeluxe (owner 2026-11-19), not its template
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["param_id_crc", "captainParamId"]
+from = "0x9D63CA7B"
+to = "0xFFF7C4EE"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# mark_evans_legend_idol: to Mark Evans Idol card, rarity 7
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["param_id_crc", "captainParamId"]
+from = "InazumaFantasy.mark_evans_legend_idol_card"
+to = "0xA7254034"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# axel_blaze_legend_idol: to Axel Blaze Idol card, rarity 7
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["param_id_crc", "captainParamId"]
+from = "InazumaFantasy.axel_blaze_legend_idol_card"
+to = "0xBFFC1B42"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# tom_skipper_idol: to Shawn Froste Idol card, rarity 6 (FW · wind)
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["param_id_crc", "captainParamId"]
+from = "0x8F4FB342"
+to = "0x04F417C5"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# gabriella_amati_idol: to Samguk Han Idol card, rarity 6
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["param_id_crc", "captainParamId"]
+from = "InazumaFantasy.gabriella_amati_idol_card"
+to = "0xF51D6F93"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# racerit_spto_idol: to Jean-Pierre Lapin Idol card, rarity 6
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["param_id_crc", "captainParamId"]
+from = "InazumaFantasy.racerit_spto_idol_card"
+to = "0xB8B91E65"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# david_samford_idol: to Shawn Froste Idol card, rarity 6 (FW · wind)
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["param_id_crc", "captainParamId"]
+from = "0x8870E292"
+to = "0x04F417C5"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# riccardo_nobunaga_idol: to Riccardo Di Rigo Idol card, rarity 5
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["param_id_crc", "captainParamId"]
+from = "InazumaFantasy.riccardo_nobunaga_idol_card"
+to = "0x3DC4E59B"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# gabriel_joan_idol: to Gabriel Garcia Idol card, rarity 7
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["param_id_crc", "captainParamId"]
+from = "InazumaFantasy.gabriel_joan_idol_card"
+to = "0xC72B0D11"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# sol_zhuge_idol: to Alpha Idol card, rarity 7
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["param_id_crc", "captainParamId"]
+from = "InazumaFantasy.sol_zhuge_idol_card"
+to = "0x1FB2701F"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# bailong_zhuge_idol: to Bailong Idol card, rarity 5
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["param_id_crc", "captainParamId"]
+from = "InazumaFantasy.bailong_zhuge_idol_card"
+to = "0xF87833D7"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# lapin_liu_bei_idol: to Sergi Hernández Idol card, rarity 6
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["param_id_crc", "captainParamId"]
+from = "InazumaFantasy.lapin_liu_bei_idol_card"
+to = "0x4809DC7B"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# ryoma_sakamoto_idol: to Jack Wallside Idol card, rarity 7
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["param_id_crc", "captainParamId"]
+from = "InazumaFantasy.ryoma_sakamoto_idol_card"
+to = "0x951322B6"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# victor_okita_idol: to Victor Blade Idol card, rarity 5
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["param_id_crc", "captainParamId"]
+from = "InazumaFantasy.victor_okita_idol_card"
+to = "0xC40C8017"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# sor_quetzalcoatlus_idol: to Hurley Kane Idol card, rarity 6
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["param_id_crc", "captainParamId"]
+from = "InazumaFantasy.sor_quetzalcoatlus_idol_card"
+to = "0x1E186ADB"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# fei_big_idol: to Fei Rune Idol card, rarity 7
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["param_id_crc", "captainParamId"]
+from = "InazumaFantasy.fei_big_idol_card"
+to = "0x28685D70"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# goldie_dragon_queen_idol: to Goldie Lemmon Idol card, rarity 6
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["param_id_crc", "captainParamId"]
+from = "InazumaFantasy.goldie_dragon_queen_idol_card"
+to = "0x551FA935"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# zanark_clara_idol: to Zanark Avalonic Idol card, rarity 7
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["param_id_crc", "captainParamId"]
+from = "InazumaFantasy.zanark_clara_idol_card"
+to = "0x8EC6A388"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# fei_rex_idol: to Xavier Schiller Idol card, rarity 6
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["param_id_crc", "captainParamId"]
+from = "InazumaFantasy.fei_rex_idol_card"
+to = "0x2484F568"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# vladimir_victor_idol: to Circulus Corona Idol card, rarity 6
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["param_id_crc", "captainParamId"]
+from = "InazumaFantasy.vladimir_victor_idol_card"
+to = "0x2F4EF0F2"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# arion_tezcat_idol: to Arion Sherwind Idol card, rarity 7
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["param_id_crc", "captainParamId"]
+from = "InazumaFantasy.arion_tezcat_idol_card"
+to = "0x24DFD4DA"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# zanark_cao_cao_idol: to Gazelle Idol card, rarity 7
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["param_id_crc", "captainParamId"]
+from = "InazumaFantasy.zanark_cao_cao_idol_card"
+to = "0x030F668B"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# simeon_s_gene_idol: to Simeon Ayp Idol card, rarity 5
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["param_id_crc", "captainParamId"]
+from = "InazumaFantasy.simeon_s_gene_idol_card"
+to = "0x204217B1"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# wolfram_w_gene_idol: to Aiden Froste Idol card, rarity 7
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["param_id_crc", "captainParamId"]
+from = "InazumaFantasy.wolfram_w_gene_idol_card"
+to = "0x4CA0D52D"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# desmodus_v_gene_idol: to Falco Flashman Idol card, rarity 5
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["param_id_crc", "captainParamId"]
+from = "InazumaFantasy.desmodus_v_gene_idol_card"
+to = "0xCBBB7F46"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# flora_black_rose_idol: to Arculus Orbes Idol card, rarity 7
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["param_id_crc", "captainParamId"]
+from = "InazumaFantasy.flora_black_rose_idol_card"
+to = "0x2CCA249C"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# gamma_zanark_idol: to Gamma Idol card, rarity 6
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["param_id_crc", "captainParamId"]
+from = "InazumaFantasy.gamma_zanark_idol_card"
+to = "0x3EA257BE"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# ar_ecks_idol: to Lucas Star Idol card, rarity 6
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["param_id_crc", "captainParamId"]
+from = "InazumaFantasy.ar_ecks_idol_card"
+to = "0x24F07F94"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# cade_raika_idol: to Cade Shelby Idol card, rarity 7
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["param_id_crc", "captainParamId"]
+from = "InazumaFantasy.cade_raika_idol_card"
+to = "0x00B5CE9C"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# victarion_idol: to Xene Idol card, rarity 6
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["param_id_crc", "captainParamId"]
+from = "InazumaFantasy.victarion_idol_card"
+to = "0x7BB218B5"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# ribriel_idol: to Austin Hobbes Idol card, rarity 7
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["param_id_crc", "captainParamId"]
+from = "InazumaFantasy.ribriel_idol_card"
+to = "0x5ED29F3F"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# aitriel_idol: to Janus Idol card, rarity 6
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["param_id_crc", "captainParamId"]
+from = "InazumaFantasy.aitriel_idol_card"
+to = "0x65A08128"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# baictor_idol: to Basile Hardy Idol card, rarity 7
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["param_id_crc", "captainParamId"]
+from = "InazumaFantasy.baictor_idol_card"
+to = "0x9383DF44"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# baizcat_idol: to Tezcat Idol card, rarity 7
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["param_id_crc", "captainParamId"]
+from = "InazumaFantasy.baizcat_idol_card"
+to = "0xD234534B"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# markion_idol: to Terry Archibald Idol card, rarity 7
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["param_id_crc", "captainParamId"]
+from = "InazumaFantasy.markion_idol_card"
+to = "0x2522046A"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# shaxel_idol: to Shawn Froste Idol card, rarity 5
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["param_id_crc", "captainParamId"]
+from = "InazumaFantasy.shaxel_idol_card"
+to = "0x2D3CA337"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# juleb_idol: to Caleb Stonewall Idol card, rarity 7
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["param_id_crc", "captainParamId"]
+from = "InazumaFantasy.juleb_idol_card"
+to = "0x1376EEC9"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# jude_raimon_idol: to Jude Sharp Idol card, rarity 5
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["param_id_crc", "captainParamId"]
+from = "InazumaFantasy.jude_raimon_idol_card"
+to = "0xBC78CF2C"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# elliot_island_raimon_idol: to Elliot Ember Idol card, rarity 5
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["param_id_crc", "captainParamId"]
+from = "InazumaFantasy.elliot_island_raimon_idol_card"
+to = "0x97FD929C"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# c07080010: to Byron Love Idol card, rarity 5
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["param_id_crc", "captainParamId"]
+from = "InazumaFantasy.byron_ares_idol_card"
+to = "0x09532D9F"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# c03033660: to Gandares Baran Idol card, rarity 5
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["param_id_crc", "captainParamId"]
+from = "InazumaFantasy.mystral_callous_idol_card"
+to = "0xBCDFC454"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# c04018060: to Ruger Baran Idol card, rarity 5
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["param_id_crc", "captainParamId"]
+from = "InazumaFantasy.escavan_malice_idol_card"
+to = "0xA5C4F515"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"

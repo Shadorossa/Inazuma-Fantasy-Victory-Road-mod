@@ -1,0 +1,40 @@
+type = "VRFW.Character"
+schema = 2
+
+# Own voice banks (docs/mods/basicqol.md «Own voice banks»). These characters have a voice bank of their own in the
+# game files (sound_asset/ja/<id>.acb, a full set of match lines), but their chara_base row names a generic scout voice
+# in voice_bank (column 9), so the game never plays their own bank.
+# voice_bank = 0 is «the row's own bank», the bank named like the row's internal name (3,451 of the 7,234 retail rows).
+# An outfit row (c…_5000, c…_5100) has no bank of its own: it names its base character's bank, crc32(<base id>), as
+# 156 retail outfit rows do; 0 there would look for c…_5000 and stay silent.
+# Found by reading every chara_base row against the voice folders (v7.2.1): a player row whose own bank (or its base
+# character's) exists while voice_bank names a scout* bank. Both banks exist only in ja/ (en/ has none): with English
+# voices they stay silent where the scout voice spoke.
+
+# Zinnias (ja ZINNIAS; en / es Gentian), Go 2: played scoutMAD02, own bank c05024910 (56 cues).
+[[edit]]
+id = "c05024910"
+base = { voice_bank = 0 }
+
+# His two outfit rows (cards 0x032EBDA2, 0x02ECD795): his bank, crc32("c05024910").
+[[edit]]
+id = "c05024910_5000"
+base = { voice_bank = 0x979D1AFB }
+
+[[edit]]
+id = "c05024910_5100"
+base = { voice_bank = 0x979D1AFB }
+
+# Charles Oughtry, Inazuma Eleven 1: played scoutMAU01, own bank c01000940 (48 cues).
+[[edit]]
+id = "c01000940"
+base = { voice_bank = 0 }
+
+# His two rows with no card (other games' appearances): his bank, crc32("c01000940").
+[[edit]]
+id = "c01000945"
+base = { voice_bank = 0xEB070E9A }
+
+[[edit]]
+id = "c07060170"
+base = { voice_bank = 0xEB070E9A }

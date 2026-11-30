@@ -1,0 +1,595 @@
+type = "VRFW.Menu.Scene"
+# The clubhouse under the main menu: BasicQOL's own copy of the map w50i001 (w50i901), the active team in it and one
+# camera shot per mode tile (docs/mods/basicqol.md, Clubhouse main menu; docs/framework/menu-scene.md).
+schema = 1
+
+[[add]]
+id = "clubhouse"
+menu = "title_menu_2"
+# the main menu's own scene only while «menu_scene» holds Clubhouse; root menus over it load it whatever it holds
+menu_when = { option = "BasicQOL.menu_scene", equals = 1 }
+map = "w50i901"
+field_mode = "clubhouse"
+entry_point = "0x683C6995"
+entry_x = 9.05
+entry_y = 0.0
+entry_z = -3.25
+entry_rot = 180.0
+hide_layers = ["title02_00_title_bg_2", "info01_03_banner_list_item", "title00_07_item_button_upper",
+    "title02_03_item_name_2", "title02_09_flavor_balloon_upper", "title02_10_my_team_banner", "title02_11_avatar_banner",
+    "title02_07_victory_counter", "title02_12_victory_counter_detail"]
+# the field HUD and its pop-ups: gauges, button guide, minimap, the day / time telop
+close_menus = ["rpg_info_window", "talk_icon", "notification_log", "activity_telop_menu"]
+map_tags_on = ["SC", "BMHOME"]
+title_play_mode = 6  # what the game's own title start writes
+settle_frames = 1  # hand over after the real NPC load completes
+timeout_seconds = 10
+npc_spawn_radius = 10000.0
+people_as = "actors"
+actor_type = 2
+people = "active_team"
+people_kit = "team"
+actor_face = "default"
+actor_hold_face = true
+people_seconds = 8  # keep the cover until the full lineup's NPCs finish loading
+people_min_seconds = 0.0  # no fixed presentation delay after map arrival
+people_quiet_seconds = 0.0  # NPCUpdate's load completion gates the hand-over
+camera = "RpgCamera"  # the field camera: the shots below drive it
+default_shot = "team_overview"
+home_shot = "team_overview"  # start wide enough to keep the gallery pair in view too
+shot_seconds = 0.5  # the move from shot to shot when no range applies
+shot_ease = "smoother"  # ease in and out, softer start and stop
+shot_turn = "slerp"
+shot_seconds_min = 0.6  # a small change of view ...
+shot_seconds_max = 1.1
+drift_metres = 0.04  # a slow idle sway of the eye (0 = still)
+drift_seconds = 18
+cut_metres = 40
+shots_select_modes = true
+mode_label = false
+mode_label_x = 250
+mode_label_y = 846  # over the lower row's own labels (centre y 914)
+mode_label_scale = 0.8
+
+[[VRFW.Menu.SceneShot]]
+scene = "clubhouse"
+id = "living_room"
+order = 1  # L2 / R2 cycle the shots in this order
+eye_x = 0.0
+eye_y = 1.6
+eye_z = 4.4
+target_x = 0.0
+target_y = 1.8
+target_z = -7.0
+fov = 50
+
+[[VRFW.Menu.SceneShot]]
+scene = "clubhouse"
+id = "story"
+order = 2
+eye_x = -8.2
+eye_y = 1.5
+eye_z = -7.2
+target_x = -10.3
+target_y = 1.15
+target_z = -1.2
+fov = 48
+tiles = ["296576821"]  # Modo Historia
+
+[[VRFW.Menu.SceneShot]]
+scene = "clubhouse"
+id = "competition"
+order = 3
+eye_x = -105.482
+eye_y = -7.45
+eye_z = 96.199
+target_x = -109.282
+target_y = -6.653
+target_z = 95.239
+fov = 30
+tiles = ["2477753773"]
+
+[[VRFW.Menu.SceneShot]]
+scene = "clubhouse"
+id = "cronica"
+order = 4
+eye_x = 1.0
+eye_y = 2.0
+eye_z = -1.0
+target_x = 1.0
+target_y = 1.65
+target_z = -9.85
+fov = 22
+tiles = ["130186018"]
+
+[[VRFW.Menu.SceneShot]]
+scene = "clubhouse"
+id = "table"
+order = 5
+eye_x = 0.0
+eye_y = 1.925
+eye_z = 1.0
+target_x = 0.0
+target_y = 1.925
+target_z = 4.817
+fov = 40
+tiles = ["3009621826"]  # Estadio BB
+hotspot_keys = "up_down"  # the Battle Bay menu's buttons stand one above the other
+
+[[VRFW.Menu.SceneShot]]
+scene = "clubhouse"
+id = "table_screen"
+order = 95
+eye_x = 0.0
+eye_y = 1.93
+eye_z = 3.0
+target_x = 0.0
+target_y = 1.93
+target_z = 4.82
+fov = 40
+move_seconds = 0.7
+ease = "smoother"
+
+[[VRFW.Menu.SceneShot]]  # Mercado: the kitchen, the fridge and its shelves
+scene = "clubhouse"
+id = "kitchen"
+order = 6
+eye_x = -2.5
+eye_y = 1.7
+eye_z = -14.5
+target_x = 4.5
+target_y = 1.1
+target_z = -20.5
+fov = 50
+tiles = ["1806468555"]  # Mercado
+
+[[VRFW.Menu.SceneShot]]  # Kizuna: the deer head on the gallery
+scene = "clubhouse"
+id = "gallery"
+order = 7
+eye_x = 1.2
+eye_y = 5.3
+eye_z = -7.5
+target_x = 0.0
+target_y = 6.25
+target_z = -14.4
+fov = 30
+tiles = ["2071851632"]  # Kizuna
+
+[[VRFW.Menu.SceneShot]]
+scene = "clubhouse"
+id = "team_overview"
+order = 97
+eye_x = 6.6
+eye_y = 3.2
+eye_z = 3.5
+target_x = 0.85
+target_y = -0.06
+target_z = -4.28
+fov = 60
+# no move_seconds: the move home takes the scene's shot_seconds_min ..
+ease = "smoother"
+map_tags_off = ["BMHOME"]
+
+[[VRFW.Menu.SceneShot]]
+scene = "clubhouse"
+id = "story_door"
+order = 99
+eye_x = -9.3
+eye_y = 1.45  # Straight out; eased in and out, white from about 1.4 s on.
+eye_z = 0.3
+target_x = -9.3
+target_y = 1.45
+target_z = 2.45
+fov = 40
+move_seconds = 1.8
+ease = "smooth"
+
+[[VRFW.Menu.SceneShot]]
+scene = "clubhouse"
+id = "story_near"
+order = 98
+eye_x = -9.3
+eye_y = 1.5
+eye_z = -5.6
+target_x = -9.3
+target_y = 1.25
+target_z = -0.65
+fov = 46
+move_seconds = 0.6
+ease = "smoother"
+
+[[VRFW.Menu.SceneShot]]
+scene = "clubhouse"
+id = "cronica_painting"
+order = 96
+eye_x = 0.5
+eye_y = 1.7
+eye_z = -5.5
+target_x = 0.2
+target_y = 1.52
+target_z = -9.87
+fov = 24  # the painting fills about half the frame's height
+move_seconds = 1.0
+ease = "smoother"
+
+[[VRFW.Menu.SceneHotspot]]
+scene = "clubhouse"
+shot = "table"
+id = "bb_campaign"
+order = 1
+start = true
+x = 0.0
+y = 2.31
+z = 4.8  # just in front of the screen (face at z 4.817)
+width = 2.0
+height = 0.36
+surface = "wall"
+rot = 180.0  # faces the camera (-z), as the screen
+actions = ["menu_pick"]
+text = "943773677"  # (the top menu's own text)
+push_shot = "table_screen"
+seconds = 0.8
+leave_fade = "white"
+pick_layer = "716364754"  # bb_stadium_top_menu's mode list
+return = "title"
+pick_index = 0
+
+[[VRFW.Menu.SceneHotspot]]
+scene = "clubhouse"
+shot = "table"
+id = "bb_single_player"
+order = 2
+x = 0.0
+y = 1.93
+z = 4.8  # just in front of the screen (face at z 4.817)
+width = 2.0
+height = 0.36
+surface = "wall"
+rot = 180.0  # faces the camera (-z), as the screen
+actions = ["menu_pick"]
+text = "909487812"  # (the top menu's own text)
+push_shot = "table_screen"
+seconds = 0.8
+leave_fade = "white"
+pick_layer = "716364754"  # bb_stadium_top_menu's mode list
+return = "title"
+pick_index = 1
+
+[[VRFW.Menu.SceneHotspot]]
+scene = "clubhouse"
+shot = "table"
+id = "bb_multiplayer"
+order = 3
+x = 0.0
+y = 1.55
+z = 4.8  # just in front of the screen (face at z 4.817)
+width = 2.0
+height = 0.36
+surface = "wall"
+rot = 180.0  # faces the camera (-z), as the screen
+actions = ["menu_pick"]
+text = "3808874428"  # (the top menu's own text)
+push_shot = "table_screen"
+seconds = 0.8
+leave_fade = "white"
+pick_layer = "716364754"  # bb_stadium_top_menu's mode list
+return = "title"
+pick_index = 2
+
+[[VRFW.Menu.SceneHotspot]]
+scene = "clubhouse"
+shot = "story"
+id = "umbrella_stand"
+order = 1
+x = -7.97
+y = 0.5
+z = -1.0
+width = 0.3
+height = 1.0
+surface = "wall"
+rot = 180.0  # faces the camera (-z)
+actions = ["story_plus"]
+push_shot = "story_near"
+seconds = 0.6
+outline_tag = "HSUMB"
+
+[[VRFW.Menu.SceneHotspot]]
+scene = "clubhouse"
+shot = "story"
+id = "door"
+order = 2
+start = true
+x = -9.3
+y = 1.25
+z = -0.7
+width = 1.2
+height = 2.5
+surface = "wall"
+rot = 180.0
+actions = ["story_continue", "story_new_game"]
+push_shot = "story_door"
+seconds = 2.0
+open_door = "w50aidoor02_02_01"
+open_door_after_seconds = 0.3
+open_door_reverse = true
+outline_tag = "HSDOOR"
+leave_fade = "white"
+
+[[VRFW.Menu.SceneHotspot]]
+scene = "clubhouse"
+shot = "story"
+id = "doormat"
+order = 3
+x = -9.29  # the mat x -10.44 .. -8.14, z -2.44 .. -0.92
+y = 0.01
+z = -1.68
+width = 2.3  # across x
+height = 1.5  # along z
+surface = "floor"
+rot = 0.0
+actions = ["story_extended"]
+push_shot = "story_near"
+seconds = 0.6
+outline_tag = "HSMAT"  # a white border around the mat
+
+[[VRFW.Menu.SceneHotspot]]
+scene = "clubhouse"
+shot = "cronica"
+id = "caravan_painting"
+order = 1
+start = true
+x = 0.0
+y = 1.52
+z = -9.85
+width = 1.6
+height = 0.85
+surface = "wall"
+rot = 0.0  # faces the room (+z)
+actions = ["chronicle_map"]
+return = "title"
+push_shot = "cronica_painting"
+seconds = 1.2
+outline_tag = "HSPAINT"  # the painting's white outline
+
+[[VRFW.Menu.SceneAction]]
+scene = "clubhouse"
+tile = "296576821"  # Modo Historia
+action = "continue_story"
+shot = "story_door"
+seconds = 2.0
+leave_fade = "white"  # White, as the space the camera ends in.
+
+[[VRFW.Menu.SceneAction]]
+scene = "clubhouse"
+tile = "130186018"
+action = "chronicle_map"
+shot = "cronica_painting"
+seconds = 1.2
+return = "title"
+
+# Spots: slot 1 = the save's avatar (who = "avatar"), then the players by team position, 3 managers and the coach.
+
+[[VRFW.Menu.SceneGroup]]  # the living room's left side, by the fireplace wall
+scene = "clubhouse"
+id = "living_left"
+x = -4.3
+z = -0.6
+
+[[VRFW.Menu.SceneGroup]]  # the living room's right side
+scene = "clubhouse"
+id = "living_right"
+x = 4.1
+z = -0.6
+
+[[VRFW.Menu.SceneGroup]]  # toward the glass front, left
+scene = "clubhouse"
+id = "front_left"
+x = -2.8
+z = 2.4
+
+[[VRFW.Menu.SceneGroup]]  # toward the glass front, right
+scene = "clubhouse"
+id = "front_right"
+x = 2.9
+z = 2.4
+
+[[VRFW.Menu.SceneGroup]]  # the managers, at the back of the living room
+scene = "clubhouse"
+id = "staff"
+x = -4.0
+z = -6.0
+
+[[VRFW.Menu.SceneSpot]]
+scene = "clubhouse"
+slot = 1
+who = "avatar"
+pose = "sit"
+x = -10.55
+z = -3.79
+rot = 90.0
+clips = ["NPC座り1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "clubhouse"
+slot = 2
+pose = "sit"
+x = -1.35
+z = -3.6
+rot = 0.0
+clips = ["NPCおしゃべり座り右1L", "NPC座り1会話1L", "NPC座り1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "clubhouse"
+slot = 3
+pose = "sit"
+x = 1.35
+z = -3.6
+rot = 0.0
+clips = ["NPCおしゃべり座り左1L", "NPC足組み座り会話1L", "NPC座り1L"]
+
+[[VRFW.Menu.SceneSpot]]  # players in talking groups, all on the ground floor
+scene = "clubhouse"
+slot = 4
+pose = "stand"
+x = -5.0
+z = -0.9
+group = "living_left"
+clips = ["NPC談笑動き控えめ1L", "NPC立ち会話1L", "NPC立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "clubhouse"
+slot = 5
+pose = "stand"
+x = -3.6
+z = -1.0
+group = "living_left"
+clips = ["NPC談笑相槌1L", "NPC立ち会話1L", "NPC立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "clubhouse"
+slot = 6
+pose = "stand"
+x = -4.7
+z = 0.1
+group = "living_left"
+clips = ["NPC大笑い立ち1L", "NPC談笑動き控えめ1L", "NPC立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "clubhouse"
+slot = 7
+pose = "stand"
+x = -3.8
+z = 0.2
+group = "living_left"
+clips = ["NPC腕組み立ち会話1L", "NPC腕組み立ち1L", "NPC立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "clubhouse"
+slot = 8
+pose = "stand"
+x = 4.8
+z = -0.9
+group = "living_right"
+clips = ["NPC談笑動き大きめ1L", "NPC立ち会話1L", "NPC立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "clubhouse"
+slot = 9
+pose = "stand"
+x = 3.4
+z = -1.0
+group = "living_right"
+clips = ["NPC後ろ手組立ち会話1L", "NPC立ち会話1L", "NPC立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "clubhouse"
+slot = 10
+pose = "stand"
+x = 4.6
+z = 0.1
+group = "living_right"
+clips = ["NPC談笑相槌1L", "NPC立ち会話1L", "NPC立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "clubhouse"
+slot = 11
+pose = "stand"
+x = 3.6
+z = 0.2
+group = "living_right"
+clips = ["NPC考え立ち会話1L", "NPC立ち会話1L", "NPC立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "clubhouse"
+slot = 12
+pose = "stand"
+x = -3.5
+z = 2.1
+group = "front_left"
+clips = ["NPCやる気立ち会話1L", "NPC立ち会話1L", "NPC立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "clubhouse"
+slot = 13
+pose = "stand"
+x = -2.1
+z = 2.0
+group = "front_left"
+clips = ["NPC談笑動き控えめ1L", "NPC立ち会話1L", "NPC立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "clubhouse"
+slot = 14
+pose = "stand"
+x = -2.8
+z = 3.1
+group = "front_left"
+clips = ["NPC談笑相槌1L", "NPC立ち会話1L", "NPC立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "clubhouse"
+slot = 15
+pose = "stand"
+x = 3.6
+z = 2.1
+group = "front_right"
+clips = ["NPC腕組み立ち会話1L", "NPC腕組み立ち1L", "NPC立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "clubhouse"
+slot = 16
+pose = "stand"
+x = 2.2
+z = 2.0
+group = "front_right"
+clips = ["NPC大笑い立ち1L", "NPC談笑動き控えめ1L", "NPC立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "clubhouse"
+slot = 17
+pose = "stand"
+x = 2.9
+z = 3.1
+group = "front_right"
+clips = ["NPC談笑動き控えめ1L", "NPC立ち会話1L", "NPC立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]  # the managers
+scene = "clubhouse"
+slot = 18
+who = "manager"
+pose = "stand"
+x = -4.8
+z = -5.6
+group = "staff"
+clips = ["NPC談笑動き控えめ1L", "NPC立ち会話1L", "NPC立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "clubhouse"
+slot = 19
+who = "manager"
+pose = "stand"
+x = -3.3
+z = -5.5
+group = "staff"
+clips = ["NPC談笑相槌1L", "NPC立ち会話1L", "NPC立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "clubhouse"
+slot = 20
+who = "manager"
+pose = "stand"
+x = -4.0
+z = -6.8
+group = "staff"
+clips = ["NPC後ろ手組立ち会話1L", "NPC立ち会話1L", "NPC立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "clubhouse"
+slot = 21
+who = "coach"
+pose = "sit"
+x = 1.79
+z = -0.93
+rot = -90.0
+clips = ["NPCスマホいじり座り1L", "NPC座り1L"]

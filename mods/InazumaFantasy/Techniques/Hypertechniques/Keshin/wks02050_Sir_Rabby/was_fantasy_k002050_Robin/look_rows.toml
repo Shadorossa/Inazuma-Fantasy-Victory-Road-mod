@@ -1,0 +1,25 @@
+type = "VRFW.Character"
+schema = 2
+# The armed form of the keshin Robin (k002050), every body group through its look rows.
+language = "en"
+
+[[add]]
+id = "robin_armour"
+base = "c11600010"
+battle = false
+
+[add.base_row]
+id = 0xE92362A5
+name = "evt_krobin01"
+
+[add.new_model]
+id = 0x446D6FBD
+from = "c11600010"
+[add.new_model.cells]
+clothes = 0x03FB534E  # krobin01
+shoes = 0
+gloves = 0
+force_kit = 1
+
+[[add.cards]]
+id = 0xE7F6615E

@@ -1,0 +1,15 @@
+type = "VRFW.Game.Table"
+schema = 1
+game_path = "gamedata/skill/skill_config"
+# The ball colour rows of this mod's shots: the aura a ball carries in flight (shot, chain shot, long shot).
+# The status cells name the rows of eff_chr_trigger.toml.
+
+[[VRFW.Game.TableKeyed]]
+list = "m_skillColorInfoList"
+key_columns = ["colorIdx"]
+
+# Angel Flight: row 13, a copy of row 1 (as in the scratch repository) with the auras rw90236a / b / c.
+[[VRFW.Game.TableKeyed.add]]
+key = 13
+from = 1
+cells = { effectTag = "rw90236", skillShootEffStatus = 0xB120C51F, skillShootChainEffStatus = 0xDB0A411F, skillLongShootEffStatus = 0xF2B4C04E }

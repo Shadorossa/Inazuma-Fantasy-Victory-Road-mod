@@ -1,0 +1,923 @@
+type = "VRFW.Menu.Scene"
+schema = 1
+# GENERATED (scratch research/scripts/school_hub_spots_build.py, from the retail w40 npc_setting, npc_talk and
+# the kind rule school_hub_people.toml): the school hub's people spots on w40, 71 retail places (sit 15, stand 30, talk 23, walk 3).
+# Each person copies the retail NPC block of his place (its move type, route, sit / talk motions;
+# docs/formats/npc-setting.md). 0 have role "pachanga" (the pachanga places, school_pachangas.toml):
+# 0 retail battle challengers' places (first) and 0 standing retail places for the
+# 0 point(s) of Zones/points.toml on w40. 1.5 m apart, none within 4.0 m of a
+# door / arrival point of w40_layout, at most 240 in one 65 m spawn radius, nearest the map's first
+# arrival (0.0, -43.9) first.
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 815
+map = "w40"
+pose = "stand"
+x = -14.088
+y = 8.975
+z = -49.043
+rot = -178.649
+clips = ["NPC腕組み立ち1L", "NPC考え立ち1L", "NPC深呼吸1L", "NPC立ち1L"]
+block = "w40:e800916b"
+motions = ["0:NPC考え立ち1L", "3:NPC考え立ち会話1L", "6:NPC考え立ち会話1L", "12:NPC考え立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 816
+map = "w40"
+pose = "talk"
+x = -4.940
+y = 0.175
+z = -22.696
+rot = 7.066
+clips = ["NPC立ち会話1L", "NPC談笑相槌1L", "NPC立ち1L"]
+block = "w40:9ca0728a"
+motions = ["0:NPC談笑相槌1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 817
+map = "w40"
+pose = "stand"
+x = 24.447
+y = 8.970
+z = -38.400
+rot = 178.000
+clips = ["NPC腕組み立ち1L", "NPC考え立ち1L", "NPC深呼吸1L", "NPC立ち1L"]
+block = "w40:a9daf532"
+motions = ["0:NPC腕組み立ち1L", "3:NPC腕組み立ち1L", "6:NPC腕組み立ち1L", "12:NPC腕組み立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 818
+map = "w40"
+pose = "sit"
+x = 31.509
+y = 0.200
+z = -25.992
+rot = -4.380
+clips = ["NPC座り1L", "NPC座り1会話1L"]
+block = "w40:4c69e961"
+motions = ["0:NPC脱力座り1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 819
+map = "w40"
+pose = "talk"
+x = 30.162
+y = 1.975
+z = 1.038
+rot = 41.829
+clips = ["NPC立ち会話1L", "NPC談笑相槌1L", "NPC立ち1L"]
+block = "w40:dfde6159"
+motions = ["0:NPCワクワク立ち会話1L", "3:NPCワクワク立ち会話1L", "6:NPCワクワク立ち会話1L", "12:NPCワクワク立ち会話1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 820
+map = "w40"
+pose = "stand"
+x = -48.167
+y = 0.000
+z = -10.935
+rot = 179.717
+clips = ["NPC腕組み立ち1L", "NPC考え立ち1L", "NPC深呼吸1L", "NPC立ち1L"]
+block = "w40:1b624fe1"
+motions = ["0:NPC腕組み立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 821
+map = "w40"
+pose = "stand"
+x = -67.850
+y = 0.300
+z = -45.600
+rot = -85.188
+clips = ["NPC腕組み立ち1L", "NPC考え立ち1L", "NPC深呼吸1L", "NPC立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 822
+map = "w40"
+pose = "talk"
+x = -61.245
+y = 0.000
+z = -6.862
+rot = -55.636
+clips = ["NPC立ち会話1L", "NPC談笑相槌1L", "NPC立ち1L"]
+block = "w40:a0c85d6d"
+motions = ["0:NPC談笑相槌1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 823
+map = "w40"
+pose = "talk"
+x = 58.960
+y = 5.375
+z = -85.554
+rot = 71.650
+clips = ["NPC立ち会話1L", "NPC談笑相槌1L", "NPC立ち1L"]
+block = "w40:d75ca992"
+motions = ["0:NPC深呼吸1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 824
+map = "w40"
+pose = "talk"
+x = 59.079
+y = 5.375
+z = -87.556
+rot = 91.900
+clips = ["NPC立ち会話1L", "NPC談笑相槌1L", "NPC立ち1L"]
+block = "w40:6fe0cef7"
+motions = ["0:NPC腕組み立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 825
+map = "w40"
+pose = "sit"
+x = 68.100
+y = 0.190
+z = -73.591
+rot = 95.913
+clips = ["NPC座り1L", "NPC座り1会話1L"]
+block = "w40:583e3ec5"
+motions = ["0:NPC脱力座り1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 826
+map = "w40"
+pose = "stand"
+x = -65.273
+y = 3.375
+z = -83.727
+rot = -88.906
+clips = ["NPC腕組み立ち1L", "NPC考え立ち1L", "NPC深呼吸1L", "NPC立ち1L"]
+block = "w40:c5e9067c"
+motions = ["0:NPC覗き伸び立ち1L", "5:NPCキョロキョロ控1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 827
+map = "w40"
+pose = "sit"
+x = -23.991
+y = 8.976
+z = -117.667
+rot = -1.127
+clips = ["NPC座り1L", "NPC座り1会話1L"]
+block = "w40:3277d302"
+motions = ["0:NPC頭手組み座り1L", "3:NPC頭手組み座り1L", "6:NPC頭手組み座り1L", "12:NPC頭手組み座り1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 828
+map = "w40"
+pose = "talk"
+x = 11.554
+y = 1.975
+z = 34.048
+rot = -55.929
+clips = ["NPC立ち会話1L", "NPC談笑相槌1L", "NPC立ち1L"]
+block = "w40:13c2e5dd"
+motions = ["0:NPC立ち会話1L", "3:NPC立ち会話1L", "6:NPC立ち会話1L", "12:NPC立ち会話1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 829
+map = "w40"
+pose = "talk"
+x = 10.363
+y = 1.975
+z = 35.049
+rot = 130.947
+clips = ["NPC立ち会話1L", "NPC談笑相槌1L", "NPC立ち1L"]
+block = "w40:01774a33"
+motions = ["0:NPCやる気立ち会話1L", "3:NPCやる気立ち会話1L", "6:NPCやる気立ち会話1L", "12:NPCやる気立ち会話1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 830
+map = "w40"
+pose = "sit"
+x = -34.366
+y = 2.020
+z = 33.952
+rot = 2.527
+clips = ["NPC座り1L", "NPC座り1会話1L"]
+block = "w40:bf29551c"
+motions = ["0:NPC読書座り1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 831
+map = "w40"
+pose = "walk"
+x = -81.921
+y = 0.000
+z = -12.034
+rot = 2.186
+clips = ["NPC立ち1L"]
+block = "w40:6902b6bd"
+motions = ["1:NPC歩き1L", "3:NPC立ち会話1L", "6:NPC立ち会話1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 832
+map = "w40"
+pose = "sit"
+x = 25.055
+y = 0.070
+z = 44.645
+rot = -1.527
+clips = ["NPC座り1L", "NPC座り1会話1L"]
+block = "w40:2f88a8cd"
+motions = ["0:NPCおしゃべり座り右1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 833
+map = "w40"
+pose = "stand"
+x = 68.898
+y = 1.975
+z = 22.358
+rot = 78.211
+clips = ["NPC腕組み立ち1L", "NPC考え立ち1L", "NPC深呼吸1L", "NPC立ち1L"]
+block = "w40:304bc24b"
+motions = ["0:NPC腕組み立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 834
+map = "w40"
+pose = "stand"
+x = 97.974
+y = 0.024
+z = -33.785
+rot = 81.918
+clips = ["NPC腕組み立ち1L", "NPC考え立ち1L", "NPC深呼吸1L", "NPC立ち1L"]
+block = "w40:a4709377"
+motions = ["0:NPC考え立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 835
+map = "w40"
+pose = "stand"
+x = -91.820
+y = 1.900
+z = -8.010
+rot = 71.000
+clips = ["NPC腕組み立ち1L", "NPC考え立ち1L", "NPC深呼吸1L", "NPC立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 836
+map = "w40"
+pose = "talk"
+x = -9.785
+y = -0.600
+z = 56.800
+rot = -45.457
+clips = ["NPC立ち会話1L", "NPC談笑相槌1L", "NPC立ち1L"]
+block = "w40:46d730e3"
+motions = ["0:NPCワクワク立ち会話1L", "3:NPCワクワク立ち会話1L", "6:NPCワクワク立ち会話1L", "12:NPCワクワク立ち会話1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 837
+map = "w40"
+pose = "stand"
+x = -101.841
+y = 0.000
+z = -41.556
+rot = 35.145
+clips = ["NPC腕組み立ち1L", "NPC考え立ち1L", "NPC深呼吸1L", "NPC立ち1L"]
+block = "w40:7109c0d1"
+motions = ["0:NPC考え立ち1L", "3:NPC考え立ち会話1L", "6:NPC考え立ち会話1L", "12:NPC考え立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 838
+map = "w40"
+pose = "talk"
+x = -11.200
+y = -0.600
+z = 57.630
+rot = 86.780
+clips = ["NPC立ち会話1L", "NPC談笑相槌1L", "NPC立ち1L"]
+block = "w40:fe6b5786"
+motions = ["0:NPC談笑おしゃべり好き1L", "3:NPC談笑おしゃべり好き1L", "6:NPC談笑おしゃべり好き1L", "12:NPC談笑おしゃべり好き1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 839
+map = "w40"
+pose = "stand"
+x = 89.516
+y = 0.175
+z = 6.827
+rot = -93.604
+clips = ["NPC腕組み立ち1L", "NPC考え立ち1L", "NPC深呼吸1L", "NPC立ち1L"]
+block = "w40:f4d58e04"
+motions = ["0:NPC考え立ち1L", "3:NPC考え立ち会話1L", "6:NPC考え立ち会話1L", "12:NPC考え立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 840
+map = "w40"
+pose = "talk"
+x = 3.713
+y = -0.600
+z = 61.023
+rot = 97.074
+clips = ["NPC立ち会話1L", "NPC談笑相槌1L", "NPC立ち1L"]
+block = "w40:44eb21aa"
+motions = ["0:NPC立ち会話1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 841
+map = "w40"
+pose = "talk"
+x = 5.378
+y = -0.600
+z = 61.050
+rot = -84.218
+clips = ["NPC立ち会話1L", "NPC談笑相槌1L", "NPC立ち1L"]
+block = "w40:565e8e44"
+motions = ["0:NPCワクワク立ち会話1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 842
+map = "w40"
+pose = "sit"
+x = 109.909
+y = 0.040
+z = -23.604
+rot = -175.739
+clips = ["NPC座り1L", "NPC座り1会話1L"]
+block = "w40:ab7e82b8"
+motions = ["0:NPC頭手組み座り1L", "3:NPC頭手組み座り1L", "6:NPC頭手組み座り1L", "12:NPC頭手組み座り1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 843
+map = "w40"
+pose = "talk"
+x = 57.957
+y = 0.175
+z = 54.754
+rot = 44.232
+clips = ["NPC立ち会話1L", "NPC談笑相槌1L", "NPC立ち1L"]
+block = "w40:171c8cde"
+motions = ["0:NPC立ち会話1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 844
+map = "w40"
+pose = "stand"
+x = -96.787
+y = 0.175
+z = 19.880
+rot = 179.973
+clips = ["NPC腕組み立ち1L", "NPC考え立ち1L", "NPC深呼吸1L", "NPC立ち1L"]
+block = "w40:c5cb648b"
+motions = ["0:NPC立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 845
+map = "w40"
+pose = "talk"
+x = 59.250
+y = 0.175
+z = 55.961
+rot = -139.744
+clips = ["NPC立ち会話1L", "NPC談笑相槌1L", "NPC立ち1L"]
+block = "w40:afa0ebbb"
+motions = ["0:NPC仁王立ち会話1L", "3:NPC仁王立ち会話1L", "6:NPC仁王立ち会話1L", "12:NPC仁王立ち会話1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 846
+map = "w40"
+pose = "sit"
+x = -109.604
+y = 0.600
+z = -3.600
+rot = -103.007
+clips = ["NPC座り1L", "NPC座り1会話1L"]
+block = "w40:6828d21d"
+motions = ["0:NPC座り1会話相槌1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 847
+map = "w40"
+pose = "stand"
+x = -0.044
+y = -0.600
+z = 80.775
+rot = -176.873
+clips = ["NPC腕組み立ち1L", "NPC考え立ち1L", "NPC深呼吸1L", "NPC立ち1L"]
+block = "w40:70e408d2"
+motions = ["0:NPC腕組み立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 848
+map = "w40"
+pose = "sit"
+x = 116.580
+y = 0.200
+z = 0.451
+rot = 89.713
+clips = ["NPC座り1L", "NPC座り1会話1L"]
+block = "w40:ad9cfaf2"
+motions = ["0:NPC不良座り1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 849
+map = "w40"
+pose = "stand"
+x = -110.687
+y = 0.000
+z = -107.129
+rot = -137.524
+clips = ["NPC腕組み立ち1L", "NPC考え立ち1L", "NPC深呼吸1L", "NPC立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 850
+map = "w40"
+pose = "stand"
+x = -10.007
+y = -0.600
+z = 83.968
+rot = 172.041
+clips = ["NPC腕組み立ち1L", "NPC考え立ち1L", "NPC深呼吸1L", "NPC立ち1L"]
+block = "w40:0d4b44f5"
+motions = ["0:NPC腕組み立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 851
+map = "w40"
+pose = "talk"
+x = 87.274
+y = 0.167
+z = 50.627
+rot = 28.476
+clips = ["NPC立ち会話1L", "NPC談笑相槌1L", "NPC立ち1L"]
+block = "w40:e66021ea"
+motions = ["0:NPCキャピキャピ立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 852
+map = "w40"
+pose = "stand"
+x = -122.282
+y = 0.000
+z = -96.903
+rot = -82.348
+clips = ["NPC腕組み立ち1L", "NPC考え立ち1L", "NPC深呼吸1L", "NPC立ち1L"]
+block = "w40:ea1ee2d5"
+motions = ["0:NPC腕組み立ち1L", "5:NPC考え立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 853
+map = "w40"
+pose = "sit"
+x = -111.387
+y = 0.200
+z = 29.868
+rot = -146.029
+clips = ["NPC座り1L", "NPC座り1会話1L"]
+block = "w40:7bb71953"
+motions = ["0:NPC座り1会話1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 854
+map = "w40"
+pose = "sit"
+x = 112.600
+y = 0.100
+z = -116.918
+rot = 99.571
+clips = ["NPC座り1L", "NPC座り1会話1L"]
+block = "w40:12e8817d"
+motions = ["0:NPCおしとやか座り会話1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 855
+map = "w40"
+pose = "stand"
+x = -130.062
+y = 0.131
+z = -4.433
+rot = 4.627
+clips = ["NPC腕組み立ち1L", "NPC考え立ち1L", "NPC深呼吸1L", "NPC立ち1L"]
+block = "w40:657c7582"
+motions = ["0:NPC腕組み立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 856
+map = "w40"
+pose = "talk"
+x = 133.175
+y = 0.175
+z = -11.590
+rot = -94.479
+clips = ["NPC立ち会話1L", "NPC談笑相槌1L", "NPC立ち1L"]
+block = "w40:f237f64e"
+motions = ["0:NPC談笑相槌1L", "5:NPC談笑動き大きめ1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 857
+map = "w40"
+pose = "stand"
+x = -49.805
+y = 0.427
+z = 84.895
+rot = -162.112
+clips = ["NPC腕組み立ち1L", "NPC考え立ち1L", "NPC深呼吸1L", "NPC立ち1L"]
+block = "w40:c9b5a7b4"
+motions = ["0:NPC考え立ち1L", "3:NPC考え立ち会話1L", "6:NPC考え立ち会話1L", "12:NPC考え立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 858
+map = "w40"
+pose = "walk"
+x = 77.096
+y = 0.000
+z = 74.605
+rot = 177.825
+clips = ["NPC立ち1L"]
+block = "w40:7c7f05b9"
+motions = ["1:NPC歩き1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 859
+map = "w40"
+pose = "stand"
+x = 0.604
+y = -0.600
+z = 99.746
+rot = -95.784
+clips = ["NPC腕組み立ち1L", "NPC考え立ち1L", "NPC深呼吸1L", "NPC立ち1L"]
+block = "w40:f108c3d6"
+motions = ["0:NPC腕組み立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 860
+map = "w40"
+pose = "stand"
+x = -16.453
+y = -0.600
+z = 99.309
+rot = 126.885
+clips = ["NPC腕組み立ち1L", "NPC考え立ち1L", "NPC深呼吸1L", "NPC立ち1L"]
+block = "w40:bbb8db77"
+motions = ["0:NPC腕組み立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 861
+map = "w40"
+pose = "stand"
+x = -141.199
+y = 0.000
+z = -75.439
+rot = 87.057
+clips = ["NPC腕組み立ち1L", "NPC考え立ち1L", "NPC深呼吸1L", "NPC立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 862
+map = "w40"
+pose = "stand"
+x = 69.355
+y = 0.000
+z = 89.024
+rot = 90.461
+clips = ["NPC腕組み立ち1L", "NPC考え立ち1L", "NPC深呼吸1L", "NPC立ち1L"]
+block = "w40:f6ad5aa3"
+motions = ["0:NPC深呼吸1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 863
+map = "w40"
+pose = "talk"
+x = -16.090
+y = -0.600
+z = 108.174
+rot = 11.624
+clips = ["NPC立ち会話1L", "NPC談笑相槌1L", "NPC立ち1L"]
+block = "w40:2f7641bb"
+motions = ["0:NPC談笑相槌1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 864
+map = "w40"
+pose = "stand"
+x = -126.831
+y = 0.025
+z = 42.245
+rot = 15.925
+clips = ["NPC腕組み立ち1L", "NPC考え立ち1L", "NPC深呼吸1L", "NPC立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 865
+map = "w40"
+pose = "talk"
+x = -16.115
+y = -0.600
+z = 110.253
+rot = 178.589
+clips = ["NPC立ち会話1L", "NPC談笑相槌1L", "NPC立ち1L"]
+block = "w40:86d8f2c7"
+motions = ["0:NPC仁王立ち会話1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 866
+map = "w40"
+pose = "stand"
+x = 122.450
+y = 0.175
+z = 54.928
+rot = 1.288
+clips = ["NPC腕組み立ち1L", "NPC考え立ち1L", "NPC深呼吸1L", "NPC立ち1L"]
+block = "w40:a94293f1"
+motions = ["0:NPC腕組み立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 867
+map = "w40"
+pose = "stand"
+x = -67.518
+y = 0.175
+z = 100.751
+rot = -1.257
+clips = ["NPC腕組み立ち1L", "NPC考え立ち1L", "NPC深呼吸1L", "NPC立ち1L"]
+block = "w40:90deb1b5"
+motions = ["0:NPC立ち1L", "5:NPCキョロキョロ控1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 868
+map = "w40"
+pose = "sit"
+x = -102.626
+y = 0.200
+z = 88.589
+rot = 21.897
+clips = ["NPC座り1L", "NPC座り1会話1L"]
+block = "w40:db00085a"
+motions = ["0:NPC座り1会話1L", "5:NPC座り1L", "3:NPC座り1会話1L", "6:NPC座り1会話1L", "12:NPC座り1会話1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 869
+map = "w40"
+pose = "talk"
+x = 140.346
+y = 1.725
+z = 47.868
+rot = 130.311
+clips = ["NPC立ち会話1L", "NPC談笑相槌1L", "NPC立ち1L"]
+block = "w40:ea3c8022"
+motions = ["0:NPCやる気立ち1L", "5:NPCやる気立ち会話1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 870
+map = "w40"
+pose = "sit"
+x = -34.263
+y = 0.030
+z = 120.903
+rot = 7.545
+clips = ["NPC座り1L", "NPC座り1会話1L"]
+block = "w40:a7004187"
+motions = ["0:NPCスマホいじり座り横1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 871
+map = "w40"
+pose = "stand"
+x = -75.906
+y = 0.175
+z = 112.197
+rot = 84.764
+clips = ["NPC腕組み立ち1L", "NPC考え立ち1L", "NPC深呼吸1L", "NPC立ち1L"]
+block = "w40:c4c362dc"
+motions = ["0:NPC考え立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 872
+map = "w40"
+pose = "talk"
+x = 49.113
+y = 0.175
+z = 124.990
+rot = 37.525
+clips = ["NPC立ち会話1L", "NPC談笑相槌1L", "NPC立ち1L"]
+block = "w40:36a9ba01"
+motions = ["0:NPC仁王立ち会話1L", "3:NPC仁王立ち会話1L", "6:NPC仁王立ち会話1L", "12:NPC仁王立ち会話1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 873
+map = "w40"
+pose = "sit"
+x = -30.850
+y = 0.030
+z = 129.904
+rot = -89.042
+clips = ["NPC座り1L", "NPC座り1会話1L"]
+block = "w40:0d09890c"
+motions = ["0:NPC座り1会話1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 874
+map = "w40"
+pose = "sit"
+x = -32.850
+y = 0.030
+z = 129.812
+rot = 84.289
+clips = ["NPC座り1L", "NPC座り1会話1L"]
+block = "w40:b5b5ee69"
+motions = ["0:NPC座り1会話1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 875
+map = "w40"
+pose = "talk"
+x = 50.129
+y = 0.175
+z = 126.216
+rot = -129.208
+clips = ["NPC立ち会話1L", "NPC談笑相槌1L", "NPC立ち1L"]
+block = "w40:8e15dd64"
+motions = ["0:NPC立ち会話1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 876
+map = "w40"
+pose = "talk"
+x = -108.730
+y = 0.200
+z = 103.111
+rot = -86.817
+clips = ["NPC立ち会話1L", "NPC談笑相槌1L", "NPC立ち1L"]
+block = "w40:62b46968"
+motions = ["0:NPCやる気立ち会話1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 877
+map = "w40"
+pose = "talk"
+x = -110.403
+y = 0.200
+z = 102.979
+rot = 96.841
+clips = ["NPC立ち会話1L", "NPC談笑相槌1L", "NPC立ち1L"]
+block = "w40:da080e0d"
+motions = ["0:NPCやる気立ち会話1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 878
+map = "w40"
+pose = "stand"
+x = -136.118
+y = 15.472
+z = 81.548
+rot = 173.263
+clips = ["NPC腕組み立ち1L", "NPC考え立ち1L", "NPC深呼吸1L", "NPC立ち1L"]
+block = "w40:7d7703ee"
+motions = ["0:NPC深呼吸1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 879
+map = "w40"
+pose = "talk"
+x = -82.974
+y = 0.175
+z = 127.199
+rot = -89.230
+clips = ["NPC立ち会話1L", "NPC談笑相槌1L", "NPC立ち1L"]
+block = "w40:3ad7793e"
+motions = ["0:NPC腕組み立ち1L", "5:NPC腕組み立ち会話1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 880
+map = "w40"
+pose = "sit"
+x = -84.005
+y = 0.175
+z = 128.437
+rot = -158.864
+clips = ["NPC座り1L", "NPC座り1会話1L"]
+block = "w40:2862d6d0"
+motions = ["0:NPCしゃがみ1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 881
+map = "w40"
+pose = "stand"
+x = -103.315
+y = 0.200
+z = 119.761
+rot = -13.205
+clips = ["NPC腕組み立ち1L", "NPC考え立ち1L", "NPC深呼吸1L", "NPC立ち1L"]
+block = "w40:826b1e5b"
+motions = ["0:NPC腕組み立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 882
+map = "w40"
+pose = "stand"
+x = 130.525
+y = 0.136
+z = 99.604
+rot = -94.181
+clips = ["NPC腕組み立ち1L", "NPC考え立ち1L", "NPC深呼吸1L", "NPC立ち1L"]
+block = "w40:ecdef868"
+motions = ["0:NPC仁王立ち1L", "3:NPC仁王立ち会話1L", "6:NPC仁王立ち会話1L", "12:NPC仁王立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 883
+map = "w40"
+pose = "stand"
+x = -4.531
+y = 0.000
+z = 154.348
+rot = 149.199
+clips = ["NPC腕組み立ち1L", "NPC考え立ち1L", "NPC深呼吸1L", "NPC立ち1L"]
+block = "w40:06bf56d9"
+motions = ["0:NPCキョロキョロ控1L", "3:NPC立ち会話1L", "6:NPC立ち会話1L", "12:NPCキョロキョロ控1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 884
+map = "w40"
+pose = "walk"
+x = 115.990
+y = 0.000
+z = 134.139
+rot = -95.197
+clips = ["NPC立ち1L"]
+block = "w40:f00be707"
+motions = ["1:NPC歩き1L", "3:NPC立ち会話1L", "6:NPC立ち会話1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "school_hub"
+slot = 885
+map = "w40"
+pose = "stand"
+x = 148.128
+y = 0.175
+z = 121.543
+rot = 10.009
+clips = ["NPC腕組み立ち1L", "NPC考え立ち1L", "NPC深呼吸1L", "NPC立ち1L"]
+block = "w40:07953279"
+motions = ["0:NPCソワソワ立ち1L"]

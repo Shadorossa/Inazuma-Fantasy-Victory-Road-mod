@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 2
+language = "en"
+
+# Dranty: forward of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the
+# game's character editor and sent as his avatar code. The code is decoded at build time (docs/formats/avatar-code.md);
+# he is a player drawn from that recipe, not an avatar: no avatar save slot is read or written. Moves as the supporter
+# asked; stats picked at random by the owner's choice, in the range of the other community forwards.
+[[add]]
+id = "dranty"
+base = "c01000290"  # template: Daniel Hatch (forward of Joseph King's team)
+order = 307
+gender = "male"
+name.ja = "Dranty"
+name.en = "Dranty"
+name.zh_hans = "Dranty"
+name.zh_hant = "Dranty"
+name.es = "Dranty"
+name.fr = "Dranty"
+name.de = "Dranty"
+name.it = "Dranty"
+name.pt = "Dranty"
+short.ja = "Dranty"
+short.en = "Dranty"
+short.zh_hans = "Dranty"
+short.zh_hant = "Dranty"
+short.es = "Dranty"
+short.fr = "Dranty"
+short.de = "Dranty"
+short.it = "Dranty"
+short.pt = "Dranty"
+upper = "DRANTY"
+description.ja = "Inazuma Fantasyの\nコミュニティの選手。"
+description.en = "A player of the\nInazuma Fantasy community."
+description.es = "Un jugador de la comunidad\nde Inazuma Fantasy."
+description.fr = "Un joueur de la communauté\nd'Inazuma Fantasy."
+description.de = "Ein Spieler der\nInazuma-Fantasy-Community."
+description.it = "Un giocatore della comunità\ndi Inazuma Fantasy."
+description.pt = "Um jogador da comunidade\nde Inazuma Fantasy."
+description.zh_hans = "Inazuma Fantasy\n社区的球员。"
+description.zh_hant = "Inazuma Fantasy\n社群的球員。"
+
+[add.base_row]
+id = 0x1D08E8EB  # crc32("c90800080")
+name = "c90800080"
+name_text = 0xBEB6ACA0  # crc32("c90800080_name")
+short_name_text = 0xB07D03AD  # crc32("c90800080_short")
+upper_name_text = 0x510A4C93  # crc32("c90800080_upper")
+description_text = 0xD9F0F20E  # crc32("c90800080_description")
+model = 0xE8C0E1D6
+  # album only: not on any team, so the template's belong teams are cleared
+team_1 = 0
+team_2 = 0
+team_3 = 0x5AA01EAF  # crc32("evt_belong_team_community"): the bank's Community tab
+
+# His look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
+# code, a head model with the face texture baked from the code and the hair and the accessory as extra meshes
+# (Characters/Series/IECommunity/c90800080_Dranty/Model, Characters/Series/IECommunity/c90800080_Dranty/Models/h908000801, Characters/Series/IECommunity/c90800080_Dranty/Models/h908000802, Characters/Series/IECommunity/c90800080_Dranty/Models/h908000803, Characters/Series/IECommunity/c90800080_Dranty/c90800080_Dranty.looks.toml; scratch avatar baker, docs/guides/community-character.md).
+[add.new_model]
+id = 0xE8C0E1D6  # crc32("c90800080_model")
+from = "c01000290"
+avatar_code = "Dx=c 95+7 nn#D wqnG $epD eqD? kftX qpDw qDwq pDwq k4yQ F-Wp WGr? +DqD wjxD wqpf +N9y sjBw rp3S U"
+[add.new_model.cells]
+body = 0x00095CCB  # body_male (skeleton c000101): the retail twin of the code's body type edit_body_male, as the game's own editor-made characters (the edit_ rigs belong to the avatar editor's composite)
+head_mesh_path = "_face/20_EDIT/c90800080/c90800080.g4md"  # face51_nose01
+head_texture_path = "_face/20_EDIT/c90800080/c90800080.g4tx"
+skin_color = 0xEFC7BEFF  # the code's skin colour (2, 13, 60)
+exmesh_1 = 0x4CF92758  # crc32("h908000801"): hairF032
+exmesh_2 = 0xD5F076E2  # crc32("h908000802"): hairB005
+exmesh_3 = 0xA2F74674  # crc32("h908000803"): accessory013
+facial_motion = 0  # the baked head has no face joints (as the game's editor-made characters' rows)
+
+[[add.cards]]
+id = 0xF6814A75  # crc32("c90800080_card")
+from = 0xFB089144  # template: Daniel Hatch's card
+order = 307
+position = "fw"
+element = "fire"
+stats = { kick = 268, control = 236, technique = 219, pressure = 163, physical = 152, intelligence = 168, agility = 147 }
+moves = [
+    { move = "whs10120", level = 1 },                     # Bahamut Crash
+    { move = "whs01030", level = 20 },                    # Dragon Slayer
+    { move = "whs01960", level = 38 },                    # Kodai no Kiba / Jurassic Jaws (Ancient Fang)
+  ]

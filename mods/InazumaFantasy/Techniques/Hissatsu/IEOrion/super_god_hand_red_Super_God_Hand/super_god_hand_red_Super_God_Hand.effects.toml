@@ -1,0 +1,90 @@
+type = "VRFW.Effect"
+schema = 1
+# super_god_hand_red: its base's effect object recoloured, loaded by its own events.
+
+# ---- super_god_hand_red (whk01720, red): ev63860180
+[[VRFW.EffectRecolor]]
+object = "ev63017200"
+copy = "ev63860180"
+hue = 0.0
+mode = "set"
+textures = ["hand_01", "hand_03", "hand_06", "ef_05", "ef_46", "ef_53"]
+[VRFW.EffectRecolor.per_texture.hand_01]
+hue = 0.0
+mode = "set"
+saturation = 0.623
+value = 1.0
+[VRFW.EffectRecolor.per_texture.hand_03]
+hue = 0.0
+mode = "set"
+saturation = 1.0
+value = 0.996
+[VRFW.EffectRecolor.per_texture.hand_06]
+hue = 0.0
+mode = "set"
+saturation = 0.696
+value = 1.004
+[VRFW.EffectRecolor.per_texture.ef_05]
+hue = 8.6
+mode = "set"
+saturation = 1.993
+value = 1.072
+[VRFW.EffectRecolor.per_texture.ef_46]
+hue = 0.0
+mode = "set"
+saturation = 0.757
+value = 1.004
+[VRFW.EffectRecolor.per_texture.ef_53]
+hue = 0.0
+mode = "set"
+saturation = 0.696
+value = 1.004
+
+[[VRFW.EffectRecolor]]
+object = "ev63860180"
+textures = ["ev63860180_ef_47"]
+hue = 358.9
+mode = "set"
+saturation = 1.0
+value = 1.533
+colorize = 0.229
+
+[[VRFW.EffectRecolor]]
+object = "ev63860180"
+textures = "none"
+hue = 0.0
+mode = "set"
+vertex_colors = ["_100_handlight_1_1", "_300_God_hand_light1", "_300_God_hand_light2", "_300_God_hand_light3", "_300_God_hand_light4", "_300_God_hand_light5", "_300_God_hand_light6", "_800_Godhand_spark_1_1", "_800_Godhand_spark_1_2", "_800_Godhand_spark_2_1", "_800_Godhand_spark_2_2", "_979_inazuma_sub_1_3", "_979_inazuma_sub_1_4"]
+
+[[VRFW.EffectRecolor]]
+object = "ev63860180"
+textures = "none"
+hue = 0.0
+mode = "set"
+vertex_colors = ["_325_handlight_1_2"]
+
+[[VRFW.EffectRecolor]]
+object = "ev63860180"
+textures = "none"
+hue = 0.0
+mode = "set"
+materials = ["Effect_T1_21", "Effect_T1_low_08", "Effect_T1_20"]
+
+[[VRFW.EffectRecolor]]
+object = "ev63860180"
+textures = "none"
+hue = 0.0
+mode = "set"
+materials = ["Effect_T1_low_37", "Effect_T1_low_16", "Effect_T1_22", "Effect_SolidToon1_01"]
+
+[[VRFW.EffectEventCommand]]
+event = "ev63_86018"
+command = "CMD_799A1EBA"  # LOAD_ACTOR_RESOURCE
+args = ["ev63017200"]
+set = ["ev63017200", "common/effect/event/ev63/ev63860180/ev63860180.objbin"]
+
+[[VRFW.EffectEventCommand]]
+event = "ev63_86019"
+command = "CMD_799A1EBA"  # LOAD_ACTOR_RESOURCE
+args = ["ev63017200"]
+set = ["ev63017200", "common/effect/event/ev63/ev63860180/ev63860180.objbin"]

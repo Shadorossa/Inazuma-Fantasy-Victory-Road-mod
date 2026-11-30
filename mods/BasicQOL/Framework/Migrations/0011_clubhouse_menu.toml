@@ -1,0 +1,22 @@
+type = "VRFW.Framework.Migration"
+# The 3D clubroom main menu was a mod of its own; it is the BasicQOL part Clubhouse now, switched by the row
+# clubhouse_menu (docs/mods/basicqol.md, Clubhouse main menu). A player who had it enabled keeps it on, unless its config
+# had switched the scene off; a player who had it disabled keeps it off.
+schema = 1
+number = 11
+id = "BasicQOL.clubhouse_menu"
+description = "The former clubroom main menu mod becomes the BasicQOL row Clubhouse main menu, on when it was enabled"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "mod_to_option_row"
+id = "BetterMenu"
+to = "BasicQOL.clubhouse_menu"
+key = "experiment.map_under_menu"
+if_target = "keep_target"
+
+# Its changelog is not BasicQOL's.
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{state}/changelog_seen.json"
+key = "mods.BetterMenu"

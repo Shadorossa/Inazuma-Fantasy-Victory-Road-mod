@@ -1,0 +1,21 @@
+type = "VRFW.Framework.Migration"
+# The rows auto_commander and auto_commander_speed became cpu_vs_cpu and cpu_vs_cpu_speed (owner 2026-11-23: «CPU vs
+# CPU»); their values mean the same, so each stored choice moves unchanged.
+schema = 1
+number = 18
+id = "BasicQOL.cpu_vs_cpu_rows"
+description = "The rows auto_commander and auto_commander_speed become cpu_vs_cpu and cpu_vs_cpu_speed"
+phase = "data"
+
+# keep_target: a choice made on the new row wins over an older one left beside it.
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_option_row"
+from = "BasicQOL.auto_commander"
+to = "BasicQOL.cpu_vs_cpu"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_option_row"
+from = "BasicQOL.auto_commander_speed"
+to = "BasicQOL.cpu_vs_cpu_speed"
+if_target = "keep_target"

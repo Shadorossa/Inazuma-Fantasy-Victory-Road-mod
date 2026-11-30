@@ -1,0 +1,22 @@
+type = "VRFW.Hissatsu"
+schema = 3
+# Grand Fenrir plays its retail cut-in with the partners on the same side in every cut: its animation block rebuilds the first cut.
+
+[[edit]]
+id = "whs01060"
+
+# Grand Fenrir (whs01060, ev60_01060): the two partners swap sides in retail. Seen from the camera, s01 stands on the
+# left and s02 on the right in c0100; in c0300 and c0400 s01 is on the right and s02 on the left (their placement
+# points put them there: s01 at x -0.7 in c0100, x +1.0 at the start of c0400). The two later cuts agree, so c0100 is
+# the one rebuilt: there s01 plays s02's motion and placement and s02 plays s01's, and each partner keeps his side in
+# all three cuts. Cut lengths, camera, effects and sounds are the retail ones.
+[edit.animation]
+name = "grand_fenrir"
+from = "ev60_01060"
+id = "ev60_81060"
+cuts = [
+    { from_event = "ev60_01060", cut = "c0100", seats = { s01 = "s02", s02 = "s01" } },
+    "c0200",
+    "c0300",
+    "c0400",
+]

@@ -1,0 +1,90 @@
+type = "VRFW.Character"
+schema = 2
+language = "en"
+
+# Arna: defender of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the
+# game's character editor and sent as his avatar code. The code is decoded at build time (docs/formats/avatar-code.md);
+# he is a player drawn from that recipe, not an avatar: no avatar save slot is read or written. Stats and moves as the
+# supporter asked.
+[[add]]
+id = "arna"
+base = "c01000220"  # template: Peter Drent (defender of Joseph King's team)
+order = 309
+gender = "male"
+name.ja = "Arna"
+name.en = "Arna"
+name.zh_hans = "Arna"
+name.zh_hant = "Arna"
+name.es = "Arna"
+name.fr = "Arna"
+name.de = "Arna"
+name.it = "Arna"
+name.pt = "Arna"
+short.ja = "Arna"
+short.en = "Arna"
+short.zh_hans = "Arna"
+short.zh_hant = "Arna"
+short.es = "Arna"
+short.fr = "Arna"
+short.de = "Arna"
+short.it = "Arna"
+short.pt = "Arna"
+upper = "ARNA"
+description.ja = "Inazuma Fantasyの\nコミュニティの選手。"
+description.en = "A player of the\nInazuma Fantasy community."
+description.es = "Un jugador de la comunidad\nde Inazuma Fantasy."
+description.fr = "Un joueur de la communauté\nd'Inazuma Fantasy."
+description.de = "Ein Spieler der\nInazuma-Fantasy-Community."
+description.it = "Un giocatore della comunità\ndi Inazuma Fantasy."
+description.pt = "Um jogador da comunidade\nde Inazuma Fantasy."
+description.zh_hans = "Inazuma Fantasy\n社区的球员。"
+description.zh_hant = "Inazuma Fantasy\n社群的球員。"
+
+[add.base_row]
+id = 0xD41308D4  # crc32("c90800100")
+name = "c90800100"
+name_text = 0x41F3E259  # crc32("c90800100_name")
+short_name_text = 0x74E30C5B  # crc32("c90800100_short")
+upper_name_text = 0x95944365  # crc32("c90800100_upper")
+description_text = 0x535237D0  # crc32("c90800100_description")
+model = 0x2C5EEE20
+  # album only: not on any team, so the template's belong teams are cleared
+team_1 = 0
+team_2 = 0
+team_3 = 0x5AA01EAF  # crc32("evt_belong_team_community"): the bank's Community tab
+
+# His look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
+# code, a head model with the face texture baked from the code and the hair as extra meshes
+# (Characters/Series/IECommunity/c90800100_Arna/Model, Characters/Series/IECommunity/c90800100_Arna/Models/h908001001, Characters/Series/IECommunity/c90800100_Arna/Models/h908001002, Characters/Series/IECommunity/c90800100_Arna/c90800100_Arna.looks.toml; scratch avatar baker, docs/guides/community-character.md).
+[add.new_model]
+id = 0x2C5EEE20  # crc32("c90800100_model")
+from = "c01000220"
+avatar_code = "DxcB Aw!= x9HG FRhd $#pD cqD? 98tY fR<+ LAwi rn#n ERHh GxWp WGf? <Xx7 Bjx5 SNpD wi5X h?MD rp45 ?"
+[add.new_model.cells]
+body = 0x00095CCB  # body_male (skeleton c000101): the retail twin of the code's body type edit_body_male, as the game's own editor-made characters (the edit_ rigs belong to the avatar editor's composite)
+head_mesh_path = "_face/20_EDIT/c90800100/c90800100.g4md"  # face51_nose01
+head_texture_path = "_face/20_EDIT/c90800100/c90800100.g4tx"
+skin_color = 0xFBDED3FF  # the code's skin colour (3, 10, 63)
+exmesh_1 = 0xFA561185  # crc32("h908001001"): hairF034
+exmesh_2 = 0x635F403F  # crc32("h908001002"): hairB015
+exmesh_3 = 0  # two hair models
+facial_motion = 0  # the baked head has no face joints (as the game's editor-made characters' rows)
+
+[[add.cards]]
+id = 0x09C4048C  # crc32("c90800100_card")
+from = 0x18FC488F  # template: Peter Drent's card
+order = 309
+position = "df"
+element = "wind"
+stats = { kick = 142, control = 148, technique = 150, pressure = 266, physical = 288, intelligence = 258, agility = 145 }
+moves = [
+    { move = "whd01490", level = 1 },                     # Containment Field
+    { move = "whd00270", level = 20 },                    # Heavy Mettle
+    { move = "whd00380", level = 38 },                    # Sigma Zone
+    { move = "who00410", level = 60 },                    # Warp Drive
+    { move = 0x00000000, level = 0 },                     # (empty, slot 5)
+    { move = 0x00000000, level = 0 },                     # (empty, slot 6)
+    { move = 0x00000000, level = 0 },                     # (empty, slot 7)
+    { move = 0x00000000, level = 0 },                     # (empty, slot 8)
+    { move = "wkd02040", level = 20 },                    # slot 9, the aura slot: Titan Wall Warborg (its move Fortress of Despair, whd10050)
+  ]

@@ -1,0 +1,16 @@
+type = "VRFW.Script"
+# BasicQOL's scripts of the team planner (docs/mods/basicqol.md).
+schema = 1
+
+[settings]
+allow = []
+# The budget and memory of every script below that names none.
+budget = 2000000
+memory_kb = 32768
+
+# Team planner: orders every character for the plan bank once and walks the saved characters; keeps team_planner.json.
+[[add]]
+file = "team_planner.lua"
+budget = 5000000
+memory_kb = 65536
+allow = ["save"]

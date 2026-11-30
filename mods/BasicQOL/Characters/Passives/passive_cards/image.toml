@@ -1,0 +1,42 @@
+type = "VRFW.Image"
+# BasicQOL passive cards: the card of the passive slot being edited, the retail passive card on a cyan rim, served
+# through Characters/Passives/passive_cards_sprites.toml as a sprite of the plate's own atlas (soccer11_20).
+schema = 1
+
+[[VRFW.ImageTexture]]
+atlas = "#/menu/00_soccer/basicqol_own/basicqol_soccer11_20.g4tx"
+id = "basicqol_soccer11_20"
+size = [72, 92]
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/00_soccer/basicqol_own/basicqol_soccer11_20.g4tx"
+id = "basicqol_passive_card_selected"
+texture = "basicqol_soccer11_20"
+x = 0
+y = 0
+size = [72, 92]
+recipe = "selected"
+
+# The retail card itself, and its silhouette with the alpha stretched to full (its peak is below 255).
+[[VRFW.ImageRecipe]]
+id = "card"
+game = "#/menu/00_soccer/soccer11/soccer11_20/soccer11_20.g4tx"
+sprite = "passive_base01"
+ops = [{ op = "resize", size = [66, 86] }]
+
+[[VRFW.ImageRecipe]]
+id = "shape"
+game = "#/menu/00_soccer/soccer11/soccer11_20/soccer11_20.g4tx"
+sprite = "passive_base01"
+ops = [{ op = "resize", size = [72, 92] }, { op = "alpha_normalize" }]
+
+# The edited slot: a cyan silhouette with the retail card on it, 3 px smaller, which leaves a cyan rim round the card.
+[[VRFW.ImageRecipe]]
+id = "rim"
+from = "shape"
+ops = [{ op = "fill", rgb = [0, 200, 255] }]
+
+[[VRFW.ImageRecipe]]
+id = "selected"
+canvas = [72, 92]
+ops = [{ op = "paste", image = "rim", at = [0, 0] }, { op = "paste", image = "card", at = [3, 3] }]

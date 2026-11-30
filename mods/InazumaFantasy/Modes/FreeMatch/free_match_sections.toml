@@ -1,0 +1,80 @@
+type = "VRFW.Team"
+schema = 2
+# The sections this mod adds to the free-match section bar (docs/framework/team-sections.md), all on page 2:
+# «Inazuma Eleven Fantasy» lists the mod's own teams, «Community» the teams the community sends, «Team Tournament» the
+# teams of the community's Discord vote in their final order.
+# Every team is a new game copied from the generic free match fbtl_free_001 and is listed from the start: its rows
+# take the status of the first Chronicle piece (fbtl_cro01_010_010). Each game offers three classes: INAZUMA (6),
+# LETHAL ZONE (7) and LEGENDARY HERO (9), but the Daily Legendary Rival, which has its own.
+
+[[VRFW.FreeMatchTab]]
+Id = "fantasy"
+Text = "InazumaFantasy.free_match_section_fantasy"  # Modes/FreeMatch/free_match_sections_texts.toml
+Icon = "#/menu/200_icon/16_icon_list_tab/<LG>/icon_list_tab.g4tx:icon_list_tab_series11"  # Characters/Series/IEFantasy/tab_icons.toml
+IconOff = "#/menu/200_icon/16_icon_list_tab/<LG>/icon_list_tab.g4tx:icon_list_tab_series11_off"
+Order = 200  # after the Cross section (100)
+Page = 2
+Template = "fbtl_free_001"
+Unlock = "fbtl_cro01_010_010"
+Teams = [
+  # the Daily Legendary Rival (Modes/FreeMatch/DailyRival): one class only, LEGENDARY BATTLE+ (row 9) at Lv 250 with the
+  # legendary battle's AI (AiOf 11), its own class title, level ball and clear orb; the game keeps its 0.3.x name
+  { Team = "InazumaFantasy.ct_ft_daily_legendary_rival", Game = "inazuma_fantasy_daily_legendary_rival", VRFW.Difficulties = [{ Difficulty = 9, Level = 250, AiOf = 11, Banner = "#/menu/200_icon/06_icon_class/<LG>/icon_class.g4tx:inazuma_fantasy_legendary_battle_plus", Ball = "#/menu/30_vsroute/vsroute01/vsroute01_21/vsroute01_21.g4tx:lv_base03", Orb = "inazuma_fantasy_heroic_plus_orb" }] },
+  { Team = "InazumaFantasy.ct_ft_punishment" },
+  { Team = "InazumaFantasy.ct_ft_deep_star" },
+  { Team = "InazumaFantasy.ct_ft_crossed_japan" },
+]
+VRFW.Difficulties = [
+  { Difficulty = 6, Level = 50 },
+  { Difficulty = 7, Level = 99 },
+  { Difficulty = 9, Level = 200 },
+]
+
+# The game's own community tab icon. A new community team is one loose file Teams/Series/IEFantasy/ct_ft_community_<name>_<Team_Name>.toml
+# (id ct_ft_community_<name>; the monthly team is named <year>_<month>) plus one line in the list below.
+[[VRFW.FreeMatchTab]]
+Id = "community"
+Text = "InazumaFantasy.free_match_section_community"  # Modes/FreeMatch/free_match_sections_texts.toml
+Icon = "#/menu/200_icon/16_icon_list_tab/<LG>/icon_list_tab.g4tx:icon_list_tab_commu01"
+IconOff = "#/menu/200_icon/16_icon_list_tab/<LG>/icon_list_tab.g4tx:icon_list_tab_commu01_off"
+Order = 210  # after the Fantasy section
+Page = 2
+Template = "fbtl_free_001"
+Unlock = "fbtl_cro01_010_010"
+Teams = [
+  { Team = "InazumaFantasy.ct_ft_community_2026_11" },  # November 2026: Lupippe
+  { Team = "InazumaFantasy.ct_ft_community_finn_eleven" },  # Finn Eleven, by Finnderman12
+]
+VRFW.Difficulties = [
+  { Difficulty = 6, Level = 50 },
+  { Difficulty = 7, Level = 99 },
+  { Difficulty = 9, Level = 200 },
+]
+
+# The teams of the community's Discord vote, in their final order (1st first), each with the rank badge left of its row
+# (RankBadges: the Victory Road tournament's own art, a trophy for 1st and the reward ranking's silver and bronze medals; their
+# atlases are this screen's resources in Modes/FreeMatch/free_match_tournament.toml) and its author's credit after its name.
+# A new team: one loose file Teams/Series/IEFantasy/ct_ft_tournament_<name>_<Team_Name>.toml (id ct_ft_tournament_<name>, `export` = its .vrmod file of the same name beside it)
+# plus one line in the list below, with its Rank.
+[[VRFW.FreeMatchTab]]
+Id = "tournament"
+Text = "InazumaFantasy.free_match_section_tournament"  # Modes/FreeMatch/free_match_sections_texts.toml
+Icon = "#/menu/200_icon/16_icon_list_tab/<LG>/icon_list_tab.g4tx:icon_list_tab_vroad01"
+IconOff = "#/menu/200_icon/16_icon_list_tab/<LG>/icon_list_tab.g4tx:icon_list_tab_vroad01_off"
+Order = 220  # after the Community section
+Page = 2
+Template = "fbtl_free_001"
+Unlock = "fbtl_cro01_010_010"
+RankBadges = [
+  "#/menu/75_vroad/vroad01/vroad01_71/vroad01_71.g4tx:icon_trophy01",      # 1st: the tournament notice's trophy
+  "#/menu/75_vroad/vroad02/vroad02_13/vroad02_13.g4tx:icon_rank02",  # 2nd: the reward ranking's silver medal
+  "#/menu/75_vroad/vroad02/vroad02_13/vroad02_13.g4tx:icon_rank03",  # 3rd: the reward ranking's bronze medal
+]
+Teams = [
+  { Team = "InazumaFantasy.ct_ft_tournament_jrpg", Rank = 1, Author = "Zlimy" },  # Teams/Series/IEFantasy/ct_ft_tournament_jrpg_JRPG.toml
+]
+VRFW.Difficulties = [
+  { Difficulty = 6, Level = 50 },
+  { Difficulty = 7, Level = 99 },
+  { Difficulty = 9, Level = 200 },
+]

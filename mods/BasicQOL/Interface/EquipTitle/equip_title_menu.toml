@@ -1,0 +1,51 @@
+type = "VRFW.Menu"
+# «Equipamiento» (equip_menu): the player's title row sits above the player card, first in the cursor order (title, the
+# four slots, «Elegir atuendo», «Mejor equipamiento»; graft basicqol_equip_title; docs/mods/basicqol.md «Title row»).
+# The row is the game's own title row of soccer11_08_equip_list_item (row type 5, the silver laurel plate
+# title_list_base01, gold title_list_base02), which retail never lists outside the dead code. The list layer moves its
+# cursor by row instance (CMD_FCS_BACK / NEXT), so the title row is instance 0: the copy basicqol_equip_title_base
+# attaches instance 0 on a new locator above the card and the retail rows of _list01.._list05 one instance later. The
+# story keeps its own rows (_list01_rpg.._list06_rpg) and shows no title row (the graft switches its attach row off).
+schema = 2
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team05/basicqol_equip_title_base/basicqol_equip_title_base.g4pkm"
+from = "common/menu/102_team/team05/team05_01/team05_01.g4pkm"
+
+# The title row's place, on the card's locator _atc_chr01 (the card's centre, 116 tall: card_layout marks): half the
+# card (58) + the retail gap between two rows (step 74 of _list01 -> _list02 minus the 54 tall row plate = 20) + half
+# the row plate (27) above it. A new joint, not a `copy_of` (a copy_of copies meshes and fails on a bare locator).
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team05/basicqol_equip_title_base/basicqol_equip_title_base.g4pkm"
+joint = "_list06"
+parent = "_atc_chr01"
+translate = [0.0, 105.0, 0.0]
+
+# The equipment base on that layout. Its outside-the-story attach rows [trace, joint, layer, instance] put row
+# instance i + 1 on _list0<i + 1> (retail: i), and a new row (trace basicqol_equip_title_row) puts instance 0 on _list06.
+[[VRFW.MenuObject]]
+name = "basicqol_equip_title_base"
+from = "team05_01_equip_base"
+keep_name = true
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team05/team05_01/team05_01.g4pkm" }, values = { 1 = "common/menu/102_team/team05/basicqol_equip_title_base/basicqol_equip_title_base.g4pkm" } },
+    { parameter = "NullLayerName", match = { 2 = { crc = "_list01" }, 3 = { crc = "soccer11_08_equip_list_item" }, 4 = 0 }, values = { 4 = 1 } },
+    { parameter = "NullLayerName", match = { 2 = { crc = "_list02" }, 3 = { crc = "soccer11_08_equip_list_item" }, 4 = 1 }, values = { 4 = 2 } },
+    { parameter = "NullLayerName", match = { 2 = { crc = "_list03" }, 3 = { crc = "soccer11_08_equip_list_item" }, 4 = 2 }, values = { 4 = 3 } },
+    { parameter = "NullLayerName", match = { 2 = { crc = "_list04" }, 3 = { crc = "soccer11_08_equip_list_item" }, 4 = 3 }, values = { 4 = 4 } },
+    { parameter = "NullLayerName", match = { 2 = { crc = "_list05" }, 3 = { crc = "soccer11_08_equip_list_item" }, 4 = 4 }, values = { 4 = 5 } },
+]
+add = [
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_equip_title_row" }, { crc = "_list06" }, { crc = "soccer11_08_equip_list_item" }, 0], after = { parameter = "NullLayerName", match = { 2 = { crc = "_list05" }, 3 = { crc = "soccer11_08_equip_list_item" }, 4 = 5 } } },
+]
+
+[[VRFW.MenuPatch]]
+menu = "equip_menu"
+layer = "team05_01_equip_base"
+object = "basicqol_equip_title_base"
+
+# six rows: the title, the four equipment slots and «Elegir atuendo»
+[[VRFW.MenuPatch]]
+menu = "equip_menu"
+layer = "soccer11_08_equip_list_item"
+count = 6

@@ -1,0 +1,35 @@
+type = "VRFW.TelopPieces"
+schema = 1
+# GK/103010_power_shield (scn.bin@0xC33C000): the pane tree and keys of the GO Strikers 2013 telop; frames at `fps`, layout units (y up).
+fps = 60
+length = 100
+canvas = [640.0, 480.0]
+picture = "telop.png"
+
+[[node]]
+name = "RootPane"
+position = [0.0, 0.0]
+size = [640.0, 480.0]
+
+[[node]]
+name = "Master"
+parent = "RootPane"
+position = [0.0, 0.0]
+size = [852.0, 436.0]
+inherit_alpha = true
+
+[[node]]
+name = "103010_001L"
+parent = "Master"
+box = [0, 80, 174, 72]
+position = [-107.0, -105.0]
+size = [174.0, 72.0]
+keys.alpha = [[0.0, 0.0, 0.125], [8.0, 1.0, 0.125]]
+
+[[node]]
+name = "103010_002R"
+parent = "Master"
+box = [0, 0, 208, 78]
+position = [92.0, -99.0]
+size = [208.0, 78.0]
+keys.alpha = [[0.0, 0.0, 0.125], [8.0, 1.0, 0.125]]

@@ -1,0 +1,97 @@
+type = "VRFW.Character"
+schema = 2
+language = "en"
+
+# Scarlet Love (亜風炉 朱芽, Afuro Akame), Byron Love's younger sister in the Fifth Sector era (owner 2026-11-23): the
+# dark mirror of her brother. Look: a supporter's edit of Byron Love's retail head c01001900 (hair and face mesh
+# reshaped, crimson hair, red eyes and scars on the face texture), imported through the head .glb import
+# (scratch research/build/scarlet_love/, Characters/Series/IEFantasy/c90810000_Scarlet_Love/Model) on the standard girl player body through Byron's model row.
+# Base row from Flora (c05024920, Inazuma Eleven GO 2): her voice bank and series, a girl's voice; no team.
+# Authored stats, inside the band of the forward cards of the Fantasy tab (1711-1837 with luck): kick-led like Byron,
+# more agility and less control. Moves: dark-aura counterparts of Byron's light set, all retail
+# (God Knows -> Dark Energy Star, Heaven's Time -> Black Tide Ride, God Break -> Dimensional Deluge,
+# God Alone Knows -> Orion's Shade), Dark Mist for her walk in the shadows; spirit Black Queen, whose own move Shadow Empress she does not learn.
+[[add]]
+id = "scarlet_love"
+base = "c05024920"  # template: Flora (voice, series)
+order = 317
+gender = "female"
+name.ja = "亜風炉 朱芽"
+name.en = "Scarlet Love"
+name.zh_hans = "亚风炉 朱芽"
+name.zh_hant = "亞風爐 朱芽"
+name.es = "Scarlet Love"
+name.fr = "Scarlet Love"
+name.de = "Scarlet Love"
+name.it = "Scarlet Love"
+name.pt = "Scarlet Love"
+short.ja = "アカメ"
+short.en = "Scarlet"
+short.zh_hans = "朱芽"
+short.zh_hant = "朱芽"
+short.es = "Scarlet"
+short.fr = "Scarlet"
+short.de = "Scarlet"
+short.it = "Scarlet"
+short.pt = "Scarlet"
+upper.ja = "SCARLET LOVE"
+upper.en = "SCARLET LOVE"
+upper.zh_hans = "SCARLET LOVE"
+upper.zh_hant = "SCARLET LOVE"
+upper.es = "SCARLET LOVE"
+upper.fr = "SCARLET LOVE"
+upper.de = "SCARLET LOVE"
+upper.it = "SCARLET LOVE"
+upper.pt = "SCARLET LOVE"
+description.ja = "[亜風炉/あふろ] [照美/てるみ]の[妹/いもうと]。[兄/あに]の[影/かげ]で[育/そだ]ち、\nフィフスセクターの[暗/くら]い[時代/じだい]を\n[兄/あに]の[光/ひかり]が[届/とど]かない[場所/ばしょ]で[戦/たたか]う。"
+description.en = "Byron Love's younger sister, raised in his shadow.\nThrough the dark days of the Fifth Sector\nshe plays where his light never reaches."
+description.es = "La hermana pequeña de Byron Love, criada a su sombra.\nEn los días oscuros del Sector Quinto\njuega donde su luz nunca llega."
+description.fr = "La petite sœur de Byron Love, élevée dans son ombre.\nAux heures sombres du Cinquième Secteur,\nelle joue là où sa lumière n'arrive jamais."
+description.de = "Byron Loves jüngere Schwester, in seinem Schatten groß geworden.\nIn den dunklen Tagen des Fifth Sector\nspielt sie, wo sein Licht nie hinreicht."
+description.it = "La sorella minore di Byron Love, cresciuta nella sua ombra.\nNei giorni bui del Quinto Settore\ngioca dove la sua luce non arriva mai."
+description.pt = "A irmã mais nova de Byron Love, criada à sua sombra.\nNos dias sombrios do Quinto Setor,\njoga onde a luz dele nunca chega."
+description.zh_hans = "亚风炉照美的妹妹，在哥哥的阴影下长大。\n在第五条例的黑暗时代里，\n她在哥哥的光芒照不到的地方踢球。"
+description.zh_hant = "亞風爐照美的妹妹，在哥哥的陰影下長大。\n在第五條例的黑暗時代裡，\n她在哥哥的光芒照不到的地方踢球。"
+
+[add.base_row]
+id = 0xE8B14B53  # crc32("c90810000")
+name = "c90810000"
+name_text = 0x629B89F9  # crc32("c90810000_name")
+short_name_text = 0xA216C7D8  # crc32("c90810000_short")
+upper_name_text = 0x436188E6  # crc32("c90810000_upper")
+description_text = 0x6D0F277B  # crc32("c90810000_description")
+  # album only: not on any team, so Flora's belong team is cleared
+team_1 = 0
+team_2 = 0
+team_3 = 0x5595D5FA  # crc32("evt_belong_team_fantasy"): the bank's Fantasy tab
+
+# Byron Love's model row on the standard girl player body, with her own head.
+[add.new_model]
+id = 0xFAAB25A3  # crc32("c90810000_model")
+from = "c01001900"  # template: Byron Love
+[add.new_model.cells]
+body = 0xDF68296A  # body_female (skeleton c000101, the rig Byron's head is skinned to): the clothes and the match kit take its rows
+head_mesh_path = "_face/90_FANTASY/c90810000/c90810000.g4md"
+skin_color = 0xFFE1C6FF  # the skin of her face texture, so the body matches the face
+
+[[add.cards]]
+id = 0x2AAC6F2C  # crc32("c90810000_card")
+from = 0x9E23A289  # template: Byron Love's normal card (MF/FW, forest)
+order = 317
+element = "forest"
+position = "fw"
+sub_position = "mf"
+rank = 3
+growth = "normal"
+stats = { kick = 350, control = 250, technique = 270, pressure = 205, physical = 170, intelligence = 240, agility = 210, luck = 120, freedom = 0 }
+moves = [
+    { move = "whd10120", level = 1 },                     # Dark Mist (block, forest, 360)
+    { move = "whs01690", level = 20 },                    # Dark Energy Star (shot, forest, 440): God Knows' dark mirror
+    { move = "who01020", level = 38 },                    # Black Tide Ride (dribble, mountain, 540): Heaven's Time's
+    { move = "whs02020", level = 60 },                    # Dimensional Deluge (shot, forest, 540): God Break's
+    { move = "whs03060", level = 80 },                    # Orion's Shade (shot, void, 640): God Alone Knows'
+    { move = 0x00000000, level = 0 },                     # (empty, slot 6: Shadow Empress is the Black Queen keshin's own move)
+    { move = 0x00000000, level = 0 },                     # (empty, slot 7)
+    { move = 0x00000000, level = 0 },                     # (empty, slot 8)
+    { move = "wks00380", level = 20 },                    # slot 9, the aura slot: Black Queen (keshin)
+  ]

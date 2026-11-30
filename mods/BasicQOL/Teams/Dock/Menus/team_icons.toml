@@ -1,0 +1,34 @@
+type = "VRFW.Menu"
+# The team editor's icon buttons on the team dock (docs/mods/basicqol.md, B6): VRFW draws and runs them
+# (VRFW.team_editor spec.icons, 130_foreign_team.lua); the dock panel graft places them under the synergy buttons and
+# moves the pad between them (CMD_FUNCTION vrfw_team_icon_*).
+schema = 2
+
+[[VRFW.MenuObject]]
+name = "vrfw_team_icon"
+from = "team00_17_synergy_attachment_button"
+remove_block = ["MenuSynergyAttachmentButtonProperty"]  # no synergy item logic on the copy
+
+[[VRFW.MenuPatch]]
+menu = "soccer_team_dock_menu"
+add_layer = { name = "vrfw_team_icon", object = "vrfw_team_icon", count = 3, after = "team00_17_synergy_attachment_button_pillar", groups = [{ group = "soccer_team_dock_menu", flags = [0, 1, 0, 0, 1, 0], after = "team00_17_synergy_attachment_button_pillar" }], focus = { info = [0x3A06AC3D, 0, 0] } }
+resources = ["#/menu/100_mainmenu/mainmenu90/mainmenu90_01/<LG>/mainmenu90_01.g4tx"]
+
+# The rows of the synergy button the icons are copied from, the four directions taken over by the dock panel graft.
+# 0xF4DBDF21 is the retail rows' empty second argument.
+[[VRFW.MenuPatch]]
+menu = "soccer_team_dock_menu"
+add_commands = [
+    { layer = "vrfw_team_icon", input = "CMD_ENTER", command = "CMD_ENTER", arg = 0xF4DBDF21, arg2 = 0xF4DBDF21, flag = 1 },
+    { layer = "vrfw_team_icon", input = "CMD_LEFT", command = "CMD_FUNCTION", arg = "vrfw_team_icon_left", arg2 = 0xF4DBDF21, flag = 1 },
+    { layer = "vrfw_team_icon", input = "CMD_RIGHT", command = "CMD_FUNCTION", arg = "vrfw_team_icon_right", arg2 = 0xF4DBDF21, flag = 1 },
+    { layer = "vrfw_team_icon", input = "CMD_UP", command = "CMD_FUNCTION", arg = "vrfw_team_icon_up", arg2 = 0xF4DBDF21, flag = 1 },
+    { layer = "vrfw_team_icon", input = "CMD_DOWN", command = "CMD_FUNCTION", arg = "vrfw_team_icon_down", arg2 = 0xF4DBDF21, flag = 1 },
+    { layer = "vrfw_team_icon", input = "CMD_FUNCL1", command = "CMD_FUNCTION", arg = 0x88C8AE03, arg2 = 0x7A67E768, flag = 1 },
+    { layer = "vrfw_team_icon", input = "CMD_FUNCR1", command = "CMD_FUNCTION", arg = 0x88C8AE03, arg2 = 0xB4CA7514, flag = 1 },
+    { layer = "vrfw_team_icon", input = "CMD_FUNC1", command = "CMD_FUNCTION", arg = 0xD7CD41C5, arg2 = 0xF4DBDF21, flag = 1 },
+    { layer = "vrfw_team_icon", input = "CMD_FUNC3", command = "CMD_FUNCTION", arg = 0xFB83B0B4, arg2 = 0xF4DBDF21, flag = 1 },
+    { layer = "vrfw_team_icon", input = "CMD_FUNC4", command = "CMD_FUNCTION", arg = 0xDCB1DFE6, arg2 = 0xF4DBDF21, flag = 1 },
+    { layer = "vrfw_team_icon", input = "CMD_MOUSE_RIGHT_CLICK", command = "CMD_BACK", arg = 0xF4DBDF21, arg2 = 0xF4DBDF21, flag = 1 },
+    { layer = "vrfw_team_icon", input = "CMD_BACK", command = "CMD_BACK", arg = 0xF4DBDF21, arg2 = 0xF4DBDF21, flag = 1 },
+]

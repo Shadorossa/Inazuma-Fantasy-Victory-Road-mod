@@ -1,0 +1,81 @@
+type = "VRFW.Character"
+schema = 2
+language = "en"
+
+# Komashura, the Legendary lion-dog Yo-kai of Komasan and Komajiro's line: midfielder, fire, his own body (model row with force_kit 1: no team kit replaces his own clothes).
+# Stats: Komasan's card with the same total, more kick, pressure and physical for less control, technique, intelligence and luck.
+[[add]]
+id = "komashura"
+base = "c05029720"  # template: Luke Triton (own clothes, no kit)
+order = 212
+name.ja = "修羅コマ"
+name.en = "Komashura"
+name.es = "Komashura"
+name.fr = "Komashura"
+name.de = "Komashura"
+name.it = "Komashura"
+name.pt = "Komashura"
+name.zh_hans = "修罗狛"
+name.zh_hant = "修羅狛"
+short.ja = "修羅コマ"
+short.en = "Komashura"
+short.es = "Komashura"
+short.fr = "Komashura"
+short.de = "Komashura"
+short.it = "Komashura"
+short.pt = "Komashura"
+short.zh_hans = "修罗狛"
+short.zh_hant = "修羅狛"
+upper = "KOMASHURA"
+description.ja = "[炎/ほのお]の[角/つの]を[持/も]つ\n[伝説/でんせつ]の[狛犬/こまいぬ][妖怪/ようかい]。"
+description.en = "A Legendary lion-dog Yo-kai\nwith horns of fire."
+description.es = "Un yo-kai legendario, perro guardián\ncon cuernos de fuego."
+description.fr = "Un Yo-kai légendaire, chien-lion\naux cornes de feu."
+description.de = "Ein legendärer Löwenhund-Yo-kai\nmit Hörnern aus Feuer."
+description.it = "Uno Yo-kai leggendario, cane-leone\ncon corna di fuoco."
+description.pt = "Um Yo-kai lendário, cão-leão\ncom chifres de fogo."
+description.zh_hans = "拥有火焰之角的\n传说狛犬妖怪。"
+description.zh_hant = "擁有火焰之角的\n傳說狛犬妖怪。"
+
+[add.base_row]
+id = 0xD10776F6  # crc32("c90740000")
+name = "c90740000"
+name_text = 0x174AB67B  # crc32("c90740000_name")
+short_name_text = 0xA1D5F4EB  # crc32("c90740000_short")
+upper_name_text = 0x40A2BBD5  # crc32("c90740000_upper")
+description_text = 0x6FDE6F9F  # crc32("c90740000_description")
+model = 0xF9681690
+  # album only: not on any team, so Luke's belong team is cleared
+team_1 = 0
+team_2 = 0
+team_3 = 0x81320030  # crc32("inazuma_fantasy_belong_team_yokai_watch"): the bank's and album's Yo-kai Watch tab
+sort_order = 30  # Yo-kai Watch 4 Ukiukipedia No. 30 (Yo-kai list): the album lists the Yo-kai Watch tab by it
+
+[add.new_model]
+id = 0xF9681690  # crc32("c90740000_model")
+from = "c05029720"
+[add.new_model.cells]
+skeleton_path = "_face/90_FANTASY/c90740000/c90740000.objbin"
+body = 0x92C1C3CF  # crc32("c90740000_body"), Characters/Series/IEYokaiWatch/yokai_bodies.toml
+head_mesh_path = "_face/90_FANTASY/c90740000/c90740000.g4md"
+clothes = 0xCD488BFD  # crc32("u90740000_10"), Characters/Series/IEYokaiWatch/c90740000_Komashura/c90740000_Komashura.looks.toml
+shoes = 0
+gloves = 0
+force_kit = 1
+skin_color = 0xEFEBDBFF  # his cream fur is the colour the menu tints the neck of the kit bust.
+
+[[add.cards]]
+id = 0x5F7D50AE  # crc32("c90740000_card")
+from = 0xEDB0B29D  # template: Luke Triton's card
+order = 212
+element = "fire"
+position = "mf"
+rank = 3
+growth = "normal"
+stats = { kick = 350, control = 265, technique = 270, pressure = 175, physical = 215, intelligence = 205, agility = 187, luck = 170, freedom = 0 }
+moves = [
+    { move = "who00460", level = 1 },                     # Flame Veil (dribble, fire, 300)
+    { move = "whd01320", level = 20 },                    # Volcanic Flight (block, fire, 440)
+    { move = "whd01050", level = 38 },                    # La Flamme (block, fire, 540)
+    { move = "who01310", level = 60 },                    # Diffusal Chord (dribble, fire, 640)
+  ]

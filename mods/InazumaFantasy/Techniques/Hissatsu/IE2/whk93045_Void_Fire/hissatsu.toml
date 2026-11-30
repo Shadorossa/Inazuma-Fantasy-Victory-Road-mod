@@ -1,0 +1,39 @@
+type = "VRFW.Hissatsu"
+schema = 3
+# Void Fire: a void catch built on Burn Out (Combustión, whk00450) with its own event ev63_93045 (Techniques/Hissatsu/IE2/whk93045_Void_Fire/ev63_93045,
+# effect object Techniques/Hissatsu/IE2/whk93045_Void_Fire/Models/ev63930450) and its banner telop.png beside this file. Built assets: tools/InazumaFantasy/release_assets.tsv.
+
+[[add]]
+id = "void_fire"
+key = "whk93045"
+base = "whk00450"
+event = "ev63_93045_1"
+fail_event = "ev63_93045_2"
+element = "void"
+power_min = 75
+power_max = 480
+tp = 75
+color = 4
+name.es = "Fuego vacío"
+name.en = "Void Fire"
+name.fr = "Feu du néant"
+name.de = "Leerenfeuer"
+name.it = "Fuoco del vuoto"
+name.pt = "Fogo vazio"
+name.ja = "ヴォイドファイア"
+name.zh_hans = "虚空之火"
+name.zh_hant = "虛空之火"
+description.es = "Llamas del vacío envuelven las manos\ny devoran la fuerza del tiro."
+description.en = "Flames of the void wrap the hands\nand devour the shot's power."
+description.fr = "Les flammes du néant entourent les mains\net dévorent la puissance du tir."
+description.de = "Flammen der Leere umhüllen die Hände\nund verschlingen die Kraft des Schusses."
+description.it = "Fiamme del vuoto avvolgono le mani\ne divorano la forza del tiro."
+description.pt = "Chamas do vazio envolvem as mãos\ne devoram a força do remate."
+description.ja = "虚無の炎が両手を包み\nシュートの力を喰らう！"
+description.zh_hans = "虚空之炎包裹双手，\n吞噬射门的力量。"
+description.zh_hant = "虛空之炎包裹雙手，\n吞噬射門的力量。"
+telop = "telop.png"
+
+[[VRFW.HissatsuEventEnv]]
+event = "ev63_93045_2"
+from = "ev63_00450_2"

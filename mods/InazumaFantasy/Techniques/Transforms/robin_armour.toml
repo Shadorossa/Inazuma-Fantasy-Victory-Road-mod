@@ -1,0 +1,24 @@
+type = "VRFW.Transform"
+if_mod = "VictoryRoadDeluxe"
+read_order = "4VictoryRoadDeluxe"
+schema = 2
+# The armed form of the keshin Robin (wks02050): no owner, VictoryRoadDeluxe's armour_wearers = "anyone" gives it to every bearer with a mesh.
+
+[[add]]
+id = "was_fantasy_k002050"
+kind = "armour"
+source = { spirit = "wks02050" }
+techniques = { keep_spirit = true }
+trigger = { cpu = true }
+stats = { mode = "own" }
+audio = { voice = "wearer" }
+ui = { plate = "armour" }
+tag.de = "Rüstung"
+tag.en = "Armour"
+tag.es = "Armadura"
+tag.fr = "Armure"
+tag.it = "Armatura"
+tag.ja = "アームド"
+tag.pt = "Armadura"
+tag.zh_hans = "化身武装"
+tag.zh_hant = "化身武裝"

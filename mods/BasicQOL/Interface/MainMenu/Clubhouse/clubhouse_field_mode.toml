@@ -1,0 +1,13 @@
+type = "VRFW.Match.FieldMode"
+# Entered by the clubhouse scene while its map is loaded under the main menu, left at the game reset that ends the scene.
+schema = 1
+
+# The Kizuna field setup (play mode 3) puts the save's avatar on the map as the walker; nothing autosaves the clubhouse
+# as the current place and no field menu opens.
+[[add]]
+id = "clubhouse"
+play_mode = 3
+walker = "avatar"
+block_autosave = true
+[add.menus]
+default = "none"

@@ -1,0 +1,66 @@
+type = "VRFW.TelopPieces"
+schema = 1
+# SH/whs0008_denrai_houtou (scn_sh.bin@0xB920000): the pane tree and keys of the GO Strikers 2013 telop; frames at `fps`, layout units (y up).
+fps = 60
+length = 100
+canvas = [640.0, 480.0]
+picture = "telop.png"
+
+[[node]]
+name = "RootPane"
+position = [0.0, 0.0]
+size = [640.0, 480.0]
+
+[[node]]
+name = "Master"
+parent = "RootPane"
+position = [0.0, 0.0]
+size = [852.0, 436.0]
+
+[[node]]
+name = "bg"
+parent = "Master"
+box = [0, 320, 480, 50]
+position = [-5.0, -81.0]
+size = [480.0, 50.0]
+keys.alpha = [[15.0, 0.0, 1.0], [16.0, 1.0, 1.0]]
+
+[[node]]
+name = "04_tou"
+parent = "Master"
+box = [0, 228, 122, 90]
+position = [109.0, -92.0]
+size = [122.0, 90.0]
+keys.alpha = [[15.0, 0.0, 1.0], [16.0, 1.0, 1.0]]
+
+[[node]]
+name = "03_hou"
+parent = "Master"
+box = [286, 116, 108, 92]
+position = [45.0, -70.0]
+size = [108.0, 92.0]
+keys.alpha = [[9.0, 0.0, 1.0], [10.0, 1.0, 1.0]]
+
+[[node]]
+name = "02_rai"
+parent = "Master"
+box = [0, 116, 156, 110]
+position = [-36.0, -81.0]
+size = [156.0, 110.0]
+keys.alpha = [[4.0, 0.0, 1.0], [5.0, 1.0, 1.0]]
+
+[[node]]
+name = "01_den"
+parent = "Master"
+box = [158, 116, 126, 108]
+position = [-141.0, -66.0]
+size = [126.0, 108.0]
+keys.alpha = [[0.0, 0.0, 1.0], [1.0, 1.0, 1.0]]
+
+[[node]]
+name = "top"
+parent = "Master"
+box = [0, 0, 396, 114]
+position = [-4.0, -77.0]
+size = [396.0, 114.0]
+keys.alpha = [[15.0, 0.0, 1.0], [16.0, 1.0, 1.0]]

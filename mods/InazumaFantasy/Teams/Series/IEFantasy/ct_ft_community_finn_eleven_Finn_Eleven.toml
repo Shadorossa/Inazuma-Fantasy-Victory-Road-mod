@@ -1,0 +1,139 @@
+type = "VRFW.Team"
+schema = 2
+# Finn Eleven: a community team (key evt_ct_ft_community_finn_eleven), sent by its owner Finnderman12 as a document
+# with screenshots of his own squad. 4-3-3 Delta, slots 11-15 bench; his goalkeeper and captain is Finn, his community
+# character (Characters/Series/IECommunity/c90800070_Finn). Each member plays the moves of his screenshot in the same order, wears the shirt number
+# of the owner's list and is the first version of that player in the game.
+# A member loadout has 6 slots and a keshin or a miximax takes one of them, so they only appear on a player with a free
+# slot. Nightfall (Gabriel Garcia's sixth move) is not ported yet: its slot holds his keshin until it is
+# (docs/plans/mods/inazumafantasy-port-gaps.md).
+
+[[add]]
+id = "ct_ft_community_finn_eleven"
+key = "evt_ct_ft_community_finn_eleven"
+order = 5  # creation order of this mod's new teams (Battle Bay grid, member rows): the order the files had before the series folders
+level = 1
+formation = 0x937CAB03  # 4-3-3 Delta
+emblem = "em900003"  # Flash, the crest of the owner's screenshot
+tactics = ["wht30100", "wht30220", "wht30320"]  # Catenaccio Counter, Virtuoso Vulcano, Puppet Master
+stadium = "s87g001"  # Chrono Stadium
+roster = "exact"
+flags = { author = "Finnderman12" }
+name = "Finn Eleven"
+[add.kit]
+of = "tm_cro_go1_1200"  # Eternal Light
+flip = true  # its away kit
+
+[[add.member]]  # Finn · GK; his keshin does not fit
+player = "finn"
+slot = 0
+number = 12
+captain = true
+rarity_step = 1
+moves = ["whk00860", "whk93001", "whk00510", "whk00710", "whk00240", "whk01010"]  # All-Star, Icicle Punch, Hammer of Fury, Celestial Zone, Mugen the Hand, White Hole
+
+[[add.member]]  # Keenan Sharpe · DF; his keshin does not fit
+player = "c06030030"
+slot = 1
+number = 87
+rarity_step = 1
+moves = ["who00760", "whd01250", "whd01390", "who01300", "whd00380", "rho10050"]  # Boomerang Bluff, Copy Cut, Logicstical Sync, Look! UFO, Sigma Zone, Feint Dash
+
+[[add.member]]  # Gabriel Garcia · DF; his miximax does not fit, Nightfall waits for its port
+player = "c04000030"
+slot = 2
+number = 3
+rarity_step = 1
+moves = ["whd00720", "whd00900", "whd00380", "rhd10050", "who00430"]  # Mystifying Mist, Mystic Mist, Sigma Zone, Rolling Steal, Southern Cross
+aura = "wkd00650"  # keshin Brynhildr
+
+[[add.member]]  # Aitor Cazador · DF; his mode change does not fit
+player = "c04000150"
+slot = 3
+number = 2
+rarity_step = 1
+moves = ["whd00730", "who00780", "who00040", "whd00840", "whd00380", "rho10040"]  # Hunter's Net, Blast Mine, Illusory Ball, Spatial Portal, Sigma Zone, Nutmeg
+
+[[add.member]]  # Shawn Froste · DF; his mode change does not fit
+player = "c02023290"
+slot = 4
+number = 4
+rarity_step = 1
+moves = ["whd00240", "whs00440", "whs00600", "whd00550", "whs00950", "whs01100"]  # Land of Ice, Eternal Blizzard, Legendary Wolf, Snow Angel, Cross Fire, The Dawn
+
+[[add.member]]  # Jude Sharp · MF; his miximax does not fit
+player = "c01000300"
+slot = 5
+number = 8
+rarity_step = 1
+moves = ["who00040", "whs00470", "whs00770", "whs00400", "whs01050", "whs01380"]  # Illusory Ball, Death Zone 2, Twin Boost F, Emperor Penguin No. 2, Emperor Penguin No. 3, Prime Legend
+
+[[add.member]]  # Riccardo Di Rigo · MF; his keshin and miximax do not fit
+player = "c04000090"
+slot = 6
+number = 6
+rarity_step = 1
+moves = ["whd01270", "who00730", "whs01570", "who00850", "who01310", "whs01630"]  # Maestro's Call, Hey Presto, Fortissimo, Athena's Anthem, Diffusal Chord, Brimstone Rain
+
+[[add.member]]  # Arion Sherwind · MF; his keshin and miximax do not fit
+player = "c04000080"
+slot = 7
+number = 7
+rarity_step = 1
+moves = ["whd00980", "who00740", "whs02140", "whs01760", "whs01700", "whs02350"]  # Hyper-Swiper, Easy Breezy, Holy Roller, Fire Tornado DD, Triple Threat, Ultimate Eleven Assault
+
+[[add.member]]  # Bailong · FW; his keshin and miximax do not fit
+player = "c04003500"
+slot = 8
+number = 10
+rarity_step = 1
+moves = ["whs01670", "who00820", "whs01990", "whs01680", "whs02180", "whs02350"]  # White Hurricane, Warp Step, Dragon Drive, Zero Magnum, Great Blaster, Ultimate Eleven Assault
+
+[[add.member]]  # Victor Blade · FW; his keshin and miximax do not fit
+player = "c04000100"
+slot = 9
+number = 11
+rarity_step = 1
+moves = ["whs01470", "whs01580", "whs02480", "whs01660", "whs02180", "whs02650"]  # Doomsword Slash, Doom Dive Drive, Bicycle Slash, Supernatural Strike, Great Blaster, The Earth: Infinity
+
+[[add.member]]  # Lucian Dark · FW; his keshin does not fit
+player = "c04000170"
+slot = 10
+number = 9
+rarity_step = 1
+moves = ["whs00400", "whs01480", "rho10050", "whs01690", "who00820", "rhs10020"]  # Emperor Penguin No. 2, Emperor Penguin 7, Feint Dash, Dark Energy Star, Warp Step, Curve Shot
+
+[[add.member]]  # Ruger Baran · FW; his keshin does not fit
+player = "c06032120"
+slot = 11
+number = 46
+rarity_step = 1
+moves = ["whs02640", "whs00390", "whd00420", "who00040", "who01290", "who00100"]  # Scream of Eden, The Galaxy, Asteroid Belt, Illusory Ball, Psi Arrow, Black Magic
+
+[[add.member]]  # Lucas Star · MF; his aura does not fit
+player = "c08010020"
+slot = 12
+number = 14
+rarity_step = 1
+moves = ["who01450", "whs03230", "whs03280", "whd00790", "rho10040", "whd00780"]  # Starstruck, Starstriker, Last Resort Σ, Ozone Flayer, Nutmeg, Cyclone Sprint
+
+[[add.member]]  # Hurley Kane · DF; his aura does not fit
+player = "c02024040"
+slot = 13
+number = 5
+rarity_step = 1
+moves = ["whs00460", "whs00990", "whd00750", "whd00490", "whd00530", "whs01160"]  # Tsunami Boost, The Typhoon, Whirlpool, Whale Guard, Perfect Tower, The Tube
+
+[[add.member]]  # Xavier Schiller · FW; his aura does not fit
+player = "c07100020"
+slot = 14
+number = 18
+rarity_step = 1
+moves = ["whs02960", "whs02970", "who00430", "who00210", "whs02980", "whs03250"]  # The Detonator, Zigzag Zoom, Southern Cross, Foul Offence, Cosmic Blaster, Penguin Reckoning
+
+[[add.member]]  # Xene · FW; his aura does not fit
+player = "c02021510"
+slot = 15
+number = 16
+rarity_step = 1
+moves = ["whs00510", "who00430", "whs00810", "whd00290", "whs01430", "whs00820"]  # Meteor Blade, Southern Cross, Supernova, Photon Crash, Celestial Smash, Space Penguin

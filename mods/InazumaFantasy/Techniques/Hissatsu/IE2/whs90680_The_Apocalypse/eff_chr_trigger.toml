@@ -1,0 +1,26 @@
+type = "VRFW.Game.Table"
+schema = 1
+game_path = "effect/eff_chr_trigger"
+# The statuses that start this mod's ball auras (effect_define.toml): the colour rows of skill_config.toml name them.
+
+[[VRFW.Game.TableKeyed]]
+list = "EFFECT_CHR_TRIGGER_DEFINE_DEF_INFO"
+key_columns = ["#0"]
+within = { list = "EFFECT_CHR_TRIGGER_DEFINE_DEF", column = "#0", key = 0x6439C5A6 }
+
+# The Apocalypse: shot, chain shot and long shot.
+
+[[VRFW.Game.TableKeyed.add]]
+key = "rw90680a"
+from = "ega0075d"
+cells = { "#8" = 0x4ECBE9BF }
+
+[[VRFW.Game.TableKeyed.add]]
+key = "rw90680b"
+from = "ega0080d"
+cells = { "#8" = 0x775A0C3C }
+
+[[VRFW.Game.TableKeyed.add]]
+key = "rw90680c"
+from = "ega0085d"
+cells = { "#8" = 0x1E00A365 }

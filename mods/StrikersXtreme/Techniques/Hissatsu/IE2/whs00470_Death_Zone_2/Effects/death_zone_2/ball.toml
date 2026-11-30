@@ -1,0 +1,18 @@
+type = "VRFW.Effect"
+# Death Zone 2: in-flight shot aura; its objects are frozen built files beside this file.
+schema = 1
+
+[[add]]
+id = "death_zone_2"
+base = "ega0075d"
+object = "ev6047dz00/ev6047dz00.objbin"
+
+[[VRFW.EffectShotAura]]
+id = "death_zone_2"
+when = { techniques = ["whs00470"] }
+aura = "death_zone_2"
+like = "ega0075d"
+
+[[VRFW.Game.File]]
+folder = "ev6047dz00"
+game_path = "effect/event/ev60/ev6047dz00"

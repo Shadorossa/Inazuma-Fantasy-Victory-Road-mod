@@ -1,0 +1,18 @@
+type = "VRFW.Shop.Merge"
+if_mod = "VictoryRoadDeluxe"
+read_order = "4VictoryRoadDeluxe"
+schema = 1
+# The 5 totems of this mod (Techniques/Hissatsu/*_totem: their [[VRFW.HissatsuAuraCommand]] manuals, sold by command id) in the
+# Training Shop's keshin, miximax and soul section. Price 1 is below that section's min_price, so the merge charges
+# the section's price (docs/framework/shop-merge.md section 3); their moves come with the totem.
+
+[[add]]
+id = "totems"
+merge = "VictoryRoadDeluxe.shops"
+extra_items = [
+    { item = "wso_fantasy_a900010", price = 1 },  # Suzaku Totem
+    { item = "wsd_fantasy_a900020", price = 1 },  # Souryuu Totem
+    { item = "wso_fantasy_a900030", price = 1 },  # Genbu Totem
+    { item = "wso_fantasy_a900040", price = 1 },  # Kyryn Totem
+    { item = "wss_fantasy_a900050", price = 1 },  # Byakko Totem
+]

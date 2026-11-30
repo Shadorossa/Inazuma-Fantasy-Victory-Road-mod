@@ -1,0 +1,118 @@
+type = "VRFW.Effect"
+schema = 1
+# Hammer of Fury in the forest God Hand blue (Techniques/Hissatsu/IE3/fist_of_fury_blue_Hammer_Of_Fury/fist_of_fury_blue.toml): ev63860060, a copy of ev63005100,
+# and the majin ev63_86006, a copy of the yellow Majin The Hand model (chr/_waza/ev63_00220) the cut-in loads as an actor.
+# Hues and saturation / value as god_hand_ev_forest (VictoryRoadDeluxe Effects/hissatsu_evolved_moves.toml).
+
+# ---- the effect object: ev63860060
+[[VRFW.EffectRecolor]]
+object = "ev63005100"
+copy = "ev63860060"
+hue = 191.6
+mode = "set"
+textures = ["Jump_01", "Jump_02", "Jump_03", "w103510_ef_01", "w103510_ef_05", "w103510_ef_21", "w103510_ef_22"]
+[VRFW.EffectRecolor.per_texture.Jump_01]
+hue = 191.6
+mode = "set"
+saturation = 0.973
+value = 0.965
+[VRFW.EffectRecolor.per_texture.Jump_02]
+hue = 192.5
+mode = "set"
+saturation = 0.808
+value = 0.984
+[VRFW.EffectRecolor.per_texture.Jump_03]
+hue = 192.5
+mode = "set"
+saturation = 0.808
+value = 0.984
+[VRFW.EffectRecolor.per_texture.w103510_ef_01]
+hue = 192.5
+mode = "set"
+saturation = 0.808
+value = 0.984
+[VRFW.EffectRecolor.per_texture.w103510_ef_05]
+hue = 205.2
+mode = "set"
+saturation = 1.0
+value = 1.0
+[VRFW.EffectRecolor.per_texture.w103510_ef_21]
+hue = 187.4
+mode = "set"
+saturation = 1.0
+value = 1.0
+[VRFW.EffectRecolor.per_texture.w103510_ef_22]
+hue = 191.6
+mode = "set"
+saturation = 0.973
+value = 0.965
+
+[[VRFW.EffectRecolor]]
+object = "ev63860060"
+textures = ["w103510_ef_47"]
+hue = 211.1
+mode = "set"
+saturation = 1.0
+value = 0.718
+mask_hue = [0, 45]
+
+[[VRFW.EffectRecolor]]
+object = "ev63860060"
+textures = ["w103510_ef_47"]
+hue = 178.3
+mode = "set"
+saturation = 0.978
+value = 0.995
+mask_hue = [45, 90]
+
+[[VRFW.EffectRecolor]]
+object = "ev63860060"
+textures = "none"
+hue = 213.4
+mode = "set"
+vertex_colors = ["_700_hand_light_1_1"]
+
+[[VRFW.EffectRecolor]]
+object = "ev63860060"
+textures = "none"
+hue = 184.7
+mode = "set"
+vertex_colors = ["_710_hand_light_1_2"]
+
+[[VRFW.EffectEventCommand]]
+event = "ev63_86006"
+command = "CMD_799A1EBA"  # LOAD_ACTOR_RESOURCE
+args = ["ev63005100"]
+set = ["ev63005100", "common/effect/event/ev63/ev63860060/ev63860060.objbin"]
+
+[[VRFW.EffectEventCommand]]
+event = "ev63_86007"
+command = "CMD_799A1EBA"  # LOAD_ACTOR_RESOURCE
+args = ["ev63005100"]
+set = ["ev63005100", "common/effect/event/ev63/ev63860060/ev63860060.objbin"]
+
+# ---- the majin: ev63_86006; its colour map, metal map and yellow diffuse tint (0.93, 0.91, 0.67) take the blue of
+# god_hand_ev_forest's hand_06, else the tint turns the blue texture teal.
+[[VRFW.EffectRecolor]]
+object = "common/chr/_waza/ev63_00220/ev63_00220.objbin"
+copy = "ev63_86006"
+hue = 187.4
+mode = "set"
+saturation = 1.0
+value = 1.0
+textures = ["ev63_00220_10", "ev63_00220_10spm"]
+materials = ["ev63_00220_10M"]
+
+[[VRFW.EffectEventCommand]]
+event = "ev63_86006"
+list = "evt"
+command = "CMD_799A1EBA"  # LOAD_ACTOR_RESOURCE
+args = ["ev63_00220_s00_p<VARIATION>"]
+set = ["ev63_00220_s00_p<VARIATION>", "ev63_86006"]
+
+[[VRFW.EffectEventCommand]]
+event = "ev63_86007"
+list = "evt"
+command = "CMD_799A1EBA"  # LOAD_ACTOR_RESOURCE
+args = ["ev63_00220_s00_p<VARIATION>"]
+set = ["ev63_00220_s00_p<VARIATION>", "ev63_86006"]

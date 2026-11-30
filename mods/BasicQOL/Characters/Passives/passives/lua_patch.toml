@@ -1,0 +1,38 @@
+type = "VRFW.Game.LuaPatch"
+# BasicQOL B13 «Configurable passives»: the passive editor on the player plate, its team dock entry, the formation
+# screen of a mode without passives and the «Pasivas de jugador» page (docs/mods/basicqol.md).
+schema = 1
+
+# Every script: the editor session a menu runs, and the double archetype header piece.
+[[add]]
+script = "_all"
+folder = "all"
+
+# The declared effect icons and the second archetype on the player header, where the plate rows show.
+[[add]]
+script = "personal_plate_menu"
+folder = "icons"
+
+[[add]]
+script = "team_dock_formation_menu"
+folder = "icons"
+
+# The editor: the five rows of the plate and the list of a slot.
+[[add]]
+script = "personal_plate_menu"
+folder = "plate"
+
+# The row «Inherited Passives» of the player command window opens the editor.
+[[add]]
+script = "team_dock_formation_menu"
+folder = "dock"
+
+# A game mode without passives: no team bonus guide, no team bonus screen.
+[[add]]
+script = "soccer_formation_menu"
+folder = "formation"
+
+# The page «Pasivas de jugador» of «Bonificaciones de equipo».
+[[add]]
+script = "soccer_parameter_menu"
+folder = "team_bonus"

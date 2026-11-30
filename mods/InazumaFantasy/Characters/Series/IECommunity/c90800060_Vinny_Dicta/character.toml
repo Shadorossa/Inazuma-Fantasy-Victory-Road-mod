@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 2
+language = "en"
+
+# Vinny Dicta: forward of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the
+# game's character editor and sent as his avatar code. The code is decoded at build time (docs/formats/avatar-code.md);
+# he is a player drawn from that recipe, not an avatar: no avatar save slot is read or written. Stats and moves as the
+# supporter asked.
+[[add]]
+id = "vinny_dicta"
+base = "c01000290"  # template: Daniel Hatch (forward of Joseph King's team)
+order = 305
+gender = "male"
+name.ja = "Vinny Dicta"
+name.en = "Vinny Dicta"
+name.zh_hans = "Vinny Dicta"
+name.zh_hant = "Vinny Dicta"
+name.es = "Vinny Dicta"
+name.fr = "Vinny Dicta"
+name.de = "Vinny Dicta"
+name.it = "Vinny Dicta"
+name.pt = "Vinny Dicta"
+short.ja = "Vinny"
+short.en = "Vinny"
+short.zh_hans = "Vinny"
+short.zh_hant = "Vinny"
+short.es = "Vinny"
+short.fr = "Vinny"
+short.de = "Vinny"
+short.it = "Vinny"
+short.pt = "Vinny"
+upper = "VINNY DICTA"
+description.ja = "Inazuma Fantasyの\nコミュニティの選手。"
+description.en = "A player of the\nInazuma Fantasy community."
+description.es = "Un jugador de la comunidad\nde Inazuma Fantasy."
+description.fr = "Un joueur de la communauté\nd'Inazuma Fantasy."
+description.de = "Ein Spieler der\nInazuma-Fantasy-Community."
+description.it = "Un giocatore della comunità\ndi Inazuma Fantasy."
+description.pt = "Um jogador da comunidade\nde Inazuma Fantasy."
+description.zh_hans = "Inazuma Fantasy\n社区的球员。"
+description.zh_hant = "Inazuma Fantasy\n社群的球員。"
+
+[add.base_row]
+id = 0x838BC565  # crc32("c90800060")
+name = "c90800060"
+name_text = 0xEE89D7FD  # crc32("c90800060_name")
+short_name_text = 0xA5F7119F  # crc32("c90800060_short")
+upper_name_text = 0x44805EA1  # crc32("c90800060_upper")
+description_text = 0x126BA78E  # crc32("c90800060_description")
+model = 0xFD4AF3E4
+  # album only: not on any team, so the template's belong teams are cleared
+team_1 = 0
+team_2 = 0
+team_3 = 0x5AA01EAF  # crc32("evt_belong_team_community"): the bank's Community tab
+
+# His look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
+# code, a head model with the face texture baked from the code and the hair as extra meshes
+# (Characters/Series/IECommunity/c90800060_Vinny_Dicta/Model, Models/h90800060N, Characters/Series/IECommunity/c90800060_Vinny_Dicta/c90800060_Vinny_Dicta.looks.toml; scratch avatar baker, docs/guides/community-character.md).
+[add.new_model]
+id = 0xFD4AF3E4  # crc32("c90800060_model")
+from = "c01000290"
+avatar_code = "Dxuu 959! DXqE JAC4 $epD eqD? g8tY jVE$ YDwq tn#n B4yQ Fc9p WGi? +sp6 8jwn SNpD wi5x qcXs rp6f c"
+[add.new_model.cells]
+body = 0x00095CCB  # body_male (skeleton c000101): the retail twin of the code's body type edit_body_male, as the game's own editor-made characters (the edit_ rigs belong to the avatar editor's composite)
+head_mesh_path = "_face/20_EDIT/c90800060/c90800060.g4md"  # face51_nose01
+head_texture_path = "_face/20_EDIT/c90800060/c90800060.g4tx"
+skin_color = 0xBFA186FF  # the code's skin colour (5, 19, 48)
+exmesh_1 = 0x46670A52  # crc32("h908000601"): hairF010
+exmesh_2 = 0xDF6E5BE8  # crc32("h908000602"): hairB043
+exmesh_3 = 0  # two hair models
+facial_motion = 0  # the baked head has no face joints (as the game's editor-made characters' rows)
+
+[[add.cards]]
+id = 0xA6BE3128  # crc32("c90800060_card")
+from = 0xFB089144  # template: Daniel Hatch's card
+order = 305
+position = "fw"
+element = "fire"
+stats = { kick = 505, control = 503, technique = 409, pressure = 217, physical = 208, intelligence = 222, agility = 186 }
+moves = [
+    { move = "whs00430", level = 1 },                     # Dark Tornado
+    { move = "whs90007", level = 20 },                    # Dark Storm (Techniques/Hissatsu/dark_storm)
+    { move = "who00200", level = 38 },                    # Heaven's Time
+    { move = "whs00610", level = 60 },                    # Emperor Penguin No. 1
+  ]

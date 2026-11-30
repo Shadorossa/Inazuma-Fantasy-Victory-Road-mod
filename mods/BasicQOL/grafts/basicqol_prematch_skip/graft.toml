@@ -1,0 +1,94 @@
+# BasicQOL pre-match X skip: holding X in a pre-match event goes straight to the kick-off (Match/Prematch/Scripts/prematch_skip.lua
+# answers the cover, jump and hold commands; the shared state is prematch_state.lua, included in each file).
+name = "basicqol_prematch_skip"
+mod = "BasicQOL"
+order = 300
+module = "lua_bridge"
+requires = []
+conflicts = []
+wraps = ["OnSetupLayer", "OpenButtonGuideUI", "ResetSkippedState", "Step", "GoToFormationScreen",
+         "CloseChronicleModeSoccerVsMenu", "CloseSoccerBattleVsMenu", "OnLayerLoadCompleted",
+         "InitializeKickoffButton_Callback", "InitializeRestartButton_Callback", "DecideRestartButton", "OnInit"]
+description = "BasicQOL: hold X in a pre-match event to go straight to the kick-off"
+
+[[files]]
+stem = "event_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "xs_event.lua"
+  marker = "basicqol prematch skip"
+  include = { "@STATE@" = "prematch_state.lua" }
+
+[[files]]
+stem = "soccer_battle_setting_flow_vs_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "xs_vs.lua"
+  marker = "basicqol prematch skip"
+  include = { "@STATE@" = "prematch_state.lua" }
+
+[[files]]
+stem = "chronicle_mode_soccer_vs_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "xs_chronicle.lua"
+  marker = "basicqol prematch skip"
+  include = { "@STATE@" = "prematch_state.lua" }
+
+[[files]]
+stem = "soccer_battle_vs_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "xs_vs_small.lua"
+  marker = "basicqol prematch skip"
+  include = { "@STATE@" = "prematch_state.lua" }
+
+[[files]]
+stem = "soccer_battle_setting_flow_formation_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "xs_lineup.lua"
+  marker = "basicqol prematch skip"
+  include = { "@STATE@" = "prematch_state.lua" }
+
+[[files]]
+stem = "soccer_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "xs_match_hud.lua"
+  marker = "basicqol prematch skip"
+  include = { "@STATE@" = "prematch_state.lua" }
+
+# A 5 v 5 match opens the same HUD (soccer_menu_setting) as soccer_menu.
+[[files]]
+stem = "soccer_battle_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "xs_match_hud.lua"
+  marker = "basicqol prematch skip"
+  include = { "@STATE@" = "prematch_state.lua" }
+
+[[files]]
+stem = "soccer_restart_guide_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "xs_restart.lua"
+  marker = "basicqol prematch skip"
+  include = { "@STATE@" = "prematch_state.lua" }
+
+[[files]]
+stem = "soccer_half_time_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "xs_half_time.lua"
+  marker = "basicqol prematch skip"
+  include = { "@STATE@" = "prematch_state.lua" }

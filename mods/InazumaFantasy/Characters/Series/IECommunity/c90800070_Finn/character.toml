@@ -1,0 +1,90 @@
+type = "VRFW.Character"
+schema = 2
+language = "en"
+
+# Finn: goalkeeper of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the
+# game's character editor and sent as his avatar code. The code is decoded at build time (docs/formats/avatar-code.md);
+# he is a player drawn from that recipe, not an avatar: no avatar save slot is read or written. Stats and moves as the
+# supporter asked.
+[[add]]
+id = "finn"
+base = "c01000210"  # template: Joseph King (goalkeeper), like Meunandes and Gray
+order = 306
+gender = "male"
+name.ja = "Finn"
+name.en = "Finn"
+name.zh_hans = "Finn"
+name.zh_hant = "Finn"
+name.es = "Finn"
+name.fr = "Finn"
+name.de = "Finn"
+name.it = "Finn"
+name.pt = "Finn"
+short.ja = "Finn"
+short.en = "Finn"
+short.zh_hans = "Finn"
+short.zh_hant = "Finn"
+short.es = "Finn"
+short.fr = "Finn"
+short.de = "Finn"
+short.it = "Finn"
+short.pt = "Finn"
+upper = "FINN"
+description.ja = "Inazuma Fantasyの\nコミュニティの選手。"
+description.en = "A player of the\nInazuma Fantasy community."
+description.es = "Un jugador de la comunidad\nde Inazuma Fantasy."
+description.fr = "Un joueur de la communauté\nd'Inazuma Fantasy."
+description.de = "Ein Spieler der\nInazuma-Fantasy-Community."
+description.it = "Un giocatore della comunità\ndi Inazuma Fantasy."
+description.pt = "Um jogador da comunidade\nde Inazuma Fantasy."
+description.zh_hans = "Inazuma Fantasy\n社区的球员。"
+description.zh_hant = "Inazuma Fantasy\n社群的球員。"
+
+[add.base_row]
+id = 0x9A90F424  # crc32("c90800070")
+name = "c90800070"
+name_text = 0x48FEDC49  # crc32("c90800070_name")
+short_name_text = 0x695D1101  # crc32("c90800070_short")
+upper_name_text = 0x882A5E3F  # crc32("c90800070_upper")
+description_text = 0x8F6446F8  # crc32("c90800070_description")
+model = 0x31E0F37A
+  # album only: not on any team, so the template's belong teams are cleared
+team_1 = 0
+team_2 = 0
+team_3 = 0x5AA01EAF  # crc32("evt_belong_team_community"): the bank's Community tab
+
+# His look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
+# code, a head model with the face texture baked from the code and the hair as extra meshes
+# (Characters/Series/IECommunity/c90800070_Finn/Model, Models/h90800070N, Characters/Series/IECommunity/c90800070_Finn/c90800070_Finn.looks.toml; scratch avatar baker, docs/guides/community-character.md).
+[add.new_model]
+id = 0x31E0F37A  # crc32("c90800070_model")
+from = "c01000210"
+avatar_code = "Dxuv jw!= w>kG =Ss& vcpD cqD? BhjX VEu7 F7Mq tnwk B4yQ F-Wp WGg? +D+6 NjxD wqpD wqD9 rakD rpHr p"
+[add.new_model.cells]
+body = 0x00095CCB  # body_male (skeleton c000101): the retail twin of the code's body type edit_body_male, as the game's own editor-made characters (the edit_ rigs belong to the avatar editor's composite)
+head_mesh_path = "_face/20_EDIT/c90800070/c90800070.g4md"  # face51_nose01
+head_texture_path = "_face/20_EDIT/c90800070/c90800070.g4tx"
+skin_color = 0xFBDED3FF  # the code's skin colour (3, 10, 63)
+exmesh_1 = 0x47A56065  # crc32("h908000701"): hairF001
+exmesh_2 = 0xDEAC31DF  # crc32("h908000702"): hairB038
+exmesh_3 = 0  # two hair models
+facial_motion = 0  # the baked head has no face joints (as the game's editor-made characters' rows)
+
+[[add.cards]]
+id = 0x00C93A9C  # crc32("c90800070_card")
+from = 0x33D11B4C  # template: Joseph King's card
+order = 306
+position = "gk"
+element = "wind"
+stats = { kick = 192, control = 208, technique = 196, pressure = 217, physical = 235, intelligence = 207, agility = 243, luck = 211 }
+moves = [
+    { move = "whk00860", level = 1 },                     # All-Star
+    { move = "whk93001", level = 20 },                    # Icicle Punch (Techniques/Hissatsu/icicle_punch)
+    { move = "whk00510", level = 38 },                    # Hammer of Fury
+    { move = "whk00710", level = 60 },                    # Celestial Zone
+    { move = "whk00240", level = 80 },                    # Mugen the Hand
+    { move = "whk01010", level = 100 },                   # White Hole
+    { move = 0x00000000, level = 0 },                     # (empty, slot 7)
+    { move = 0x00000000, level = 0 },                     # (empty, slot 8)
+    { move = "wkk00250", level = 20 },                    # slot 9, the aura slot: Fighting Spirit: Atlas / Defender of Earth Atlas
+  ]

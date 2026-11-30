@@ -1,0 +1,14 @@
+type = "VRFW.Framework.Migration"
+schema = 1
+number = 6
+id = "BasicQOL.ares_kit_ids"
+description = "The Ares kits without sponsor prints keep their numbers under BasicQOL's names"
+phase = "data"
+
+# The old part AresNoSponsors registered its kits as AresNoSponsors.kit_<kit>; a team that wears one keeps it.
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_id_keep_number"
+space = "all"
+from = "AresNoSponsors.kit_*"
+to = "BasicQOL.ares_kit_*"
+if_target = "keep_target"

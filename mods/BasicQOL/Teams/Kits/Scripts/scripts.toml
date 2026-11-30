@@ -1,0 +1,37 @@
+type = "VRFW.Script"
+# BasicQOL's scripts of the kit and emblem pickers (docs/mods/basicqol.md).
+schema = 1
+
+[settings]
+allow = []
+# The budget and memory of every script below that names none.
+budget = 2000000
+memory_kb = 32768
+
+# Kit picker data: builds the away twins from the uniform tables (about 1,900 rows) at load.
+[[add]]
+file = "kit_picker.lua"
+budget = 2000000
+memory_kb = 32768
+allow = []
+
+# Emblem picker data: the team and series names of an emblem and the emblems of a series, read on the first use.
+[[add]]
+file = "emblem_picker.lua"
+budget = 2000000
+memory_kb = 32768
+allow = []
+
+# Inventory order: reads the belong and item tables at load; a sort re-orders up to 0x898 rows.
+[[add]]
+file = "inventory_order.lua"
+budget = 2000000
+memory_kb = 16384
+allow = []
+
+# Goalkeeper second kit: reads uniform and uniform_model_info (about 1900 rows) once.
+[[add]]
+file = "second_keeper_kit.lua"
+budget = 2000000
+memory_kb = 32768
+allow = []

@@ -1,0 +1,16 @@
+type = "VRFW.Rule.Behaviour"
+schema = 1
+
+# Focus battles: the auto-run to either side is never taken (owner decision 4); its AUTO plates are hidden by the graft
+# basicqol_focus_auto_plates. Transformations stay allowed: only these two inputs are refused.
+[[add]]
+id = "focus_no_auto_run_left"
+on = "input:hold:CMD_FOCUS_AUTO_RUN_LEFT"
+[add.do]
+block = true
+
+[[add]]
+id = "focus_no_auto_run_right"
+on = "input:hold:CMD_FOCUS_AUTO_RUN_RIGHT"
+[add.do]
+block = true

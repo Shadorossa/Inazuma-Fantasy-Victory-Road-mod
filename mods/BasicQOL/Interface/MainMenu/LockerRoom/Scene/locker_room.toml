@@ -1,0 +1,360 @@
+type = "VRFW.Menu.Scene"
+if_option = "menu_scene"
+if_option_value = 2
+# The locker room under the main menu: the retail football club room w40i002 seen in one wide fixed shot, in the style of
+# the Strikers main menu. The active team rests in it; each mode tile is a thing or a group of people of the room, chosen
+# with the direction keys (docs/mods/basicqol.md, Locker room main menu; docs/framework/menu-scene.md).
+# The room's Raimon colours and hanging shirts are painted in the active team's kit (locker_room_paint.toml).
+# Places are metres of the map: every seat surface is at y 0.45 and the seated clips are drawn from the floor (y 0).
+schema = 1
+
+[[add]]
+id = "locker_room"
+menu = "title_menu_2"
+map = "w40i002"
+field_mode = "locker_room"
+# the walker arrives under the camera, outside the shot
+entry_x = 3.5
+entry_y = 0.0
+entry_z = 5.0
+entry_rot = 180.0
+hide_layers = ["title02_00_title_bg_2", "info01_03_banner_list_item", "title00_07_item_button_upper",
+    "title02_03_item_name_2", "title02_09_flavor_balloon_upper", "title02_10_my_team_banner", "title02_11_avatar_banner",
+    "title02_07_victory_counter", "title02_12_victory_counter_detail"]
+# the field HUD and its pop-ups: gauges, button guide, minimap, the day / time telop
+close_menus = ["rpg_info_window", "talk_icon", "notification_log", "activity_telop_menu"]
+title_play_mode = 6  # what the game's own title start writes
+settle_frames = 1
+timeout_seconds = 10
+npc_spawn_radius = 10000.0
+people_as = "actors"
+actor_type = 2
+people = "active_team"
+people_kit = "team"
+actor_face = "default"
+actor_hold_face = true
+people_seconds = 8
+people_min_seconds = 0.0
+people_quiet_seconds = 0.0
+camera = "RpgCamera"
+default_shot = "wide"
+home_shot = "wide"
+shot_seconds = 0.5
+shot_ease = "smoother"
+drift_metres = 0.03  # a slow idle sway of the eye
+drift_seconds = 20
+shots_select_modes = true
+mode_label = false
+# the room's atlas painted in the active team's kit; the map was drawn for Raimon's first kit
+paint_atlas = "data/dx11/map/w/w40i002/w40i002.g4tx"
+paint_reference_kit = "IE1_raimon"
+
+# The one shot: the whole room from its front right corner, 16:9 wide.
+[[VRFW.Menu.SceneShot]]
+scene = "locker_room"
+id = "wide"
+order = 1
+eye_x = 3.3
+eye_y = 3.4
+eye_z = 5.2
+target_x = -1.6
+target_y = 0.0
+target_z = -3.2
+fov = 68
+hotspot_keys = "direction"  # every direction and the stick, diagonals too
+
+# Hotspots: one per mode tile; the text is the tile's own name.
+
+[[VRFW.Menu.SceneHotspot]]  # the door out to the pitch, back left
+scene = "locker_room"
+shot = "wide"
+id = "exit_door"
+order = 1
+start = true
+x = -2.8
+y = 1.2
+z = -7.4
+width = 1.0
+height = 2.0
+rot = 0.0
+actions = ["tile"]
+tile = "296576821"  # Modo Historia
+
+[[VRFW.Menu.SceneHotspot]]  # the video wall at the back
+scene = "locker_room"
+shot = "wide"
+id = "video_wall"
+order = 2
+x = 0.75
+y = 1.9
+z = -7.35
+width = 1.6
+height = 1.2
+rot = 0.0
+actions = ["tile"]
+tile = "130186018"  # Crónica
+
+[[VRFW.Menu.SceneHotspot]]  # the tactics board, back right
+scene = "locker_room"
+shot = "wide"
+id = "tactics_board"
+order = 3
+x = 3.1
+y = 1.55
+z = -5.7
+width = 1.0
+height = 0.8
+rot = 0.0
+actions = ["tile"]
+tile = "3009621826"  # Estadio BB
+
+[[VRFW.Menu.SceneHotspot]]  # the players talking in the middle: the label floats over their heads
+scene = "locker_room"
+shot = "wide"
+id = "chat_group"
+order = 4
+x = -1.5
+y = 2.2
+z = -1.8
+width = 0.6
+height = 0.3
+rot = 30.0
+actions = ["tile"]
+tile = "2071851632"  # Kizuna
+
+[[VRFW.Menu.SceneHotspot]]  # the round table in the front
+scene = "locker_room"
+shot = "wide"
+id = "round_table"
+order = 5
+x = -0.3
+y = 0.85
+z = 0.45
+width = 0.8
+height = 0.3
+rot = 30.0
+actions = ["tile"]
+tile = "2477753773"  # Competición
+
+[[VRFW.Menu.SceneHotspot]]  # the kit lockers of the right wall
+scene = "locker_room"
+shot = "wide"
+id = "kit_lockers"
+order = 6
+x = 4.35
+y = 1.45
+z = 2.4
+width = 1.2
+height = 1.2
+rot = -90.0  # faces the room (-x)
+actions = ["tile"]
+tile = "1806468555"  # Mercado
+
+# Straight into the story as «Continuar», straight to the Chronicle map (Back from it returns to the main menu).
+
+[[VRFW.Menu.SceneAction]]
+scene = "locker_room"
+tile = "296576821"
+action = "continue_story"
+
+[[VRFW.Menu.SceneAction]]
+scene = "locker_room"
+tile = "130186018"
+action = "chronicle_map"
+return = "title"
+
+# Spots: slot 1 = the save's avatar, then the players by team position, 3 managers and the coach.
+
+[[VRFW.Menu.SceneSpot]]  # the avatar, in front of the room
+scene = "locker_room"
+slot = 1
+who = "avatar"
+pose = "stand"
+x = 1.7
+z = 1.3
+rot = 30.0
+clips = ["NPC腕組み立ち1L", "NPC立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]  # the left ledge, sitting
+scene = "locker_room"
+slot = 2
+pose = "sit"
+x = -4.05
+z = -1.1
+rot = 90.0
+clips = ["NPCスマホいじり座り1L", "NPC座り1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "locker_room"
+slot = 3
+pose = "sit"
+x = -4.05
+z = -0.2
+rot = 90.0
+clips = ["NPCおしゃべり座り右1L", "NPC座り1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "locker_room"
+slot = 4
+pose = "sit"
+x = -4.05
+z = 0.7
+rot = 90.0
+clips = ["NPCおしゃべり座り左1L", "NPC座り1L"]
+
+[[VRFW.Menu.SceneSpot]]  # at the left lockers, thinking
+scene = "locker_room"
+slot = 5
+pose = "stand"
+x = -3.55
+z = 2.7
+rot = -90.0
+clips = ["NPC考え立ち1L", "NPC立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]  # the back benches
+scene = "locker_room"
+slot = 6
+pose = "sit"
+x = -1.9
+z = -3.8
+rot = 0.0
+clips = ["NPC座り1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "locker_room"
+slot = 7
+pose = "sit"
+x = 1.0
+z = -2.8
+rot = 0.0
+clips = ["NPC座り1会話1L", "NPC座り1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "locker_room"
+slot = 8
+pose = "sit"
+x = 1.8
+z = -2.8
+rot = 0.0
+clips = ["NPC座り1L"]
+
+[[VRFW.Menu.SceneSpot]]  # warming up in the middle
+scene = "locker_room"
+slot = 9
+pose = "stand"
+x = 0.9
+z = -0.9
+rot = 200.0
+clips = ["NPC飛び跳ね1L", "NPC立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "locker_room"
+slot = 10
+pose = "stand"
+x = 1.9
+z = -1.0
+rot = 220.0
+clips = ["NPC深呼吸1L", "NPC立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]  # the talking pair (the Kizuna hotspot)
+scene = "locker_room"
+slot = 11
+pose = "stand"
+x = -1.9
+z = -1.5
+rot = 110.0
+clips = ["NPC談笑動き大きめ1L", "NPC立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "locker_room"
+slot = 12
+pose = "stand"
+x = -1.1
+z = -2.1
+rot = 330.0
+clips = ["NPC談笑相槌1L", "NPC立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]  # the right bench, resting
+scene = "locker_room"
+slot = 13
+pose = "sit"
+x = 3.0
+z = 0.7
+rot = -90.0
+clips = ["NPC疲れ座り1L", "NPC座り1L"]
+
+[[VRFW.Menu.SceneSpot]]  # the left ledge, front
+scene = "locker_room"
+slot = 14
+pose = "sit"
+x = -4.05
+z = 1.6
+rot = 90.0
+clips = ["NPC座り1L"]
+
+[[VRFW.Menu.SceneSpot]]  # the front back bench, left
+scene = "locker_room"
+slot = 15
+pose = "sit"
+x = -1.7
+z = -2.8
+rot = 0.0
+clips = ["NPCスマホいじり座り1L", "NPC座り1L"]
+
+[[VRFW.Menu.SceneSpot]]  # the left ledge, back
+scene = "locker_room"
+slot = 16
+pose = "sit"
+x = -4.05
+z = -2.0
+rot = 90.0
+clips = ["NPC疲れ座り1L", "NPC座り1L"]
+
+[[VRFW.Menu.SceneSpot]]  # at the right lockers, past the Mercado hotspot
+scene = "locker_room"
+slot = 17
+pose = "stand"
+x = 3.75
+z = 1.1
+rot = 90.0
+clips = ["NPC考え立ち1L", "NPC立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]  # a manager with the tablet by the tactics board
+scene = "locker_room"
+slot = 18
+who = "manager"
+pose = "stand"
+x = 2.2
+z = -5.0
+rot = -20.0
+clips = ["NPCタブレットいじり立ち1L", "NPC立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]  # two managers by the left aisle
+scene = "locker_room"
+slot = 19
+who = "manager"
+pose = "stand"
+x = -3.3
+z = -3.0
+rot = 60.0
+clips = ["NPC談笑相槌1L", "NPC立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "locker_room"
+slot = 20
+who = "manager"
+pose = "stand"
+x = -2.7
+z = -3.9
+rot = 30.0
+clips = ["NPC後ろ手組立ち1L", "NPC立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]  # the coach, arms crossed at the back left
+scene = "locker_room"
+slot = 21
+who = "coach"
+pose = "stand"
+x = -3.0
+z = -5.0
+rot = 20.0
+clips = ["NPC腕組み立ち1L", "NPC立ち1L"]

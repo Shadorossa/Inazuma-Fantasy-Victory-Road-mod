@@ -1,0 +1,31 @@
+type = "VRFW.Kit"
+schema = 1
+
+# the uniform as a kit (uniform_config), the look the outfit names; boots, gloves and flags from Raimon's kit (IE1)
+[[add]]
+id = "arion_sherwind"
+game_id = "inazumafantasy_uni_arion_sherwind"
+from = 0x252CE113
+[[add.model]]
+type = 0
+fielder = "u90400080"
+keeper = "u90400080"
+[[add.model]]
+type = 1
+fielder = "u90400080"
+keeper = "u90400080"
+
+# the uniform (shirt, trousers and boots in one mesh), fitted to Arion's body (body variant 0, as c000101)
+[[add.clothes]]
+id = "u90400080"
+from = "u11808100"
+rows = [
+  ["_uniform/u90400080/u90400080.g4md", "_uniform/u90400080/u90400080.g4tx", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 1, 0],
+]
+
+[[add.mesh]]
+files = "arion_sherwind"
+id = "u90400080"
+format = "native"
+game_path = "chr/_uniform/u90400080"
+kind = "kit"

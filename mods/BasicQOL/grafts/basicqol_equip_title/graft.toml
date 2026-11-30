@@ -1,0 +1,21 @@
+# BasicQOL: «Equipamiento» (equip_menu_select) gets the game's title row above the player card outside the story: the
+# laurel plate (silver, gold for rank 2 titles) with the title the player wears, «Elegir título» when none; Accept opens
+# the game's title list (ability_list_menu on the blue background, the skill board's title picker), the engine writes
+# the pick on the card. Order 320: after vrfw_outfit (100) and vrfw_item_xform (300), so its OnDecideFocus is outermost.
+# Menu data: mods/BasicQOL/Interface/EquipTitle/equip_title_menu.toml (title row place above the card, row instances).
+name = "basicqol_equip_title"
+mod = "BasicQOL"
+order = 320
+module = "lua_bridge"
+requires = []
+conflicts = []
+wraps = ["CreateEquipTypeTable", "UpdateEquipListItem", "OnDecideFocus", "Step", "OnSetupLayer", "OnOpenLayer", "OnInit"]
+description = "BasicQOL: title row in «Equipamiento» and the game's title list"
+
+[[files]]
+stem = "equip_menu_select"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "basicqol_equip_title.lua"
+  marker = "basicqol_equip_title"

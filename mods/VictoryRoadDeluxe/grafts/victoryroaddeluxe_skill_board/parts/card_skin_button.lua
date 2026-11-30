@@ -135,12 +135,12 @@ local function card_skin_button_part()
     end
   end
 
-  -- The medal row (the medal's key glyph, the medal, this button) centred where the medal stood alone.
+  -- The medal row (the room left of the medal, the medal, this button) centred where the medal stood alone.
   function Board.medal_shift()
     if not state.on then
       return 0
     end
-    return -(width() - (H.medal.gap + 2 * H.glyph_half)) / 2
+    return -(width() - S.medal.left_room) / 2
   end
 
   local function own_layer(layer)

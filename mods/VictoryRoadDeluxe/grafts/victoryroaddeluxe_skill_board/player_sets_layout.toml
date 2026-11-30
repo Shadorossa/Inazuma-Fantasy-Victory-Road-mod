@@ -12,7 +12,6 @@ build_plate = { crc = "victoryroaddeluxe_player_sets_build_plate" }
 button = { crc = "victoryroaddeluxe_player_sets_button" }
 medal = { crc = "victoryroaddeluxe_role_medal" }
 key_hint = { crc = "victoryroaddeluxe_skill_board_key_hint" }
-medal_key = { crc = "victoryroaddeluxe_skill_board_medal_key" }
 skin_key = { crc = "victoryroaddeluxe_skill_board_skin_key" }
 skin_label = { crc = "victoryroaddeluxe_skill_board_skin_label" }
 skin_card = { crc = "victoryroaddeluxe_skill_board_skin_card" }
@@ -129,7 +128,6 @@ preview_next = { crc = "CMD_FUNCR2" }
 mouse_left = { crc = "CMD_VRFW_MOUSE_LEFT" }     # the left button alone (CMD_ENTER_CLICK also fires on Enter / A)
 wheel_up = { crc = "CMD_VRFW_WHEEL_UP" }       # the mouse wheel (VRFW Interface/Menus/Inputs/pointer.toml)
 wheel_down = { crc = "CMD_VRFW_WHEEL_DOWN" }
-open_role = { crc = "VictoryRoadDeluxe.board_role_picker" }     # CMD_FUNCL2 on the board: the role picker (Interface/Menus/SkillBoard/player_sets.toml)
 open_footer = { crc = "VictoryRoadDeluxe.board_footer_button" }   # CMD_FUNCR2 on the board: the footer button's action
 glyph_enter = 2750714971
 glyph_func1 = 203473330
@@ -185,8 +183,6 @@ glyph_centre = [-209, 0]        # _text_btn01: 52 px square at x -235, y 26 from
 glyph_half = 26
 hidden_meshes = [{ crc = "_win_guide_base01" }]
 hidden_texts = [{ crc = "_text_guide01" }]
-# The L2 glyph left of the role medal's plate (layer medal_key, hung on the card with the medal: the card's pixels).
-medal = { glyph = "<CMD_FUNCL2>", gap = 8 }
 # The R2 glyph on the footer button's own key slot (the retail button's _text_btn01), clear of the guide line.
 footer = { glyph = "<CMD_FUNCR2>", key_node = { crc = "_text_btn01" } }
 # The focused move row's hints (parts/key_hints.lua), in the board's layer pixels as every key hint (the 1920 x 1080
@@ -254,12 +250,11 @@ hidden_locators = [{ crc = "_pos_buff01" }, { crc = "_pos_type01" }, { crc = "_p
 shown_locator = { crc = "_pos_orb_base01" }
 hidden_text = { crc = "_text_wlv01" }
 cursor = { crc = "cursor" }
+# The room left of the plate the medal row keeps: where the role picker's L2 glyph stood until 2026-11-30 (its 8 px gap
+# and 52 px glyph), so the row keeps its place now that the medal only shows the role.
+left_room = 60
 
-# The role items: the coach and manager badges (abl_000002, abl_000003), roles 1 and 2.
+# The role items: the coach and manager badges (abl_000002, abl_000003), roles 1 and 2 (the medal's art).
 [roles]
 items = [{ crc = "abl_000002" }, { crc = "abl_000003" }]
-# The role names, descriptions and effects (Framework/Texts/SkillBoard/player_sets.toml), roles 0, 1, 2.
-names = [{ crc = "VictoryRoadDeluxe.RoleNone" }, { crc = "VictoryRoadDeluxe.RoleCoach" }, { crc = "VictoryRoadDeluxe.RoleManager" }]
-descriptions = [{ crc = "VictoryRoadDeluxe.RoleNoneDescription" }, { crc = "VictoryRoadDeluxe.RoleCoachDescription" }, { crc = "VictoryRoadDeluxe.RoleManagerDescription" }]
-effects = [{ crc = "VictoryRoadDeluxe.RoleNoneEffect" }, { crc = "VictoryRoadDeluxe.RoleCoachEffect" }, { crc = "VictoryRoadDeluxe.RoleManagerEffect" }]
 last = 2

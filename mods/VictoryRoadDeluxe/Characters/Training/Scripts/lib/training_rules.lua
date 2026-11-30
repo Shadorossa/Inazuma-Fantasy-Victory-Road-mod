@@ -126,6 +126,14 @@ function M.context(rules, pos, base, bonus, total)
   return c
 end
 
+--- The position codes the config has pairs for, in code order (the positions the training can use).
+function M.positions(rules)
+  local out = {}
+  for code in pairs(rules.pairs) do out[#out + 1] = code end
+  table.sort(out)
+  return out
+end
+
 --- Context `c` moved to the pairs of position code `pos`.
 function M.at_position(c, rules, pos)
   c.pos, c.pairs = pos, rules.pairs[pos] or {}

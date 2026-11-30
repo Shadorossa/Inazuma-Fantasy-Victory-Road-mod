@@ -3,7 +3,7 @@ type = "VRFW.Image"
 # training drew it: the translucent navy backing behind the column of values and gauges (one rounded panel the mode
 # stretches over the eight stat rows, so it carries a nine-slice), and a dark copy of each retail stat icon
 # icon_parameter01-07 (the white glyph filled with the rows' navy, made from the player's own game files) that the stat
-# rows show on their white plates, the stat card's purple header, its bar colours and the line between its use columns (owner design 2026-11-28). The
+# rows show on their white plates, the stat card's purple header, its bar segments and outline, and its use cells (owner design 2026-11-30). The
 # board menu loads the atlas with its resources (Techniques/SkillBoard/Menus/training_mode.toml).
 schema = 1
 
@@ -131,8 +131,9 @@ x = 760
 y = 0
 recipe = "training_icon_parameter07"
 
-# The stat card's bar (owner design 2026-11-28, training_mode_layout.toml [head]): its base part blue, its trained part
-# green (its talent part is the player page's talent sprite, Characters/PlayerPage/Images/image.toml). A colour is a 40 x 40 opaque block; the part's sprite is the 32 x 32 inside it (no bilinear bleed).
+# The stat card's bar (owner design 2026-11-30, training_mode_layout.toml [head]): its base segment blue, its trained
+# segment amber, its talent segment green. A colour is a 40 x 40 opaque block; the segment's sprite is the 32 x 32
+# inside it (no bilinear bleed).
 [[VRFW.ImageRecipe]]
 id = "training_bar_base"
 canvas = [40, 40]
@@ -158,7 +159,7 @@ size = [32, 32]
 [[VRFW.ImageRecipe]]
 id = "training_bar_trained"
 canvas = [40, 40]
-ops = [{ op = "opaque" }, { op = "fill", rgb = [76, 217, 100] }]
+ops = [{ op = "opaque" }, { op = "fill", rgb = [232, 150, 32] }]
 
 [[VRFW.ImageSprite]]
 atlas = "#/menu/102_team/victoryroaddeluxe_training/victoryroaddeluxe_training.g4tx"
@@ -198,25 +199,111 @@ recipe = "training_header"
 nine_slice = [16, 16, 16, 16]
 design_size = [64, 64]
 
-# The thin line between the use columns ([uses]): a 40 x 40 block, the sprite the 32 x 32 inside it.
 [[VRFW.ImageRecipe]]
-id = "training_use_line"
+id = "training_bar_talent"
 canvas = [40, 40]
-ops = [{ op = "opaque" }, { op = "fill", rgb = [70, 82, 120] }]
+ops = [{ op = "opaque" }, { op = "fill", rgb = [60, 190, 96] }]
 
 [[VRFW.ImageSprite]]
 atlas = "#/menu/102_team/victoryroaddeluxe_training/victoryroaddeluxe_training.g4tx"
-id = "victoryroaddeluxe_training_use_line_block"
+id = "victoryroaddeluxe_training_bar_talent_block"
+texture = "victoryroaddeluxe_training"
+x = 748
+y = 260
+size = [40, 40]
+recipe = "training_bar_talent"
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/102_team/victoryroaddeluxe_training/victoryroaddeluxe_training.g4tx"
+id = "victoryroaddeluxe_training_bar_talent"
+texture = "victoryroaddeluxe_training"
+x = 752
+y = 264
+size = [32, 32]
+
+# The bar's Libertad segment: empty, a light thin frame (a nine-slice, so the frame keeps its width at any size; a
+# stretched nine-slice would stretch dashes, so the hollow segment is outlined, not dashed).
+[[VRFW.ImageRecipe]]
+id = "training_bar_free"
+canvas = [64, 64]
+ops = [
+    { op = "opaque" },
+    { op = "fill", rgb = [200, 205, 216] },
+    { op = "round_corners", radius = 6 },
+    { op = "outline", width = 2, rgb = [200, 205, 216], hollow = true },
+]
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/102_team/victoryroaddeluxe_training/victoryroaddeluxe_training.g4tx"
+id = "victoryroaddeluxe_training_bar_free"
+texture = "victoryroaddeluxe_training"
+x = 0
+y = 324
+recipe = "training_bar_free"
+nine_slice = [10, 10, 10, 10]
+design_size = [64, 64]
+
+# The bar's gold outline once the Libertad is spent (the stat card's «✓ Máximo»).
+[[VRFW.ImageRecipe]]
+id = "training_bar_full"
+canvas = [64, 64]
+ops = [
+    { op = "opaque" },
+    { op = "fill", rgb = [242, 201, 76] },
+    { op = "round_corners", radius = 8 },
+    { op = "outline", width = 3, rgb = [242, 201, 76], hollow = true },
+]
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/102_team/victoryroaddeluxe_training/victoryroaddeluxe_training.g4tx"
+id = "victoryroaddeluxe_training_bar_full"
 texture = "victoryroaddeluxe_training"
 x = 68
-y = 256
-size = [40, 40]
-recipe = "training_use_line"
+y = 324
+recipe = "training_bar_full"
+nine_slice = [12, 12, 12, 12]
+design_size = [64, 64]
+
+# A used cell of the uses' grid ([uses]): a dark translucent plate with a thin frame.
+[[VRFW.ImageRecipe]]
+id = "training_use_cell"
+canvas = [64, 64]
+ops = [
+    { op = "opaque" },
+    { op = "fill", rgb = [38, 44, 64] },
+    { op = "round_corners", radius = 6 },
+    { op = "outline", width = 1, rgb = [92, 102, 130] },
+    { op = "alpha_scale", mul = 220, div = 255 },
+]
 
 [[VRFW.ImageSprite]]
 atlas = "#/menu/102_team/victoryroaddeluxe_training/victoryroaddeluxe_training.g4tx"
-id = "victoryroaddeluxe_training_use_line"
+id = "victoryroaddeluxe_training_use_cell"
 texture = "victoryroaddeluxe_training"
-x = 72
-y = 260
-size = [32, 32]
+x = 136
+y = 324
+recipe = "training_use_cell"
+nine_slice = [10, 10, 10, 10]
+design_size = [64, 64]
+
+# An unused cell of the grid: the empty slot, a dim thin frame (outlined, as the bar's Libertad segment).
+[[VRFW.ImageRecipe]]
+id = "training_use_slot"
+canvas = [64, 64]
+ops = [
+    { op = "opaque" },
+    { op = "fill", rgb = [92, 102, 130] },
+    { op = "round_corners", radius = 6 },
+    { op = "outline", width = 1, rgb = [92, 102, 130], hollow = true },
+    { op = "alpha_scale", mul = 160, div = 255 },
+]
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/102_team/victoryroaddeluxe_training/victoryroaddeluxe_training.g4tx"
+id = "victoryroaddeluxe_training_use_slot"
+texture = "victoryroaddeluxe_training"
+x = 204
+y = 324
+recipe = "training_use_slot"
+nine_slice = [10, 10, 10, 10]
+design_size = [64, 64]

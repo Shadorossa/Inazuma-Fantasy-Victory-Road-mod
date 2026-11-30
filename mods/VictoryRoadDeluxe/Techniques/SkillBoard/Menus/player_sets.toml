@@ -12,15 +12,14 @@ type = "VRFW.Menu"
 #       plate, so the board rows' badge slots never hang on them; their own slots: move_badge_slots.toml), placed by the
 #       script over the detail window
 #   victoryroaddeluxe_player_sets_button   the «Player sets» button on the board base's _pos_btn_atc05 (the footer button's look)
-#   victoryroaddeluxe_role_medal   the coach / manager slot of the ability board (team13_05c), hung above the player card,
-#       with a touch box and the screen's cursor on _pos_atc_cur01
+#   victoryroaddeluxe_role_medal   the coach / manager slot of the ability board (team13_05c), hung above the player card:
+#       it only shows the role the team slot gives (no focus, no picker; owner 2026-11-30)
 #   victoryroaddeluxe_skill_board_key_hint   the focused move row's three hints (the game's page change guide, its plate
 #       and words hidden); the R2 glyph sits on the footer button's own key slot
-#   victoryroaddeluxe_skill_board_medal_key   the L2 glyph left of the role medal (the same guide object)
 #   victoryroaddeluxe_skill_board_skin_key   the card skin button's key glyph (the same guide object)
 #   victoryroaddeluxe_skill_board_skin_label   the card skin button's label (the same guide object)
 #   victoryroaddeluxe_skill_board_skin_card   the card skin button's small card in the look the player wears
-# The medal row (the L2 glyph, the medal, the card skin button's glyph, label and card) hangs on the large player card's
+# The medal row (the medal, the card skin button's glyph, label and card) hangs on the large player card's
 # free attach point _pos_atc_free01 (its origin; no retail attach row uses it), so the engine carries it through the card's
 # open and L1 / R1 animations, as retail hangs a card's pieces on it ([[VRFW.MenuPatch]] attach below: the card's object in
 # this menu, whichever card layout gives it, gets a copy of its own with one attach row per piece).
@@ -296,11 +295,7 @@ add_layer = { name = "victoryroaddeluxe_skill_board_key_hint", object = "victory
 
 [[VRFW.MenuPatch]]
 menu = "victoryroaddeluxe_skill_board_menu"
-add_layer = { name = "victoryroaddeluxe_skill_board_medal_key", object = "victoryroaddeluxe_skill_board_key_hint", count = 1, after = "victoryroaddeluxe_skill_board_key_hint", groups = [{ group = "victoryroaddeluxe_skill_board_menu", flags = [0, 1, 1, 0, 1, 0], after = "victoryroaddeluxe_skill_board_key_hint" }] }
-
-[[VRFW.MenuPatch]]
-menu = "victoryroaddeluxe_skill_board_menu"
-add_layer = { name = "victoryroaddeluxe_skill_board_skin_key", object = "victoryroaddeluxe_skill_board_key_hint", count = 1, after = "victoryroaddeluxe_skill_board_medal_key", groups = [{ group = "victoryroaddeluxe_skill_board_menu", flags = [0, 1, 1, 0, 1, 0], after = "victoryroaddeluxe_skill_board_medal_key" }] }
+add_layer = { name = "victoryroaddeluxe_skill_board_skin_key", object = "victoryroaddeluxe_skill_board_key_hint", count = 1, after = "victoryroaddeluxe_skill_board_key_hint", groups = [{ group = "victoryroaddeluxe_skill_board_menu", flags = [0, 1, 1, 0, 1, 0], after = "victoryroaddeluxe_skill_board_key_hint" }] }
 
 [[VRFW.MenuPatch]]
 menu = "victoryroaddeluxe_skill_board_menu"
@@ -313,7 +308,6 @@ menu = "victoryroaddeluxe_skill_board_menu"
 layer = "team00_01_chara_card"
 attach = [
     { layer = "victoryroaddeluxe_role_medal", joint = "_pos_atc_free01" },
-    { layer = "victoryroaddeluxe_skill_board_medal_key", joint = "_pos_atc_free01" },
     { layer = "victoryroaddeluxe_skill_board_skin_key", joint = "_pos_atc_free01" },
     { layer = "victoryroaddeluxe_skill_board_skin_label", joint = "_pos_atc_free01" },
     { layer = "victoryroaddeluxe_skill_board_skin_card", joint = "_pos_atc_free01" },
@@ -385,14 +379,12 @@ resources = [
 ]
 
 
-# L2 opens the role picker (its glyph stands beside the role medal) and R2 runs the footer button («Train») from the board's rows, its footer button, the «Player
-# sets» button and the medal (the keyboard keys are the game's own for CMD_FUNCL2 / CMD_FUNCR2); the button and the medal take Enter, Back, L1 / R1 and the cursor keys of the focus graph (menu.toml).
+# R2 runs the footer button («Train») from the board's rows, its footer button and the «Player sets» button (the keyboard
+# key is the game's own for CMD_FUNCR2); the button takes Enter, Back, L1 / R1 and the cursor keys of the focus graph (menu.toml).
 [[VRFW.MenuPatch]]
 menu = "victoryroaddeluxe_skill_board_menu"
 add_commands = [
-    { layer = "soccer11_08_equip_list_item", input = "CMD_FUNCL2", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.board_role_picker" },
     { layer = "soccer11_08_equip_list_item", input = "CMD_FUNCR2", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.board_footer_button" },
-    { layer = "cmn03_07_cmn_button_equip", input = "CMD_FUNCL2", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.board_role_picker" },
     { layer = "cmn03_07_cmn_button_equip", input = "CMD_FUNCR2", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.board_footer_button" },
     { layer = "victoryroaddeluxe_player_sets_button", input = "CMD_ENTER", command = "CMD_ENTER" },
     { layer = "victoryroaddeluxe_player_sets_button", input = "CMD_BACK", command = "CMD_BACK" },
@@ -401,17 +393,7 @@ add_commands = [
     { layer = "victoryroaddeluxe_player_sets_button", input = "CMD_UP", command = "CMD_FCS_MTX_UP" },
     { layer = "victoryroaddeluxe_player_sets_button", input = "CMD_FUNCL1", command = "CMD_FUNCTION", arg = 0x7342DAD0 },
     { layer = "victoryroaddeluxe_player_sets_button", input = "CMD_FUNCR1", command = "CMD_FUNCTION", arg = 0x2AFF2704 },
-    { layer = "victoryroaddeluxe_player_sets_button", input = "CMD_FUNCL2", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.board_role_picker" },
     { layer = "victoryroaddeluxe_player_sets_button", input = "CMD_FUNCR2", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.board_footer_button" },
-    { layer = "victoryroaddeluxe_role_medal", input = "CMD_ENTER", command = "CMD_ENTER" },
-    { layer = "victoryroaddeluxe_role_medal", input = "CMD_BACK", command = "CMD_BACK" },
-    { layer = "victoryroaddeluxe_role_medal", input = "CMD_MOUSE_RIGHT_CLICK", command = "CMD_BACK" },
-    { layer = "victoryroaddeluxe_role_medal", input = "CMD_DOWN", command = "CMD_FCS_NEXT" },
-    { layer = "victoryroaddeluxe_role_medal", input = "CMD_UP", command = "CMD_FCS_BACK" },
-    { layer = "victoryroaddeluxe_role_medal", input = "CMD_FUNCL1", command = "CMD_FUNCTION", arg = 0x7342DAD0 },
-    { layer = "victoryroaddeluxe_role_medal", input = "CMD_FUNCR1", command = "CMD_FUNCTION", arg = 0x2AFF2704 },
-    { layer = "victoryroaddeluxe_role_medal", input = "CMD_FUNCL2", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.board_role_picker" },
-    { layer = "victoryroaddeluxe_role_medal", input = "CMD_FUNCR2", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.board_footer_button" },
 ]
 
 # The board base's frozen layout (cr_team05_01_skill) keeps CharacterReforged's list and button joints.

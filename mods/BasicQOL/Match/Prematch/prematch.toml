@@ -79,3 +79,49 @@ name = "CMND_BASICQOL_CUTIN_SKIP"
 handler = "BasicQOL.CutinSkip"
 needs = ["Event.Manager", "BasicQOL.EventManager", "Event.Seek", "Audio.StopEventSounds", "Event.TimelineSeek"]
 
+# (controller) -> 0: event_menu's input note in a frame the input changed (0 = no event controller answered the skip
+# key, else its index); the press check of the running cut-in.
+[[VRFW.Command]]
+name = "CMND_BASICQOL_CUTIN_SKIP_NOTE"
+handler = "BasicQOL.CutinSkipNote"
+needs = ["Event.Manager", "BasicQOL.EventManager", "Input.ControllerSets", "BasicQOL.InputControllers"]
+
+# ------------------------------------------------------------------------------------------------ the input controllers
+
+# The game's controller table (Input.ControllerSets): entries of 0x60 bytes, a link list of 6-byte entries at `links`
+# (`next` at +2) walked from `first` while below `count`, highest priority first (v7.2.1 0x4C8530).
+[[VRFW.Struct]]
+name = "BasicQOL.InputControllers"
+size = 0x28
+fields = { entries = { at = 0x8, type = "ptr" }, first = { at = 0x10, type = "u16" }, links = { at = 0x1C, type = "u32" }, count = { at = 0x24, type = "u16" } }
+
+[[VRFW.Struct]]
+name = "BasicQOL.InputLink"
+size = 0x6
+fields = { next = { at = 0x2, type = "u16" } }
+
+# One controller: its name crc, heard (not blocked by a higher one this frame), on, exclusive (consumes its buttons),
+# priority, its action set and override set (v7.2.1 0x4C8EC0).
+[[VRFW.Struct]]
+name = "BasicQOL.InputController"
+size = 0x60
+fields = { name = { at = 0x0, type = "u32" }, heard = { at = 0x28, type = "u8" }, on = { at = 0x29, type = "u8" }, exclusive = { at = 0x2A, type = "u8" }, priority = { at = 0x2C, type = "i32" }, actions = { at = 0x50, type = "ptr" }, override = { at = 0x58, type = "ptr" } }
+
+# A controller's action set: its bindings record.
+[[VRFW.Struct]]
+name = "BasicQOL.InputActions"
+size = 0x28
+fields = { bindings = { at = 0x20, type = "ptr" } }
+
+# A bindings record: the block mask a heard controller lays over the ones below it.
+[[VRFW.Struct]]
+name = "BasicQOL.InputBindings"
+size = 0x18
+fields = { block = { at = 0x8, type = "u64" } }
+
+# A controller's override set (a key assignment profile): its block mask, used while `on`.
+[[VRFW.Struct]]
+name = "BasicQOL.InputOverride"
+size = 0x30
+fields = { block = { at = 0x18, type = "u64" }, on = { at = 0x2D, type = "u8" } }
+

@@ -2003,10 +2003,6 @@ do
     end
   end
   VictoryRoadDeluxe.bank_page_apply()
-  --- The page type of the bank's first plate page (the plate's page 0).
-  function VictoryRoadDeluxe.bank_first_page_type()
-    return pageTable[1] or 0
-  end
 end
 -- ===== EVT victoryroaddeluxe_player_page page table END =====
 
@@ -2206,8 +2202,10 @@ do
     end)
     -- The retail OpenPersonalPlate resumes the plate and opens it as a menu. A plate the bank only suspended is up
     -- already, and its second open ran the plate's whole set-up again (owner log 17:33: «menu 0x55194F9F opened again
-    -- while it is up», a slow frame of 8,782 commands): such a plate is only resumed (owner 2026-11-29), and sent to its
-    -- first page when it is not on it, as the open did (one call).
+    -- while it is up», a slow frame of 8,782 commands): such a plate is only resumed (owner 2026-11-29). Its page needs
+    -- nothing more: the retail open's own UpdatePersonalPlate still sets the plate's character and page from the bank's
+    -- page index. Nothing here calls into the plate's script (2026-11-30: a cross-call of the plate's GetNowPageIdx
+    -- crashed the game when a bank player's plate was opened again).
     local function without_plate_open(real)
       return function(id, menu, ...)
         if id == VRFW.commands.OPEN_MENU_OBJECT and menu == B.PLATE_MENU then
@@ -2217,15 +2215,6 @@ do
         return real(id, menu, ...)
       end
     end
-    local function first_page()
-      local page = VRFW.host.command(VRFW.commands.CROSS_CALL, B.PLATE_MENU, "GetNowPageIdx")
-      if type(page) ~= "number" or page == 0 then
-        return
-      end
-      local first = type(VictoryRoadDeluxe.bank_first_page_type) == "function" and VictoryRoadDeluxe.bank_first_page_type() or 0
-      L(VRFW.commands.SET_PERSONAL_PLATE_PAGE_FROM_CHARA_BANK, 0, first, false)
-      Log("plate resumed on page", page, "sent to page 0")
-    end
     VRFW.host.wrap("OpenPersonalPlate", function(orig)
       return function(...)
         local r
@@ -2233,7 +2222,7 @@ do
         if VRFW.host.menu_command(VRFW.commands.IS_EXIST_MENU_OBJECT, B.PLATE_MENU) == true then
           r = table.pack(VRFW.host.with_function("funcLuaCommand", without_plate_open, orig, ...))
           if B.openSkipped then
-            pcall(first_page)
+            Log("plate resumed, not opened again")
           end
         else
           r = table.pack(orig(...))

@@ -255,35 +255,30 @@ group = [
     { group = "common", flags = [0, 0], slice = [0, 11] },  # group_base rows 0-10
     { group = "victoryroaddeluxe_skill_board_menu", flags = [1, 0], slice = [11, 22] },  # group_base rows 11-32
 ]
-# The focus: the rows, the footer button and the «Player sets» button beside it, the role medal above the player card
-# (those two layers come from Techniques/SkillBoard/Menus/player_sets.toml), as CharacterReforged's skill table.
+# The focus: the rows, the footer button and the «Player sets» button beside it (that layer comes from
+# Techniques/SkillBoard/Menus/player_sets.toml), as CharacterReforged's skill table. The role medal above the player card
+# takes no focus: it only shows the role the team slot gives (owner 2026-11-30).
 focus_base = [
     [0x3A06AC3D, 0, 0],  # button
     [0x3A06AC3D, 0, 0],  # button
     [0x3A06AC3D, 0, 0],  # button (the «Player sets» button)
-    [0x3A06AC3D, 0, 0],  # button (the role medal)
 ]
 focus_group = [
     { layer = "soccer11_08_equip_list_item", flags = [0, 0, 0], slice = [0, 1] },
     { layer = "cmn03_07_cmn_button_equip", flags = [0, 0, 0], slice = [1, 1] },
     { layer = "victoryroaddeluxe_player_sets_button", flags = [0, 0, 0], slice = [2, 1] },
-    { layer = "victoryroaddeluxe_role_medal", flags = [0, 0, 0], slice = [3, 1] },
 ]
 shift_base = [
-    ["CMD_FCS_BACK", 0, 0x6540AD8D, 0],  # the first row, Up: the role medal (victoryroaddeluxe_role_medal)
     ["CMD_FCS_NEXT", -1, 0x1E057607, 0],  # the last move row, Down: the footer button (cmn03_07_cmn_button_equip)
     ["CMD_FCS_BACK", 0, 0xFD6BC152, -1],  # the footer button, Up: the last list row (soccer11_08_equip_list_item)
     ["CMD_FCS_NEXT", -1, 0x7A49EB25, 0],  # the footer button, Right: the «Player sets» button (victoryroaddeluxe_player_sets_button)
     ["CMD_FCS_BACK", 0, 0x1E057607, 0],  # the «Player sets» button, Left: the footer button
     ["CMD_FCS_MTX_UP", 0, 0xFD6BC152, -1],  # the «Player sets» button, Up: the last list row
-    ["CMD_FCS_NEXT", -1, 0xFD6BC152, 0],  # the role medal, Down: the first row
-    ["CMD_FCS_BACK", 0, 0x1E057607, 0],  # the role medal, Up: the footer button
 ]
 shift = [
-    { layer = "soccer11_08_equip_list_item", slice = [0, 2] },
-    { layer = "cmn03_07_cmn_button_equip", slice = [2, 2] },
-    { layer = "victoryroaddeluxe_player_sets_button", slice = [4, 2] },
-    { layer = "victoryroaddeluxe_role_medal", slice = [6, 2] },
+    { layer = "soccer11_08_equip_list_item", slice = [0, 1] },
+    { layer = "cmn03_07_cmn_button_equip", slice = [1, 2] },
+    { layer = "victoryroaddeluxe_player_sets_button", slice = [3, 2] },
 ]
 
 # The board base: the retail equipment base on the frozen layout cr_team05_01_skill, with the seven row locators

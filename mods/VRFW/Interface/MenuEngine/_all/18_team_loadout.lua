@@ -16,6 +16,7 @@ if VRFW.team_loadout == nil then
     RELEASE = VRFW.commands.VRFW_TEAM_LOADOUT_RELEASE,
     SHOW = VRFW.commands.VRFW_TEAM_LOADOUT_SHOW,
     SHOWN = VRFW.commands.VRFW_TEAM_LOADOUT_SHOWN,
+    VIEW = VRFW.commands.VRFW_TEAM_LOADOUT_VIEW,
     MENU_EXISTS = VRFW.commands.IS_EXIST_MENU_OBJECT,
     KEEP_GONE = VRFW.commands.VRFW_TEAM_LOADOUT_KEEP_GONE,
     VS_TEAM = VRFW.commands.GET_VS_USE_TEAM_SET,
@@ -619,6 +620,16 @@ if VRFW.team_loadout == nil then
       call(C.SHOW, want)
     end
     return TL.sync(why)
+  end
+
+  --- Advanced: Makes team set `set` the team set in use while a team list shows it (nil = none: the worn team again):
+  --- the roster signal's scripts (the roles its staff slots give, its roster places) follow it; the players keep wearing
+  --- their builds. A lineup's shown team wins over it. Off online.
+  function TL.view(set)
+    if type(VRFW.team_dock) == "table" and VRFW.team_dock.online() then
+      return false
+    end
+    return call(C.VIEW, (type(set) == "number" and set >= 0) and set or -1) == true
   end
 
   --- Advanced: True when player `handle` plays in the team whose builds the players wear (TL.playing_set; a seeded save,

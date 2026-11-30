@@ -1,10 +1,11 @@
 -- The training mode part of victoryroaddeluxe_skill_board_menu, ported from CharacterReforged's skill table: the footer
 -- button «Train» turns the board itself into the training of the shown player. The move rows give way to the position
 -- row and the eight stat rows (retail equipment plates and bean gauges over one translucent backing), the focused row
--- shows its -1 / +1 key rings and the trade arrows, the detail card shows the focused stat: on its band a bar split into
--- the base value and the Freedom, and the total (owner design 2026-11-28); under the band one box per match action the
--- stat feeds (every mod's VRFW.Character.StatUse, CMND_VRFW_STAT_USE) with the amount it adds at that total. The retail stat radar stays hidden: the rows already show every value, and the radar lay under the
--- card. Rules and storage are the training runtime (CMND_VICTORYROADDELUXE_TRAINING_*);
+-- shows its -1 / +1 key rings and the trade arrows, the detail card shows the focused stat (owner design 2026-11-30):
+-- one header row (icon and name, a bar of base / trained / talent / Libertad segments, the total) and under it a grid
+-- of the match actions the stat feeds (every mod's VRFW.Character.StatUse, CMND_VRFW_STAT_USE) with the amount each
+-- adds at that total. The retail stat radar stays hidden: the rows already show every value, and the radar lay under
+-- the card. Rules and storage are the training runtime (CMND_VICTORYROADDELUXE_TRAINING_*);
 -- layers: Menus/SkillBoard/training_mode.toml; values: training_mode_layout.toml.
 Board.TRAINING = @TRAINING_MODE_LAYOUT@
 -- The part runs as its own function so its locals do not count against the screen chunk's 200.
@@ -42,12 +43,13 @@ local function training_mode_part()
     selected = 0, map = {}, scale = nil, hint = nil, big_steps = false, frame = 0, last_direction = 0,
     last_frame = -100, repeats = 0, ready = {}, gauge_icon = {}, cursor_at = nil, covered = nil, dark_icons = nil,
     saved_notice = false, uses_at = nil, uses_over = {}, uses_logged = {}}
-  local counts = {[L.panel] = 1, [L.row] = N.rows, [L.gauge] = N.rows, [L.cell] = N.cells, [L.arrow] = 2 * N.arrow_rows,
-    [L.keys] = N.keys, [L.card] = 1, [L.head] = 1, [L.talent] = N.rows}
+  local counts = {[L.panel] = 1, [L.row] = N.rows, [L.gauge] = N.rows, [L.arrow] = 2 * N.arrow_rows,
+    [L.keys] = N.keys, [L.card] = 1, [L.talent] = N.rows}
   local priorities = {[L.panel] = TL.priority.panel, [L.row] = TL.priority.row, [L.gauge] = TL.priority.gauge,
-    [L.cell] = TL.priority.cell, [L.arrow] = TL.priority.arrow, [L.keys] = TL.priority.keys, [L.card] = TL.priority.card,
-    [L.head] = TL.priority.head, [L.talent] = TL.priority.talent}
-  counts[L.use_line], priorities[L.use_line] = TL.uses.capacity, TL.priority.use   -- the use lines ([uses])
+    [L.arrow] = TL.priority.arrow, [L.keys] = TL.priority.keys, [L.card] = TL.priority.card,
+    [L.talent] = TL.priority.talent}
+  counts[L.head], priorities[L.head] = #TL.head.segments + 2, TL.priority.head      -- segments, outline, total ([head])
+  counts[L.use_line], priorities[L.use_line] = TL.uses.columns * TL.uses.rows, TL.priority.use   -- the use cells ([uses])
 
   local function exists(layer)
     return funcLuaMenuCommand(CMD.EXIST, layer) == true
@@ -745,7 +747,7 @@ local function training_mode_part()
   end
 
   -- The card's geometry: the detail locator placed so the name lands right of the icon, the band and icon placed back
-  -- from it (`on`), or the window's own joints again.
+  -- from it (`on`), or the window's own joints again. The window's flavour text stays empty while the card shows.
   local function card_layout(on)
     local C, layer = TL.card, Board.MOVE_DETAIL_LAYER
     local locator_x = C.x0 + C.pad + C.icon + C.gap - C.name_x
@@ -764,19 +766,12 @@ local function training_mode_part()
     local name = on and C.name_at or C.name_default
     node_at(layer, 0, C.name, name[1], name[2])
     node_size(layer, 0, C.name, name[3], name[4])
-    -- the flavour text carries «Freedom N» under the name; given back in its own colour, empty
-    local flavor = on and C.freedom_at or C.flavor_default
-    node_at(layer, 0, C.flavor, flavor[1], flavor[2])
-    node_size(layer, 0, C.flavor, flavor[3], flavor[4])
-    if not on then
-      funcLuaMenuCommand(VRFW.commands.TEXT_COLOUR, layer, 0, C.flavor, false, 0)
-      funcLuaMenuCommand(CMD.TEXT, layer, C.flavor, "", 0)
-    end
+    funcLuaMenuCommand(CMD.TEXT, layer, C.flavor, "", 0)
+    funcLuaMenuCommand(VRFW.commands.TEXT_VISIBLE, layer, C.flavor, not on, 0)
   end
 
   -- The host's white card under the stat card (CharacterReforged's EVT_PPG_HOST.card): the card instance's pill from the
-  -- box's top-left (box_below under the header's) over the card's width and height, placed from the instance's origin
-  -- node (both in global units).
+  -- header's top-left over the card's width and height, placed from the instance's origin node (both in global units).
   local function draw_white_card()
     local C, G = TL.card, TL.gauge
     if not (exists(L.card) and ready(L.card, 0)) then
@@ -799,19 +794,25 @@ local function training_mode_part()
     funcLuaMenuCommand(CMD.NUMBERS_VISIBLE, L.card, 0, false)
     funcLuaMenuCommand(VRFW.commands.NODE_POSITION, L.card, 0, G.bar, 0, TL.backing.parked_x)
     funcLuaMenuCommand(CMD.MESH, L.card, G.pill, true, 0)
-    node_at(L.card, 0, G.pill, band_x - origin_x, band_y - C.box_below - origin_y)   -- the box starts under the header
+    node_at(L.card, 0, G.pill, band_x - origin_x, band_y - origin_y)
     node_size(L.card, 0, G.pill, C.x1 - C.x0, C.white_card_height)
     show(L.card, 0, true)
   end
 
-  -- A text of the card in style `style` and colour `colour` (the card's band and boxes are the mod's own sprites, the
-  -- same in every theme, so its texts take fixed colours: [card_text]).
+  -- A text of the card in style `style` and colour `colour` (the card's header, segments and cells are the mod's own
+  -- sprites, the same in every theme, so its texts take fixed colours: [card_text]).
   local function card_text(layer, instance, node, line, style, colour)
     if style ~= nil then                         -- nil: the node keeps its own style
       funcLuaMenuCommand(VRFW.commands.TEXT_STYLE, layer, instance, node, style)
     end
     funcLuaMenuCommand(CMD.TEXT, layer, node, line, instance)
     funcLuaMenuCommand(VRFW.commands.TEXT_COLOUR, layer, instance, node, true, colour)
+  end
+
+  -- A text box: node `node` of `layer`'s `instance` at (x, y) from the instance's origin (screen px, y down), w x h.
+  local function text_box(layer, instance, node, x, y, w, h)
+    node_at(layer, instance, node, x, -y)
+    node_size(layer, instance, node, w, h)
   end
 
   -- A number as the game writes it: rounded to `decimals`, no trailing zeros.
@@ -835,124 +836,183 @@ local function training_mode_part()
     end
   end
 
-  -- ---------------------------------------------------------------------------------------------- the card's bar
-  -- The bar under the header (owner design 2026-11-28): one bar across the page split into the final value's three
-  -- parts in proportion, the untrained base (blue), the trained points (green) and the carried Talents' points
-  -- (purple); under it «Base N», «Trained N», «Talent +N» in their colours ([head], [card_text]).
-  local function draw_head(base, trained, talent)
-    local H, T = TL.head, TL.card_text
-    if not (exists(L.head) and ready(L.head, 0)) then
-      return
-    end
-    if base == nil then
-      show(L.head, 0, false)
-      return
-    end
-    local width, height = H.bar[1], H.bar[2]
-    local values = {base, trained, talent}
-    local total = base + trained + talent
-    local x = 0
-    for k = 1, #H.parts do
-      local w = 0
-      if total <= 0 then
-        w = k == 1 and width or 0
-      elseif k == #H.parts then
-        w = width - x
-      else
-        w = math.floor(width * values[k] / total + 0.5)
-      end
-      w = math.max(0, w)
-      funcLuaMenuCommand(CMD.MESH, L.head, H.parts[k], w > 0, 0)
-      node_at(L.head, 0, H.parts[k], x, 0)
-      node_size(L.head, 0, H.parts[k], w, height)
-      x = x + w
-    end
-    card_text(L.head, 0, H.texts[1], text(TL.texts.base_label, tostring(base)), H.style, T.base)
-    card_text(L.head, 0, H.texts[2], text(TL.texts.trained_label, tostring(trained)), H.style, T.trained)
-    card_text(L.head, 0, H.texts[3], text(TL.texts.talent_label, tostring(talent)), H.style, T.talent)
-    show(L.head, 0, true)
+  -- ------------------------------------------------------------------------------------------- the header's bar
+  -- The head instances ([head]): one per segment, then the gold outline, then the total.
+  local function outline_instance()
+    return #TL.head.segments
   end
 
-  -- The total cell on the header's right end: «Total» small over the final value big, in the value colour.
-  local function draw_total(total)
-    local Cells, T = TL.cells, TL.card_text
-    if not ready(L.cell, 0) then
+  local function total_instance()
+    return #TL.head.segments + 1
+  end
+
+  -- The left edges and widths of the bar's segments: `values[k]` a number (shown) or false (gone). A shown segment
+  -- takes its value's share of `width`, never under `min`: a segment whose share is under it takes `min` and the
+  -- others share what is left in proportion to their values (equally when they are all zero), until none is under it.
+  local function segment_widths(values, width, min)
+    local fixed, share = {}, {}
+    while true do
+      local left, sum, free = width, 0, 0
+      for k = 1, #values do
+        if values[k] and fixed[k] then
+          left = left - min
+        elseif values[k] then
+          sum, free = sum + values[k], free + 1
+        end
+      end
+      local grew = false
+      for k = 1, #values do
+        if values[k] and fixed[k] then
+          share[k] = min
+        elseif values[k] then
+          share[k] = sum > 0 and left * values[k] / sum or left / free
+          if share[k] < min then
+            fixed[k], grew = true, true
+          end
+        end
+      end
+      if not grew then
+        break
+      end
+    end
+    local xs, ws, at = {}, {}, 0
+    for k = 1, #values do
+      if values[k] then
+        local x = math.floor(at + 0.5)
+        at = at + share[k]
+        xs[k], ws[k] = x, math.floor(at + 0.5) - x
+      end
+    end
+    return xs, ws
+  end
+
+  -- The header's bar and total (owner design 2026-11-30): `parts` = {base, trained, talent} of the shown stat (nil on
+  -- the position row: the bar is the Libertad alone, no total), `free` the player's unspent Freedom, `total` the final
+  -- value. Each piece's place from the header's top-left goes to M.head_at; place_card_parts moves the instances there.
+  local function draw_head(parts, free, total)
+    local H, T, TO = TL.head, TL.card_text, TL.total
+    if not exists(L.head) then
       return
     end
-    if total == nil then
-      show(L.cell, 0, false)
-      return
+    local values = {}
+    for k = 1, #H.segments - 1 do
+      values[k] = parts ~= nil and math.max(0, parts[k] or 0) or false
     end
-    local place = Cells.places[1]
-    node_at(L.panel, 0, place.node, place.at[1], place.at[2])
-    card_text(L.cell, 0, Cells.label, Board.sets_text(TL.texts.total_label), Cells.label_style, T.header_secondary)
-    card_text(L.cell, 0, Cells.value, tostring(total), Cells.value_style, T.header_value)
-    show(L.cell, 0, true)
+    values[#H.segments] = free > 0 and free or false
+    local maxed = parts ~= nil and free <= 0
+    local xs, ws = segment_widths(values, H.bar_w, H.min_segment_w)
+    M.head_at = {}
+    for k, segment in ipairs(H.segments) do
+      local instance = k - 1
+      if ready(L.head, instance) and values[k] then
+        M.head_at[instance] = {H.bar_x + xs[k], H.bar_top}
+        node_at(L.head, instance, H.fill, 0, 0)
+        node_size(L.head, instance, H.fill, ws[k], H.bar_h)
+        funcLuaMenuCommand(CMD.MESH, L.head, H.fill, true, instance)
+        text_box(L.head, instance, H.label_text, 0, H.label_y, ws[k], H.label_h)
+        text_box(L.head, instance, H.value_text, 0, H.value_y, ws[k], H.value_h)
+        card_text(L.head, instance, H.label_text, Board.sets_text(segment.label), H.label_style, T.label)
+        card_text(L.head, instance, H.value_text, tostring(values[k]), H.value_style, T.value)
+        show(L.head, instance, true)
+      elseif ready(L.head, instance) then
+        show(L.head, instance, false)
+      end
+    end
+    local outline = outline_instance()
+    if ready(L.head, outline) and maxed then
+      M.head_at[outline] = {H.bar_x - H.outline_pad, H.bar_top - H.outline_pad}
+      node_at(L.head, outline, H.fill, 0, 0)
+      node_size(L.head, outline, H.fill, H.bar_w + 2 * H.outline_pad, H.bar_h + 2 * H.outline_pad)
+      funcLuaMenuCommand(CMD.MESH, L.head, H.fill, true, outline)
+      show(L.head, outline, true)
+    elseif ready(L.head, outline) then
+      show(L.head, outline, false)
+    end
+    local cell = total_instance()
+    if ready(L.head, cell) and parts ~= nil then
+      M.head_at[cell] = {TO.x, 0}
+      funcLuaMenuCommand(CMD.MESH, L.head, H.fill, false, cell)
+      text_box(L.head, cell, H.label_text, 0, TO.label_y, TO.w, TO.label_h)
+      text_box(L.head, cell, H.value_text, 0, TO.value_y, TO.w, TO.value_h)
+      card_text(L.head, cell, H.label_text, Board.sets_text(maxed and TL.texts.max_label or TL.texts.total_label),
+        TO.label_style, maxed and T.max_label or T.label)
+      card_text(L.head, cell, H.value_text, tostring(total), TO.value_style, T.value)
+      show(L.head, cell, true)
+    elseif ready(L.head, cell) then
+      show(L.head, cell, false)
+    end
+    M.uses_at = nil
   end
 
   -- ------------------------------------------------------------------------------------------------ the stat uses
-  -- The box's parts under the header, placed from the box's global top-left (box_below under the header's; it settles
-  -- after its layout: the parts move again only when it moved or they were drawn again): the bar, and use line k (from
+  -- The header's pieces and the use cells, placed from the header's global top-left (it settles after its layout: the
+  -- pieces move again only when it moved or they were drawn again): head instance k at M.head_at[k], use cell k (from
   -- 0) in column k % columns of row k // columns ([uses]).
   local function place_card_parts()
-    local x, header_y = global_position(Board.MOVE_DETAIL_LAYER, 0, TL.card.bands[1])
+    local x, y = global_position(Board.MOVE_DETAIL_LAYER, 0, TL.card.bands[1])
     if x == nil then
       return
     end
-    local y = header_y - TL.card.box_below
     local at = x .. "," .. y
     if at == M.uses_at then
       return
     end
     M.uses_at = at
-    local H, U = TL.head, TL.uses
+    local U = TL.uses
     if exists(L.head) then
-      funcLuaMenuCommand(CMD.LOCAL_POS, L.head, x + H.at[1], y - H.at[2], 0, 0)
+      for instance, place in pairs(M.head_at or {}) do
+        funcLuaMenuCommand(CMD.LOCAL_POS, L.head, x + place[1], y - place[2], 0, instance)
+      end
     end
     if exists(L.use_line) then
-      for line = 0, U.capacity - 1 do
-        local column, row = line % U.columns, math.floor(line / U.columns)
-        funcLuaMenuCommand(CMD.LOCAL_POS, L.use_line, x + U.pad + column * U.column_w, y - U.top - row * U.row_h, 0,
-          line)
+      for cell = 0, U.columns * U.rows - 1 do
+        local column, row = cell % U.columns, math.floor(cell / U.columns)
+        funcLuaMenuCommand(CMD.LOCAL_POS, L.use_line, x + U.pad + column * (U.cell[1] + U.gap[1]),
+          y - U.top - row * (U.cell[2] + U.gap[2]), 0, cell)
       end
     end
   end
 
-  -- The engine's width of `s` in use line `line`'s name node (in its current style), char_width per character when the
+  -- The engine's width of `s` in use cell `cell`'s name node (in its current style), char_width per character when the
   -- engine measures none.
-  local function name_width(line, s)
-    local ok, width = VRFW.host.try_menu_command(CMD.TEXT_WIDTH, L.use_line, line, TL.uses.name_text, s)
+  local function name_width(cell, s)
+    local ok, width = VRFW.host.try_menu_command(CMD.TEXT_WIDTH, L.use_line, cell, TL.uses.name_text, s)
     width = ok and tonumber(width) or nil
     return (width ~= nil and width > 0) and width or char_count(s) * TL.uses.char_width
   end
 
-  -- `s` as it fits use line `line`'s name box ([uses] name_w): whole, or cut to whole UTF-8 characters + the ellipsis.
-  local function fit_name(line, s)
+  -- Use cell `cell`'s left text: «name ×factor» ([texts] use_label) as it fits the name box ([uses] name_w): whole, or
+  -- the name cut to whole UTF-8 characters + the ellipsis (the factor always shows).
+  local function fit_use_label(cell, name, factor)
     local U = TL.uses
-    if name_width(line, s) <= U.name_w then
-      return s
+    local function line(n)
+      return Board.sets_text(TL.texts.use_label, {A = n, B = factor})
     end
-    local cut = s
+    if name_width(cell, line(name)) <= U.name_w then
+      return line(name)
+    end
+    local cut = name
     while #cut > 0 do
       local last = #cut
       while last > 1 and string.byte(cut, last) >= 128 and string.byte(cut, last) < 192 do
         last = last - 1
       end
       cut = cut:sub(1, last - 1)
-      local shown = cut:gsub("%s+$", "") .. U.ellipsis
-      if name_width(line, shown) <= U.name_w then
+      local shown = line(cut:gsub("%s+$", "") .. U.ellipsis)
+      if name_width(cell, shown) <= U.name_w then
         return shown
       end
     end
-    return U.ellipsis
+    return line(U.ellipsis)
   end
 
-  -- The uses of stat index `stat` (nil: none) that show now, one line each ([uses]): the use's icon, its name (cut to
-  -- its box), its factor (the use's rule, «×figure») and the amount it adds at the stat's final value `total` (figure x
-  -- total), in the box's colours ([card_text] box_*); a thin line on the left of every column after the first. Each
-  -- line logs once per text and colour what it drew (the owner's 2026-11-29 missing «Tiro» / «Regate»).
+  -- The uses of stat index `stat` (nil: none, the grid hides) in the grid's cells, one each ([uses]): the use's icon,
+  -- «name ×factor» (the use's rule) in light grey and the amount it adds at the stat's final value `total` (figure x
+  -- total) in white, from the same values as the bar and the total; the cells past the uses are empty slots. Each cell
+  -- logs once per text what it drew (the owner's 2026-11-29 missing «Tiro» / «Regate»).
   local function draw_uses(stat, total)
     local U, T = TL.uses, TL.card_text
+    local capacity = U.columns * U.rows
     local uses = {}
     while stat ~= nil do
       local ok, name, value, atlas, icon, rule, amount = VRFW.host.command(RUNTIME.STAT_USE, stat, #uses + 1)
@@ -961,37 +1021,55 @@ local function training_mode_part()
       end
       uses[#uses + 1] = {name = name, value = value, atlas = atlas, icon = icon, rule = rule, amount = amount}
     end
-    if #uses > U.capacity and not M.uses_over[stat] then
+    if #uses > capacity and not M.uses_over[stat] then
       M.uses_over[stat] = true
-      Board.log("training mode: ERROR stat", stat, "has", #uses, "uses, more than the card's", U.capacity,
-        "lines ([uses] capacity and the use_line layer's count)")
+      Board.log("training mode: ERROR stat", stat, "has", #uses, "uses, more than the card's", capacity,
+        "cells ([uses] columns x rows and the use_line layer's count)")
     end
-    for line = 0, U.capacity - 1 do
-      local u = uses[line + 1]
-      if ready(L.use_line, line) and u == nil then
-        show(L.use_line, line, false)
-      elseif ready(L.use_line, line) then
-        funcLuaMenuCommand(CMD.MESH, L.use_line, U.line_mesh, line % U.columns > 0, line)
-        funcLuaMenuCommand(VRFW.commands.SET_SPRITE, L.use_line, u.atlas, u.icon, U.icon_slot, 0, line)
-        funcLuaMenuCommand(CMD.MESH, L.use_line, U.icon_mesh, true, line)
-        funcLuaMenuCommand(VRFW.commands.TEXT_STYLE, L.use_line, line, U.name_text, U.name_style)
-        local name = fit_name(line, Board.sets_text(u.name))
-        card_text(L.use_line, line, U.name_text, name, U.name_style, T.box_primary)
-        card_text(L.use_line, line, U.rule_text, Board.sets_text(u.rule, {VALUE = figure_text(u.value, U.decimals)}),
-          U.rule_style, T.box_secondary)
-        card_text(L.use_line, line, U.amount_text,
-          Board.sets_text(u.amount, {VALUE = figure_text(u.value * total, U.decimals)}), U.amount_style, T.box_value)
-        show(L.use_line, line, true)
-        local drawn = stat .. ":" .. line .. ":" .. name
-        if M.uses_logged[drawn] == nil then
-          M.uses_logged[drawn] = true
-          Board.log("training mode: use line", line, "stat", stat, "name id", u.name, "text '" .. name .. "'",
-            "bytes", #name, "colour", string.format("%06X", T.box_primary))
+    for cell = 0, capacity - 1 do
+      local u = uses[cell + 1]
+      if ready(L.use_line, cell) and stat == nil then
+        show(L.use_line, cell, false)
+      elseif ready(L.use_line, cell) then
+        funcLuaMenuCommand(VRFW.commands.SET_SPRITE, L.use_line, TL.atlas.own,
+          u ~= nil and U.cell_sprite or U.empty_sprite, U.plate_slot, 0, cell)
+        funcLuaMenuCommand(CMD.MESH, L.use_line, U.plate, true, cell)
+        funcLuaMenuCommand(CMD.MESH, L.use_line, U.icon_mesh, u ~= nil, cell)
+        funcLuaMenuCommand(VRFW.commands.TEXT_VISIBLE, L.use_line, U.name_text, u ~= nil, cell)
+        funcLuaMenuCommand(VRFW.commands.TEXT_VISIBLE, L.use_line, U.amount_text, u ~= nil, cell)
+        if u ~= nil then
+          funcLuaMenuCommand(VRFW.commands.SET_SPRITE, L.use_line, u.atlas, u.icon, U.icon_slot, 0, cell)
+          funcLuaMenuCommand(VRFW.commands.TEXT_STYLE, L.use_line, cell, U.name_text, U.name_style)
+          local label = fit_use_label(cell, Board.sets_text(u.name),
+            Board.sets_text(u.rule, {VALUE = figure_text(u.value, U.decimals)}))
+          card_text(L.use_line, cell, U.name_text, label, U.name_style, T.label)
+          card_text(L.use_line, cell, U.amount_text,
+            Board.sets_text(u.amount, {VALUE = figure_text(u.value * total, U.decimals)}), U.amount_style, T.value)
+          local drawn = stat .. ":" .. cell .. ":" .. label
+          if M.uses_logged[drawn] == nil then
+            M.uses_logged[drawn] = true
+            Board.log("training mode: use cell", cell, "stat", stat, "name id", u.name, "text '" .. label .. "'",
+              "bytes", #label, "colour", string.format("%06X", T.label))
+          end
         end
+        show(L.use_line, cell, true)
       end
     end
     M.uses_at = nil
     place_card_parts()
+  end
+
+  -- A use cell's fixed boxes ([uses]): its plate, icon, left text and amount; the factor node stays empty (the factor
+  -- is in the left text).
+  local function use_cell_layout(cell)
+    local U = TL.uses
+    node_at(L.use_line, cell, U.plate, 0, 0)
+    node_size(L.use_line, cell, U.plate, U.cell[1], U.cell[2])
+    node_at(L.use_line, cell, U.icon_mesh, U.icon_at[1], -U.icon_at[2])
+    node_size(L.use_line, cell, U.icon_mesh, U.icon_at[3], U.icon_at[4])
+    text_box(L.use_line, cell, U.name_text, U.name_at[1], U.name_at[2], U.name_at[3], U.name_at[4])
+    text_box(L.use_line, cell, U.amount_text, U.amount_at[1], U.amount_at[2], U.amount_at[3], U.amount_at[4])
+    funcLuaMenuCommand(CMD.TEXT, L.use_line, U.rule_text, "", cell)
   end
 
   local function draw_card(title, icon, s, stat)
@@ -1013,17 +1091,19 @@ local function training_mode_part()
     card_layout(true)
     show(layer, 0, true)
     draw_white_card()
+    -- One set of values for the bar, the total and the uses: the trained value (base + trained points; a drained stat
+    -- shows its lowered value as the base part), the carried Talents' points on top (the final value, the rows'), and
+    -- the player's unspent Freedom (the runtime's «available», what a raise spends before draining a counterpart).
     local shown = M.info.ok and s ~= nil
-    -- the header: «Freedom N» (the unspent reserve) on its right; the box: the bar: the base, the trained points and the
-    -- carried Talents' points; the total and the uses: the final value (the rows' value)
-    card_text(layer, 0, C.flavor, text(TL.texts.freedom_label, tostring(math.max(0, M.info.available or 0))), nil,
-      TL.card_text.header_secondary)
-    funcLuaMenuCommand(VRFW.commands.TEXT_VISIBLE, layer, C.flavor, M.info.ok == true, 0)
-    local trained_value = shown and math.max(0, working_value(s)) or nil
-    local base = shown and math.min(s.base, trained_value) or nil
-    local value = shown and math.max(0, s.final) or nil
-    draw_head(base, shown and trained_value - base or 0, shown and math.max(0, value - trained_value) or 0)
-    draw_total(value)
+    local free = M.info.ok and math.max(0, M.info.available or 0) or 0
+    local parts, value = nil, nil
+    if shown then
+      local trained_value = math.max(0, working_value(s))
+      local base = math.min(s.base, trained_value)
+      value = math.max(0, s.final)
+      parts = {base, trained_value - base, math.max(0, value - trained_value)}
+    end
+    draw_head(parts, free, value)
     draw_uses(shown and stat or nil, value or 0)
   end
 
@@ -1257,7 +1337,7 @@ local function training_mode_part()
   -- -------------------------------------------------------------------------------------------------------- the mode
   -- The mode's layers are in the screen (without them the button opens the training window).
   local function layers_ready()
-    for _, layer in ipairs({L.panel, L.row, L.gauge, L.cell}) do
+    for _, layer in ipairs({L.panel, L.row, L.gauge, L.head}) do
       if not exists(layer) then
         return false
       end
@@ -1463,15 +1543,18 @@ local function training_mode_part()
       funcLuaMenuCommand(VRFW.commands.GROUP_RESET, layer, G.rate_lowered, group, instance)
     end
     if layer == L.head then
-      card_object_parts(layer, instance, TL.head)
-      for k = 1, #TL.head.sprites do
-        funcLuaMenuCommand(VRFW.commands.SET_SPRITE, layer, TL.head.atlases[k], TL.head.sprites[k], TL.head.slots[k], 0,
-          instance)
+      -- a segment instance wears its segment's sprite, the outline instance the gold frame; the total has no plate
+      local H = TL.head
+      card_object_parts(layer, instance, H)
+      local segment = H.segments[instance + 1]
+      local sprite = segment ~= nil and segment.sprite or (instance == outline_instance() and H.outline_sprite or nil)
+      if sprite ~= nil then
+        funcLuaMenuCommand(VRFW.commands.SET_SPRITE, layer, H.atlas, sprite, H.fill_slot, 0, instance)
       end
+      funcLuaMenuCommand(CMD.TEXT, layer, H.spare_text, "", instance)
     elseif layer == L.use_line then
       card_object_parts(layer, instance, TL.uses)
-      funcLuaMenuCommand(VRFW.commands.SET_SPRITE, layer, TL.atlas.own, TL.uses.line_sprite, TL.uses.line_slot, 0,
-        instance)
+      use_cell_layout(instance)
     end
     M.ready[layer] = M.ready[layer] or {}
     M.ready[layer][instance] = true
@@ -1489,7 +1572,7 @@ local function training_mode_part()
       pcall(draw_arrow, instance)
     elseif layer == L.card then
       pcall(draw_white_card)
-    elseif layer == L.head or layer == L.cell or layer == L.use_line then
+    elseif layer == L.head or layer == L.use_line then
       pcall(draw_panel)
     end
     return true

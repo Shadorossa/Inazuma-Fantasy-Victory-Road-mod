@@ -80,11 +80,13 @@ local IN_MATCH, ROSTER_DIRTY, ROSTER_WHY = false, true, nil
 local PLACE_WRITTEN = false   -- T_PLACE_SLOT / T_PLACE_OPEN hold entries
 local follow_roster           -- (why): reads the places again (defined with the refresh queue below)
 
+local natural_layout          -- (handle): the store layout of a card's own kind (defined with the probe below)
+
 local DOC = VRFW.save.doc.new(Store.DOCUMENT, {
   version = Store.VERSION,
   card_keys = true,
   orphans = function(st) return { { st.players, st.orphans, function(e) return Store.entry(e) or nil end } } end,
-  migrate = Store.migrate,
+  migrate = function(doc, slot) return Store.migrate(doc, slot, natural_layout) end,
   pretty = true,
   log = "passive_config",
   default = function(slot) return Store.new(slot) end,
@@ -538,6 +540,14 @@ local function save(st)
   return ok
 end
 
+-- the store layout of the kind card `hdl` has by himself, his place left aside (the layout version 2 called «own»)
+natural_layout = function(hdl)
+  local rec = record(hdl)
+  if not rec then return Store.PLAYER end
+  local badge = extra(rec)
+  return Store.layout_of(R.card_of(CARDS, rec.rarity or 0, badge, role_of_badge(badge)))
+end
+
 local function probe(hdl)
   local owner = owner_of(hdl)
   if not owner then return nil end
@@ -555,7 +565,8 @@ local function probe(hdl)
   -- hidden: his place gives no passive at all (the none layout): every slot reads empty, no plate offers his passive page
   return { owner = owner, param = rec.param, rarity = rarity, card = card, role = role, rolled = rolled, get_order = rec.get_order or 0,
     main_position = POSITION[rec.param] or 0, special = own_of(rec, badge, 1) or 0, who = { rec.param, BASES[rec.param] or 0 },
-    cross = card ~= natural, hidden = R.place_hides(RULES, at and at.place), rec = rec, badge = badge }
+    cross = card ~= natural, layout = Store.layout_of(card), hidden = R.place_hides(RULES, at and at.place), rec = rec,
+    badge = badge }
 end
 
 local function subject(pr, base, old)
@@ -593,15 +604,15 @@ local function view(hdl, copy)
   if pr.card == R.BLOCKED then return pr, base, nil, base, {} end
   local st, slot = store()
   local s = subject(pr, base, Store.is_old(st, pr.get_order))
-  -- the choices of the layout his place gives him (his own layout's, or the other one's: pr.cross)
-  local stored = Store.get(st, pr.owner, pr.param, pr.cross)
+  -- the choices of the layout his place gives him (player or staff), whatever his badge
+  local stored = Store.get(st, pr.owner, pr.param, pr.layout)
   if stored then
     -- choices stored under other slot rules move to the slots of their kind (a choice no slot takes is dropped)
     local placed, changed = S.place(CAT, s, RULES, stored)
     if changed then
       info(string.format("chara 0x%08X: stored choices %s re-placed under the slot rules: %s", pr.owner, id_list(stored), id_list(placed)))
-      for k = 1, N do Store.set(st, pr.owner, pr.param, k, placed[k], pr.cross) end
-      stored = Store.get(st, pr.owner, pr.param, pr.cross)
+      for k = 1, N do Store.set(st, pr.owner, pr.param, k, placed[k], pr.layout) end
+      stored = Store.get(st, pr.owner, pr.param, pr.layout)
       DIRTY = true
     end
   end
@@ -1138,7 +1149,7 @@ function PC.inherit_clear(h, slot)
   if not pr or pr.card == R.BLOCKED or pr.owner ~= h then return false end
   local was = cfgd and cfgd[slot + 1] or 0
   local st = store()
-  if was ~= 0 and Store.set(st, h, pr.param, slot + 1, 0, pr.cross) and save(st) then
+  if was ~= 0 and Store.set(st, h, pr.param, slot + 1, 0, pr.layout) and save(st) then
     info(string.format("chara 0x%08X (param 0x%08X) slot %d: configured 0x%08X removed (clear menu)", h, pr.param, slot + 1, was))
     refresh_player(h)
   end
@@ -1339,7 +1350,7 @@ function PC.set(h, slot, id)
   local code = S.check_set(CAT, subject(pr, eff, false), eff, cfgd, k, id, LAYOUT, RULES, POLICY.allow_duplicates)
   if code then return false, code end
   local st = store()
-  if Store.set(st, pr.owner, pr.param, k, id, pr.cross) and not save(st) then return false, S.E_NOT_ALLOWED end
+  if Store.set(st, pr.owner, pr.param, k, id, pr.layout) and not save(st) then return false, S.E_NOT_ALLOWED end
   local _, after = view(h, 0)
   info(string.format("chara 0x%08X (param 0x%08X) slot %d -> %s (was 0x%08X); slots %s", h, pr.param, k,
     id == 0 and "default" or string.format("0x%08X", id), eff[k], id_list(after or {})))
@@ -1399,12 +1410,12 @@ function PC.reset(h)
   if not pr or pr.card == R.BLOCKED or pr.owner ~= h then return false end
   local st = store()
   -- only the choices of the layout his place gives him; the other layout's and the hidden choices stay stored
-  local stored = Store.get(st, h, pr.param, pr.cross)
+  local stored = Store.get(st, h, pr.param, pr.layout)
   if not stored then return false end
   local kept = S.hidden_choices(CAT, stored)
   local removed = false
   for k = 1, N do
-    if not kept[k] and stored[k] ~= 0 then removed = Store.set(st, h, pr.param, k, 0, pr.cross) or removed end
+    if not kept[k] and stored[k] ~= 0 then removed = Store.set(st, h, pr.param, k, 0, pr.layout) or removed end
   end
   if not removed then return false end
   if not save(st) then return false end
@@ -1559,7 +1570,9 @@ function ShareMember.Passives(handle)
   local rec = h and record(h)
   if type(rec) ~= "table" or rec.param == nil then return nil end
   local st = store()
-  local own, cross = passive_refs(Store.get(st, h, rec.param, false)), passive_refs(Store.get(st, h, rec.param, true))
+  local mine = natural_layout(h)
+  local other = mine == Store.STAFF and Store.PLAYER or Store.STAFF
+  local own, cross = passive_refs(Store.get(st, h, rec.param, mine)), passive_refs(Store.get(st, h, rec.param, other))
   if not own and not cross then return nil end
   return { slots = own, cross = cross }
 end

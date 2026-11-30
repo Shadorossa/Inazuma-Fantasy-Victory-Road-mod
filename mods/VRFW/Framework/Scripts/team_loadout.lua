@@ -170,6 +170,41 @@ local function slot_doc()
   return doc, slot, first
 end
 
+-- The VRFW.State key of the team set in use (the one a lineup shows, else the one a team list shows, else the active
+-- one; -1 = none) and the signal of a roster write, sent when it changes (Framework/Features/team_loadout.toml).
+local WORN_SET_STATE, ROSTER_SIGNAL = "VRFW.team_loadout.worn_set", "VRFW.team_roster"
+local published = nil   -- "set:members" last published
+
+-- Per save slot, memory only (a restart or a slot load forgets them): the team set a lineup screen shows, while the
+-- players wear that team's builds, and the team set a team list shows (its builds are not worn).
+local SHOWN, VIEWED = {}, {}
+
+-- The team set a team list shows on the active slot; nil when none, or while a lineup shows a team (the worn one wins).
+local function viewed_set()
+  local ok, slot = pcall(VRFW.slots.active)
+  if not ok or SHOWN[slot] ~= nil then
+    return nil
+  end
+  return VIEWED[slot]
+end
+
+-- Publishes the team set in use (a team list's shown set, else the worn team set of document `doc`, nil = none) and
+-- signals a roster write when it or the worn members changed.
+local function publish_worn(doc)
+  local a = doc ~= nil and doc.active or nil
+  local set = viewed_set()
+  if set == nil then
+    set = a ~= nil and integer(a.set) or -1
+  end
+  local now = tostring(set) .. ":" .. table.concat(a ~= nil and a.members or {}, ",")
+  if now == published then return end
+  published = now
+  local ok, e = pcall(VRFW.state.set, WORN_SET_STATE, set)
+  if not ok then warn("worn team set not published: " .. tostring(e)) end
+  local sent, serr = pcall(VRFW.signal, ROSTER_SIGNAL)
+  if not sent then warn("signal " .. ROSTER_SIGNAL .. " not sent: " .. tostring(serr)) end
+end
+
 local function save(doc, slot, what)
   local ok, why = DOC:put(doc, slot)
   if not ok then
@@ -305,12 +340,9 @@ function TeamLoadout.Activate(key, set, members, seeded, base_key, base_members)
   if before ~= key then
     info(string.format("slot %d: active team %s (was %s), %d member(s)", slot, key, before == "" and "none" or before, #doc.active.members))
   end
+  publish_worn(doc)
   return save(doc, slot, "active team " .. key)
 end
-
--- The team set a lineup screen shows, per save slot, while the players wear that team's builds (memory only: a restart
--- or a slot load forgets it, and the next switch puts the active team's builds back).
-local SHOWN = {}
 
 -- CMND_VRFW_TEAM_LOADOUT_SHOW (team set, -1 = none) -> true when kept: the team the players wear while a lineup shows it
 function TeamLoadout.Show(set)
@@ -319,7 +351,25 @@ function TeamLoadout.Show(set)
   if not ok or type(slot) ~= "number" or slot == 0 or n == nil then
     return false
   end
+  local was = SHOWN[slot]
   SHOWN[slot] = n >= 0 and n or nil
+  -- a lineup let its team go over a team list: the list's team set is the one in use again at once
+  if was ~= nil and SHOWN[slot] == nil and VIEWED[slot] ~= nil then
+    publish_worn(slot_doc())
+  end
+  return true
+end
+
+-- CMND_VRFW_TEAM_LOADOUT_VIEW (team set, -1 = none) -> true when kept: the team set a team list shows, published as the
+-- team set in use (the roles its staff slots give, its roster places) while no lineup shows one; its builds are not worn
+function TeamLoadout.View(set)
+  local ok, slot = pcall(VRFW.slots.active)
+  local n = integer(set)
+  if not ok or type(slot) ~= "number" or slot == 0 or n == nil then
+    return false
+  end
+  VIEWED[slot] = n >= 0 and n or nil
+  publish_worn(slot_doc())
   return true
 end
 
@@ -341,6 +391,7 @@ function TeamLoadout.Release()
   local before = doc.active.key
   doc.active = nil
   info(string.format("slot %d: active team %s released", slot, tostring(before)))
+  publish_worn(doc)
   return save(doc, slot, "release of " .. tostring(before))
 end
 
@@ -661,7 +712,9 @@ end
 local rewritten_slot = nil
 VRFW.on("save:slot_load", function()
   rewritten_slot = nil
-  SHOWN = {}
+  SHOWN, VIEWED = {}, {}
+  published = nil
+  publish_worn(slot_doc())
 end)
 
 VRFW.on("save:before", function()

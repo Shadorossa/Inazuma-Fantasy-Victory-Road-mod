@@ -3554,7 +3554,7 @@ end
 -- sixth row, or two cells a row for the Builds screen's docks) that the player sets and the role picker run inside the
 -- screen's action coroutine. The 3D player and his shadow make way while a list is open. Layers and values:
 -- player_sets_layout.toml.
-Board.SETS = {layers = {back = 2662185528, list = 3081470743, row = 1580904905, file_button = 1610462141, cell = 954531053, build_plate = 3970603375, button = 2051664677, medal = 1698737549, key_hint = 2092682220, medal_key = 1823093138, skin_key = 4017141890, skin_label = 4234774975, skin_card = 3134030208, card = 1774956026, detail = 2628045944, guide = 3078308064, shadow = 858725131, model = 2917320188}, priority = {medal = 660, key_hint = 661, skin_card = 661, button = 560, back = 880, list = 881, row = 882, file_button = 883, cell = 883, build_plate = 884}, list = {rows = 6, file_row = 5, cell_rows = 5, columns = 2, touch = 688754292, back_atlas = 2311471971, back_sprite = 515167937, back_slot = 3512665951, back_alpha = 1.0, plate_on = 2334302522, plate_off = 2022529787, text_on = 931545948, text_off = 3705682548, hidden_meshes = {1697431574, 4215821749, 2172872396, 1255155594}, hidden_locators = {442049775, 3426045766}, hidden_numbers = {3334923667, 3974820126}, icon_mesh = 2164615260, icon_slot = 566439826, small_icon_mesh = 2384755812, check_mesh = 2309656400, frame_hidden_locators = {1839509013, 1060758565}, cursor = 3313461902, grey = "[CGRAYOUT04]", grey_end = "[C]", disabled_shade = 0.5, disabled_color = 0.5, gray_material = 643056375}, file_icons = {atlas = 1959586321, export_lit = 3215524587, export_dark = 2734168958, import_lit = 1136846171, import_dark = 1768276757}, cell_crest = {mesh = 2164615260, texture = 566439826}, build_plates = {shown = 4, first = {1250.0, -546.0}, pitch = -62.0, scale = 1.0}, panel = {name = 1704438437, text = 691026122, icon = 2164615260, hidden_meshes = {3303013605, 656425078, 1013569271, 3516146179}, hidden_locators = {923022909, 4081284803, 2313134961}, hidden_texts = {1899787537}, line_units = 40}, keys = {controls = {1332654303, 2748927068}, enter = 1981080283, click = 1651523701, back = 3011112225, right_click = 3473063670, up = 1197218715, down = 3259546669, left = 2765147006, right = 2075023265, func1 = 637335895, func2 = 3170216173, func3 = 3421673595, func4 = 1435897304, previous_page = 3966226594, next_page = 942075773, preview_previous = 1970176280, preview_next = 2704260807, mouse_left = 749879980, wheel_up = 2649361876, wheel_down = 1098743808, open_role = 337763733, open_footer = 318752275, glyph_enter = 2750714971, glyph_func1 = 203473330, glyph_func2 = 2387151820, glyph_func3 = 3794706590, glyph_func4 = 2085238077, glyph_step = 18, page_word = 80343219, save_text = 2306442081, accept_text = 1847312674, select_text = 2563379934}, summary = {detail_view = "builds", columns = 2, first = {1216.0, -366.0}, column_dx = 446.0, pitch = -53.0, spirit_dy = -14.0, scale = 0.85}, preview = {player_pages = {{page = "VRFW.Moves", kinds = {"moves"}}, {page = "VictoryRoadDeluxe.Spirit", kinds = {"spirit"}}, {page = "VRFW.Equipment", kinds = {"equipment"}}, {page = "VRFW.TeamPassives", kinds = {"passives", "custom_passive"}}}, last_pages = {"used_in"}, passives_per_page = 2, text_lines = 4, page_glyphs = "<CMD_FUNCL2> <CMD_FUNCR2>", passive_tags = {{tag = 1140121255, text = "[CPASSIVE01]"}, {tag = 2769827636, text = ""}}}, key_hints = {glyph_node = 950238781, glyph_centre = {-209, 0}, glyph_half = 26, hidden_meshes = {3491851413}, hidden_texts = {378156699}, medal = {glyph = "<CMD_FUNCL2>", gap = 8}, footer = {glyph = "<CMD_FUNCR2>", key_node = 950238781}, rows = {left = 69, right = 584, first_y = -423, pitch = -72}, text_centre = {-104, 0}, words_node = 378156699, reset_text = 108624977, level_icon = {instance = 0, dx = -34, dy = 0}, level_key = {instance = 1, dx = -34, dy = -24, glyph = "<CMD_FUNC1>"}, reset = {instance = 2, dx = 46, glyph = "<CMD_FUNC3>", plate_mesh = 3491851413}}, card_skin_button = {label_text = 1022295317, gap = 56, glyph_w = 52, card_gap = 10, card_size = 64, card_w = 90, label_dy = -52, label_scale = 0.6}, keyboard = {force_end = 3351189333, cancelled = 1447363287, only_spaces = 2431241294, max_length = 20, open_tries = 2, open_wait_frames = 10, name_cut = 26}, medal = {scale = 0.62, plate_half = 68, gap = -4, card_top_nodes = {3345942320, 3491095421}, plate_atlas = 1461205148, plate_target = 1212007845, plate = {4264092250, 2386695893, 2633480507}, medal_atlas = 2868599811, medal_target = 2187179074, medal_mesh = 731693558, hidden_locators = {2861675684, 3453619769, 239073744}, shown_locator = 2536941674, hidden_text = 389802871, cursor = 3313461902}, roles = {items = {2607368153, 3966662479}, names = {1590907564, 3955433084, 3622666013}, descriptions = {3235392771, 2044180516, 1324974481}, effects = {3473067063, 3551727156, 3654633679}, last = 2}}
+Board.SETS = {layers = {back = 2662185528, list = 3081470743, row = 1580904905, file_button = 1610462141, cell = 954531053, build_plate = 3970603375, button = 2051664677, medal = 1698737549, key_hint = 2092682220, skin_key = 4017141890, skin_label = 4234774975, skin_card = 3134030208, card = 1774956026, detail = 2628045944, guide = 3078308064, shadow = 858725131, model = 2917320188}, priority = {medal = 660, key_hint = 661, skin_card = 661, button = 560, back = 880, list = 881, row = 882, file_button = 883, cell = 883, build_plate = 884}, list = {rows = 6, file_row = 5, cell_rows = 5, columns = 2, touch = 688754292, back_atlas = 2311471971, back_sprite = 515167937, back_slot = 3512665951, back_alpha = 1.0, plate_on = 2334302522, plate_off = 2022529787, text_on = 931545948, text_off = 3705682548, hidden_meshes = {1697431574, 4215821749, 2172872396, 1255155594}, hidden_locators = {442049775, 3426045766}, hidden_numbers = {3334923667, 3974820126}, icon_mesh = 2164615260, icon_slot = 566439826, small_icon_mesh = 2384755812, check_mesh = 2309656400, frame_hidden_locators = {1839509013, 1060758565}, cursor = 3313461902, grey = "[CGRAYOUT04]", grey_end = "[C]", disabled_shade = 0.5, disabled_color = 0.5, gray_material = 643056375}, file_icons = {atlas = 1959586321, export_lit = 3215524587, export_dark = 2734168958, import_lit = 1136846171, import_dark = 1768276757}, cell_crest = {mesh = 2164615260, texture = 566439826}, build_plates = {shown = 4, first = {1250.0, -546.0}, pitch = -62.0, scale = 1.0}, panel = {name = 1704438437, text = 691026122, icon = 2164615260, hidden_meshes = {3303013605, 656425078, 1013569271, 3516146179}, hidden_locators = {923022909, 4081284803, 2313134961}, hidden_texts = {1899787537}, line_units = 40}, keys = {controls = {1332654303, 2748927068}, enter = 1981080283, click = 1651523701, back = 3011112225, right_click = 3473063670, up = 1197218715, down = 3259546669, left = 2765147006, right = 2075023265, func1 = 637335895, func2 = 3170216173, func3 = 3421673595, func4 = 1435897304, previous_page = 3966226594, next_page = 942075773, preview_previous = 1970176280, preview_next = 2704260807, mouse_left = 749879980, wheel_up = 2649361876, wheel_down = 1098743808, open_footer = 318752275, glyph_enter = 2750714971, glyph_func1 = 203473330, glyph_func2 = 2387151820, glyph_func3 = 3794706590, glyph_func4 = 2085238077, glyph_step = 18, page_word = 80343219, save_text = 2306442081, accept_text = 1847312674, select_text = 2563379934}, summary = {detail_view = "builds", columns = 2, first = {1216.0, -366.0}, column_dx = 446.0, pitch = -53.0, spirit_dy = -14.0, scale = 0.85}, preview = {player_pages = {{page = "VRFW.Moves", kinds = {"moves"}}, {page = "VictoryRoadDeluxe.Spirit", kinds = {"spirit"}}, {page = "VRFW.Equipment", kinds = {"equipment"}}, {page = "VRFW.TeamPassives", kinds = {"passives", "custom_passive"}}}, last_pages = {"used_in"}, passives_per_page = 2, text_lines = 4, page_glyphs = "<CMD_FUNCL2> <CMD_FUNCR2>", passive_tags = {{tag = 1140121255, text = "[CPASSIVE01]"}, {tag = 2769827636, text = ""}}}, key_hints = {glyph_node = 950238781, glyph_centre = {-209, 0}, glyph_half = 26, hidden_meshes = {3491851413}, hidden_texts = {378156699}, footer = {glyph = "<CMD_FUNCR2>", key_node = 950238781}, rows = {left = 69, right = 584, first_y = -423, pitch = -72}, text_centre = {-104, 0}, words_node = 378156699, reset_text = 108624977, level_icon = {instance = 0, dx = -34, dy = 0}, level_key = {instance = 1, dx = -34, dy = -24, glyph = "<CMD_FUNC1>"}, reset = {instance = 2, dx = 46, glyph = "<CMD_FUNC3>", plate_mesh = 3491851413}}, card_skin_button = {label_text = 1022295317, gap = 56, glyph_w = 52, card_gap = 10, card_size = 64, card_w = 90, label_dy = -52, label_scale = 0.6}, keyboard = {force_end = 3351189333, cancelled = 1447363287, only_spaces = 2431241294, max_length = 20, open_tries = 2, open_wait_frames = 10, name_cut = 26}, medal = {scale = 0.62, plate_half = 68, gap = -4, card_top_nodes = {3345942320, 3491095421}, plate_atlas = 1461205148, plate_target = 1212007845, plate = {4264092250, 2386695893, 2633480507}, medal_atlas = 2868599811, medal_target = 2187179074, medal_mesh = 731693558, hidden_locators = {2861675684, 3453619769, 239073744}, shown_locator = 2536941674, hidden_text = 389802871, cursor = 3313461902, left_room = 60}, roles = {items = {2607368153, 3966662479}, last = 2}}
 -- The part runs as its own function so its locals do not count against the screen chunk's 200.
 local function set_list_part()
   local S = Board.SETS
@@ -4299,7 +4299,8 @@ set_list_part()
 -- sets» button opens the shown player's saved builds in the active team, a page at a time (L1 / R1), with the
 -- export and import row under them; while card builds run it lists the player's dock slots instead (build slot N = team
 -- dock N, two cells a row with the team crests, then the saved builds; section «the dock slots»). A set keeps the six moves, the Spirit and the Mix, the five equipment items, the
--- custom passive, the configured passives, the staff role and the team kit. Runtime: Framework/Scripts/PlayerSets/player_sets.lua
+-- custom passive, the configured passives and the team kit (a set saved before 2026-11-30 may keep a staff role: it is
+-- read and kept, never put on the player, since the team slot gives the role). Runtime: Framework/Scripts/PlayerSets/player_sets.lua
 -- and the team loadout store; layout: player_sets_layout.toml.
 -- The part runs as its own function so its locals do not count against the screen chunk's 200.
 local function player_sets_part()
@@ -4316,10 +4317,6 @@ local function player_sets_part()
     IMPORT_LIST = 574755326,
     IMPORT_ENTRY = 1497395228,
     IMPORT_READ = 4275939457,
-    GET_ROLE = 542663651,
-    SET_ROLE = 3634977842,
-    ADD_ITEM = 1897915498,                 -- (item, count, flag) -> the inventory handle
-    DELETE_ITEM = 425598937,                -- (item, count)
     ITEM_PARAM = 1883585771,              -- (item, 0) -> its name
     TEAM_INFO = 1033065575,            -- (dock, dock type, 7) -> has, kit
     CHARA_INFO = 4060384944,              -- (handle, 10) -> the player's name
@@ -4481,21 +4478,11 @@ local function player_sets_part()
   end
 
   -- -------------------------------------------------------------------------------------------- the current build
-  local function role()
-    local r = call(CMD.GET_ROLE, chara)
-    return type(r) == "number" and r or -1
-  end
-  Board.sets_role = role
-
   -- The shown player's build as a set: closed rows count as empty.
   local function current()
     local set = Builds.current(chara)
     for row = 1, Builds.MOVE_SLOTS do
       if Board.locked(row) then set.moves[row] = 0 end
-    end
-    local r = role()
-    if r >= 0 and r <= S.roles.last then
-      set.role = r
     end
     local has, kit = call(CMD.TEAM_INFO, dock_number, dock_type, 7)
     set.kit = (has and type(kit) == "number") and VRFW.ids.unsigned(kit) or 0
@@ -4771,21 +4758,6 @@ local function player_sets_part()
 
   -- -------------------------------------------------------------------------------------------- loading a set
   -- The inventory handle of an owned copy of `item` nobody wears; 0 and the skip reason when there is none.
-  -- The staff role: a free badge copy for the equip (retail shares stacks), given back when the role is refused.
-  local function set_role(wanted)
-    local item = S.roles.items[wanted]
-    if item ~= nil then
-      call(CMD.ADD_ITEM, item, 1, false)
-    end
-    local status, now = call(CMD.SET_ROLE, chara, wanted)
-    if status ~= 1 and item ~= nil then
-      call(CMD.DELETE_ITEM, item, 1)
-    end
-    Board.log("role", wanted, "status", tostring(status), "now", tostring(now))
-    return status, now
-  end
-  Board.sets_set_role = set_role
-
   local function skip_text(reason, kind, value)
     local label
     if kind == "move" then
@@ -4794,8 +4766,6 @@ local function player_sets_part()
       label = item_name(value)
     elseif kind == "custom" then
       label = text(TEXT.SUMMARY_PASSIVE, item_name(value))
-    elseif kind == "role" then
-      label = text(S.roles.names[value + 1])
     elseif kind == "passive_slot" then
       label = text(TEXT.PASSIVE_SLOT, value)
     elseif kind == "training" then
@@ -4821,10 +4791,6 @@ local function player_sets_part()
     end
     local writer = copying and Builds.copy or Builds.write
     writer(chara, set, skip, {moves = not Board.read_only()})
-    local now = role()
-    if set.role ~= nil and now >= 0 and now ~= set.role and set_role(set.role) ~= 1 then
-      skip("fail", "role", set.role)
-    end
     Board.log("player set load", set.name, "skipped", #skipped)
     if #skipped > 0 then
       Board.sound("REFUSED")
@@ -5386,7 +5352,7 @@ local function player_sets_part()
     end
     funcLuaMenuCommand(1491630496, layer, instance, S.priority.button, true)
     funcLuaMenuCommand(1083631230, layer, 625330766, text(TEXT.BUTTON), instance)
-    -- no key glyph on the button: it opens with Enter or a click (L2 is the role picker's, parts/role_medal.lua)
+    -- no key glyph on the button: it opens with Enter or a click
     funcLuaMenuCommand(1083631230, layer, 950238781, "", instance)
     funcLuaMenuCommand(1774843228, layer, instance, 3313461902, false)
     return true
@@ -5451,7 +5417,7 @@ local function set_preview_part()
   local TEXT = {
     PAGE = 2425336263, STAT_LINE = 579118901,
     KEEPS_PASSIVES = 3476114653,
-    EMPTY = 1445842712, ROLE = 1722448635,
+    EMPTY = 1445842712,
     SPIRIT = 4291225612, MIX = 1073211803,
     TITLES = {
       stats = 1772983670, moves = 2077620974,
@@ -5604,9 +5570,6 @@ local function set_preview_part()
       end
     end
     local lines = {#list > 0 and table.concat(list, ", ") or grey(text(TEXT.EMPTY))}
-    if set.role ~= nil then
-      lines[#lines + 1] = text(TEXT.ROLE, text(S.roles.names[set.role + 1]))
-    end
     return table.concat(lines, "\n"), 0
   end
 
@@ -5770,7 +5733,7 @@ local function set_preview_part()
   end
 
   -- The summary's lines of `set`: worn now (`worn`), the teams that hold the same build, the passives, the custom
-  -- passive, the equipment and the role.
+  -- passive and the equipment (an old set's role is not shown: the team slot gives the role, owner 2026-11-30).
   local function summary_lines(set, names, worn)
     local lines = {}
     if worn then
@@ -5794,9 +5757,6 @@ local function set_preview_part()
       if item ~= 0 then items[#items + 1] = names.item(item) end
     end
     lines[#lines + 1] = summary_line("equipment", #items > 0 and table.concat(items, ", ") or text(TEXT.EMPTY))
-    if set.role ~= nil then
-      lines[#lines + 1] = text(TEXT.ROLE, text(S.roles.names[set.role + 1]))
-    end
     return table.concat(lines, "\n")
   end
 
@@ -5844,15 +5804,15 @@ end
 set_preview_part()
 
 -- The role medal part of victoryroaddeluxe_skill_board_menu, ported from CharacterReforged's skill table: the ability
--- board's coach / manager slot drawn small above the player card. Pointing at it lights it and names the role; a click
--- (or Enter on it, or L2 on the board) opens the role picker, whose pick goes through CMND_VICTORYROADDELUXE_SET_ROLE
--- (Framework/Scripts/PlayerSets/board_role.lua). The medal hangs on the large card's free attach point (Board.hang_on_card), so the
+-- board's coach / manager slot drawn small above the player card. It only shows the role (owner 2026-11-30): the team
+-- slot gives it (Characters/PlayerSets/Scripts/board_role.lua), so it takes no focus and opens no picker; it is drawn
+-- again for each player the board shows (CMND_VICTORYROADDELUXE_GET_ROLE). The medal hangs on the large card's free attach point (Board.hang_on_card), so the
 -- engine carries it through the card's open and L1 / R1 animations; the script sets its place on the card only at its
 -- events. Layout: player_sets_layout.toml [medal] and [roles].
 -- The part runs as its own function so its locals do not count against the screen chunk's 200.
 local function role_medal_part()
   local S = Board.SETS
-  local L, M, R, K = S.layers, S.medal, S.roles, S.keys
+  local L, M, R = S.layers, S.medal, S.roles
   -- VRFW.commands is filled after the chunk loads: its commands are read where they are called.
   local CMD = {
     GET_ROLE = 542663651,
@@ -5862,22 +5822,11 @@ local function role_medal_part()
     LOCAL_SCALE = 3778714801,      -- (layer, x, y, z, instance)
     MESH_POSE = 2373227714,                -- (layer, instance, node) -> x, y, z, found (layer-local, y up)
     MESH = 3405944500,
-    CURSOR = 381797568,
+    CURSOR = 381797568,              -- the medal's own cursor locator: kept off (it takes no focus)
   }
-  local TEXT = {
-    GUIDE = 503624837, TITLE = 4289465307,
-    NOW = 1722448635, FAILED = 1430162056,
-    NO_RECORD = 561103939, SERVICE_MISSING = 244290278,
-    NEED_MATCHES = 2903213148,
-  }
-  local STATUS = {OK = 1, NO_RECORD = -5, NEED_MATCHES = -10}
   -- The medal's place on the card (card pixels from its free attach point, y up), whether it was placed, the shift it
   -- was placed for and the card frame's top it stands on.
-  local medal = {placed = false, x = nil, y = nil, shift = nil, top = nil, covered = false, hover = false}
-
-  local function text(id, value)
-    return Board.sets_text(id, value)
-  end
+  local medal = {placed = false, x = nil, y = nil, shift = nil, top = nil, covered = false}
 
   -- The shown player's role (0 none, 1 coach, 2 manager, 3 another badge); -5 without a saved record, -1 when off.
   local function role()
@@ -5940,114 +5889,6 @@ local function role_medal_part()
     funcLuaMenuCommand(CMD.MESH, L.medal, M.medal_mesh, item ~= nil, 0)
   end
 
-  -- The refusal of the role picker for role answer `r`, or nil when the picker may open.
-  local function refusal(r)
-    if r == -1 then
-      return text(TEXT.SERVICE_MISSING)
-    elseif r < 0 then
-      return text(TEXT.NO_RECORD)
-    end
-    return nil
-  end
-
-  local function guide_line()
-    local r = role()
-    return refusal(r) or text(TEXT.NOW, text(R.names[r + 1] or R.names[1]))
-  end
-
-  local function cursor(on)
-    if on then
-      funcLuaMenuCommand(CMD.CURSOR, L_ROW, M.cursor, Board.ROWS + 1, Board.ROWS + 1)
-      funcLuaMenuCommand(CMD.CURSOR, L.medal, M.cursor, 0, 1)
-    else
-      funcLuaMenuCommand(CMD.CURSOR, L.medal, M.cursor, 1, 1)
-      Board.show_focus()
-    end
-  end
-
-  local function hover(on)
-    if medal.hover == on then
-      return
-    end
-    medal.hover = on
-    cursor(on)
-    if on then
-      Board.sound("MOVE")
-      Board.sets_guide_line(guide_line())
-    end
-  end
-
-  local function role_row(k, e, selected)
-    local LIST = S.list
-    Board.sets_row_base(L.row, k, {name = e.name, check = e.current}, selected)
-    local item = R.items[e.role]
-    if item ~= nil then
-      funcLuaMenuCommand(VRFW.commands.SET_SPRITE, L.row, M.medal_atlas, item, LIST.icon_slot, 0, k)
-    else
-      funcLuaMenuCommand(VRFW.commands.SET_SPRITE, L.row, M.plate_atlas, M.plate[1], LIST.icon_slot, 0, k)
-    end
-    funcLuaMenuCommand(CMD.MESH, L.row, LIST.icon_mesh, true, k)
-  end
-
-  local function role_focus(e)
-    local description, effect = text(R.descriptions[e.role + 1]), text(R.effects[e.role + 1])
-    Board.sets_panel(e.name, (description ~= "" and effect ~= "") and (description .. " " .. effect) or (description .. effect))
-  end
-
-  --- Opens the role picker for the shown player (inside the screen's action coroutine) and sets the role he picks.
-  function Board.role_picker_open()
-    local now = role()
-    local why = refusal(now)
-    if why ~= nil then
-      Board.sound("REFUSED")
-      VRFW.menu_input.while_off(Board.MENU, VRFW.question.notice, why)
-      return
-    end
-    Board.sound("DECIDE")
-    local list = {}
-    for r = 0, R.last do
-      list[#list + 1] = {role = r, name = text(R.names[r + 1]), current = r == now}
-    end
-    Board.header_title(text(TEXT.TITLE))
-    local ok, pick = pcall(Board.sets_list, list, math.max(0, math.min(R.last, now)), {
-      row = role_row, focus = role_focus, guide = text(TEXT.GUIDE),
-      keys = function()
-        return {{text = K.select_text, glyph = K.glyph_enter, input = K.enter, act = "pick"}}
-      end,
-      act = function()
-        Board.sound("DECIDE")
-        return "close"
-      end})
-    Board.header_title(nil)
-    if not ok then
-      error(pick, 0)
-    end
-    if pick >= 0 and pick ~= now then
-      local status, after = Board.sets_set_role(pick)
-      if status == STATUS.OK then
-        Board.sound("DECIDE")
-      else
-        Board.sound("REFUSED")
-        local message = status == STATUS.NO_RECORD and text(TEXT.NO_RECORD)
-          or status == STATUS.NEED_MATCHES and text(TEXT.NEED_MATCHES, after)
-          or text(TEXT.FAILED, status)
-        VRFW.menu_input.while_off(Board.MENU, VRFW.question.notice, message)
-      end
-    end
-    pcall(draw)
-    update_chara_status()
-  end
-
-  Board.sets_add_zone({
-    id = "role_medal",
-    layer = L.medal,
-    hover = hover,
-    guide = guide_line,
-    click = function()
-      Board.run(Board.role_picker_open)
-    end,
-  })
-
   local cover_changed = Board.sets_cover_changed
   function Board.sets_cover_changed(covered)
     cover_changed(covered)
@@ -6061,7 +5902,7 @@ local function role_medal_part()
       return setup_layer(layer, instance)
     end
     funcLuaMenuCommand(CMD.PRIORITY, layer, instance, S.priority.medal, true)
-    medal.placed, medal.covered, medal.hover = false, false, false
+    medal.placed, medal.covered = false, false
     funcLuaMenuCommand(CMD.CURSOR, L.medal, M.cursor, 1, 1)
     funcLuaMenuCommand(CMD.LOCAL_SCALE, L.medal, M.scale, M.scale, 1, 0)
     Board.hang_on_card(L.medal)
@@ -6097,18 +5938,6 @@ local function role_medal_part()
     end
   end
 
-  -- L2 on the board opens the role picker, as Enter or a click on the medal does (its glyph stands beside the medal).
-  local on_function = Board.on_function
-  function Board.on_function(key_id, ...)
-    if key_id == K.open_role then
-      if not Board.busy() and not Board.closing then
-        Board.run(Board.role_picker_open)
-      end
-      return
-    end
-    return on_function(key_id, ...)
-  end
-
   --- How far right of the card's middle the medal stands (px); a later part that puts a piece beside it answers more.
   function Board.medal_shift()
     return 0
@@ -6125,15 +5954,15 @@ local function role_medal_part()
 end
 role_medal_part()
 
--- The key hints part of victoryroaddeluxe_skill_board_menu: the L2 glyph left of the role medal (L2 opens the role
--- picker; its own layer, hung on the large card with the medal, so its place is in the card's pixels) and the R2 glyph in the footer button's own key slot (R2 runs the footer button's action, «Train»), where it
+-- The key hints part of victoryroaddeluxe_skill_board_menu: the R2 glyph in the footer button's own key slot (R2 runs
+-- the footer button's action, «Train»), where it
 -- covers no text of the footer guide line under the button. The glyphs are the game's key tags, so they follow the
 -- device (pad L2 / R2 or the keyboard's keys). The focused move row also gets, left of it, the evolution mark of the move's
 -- NEXT grade with the level-up key's glyph on its bottom edge (hidden at the last grade and on an empty slot), and right
 -- of it the reset hint (the Y glyph tag and the game's «Reset» text on the guide's own pill, as the game's button
 -- guides; hidden on a locked or read-only row). Layout:
 -- player_sets_layout.toml [key_hints], the row hints in the layer's pixels (origin top left, y up); layers:
--- Interface/Menus/SkillBoard/player_sets.toml (the row hints: instances 0-2 of the key hint layer; the L2 glyph: the medal key layer).
+-- Interface/Menus/SkillBoard/player_sets.toml (the row hints: instances 0-2 of the key hint layer).
 -- The part runs as its own function so its locals do not count against the screen chunk's 200.
 local function key_hints_part()
   local S = Board.SETS
@@ -6148,8 +5977,6 @@ local function key_hints_part()
   -- Per hint ("layer:instance"): the place it was put at ("x,y") and whether it shows.
   local shown = {}
   local placed = {}
-  -- The L2 glyph: the medal key layer's one instance.
-  local MEDAL = {layer = L.medal_key, instance = 0}
   local covered = false
   -- The commands' names in VRFW.commands, read at call time: VRFW exists only once the patch files ran, after the chunk.
   local LEVEL = {
@@ -6247,12 +6074,6 @@ local function key_hints_part()
   end
 
   local function place()
-    local mx, my, half = Board.role_medal_at()
-    if mx ~= nil then
-      put(MEDAL, mx - half - H.medal.gap - H.glyph_half, my)
-    else
-      put(MEDAL, nil)
-    end
     place_row_hints()
   end
 
@@ -6282,20 +6103,15 @@ local function key_hints_part()
 
   local setup_layer = Board.setup_layer
   function Board.setup_layer(layer, instance)
-    if layer ~= L.key_hint and layer ~= MEDAL.layer then
+    if layer ~= L.key_hint then
       return setup_layer(layer, instance)
     end
     Board.key_hint_setup(layer, instance)
-    if layer == MEDAL.layer then
-      funcLuaMenuCommand(CMD.TEXT, layer, H.glyph_node, H.medal.glyph, instance)
-      Board.hang_on_card(layer)
-    elseif instance == H.reset.instance and H.reset.plate_mesh ~= nil then
+    if instance == H.reset.instance and H.reset.plate_mesh ~= nil then
       -- The reset hint keeps the guide's own pill behind its key and words.
       funcLuaMenuCommand(CMD.MESH, layer, H.reset.plate_mesh, true, instance)
     end
-    if layer == L.key_hint then
-      row_hints[instance] = nil
-    end
+    row_hints[instance] = nil
     local id = layer .. ":" .. instance
     shown[id], placed[id], opened[id] = false, nil, false
     place_safely()
@@ -6303,18 +6119,16 @@ local function key_hints_part()
   end
 
   -- The open of a hint's instance: from now on it takes its place and shows. The screen's first open runs the same
-  -- placement as a player change; until 2026-11-28 a hint placed only before its instance's open (the medal's place
-  -- comes with the board's first focus, before the group's layers open) stayed hidden until the first L1 / R1.
+  -- placement as a player change; until 2026-11-28 a hint placed only before its instance's open stayed hidden until
+  -- the first L1 / R1.
   local open_layer = Board.open_layer
   function Board.open_layer(layer, instance)
-    if layer ~= L.key_hint and layer ~= MEDAL.layer then
+    if layer ~= L.key_hint then
       return open_layer(layer, instance)
     end
     local id = layer .. ":" .. instance
     opened[id], shown[id], placed[id] = true, nil, nil
-    if layer == L.key_hint then
-      row_hints[instance] = nil
-    end
+    row_hints[instance] = nil
     place_safely()
     return true
   end
@@ -6337,10 +6151,10 @@ local function key_hints_part()
   end
 
   -- The hints follow the board's events, never a frame: a focus change (Board.show_focus, also run by every refresh), a
-  -- player change, the end of an action (a placement, a picker, a level up, the training mode), the role medal's move,
+  -- player change, the end of an action (a placement, a picker, a level up, the training mode),
   -- the rows' cover (above) and the setup and open of a hint's instance (above). Until 2026-11-24 a Step placed them every frame,
   -- reading the focused move's grade with three commands each time.
-  for _, name in ipairs({"show_focus", "player_changed", "action_ended", "medal_moved"}) do
+  for _, name in ipairs({"show_focus", "player_changed", "action_ended"}) do
     local inner = Board[name]
     Board[name] = function(...)
       inner(...)
@@ -6498,12 +6312,12 @@ local function card_skin_button_part()
     end
   end
 
-  -- The medal row (the medal's key glyph, the medal, this button) centred where the medal stood alone.
+  -- The medal row (the room left of the medal, the medal, this button) centred where the medal stood alone.
   function Board.medal_shift()
     if not state.on then
       return 0
     end
-    return -(width() - (H.medal.gap + 2 * H.glyph_half)) / 2
+    return -(width() - S.medal.left_room) / 2
   end
 
   local function own_layer(layer)
@@ -6593,12 +6407,13 @@ card_skin_button_part()
 -- The training mode part of victoryroaddeluxe_skill_board_menu, ported from CharacterReforged's skill table: the footer
 -- button «Train» turns the board itself into the training of the shown player. The move rows give way to the position
 -- row and the eight stat rows (retail equipment plates and bean gauges over one translucent backing), the focused row
--- shows its -1 / +1 key rings and the trade arrows, the detail card shows the focused stat: on its band a bar split into
--- the base value and the Freedom, and the total (owner design 2026-11-28); under the band one box per match action the
--- stat feeds (every mod's VRFW.Character.StatUse, CMND_VRFW_STAT_USE) with the amount it adds at that total. The retail stat radar stays hidden: the rows already show every value, and the radar lay under the
--- card. Rules and storage are the training runtime (CMND_VICTORYROADDELUXE_TRAINING_*);
+-- shows its -1 / +1 key rings and the trade arrows, the detail card shows the focused stat (owner design 2026-11-30):
+-- one header row (icon and name, a bar of base / trained / talent / Libertad segments, the total) and under it a grid
+-- of the match actions the stat feeds (every mod's VRFW.Character.StatUse, CMND_VRFW_STAT_USE) with the amount each
+-- adds at that total. The retail stat radar stays hidden: the rows already show every value, and the radar lay under
+-- the card. Rules and storage are the training runtime (CMND_VICTORYROADDELUXE_TRAINING_*);
 -- layers: Menus/SkillBoard/training_mode.toml; values: training_mode_layout.toml.
-Board.TRAINING = {layers = {panel = 222879074, row = 1140946328, gauge = 2215706695, talent = 628488734, cell = 613590603, arrow = 2010308691, keys = 1536910661, card = 4177639802, head = 1223087925, use_line = 1087653015}, counts = {rows = 9, cells = 1, arrow_rows = 9, keys = 2, stat_rows = 8}, priority = {panel = 499, backing = 501, row = 502, gauge = 503, talent = 504, arrow = 504, keys = 505, card = 655, cell = 670, head = 671, use = 671}, stats = {slots = 9, names = {493890773, 3206121007, 3492422219, 3740714941, 2851206955, 2895498128, 3773956166, 1534012310, 29160542}, fallback_rows = {0, 1, 2, 3, 4, 5, 6, 8}, radar_axes = 7, radar_entries = 8, status_field = 14}, positions = {names = {3549312468, 3734264026, 1473290723, 2249333418}}, atlas = {own = 4061691096}, scale = {floor = 100, headroom = 1.15, step = 50}, row = {list_locators = {1307475940, 3571920478, 2749374152}, hidden_meshes = {3515732558, 3830297508, 303536660}, focus = 155463921, text = 456522680, style = 2566500265, plate = 970690259, plate_box = {-283, 36, 303, 80}, dim_alpha = 0.45}, position_row = {centre_x = 0, text_x = -214, line_dy = 0, key_gap = 30, dim_alpha = 0.6, icon_size = {56, 40}, icon_pad = 8, space_width = 9, char_width = 17, arrow_left = "←", arrow_right = "→", icon_mesh = 303536660, icon_slot = 1875672568}, touch = {row = 688754292, key_ring = 3449512431}, gauge = {number_current = 3484572139, number_next = 1455097937, number_max = 1533119290, rate = 1200811757, rate_lowered = 2611748497, rate_group = 1996459178, icon_mesh = 3653430537, icon_slot = 1677943612, icon_atlas = 502529699, origin = 1517329426, origin_x = 160, scale = 0.78, bar = 3407907417, track_size = {176, 16}, track_at = {-64, -13}, bar_x = {-69, 141}, bar_height = 20, bar_top = -10, slash = 3341153111, pill = 3904782638, pill_slot = 1215825632, icon_pad = 8, icon_y = 28, moves = {{node = 3992708499, at = {53, 32}}, {node = 3341153111, at = {53, 28}}, {node = 1962062889, at = {75, 26}}}}, talent = {atlas = 3831516206, sprite = 591388682, quad = 720708095, slot = 2201244747, hidden = {3904782638, 3653430537, 3341153111, 501779097}, fill_at = {-59, -13}, fill_w = 166, height = 16}, backing = {x0 = 86, x1 = 294, sprite = 368695137, parked_x = -5000}, icons = {retail_count = 7, retail_format = "icon_parameter%02d", dark_prefix = "victoryroaddeluxe_training_"}, key_rings = {scale = 0.5, text = 950238781, rate = 1996459178, left_dx = -80, right_dx = 140, dy = 0, glyph_left = 539198717, glyph_right = 2378766013}, arrows = {up = 1286461467, down = 1363743068, sides = {1597519943, 1233172029}, number = 95753510, number_styles = {2612831244, 45479350, 563832214, 1261127012, 601742287, 1231944509}, atlas = 270816588, up_sprite = {1543931338, 3306148976}, down_sprite = {1105349773, 3639287095}}, cells = {label = 2765163497, value = 3605894127, label_style = 2473950641, value_style = 1229841141, places = {{node = 1535596773, at = {1833, -580}}}}, card_text = {header_secondary = 14077680, header_value = 9888255, box_primary = 2634832, box_secondary = 7240339, box_value = 1349330, base = 3108832, trained = 2334791, talent = 9064400}, head = {at = {12, 16}, bar = {911, 14}, parts = {970690259, 2583835390, 810719638}, slots = {2417687399, 1453818910, 1536293299}, atlases = {4061691096, 4061691096, 3831516206}, sprites = {3382217206, 2604372191, 591388682}, texts = {456522680, 2185013762, 4114324116}, style = 2853358826, shown_locators = {1307475940, 3571920478, 2749374152}, hidden_meshes = {3515732558, 3830297508, 303536660, 155463921, 2420990283, 4025646555, 3880407517, 2334051246}}, uses = {pad = 12, top = 68, columns = 2, column_w = 455, row_h = 28, name_w = 210, char_width = 13, ellipsis = "…", capacity = 18, line_mesh = 2583835390, line_slot = 1453818910, line_sprite = 1087653015, icon_mesh = 303536660, icon_slot = 1875672568, name_text = 456522680, rule_text = 2185013762, amount_text = 4114324116, name_style = 2853358826, rule_style = 2853358826, amount_style = 2473950641, shown_locators = {1307475940, 3571920478, 2749374152}, hidden_meshes = {970690259, 3515732558, 3830297508, 810719638, 155463921, 2420990283, 3880407517, 4025646555, 2334051246}, figure_format = "%g", decimals = 2}, card = {x0 = 985, x1 = 1920, pad = 12, icon = 56, gap = 10, name_x = -261, box_below = 96, band_y = 284, band_height = 72, icon_y = 276, band_sprite = 1574850602, band_slot = 243934124, bands = {1125548721, 3384915402}, icon_mesh = 2164615260, icon_slot = 566439826, name = 1704438437, name_at = {-261, 278, 480, 36}, flavor = 691026122, freedom_at = {236, 323, 180, 26}, band_default = {-275, 200, 525, 128}, icon_default = {78, 214, 170, 170}, name_default = {-261, 176, 497, 36}, flavor_default = {-335, 96, 911, 112}, white_card_atlas = 3044635609, white_card_sprite = 4216311846, white_card_height = 212, hidden_locators = {2313134961, 923022909, 4081284803}, hidden_meshes = {563708378, 1013569271, 559600405, 1220252763, 1252573939, 3543352325, 3303013605, 3516146179, 656425078}, hidden_texts = {1899787537}, hidden_numbers = {2223127589, 3424269865}, tension_format = "_tension_on%02d", tension_count = 10}, keys = {open_wait = 30, hold_gap = 14, hold_repeats = 6, big_step = 10, back_glyph = 1582778933, back_text = 430212020}, sounds = {cursor = 2500047763}, runtime = {off_reason = "training off", pool_rule = "pool"}, texts = {guide = 1435125760, freedom_label = 2004257510, base_label = 4193886334, talent_label = 3207839114, trained_label = 1781905573, total_label = 3313470707, no_trade = 1442502531, floor_base = 4116808802, floor = 3926655822, cap = 3382966714, pool_empty = 2404651749, position_label = 1292869471, position_guide = 2302019714, position_single = 2682366457, ask_position = 665185940, ask_discard = 2797176340, ask_switch = 572621265, ask_reset = 708193837, save_failed = 127676228, saved = 2913601093, no_loader = 1863844885, no_data = 4181558489}}
+Board.TRAINING = {layers = {panel = 222879074, row = 1140946328, gauge = 2215706695, talent = 628488734, arrow = 2010308691, keys = 1536910661, card = 4177639802, head = 1223087925, use_line = 1087653015}, counts = {rows = 9, arrow_rows = 9, keys = 2, stat_rows = 8}, priority = {panel = 499, backing = 501, row = 502, gauge = 503, talent = 504, arrow = 504, keys = 505, card = 655, head = 671, use = 671}, stats = {slots = 9, names = {493890773, 3206121007, 3492422219, 3740714941, 2851206955, 2895498128, 3773956166, 1534012310, 29160542}, fallback_rows = {0, 1, 2, 3, 4, 5, 6, 8}, radar_axes = 7, radar_entries = 8, status_field = 14}, positions = {names = {3549312468, 3734264026, 1473290723, 2249333418}}, atlas = {own = 4061691096}, scale = {floor = 100, headroom = 1.15, step = 50}, row = {list_locators = {1307475940, 3571920478, 2749374152}, hidden_meshes = {3515732558, 3830297508, 303536660}, focus = 155463921, text = 456522680, style = 2566500265, plate = 970690259, plate_box = {-283, 36, 303, 80}, dim_alpha = 0.45}, position_row = {centre_x = 0, text_x = -214, line_dy = 0, key_gap = 30, dim_alpha = 0.6, icon_size = {56, 40}, icon_pad = 8, space_width = 9, char_width = 17, arrow_left = "←", arrow_right = "→", icon_mesh = 303536660, icon_slot = 1875672568}, touch = {row = 688754292, key_ring = 3449512431}, gauge = {number_current = 3484572139, number_next = 1455097937, number_max = 1533119290, rate = 1200811757, rate_lowered = 2611748497, rate_group = 1996459178, icon_mesh = 3653430537, icon_slot = 1677943612, icon_atlas = 502529699, origin = 1517329426, origin_x = 160, scale = 0.78, bar = 3407907417, track_size = {176, 16}, track_at = {-64, -13}, bar_x = {-69, 141}, bar_height = 20, bar_top = -10, slash = 3341153111, pill = 3904782638, pill_slot = 1215825632, icon_pad = 8, icon_y = 28, moves = {{node = 3992708499, at = {53, 32}}, {node = 3341153111, at = {53, 28}}, {node = 1962062889, at = {75, 26}}}}, talent = {atlas = 3831516206, sprite = 591388682, quad = 720708095, slot = 2201244747, hidden = {3904782638, 3653430537, 3341153111, 501779097}, fill_at = {-59, -13}, fill_w = 166, height = 16}, backing = {x0 = 86, x1 = 294, sprite = 368695137, parked_x = -5000}, icons = {retail_count = 7, retail_format = "icon_parameter%02d", dark_prefix = "victoryroaddeluxe_training_"}, key_rings = {scale = 0.5, text = 950238781, rate = 1996459178, left_dx = -80, right_dx = 140, dy = 0, glyph_left = 539198717, glyph_right = 2378766013}, arrows = {up = 1286461467, down = 1363743068, sides = {1597519943, 1233172029}, number = 95753510, number_styles = {2612831244, 45479350, 563832214, 1261127012, 601742287, 1231944509}, atlas = 270816588, up_sprite = {1543931338, 3306148976}, down_sprite = {1105349773, 3639287095}}, card_text = {label = 13159896, value = 16777215, max_label = 15911244}, head = {bar_x = 330, bar_w = 461, bar_top = 12, bar_h = 48, min_segment_w = 112, label_y = 3, label_h = 22, value_y = 24, value_h = 22, label_style = 2749095121, value_style = 2749095121, fill = 970690259, fill_slot = 2417687399, label_text = 456522680, value_text = 2185013762, spare_text = 4114324116, atlas = 4061691096, segments = {{sprite = 3382217206, label = 326728212}, {sprite = 2604372191, label = 3653366875}, {sprite = 3870880667, label = 2923699122}, {sprite = 1141028447, label = 410170684}}, outline_sprite = 3914572599, outline_pad = 3, shown_locators = {1307475940, 3571920478, 2749374152}, hidden_meshes = {3515732558, 3830297508, 303536660, 155463921, 2420990283, 4025646555, 3880407517, 2334051246, 2583835390, 810719638}}, total = {x = 803, w = 120, label_y = 6, label_h = 24, value_y = 26, value_h = 44, label_style = 2473950641, value_style = 1229841141}, uses = {pad = 12, top = 80, columns = 3, rows = 3, cell = {298, 38}, gap = {8, 5}, icon_at = {8, 7, 24, 24}, name_at = {38, 6, 146, 26}, amount_at = {186, 6, 104, 26}, name_w = 146, char_width = 13, ellipsis = "…", plate = 2583835390, plate_slot = 1453818910, cell_sprite = 1514633091, empty_sprite = 1036963846, icon_mesh = 303536660, icon_slot = 1875672568, name_text = 456522680, rule_text = 2185013762, amount_text = 4114324116, name_style = 2853358826, amount_style = 2473950641, shown_locators = {1307475940, 3571920478, 2749374152}, hidden_meshes = {970690259, 3515732558, 3830297508, 810719638, 155463921, 2420990283, 3880407517, 4025646555, 2334051246}, figure_format = "%g", decimals = 2}, card = {x0 = 985, x1 = 1920, pad = 12, icon = 56, gap = 10, name_x = -261, band_y = 188, band_height = 72, icon_y = 180, band_sprite = 1574850602, band_slot = 243934124, bands = {1125548721, 3384915402}, icon_mesh = 2164615260, icon_slot = 566439826, name = 1704438437, name_at = {-261, 182, 240, 36}, flavor = 691026122, band_default = {-275, 200, 525, 128}, icon_default = {78, 214, 170, 170}, name_default = {-261, 176, 497, 36}, flavor_default = {-335, 96, 911, 112}, white_card_atlas = 3044635609, white_card_sprite = 4216311846, white_card_height = 212, hidden_locators = {2313134961, 923022909, 4081284803}, hidden_meshes = {563708378, 1013569271, 559600405, 1220252763, 1252573939, 3543352325, 3303013605, 3516146179, 656425078}, hidden_texts = {1899787537}, hidden_numbers = {2223127589, 3424269865}, tension_format = "_tension_on%02d", tension_count = 10}, keys = {open_wait = 30, hold_gap = 14, hold_repeats = 6, big_step = 10, back_glyph = 1582778933, back_text = 430212020}, sounds = {cursor = 2500047763}, runtime = {off_reason = "training off", pool_rule = "pool"}, texts = {guide = 1435125760, total_label = 3313470707, max_label = 2486541311, use_label = 3069681449, no_trade = 1442502531, floor_base = 4116808802, floor = 3926655822, cap = 3382966714, pool_empty = 2404651749, position_label = 1292869471, position_guide = 2302019714, position_single = 2682366457, ask_position = 665185940, ask_discard = 2797176340, ask_switch = 572621265, ask_reset = 708193837, save_failed = 127676228, saved = 2913601093, no_loader = 1863844885, no_data = 4181558489}}
 -- The part runs as its own function so its locals do not count against the screen chunk's 200.
 local function training_mode_part()
   local TL = Board.TRAINING
@@ -6634,12 +6449,13 @@ local function training_mode_part()
     selected = 0, map = {}, scale = nil, hint = nil, big_steps = false, frame = 0, last_direction = 0,
     last_frame = -100, repeats = 0, ready = {}, gauge_icon = {}, cursor_at = nil, covered = nil, dark_icons = nil,
     saved_notice = false, uses_at = nil, uses_over = {}, uses_logged = {}}
-  local counts = {[L.panel] = 1, [L.row] = N.rows, [L.gauge] = N.rows, [L.cell] = N.cells, [L.arrow] = 2 * N.arrow_rows,
-    [L.keys] = N.keys, [L.card] = 1, [L.head] = 1, [L.talent] = N.rows}
+  local counts = {[L.panel] = 1, [L.row] = N.rows, [L.gauge] = N.rows, [L.arrow] = 2 * N.arrow_rows,
+    [L.keys] = N.keys, [L.card] = 1, [L.talent] = N.rows}
   local priorities = {[L.panel] = TL.priority.panel, [L.row] = TL.priority.row, [L.gauge] = TL.priority.gauge,
-    [L.cell] = TL.priority.cell, [L.arrow] = TL.priority.arrow, [L.keys] = TL.priority.keys, [L.card] = TL.priority.card,
-    [L.head] = TL.priority.head, [L.talent] = TL.priority.talent}
-  counts[L.use_line], priorities[L.use_line] = TL.uses.capacity, TL.priority.use   -- the use lines ([uses])
+    [L.arrow] = TL.priority.arrow, [L.keys] = TL.priority.keys, [L.card] = TL.priority.card,
+    [L.talent] = TL.priority.talent}
+  counts[L.head], priorities[L.head] = #TL.head.segments + 2, TL.priority.head      -- segments, outline, total ([head])
+  counts[L.use_line], priorities[L.use_line] = TL.uses.columns * TL.uses.rows, TL.priority.use   -- the use cells ([uses])
 
   local function exists(layer)
     return funcLuaMenuCommand(CMD.EXIST, layer) == true
@@ -7337,7 +7153,7 @@ local function training_mode_part()
   end
 
   -- The card's geometry: the detail locator placed so the name lands right of the icon, the band and icon placed back
-  -- from it (`on`), or the window's own joints again.
+  -- from it (`on`), or the window's own joints again. The window's flavour text stays empty while the card shows.
   local function card_layout(on)
     local C, layer = TL.card, Board.MOVE_DETAIL_LAYER
     local locator_x = C.x0 + C.pad + C.icon + C.gap - C.name_x
@@ -7356,19 +7172,12 @@ local function training_mode_part()
     local name = on and C.name_at or C.name_default
     node_at(layer, 0, C.name, name[1], name[2])
     node_size(layer, 0, C.name, name[3], name[4])
-    -- the flavour text carries «Freedom N» under the name; given back in its own colour, empty
-    local flavor = on and C.freedom_at or C.flavor_default
-    node_at(layer, 0, C.flavor, flavor[1], flavor[2])
-    node_size(layer, 0, C.flavor, flavor[3], flavor[4])
-    if not on then
-      funcLuaMenuCommand(VRFW.commands.TEXT_COLOUR, layer, 0, C.flavor, false, 0)
-      funcLuaMenuCommand(CMD.TEXT, layer, C.flavor, "", 0)
-    end
+    funcLuaMenuCommand(CMD.TEXT, layer, C.flavor, "", 0)
+    funcLuaMenuCommand(VRFW.commands.TEXT_VISIBLE, layer, C.flavor, not on, 0)
   end
 
   -- The host's white card under the stat card (CharacterReforged's EVT_PPG_HOST.card): the card instance's pill from the
-  -- box's top-left (box_below under the header's) over the card's width and height, placed from the instance's origin
-  -- node (both in global units).
+  -- header's top-left over the card's width and height, placed from the instance's origin node (both in global units).
   local function draw_white_card()
     local C, G = TL.card, TL.gauge
     if not (exists(L.card) and ready(L.card, 0)) then
@@ -7391,19 +7200,25 @@ local function training_mode_part()
     funcLuaMenuCommand(CMD.NUMBERS_VISIBLE, L.card, 0, false)
     funcLuaMenuCommand(VRFW.commands.NODE_POSITION, L.card, 0, G.bar, 0, TL.backing.parked_x)
     funcLuaMenuCommand(CMD.MESH, L.card, G.pill, true, 0)
-    node_at(L.card, 0, G.pill, band_x - origin_x, band_y - C.box_below - origin_y)   -- the box starts under the header
+    node_at(L.card, 0, G.pill, band_x - origin_x, band_y - origin_y)
     node_size(L.card, 0, G.pill, C.x1 - C.x0, C.white_card_height)
     show(L.card, 0, true)
   end
 
-  -- A text of the card in style `style` and colour `colour` (the card's band and boxes are the mod's own sprites, the
-  -- same in every theme, so its texts take fixed colours: [card_text]).
+  -- A text of the card in style `style` and colour `colour` (the card's header, segments and cells are the mod's own
+  -- sprites, the same in every theme, so its texts take fixed colours: [card_text]).
   local function card_text(layer, instance, node, line, style, colour)
     if style ~= nil then                         -- nil: the node keeps its own style
       funcLuaMenuCommand(VRFW.commands.TEXT_STYLE, layer, instance, node, style)
     end
     funcLuaMenuCommand(CMD.TEXT, layer, node, line, instance)
     funcLuaMenuCommand(VRFW.commands.TEXT_COLOUR, layer, instance, node, true, colour)
+  end
+
+  -- A text box: node `node` of `layer`'s `instance` at (x, y) from the instance's origin (screen px, y down), w x h.
+  local function text_box(layer, instance, node, x, y, w, h)
+    node_at(layer, instance, node, x, -y)
+    node_size(layer, instance, node, w, h)
   end
 
   -- A number as the game writes it: rounded to `decimals`, no trailing zeros.
@@ -7427,124 +7242,183 @@ local function training_mode_part()
     end
   end
 
-  -- ---------------------------------------------------------------------------------------------- the card's bar
-  -- The bar under the header (owner design 2026-11-28): one bar across the page split into the final value's three
-  -- parts in proportion, the untrained base (blue), the trained points (green) and the carried Talents' points
-  -- (purple); under it «Base N», «Trained N», «Talent +N» in their colours ([head], [card_text]).
-  local function draw_head(base, trained, talent)
-    local H, T = TL.head, TL.card_text
-    if not (exists(L.head) and ready(L.head, 0)) then
-      return
-    end
-    if base == nil then
-      show(L.head, 0, false)
-      return
-    end
-    local width, height = H.bar[1], H.bar[2]
-    local values = {base, trained, talent}
-    local total = base + trained + talent
-    local x = 0
-    for k = 1, #H.parts do
-      local w = 0
-      if total <= 0 then
-        w = k == 1 and width or 0
-      elseif k == #H.parts then
-        w = width - x
-      else
-        w = math.floor(width * values[k] / total + 0.5)
-      end
-      w = math.max(0, w)
-      funcLuaMenuCommand(CMD.MESH, L.head, H.parts[k], w > 0, 0)
-      node_at(L.head, 0, H.parts[k], x, 0)
-      node_size(L.head, 0, H.parts[k], w, height)
-      x = x + w
-    end
-    card_text(L.head, 0, H.texts[1], text(TL.texts.base_label, tostring(base)), H.style, T.base)
-    card_text(L.head, 0, H.texts[2], text(TL.texts.trained_label, tostring(trained)), H.style, T.trained)
-    card_text(L.head, 0, H.texts[3], text(TL.texts.talent_label, tostring(talent)), H.style, T.talent)
-    show(L.head, 0, true)
+  -- ------------------------------------------------------------------------------------------- the header's bar
+  -- The head instances ([head]): one per segment, then the gold outline, then the total.
+  local function outline_instance()
+    return #TL.head.segments
   end
 
-  -- The total cell on the header's right end: «Total» small over the final value big, in the value colour.
-  local function draw_total(total)
-    local Cells, T = TL.cells, TL.card_text
-    if not ready(L.cell, 0) then
+  local function total_instance()
+    return #TL.head.segments + 1
+  end
+
+  -- The left edges and widths of the bar's segments: `values[k]` a number (shown) or false (gone). A shown segment
+  -- takes its value's share of `width`, never under `min`: a segment whose share is under it takes `min` and the
+  -- others share what is left in proportion to their values (equally when they are all zero), until none is under it.
+  local function segment_widths(values, width, min)
+    local fixed, share = {}, {}
+    while true do
+      local left, sum, free = width, 0, 0
+      for k = 1, #values do
+        if values[k] and fixed[k] then
+          left = left - min
+        elseif values[k] then
+          sum, free = sum + values[k], free + 1
+        end
+      end
+      local grew = false
+      for k = 1, #values do
+        if values[k] and fixed[k] then
+          share[k] = min
+        elseif values[k] then
+          share[k] = sum > 0 and left * values[k] / sum or left / free
+          if share[k] < min then
+            fixed[k], grew = true, true
+          end
+        end
+      end
+      if not grew then
+        break
+      end
+    end
+    local xs, ws, at = {}, {}, 0
+    for k = 1, #values do
+      if values[k] then
+        local x = math.floor(at + 0.5)
+        at = at + share[k]
+        xs[k], ws[k] = x, math.floor(at + 0.5) - x
+      end
+    end
+    return xs, ws
+  end
+
+  -- The header's bar and total (owner design 2026-11-30): `parts` = {base, trained, talent} of the shown stat (nil on
+  -- the position row: the bar is the Libertad alone, no total), `free` the player's unspent Freedom, `total` the final
+  -- value. Each piece's place from the header's top-left goes to M.head_at; place_card_parts moves the instances there.
+  local function draw_head(parts, free, total)
+    local H, T, TO = TL.head, TL.card_text, TL.total
+    if not exists(L.head) then
       return
     end
-    if total == nil then
-      show(L.cell, 0, false)
-      return
+    local values = {}
+    for k = 1, #H.segments - 1 do
+      values[k] = parts ~= nil and math.max(0, parts[k] or 0) or false
     end
-    local place = Cells.places[1]
-    node_at(L.panel, 0, place.node, place.at[1], place.at[2])
-    card_text(L.cell, 0, Cells.label, Board.sets_text(TL.texts.total_label), Cells.label_style, T.header_secondary)
-    card_text(L.cell, 0, Cells.value, tostring(total), Cells.value_style, T.header_value)
-    show(L.cell, 0, true)
+    values[#H.segments] = free > 0 and free or false
+    local maxed = parts ~= nil and free <= 0
+    local xs, ws = segment_widths(values, H.bar_w, H.min_segment_w)
+    M.head_at = {}
+    for k, segment in ipairs(H.segments) do
+      local instance = k - 1
+      if ready(L.head, instance) and values[k] then
+        M.head_at[instance] = {H.bar_x + xs[k], H.bar_top}
+        node_at(L.head, instance, H.fill, 0, 0)
+        node_size(L.head, instance, H.fill, ws[k], H.bar_h)
+        funcLuaMenuCommand(CMD.MESH, L.head, H.fill, true, instance)
+        text_box(L.head, instance, H.label_text, 0, H.label_y, ws[k], H.label_h)
+        text_box(L.head, instance, H.value_text, 0, H.value_y, ws[k], H.value_h)
+        card_text(L.head, instance, H.label_text, Board.sets_text(segment.label), H.label_style, T.label)
+        card_text(L.head, instance, H.value_text, tostring(values[k]), H.value_style, T.value)
+        show(L.head, instance, true)
+      elseif ready(L.head, instance) then
+        show(L.head, instance, false)
+      end
+    end
+    local outline = outline_instance()
+    if ready(L.head, outline) and maxed then
+      M.head_at[outline] = {H.bar_x - H.outline_pad, H.bar_top - H.outline_pad}
+      node_at(L.head, outline, H.fill, 0, 0)
+      node_size(L.head, outline, H.fill, H.bar_w + 2 * H.outline_pad, H.bar_h + 2 * H.outline_pad)
+      funcLuaMenuCommand(CMD.MESH, L.head, H.fill, true, outline)
+      show(L.head, outline, true)
+    elseif ready(L.head, outline) then
+      show(L.head, outline, false)
+    end
+    local cell = total_instance()
+    if ready(L.head, cell) and parts ~= nil then
+      M.head_at[cell] = {TO.x, 0}
+      funcLuaMenuCommand(CMD.MESH, L.head, H.fill, false, cell)
+      text_box(L.head, cell, H.label_text, 0, TO.label_y, TO.w, TO.label_h)
+      text_box(L.head, cell, H.value_text, 0, TO.value_y, TO.w, TO.value_h)
+      card_text(L.head, cell, H.label_text, Board.sets_text(maxed and TL.texts.max_label or TL.texts.total_label),
+        TO.label_style, maxed and T.max_label or T.label)
+      card_text(L.head, cell, H.value_text, tostring(total), TO.value_style, T.value)
+      show(L.head, cell, true)
+    elseif ready(L.head, cell) then
+      show(L.head, cell, false)
+    end
+    M.uses_at = nil
   end
 
   -- ------------------------------------------------------------------------------------------------ the stat uses
-  -- The box's parts under the header, placed from the box's global top-left (box_below under the header's; it settles
-  -- after its layout: the parts move again only when it moved or they were drawn again): the bar, and use line k (from
+  -- The header's pieces and the use cells, placed from the header's global top-left (it settles after its layout: the
+  -- pieces move again only when it moved or they were drawn again): head instance k at M.head_at[k], use cell k (from
   -- 0) in column k % columns of row k // columns ([uses]).
   local function place_card_parts()
-    local x, header_y = global_position(Board.MOVE_DETAIL_LAYER, 0, TL.card.bands[1])
+    local x, y = global_position(Board.MOVE_DETAIL_LAYER, 0, TL.card.bands[1])
     if x == nil then
       return
     end
-    local y = header_y - TL.card.box_below
     local at = x .. "," .. y
     if at == M.uses_at then
       return
     end
     M.uses_at = at
-    local H, U = TL.head, TL.uses
+    local U = TL.uses
     if exists(L.head) then
-      funcLuaMenuCommand(CMD.LOCAL_POS, L.head, x + H.at[1], y - H.at[2], 0, 0)
+      for instance, place in pairs(M.head_at or {}) do
+        funcLuaMenuCommand(CMD.LOCAL_POS, L.head, x + place[1], y - place[2], 0, instance)
+      end
     end
     if exists(L.use_line) then
-      for line = 0, U.capacity - 1 do
-        local column, row = line % U.columns, math.floor(line / U.columns)
-        funcLuaMenuCommand(CMD.LOCAL_POS, L.use_line, x + U.pad + column * U.column_w, y - U.top - row * U.row_h, 0,
-          line)
+      for cell = 0, U.columns * U.rows - 1 do
+        local column, row = cell % U.columns, math.floor(cell / U.columns)
+        funcLuaMenuCommand(CMD.LOCAL_POS, L.use_line, x + U.pad + column * (U.cell[1] + U.gap[1]),
+          y - U.top - row * (U.cell[2] + U.gap[2]), 0, cell)
       end
     end
   end
 
-  -- The engine's width of `s` in use line `line`'s name node (in its current style), char_width per character when the
+  -- The engine's width of `s` in use cell `cell`'s name node (in its current style), char_width per character when the
   -- engine measures none.
-  local function name_width(line, s)
-    local ok, width = VRFW.host.try_menu_command(CMD.TEXT_WIDTH, L.use_line, line, TL.uses.name_text, s)
+  local function name_width(cell, s)
+    local ok, width = VRFW.host.try_menu_command(CMD.TEXT_WIDTH, L.use_line, cell, TL.uses.name_text, s)
     width = ok and tonumber(width) or nil
     return (width ~= nil and width > 0) and width or char_count(s) * TL.uses.char_width
   end
 
-  -- `s` as it fits use line `line`'s name box ([uses] name_w): whole, or cut to whole UTF-8 characters + the ellipsis.
-  local function fit_name(line, s)
+  -- Use cell `cell`'s left text: «name ×factor» ([texts] use_label) as it fits the name box ([uses] name_w): whole, or
+  -- the name cut to whole UTF-8 characters + the ellipsis (the factor always shows).
+  local function fit_use_label(cell, name, factor)
     local U = TL.uses
-    if name_width(line, s) <= U.name_w then
-      return s
+    local function line(n)
+      return Board.sets_text(TL.texts.use_label, {A = n, B = factor})
     end
-    local cut = s
+    if name_width(cell, line(name)) <= U.name_w then
+      return line(name)
+    end
+    local cut = name
     while #cut > 0 do
       local last = #cut
       while last > 1 and string.byte(cut, last) >= 128 and string.byte(cut, last) < 192 do
         last = last - 1
       end
       cut = cut:sub(1, last - 1)
-      local shown = cut:gsub("%s+$", "") .. U.ellipsis
-      if name_width(line, shown) <= U.name_w then
+      local shown = line(cut:gsub("%s+$", "") .. U.ellipsis)
+      if name_width(cell, shown) <= U.name_w then
         return shown
       end
     end
-    return U.ellipsis
+    return line(U.ellipsis)
   end
 
-  -- The uses of stat index `stat` (nil: none) that show now, one line each ([uses]): the use's icon, its name (cut to
-  -- its box), its factor (the use's rule, «×figure») and the amount it adds at the stat's final value `total` (figure x
-  -- total), in the box's colours ([card_text] box_*); a thin line on the left of every column after the first. Each
-  -- line logs once per text and colour what it drew (the owner's 2026-11-29 missing «Tiro» / «Regate»).
+  -- The uses of stat index `stat` (nil: none, the grid hides) in the grid's cells, one each ([uses]): the use's icon,
+  -- «name ×factor» (the use's rule) in light grey and the amount it adds at the stat's final value `total` (figure x
+  -- total) in white, from the same values as the bar and the total; the cells past the uses are empty slots. Each cell
+  -- logs once per text what it drew (the owner's 2026-11-29 missing «Tiro» / «Regate»).
   local function draw_uses(stat, total)
     local U, T = TL.uses, TL.card_text
+    local capacity = U.columns * U.rows
     local uses = {}
     while stat ~= nil do
       local ok, name, value, atlas, icon, rule, amount = VRFW.host.command(RUNTIME.STAT_USE, stat, #uses + 1)
@@ -7553,37 +7427,55 @@ local function training_mode_part()
       end
       uses[#uses + 1] = {name = name, value = value, atlas = atlas, icon = icon, rule = rule, amount = amount}
     end
-    if #uses > U.capacity and not M.uses_over[stat] then
+    if #uses > capacity and not M.uses_over[stat] then
       M.uses_over[stat] = true
-      Board.log("training mode: ERROR stat", stat, "has", #uses, "uses, more than the card's", U.capacity,
-        "lines ([uses] capacity and the use_line layer's count)")
+      Board.log("training mode: ERROR stat", stat, "has", #uses, "uses, more than the card's", capacity,
+        "cells ([uses] columns x rows and the use_line layer's count)")
     end
-    for line = 0, U.capacity - 1 do
-      local u = uses[line + 1]
-      if ready(L.use_line, line) and u == nil then
-        show(L.use_line, line, false)
-      elseif ready(L.use_line, line) then
-        funcLuaMenuCommand(CMD.MESH, L.use_line, U.line_mesh, line % U.columns > 0, line)
-        funcLuaMenuCommand(VRFW.commands.SET_SPRITE, L.use_line, u.atlas, u.icon, U.icon_slot, 0, line)
-        funcLuaMenuCommand(CMD.MESH, L.use_line, U.icon_mesh, true, line)
-        funcLuaMenuCommand(VRFW.commands.TEXT_STYLE, L.use_line, line, U.name_text, U.name_style)
-        local name = fit_name(line, Board.sets_text(u.name))
-        card_text(L.use_line, line, U.name_text, name, U.name_style, T.box_primary)
-        card_text(L.use_line, line, U.rule_text, Board.sets_text(u.rule, {VALUE = figure_text(u.value, U.decimals)}),
-          U.rule_style, T.box_secondary)
-        card_text(L.use_line, line, U.amount_text,
-          Board.sets_text(u.amount, {VALUE = figure_text(u.value * total, U.decimals)}), U.amount_style, T.box_value)
-        show(L.use_line, line, true)
-        local drawn = stat .. ":" .. line .. ":" .. name
-        if M.uses_logged[drawn] == nil then
-          M.uses_logged[drawn] = true
-          Board.log("training mode: use line", line, "stat", stat, "name id", u.name, "text '" .. name .. "'",
-            "bytes", #name, "colour", string.format("%06X", T.box_primary))
+    for cell = 0, capacity - 1 do
+      local u = uses[cell + 1]
+      if ready(L.use_line, cell) and stat == nil then
+        show(L.use_line, cell, false)
+      elseif ready(L.use_line, cell) then
+        funcLuaMenuCommand(VRFW.commands.SET_SPRITE, L.use_line, TL.atlas.own,
+          u ~= nil and U.cell_sprite or U.empty_sprite, U.plate_slot, 0, cell)
+        funcLuaMenuCommand(CMD.MESH, L.use_line, U.plate, true, cell)
+        funcLuaMenuCommand(CMD.MESH, L.use_line, U.icon_mesh, u ~= nil, cell)
+        funcLuaMenuCommand(VRFW.commands.TEXT_VISIBLE, L.use_line, U.name_text, u ~= nil, cell)
+        funcLuaMenuCommand(VRFW.commands.TEXT_VISIBLE, L.use_line, U.amount_text, u ~= nil, cell)
+        if u ~= nil then
+          funcLuaMenuCommand(VRFW.commands.SET_SPRITE, L.use_line, u.atlas, u.icon, U.icon_slot, 0, cell)
+          funcLuaMenuCommand(VRFW.commands.TEXT_STYLE, L.use_line, cell, U.name_text, U.name_style)
+          local label = fit_use_label(cell, Board.sets_text(u.name),
+            Board.sets_text(u.rule, {VALUE = figure_text(u.value, U.decimals)}))
+          card_text(L.use_line, cell, U.name_text, label, U.name_style, T.label)
+          card_text(L.use_line, cell, U.amount_text,
+            Board.sets_text(u.amount, {VALUE = figure_text(u.value * total, U.decimals)}), U.amount_style, T.value)
+          local drawn = stat .. ":" .. cell .. ":" .. label
+          if M.uses_logged[drawn] == nil then
+            M.uses_logged[drawn] = true
+            Board.log("training mode: use cell", cell, "stat", stat, "name id", u.name, "text '" .. label .. "'",
+              "bytes", #label, "colour", string.format("%06X", T.label))
+          end
         end
+        show(L.use_line, cell, true)
       end
     end
     M.uses_at = nil
     place_card_parts()
+  end
+
+  -- A use cell's fixed boxes ([uses]): its plate, icon, left text and amount; the factor node stays empty (the factor
+  -- is in the left text).
+  local function use_cell_layout(cell)
+    local U = TL.uses
+    node_at(L.use_line, cell, U.plate, 0, 0)
+    node_size(L.use_line, cell, U.plate, U.cell[1], U.cell[2])
+    node_at(L.use_line, cell, U.icon_mesh, U.icon_at[1], -U.icon_at[2])
+    node_size(L.use_line, cell, U.icon_mesh, U.icon_at[3], U.icon_at[4])
+    text_box(L.use_line, cell, U.name_text, U.name_at[1], U.name_at[2], U.name_at[3], U.name_at[4])
+    text_box(L.use_line, cell, U.amount_text, U.amount_at[1], U.amount_at[2], U.amount_at[3], U.amount_at[4])
+    funcLuaMenuCommand(CMD.TEXT, L.use_line, U.rule_text, "", cell)
   end
 
   local function draw_card(title, icon, s, stat)
@@ -7605,17 +7497,19 @@ local function training_mode_part()
     card_layout(true)
     show(layer, 0, true)
     draw_white_card()
+    -- One set of values for the bar, the total and the uses: the trained value (base + trained points; a drained stat
+    -- shows its lowered value as the base part), the carried Talents' points on top (the final value, the rows'), and
+    -- the player's unspent Freedom (the runtime's «available», what a raise spends before draining a counterpart).
     local shown = M.info.ok and s ~= nil
-    -- the header: «Freedom N» (the unspent reserve) on its right; the box: the bar: the base, the trained points and the
-    -- carried Talents' points; the total and the uses: the final value (the rows' value)
-    card_text(layer, 0, C.flavor, text(TL.texts.freedom_label, tostring(math.max(0, M.info.available or 0))), nil,
-      TL.card_text.header_secondary)
-    funcLuaMenuCommand(VRFW.commands.TEXT_VISIBLE, layer, C.flavor, M.info.ok == true, 0)
-    local trained_value = shown and math.max(0, working_value(s)) or nil
-    local base = shown and math.min(s.base, trained_value) or nil
-    local value = shown and math.max(0, s.final) or nil
-    draw_head(base, shown and trained_value - base or 0, shown and math.max(0, value - trained_value) or 0)
-    draw_total(value)
+    local free = M.info.ok and math.max(0, M.info.available or 0) or 0
+    local parts, value = nil, nil
+    if shown then
+      local trained_value = math.max(0, working_value(s))
+      local base = math.min(s.base, trained_value)
+      value = math.max(0, s.final)
+      parts = {base, trained_value - base, math.max(0, value - trained_value)}
+    end
+    draw_head(parts, free, value)
     draw_uses(shown and stat or nil, value or 0)
   end
 
@@ -7849,7 +7743,7 @@ local function training_mode_part()
   -- -------------------------------------------------------------------------------------------------------- the mode
   -- The mode's layers are in the screen (without them the button opens the training window).
   local function layers_ready()
-    for _, layer in ipairs({L.panel, L.row, L.gauge, L.cell}) do
+    for _, layer in ipairs({L.panel, L.row, L.gauge, L.head}) do
       if not exists(layer) then
         return false
       end
@@ -8055,15 +7949,18 @@ local function training_mode_part()
       funcLuaMenuCommand(VRFW.commands.GROUP_RESET, layer, G.rate_lowered, group, instance)
     end
     if layer == L.head then
-      card_object_parts(layer, instance, TL.head)
-      for k = 1, #TL.head.sprites do
-        funcLuaMenuCommand(VRFW.commands.SET_SPRITE, layer, TL.head.atlases[k], TL.head.sprites[k], TL.head.slots[k], 0,
-          instance)
+      -- a segment instance wears its segment's sprite, the outline instance the gold frame; the total has no plate
+      local H = TL.head
+      card_object_parts(layer, instance, H)
+      local segment = H.segments[instance + 1]
+      local sprite = segment ~= nil and segment.sprite or (instance == outline_instance() and H.outline_sprite or nil)
+      if sprite ~= nil then
+        funcLuaMenuCommand(VRFW.commands.SET_SPRITE, layer, H.atlas, sprite, H.fill_slot, 0, instance)
       end
+      funcLuaMenuCommand(CMD.TEXT, layer, H.spare_text, "", instance)
     elseif layer == L.use_line then
       card_object_parts(layer, instance, TL.uses)
-      funcLuaMenuCommand(VRFW.commands.SET_SPRITE, layer, TL.atlas.own, TL.uses.line_sprite, TL.uses.line_slot, 0,
-        instance)
+      use_cell_layout(instance)
     end
     M.ready[layer] = M.ready[layer] or {}
     M.ready[layer][instance] = true
@@ -8081,7 +7978,7 @@ local function training_mode_part()
       pcall(draw_arrow, instance)
     elseif layer == L.card then
       pcall(draw_white_card)
-    elseif layer == L.head or layer == L.cell or layer == L.use_line then
+    elseif layer == L.head or layer == L.use_line then
       pcall(draw_panel)
     end
     return true

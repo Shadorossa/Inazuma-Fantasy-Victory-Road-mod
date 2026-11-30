@@ -1,12 +1,12 @@
--- The key hints part of victoryroaddeluxe_skill_board_menu: the L2 glyph left of the role medal (L2 opens the role
--- picker; its own layer, hung on the large card with the medal, so its place is in the card's pixels) and the R2 glyph in the footer button's own key slot (R2 runs the footer button's action, «Train»), where it
+-- The key hints part of victoryroaddeluxe_skill_board_menu: the R2 glyph in the footer button's own key slot (R2 runs
+-- the footer button's action, «Train»), where it
 -- covers no text of the footer guide line under the button. The glyphs are the game's key tags, so they follow the
 -- device (pad L2 / R2 or the keyboard's keys). The focused move row also gets, left of it, the evolution mark of the move's
 -- NEXT grade with the level-up key's glyph on its bottom edge (hidden at the last grade and on an empty slot), and right
 -- of it the reset hint (the Y glyph tag and the game's «Reset» text on the guide's own pill, as the game's button
 -- guides; hidden on a locked or read-only row). Layout:
 -- player_sets_layout.toml [key_hints], the row hints in the layer's pixels (origin top left, y up); layers:
--- Interface/Menus/SkillBoard/player_sets.toml (the row hints: instances 0-2 of the key hint layer; the L2 glyph: the medal key layer).
+-- Interface/Menus/SkillBoard/player_sets.toml (the row hints: instances 0-2 of the key hint layer).
 -- The part runs as its own function so its locals do not count against the screen chunk's 200.
 local function key_hints_part()
   local S = Board.SETS
@@ -21,8 +21,6 @@ local function key_hints_part()
   -- Per hint ("layer:instance"): the place it was put at ("x,y") and whether it shows.
   local shown = {}
   local placed = {}
-  -- The L2 glyph: the medal key layer's one instance.
-  local MEDAL = {layer = L.medal_key, instance = 0}
   local covered = false
   -- The commands' names in VRFW.commands, read at call time: VRFW exists only once the patch files ran, after the chunk.
   local LEVEL = {
@@ -120,12 +118,6 @@ local function key_hints_part()
   end
 
   local function place()
-    local mx, my, half = Board.role_medal_at()
-    if mx ~= nil then
-      put(MEDAL, mx - half - H.medal.gap - H.glyph_half, my)
-    else
-      put(MEDAL, nil)
-    end
     place_row_hints()
   end
 
@@ -155,20 +147,15 @@ local function key_hints_part()
 
   local setup_layer = Board.setup_layer
   function Board.setup_layer(layer, instance)
-    if layer ~= L.key_hint and layer ~= MEDAL.layer then
+    if layer ~= L.key_hint then
       return setup_layer(layer, instance)
     end
     Board.key_hint_setup(layer, instance)
-    if layer == MEDAL.layer then
-      funcLuaMenuCommand(CMD.TEXT, layer, H.glyph_node, H.medal.glyph, instance)
-      Board.hang_on_card(layer)
-    elseif instance == H.reset.instance and H.reset.plate_mesh ~= nil then
+    if instance == H.reset.instance and H.reset.plate_mesh ~= nil then
       -- The reset hint keeps the guide's own pill behind its key and words.
       funcLuaMenuCommand(CMD.MESH, layer, H.reset.plate_mesh, true, instance)
     end
-    if layer == L.key_hint then
-      row_hints[instance] = nil
-    end
+    row_hints[instance] = nil
     local id = layer .. ":" .. instance
     shown[id], placed[id], opened[id] = false, nil, false
     place_safely()
@@ -176,18 +163,16 @@ local function key_hints_part()
   end
 
   -- The open of a hint's instance: from now on it takes its place and shows. The screen's first open runs the same
-  -- placement as a player change; until 2026-11-28 a hint placed only before its instance's open (the medal's place
-  -- comes with the board's first focus, before the group's layers open) stayed hidden until the first L1 / R1.
+  -- placement as a player change; until 2026-11-28 a hint placed only before its instance's open stayed hidden until
+  -- the first L1 / R1.
   local open_layer = Board.open_layer
   function Board.open_layer(layer, instance)
-    if layer ~= L.key_hint and layer ~= MEDAL.layer then
+    if layer ~= L.key_hint then
       return open_layer(layer, instance)
     end
     local id = layer .. ":" .. instance
     opened[id], shown[id], placed[id] = true, nil, nil
-    if layer == L.key_hint then
-      row_hints[instance] = nil
-    end
+    row_hints[instance] = nil
     place_safely()
     return true
   end
@@ -210,10 +195,10 @@ local function key_hints_part()
   end
 
   -- The hints follow the board's events, never a frame: a focus change (Board.show_focus, also run by every refresh), a
-  -- player change, the end of an action (a placement, a picker, a level up, the training mode), the role medal's move,
+  -- player change, the end of an action (a placement, a picker, a level up, the training mode),
   -- the rows' cover (above) and the setup and open of a hint's instance (above). Until 2026-11-24 a Step placed them every frame,
   -- reading the focused move's grade with three commands each time.
-  for _, name in ipairs({"show_focus", "player_changed", "action_ended", "medal_moved"}) do
+  for _, name in ipairs({"show_focus", "player_changed", "action_ended"}) do
     local inner = Board[name]
     Board[name] = function(...)
       inner(...)

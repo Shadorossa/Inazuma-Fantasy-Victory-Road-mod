@@ -21,8 +21,4 @@ do
     end
   end
   VictoryRoadDeluxe.bank_page_apply()
-  --- The page type of the bank's first plate page (the plate's page 0).
-  function VictoryRoadDeluxe.bank_first_page_type()
-    return pageTable[1] or 0
-  end
 end

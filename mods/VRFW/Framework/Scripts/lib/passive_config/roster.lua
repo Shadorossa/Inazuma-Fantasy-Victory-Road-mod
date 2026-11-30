@@ -42,21 +42,39 @@ local function add_squad(out, squad, staff_wins)
   end
 end
 
---- Advanced: { [saved handle] = place } of every card in the save's squads: the place in the active squad, else a
---- staff place in any other squad, else a player place; a card in no squad is not listed (outside). nil, why when the
---- party block is not readable. Call: in a handler.
+-- the VRFW.State key of the team set the players wear (Framework/Features/team_loadout.toml; -1 = none)
+local WORN_SET_STATE = "VRFW.team_loadout.worn_set"
+
+-- The address of the squad in use: the team set the players wear (a lineup shows it, else the active one), else the
+-- party's active squad; nil when none.
+local function squad_in_use(party, data, L)
+  local ok, worn = pcall(VRFW.state.get, WORN_SET_STATE)
+  worn = ok and tonumber(worn) or -1
+  if worn >= 0 then
+    local squad = VRFW.squads.squad(worn, party)
+    if squad ~= nil then return squad end
+  end
+  local active = VRFW.squads.active(party)
+  if active ~= nil and active < L.set_count then return data + active * L.set_size end
+  return nil
+end
+
+--- Advanced: { [saved handle] = place } of every card in the save's squads: the place in the squad in use (the team
+--- set the players wear: a lineup shows it, else the active one), else a staff place in any other squad, else a player
+--- place; a card in no squad is not listed (outside). nil, why when the party block is not readable. Call: in a handler.
 function M.squads()
   local party = VRFW.squads.party()
   local L, why = VRFW.squads.layout()
   if party == nil or L == nil then return nil, why or "no party block" end
   local data = Memory.read_pointer(party + L.sets)
   if not Memory.is_pointer(data) then return nil, "no team sets" end
-  local active = VRFW.squads.active(party)
+  local in_use = squad_in_use(party, data, L)
   local out = {}
-  if active ~= nil and active < L.set_count then add_squad(out, data + active * L.set_size, false) end
+  if in_use ~= nil then add_squad(out, in_use, false) end
   local others = {}
   for p = 0, L.set_count - 1 do
-    if p ~= active then add_squad(others, data + p * L.set_size, true) end
+    local squad = data + p * L.set_size
+    if squad ~= in_use then add_squad(others, squad, true) end
   end
   for handle, place in pairs(others) do
     if out[handle] == nil then out[handle] = place end

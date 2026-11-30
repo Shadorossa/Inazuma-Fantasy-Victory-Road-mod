@@ -385,6 +385,16 @@ not_events = ["ev60_9999"]
 min_seconds = 0.25
 # Times a cut-in stopped at a blocking command is asked again before it plays on.
 ask_limit = 30
+# Press check (docs/mods/basicqol.md B14): the pad's A in the held-button mask and the Enter virtual key, read when
+# event_menu's input changes during a cut-in.
+press_pad = 0x4000
+press_keys = [0x0D]
+# The event controllers whose blocked state the press check reports (the ones cutin_skip_input.toml binds).
+event_controllers = ["EVENT_CTRL_VISUAL", "EVENT_CTRL_TALK", "EVENT_CTRL_RPG_FUNC"]
+# Controller names the press check's line spells out; any other controller shows as its crc.
+controllers = ["EVENT_CTRL_VISUAL", "EVENT_CTRL_TALK", "EVENT_CTRL_RPG_FUNC", "MENU_CTRL", "MENU_CTRL_WITH_ANALOG_MOVE_FOCUS",
+  "MENU_CTRL_SEPARATE_CROSS_KEY", "MENU_CTRL_SETPLAY", "PLAYER_SOCCER_CTRL", "PLAYER_SOCCER_ZONE_CTRL", "RPG_CTRL",
+  "RPG_AREA_MAP_INPUT_CTRL", "LUA_CTRL"]
 
 [config.cpu_vs_cpu]
 # Match rows (soccer_game_config keys) that always start CPU vs CPU.

@@ -2,7 +2,8 @@
 -- sets» button opens the shown player's saved builds in the active team, a page at a time (L1 / R1), with the
 -- export and import row under them; while card builds run it lists the player's dock slots instead (build slot N = team
 -- dock N, two cells a row with the team crests, then the saved builds; section «the dock slots»). A set keeps the six moves, the Spirit and the Mix, the five equipment items, the
--- custom passive, the configured passives, the staff role and the team kit. Runtime: Framework/Scripts/PlayerSets/player_sets.lua
+-- custom passive, the configured passives and the team kit (a set saved before 2026-11-30 may keep a staff role: it is
+-- read and kept, never put on the player, since the team slot gives the role). Runtime: Framework/Scripts/PlayerSets/player_sets.lua
 -- and the team loadout store; layout: player_sets_layout.toml.
 -- The part runs as its own function so its locals do not count against the screen chunk's 200.
 local function player_sets_part()
@@ -19,10 +20,6 @@ local function player_sets_part()
     IMPORT_LIST = @crc:CMND_VICTORYROADDELUXE_PLAYER_SET_IMPORT_LIST@,
     IMPORT_ENTRY = @crc:CMND_VICTORYROADDELUXE_PLAYER_SET_IMPORT_ENTRY@,
     IMPORT_READ = @crc:CMND_VICTORYROADDELUXE_PLAYER_SET_IMPORT_READ@,
-    GET_ROLE = @crc:CMND_VICTORYROADDELUXE_GET_ROLE@,
-    SET_ROLE = @crc:CMND_VICTORYROADDELUXE_SET_ROLE@,
-    ADD_ITEM = @crc:CMND_ADD_ITEM_ONLY@,                 -- (item, count, flag) -> the inventory handle
-    DELETE_ITEM = @crc:CMND_DELETE_ITEM@,                -- (item, count)
     ITEM_PARAM = @crc:CMND_GET_ITEM_PARAM@,              -- (item, 0) -> its name
     TEAM_INFO = @crc:CMND_GET_TEAM_SET_INFO@,            -- (dock, dock type, 7) -> has, kit
     CHARA_INFO = @crc:CMND_GET_CHARA_INFO@,              -- (handle, 10) -> the player's name
@@ -184,21 +181,11 @@ local function player_sets_part()
   end
 
   -- -------------------------------------------------------------------------------------------- the current build
-  local function role()
-    local r = call(CMD.GET_ROLE, chara)
-    return type(r) == "number" and r or -1
-  end
-  Board.sets_role = role
-
   -- The shown player's build as a set: closed rows count as empty.
   local function current()
     local set = Builds.current(chara)
     for row = 1, Builds.MOVE_SLOTS do
       if Board.locked(row) then set.moves[row] = 0 end
-    end
-    local r = role()
-    if r >= 0 and r <= S.roles.last then
-      set.role = r
     end
     local has, kit = call(CMD.TEAM_INFO, dock_number, dock_type, 7)
     set.kit = (has and type(kit) == "number") and VRFW.ids.unsigned(kit) or 0
@@ -474,21 +461,6 @@ local function player_sets_part()
 
   -- -------------------------------------------------------------------------------------------- loading a set
   -- The inventory handle of an owned copy of `item` nobody wears; 0 and the skip reason when there is none.
-  -- The staff role: a free badge copy for the equip (retail shares stacks), given back when the role is refused.
-  local function set_role(wanted)
-    local item = S.roles.items[wanted]
-    if item ~= nil then
-      call(CMD.ADD_ITEM, item, 1, false)
-    end
-    local status, now = call(CMD.SET_ROLE, chara, wanted)
-    if status ~= 1 and item ~= nil then
-      call(CMD.DELETE_ITEM, item, 1)
-    end
-    Board.log("role", wanted, "status", tostring(status), "now", tostring(now))
-    return status, now
-  end
-  Board.sets_set_role = set_role
-
   local function skip_text(reason, kind, value)
     local label
     if kind == "move" then
@@ -497,8 +469,6 @@ local function player_sets_part()
       label = item_name(value)
     elseif kind == "custom" then
       label = text(TEXT.SUMMARY_PASSIVE, item_name(value))
-    elseif kind == "role" then
-      label = text(S.roles.names[value + 1])
     elseif kind == "passive_slot" then
       label = text(TEXT.PASSIVE_SLOT, value)
     elseif kind == "training" then
@@ -524,10 +494,6 @@ local function player_sets_part()
     end
     local writer = copying and Builds.copy or Builds.write
     writer(chara, set, skip, {moves = not Board.read_only()})
-    local now = role()
-    if set.role ~= nil and now >= 0 and now ~= set.role and set_role(set.role) ~= 1 then
-      skip("fail", "role", set.role)
-    end
     Board.log("player set load", set.name, "skipped", #skipped)
     if #skipped > 0 then
       Board.sound("REFUSED")
@@ -1089,7 +1055,7 @@ local function player_sets_part()
     end
     funcLuaMenuCommand(@crc:CMND_SET_DRAW_PRIORITY@, layer, instance, S.priority.button, true)
     funcLuaMenuCommand(@crc:CMND_SET_MENU_TEXT_STRING@, layer, @crc:_text_cmd01@, text(TEXT.BUTTON), instance)
-    -- no key glyph on the button: it opens with Enter or a click (L2 is the role picker's, parts/role_medal.lua)
+    -- no key glyph on the button: it opens with Enter or a click
     funcLuaMenuCommand(@crc:CMND_SET_MENU_TEXT_STRING@, layer, @crc:_text_btn01@, "", instance)
     funcLuaMenuCommand(@crc:CMND_SET_LAYER_ATTACH_LOCATOR_TRACE@, layer, instance, @crc:cursor@, false)
     return true

@@ -1,7 +1,7 @@
 type = "VRFW.Game.Code"
 schema = 2
 
-# Skill tab registry (type VRFW.Menu.SkillTab, schema 1, content\skill_tabs\*.toml; run time scripts\skill_tabs.lua). Nothing is written unless a mod declares tabs or aura list rows (`apply = "script"`).
+# Skill tab registry (type VRFW.Menu.SkillTab, schema 1, content\skill_tabs\*.toml; run time scripts\skill_tabs.lua). Nothing is written unless a mod declares tabs or aura list rows (`apply = "script"`), but the opener's tabs stub (written at start).
 
 # ------------------------------------------------------------------------------------------------ the tab table
 
@@ -20,6 +20,30 @@ tail = false
 refs = [{ at = 34, to = 0x20 }]
 # The cell's address: the script's apply gives its imm (VRFW.memory.buffer); 0 only declares the bytes it fills.
 imm = [{ at = 2, width = "u64", value = 0 }]
+
+# ------------------------------------------------------------------------------------------------ the opener's tabs
+
+# The list's tab setup (AbilityListMenu vtable slot 20, nie.exe 0x100C0C0) takes its tabs from the menu parameters an
+# opener set (the first tab kind, then the next ones; each one read is deleted) only while ability_learning_board_menu
+# exists, else from the fixed table above: a title list (kind 250) opened from another screen listed the moves while its
+# Lua (which reads the same parameters) drew the title tab (owner 2026-11-30, «Equipamiento» title row). The stub keeps
+# the game's test, then also takes the parameter branch when the first tab kind parameter exists (its key read through
+# the game's own `lea` of the parameter key table, the lookup is the game's own call). Nothing else sets that parameter
+# outside the board, so every other list keeps its tabs. rcx = r15 again on both exits, as the game sets it before.
+[[VRFW.Patch]]
+name = "SkillTabs.OpenerTabs"
+kind = "stub"
+pattern = "B9 4B 72 EA 6B 48 89 7C 24 78 4C 89 74 24 38 E8 ?? ?? ?? ?? 0F 57 F6 49 8B CF 48 85 C0 0F 84 ?? ?? ?? ?? BA 08 00 00 00 E8 ?? ?? ?? ?? BA 08 00 00 00 49 8B CD E8 ?? ?? ?? ?? 45 33 F6 48 8D 3D ?? ?? ?? ?? 48 8D 2D ?? ?? ?? ?? 8B 17 48 8B CE E8"
+rva = 0x100C19B
+# mov rcx, r15; test rax, rax (the board menu found); je the fixed table
+offset = 0x17
+expect = "49 8B CF 48 85 C0 0F 84 ?? ?? ?? ??"
+# test rax, rax; jne params | lea rax, [the game's lea of the key table]; movsxd rdx, [rax+3]; mov edx, [rax+rdx+7]
+# (the first key) | mov rcx, rsi (the parameter store); call the game's lookup | mov rcx, r15; test rax, rax;
+# je the fixed table; jmp params
+code = "48 85 C0 0F 85 ?? ?? ?? ?? 48 8D 05 ?? ?? ?? ?? 48 63 50 03 8B 54 10 07 48 8B CE E8 ?? ?? ?? ?? 49 8B CF 48 85 C0 0F 84 ?? ?? ?? ?? E9 ?? ?? ?? ??"
+tail = false
+refs = [{ at = 5, to = 0x23 }, { at = 12, to = 0x3D }, { at = 28, branch = 0x50 }, { at = 40, branch = 0x1D }, { at = 45, to = 0x23 }]
 
 # ------------------------------------------------------------------------------------------------ own row kinds
 

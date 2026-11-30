@@ -6,6 +6,7 @@ if VRFW.host ~= nil and VRFW.team_loadout ~= nil then
     PARAM_TEAM_SET = VRFW.menu_keys.LINEUP_TEAM_SET,  -- read and cleared by the game's OnInit
     SET_LOCAL = "n",                                  -- the retail local of the team set the screen shows (L1 / R1 change it)
     CHECK_EVERY = 30,                                 -- steps between two reads of the stored shown team
+    MEMBERS = "SetupMemberCharaStHdlList",            -- the retail setup of the shown team's members, before its cards are drawn
   }
   local TL = VRFW.team_loadout
   TL.in_lineup = true
@@ -26,19 +27,31 @@ if VRFW.host ~= nil and VRFW.team_loadout ~= nil then
     S.shown, S.steps = nil, 0
   end})
 
-  -- The team shown changed (the screen opened, L1 / R1), or another screen let the shown team go: the players wear it.
+  -- The players wear team set `set` when it is not the one they wear for this screen already.
+  local function wear(set, why)
+    if type(set) ~= "number" or set < 0 or set == S.shown then
+      return
+    end
+    S.shown = set
+    local ok, e = pcall(TL.show, set, why)
+    if not ok then
+      TL.log("lineup: the shown team was not worn:", tostring(e))
+    end
+  end
+
+  -- The screen sets up the members of the team it shows (it opened, L1 / R1): the players wear that team before the
+  -- game draws its cards and checks its staff slots, so every value a team set gives (builds, the roles its slots give
+  -- through the roster signal) is in place for the draw.
+  VRFW.host.on(STEM, K.MEMBERS, {id = "VRFW.team_loadout.lineup", phase = "before", fn = function(set)
+    wear(type(set) == "number" and set or viewed(), "lineup")
+  end})
+
+  -- Another screen let the shown team go: the players wear it again (the change of team itself is worn above).
   VRFW.host.on(STEM, "Step", {id = "VRFW.team_loadout.lineup", phase = "after", fn = function()
     S.steps = S.steps + 1
     if S.shown ~= nil and S.steps % K.CHECK_EVERY == 0 and TL.playing_set() ~= S.shown then
       S.shown = nil
     end
-    local set = viewed()
-    if type(set) == "number" and set >= 0 and set ~= S.shown then
-      S.shown = set
-      local ok, e = pcall(TL.show, set, "lineup")
-      if not ok then
-        TL.log("lineup: the shown team was not worn:", tostring(e))
-      end
-    end
+    wear(viewed(), "lineup")
   end})
 end

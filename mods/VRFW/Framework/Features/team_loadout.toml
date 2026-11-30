@@ -7,6 +7,13 @@ name = "vrfw_team_loadout_party"
 base = "game_root"
 chain = ["ROOT_PARTY"]
 
+# The team set the players wear now (the worn team's set: the one a lineup shows, else the active one; -1 = none), set by
+# Scripts/team_loadout.lua at each switch; a change also signals VRFW.team_roster. The "set in use" other
+# scripts read (VictoryRoadDeluxe's automatic role, the passive configuration's roster places).
+[[VRFW.State]]
+key = "VRFW.team_loadout.worn_set"
+fallback = -1
+
 # () -> usable, seeded, worn team key ("" = none), its team set (-1 = none), its members "h,h,...", the active team key
 # whose other players still wear its builds while the worn team is shown ("" = none), those players "h,h,..."
 [[VRFW.Command]]
@@ -31,6 +38,12 @@ name = "CMND_VRFW_TEAM_LOADOUT_SHOW"
 handler = "TeamLoadout.Show"
 
 # () -> the team set a lineup screen shows (the players wear its builds), -1 when none
+# (team set, -1 = none) -> true when kept: the team set a team list shows, the team set in use (worn_set) while no
+# lineup shows one; its builds are not worn
+[[VRFW.Command]]
+name = "CMND_VRFW_TEAM_LOADOUT_VIEW"
+handler = "TeamLoadout.View"
+
 [[VRFW.Command]]
 name = "CMND_VRFW_TEAM_LOADOUT_SHOWN"
 handler = "TeamLoadout.Shown"

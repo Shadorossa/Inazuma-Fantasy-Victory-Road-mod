@@ -14,6 +14,7 @@ local info, warn, err = VRFW.logger("training")
 local hex = VRFW.ids.hex_text
 local unsigned = VRFW.ids.unsigned
 local POSITION_KEY = VRFW.rivals.POSITION_KEY
+local ANY_POSITION_ROW = "train_any_position"   -- options.toml cheat row: every position can be trained
 
 -- the state the match stat formulas of Characters/Training/Features/training.toml read
 local STATE_KEY = "VictoryRoadDeluxe.training_active"
@@ -80,8 +81,11 @@ local function positions(card)
   return main, sub
 end
 
--- the positions a player may train under: his main and his sub
+-- the positions a player may train under: his main and his sub; while the cheat row ANY_POSITION_ROW is on, every
+-- position the config has pairs for (as CharacterReforged's unlock_all_positions). Read at each command: no restart.
+-- A chosen position the list no longer holds (row turned off) reads as his main; the saved one stays until the next save.
 local function allowed_positions(card)
+  if RULES and (tonumber(VRFW.option(ANY_POSITION_ROW)) or 0) ~= 0 then return Rules.positions(RULES) end
   local main, sub = positions(card)
   return { main, sub }
 end

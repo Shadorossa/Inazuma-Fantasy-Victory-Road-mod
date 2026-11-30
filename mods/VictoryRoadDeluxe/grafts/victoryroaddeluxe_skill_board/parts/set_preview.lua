@@ -19,7 +19,7 @@ local function set_preview_part()
   local TEXT = {
     PAGE = @crc:VictoryRoadDeluxe.PlayerSetPreviewPage@, STAT_LINE = @crc:VictoryRoadDeluxe.PlayerSetPreviewStatLine@,
     KEEPS_PASSIVES = @crc:VictoryRoadDeluxe.PlayerSetPreviewKeepsPassives@,
-    EMPTY = @crc:VictoryRoadDeluxe.PlayerSetPreviewEmpty@, ROLE = @crc:VictoryRoadDeluxe.RoleNow@,
+    EMPTY = @crc:VictoryRoadDeluxe.PlayerSetPreviewEmpty@,
     SPIRIT = @crc:VictoryRoadDeluxe.SkillBoardSpiritHalf@, MIX = @crc:VictoryRoadDeluxe.SkillBoardMixHalf@,
     TITLES = {
       stats = @crc:VictoryRoadDeluxe.PlayerSetPreviewStats@, moves = @crc:VictoryRoadDeluxe.PlayerSetPreviewMoves@,
@@ -172,9 +172,6 @@ local function set_preview_part()
       end
     end
     local lines = {#list > 0 and table.concat(list, ", ") or grey(text(TEXT.EMPTY))}
-    if set.role ~= nil then
-      lines[#lines + 1] = text(TEXT.ROLE, text(S.roles.names[set.role + 1]))
-    end
     return table.concat(lines, "\n"), 0
   end
 
@@ -338,7 +335,7 @@ local function set_preview_part()
   end
 
   -- The summary's lines of `set`: worn now (`worn`), the teams that hold the same build, the passives, the custom
-  -- passive, the equipment and the role.
+  -- passive and the equipment (an old set's role is not shown: the team slot gives the role, owner 2026-11-30).
   local function summary_lines(set, names, worn)
     local lines = {}
     if worn then
@@ -362,9 +359,6 @@ local function set_preview_part()
       if item ~= 0 then items[#items + 1] = names.item(item) end
     end
     lines[#lines + 1] = summary_line("equipment", #items > 0 and table.concat(items, ", ") or text(TEXT.EMPTY))
-    if set.role ~= nil then
-      lines[#lines + 1] = text(TEXT.ROLE, text(S.roles.names[set.role + 1]))
-    end
     return table.concat(lines, "\n")
   end
 

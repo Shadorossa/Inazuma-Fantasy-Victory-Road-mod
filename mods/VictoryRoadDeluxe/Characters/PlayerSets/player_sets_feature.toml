@@ -68,11 +68,21 @@ game = "Board.BadgeEquip"
 name = "VictoryRoadDeluxe.BadgeUnequip"
 game = "Board.BadgeUnequip"
 
+# Item.Add(out handle, item, count, flags | 0): one copy of a medal when the save holds no stack of it (board_role.lua).
+[[VRFW.Function]]
+name = "VictoryRoadDeluxe.ItemAdd"
+game = "Item.Add"
+
 # [g_gameRoot] + Game.RootItems: the inventory Board.InvRecord reads (a command names only its own mod's globals).
 [[VRFW.Global]]
 name = "VictoryRoadDeluxe.items"
 base = "game_root"
 chain = ["Game.RootItems"]
+
+# A saved player's record (its Badge read over every saved player at once by board_role.lua's team slot roles).
+[[VRFW.Struct]]
+name = "VictoryRoadDeluxe.CharaRecord"
+game = "CharaData"
 
 # (handle) -> role, badge handle, matches played, role he was created with, 0
 [[VRFW.Command]]

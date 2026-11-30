@@ -1171,6 +1171,35 @@ help.zh_hant = "開啟：所有商品都能購買。關閉：招式、天賦、�
 default = 0
 order = 910
 
+# Train any position (cheat, CharacterReforged's unlock_all_positions): while this row is on, the training's position
+# pick (skill board training mode and training window) offers every position [config.training.pairs] has, not only the
+# player's main and sub (Characters/Training/Scripts/training.lua, allowed_positions). Read at each training command: no
+# restart. Turned off, a pick outside his two positions reads as his main position until the next save stores that.
+[[add]]
+id = "train_any_position"
+category_key = "mod_options.category_cheats"
+kind = "toggle"
+label.en = "Train any position"
+label.es = "Entrenar cualquier posición"
+label.fr = "Entraîner tout poste"
+label.de = "Jede Position trainieren"
+label.it = "Allena qualsiasi ruolo"
+label.pt = "Treinar qualquer posição"
+label.ja = "全ポジションで特訓"
+label.zh_hans = "训练任意位置"
+label.zh_hant = "訓練任意位置"
+help.en = "On: the training can use every position. Off: only the player's own main and sub positions."
+help.es = "Activado: el entrenamiento puede usar todas las posiciones. Desactivado: solo la principal y la secundaria del jugador."
+help.fr = "Activé : l'entraînement peut utiliser tous les postes. Désactivé : seulement les deux postes du joueur."
+help.de = "An: Das Training kann jede Position nutzen. Aus: nur die Haupt- und Nebenposition des Spielers."
+help.it = "Attivo: l'allenamento può usare tutti i ruoli. Disattivo: solo il ruolo principale e secondario del giocatore."
+help.pt = "Ligado: o treino pode usar todas as posições. Desligado: só a posição principal e a secundária do jogador."
+help.ja = "オン：すべてのポジションで特訓できる。オフ：選手のメインとサブのポジションのみ。"
+help.zh_hans = "开启：训练可使用所有位置。关闭：只能使用球员的主位置和副位置。"
+help.zh_hant = "開啟：訓練可使用所有位置。關閉：只能使用球員的主位置和副位置。"
+default = 0
+order = 920
+
 # SD figure poses: the menu poses of Characters/MenuPoses (the Inazuma Eleven SD figures' poses, the blender's pool) show
 # while this row is on; off, every character stands in the game's own pose. Read at each menu answer (docs/framework/menu-pose.md §5): no restart.
 [[add]]
@@ -3466,150 +3495,9 @@ size = 56.4
 difficulty = 9
 play_mode = 1
 
-# The game modes (Modes/<Mode>/, folded from ExtraModes 2026-11-29): one row per mode (its card in the «Game modes»
-# scene), off by default (owner 2026-11-27: the modes do not ship in 0.4.0; owner 2026-11-29: migration 1603 keeps them
-# on for a player who had ExtraModes enabled), then each mode's tunables in [config.*]. No other visible row (owner
-# 2026-11-16) except Crazy Rules' «Event frequency» (owner 2026-11-18).
-
-[[add]]
-id = "inarogue"
-needs_folder = "Modes/InaRogue"   # a release leaves the mode folder out: the row goes with it
-category_key = "mod_options.category_mode"
-kind = "toggle"
-label.en = "INAROGUE"
-label.es = "INAROGUE"
-label.fr = "INAROGUE"
-label.de = "INAROGUE"
-label.it = "INAROGUE"
-label.pt = "INAROGUE"
-label.ja = "INAROGUE"
-label.zh_hans = "INAROGUE"
-label.zh_hant = "INAROGUE"
-help.en = "The roguelite mode: its card in the «Game modes» scene. Takes effect after a restart."
-help.es = "El modo roguelite: su tarjeta en la escena «Modos de juego». Se aplica al reiniciar."
-help.fr = "Le mode roguelite : sa carte dans la scène « Modes de jeu ». Prend effet après un redémarrage."
-help.de = "Der Roguelite-Modus: seine Karte in der Szene „Spielmodi“. Wirkt nach einem Neustart."
-help.it = "La modalità roguelite: la sua carta nella scena «Modalità di gioco». Ha effetto dopo il riavvio."
-help.pt = "O modo roguelite: a sua carta na cena «Modos de jogo». Aplica-se ao reiniciar."
-help.ja = "ローグライトモード：「ゲームモード」シーンのカード。再起動後に反映されます。"
-help.zh_hans = "Roguelite 模式：「游戏模式」场景中的卡片。重启后生效。"
-help.zh_hant = "Roguelite 模式：「遊戲模式」場景中的卡片。重新啟動後生效。"
-parent = "mod_options.game_settings"
-default = 0
-restart = true
-order = 100
-
-[[add]]
-id = "career_mode"
-needs_folder = "Modes/CareerMode"   # a release leaves the mode folder out: the row goes with it
-category_key = "mod_options.category_mode"
-kind = "toggle"
-label.en = "Career Mode"
-label.es = "Modo carrera"
-label.fr = "Mode Carrière"
-label.de = "Karrieremodus"
-label.it = "Modalità carriera"
-label.pt = "Modo carreira"
-label.ja = "キャリアモード"
-label.zh_hans = "生涯模式"
-label.zh_hant = "生涯模式"
-help.en = "The club career: its card in the «Game modes» scene. Takes effect after a restart."
-help.es = "La carrera con un club: su tarjeta en la escena «Modos de juego». Se aplica al reiniciar."
-help.fr = "La carrière avec un club : sa carte dans la scène « Modes de jeu ». Prend effet après un redémarrage."
-help.de = "Die Vereinskarriere: ihre Karte in der Szene „Spielmodi“. Wirkt nach einem Neustart."
-help.it = "La carriera con un club: la sua carta nella scena «Modalità di gioco». Ha effetto dopo il riavvio."
-help.pt = "A carreira com um clube: a sua carta na cena «Modos de jogo». Aplica-se ao reiniciar."
-help.ja = "クラブでのキャリア：「ゲームモード」シーンのカード。再起動後に反映されます。"
-help.zh_hans = "俱乐部生涯：「游戏模式」场景中的卡片。重启后生效。"
-help.zh_hant = "俱樂部生涯：「遊戲模式」場景中的卡片。重新啟動後生效。"
-parent = "mod_options.game_settings"
-default = 0
-restart = true
-order = 110
-
-[[add]]
-id = "crazy_rules"
-needs_folder = "Modes/CrazyRules"   # a release leaves the mode folder out: the row goes with it
-category_key = "mod_options.category_mode"
-kind = "toggle"
-label.en = "Crazy Rules"
-label.es = "Reglas locas"
-label.fr = "Règles folles"
-label.de = "Verrückte Regeln"
-label.it = "Regole folli"
-label.pt = "Regras loucas"
-label.ja = "クレイジールール"
-label.zh_hans = "疯狂规则"
-label.zh_hant = "瘋狂規則"
-help.en = "The chaos match mode: its card in the «Game modes» scene. Takes effect after a restart."
-help.es = "El modo de partidos caóticos: su tarjeta en la escena «Modos de juego». Se aplica al reiniciar."
-help.fr = "Le mode de matchs chaotiques : sa carte dans la scène « Modes de jeu ». Prend effet après un redémarrage."
-help.de = "Der Chaos-Spielmodus: seine Karte in der Szene „Spielmodi“. Wirkt nach einem Neustart."
-help.it = "La modalità delle partite caotiche: la sua carta nella scena «Modalità di gioco». Ha effetto dopo il riavvio."
-help.pt = "O modo de jogos caóticos: a sua carta na cena «Modos de jogo». Aplica-se ao reiniciar."
-help.ja = "カオスな試合モード：「ゲームモード」シーンのカード。再起動後に反映されます。"
-help.zh_hans = "混乱比赛模式：「游戏模式」场景中的卡片。重启后生效。"
-help.zh_hant = "混亂比賽模式：「遊戲模式」場景中的卡片。重新啟動後生效。"
-parent = "mod_options.game_settings"
-default = 0
-restart = true
-order = 120
-
-[[add]]
-id = "karma_tower"
-needs_folder = "Modes/KarmaTower"   # a release leaves the mode folder out: the row goes with it
-category_key = "mod_options.category_mode"
-kind = "toggle"
-label.en = "Tower of Karma"
-label.es = "Torre del Karma"
-label.fr = "Tour du Karma"
-label.de = "Turm des Karmas"
-label.it = "Torre del Karma"
-label.pt = "Torre do Karma"
-label.ja = "カルマの塔"
-label.zh_hans = "业力之塔"
-label.zh_hant = "業力之塔"
-help.en = "The tower mode: its card in the «Game modes» scene. Takes effect after a restart."
-help.es = "El modo de torres: su tarjeta en la escena «Modos de juego». Se aplica al reiniciar."
-help.fr = "Le mode des tours : sa carte dans la scène « Modes de jeu ». Prend effet après un redémarrage."
-help.de = "Der Turmmodus: seine Karte in der Szene „Spielmodi“. Wirkt nach einem Neustart."
-help.it = "La modalità delle torri: la sua carta nella scena «Modalità di gioco». Ha effetto dopo il riavvio."
-help.pt = "O modo das torres: a sua carta na cena «Modos de jogo». Aplica-se ao reiniciar."
-help.ja = "塔のモード：「ゲームモード」シーンのカード。再起動後に反映されます。"
-help.zh_hans = "高塔模式：「游戏模式」场景中的卡片。重启后生效。"
-help.zh_hant = "高塔模式：「遊戲模式」場景中的卡片。重新啟動後生效。"
-parent = "mod_options.game_settings"
-default = 0
-restart = true
-order = 130
-
-[[add]]
-id = "super_victory_road"
-needs_folder = "Modes/SuperVictoryRoad"   # a release leaves the mode folder out: the row goes with it, the locked card stays
-category_key = "mod_options.category_mode"
-kind = "toggle"
-label.en = "Super Victory Road"
-label.es = "Super Victory Road"
-label.fr = "Super Victory Road"
-label.de = "Super Victory Road"
-label.it = "Super Victory Road"
-label.pt = "Super Victory Road"
-label.ja = "スーパービクトリーロード"
-label.zh_hans = "超级胜利之路"
-label.zh_hant = "超級勝利之路"
-help.en = "The levels mode: its card in the «Game modes» scene (off: the locked card). Takes effect after a restart."
-help.es = "El modo de niveles: su tarjeta en la escena «Modos de juego» (apagado: la tarjeta bloqueada). Se aplica al reiniciar."
-help.fr = "Le mode des niveaux : sa carte dans la scène « Modes de jeu » (désactivé : la carte verrouillée). Prend effet après un redémarrage."
-help.de = "Der Stufenmodus: seine Karte in der Szene „Spielmodi“ (aus: die gesperrte Karte). Wirkt nach einem Neustart."
-help.it = "La modalità dei livelli: la sua carta nella scena «Modalità di gioco» (spenta: la carta bloccata). Ha effetto dopo il riavvio."
-help.pt = "O modo dos níveis: a sua carta na cena «Modos de jogo» (desligado: a carta bloqueada). Aplica-se ao reiniciar."
-help.ja = "レベルのモード：「ゲームモード」シーンのカード（オフ：ロックされたカード）。再起動後に反映されます。"
-help.zh_hans = "关卡模式：「游戏模式」场景中的卡片（关闭：锁定的卡片）。重启后生效。"
-help.zh_hant = "關卡模式：「遊戲模式」場景中的卡片（關閉：鎖定的卡片）。重新啟動後生效。"
-parent = "mod_options.game_settings"
-default = 0
-restart = true
-order = 140
+# The game modes (Modes/<Mode>/, folded from ExtraModes 2026-11-29): each mode's tunables in [config.*], no visible row
+# (owner 2026-11-30: a mode has no switch; it is on wherever its folder is, and a release that leaves the folder out
+# shows only its locked card).
 
 # The rows and settings of CareerMode.
 # Career Mode's tunables (docs/mods/victoryroaddeluxe-game-modes.md): read by its scripts under `career.*`; none is a visible row.
@@ -4842,40 +4730,16 @@ power_by_rating = [[0, 360], [40, 440], [60, 540], [80, 640], [100, 900]]
 news_power = 640
 
 # The rows and settings of CrazyRules.
-# Crazy Rules' settings (docs/mods/victoryroaddeluxe-game-modes.md): the «Event frequency» row and the event scheduler's tunables, read by
-# the timed event set of Rules/Behaviours/crazy_rules.toml through its config references.
-
-[[add]]
-id = "crazy_rules_frequency"
-needs_folder = "Modes/CrazyRules"   # a release leaves the mode folder out: the row goes with it
-category_key = "mod_options.category_mode"
-kind = "list"
-label = "crazy_rules_frequency"
-help.en = "How often a crazy event starts in a Crazy Rules match: Calm leaves long breaks between them, Total chaos almost none."
-help.es = "Cada cuánto empieza un evento loco en un partido de Reglas locas: Tranquilo deja pausas largas entre ellos, Caos total casi ninguna."
-help.fr = "La fréquence des événements fous dans un match Règles folles : Calme laisse de longues pauses entre eux, Chaos total presque aucune."
-help.de = "Wie oft in einem Verrückte-Regeln-Spiel ein verrücktes Ereignis beginnt: Ruhig lässt lange Pausen dazwischen, Totales Chaos fast keine."
-help.it = "Ogni quanto inizia un evento folle in una partita Regole folli: Tranquillo lascia lunghe pause tra uno e l'altro, Caos totale quasi nessuna."
-help.pt = "De quanto em quanto tempo começa um evento louco num jogo de Regras loucas: Calmo deixa pausas longas entre eles, Caos total quase nenhuma."
-help.ja = "クレイジールールの試合でクレイジーイベントが始まる頻度。おだやかは間隔が長く、大混乱はほぼ途切れません。"
-help.zh_hans = "疯狂规则比赛中疯狂事件出现的频率：平静时事件间隔较长，大混乱时几乎没有间隔。"
-help.zh_hant = "瘋狂規則比賽中瘋狂事件出現的頻率：平靜時事件間隔較長，大混亂時幾乎沒有間隔。"
-values = [
-    { value = 0, text = "crazy_rules_calm" },
-    { value = 1, text = "crazy_rules_normal" },
-    { value = 2, text = "crazy_rules_total_chaos" },
-]
-parent = "mod_options.game_settings"
-default = 1
-order = 125
+# Crazy Rules' settings (docs/mods/victoryroaddeluxe-game-modes.md): the event scheduler's tunables, read by the timed
+# event set of Modes/CrazyRules/rules.toml through its config references.
 
 # The event scheduler (docs/framework/timed-events.md). Seconds are seconds of play: the clock's stops do not count.
 [config.crazy_rules]
 # before the first event of a match
 first_after_s = 30
-# between the end of one event and the start of the next, one per choice of the «Event frequency» row (Calm, Normal,
-# Total chaos)
-gap_s = [75, 45, 20]
+# between the end of one event and the start of the next (owner 2026-11-30: no «Event frequency» row; the former
+# Normal choice)
+gap_s = 45
 # a sided event favours the side that is behind this many times as often as the side ahead (1 = even odds)
 trailing_weight = 3.0
 # the last N events are not picked again

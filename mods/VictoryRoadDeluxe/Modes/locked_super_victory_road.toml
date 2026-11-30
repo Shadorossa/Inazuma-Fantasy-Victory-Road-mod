@@ -1,13 +1,12 @@
 type = "VRFW.Mode"
 # The Super Victory Road placeholder card of the «Game modes» scene's Variety tab (locked_modes.toml has the others):
-# locked ([add.unlock] locked_until) with its update's name as the lock line. Read only while the row
-# «super_victory_road» is off (owner 2026-11-30): with the row on, the mode (Modes/SuperVictoryRoad) shows its own card
-# instead; a release leaves that folder out and the row with it, so releases keep this card.
-if_option_off = "super_victory_road"
+# locked ([add.unlock] locked_until) with its update's name as the lock line. Where the
+# mode ships (its folder Modes/SuperVictoryRoad is there), its own card takes this place (`replaces`, owner 2026-11-30);
+# a release leaves that folder out, so releases keep this card.
 schema = 3
 
 [[add]]
-id = "super_victory_road"
+id = "super_victory_road_locked"
 icon = "#/menu/200_icon/16_icon_list_tab/icon_list_tab.g4tx:icon_list_tab_vroad01"
 name.en = "Super Victory Road"
 name.es = "Super Victory Road"

@@ -2,7 +2,8 @@
 -- ===== EVT basicqol cutin skip BEGIN =====
 -- BasicQOL technique cut-in skip: event_menu's Step asks CMND_BASICQOL_CUTIN_SKIP on a fresh press of
 -- CMD_BASICQOL_CUTIN_SKIP; never in an online or observed match, while paused, or just after the pause closes (its
--- confirm press). The script answers 2 when the cut-in must be asked again next Step.
+-- confirm press). The script answers 2 when the cut-in must be asked again next Step. In the frames the input changed
+-- (VRFW.input_news) it sends CMND_BASICQOL_CUTIN_SKIP_NOTE for the script's press check.
 BasicQOL = BasicQOL or {}
 BasicQOL.cutin_skip = BasicQOL.cutin_skip or {}
 local cutin = BasicQOL.cutin_skip
@@ -11,6 +12,7 @@ cutin.INPUT = 4265778440
 cutin.KEY = 4161288794
 cutin.CONTROLLERS = {2917185202, 3237690481, 517748912}
 cutin.SKIP = 2208308159
+cutin.NOTE = 2018819592
 cutin.ASK_AGAIN = 2
 -- Unnamed game commands: is the game paused; frame seconds.
 cutin.PAUSED = 3618071757
@@ -19,20 +21,32 @@ cutin.FRAME_SECONDS = 2839043456
 cutin.AFTER_PAUSE_SECONDS = 0.25
 cutin.quiet = 0
 cutin.ask_again = false
+cutin.news = nil
 
 function cutin.log(...)
   cutin.logger = cutin.logger or VRFW.logger.new("BasicQOL cut-in skip:")
   cutin.logger(...)
 end
 
+-- The index in CONTROLLERS of the event controller answering the skip key, 0 when none does.
 function cutin.pressed()
-  for _, controller in ipairs(cutin.CONTROLLERS) do
+  for index, controller in ipairs(cutin.CONTROLLERS) do
     local on = VRFW.host.command(cutin.INPUT, controller, cutin.KEY)
     if on == true then
-      return true
+      return index
     end
   end
-  return false
+  return 0
+end
+
+-- Sends the press check its note when the input changed since the last one (no call in a quiet frame).
+function cutin.note(controller)
+  local news = VRFW.input_news.version()
+  if news == cutin.news then
+    return
+  end
+  cutin.news = news
+  VRFW.host.command(cutin.NOTE, controller)
 end
 
 function cutin.step()
@@ -45,7 +59,9 @@ function cutin.step()
     cutin.quiet = cutin.quiet - (funcLuaCommand(cutin.FRAME_SECONDS) or 0)
     return
   end
-  if not (cutin.ask_again or cutin.pressed()) or VRFW.online_play() then
+  local controller = cutin.pressed()
+  cutin.note(controller)
+  if not (cutin.ask_again or controller ~= 0) or VRFW.online_play() then
     cutin.ask_again = false
     return
   end
@@ -54,7 +70,8 @@ function cutin.step()
 end
 
 -- frame-calls: polls the skip key on three event controllers each Step, after the pause read: no engine input
--- event yet (native input event follow-up); the skip itself is asked only on a press.
+-- event yet (native input event follow-up); the skip itself is asked only on a press, the press check's note only in
+-- the frames VRFW.input_news reports a change.
 VRFW.host.wrap_once("Step", "BasicQOL.cutin_skip", function(prev_step)
   local r = prev_step()
   local ok, err = pcall(cutin.step)

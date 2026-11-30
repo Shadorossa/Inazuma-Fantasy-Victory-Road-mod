@@ -1,0 +1,35 @@
+type = "VRFW.Character"
+read_order = "CrossSeries"
+schema = 2
+language = "en"
+
+[[add]]
+id = "alix_la_fontaine_cross"  # Alix La Fontaine (Cross)
+base = "c11010030"
+order = 85
+
+[add.base_row]
+id = 0x27907913  # crc32("c90000410")
+name = "c90000410"
+team_1 = 0x654AA7B3  # crc32("cross_belong_team")
+team_2 = 0xC05A9FA9  # the team_1 of c11010030 (the team of origin)
+team_3 = 0x8E746652  # the team_2 of c11010030
+
+[add.new_model]
+id = 0xAC6FDD0F  # crc32("c90000410_model")
+from = 0xC37AECBD  # model of c11010030
+order = 93
+[add.new_model.cells]
+head_mesh_path = "_face/90_CROSS/c90000410/c90000410.g4md"
+
+[[add.cards]]
+id = 0x5D90E019  # crc32("c90000410_card")
+from = 0xF3A9848E  # Alix La Fontaine's first card (c11010030)
+order = 90
+element = "wind"
+position = "gk"
+sub_position = "fw"
+growth_pattern = 0
+
+[add.recruit]
+beside = "c11010030"

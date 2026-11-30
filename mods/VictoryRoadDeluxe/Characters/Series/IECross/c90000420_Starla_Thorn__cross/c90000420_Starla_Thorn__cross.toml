@@ -1,0 +1,31 @@
+type = "VRFW.Character"
+read_order = "CrossSeries"
+schema = 2
+language = "en"
+
+[[add]]
+id = "starla_thorn_cross"  # Starla Thorn (Cross)
+base = "c11010190"
+order = 86
+
+[add.base_row]
+id = 0x0CBD2AD0  # crc32("c90000420")
+name = "c90000420"
+team_1 = 0x654AA7B3  # crc32("cross_belong_team")
+team_2 = 0xC05A9FA9  # the team_1 of c11010190 (the team of origin)
+
+[add.new_model]
+id = 0x22E0DAEC  # crc32("c90000420_model")
+from = 0x38576E00  # model of c11010190
+order = 94
+[add.new_model.cells]
+head_mesh_path = "_face/90_CROSS/c90000420/c90000420.g4md"
+
+[[add.cards]]
+id = 0x6C78FA84  # crc32("c90000420_card")
+from = 0x08840633  # Starla Thorn's first card (c11010190)
+order = 91
+element = "fire"
+position = "mf"
+sub_position = "fw"
+growth_pattern = 1

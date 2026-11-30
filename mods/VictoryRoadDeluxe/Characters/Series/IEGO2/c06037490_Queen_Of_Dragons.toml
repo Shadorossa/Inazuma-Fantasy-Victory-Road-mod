@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c06037490"  # Queen of Dragons
+moves = [
+  { move = 0xC5D2FDE2, level = 1 },                         # Oglitteration
+  { move = 0x585098FC, level = 20 },                        # Slice and Dice
+  { move = 0x0D368F6B, level = 42 },                        # Heaven's Time
+  { move = 0x1C097E46, level = 63 },                        # Dragon Drive
+]
+
+[[edit.cards]]
+id = 0xE0559111  # DF/GK · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 146, control = 208, technique = 227, pressure = 284, physical = 162, intelligence = 331, agility = 216, freedom = 225 }
+cells = { rogue_rarity = 3 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c06037490_queen_of_the_flames"
+blocks = ["cs_move_whs01990", "cs_techniquepower_self_10", "cs_card_c06037490"]
+icon = "VictoryRoadDeluxe.passive_forest_self"
+element = "forest"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06037490"
+passive = "c06037490_queen_of_the_flames"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06037490"
+tags = ["beast", "noble"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c06037490"
+passive = "signature_c06037490"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06037490"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Queen of the Flames[C]\\nPower of [CR]Dragon Drive[C] [CPASSIVE01]+10%[C]"
+description.es = "[CPASSIVE01]Reina de las llamas[C]\\nPoder de [CR]Rizo de dragón[C] [CPASSIVE01]+10 %[C]"
+description.fr = "[CPASSIVE01]Reine des flammes[C]\\nPuissance de [CR]Tourbillon du dragon[C] [CPASSIVE01]+10 %[C]"
+description.de = "[CPASSIVE01]Königin der Flammen[C]\\nStärke von [CR]Drachendrift[C] [CPASSIVE01]+10 %[C]"
+description.it = "[CPASSIVE01]Regina delle fiamme[C]\\nPotenza di [CR]Drago Draconiano[C] [CPASSIVE01]+10%[C]"
+description.pt = "[CPASSIVE01]Rainha das chamas[C]\\nPoder de [CR]Espiral Dragão[C] [CPASSIVE01]+10%[C]"
+description.ja = "[CPASSIVE01]炎の女王[C]\\n[CR]ドラゴンブラスター[C]の威力[CPASSIVE01]+10％[C]"
+description.zh_hans = "[CPASSIVE01]烈焰女王[C]\\n[CR]圣龙冲击波[C]的威力[CPASSIVE01]+10%[C]"
+description.zh_hant = "[CPASSIVE01]烈焰女王[C]\\n[CR]聖龍衝擊波[C]的威力[CPASSIVE01]+10%[C]"

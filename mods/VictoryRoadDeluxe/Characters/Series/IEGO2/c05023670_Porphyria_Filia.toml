@@ -1,0 +1,77 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c05023670"  # Porphyria Filia
+moves = [
+  { move = 0x768AB9C5, level = 6 },                         # Frosticle
+  { move = 0x0D0B77EA, level = 14 },                        # Floral Fiesta
+  { move = 0xAC1ACF1C, level = 29 },                        # Flower Plower
+  { move = 0xF94FAAA7, level = 55 },                        # Decoy Deploy
+]
+
+[[edit.cards]]
+id = 0xFEB8CC8B  # MF/DF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 139, control = 250, technique = 289, pressure = 243, physical = 165, intelligence = 273, agility = 235, freedom = 213 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c05023670_thirst_for_flowers"
+blocks = ["cs_techniquepower_team_dribble_3_mystic", "cs_card_c05023670"]
+icon = "VictoryRoadDeluxe.passive_dribble_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05023670"
+passive = "c05023670_thirst_for_flowers"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05023670"
+tags = ["mystic", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.TechniquePower]]
+id = "cs_techniquepower_team_dribble_3_mystic"
+value = 3
+kinds = ["dribble"]
+target = "team"
+trait = "cs_trait_mystic"
+mode = "percent"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05023670"
+passive = "signature_c05023670"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05023670"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Thirst for Flowers[C]\\n[CPASSIVE01]Dribble[C] power [CPASSIVE01]+3%[C] for every «Mystic» teammate"
+description.es = "[CPASSIVE01]Sed de flores[C]\\nPoder de [CPASSIVE01]regate[C] [CPASSIVE01]+3 %[C] para cada compañero «Místico»"
+description.fr = "[CPASSIVE01]Soif de fleurs[C]\\nPuissance de [CPASSIVE01]dribble[C] [CPASSIVE01]+3 %[C]\\npour chaque coéquipier «Mystique»"
+description.de = "[CPASSIVE01]Durst nach Blumen[C]\\n[CPASSIVE01]Dribbling[C]-Stärke [CPASSIVE01]+3 %[C]\\nfür jeden «Mystiker»-Mitspieler"
+description.it = "[CPASSIVE01]Sete di fiori[C]\\nPotenza di [CPASSIVE01]dribbling[C] [CPASSIVE01]+3%[C]\\nper ogni compagno «Mistico»"
+description.pt = "[CPASSIVE01]Sede de flores[C]\\nPoder de [CPASSIVE01]drible[C] [CPASSIVE01]+3%[C] para cada colega «Místico»"
+description.ja = "[CPASSIVE01]花への渇き[C]\\n「神秘」の味方全員の[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+3％[C]"
+description.zh_hans = "[CPASSIVE01]渴求花朵[C]\\n所有「神秘」的队友的[CPASSIVE01]盘带[C]威力[CPASSIVE01]+3%[C]"
+description.zh_hant = "[CPASSIVE01]渴求花朵[C]\\n所有「神秘」的隊友的[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+3%[C]"

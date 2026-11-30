@@ -1,0 +1,96 @@
+type = "VRFW.Game.Text"
+# Free-match rule texts ([VRFW.FreeMatch]): menu_text rows read by id = crc32(row id).
+
+schema = 2
+table = "menu_text"
+
+# Confirm of an opponent that offers one class (Direct = true); %s = team name.
+[[add]]
+id = "vrfw_fm_ask_team"
+text.en = "Play against %s?"
+text.es = "¿Jugar contra %s?"
+text.fr = "Jouer contre %s ?"
+text.de = "Gegen %s spielen?"
+text.it = "Giocare contro %s?"
+text.pt = "Jogar contra %s?"
+text.ja = "%sと対戦しますか？"
+text.zh_hans = "要与%s对战吗？"
+text.zh_hant = "要與%s對戰嗎？"
+
+# Opponent that is still locked (Unlock = "together").
+[[add]]
+id = "vrfw_fm_rival_locked"
+text.en = "This rival is not available yet."
+text.es = "Este rival todavía no está disponible."
+text.fr = "Cet adversaire n'est pas encore disponible."
+text.de = "Dieser Gegner ist noch nicht verfügbar."
+text.it = "Questo avversario non è ancora disponibile."
+text.pt = "Este rival ainda não está disponível."
+text.ja = "この相手はまだ選べません。"
+text.zh_hans = "该对手尚未开放。"
+text.zh_hant = "該對手尚未開放。"
+
+# List tools (§14): «All» in the saga filter.
+[[add]]
+id = "vrfw_fm_tools_all"
+text.en = "All"
+text.es = "Todas"
+text.fr = "Toutes"
+text.de = "Alle"
+text.it = "Tutte"
+text.pt = "Todas"
+text.ja = "すべて"
+text.zh_hans = "全部"
+text.zh_hant = "全部"
+
+# List tools: the remaining-rivals toggle on.
+[[add]]
+id = "vrfw_fm_tools_on"
+text.en = "On"
+text.es = "Sí"
+text.fr = "Oui"
+text.de = "An"
+text.it = "Sì"
+text.pt = "Sim"
+text.ja = "オン"
+text.zh_hans = "开"
+text.zh_hant = "開"
+
+# List tools: the remaining-rivals toggle off.
+[[add]]
+id = "vrfw_fm_tools_off"
+text.en = "Off"
+text.es = "No"
+text.fr = "Non"
+text.de = "Aus"
+text.it = "No"
+text.pt = "Não"
+text.ja = "オフ"
+text.zh_hans = "关"
+text.zh_hant = "關"
+
+# List tools, help line: key, saga, key, remaining rivals on / off, rows shown, rows of the tab.
+[[add]]
+id = "vrfw_fm_tools_filters"
+text.en = "%s Saga: %s   %s Remaining rivals: %s   %d / %d"
+text.es = "%s Saga: %s   %s Rivales pendientes: %s   %d / %d"
+text.fr = "%s Saga : %s   %s Adversaires restants : %s   %d / %d"
+text.de = "%s Saga: %s   %s Offene Gegner: %s   %d / %d"
+text.it = "%s Saga: %s   %s Avversari rimasti: %s   %d / %d"
+text.pt = "%s Saga: %s   %s Rivais pendentes: %s   %d / %d"
+text.ja = "%s シリーズ：%s   %s 未撃破の相手：%s   %d / %d"
+text.zh_hans = "%s 系列：%s   %s 未击败的对手：%s   %d / %d"
+text.zh_hant = "%s 系列：%s   %s 未擊敗的對手：%s   %d / %d"
+
+# List tools, help line: key, the block of the focused row, blocks.
+[[add]]
+id = "vrfw_fm_tools_block"
+text.en = "%s Block %d / %d"
+text.es = "%s Bloque %d / %d"
+text.fr = "%s Bloc %d / %d"
+text.de = "%s Block %d / %d"
+text.it = "%s Blocco %d / %d"
+text.pt = "%s Bloco %d / %d"
+text.ja = "%s ブロック %d / %d"
+text.zh_hans = "%s 区块 %d / %d"
+text.zh_hant = "%s 區塊 %d / %d"

@@ -1,0 +1,73 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c05029470"  # Axel Blaze
+moves = [
+  { move = 0x518BCA26, level = 1 },                         # Fire Tornado
+  { move = 0x00D8C57C, level = 1 },                         # Fireball Storm
+  { move = 0xEAB3792D, level = 1 },                         # Grand Fire
+  { move = 0x0B011EBF, level = 38 },                        # Fireball Screw
+]
+VRFW.MoveGrades = [
+  { Move = 0x518BCA26, Grade = 1 },                         # Fire Tornado
+]
+celebrations = ["VictoryRoadDeluxe.cross_goenji"]
+celebration_auto = "VictoryRoadDeluxe.cross_goenji"
+
+[[edit.cards]]
+id = 0x9281F881  # FW/DF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 366, control = 277, technique = 284, pressure = 181, physical = 193, intelligence = 244, agility = 136, freedom = 209 }
+cells = { rogue_rarity = 0 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c05029470_masterless_fire"
+blocks = ["cs_when_goal_by_teammate", "cs_by_raimon_rosters", "cs_stack_max3_0s_per_half", "cs_techniquepower_self_shoot_5", "cs_card_c05029470"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05029470"
+passive = "c05029470_masterless_fire"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05029470"
+tags = ["striker", "cannon"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05029470"
+passive = "signature_c05029470"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05029470"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Masterless Fire[C]\\nWhen a teammate from [CPASSIVE01]Raimon[C] scores: [CPASSIVE01]shot[C] power [CPASSIVE01]+5%[C]\\n(stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Fuego sin dueño[C]\\nCuando un aliado de [CPASSIVE01]Raimon[C] marca:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+5 %[C] (acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Feu sans maître[C]\\nQuand un allié de [CPASSIVE01]Raimon[C] marque :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+5 %[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Herrenloses Feuer[C]\\nWenn ein Mitspieler von [CPASSIVE01]Raimon[C] ein Tor schießt:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+5 %[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Fuoco senza padrone[C]\\nQuando un alleato di [CPASSIVE01]Raimon[C] segna:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+5%[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Fogo sem dono[C]\\nQuando um aliado de [CPASSIVE01]Raimon[C] marca:\\npoder de [CPASSIVE01]remate[C] [CPASSIVE01]+5%[C] (acumulável até 3 vezes por parte)"
+description.ja = "[CPASSIVE01]主なき炎[C]\\n[CPASSIVE01]雷門中[C]の味方のゴール時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]无主之火[C]\\n[CPASSIVE01]雷门中学[C]的队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]無主之火[C]\\n[CPASSIVE01]雷門中學[C]的隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"

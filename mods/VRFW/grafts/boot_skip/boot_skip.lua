@@ -8,8 +8,8 @@ function VRFW.boot_skip.on(override)
   if override ~= nil then
     return override == true, "override"
   end
-  local ok, v = pcall(funcLuaCommand, VRFW.boot_skip.OPTION_GET, VRFW.boot_skip.KEY)
-  if ok and type(v) == "number" then
+  local v = VRFW.host.command(VRFW.boot_skip.OPTION_GET, VRFW.boot_skip.KEY)
+  if type(v) == "number" then
     return v == 0, "option"
   end
   return true, "default"
@@ -41,14 +41,13 @@ end
 VRFW.boot_skip.PLATFORM_COMMAND = 3930649506
 VRFW.boot_skip.KEEP_PLATFORM = 5
 
-do
-  local logo = LogoStart
-  function LogoStart(...)
+VRFW.host.wrap("LogoStart", function(logo)
+  return function(...)
     local skip_logos, src_logos = VRFW.boot_skip.on(VRFW.skip_logos)
     local skip_warn, src_warn = VRFW.boot_skip.on(VRFW.skip_warnings)
     if skip_warn then
-      local ok, p = pcall(funcLuaCommand, VRFW.boot_skip.PLATFORM_COMMAND)
-      if ok and p == VRFW.boot_skip.KEEP_PLATFORM then
+      local p = VRFW.host.command(VRFW.boot_skip.PLATFORM_COMMAND)
+      if p == VRFW.boot_skip.KEEP_PLATFORM then
         skip_warn = false
         src_warn = "platform " .. tostring(p)
       end
@@ -103,5 +102,5 @@ do
     restore()
     return table.unpack(r, 1, r.n)
   end
-end
+end, { id = "VRFW.boot_skip" })
 -- EVT end ----------------------------------------------------------------------------------------------------------

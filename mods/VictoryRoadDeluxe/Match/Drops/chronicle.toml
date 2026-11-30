@@ -1,0 +1,40 @@
+type = "VRFW.Match.Drop"
+read_order = "Chronicle"
+schema = 1
+
+# Bond Stars (Players Universe's currency) paid at the end of every won match; one rule per battle kind, the Win amounts are the quantities.
+# The Difficulty table only selects the row: a match has one difficulty, so at most one rule pays.
+
+# Chronicle battle: difficulty row 1 of the Chronicle board and its chains.
+[[add]]
+id = "tk_st000001"
+item = "tk_st000001"
+win = 5
+modes = ["chronicle"]
+difficulty_default = 0.0
+[add.difficulty]
+Cronica = 1.0
+
+# Heroic battle: difficulty row 4 of the Chronicle board and its chains.
+[[add]]
+id = "tk_st000001_2"
+item = "tk_st000001"
+win = 10
+modes = ["chronicle"]
+difficulty_default = 0.0
+[add.difficulty]
+Heroica = 1.0
+
+# The Free Match classes Inazuma (Lv 50), Lethal Zone (Lv 99) and Legendary (Lv 200, row 9), only in a Free Match (its mode key
+# free_match): a new mode pays nothing until it is listed. 2026-11-16 drop review: Lv 50 and Lv 99 paid nothing (under a Chronicle
+# battle); they now pay 10 and 15, between the Heroic battle and Lv 200.
+[[add]]
+id = "tk_st000001_3"
+item = "tk_st000001"
+win = 20
+modes = ["free_match"]
+difficulty_default = 0.0
+[add.difficulty]
+Class1 = 0.5
+Class2 = 0.75
+Class4 = 1.0

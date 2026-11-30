@@ -1,0 +1,49 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema of VictoryRoadDeluxe.FriendlyZone (the Zones folder): the friendly zones and their friendlies (each open one a pachanga NPC of the BasicQOL school hub). `vrfw check` validates the files with it and the ModManager draws their forms from it.
+schema = 1
+
+[[add]]
+label = "Friendly zones"
+label_es = "Zonas de pachangas"
+doc = "Friendly zones and their 5v5 friendlies, each open one a pachanga NPC of the BasicQOL school hub. Read by Modes/FriendlyZones/Scripts/friendly_zones.lua."
+doc_es = "Zonas de pachangas y sus pachangas 5 contra 5, que listan los jugadores de los puntos de pachanga del instituto de BasicQOL. Las lee Modes/FriendlyZones/Scripts/friendly_zones.lua."
+id = "VictoryRoadDeluxe.FriendlyZone"
+version = 1
+kind_folder = "Zones"
+
+[add.entry.FriendlyZone]
+doc = "a friendly zone: its friendlies show together once its Chronicle game is won"
+game = { type = "string", required = true, values = ["ie1", "ie2", "ie3", "go", "cs", "galaxy"], doc = "the saga the zone belongs to (its music)" }
+after = { type = "string", required = true, doc = "the Chronicle board game (soccer_game_config name) whose win shows the zone's friendlies" }
+after_won = { type = "ints", required = true, doc = "the difficulties of `after` whose win counts (any one of them)" }
+title = { type = "string", required = true, ref = "text_key", doc = "the menu_text row id of the zone's name" }
+stadium = { type = "string", required = true, ref = "stadium", doc = "the map the zone's friendlies are played on" }
+
+[add.entry.FriendlyZone.id]
+type = "name"
+required = true
+doc = "the zone's name (a-z 0-9 _); the friendlies name it in zone"
+
+[add.entry.Friendly]
+doc = "a 5v5 friendly against a team of the zone: the players and the name are the team's"
+zone = { type = "string", required = true, ref = "entry:FriendlyZone", doc = "the zone whose list shows it" }
+team = { type = "string", required = true, ref = "team", doc = "the rival team, a VRFW.Team id of the same mod" }
+level = { type = "int", required = true, min = 1, max = 999, doc = "the rival players' level" }
+level_offset = { type = "int", default = 0, doc = "with FriendlyLevel scale \"team\": added to the user's team level" }
+
+[add.entry.Friendly.id]
+type = "name"
+required = true
+doc = "the friendly's name (a-z 0-9 _); its win is kept in the save as won.<mod>.<name>"
+
+[add.entry.FriendlyMusic]
+doc = "the match music of one saga's friendlies"
+game = { type = "string", required = true, values = ["ie1", "ie2", "ie3", "go", "cs", "galaxy"], doc = "the saga whose zones play it" }
+set = { type = "string", required = true, doc = "the match BGM set: a retail set name (bg30160) or a library track's own set (<cue>_set)" }
+
+[add.entry.FriendlyLevel]
+single = true
+doc = "how the friendly levels scale (one per file)"
+scale = { type = "string", default = "data", values = ["data", "team"], doc = "\"data\": each friendly's level; \"team\": the user's team level plus the friendly's level_offset" }
+min = { type = "int", default = 1, doc = "the lowest level" }
+max = { type = "int", default = 200, doc = "the highest level" }

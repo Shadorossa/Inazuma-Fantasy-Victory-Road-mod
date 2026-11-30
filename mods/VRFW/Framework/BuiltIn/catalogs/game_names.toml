@@ -1,0 +1,19 @@
+type = "VRFW.Framework.Catalog"
+schema = 1
+# Published names of game ids the game files name nowhere: a mod writes the name, and every id reader (Rust
+# vrfw_base::ids::parse_id, Lua VRFW.ids.parse) resolves it to the id here before taking a name's crc32.
+
+[flags]
+# GetGlobalBitFlag: set by the story's last step; the story-complete start writes it last (Framework/StoryStart)
+"VRFW.story_cleared" = 0x2CB86A25
+
+[commands]
+# Retail Lua commands (funcLuaCommand / funcLuaMenuCommand ids) whose CMND_ name the game files do not give; a script
+# hooks one as `lua:<name>` (docs/internal/scripts.md). The club's releases (chara_bank_menu): a player leaves the club
+# only through these three.
+# RemoveCharaFromCharaBank: one player released to Spirit (a menu command)
+"VRFW.club_release_one" = 0xEBC920E9
+# OpenAllRemoveConfirmDialog: the selected players released
+"VRFW.club_release_selected" = 0x1121F04A
+# the discard of a scouted / listed player (chara_bank_menu, prog_common, datafile_menu_category_chara_list)
+"VRFW.club_discard" = 0xE25A5039

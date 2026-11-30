@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c06037910"  # Barton Combo
+moves = [
+  { move = 0x2B8C597E, level = 1 },                         # Fugue Wave
+  { move = 0x00A10ABD, level = 20 },                        # Ball Lightning
+  { move = 0xB60E3C60, level = 26 },                        # Plasma Cut
+  { move = 0xFACB7EC9, level = 62 },                        # Shiny Feathers
+]
+
+[[edit.cards]]
+id = 0x2054884A  # MF/DF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 250, control = 285, technique = 244, pressure = 139, physical = 154, intelligence = 228, agility = 204, freedom = 225 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Barton Combo: Saving Effort
+[[edit.embed.add]]
+id = "c06037910_saving_effort"
+blocks = ["gx_ares_tensioncost_team_minus3", "gx_ares_card_c06037910"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06037910"
+passive = "c06037910_saving_effort"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06037910"
+tags = ["brain", "veteran"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06037910"
+passive = "signature_c06037910"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06037910"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Saving Effort[C]\\nTension cost [CPASSIVE01]-3%[C] for the whole team"
+description.es = "[CPASSIVE01]Ahorro de esfuerzo[C]\\nCoste de tensión [CPASSIVE01]-3 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Économie d'effort[C]\\nCoût de tension [CPASSIVE01]-3 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Kräfte sparen[C]\\nSpannungskosten [CPASSIVE01]-3 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Risparmio di energie[C]\\nCosto tensione [CPASSIVE01]-3%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Poupança de esforço[C]\\nCusto de tensão [CPASSIVE01]-3%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]省エネ[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
+description.zh_hans = "[CPASSIVE01]节省体力[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
+description.zh_hant = "[CPASSIVE01]節省體力[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"

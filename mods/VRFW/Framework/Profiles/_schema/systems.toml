@@ -1,0 +1,144 @@
+# VRFW › game profiles › the closed list of name systems (docs/framework/game-build.md «Names»).
+type = "VRFW.GameProfile"
+schema = 1
+
+forbidden = ["St", "TB", "PT", "OF", "SZ", "Op", "Auto", "Fun", "Sub"]
+
+[[system]]
+name = "Match"
+covers = "the match itself: setup, kickoff, halves, score, end, the match manager / soccer scene, units on the pitch"
+[[system]]
+name = "Ball"
+covers = "the ball: owner, state, position, ball effects, chain records"
+[[system]]
+name = "Shot"
+covers = "shooting: shot commands, shoot chains, zones a shot may start from"
+[[system]]
+name = "Keeper"
+covers = "the goalkeeper: catches, keeper stages, keeper techniques"
+[[system]]
+name = "Duel"
+covers = "the focus battle: line / hissatsu clashes, the duel state, its AI, its camera area"
+[[system]]
+name = "Technique"
+covers = "special moves (hissatsu): power, element, aura costs, cut-ins, move lists, skill info"
+[[system]]
+name = "Kizuna"
+covers = "the bond (kizuna) gauge and its spending"
+[[system]]
+name = "Stamina"
+covers = "stamina (TP / tension) costs and pay, exhausted players"
+[[system]]
+name = "Team"
+covers = "a team as data: team records, team configs, formations, uniforms of a team"
+[[system]]
+name = "Party"
+covers = "the player's own teams and squads in the save (team info, organized flags, logical / physical slots)"
+[[system]]
+name = "Squad"
+covers = "the members of one squad: rows, counts per card type, lineup rules"
+[[system]]
+name = "Chara"
+covers = "characters: records, parameters, levels, growth, specialties, chara containers"
+[[system]]
+name = "Card"
+covers = "player cards: rarity, card types, the chara bank filters and lists"
+[[system]]
+name = "Passive"
+covers = "passive skills: team passives, their rarity, execution conditions"
+[[system]]
+name = "Board"
+covers = "the skill board: pieces, routes, equipping, slots"
+[[system]]
+name = "Shop"
+covers = "shops and their rows"
+[[system]]
+name = "Item"
+covers = "items: equipment, inventory, item transformations, global bit flags of items"
+[[system]]
+name = "Menu"
+covers = "menus and screens: menu objects, lists, tabs, docks, the menu registry"
+[[system]]
+name = "Option"
+covers = "the game's settings / option rows and the device-local settings"
+[[system]]
+name = "Route"
+covers = "the Victory Road route / story progression structures outside a match"
+[[system]]
+name = "Chronicle"
+covers = "the Chronicle mode: its rivals, clear tests, drops"
+[[system]]
+name = "Save"
+covers = "save data: slots, the game-data backup, load / store"
+[[system]]
+name = "Scene"
+covers = "the scene manager and stack, scene creation, scene updates, the game state and pause"
+[[system]]
+name = "Event"
+covers = "the event system: event views, dispatch, reservation queue, cutscene events"
+[[system]]
+name = "Camera"
+covers = "cameras: the chase camera, camera types and options, camera tables"
+[[system]]
+name = "Input"
+covers = "the pad and keyboard: masks, controlled character, input commands"
+[[system]]
+name = "Render"
+covers = "rendering: shader programs, models, brightness / fades, graphics settings"
+[[system]]
+name = "Lua"
+covers = "the game's Lua VM: the C API it exports, command dispatch, script calls"
+[[system]]
+name = "Net"
+covers = "network sessions and the online mode"
+[[system]]
+name = "Rules"
+covers = "game rule numbers held in code (level caps, required counts, limits)"
+[[system]]
+name = "Game"
+covers = "the game root object and process-wide globals that belong to no single system (game root, play data)"
+[[system]]
+name = "Audio"
+covers = "sound: BGM, voices, sound banks"
+[[system]]
+name = "Text"
+covers = "game texts and the current language"
+[[system]]
+name = "Anim"
+covers = "character animations and action requests"
+[[system]]
+name = "Effect"
+covers = "visual effects (fx) outside the techniques: field effects, line effects"
+[[system]]
+name = "Telop"
+covers = "on-screen banners (telops) and their timetables"
+[[system]]
+name = "Talk"
+covers = "dialogue: talk scripts, talk indexes, speaker UI"
+[[system]]
+name = "Ai"
+covers = "the CPU players' decisions: score tables, AI managers"
+[[system]]
+name = "Battle"
+covers = "battle events of a match (the event builder behind every duel / command)"
+[[system]]
+name = "Image"
+covers = "2D images: face icons, portraits, composites"
+[[system]]
+name = "Loader"
+covers = "places only the ModLoader itself patches to run (crash / quit fixes, debug taps, capacity of engine tables)"
+[[system]]
+name = "BattleBay"
+covers = "the Battle Bay (Estadio BB / enjoy) mode: its team grid menu, sessions, card panels, team locks, campaign"
+[[system]]
+name = "Transform"
+covers = "character transformations (miximax, armour, forms): model slots, metamorph variants, ability lists"
+[[system]]
+name = "Field"
+covers = "the story field (free walk) mode: field menu, party actors on the field, autosave on the field"
+[[system]]
+name = "File"
+covers = "the game's file access: the CRI file system, overlay paths, file requests"
+[[system]]
+name = "Resource"
+covers = "the engine's registries of loaded resources (packs, textures, meshes, effects, particles): their lists and capacities"

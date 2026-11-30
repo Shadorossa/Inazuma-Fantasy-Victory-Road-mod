@@ -1,0 +1,18 @@
+type = "VRFW.Effect"
+# Great Blaster: in-flight shot aura; its objects are frozen built files beside this file.
+schema = 1
+
+[[add]]
+id = "great_blaster"
+base = "ega0075e"
+object = "ev6218gb00/ev6218gb00.objbin"
+
+[[VRFW.EffectShotAura]]
+id = "great_blaster"
+when = { techniques = ["whs02180", "whs02180_mm"] }
+aura = "great_blaster"
+like = "ega0075e"
+
+[[VRFW.Game.File]]
+folder = "ev6218gb00"
+game_path = "effect/event/ev60/ev6218gb00"

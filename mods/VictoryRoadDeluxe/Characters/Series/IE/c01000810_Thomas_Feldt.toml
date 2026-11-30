@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01000810"  # Thomas Feldt
+moves = [
+  { move = 0xE9968761, level = 1 },                         # Rocket Kobushi
+  { move = 0xF14FDC17, level = 1 },                         # Shot Pocket
+  { move = 0xEA12530F, level = 30 },                        # Double Rocket
+  { move = 0x8E7E960B, level = 52 },                        # Drill Smasher
+]
+
+[[edit.cards]]
+id = 0x3E469E9A  # GK/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 204, control = 215, technique = 215, pressure = 203, physical = 269, intelligence = 227, agility = 255, freedom = 335 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Thomas Feldt (C): Data Network
+[[edit.embed.add]]
+id = "c01000810_data_network"
+blocks = ["ie1_count_who00130_whd00140_team_max4", "ie1_techniquepower_self_catch_2", "ie1_card_c01000810"]
+icon = "VictoryRoadDeluxe.passive_catch_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01000810"
+passive = "c01000810_data_network"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01000810"
+tags = ["captain", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01000810"
+passive = "signature_c01000810"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01000810"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Data Network[C]\\nPer teammate carrying [CR]Attack Scan[C] and [CR]Defence Scan[C] on the pitch:\\n[CPASSIVE01]catch[C] power [CPASSIVE01]+2%[C] (max 4)"
+description.es = "[CPASSIVE01]Red de datos[C]\\nPor cada compañero con [CR]Escáner ataque[C] y [CR]Escáner defensa[C] en el campo:\\npoder de [CPASSIVE01]parada[C] [CPASSIVE01]+2 %[C] (máx. 4)"
+description.fr = "[CPASSIVE01]Réseau de données[C]\\nPar coéquipier avec [CR]Scanner attaque[C] et [CR]Scanner défense[C] sur le terrain :\\npuissance de [CPASSIVE01]arrêt[C] [CPASSIVE01]+2 %[C] (max 4)"
+description.de = "[CPASSIVE01]Datennetz[C]\\nPro Mitspieler mit [CR]Superscan[C] und [CR]Superscan[C] auf dem Platz:\\n[CPASSIVE01]Fang[C]-Stärke [CPASSIVE01]+2 %[C] (max. 4)"
+description.it = "[CPASSIVE01]Rete di dati[C]\\nPer ogni compagno con [CR]Scan Offensivo[C] e [CR]Scan Difensivo[C] in campo:\\npotenza di [CPASSIVE01]parata[C] [CPASSIVE01]+2%[C] (max 4)"
+description.pt = "[CPASSIVE01]Rede de dados[C]\\nPor cada colega com [CR]Escâner Ofensivo[C] e [CR]Escâner Defensivo[C] em campo:\\npoder de [CPASSIVE01]defesa[C] [CPASSIVE01]+2%[C] (máx. 4)"
+description.ja = "[CPASSIVE01]データネットワーク[C]\\nピッチ上の[CR]スーパースキャン[C]と[CR]スーパースキャン[C]を持つの味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]（最大4人）"
+description.zh_hans = "[CPASSIVE01]数据网络[C]\\n场上每有1名持有[CR]超级扫描[C]和[CR]超级扫描[C]的队友：\\n[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]（最多4名）"
+description.zh_hant = "[CPASSIVE01]數據網路[C]\\n場上每有1名持有[CR]超級掃描[C]和[CR]超級掃描[C]的隊友：\\n[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]（最多4名）"

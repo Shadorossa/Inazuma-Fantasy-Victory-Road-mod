@@ -1,0 +1,49 @@
+type = "VRFW.Framework.DeclSchema"
+# Schemas of the skill board's data (Techniques/SkillBoard/Scripts, docs/plans/mods/victoryroaddeluxe-board-port.md section 2.1): the rules of its rows and the levels its move slots open at.
+schema = 1
+
+[[add]]
+id = "VictoryRoadDeluxe.SkillBoard"
+version = 1
+kind_folder = "SkillBoard"
+label = "Skill board"
+label_es = "Tabla de habilidades"
+doc = "How a player starts on the skill board and when its move slots open; the last declaration in load order wins (the Spirit and Mix rows follow the Spirit part's slot rules)."
+doc_es = "Cómo empieza un jugador en la tabla de habilidades y cuándo se abren sus huecos de técnica; gana la última declaración en orden de carga (las filas Espíritu y Mix siguen las reglas de huecos de la parte Spirit)."
+
+[add.entry.SkillBoard]
+doc = "the skill board's rules"
+base_moves = { type = "int", min = 1, max = 6, required = true, doc = "how many moves of a card's learn list are his base moves: he knows each one from its learn level on, and they fill his first open slots when he starts" }
+slot_levels = { type = "ints", min = 1, required = true, doc = "the player level each of the six move slots opens at, slot 1 first, for a card whose learn list gives a slot no level (a card listed by a VictoryRoadDeluxe.MoveSlotLevels declaration has its own)" }
+learn_list_levels = { type = "bool", default = true, doc = "a move slot opens at the learn level of the same slot of the card's learn list (the game's chara_param, as the framework's learn levels serve it), so each card has his own levels" }
+free_slots = { type = "ints", min = 1, max = 6, default = [], doc = "the move slots that are open from level 1 for every card" }
+moves_refuse_auras = { type = "bool", default = true, doc = "the six move slots take no aura move" }
+move_tabs = { type = "name", doc = "the VRFW.Menu.SkillTab group whose tabs the picker of a move slot shows (absent: every tab)" }
+spirit_tabs = { type = "name", doc = "the VRFW.Menu.SkillTab group whose tabs the picker of the Spirit slot shows (absent: every tab)" }
+mix_tabs = { type = "name", doc = "the VRFW.Menu.SkillTab group whose tabs the picker of the Mix slot shows (absent: every tab)" }
+
+[add.entry.SkillBoard.id]
+type = "name"
+required = true
+doc = "key <mod>.<name> (a-z 0-9 _)"
+v1_key = "name"
+
+[[add]]
+id = "VictoryRoadDeluxe.MoveSlotLevels"
+version = 1
+kind_folder = "SkillBoard"
+label = "Move slot levels"
+label_es = "Niveles de las ranuras de técnicas"
+doc = "The player levels the six move slots of some cards open at, in place of the board's own levels."
+doc_es = "Los niveles de jugador a los que se abren las seis ranuras de técnicas de algunas cartas, en lugar de los de la tabla."
+
+[add.entry.MoveSlotLevels]
+doc = "the move slot levels of some cards; a card in two declarations takes the later one"
+cards = { type = "ids", required = true, doc = "the cards (chara_param ids, 0x…)" }
+levels = { type = "ints", min = 1, required = true, doc = "the player level each of the six move slots opens at, slot 1 first" }
+
+[add.entry.MoveSlotLevels.id]
+type = "name"
+required = true
+doc = "key <mod>.<name> (a-z 0-9 _)"
+v1_key = "name"

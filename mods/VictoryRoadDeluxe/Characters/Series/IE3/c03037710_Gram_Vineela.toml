@@ -1,0 +1,72 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03037710"  # Gram Vineela
+moves = [
+  { move = 0x49529150, level = 11 },                        # Snake Shot
+  { move = 0x4031A7F5, level = 36 },                        # Mole Fake
+  { move = 0x1B854A64, level = 37 },                        # Cosmic Blast
+  { move = 0x1D8F2331, level = 50 },                        # Yo-Yo Ball
+]
+VRFW.MoveGrades = [
+  { Move = 0x4031A7F5, Grade = 2 },                         # Mole Fake
+]
+
+[[edit.cards]]
+id = 0x78F28AE7  # MF/FW · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 178, control = 234, technique = 298, pressure = 217, physical = 167, intelligence = 232, agility = 212, freedom = 335 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03037710_team_dribble_of_the_thicket"
+blocks = ["ie3_techniquepower_team_dribble_2", "ie3_card_c03037710"]
+icon = "VictoryRoadDeluxe.passive_dribble_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03037710"
+passive = "c03037710_team_dribble_of_the_thicket"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03037710"
+tags = ["brain", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03037710"
+passive = "signature_c03037710"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03037710"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Team Dribble of the Thicket[C]\\n[CPASSIVE01]Dribble[C] power [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Regate colectivo de la espesura[C]\\nPoder de [CPASSIVE01]regate[C] [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Dribble collectif du fourré[C]\\nPuissance de [CPASSIVE01]dribble[C] [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Mannschaftsdribbling des Dickichts[C]\\n[CPASSIVE01]Dribbling[C]-Stärke [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Dribbling di squadra della macchia[C]\\nPotenza di [CPASSIVE01]dribbling[C] [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Drible coletivo do matagal[C]\\nPoder de [CPASSIVE01]drible[C] [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]茂みのチームドリブル[C]\\nチーム全員の[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]密林之团队盘带[C]\\n全队[CPASSIVE01]盘带[C]威力[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]密林之團隊盤帶[C]\\n全隊[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+2%[C]"

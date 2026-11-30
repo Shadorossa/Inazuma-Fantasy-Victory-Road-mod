@@ -1,0 +1,22 @@
+type = "VRFW.Framework.Migration"
+# The Battle Bay Deluxe daily challenge documents of a slot join the slot's VictoryRoadDeluxe folder under the Battle Bay
+# part's names: the days' record and the Campaign's fields lent to a run's match (without it a Campaign lent when the
+# game closed would not come back).
+schema = 1
+number = 604
+id = "VictoryRoadDeluxe.battle_bay_daily_challenge_saves"
+description = "A slot's Battle Bay Deluxe daily challenge documents move into the slot's VictoryRoadDeluxe folder"
+phase = "data"
+
+# A slot whose VictoryRoadDeluxe folder already holds the document keeps both files as they are.
+[[VRFW.Framework.MigrationStep]]
+kind = "move_file"
+from = "{saves}/slot*/BattleBayDeluxe/bb_daily_challenge.json"
+to = "{saves}/slot*/VictoryRoadDeluxe/battle_bay_daily_challenge.json"
+if_target = "skip"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "move_file"
+from = "{saves}/slot*/BattleBayDeluxe/bb_daily_campaign.json"
+to = "{saves}/slot*/VictoryRoadDeluxe/battle_bay_daily_campaign.json"
+if_target = "skip"

@@ -1,0 +1,11 @@
+type = "VRFW.Effect"
+if_option_off = "cutin_speed_lines"
+# Cut-in speed lines off: the game's one shared white speed-line effect draws nothing (docs/research/cutin-speed-lines.md).
+schema = 1
+
+# ega0001 = the white streaks from the screen edges that 3,388 events play at their cuts (moves, summons, tactics,
+# celebrations, story scenes); its only two meshes are the two line rings, so hiding both hides the lines everywhere.
+# Each event's own coloured burst backgrounds and its own line art are other objects and stay.
+[[VRFW.EffectRecolor]]
+effect = "ega0001"
+hide = ["_100_line_01", "_200_line_02"]

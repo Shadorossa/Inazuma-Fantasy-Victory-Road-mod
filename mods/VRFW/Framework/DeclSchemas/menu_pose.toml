@@ -1,0 +1,31 @@
+type = "VRFW.Framework.DeclSchema"
+# Schema of the menu pose declarations (type VRFW.Character.MenuPose, docs/framework/menu-pose.md): a character's own
+# standing pose in the menus, a .glb clip of the mod. The menu_pose type builds them; this schema describes the same
+# keys for the checker and the editors.
+schema = 1
+
+[[add]]
+id = "VRFW.Character.MenuPose"
+version = 1
+label = "Menu poses"
+label_es = "Poses del menú"
+doc = "A character's own standing pose in the menus (team screens, team dock, photo captures): a .glb clip of the mod."
+doc_es = "La pose propia de un personaje en los menús (pantallas del equipo, banquillo, capturas de foto): un clip .glb del mod."
+
+[add.entry.MenuPose]
+entry_table = "menu_pose"
+doc = "one pose: the clip, the characters that stand in it and the screens that show it"
+glb = { type = "string", required = true, doc = "the clip's .glb, mod-relative (./x.glb: next to this file)" }
+action = { type = "string", doc = "optional: the glTF animation (default: the file stem)" }
+characters = { type = "array", doc = "optional: chara_base names (c05021500) of the characters that stand in this pose; none for a pool pose (pool)" }
+screens = { type = "array", doc = "optional: the screens that show it, words of the framework's [defaults.menu_pose.screens] (default: its default_screens: menu, team_dock, capture_face, capture_bustup, capture_overview)" }
+namesakes = { type = "bool", doc = "optional (default true): the pose spreads to the characters' namesakes (the game's other identities of the same person: same name text, or the same short name in every language); false for a mod's own card of a game character whose pose is its own (e.g. it holds a prop)" }
+when_option = { type = "string", doc = "optional: an option row (its full <owner>.<id> key, or an id of the declaring mod): the pose shows only while the row's value is not 0, read at each menu answer (no restart); default: the mod's own [defaults.menu_pose] when_option, else always shown" }
+pool = { type = "table", doc = "optional: a pose of the pool, given by the blender to the player cards no declaration or character data covers (docs/framework/menu-pose.md §6): skeletons (required, the skeletons the .glb holds an actor for), sex, position, element, body, captain, own (chara_base names of its own person), tags" }
+props = { type = "array", doc = "optional: the prop the pose holds, one table per joint it can ride on (docs/framework/menu-pose.md §8): name (the prop; poses with the same name share its carrier on a model), joint (the joint its extra mesh is weighted to, l_wph_1_0), exmesh (the [[VRFW.LookExmesh]] id of the prop's extra mesh), action (the .glb animation that keys the joint to hold the prop), glb (optional: the .glb holding that animation, default the pose's)" }
+
+[add.entry.MenuPose.id]
+type = "name"
+required = true
+doc = "key <mod>.<name> (a-z 0-9 _); the clip is vrfw_menu.<mod>.<name> in the banks"
+v1_key = "name"

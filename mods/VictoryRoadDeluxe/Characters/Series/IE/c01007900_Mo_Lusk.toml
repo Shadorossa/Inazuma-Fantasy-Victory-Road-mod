@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01007900"  # Mo Lusk
+moves = [
+  { move = 0x332CCDC9, level = 18 },                        # Heel Kick
+  { move = 0x7EEA4EE9, level = 25 },                        # Blade Attack
+  { move = 0x025FD09B, level = 40 },                        # Volcano Cut
+  { move = 0x58E8FC83, level = 57 },                        # Rolling Hell
+]
+
+[[edit.cards]]
+id = 0xBB48FD55  # FW/DF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 221, control = 247, technique = 230, pressure = 234, physical = 184, intelligence = 232, agility = 201, freedom = 239 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Mo Lusk: Deadly Stampede
+[[edit.embed.add]]
+id = "c01007900_deadly_stampede"
+blocks = ["ie1_when_duel_won_by_teammate", "ie1_stack_max3_60s", "ie1_techniquepower_self_shoot_3", "ie1_card_c01007900"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01007900"
+passive = "c01007900_deadly_stampede"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01007900"
+tags = ["striker", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01007900"
+passive = "signature_c01007900"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01007900"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Deadly Stampede[C]\\nWhen a teammate wins a duel:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+3%[C] for 60 s (stacks up to 3 times)"
+description.es = "[CPASSIVE01]Estampida letal[C]\\nCuando un compañero gana un duelo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+3 %[C] durante 60 s (acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Ruée mortelle[C]\\nQuand un coéquipier gagne un duel :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+3 %[C] pendant 60 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Tödliche Stampede[C]\\nWenn ein Mitspieler ein Duell gewinnt:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+3 %[C] für 60 s (bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Fuga letale[C]\\nQuando un compagno vince un duello:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+3%[C] per 60 s (cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Debandada letal[C]\\nQuando um colega ganha um duelo:\\npoder de [CPASSIVE01]remate[C] [CPASSIVE01]+3%[C] durante 60 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]致命的な暴走[C]\\n味方のデュエル勝利時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]致命狂奔[C]\\n队友赢得对决时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]致命狂奔[C]\\n隊友贏得對決時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"

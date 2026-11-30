@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11731090"  # Dizzy Fumbleton
+moves = [
+  { move = 0x7D6E9A87, level = 13 },                        # The Wall
+  { move = 0xBFCC20E7, level = 20 },                        # Wood Chopper
+  { move = 0x5E7E4775, level = 30 },                        # Table-Turner
+  { move = 0xD471DE6C, level = 38 },                        # Snakebite
+]
+
+[[edit.cards]]
+id = 0xD63F68B9  # GK/DF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 207, control = 200, technique = 174, pressure = 192, physical = 292, intelligence = 188, agility = 250, freedom = 247 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Dizzy Fumbleton: Team Marking
+[[edit.embed.add]]
+id = "c11731090_team_marking"
+blocks = ["ievr_b_techniquepower_opponents_dribble_minus2", "ievr_b_card_c11731090"]
+icon = "VictoryRoadDeluxe.passive_dribble_rival"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11731090"
+passive = "c11731090_team_marking"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11731090"
+tags = ["wall", "rookie"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11731090"
+passive = "signature_c11731090"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11731090"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Team Marking[C]\\n[CPASSIVE01]Dribble[C] power [CPASSIVE01]-2%[C] for the whole rival team"
+description.es = "[CPASSIVE01]Marcaje de equipo[C]\\nPoder de [CPASSIVE01]regate[C] [CPASSIVE01]-2 %[C] para todo el equipo rival"
+description.fr = "[CPASSIVE01]Marquage d'équipe[C]\\nPuissance de [CPASSIVE01]dribble[C] [CPASSIVE01]-2 %[C]\\npour toute l'équipe adverse"
+description.de = "[CPASSIVE01]Mannschaftsdeckung[C]\\n[CPASSIVE01]Dribbling[C]-Stärke [CPASSIVE01]-2 %[C]\\nfür das ganze gegnerische Team"
+description.it = "[CPASSIVE01]Marcatura di squadra[C]\\nPotenza di [CPASSIVE01]dribbling[C] [CPASSIVE01]-2%[C]\\nper tutta la squadra avversaria"
+description.pt = "[CPASSIVE01]Marcação de equipa[C]\\nPoder de [CPASSIVE01]drible[C] [CPASSIVE01]-2%[C] para toda a equipa adversária"
+description.ja = "[CPASSIVE01]チームマーク[C]\\n相手チーム全員の[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]-2％[C]"
+description.zh_hans = "[CPASSIVE01]团队盯防[C]\\n对方全队[CPASSIVE01]盘带[C]威力[CPASSIVE01]-2%[C]"
+description.zh_hant = "[CPASSIVE01]團隊盯防[C]\\n對方全隊[CPASSIVE01]盤帶[C]威力[CPASSIVE01]-2%[C]"

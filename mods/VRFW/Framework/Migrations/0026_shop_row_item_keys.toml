@@ -1,0 +1,21 @@
+type = "VRFW.Framework.Migration"
+# A shop row a mod adds is keyed by its item's key, `<mod>.row:<shop key>/<mod>.<name>`, not by the item's id in hex: a
+# mod item's id differs between PCs (an item moved between mods keeps its old number), so the hex form gave each PC its
+# own keys and the pinned numbers missed them (docs/framework/ids-and-numbers.md). The row id (id registry `item`) and
+# the purchase counter (number space `shop_index`) of the old key move to the new key with their numbers; game items
+# keep the hex form.
+schema = 1
+number = 26
+id = "VRFW.shop_row_item_keys"
+description = "Shop rows of mod items are keyed by the item's key: their row ids and purchase counters keep their numbers"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "item_ids_to_keys"
+space = "item"
+if_target = "keep_source"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "item_ids_to_keys"
+space = "shop_index"
+if_target = "keep_source"

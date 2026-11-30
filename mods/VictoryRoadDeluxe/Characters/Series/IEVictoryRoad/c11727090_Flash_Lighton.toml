@@ -1,0 +1,77 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11727090"  # Flash Lighton
+moves = [
+  { move = 0x4F58F805, level = 13 },                        # Coil Turn
+  { move = 0xE0549BE6, level = 20 },                        # Easy Breezy Kid
+  { move = 0x3F00EDE9, level = 30 },                        # Dash Storm
+  { move = 0xD9BB22A7, level = 38 },                        # Air Ride
+]
+
+[[edit.cards]]
+id = 0xCE341ED5  # MF/DF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 221, control = 244, technique = 231, pressure = 170, physical = 216, intelligence = 200, agility = 186, freedom = 238 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Flash Lighton: Swift Flash
+[[edit.embed.add]]
+id = "c11727090_swift_flash"
+blocks = ["ievr_a_count_speedster_team_max4", "ievr_a_movespeed_self_3", "ievr_a_card_c11727090"]
+icon = "VictoryRoadDeluxe.passive_speed_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11727090"
+passive = "c11727090_swift_flash"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11727090"
+tags = ["speedster", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Count]]
+id = "ievr_a_count_speedster_team_max4"
+trait = "ievr_a_trait_speedster"
+side = "team"
+max = 4
+others = true
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11727090"
+passive = "signature_c11727090"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11727090"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Swift Flash[C]\\nPer «Speedster» teammate on the pitch:\\nmove speed [CPASSIVE01]+3%[C] (max 4)"
+description.es = "[CPASSIVE01]Destello veloz[C]\\nPor cada compañero «Velocista» en el campo:\\nvelocidad de movimiento [CPASSIVE01]+3 %[C] (máx. 4)"
+description.fr = "[CPASSIVE01]Éclair Rapide[C]\\nPar coéquipier «Sprinteur» sur le terrain :\\nvitesse de déplacement [CPASSIVE01]+3 %[C] (max 4)"
+description.de = "[CPASSIVE01]Blitzschneller Funke[C]\\nPro «Sprinter»-Mitspieler auf dem Platz:\\nLaufgeschwindigkeit [CPASSIVE01]+3 %[C] (max. 4)"
+description.it = "[CPASSIVE01]Lampo Veloce[C]\\nPer ogni compagno «Velocista» in campo:\\nvelocità di movimento [CPASSIVE01]+3%[C] (max 4)"
+description.pt = "[CPASSIVE01]Lampejo Veloz[C]\\nPor cada colega «Velocista» em campo:\\nvelocidade de movimento [CPASSIVE01]+3%[C] (máx. 4)"
+description.ja = "[CPASSIVE01]疾風の閃光[C]\\nピッチ上の「スピードスター」の味方1人につき：\\n移動速度[CPASSIVE01]+3％[C]（最大4人）"
+description.zh_hans = "[CPASSIVE01]迅捷闪光[C]\\n场上每有1名「速度型」的队友：移动速度[CPASSIVE01]+3%[C]\\n（最多4名）"
+description.zh_hant = "[CPASSIVE01]迅捷閃光[C]\\n場上每有1名「速度型」的隊友：移動速度[CPASSIVE01]+3%[C]\\n（最多4名）"

@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01002360"  # Julius Molehill
+moves = [
+  { move = 0x06130797, level = 1 },                         # Rolling Kick
+  { move = 0x3C843987, level = 17 },                        # Flurry Dash
+  { move = 0xD8794890, level = 41 },                        # Kangaroo Kick
+  { move = 0x4890FB67, level = 53 },                        # Twin Boost
+]
+
+[[edit.cards]]
+id = 0xD75B2F37  # DF/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 182, control = 234, technique = 254, pressure = 167, physical = 176, intelligence = 275, agility = 147, freedom = 309 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c01002360_riverside_mole"
+blocks = ["ie1_count_umbrella_team_max3", "ie1_movespeed_self_5", "ie1_card_c01002360"]
+icon = "VictoryRoadDeluxe.passive_speed_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01002360"
+passive = "c01002360_riverside_mole"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01002360"
+tags = ["speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01002360"
+passive = "signature_c01002360"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01002360"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Riverside Mole[C]\\nPer teammate from [CPASSIVE01]Umbrella MS[C] on the pitch:\\nmove speed [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Topo de la ribera[C]\\nPor cada aliado de [CPASSIVE01]Umbrella MS[C] en el campo:\\nvelocidad de movimiento [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Taupe de la berge[C]\\nPar allié d'[CPASSIVE01]Umbrella[C] sur le terrain :\\nvitesse de déplacement [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Maulwurf vom Ufer[C]\\nPro Mitspieler von [CPASSIVE01]Umbrella MS[C] auf dem Platz:\\nLaufgeschwindigkeit [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Talpa della riva[C]\\nPer ogni alleato di [CPASSIVE01]Umbrella MS[C] in campo:\\nvelocità di movimento [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Toupeira da margem[C]\\nPor cada aliado de [CPASSIVE01]Colégio Kasamino[C] em campo:\\nvelocidade de movimento [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]河畔のモグラ[C]\\nピッチ上の[CPASSIVE01]傘美野中[C]の味方1人につき：移動速度[CPASSIVE01]+5％[C]\\n（最大3人）"
+description.zh_hans = "[CPASSIVE01]河畔鼹鼠[C]\\n场上每有1名[CPASSIVE01]伞美野中学[C]的队友：移动速度[CPASSIVE01]+5%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]河畔鼴鼠[C]\\n場上每有1名[CPASSIVE01]傘美野中學[C]的隊友：移動速度[CPASSIVE01]+5%[C]\\n（最多3名）"

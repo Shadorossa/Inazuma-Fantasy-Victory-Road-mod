@@ -1,0 +1,75 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c05029820"  # Goldus Janque
+moves = [
+  { move = 0xE647BCEE, level = 1 },                         # God Hand V
+  { move = 0x2C5D1441, level = 30 },                        # Song of the Three Kingdoms
+  { move = 0xD471DE6C, level = 42 },                        # Snakebite
+  { move = 0x07704782, level = 52 },                        # Rejection
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0xBB1BF024, level = 43 },                        # wkk00510
+]
+
+[[edit.cards]]
+id = 0xE6ECF5A0  # GK/DF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 219, control = 189, technique = 153, pressure = 228, physical = 275, intelligence = 211, agility = 269, freedom = 267 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Goldus Janque: Slow-Paced Bear
+[[edit.embed.add]]
+id = "c05029820_slow_paced_bear"
+blocks = ["cs_recasttime_team_minus3", "cs_card_c05029820"]
+icon = "VictoryRoadDeluxe.passive_recast_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05029820"
+passive = "c05029820_slow_paced_bear"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05029820"
+tags = ["wall", "noble"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05029820"
+passive = "signature_c05029820"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05029820"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Slow-Paced Bear[C]\\nRecast time [CPASSIVE01]-3%[C] for the whole team"
+description.es = "[CPASSIVE01]Oso de paso lento[C]\\nTiempo de recarga [CPASSIVE01]-3 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Ours au pas lent[C]\\nTemps de recharge [CPASSIVE01]-3 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Bär mit langsamem Schritt[C]\\nAbklingzeit [CPASSIVE01]-3 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Orso dal passo lento[C]\\nTempo di ricarica [CPASSIVE01]-3%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Urso de passo lento[C]\\nTempo de recarga [CPASSIVE01]-3%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]のっそり熊[C]\\nチーム全員のリキャスト時間[CPASSIVE01]-3％[C]"
+description.zh_hans = "[CPASSIVE01]慢步之熊[C]\\n全队冷却时间[CPASSIVE01]-3%[C]"
+description.zh_hant = "[CPASSIVE01]慢步之熊[C]\\n全隊冷卻時間[CPASSIVE01]-3%[C]"

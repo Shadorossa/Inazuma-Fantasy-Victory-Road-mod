@@ -1,0 +1,53 @@
+type = "VRFW.Game.Code"
+schema = 2
+
+# Card skins (Framework/Scripts/card_skin.lua; declarations of the VRFW.Card.Skin type; docs/framework/card-skins.md).
+# A handle argument is an owned card of the club's bank; the store keys it by its stable card id.
+
+[[VRFW.Command]]
+name = "CMND_VRFW_CARD_SKIN_DECLARED"  # () -> true when some active mod declares a card skin
+handler = "VRFW.card_skins.declared"
+
+[[VRFW.Command]]
+name = "CMND_VRFW_CARD_SKIN_LOOKS"  # (seen version) -> version, { [handle] = rarity value drawn } (nil while `seen` is current)
+handler = "VRFW.card_skins.looks"
+
+[[VRFW.Command]]
+name = "CMND_VRFW_CARD_SKIN_LIST"  # (handle) -> { { key, name, look, token, unlocked, source, worn }... } every declared skin; nil, why
+handler = "VRFW.card_skins.list"
+
+[[VRFW.Command]]
+name = "CMND_VRFW_CARD_SKIN_WORN"  # (handle) -> the key of the skin the card wears, or nil
+handler = "VRFW.card_skins.worn"
+
+[[VRFW.Command]]
+name = "CMND_VRFW_CARD_SKIN_WEAR"  # (handle, skin key or "") -> true, or why not ("locked", "no_card", ...)
+handler = "VRFW.card_skins.wear"
+
+[[VRFW.Command]]
+name = "CMND_VRFW_CARD_SKIN_TOKEN_CHOICES"  # (handle) -> rows of the skins a token unlocks, each with its token item id and tokens per unlock; nil, why
+handler = "VRFW.card_skins.token_choices"
+
+[[VRFW.Command]]
+name = "CMND_VRFW_CARD_SKIN_TOKEN_PRICE"  # (skin key) -> token item id, tokens per unlock; nil, why
+handler = "VRFW.card_skins.token_price"
+
+[[VRFW.Command]]
+name = "CMND_VRFW_CARD_SKIN_USE_TOKEN"  # (handle, skin key) -> true once unlocked (the menu took the tokens first); else why not
+handler = "VRFW.card_skins.use_token"
+
+[[VRFW.Command]]
+name = "CMND_VRFW_CARD_SKIN_GRANT"  # (handle, skin key, source) -> true unlocked now, false had it; else why not
+handler = "VRFW.card_skins.grant"
+
+[[VRFW.Command]]
+name = "CMND_VRFW_CARD_SKIN_SHOWN_SET"  # (menu hash, handle or 0) -> true: that screen owns the open key and shows that owned card (0: the key opens nothing)
+handler = "VRFW.card_skins.set_shown"
+
+[[VRFW.Command]]
+name = "CMND_VRFW_CARD_SKIN_MENU"  # () -> the skin screen's layout and names ([config.card_skin_menu] of VRFW's options.toml)
+handler = "VRFW.card_skins.menu_layout"
+
+[[VRFW.Command]]
+name = "CMND_VRFW_CARD_SKIN_SHOWN"  # () -> menu hash, handle (0 = none) of the screen that last said it owns the open key; nil when none
+handler = "VRFW.card_skins.shown"

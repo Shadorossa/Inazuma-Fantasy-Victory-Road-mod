@@ -1,0 +1,37 @@
+type = "VRFW.Framework.Migration"
+# The friendly zones of the old recruitment module became the FriendlyZones part of VictoryRoadDeluxe: its board points
+# and rival teams keep the numbers the id registries and the saves hold under their new names. Both old owners are
+# covered: the module's own id and the CharacterReforged keys that migration 0002 already moved to VictoryRoadDeluxe.
+schema = 1
+number = 902
+id = "VictoryRoadDeluxe.friendly_zone_ids"
+description = "The friendly zone points and their rival teams keep their numbers under the Victory Road Deluxe names"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_id_keep_number"
+space = "all"
+from = "ClassicRecruitment.classic_recruitment_friendlies_*"
+to = "VictoryRoadDeluxe.friendly_zone_*"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_id_keep_number"
+space = "all"
+from = "ClassicRecruitment.classic_recruitment_friendly_*"
+to = "VictoryRoadDeluxe.friendly_zone_team_*"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_id_keep_number"
+space = "all"
+from = "VictoryRoadDeluxe.classic_recruitment_friendlies_*"
+to = "VictoryRoadDeluxe.friendly_zone_*"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_id_keep_number"
+space = "all"
+from = "VictoryRoadDeluxe.classic_recruitment_friendly_*"
+to = "VictoryRoadDeluxe.friendly_zone_team_*"
+if_target = "keep_target"

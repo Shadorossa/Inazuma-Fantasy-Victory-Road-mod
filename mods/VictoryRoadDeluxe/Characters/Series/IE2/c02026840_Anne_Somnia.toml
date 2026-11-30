@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c02026840"  # Anne Somnia
+moves = [
+  { move = 0x18C035B4, level = 1 },                         # Ghost Pull
+  { move = 0x01DB04F5, level = 21 },                        # Defence Scan
+  { move = 0x5B6C28ED, level = 38 },                        # Invisible Fake
+  { move = 0x28B0E96F, level = 45 },                        # Heavy Mettle
+]
+
+[[edit.cards]]
+id = 0x2D727CFE  # DF/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 136, control = 190, technique = 178, pressure = 232, physical = 224, intelligence = 252, agility = 186, freedom = 267 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c02026840_pulse_in_one_voice"
+blocks = ["ie2_stat_team_control_2", "ie2_card_c02026840"]
+icon = "VictoryRoadDeluxe.passive_control_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02026840"
+passive = "c02026840_pulse_in_one_voice"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02026840"
+tags = ["wall", "acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02026840"
+passive = "signature_c02026840"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02026840"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Pulse in One Voice[C]\\nControl [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Pulso a una voz[C]\\nControl [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Pouls d'une seule voix[C]\\nContrôle [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Puls mit einer Stimme[C]\\nKontrolle [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Battito a una voce[C]\\nControllo [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Pulso a uma voz[C]\\nControlo [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]声を揃えた鼓動[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]齐声的脉动[C]\\n全队控球[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]齊聲的脈動[C]\\n全隊控球[CPASSIVE01]+2%[C]"

@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c05028270"  # November
+moves = [
+  { move = 0x650FA58E, level = 1 },                         # Spin Out
+  { move = 0x585098FC, level = 23 },                        # Slice and Dice
+  { move = 0x613ABD43, level = 38 },                        # Dawnrise
+  { move = 0x86F5F6E8, level = 57 },                        # Cupid's Arrow
+]
+
+[[edit.cards]]
+id = 0x2EB0E356  # MF/DF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 242, control = 244, technique = 263, pressure = 217, physical = 176, intelligence = 251, agility = 201, freedom = 255 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c05028270_toast_after_the_goal"
+blocks = ["cs_when_goal_by_team", "cs_tension_2", "cs_card_c05028270"]
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05028270"
+passive = "c05028270_toast_after_the_goal"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05028270"
+tags = ["brain", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05028270"
+passive = "signature_c05028270"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05028270"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Toast After the Goal[C]\\nWhen his team scores: team tension [CPASSIVE01]+2[C]"
+description.es = "[CPASSIVE01]Brindis tras el gol[C]\\nCuando su equipo marca: tensión del equipo [CPASSIVE01]+2[C]"
+description.fr = "[CPASSIVE01]Toast après le but[C]\\nQuand son équipe marque : tension de son équipe [CPASSIVE01]+2[C]"
+description.de = "[CPASSIVE01]Toast nach dem Tor[C]\\nWenn sein Team ein Tor schießt:\\nSpannung seines Teams [CPASSIVE01]+2[C]"
+description.it = "[CPASSIVE01]Brindisi dopo il gol[C]\\nQuando la sua squadra segna:\\ntensione della sua squadra [CPASSIVE01]+2[C]"
+description.pt = "[CPASSIVE01]Brinde após o gol[C]\\nQuando a sua equipa marca: tensão da sua equipa [CPASSIVE01]+2[C]"
+description.ja = "[CPASSIVE01]ゴール後の乾杯[C]\\n自チームのゴール時：自チームのテンション[CPASSIVE01]+2[C]"
+description.zh_hans = "[CPASSIVE01]进球后的干杯[C]\\n己方进球时：己方的气势[CPASSIVE01]+2[C]"
+description.zh_hant = "[CPASSIVE01]進球後的乾杯[C]\\n己方進球時：己方的氣勢[CPASSIVE01]+2[C]"

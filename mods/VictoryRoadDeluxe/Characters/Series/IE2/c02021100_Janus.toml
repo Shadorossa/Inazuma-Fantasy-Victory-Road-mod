@@ -1,0 +1,130 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c02021100"  # Janus
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 277, control = 254, technique = 289, pressure = 198, physical = 185, intelligence = 262, agility = 169, freedom = 279 }
+cells = { rogue_rarity = 4 }
+
+[[edit.cards]]
+id = 0x517335ED
+moves = [
+    { move = 0x7C6D5B0E, level = 1 },                       # Astro Break
+    { move = 0x10A0C298, level = 1 },                       # Warp Drive
+    { move = 0x1B854A64, level = 32 },                      # Cosmic Blast
+    { move = 0x029E7B25, level = 53 },                      # Gaia Break
+  ]
+
+[[edit.cards]]
+id = 0x5D1C5B87
+moves = [
+    { move = 0x7C6D5B0E, level = 1 },                       # Astro Break
+    { move = 0x10A0C298, level = 1 },                       # Warp Drive
+    { move = 0x1B854A64, level = 32 },                      # Cosmic Blast
+    { move = 0x029E7B25, level = 53 },                      # Gaia Break
+  ]
+
+[[edit.cards]]
+id = 0xDB18BACC
+moves = [
+    { move = 0x7C6D5B0E, level = 1 },                       # Astro Break
+    { move = 0x10A0C298, level = 1 },                       # Warp Drive
+    { move = 0x1B854A64, level = 32 },                      # Cosmic Blast
+    { move = 0x029E7B25, level = 53 },                      # Gaia Break
+  ]
+
+[[edit.cards]]
+id = 0x65A08128  # special card, list of card 0xDB18BACC
+moves = [
+    { move = 0x7C6D5B0E, level = 1 },                       # Astro Break
+    { move = 0x10A0C298, level = 1 },                       # Warp Drive
+    { move = 0x1B854A64, level = 32 },                      # Cosmic Blast
+    { move = 0x029E7B25, level = 53 },                      # Gaia Break
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+  ]
+
+[[edit.cards]]
+id = 0x4C6835DA  # special card, list of card 0xDB18BACC
+moves = [
+    { move = 0x7C6D5B0E, level = 1 },                       # Astro Break
+    { move = 0x10A0C298, level = 1 },                       # Warp Drive
+    { move = 0x1B854A64, level = 32 },                      # Cosmic Blast
+    { move = 0x029E7B25, level = 53 },                      # Gaia Break
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+  ]
+
+[[edit.cards]]
+id = 0x578C5E71  # special card, list of card 0xDB18BACC
+moves = [
+    { move = 0x7C6D5B0E, level = 1 },                       # Astro Break
+    { move = 0x10A0C298, level = 1 },                       # Warp Drive
+    { move = 0x1B854A64, level = 32 },                      # Cosmic Blast
+    { move = 0x029E7B25, level = 53 },                      # Gaia Break
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+  ]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Janus: Two-Faced Comeback
+[[edit.embed.add]]
+id = "c02021100_two_faced_comeback"
+blocks = ["ie2_score_trailing", "ie2_stat_team_intelligence_2", "ie2_card_c02021100"]
+icon = "VictoryRoadDeluxe.passive_intelligence_team_trailing"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02021100"
+passive = "c02021100_two_faced_comeback"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02021100"
+tags = ["trickster", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02021100"
+passive = "signature_c02021100"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02021100"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Two-Faced Comeback[C]\\nWhen losing: intelligence [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Remontada de dos caras[C]\\nSi va perdiendo:\\ninteligencia [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Remontada à deux visages[C]\\nSi son équipe est menée :\\nintelligence [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Comeback mit zwei Gesichtern[C]\\nBei Rückstand: Intelligenz [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Rimonta bifronte[C]\\nSe è in svantaggio:\\nintelligenza [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Virada de duas caras[C]\\nSe estiver a perder:\\ninteligência [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]二つの顔の逆転[C]\\nビハインド中：チーム全員のインテリジェンス[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]双面逆转[C]\\n落后时：全队智力[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]雙面逆轉[C]\\n落後時：全隊智力[CPASSIVE01]+2%[C]"

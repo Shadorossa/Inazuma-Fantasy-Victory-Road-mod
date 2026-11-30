@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c02022490"  # Sidern
+moves = [
+  { move = 0x7C6D5B0E, level = 1 },                         # Astro Break
+  { move = 0x4BD584B7, level = 22 },                        # Power Charge
+  { move = 0x37A1B17B, level = 40 },                        # Fire Rooster
+  { move = 0xAE2B3429, level = 60 },                        # Atomic Flare
+]
+
+[[edit.cards]]
+id = 0x1EA46C80  # FW/MF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 279, control = 248, technique = 236, pressure = 194, physical = 193, intelligence = 212, agility = 181, freedom = 251 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c02022490_atomic_firebird"
+blocks = ["ie2_move_whs00790", "ie2_techniquepower_team_8_alius_prominence", "ie2_card_c02022490"]
+icon = "VictoryRoadDeluxe.passive_fire_team"
+element = "fire"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02022490"
+passive = "c02022490_atomic_firebird"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02022490"
+tags = ["striker", "cosmic"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02022490"
+passive = "signature_c02022490"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02022490"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Atomic Firebird[C]\\nPower of [CR]Atomic Flare[C] [CPASSIVE01]+8%[C]\\nfor every teammate from [CPASSIVE01]Prominence[C]"
+description.es = "[CPASSIVE01]Pájaro de fuego atómico[C]\\nPoder de [CR]Llamarada atómica[C] [CPASSIVE01]+8 %[C]\\npara cada aliado de [CPASSIVE01]Prominence[C]"
+description.fr = "[CPASSIVE01]Oiseau de feu atomique[C]\\nPuissance de [CR]Éruption solaire[C] [CPASSIVE01]+8 %[C]\\npour chaque allié de [CPASSIVE01]Prominence[C]"
+description.de = "[CPASSIVE01]Atomarer Feuervogel[C]\\nStärke von [CR]Sonnenwind[C] [CPASSIVE01]+8 %[C]\\nfür jeden Mitspieler von [CPASSIVE01]Prominence[C]"
+description.it = "[CPASSIVE01]Uccello di fuoco atomico[C]\\nPotenza di [CR]Palla di Fuoco[C] [CPASSIVE01]+8%[C]\\nper ogni alleato di [CPASSIVE01]Prominence[C]"
+description.pt = "[CPASSIVE01]Pássaro de fogo atómico[C]\\nPoder de [CR]Brilho Atômico[C] [CPASSIVE01]+8%[C]\\npara cada aliado de [CPASSIVE01]Proeminência[C]"
+description.ja = "[CPASSIVE01]アトミック火の鳥[C]\\n[CPASSIVE01]プロミネンス[C]の味方全員の[CR]アトミックフレア[C]の威力[CPASSIVE01]+8％[C]"
+description.zh_hans = "[CPASSIVE01]原子火鸟[C]\\n所有[CPASSIVE01]太阳火焰[C]的队友的[CR]原子风暴[C]的威力[CPASSIVE01]+8%[C]"
+description.zh_hant = "[CPASSIVE01]原子火鳥[C]\\n所有[CPASSIVE01]太陽火焰[C]的隊友的[CR]原子風暴[C]的威力[CPASSIVE01]+8%[C]"

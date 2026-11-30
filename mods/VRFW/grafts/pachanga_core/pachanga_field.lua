@@ -33,11 +33,13 @@ do
     pcall(tick, "menu open", false)
     return table.unpack(r, 1, r.n)
   end
+  if type(VRFW) == "table" and type(VRFW.host) == "table" then VRFW.host.record_wrapper(OnInit, init) end
   local step = Step
   function Step(...)
     local r = table.pack(step and step(...))
     pcall(tick, "menu step", false)
     return table.unpack(r, 1, r.n)
   end
+  if type(VRFW) == "table" and type(VRFW.host) == "table" then VRFW.host.record_wrapper(Step, step) end
 end
 -- ===== EVT pachanga field END =====

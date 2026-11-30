@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04011450"  # Wally Ramm
+moves = [
+  { move = 0x12E67CC1, level = 6 },                         # Future Eye
+  { move = 0xF6E75EE9, level = 19 },                        # Headbanger
+  { move = 0xB37CD264, level = 24 },                        # Am-Bush
+  { move = 0x05567847, level = 32 },                        # Runaway Train
+]
+
+[[edit.cards]]
+id = 0x84D4C388  # MF/DF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 169, control = 294, technique = 257, pressure = 153, physical = 134, intelligence = 217, agility = 193, freedom = 259 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c04011450_shot_analysis"
+blocks = ["go_tensioncost_team_minus6_striker", "go_card_c04011450"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04011450"
+passive = "c04011450_shot_analysis"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04011450"
+tags = ["brain", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04011450"
+passive = "signature_c04011450"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04011450"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Shot Analysis[C]\\nTension cost [CPASSIVE01]-6%[C] for every «Striker» teammate"
+description.es = "[CPASSIVE01]Análisis de tiro[C]\\nCoste de tensión [CPASSIVE01]-6 %[C]\\npara cada compañero «Goleador»"
+description.fr = "[CPASSIVE01]Analyse de tir[C]\\nCoût de tension [CPASSIVE01]-6 %[C]\\npour chaque coéquipier «Buteur»"
+description.de = "[CPASSIVE01]Schussanalyse[C]\\nSpannungskosten [CPASSIVE01]-6 %[C]\\nfür jeden «Torjäger»-Mitspieler"
+description.it = "[CPASSIVE01]Analisi del tiro[C]\\nCosto tensione [CPASSIVE01]-6%[C] per ogni compagno «Bomber»"
+description.pt = "[CPASSIVE01]Análise de chute[C]\\nCusto de tensão [CPASSIVE01]-6%[C] para cada colega «Goleador»"
+description.ja = "[CPASSIVE01]シュート分析[C]\\n「ストライカー」の味方全員のテンション消費[CPASSIVE01]-6％[C]"
+description.zh_hans = "[CPASSIVE01]射门分析[C]\\n所有「射手」的队友的气势消耗[CPASSIVE01]-6%[C]"
+description.zh_hant = "[CPASSIVE01]射門分析[C]\\n所有「射手」的隊友的氣勢消耗[CPASSIVE01]-6%[C]"

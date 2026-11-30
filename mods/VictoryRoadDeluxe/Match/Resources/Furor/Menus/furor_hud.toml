@@ -1,0 +1,90 @@
+type = "VRFW.Menu"
+read_order = "Furor"
+if_option = "furor"
+schema = 2
+
+[[VRFW.MenuObject]]
+name = "furor_trough"
+from = "btl06_13_stamina_gauge"
+priority = 302
+
+[[VRFW.MenuObject]]
+name = "furor_gauge"
+from = "btl06_13_stamina_gauge"
+priority = 303
+
+[[VRFW.MenuObject]]
+name = "furor_glow"
+from = "btl06_13_stamina_gauge"
+priority = 304
+
+[[VRFW.MenuObject]]
+name = "furor_stripes"
+from = "btl06_13_stamina_gauge"
+priority = 305
+
+[[VRFW.MenuObject]]
+name = "furor_max"
+from = "btl06_13_stamina_gauge"
+priority = 306
+
+[[VRFW.MenuObject]]
+name = "furor_spark"
+from = "btl06_13_stamina_gauge"
+priority = 307
+
+# the button glyph right of the own bar; text row furor_phase_key = the markup of the action's command
+[[VRFW.MenuObject]]
+name = "furor_prompt"
+from = "soccer00_81_approval_command_button"
+priority = 308
+
+[[VRFW.MenuPatch]]
+menu = "soccer_constant_menu"
+add_layer = { name = "furor_trough", object = "furor_trough", count = 2, after = "soccer00_02_kp2_kp_empty_enemy", groups = [
+    { group = "soccer_constant_menu", flags = [0, 0, 0, 0, 1, 0] },
+    { group = "soccer_battle_constant_menu", flags = [0, 0, 0, 0, 1, 0] },
+] }
+
+[[VRFW.MenuPatch]]
+menu = "soccer_constant_menu"
+add_layer = { name = "furor_gauge", object = "furor_gauge", count = 2, after = "furor_trough", groups = [
+    { group = "soccer_constant_menu", flags = [0, 0, 0, 0, 1, 0] },
+    { group = "soccer_battle_constant_menu", flags = [0, 0, 0, 0, 1, 0] },
+] }
+
+[[VRFW.MenuPatch]]
+menu = "soccer_constant_menu"
+add_layer = { name = "furor_glow", object = "furor_glow", count = 2, after = "furor_gauge", groups = [
+    { group = "soccer_constant_menu", flags = [0, 0, 0, 0, 1, 0] },
+    { group = "soccer_battle_constant_menu", flags = [0, 0, 0, 0, 1, 0] },
+] }
+
+[[VRFW.MenuPatch]]
+menu = "soccer_constant_menu"
+add_layer = { name = "furor_stripes", object = "furor_stripes", count = 2, after = "furor_glow", groups = [
+    { group = "soccer_constant_menu", flags = [0, 0, 0, 0, 1, 0] },
+    { group = "soccer_battle_constant_menu", flags = [0, 0, 0, 0, 1, 0] },
+] }
+
+[[VRFW.MenuPatch]]
+menu = "soccer_constant_menu"
+add_layer = { name = "furor_max", object = "furor_max", count = 2, after = "furor_stripes", groups = [
+    { group = "soccer_constant_menu", flags = [0, 0, 0, 0, 1, 0] },
+    { group = "soccer_battle_constant_menu", flags = [0, 0, 0, 0, 1, 0] },
+] }
+
+# count = 2 x VictoryRoadDeluxe.Furor.hud.SPARK_SLOTS of the graft's sparkle data
+[[VRFW.MenuPatch]]
+menu = "soccer_constant_menu"
+add_layer = { name = "furor_spark", object = "furor_spark", count = 26, after = "furor_max", groups = [
+    { group = "soccer_constant_menu", flags = [0, 0, 0, 0, 1, 0] },
+    { group = "soccer_battle_constant_menu", flags = [0, 0, 0, 0, 1, 0] },
+] }
+
+[[VRFW.MenuPatch]]
+menu = "soccer_constant_menu"
+add_layer = { name = "furor_prompt", object = "furor_prompt", count = 1, after = "furor_spark", groups = [
+    { group = "soccer_constant_menu", flags = [0, 1, 0, 0, 1, 0] },
+    { group = "soccer_battle_constant_menu", flags = [0, 1, 0, 0, 1, 0] },
+] }

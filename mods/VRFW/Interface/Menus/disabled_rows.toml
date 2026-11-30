@@ -1,0 +1,40 @@
+type = "VRFW.Menu.DisabledRow"
+# VRFW's online policy (docs/framework/online-guard.md, docs/framework/disabled-rows.md): the game's online matchmaking
+# with strangers stays on screen but is disabled, in every multiplayer menu: «Compete online» (network_top_menu) keeps
+# «Room match» and both match records, «Room match» (network_room_match_top, the screen of Competición and of Estadio
+# BB «Multijugador») keeps «Create private room» and «Search room». The help bar of the menu says why.
+schema = 1
+
+[[add]]
+id = "online_ranked_match"
+menu = "network_top_menu"
+layer = "mainmenu90_11_list_item_middle"
+row = 0
+reason = "vrfw_online_unavailable_with_mods"
+help_layer = "mainmenu90_06_content_guide_line03"
+
+[[add]]
+id = "online_commander_ranked_match"
+menu = "network_top_menu"
+layer = "mainmenu90_11_list_item_middle"
+row = 1
+reason = "vrfw_online_unavailable_with_mods"
+help_layer = "mainmenu90_06_content_guide_line03"
+
+# network_room_match_top: the row instance is the item type (CalcTopListItemType): 0 create room, 1 quick match,
+# 2 casual match (hidden by the game in Estadio BB), 3 search room.
+[[add]]
+id = "online_quick_match"
+menu = "network_room_match_top"
+layer = "vs01_03_room_top_list_item01"
+row = 1
+reason = "vrfw_online_unavailable_with_mods"
+help_layer = "mainmenu90_05_content_guide_line01"
+
+[[add]]
+id = "online_casual_match"
+menu = "network_room_match_top"
+layer = "vs01_03_room_top_list_item01"
+row = 2
+reason = "vrfw_online_unavailable_with_mods"
+help_layer = "mainmenu90_05_content_guide_line01"

@@ -1,0 +1,30 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema of the VRFW.TechniqueLook type, schema 1 (TechniqueLooks/*.toml; docs/framework/technique-look.md):
+# the card look and the level rule of every special move of one move kind, in every menu that draws a move.
+schema = 1
+
+[[add]]
+# v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
+id = "VRFW.TechniqueLook"
+version = 1
+label = "Technique look"
+label_es = "Aspecto de técnica"
+doc = "The card look of the special moves of one move kind (plate, type icon, power and tension rows) and whether they level up."
+doc_es = "El aspecto de las supertécnicas de un tipo (placa, icono de tipo, poder y tensión) y si suben de nivel."
+
+[add.entry.TechniqueLook]
+doc = "the look of every move of kind `kind`: the move plates (move lists, skill board rows and panel) and the move detail card (team menu, Special Moves shop, skill board) draw it after the game's own fill (Framework/Scripts/technique_look.lua, CMND_VRFW_TECHNIQUE_LOOK)"
+kind = { type = "string", required = true, doc = "a move kind word of [move_kinds] (passive block schema: shoot, long_shoot, chain_shoot, dribble, block, shoot_block, catch, punch, passive); a move takes the look of its most precise kind that has one, the later mod in load order winning per kind" }
+card_plate = { type = "string", default = "", doc = "a sprite of #/menu/102_team/team02/team02_02/<LG>/team02_02.g4tx drawn as the band of the move detail card (empty = the game's band)" }
+row_plate = { type = "string", default = "", doc = "a sprite of #/menu/00_soccer/soccer11/soccer11_09/<LG>/soccer11_09.g4tx drawn as the plate of a move row (empty = the game's plate)" }
+icon = { type = "string", default = "", doc = "a sprite of icon_common drawn in the type icon slot of the row and of the card (empty = the game's icon)" }
+power = { type = "bool", default = true, doc = "false: no power number and no AT / DF tag on the row and the card (the plate art carries its own label)" }
+tension = { type = "bool", default = true, doc = "false: no tension row on the detail card and on the skill board's move panel" }
+levelable = { type = "bool", default = true, doc = "false: the moves never gain a grade (no use counting, no level item, no card build grade, no match move level rule) and the menus offer no level up" }
+when = { type = "when", doc = "conditions on the declaring mod's config: all must hold, else the declaration is left out" }
+
+[add.entry.TechniqueLook.id]
+type = "name"
+required = true
+doc = "key <mod>.<id> (a-z 0-9 _): names the look in the log lines"
+v1_key = "name"

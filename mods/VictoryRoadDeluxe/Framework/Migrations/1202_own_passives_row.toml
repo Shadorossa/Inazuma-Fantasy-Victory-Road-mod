@@ -1,0 +1,15 @@
+type = "VRFW.Framework.Migration"
+# The part OwnPassives folded into the base (2026-11-26, docs/plans/mod-reorganisation-plan.md phase 1): its switch row,
+# made from its part.toml under the folder name OwnPassives, is the options.toml row own_passives; the stored choice is kept.
+schema = 1
+number = 1202
+id = "VictoryRoadDeluxe.own_passives_row"
+description = "The part switch VictoryRoadDeluxe.OwnPassives becomes the row VictoryRoadDeluxe.own_passives with its stored value"
+phase = "data"
+
+# keep_target: a choice made on the new row wins over an older one left beside it.
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_option_row"
+from = "VictoryRoadDeluxe.OwnPassives"
+to = "VictoryRoadDeluxe.own_passives"
+if_target = "keep_target"

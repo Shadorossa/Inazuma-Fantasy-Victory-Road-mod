@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04013580"  # Hal Istic
+moves = [
+  { move = 0xF6E75EE9, level = 12 },                        # Headbanger
+  { move = 0x332CCDC9, level = 20 },                        # Heel Kick
+  { move = 0xDDCA0D2A, level = 22 },                        # Bouncing Bomb
+  { move = 0xC2E6ADBF, level = 29 },                        # Log Roll
+]
+
+[[edit.cards]]
+id = 0x9AB11F79  # FW/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 267, control = 271, technique = 196, pressure = 150, physical = 169, intelligence = 177, agility = 193, freedom = 247 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Hal Istic: Constant Support
+[[edit.embed.add]]
+id = "c04013580_constant_support"
+blocks = ["go_tensioncost_team_minus2", "go_card_c04013580"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04013580"
+passive = "c04013580_constant_support"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04013580"
+tags = ["striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04013580"
+passive = "signature_c04013580"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04013580"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Constant Support[C]\\nTension cost [CPASSIVE01]-2%[C] for the whole team"
+description.es = "[CPASSIVE01]Apoyo constante[C]\\nCoste de tensión [CPASSIVE01]-2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Soutien constant[C]\\nCoût de tension [CPASSIVE01]-2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Ständige Unterstützung[C]\\nSpannungskosten [CPASSIVE01]-2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Supporto costante[C]\\nCosto tensione [CPASSIVE01]-2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Apoio constante[C]\\nCusto de tensão [CPASSIVE01]-2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]変わらぬ支え[C]\\nチーム全員のテンション消費[CPASSIVE01]-2％[C]"
+description.zh_hans = "[CPASSIVE01]持续支援[C]\\n全队气势消耗[CPASSIVE01]-2%[C]"
+description.zh_hant = "[CPASSIVE01]持續支援[C]\\n全隊氣勢消耗[CPASSIVE01]-2%[C]"

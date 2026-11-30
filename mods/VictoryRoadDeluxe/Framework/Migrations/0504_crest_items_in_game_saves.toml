@@ -1,0 +1,31 @@
+type = "VRFW.Framework.Migration"
+# The removed Chronicle crests' item ids (crc32 of their keys em987001 / em987002) become the ids of the StrikersSeries team
+# emblems that stay: em974853 / em977816, the keys the team build gives `evt_ct_ft_<team>#emblem` (build_kits.rs emblem_from_image).
+schema = 1
+number = 504
+id = "VictoryRoadDeluxe.crest_items_in_game_saves"
+description = "Owned or worn World Selection and Women's Team crests become the StrikersSeries team emblems"
+phase = "game_save"
+
+# Every save slot: the inventory entries (item_id) and the crest a team wears (emblemId).
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["item_id", "emblemId"]
+from = "em987001"
+to = "em974853"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["item_id", "emblemId"]
+from = "em987002"
+to = "em977816"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"

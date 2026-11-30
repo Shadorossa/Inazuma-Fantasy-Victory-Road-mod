@@ -1,0 +1,149 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03032210"  # Hector Helio
+
+[[edit.cards]]
+id = 0x49E7B83E  # GK/MF · mountain
+moves = [
+    { move = 0x8C382852, level = 4 },                       # God Hand
+    { move = 0xA1DEB97A, level = 10 },                      # Soul Hand
+    { move = 0xB8C5883B, level = 15 },                      # God Hand X
+    { move = 0xE647BCEE, level = 62 },                      # God Hand V
+  ]
+VRFW.MoveGrades = [
+  { Move = 0xA1DEB97A, Grade = 1 },                         # Soul Hand
+]
+rank = 3
+growth = "normal"
+stats = { kick = 189, control = 225, technique = 205, pressure = 213, physical = 232, intelligence = 240, agility = 273, freedom = 279 }
+cells = { rogue_rarity = 4 }
+
+[[edit.cards]]
+id = 0xF75F83DA  # special card, list of card 0x49E7B83E
+moves = [
+    { move = 0x8C382852, level = 4 },                       # God Hand
+    { move = 0xA1DEB97A, level = 10 },                      # Soul Hand
+    { move = 0xB8C5883B, level = 15 },                      # God Hand X
+    { move = 0xE647BCEE, level = 62 },                      # God Hand V
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+  ]
+
+[[edit.cards]]
+id = 0xDE973728  # special card, list of card 0x49E7B83E
+moves = [
+    { move = 0x8C382852, level = 4 },                       # God Hand
+    { move = 0xA1DEB97A, level = 10 },                      # Soul Hand
+    { move = 0xB8C5883B, level = 15 },                      # God Hand X
+    { move = 0xE647BCEE, level = 62 },                      # God Hand V
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+  ]
+
+[[edit.cards]]
+id = 0xC5735C83  # special card, list of card 0x49E7B83E
+moves = [
+    { move = 0x8C382852, level = 4 },                       # God Hand
+    { move = 0xA1DEB97A, level = 10 },                      # Soul Hand
+    { move = 0xB8C5883B, level = 15 },                      # God Hand X
+    { move = 0xE647BCEE, level = 62 },                      # God Hand V
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+  ]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Hector Helio: The Lessons of David Evans, a levels passive (owner 2026-11-25): level 0 at kick-off; each rival shot he
+# saves +1 level, up to 3; a goal he concedes puts him back to level 0; his keeper moves' power +5 % per level. The player
+# page draws its level bars and ways up and down (Stack kind "levels"); every level change pops over him in the match.
+[[edit.embed.add]]
+id = "c03032210_the_lessons_of_david_evans"
+blocks = ["c03032210_when_shot_saved_level_up", "c03032210_levels_max3", "c03032210_goal_conceded_level_0", "c03032210_keeper_power_5", "ie3_card_c03032210"]
+icon = "VictoryRoadDeluxe.passive_catch_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03032210"
+passive = "c03032210_the_lessons_of_david_evans"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03032210"
+tags = ["wall", "rookie"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+# each rival shot he saves (his keeper save, a move or a basic catch): one level up
+[[edit.embed.VRFW.Trigger]]
+id = "c03032210_when_shot_saved_level_up"
+on = "match:keeper_save"
+by = "self"
+step = 1
+label = "LevelWayShotSaved"
+icon = "VictoryRoadDeluxe.passive_catch_self"
+
+# his level in the match: 0 at kick-off, 3 at most; the effect below x the level
+[[edit.embed.VRFW.Stack]]
+id = "c03032210_levels_max3"
+kind = "levels"
+max = 3
+start = 0
+effect_text = "LevelEffectSavePower"
+
+# a goal of the rival team (a goal he concedes): back to level 0
+[[edit.embed.VRFW.Reset]]
+id = "c03032210_goal_conceded_level_0"
+on = "match:goal"
+by = "opponent"
+to = 0
+label = "LevelWayGoalConceded"
+
+# his keeper moves (catch and punch) +5 % per level
+[[edit.embed.VRFW.TechniquePower]]
+id = "c03032210_keeper_power_5"
+value = 5
+kinds = ["catch", "punch"]
+target = "self"
+mode = "percent"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03032210"
+passive = "signature_c03032210"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03032210"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]The Lessons of David Evans[C]\\nEach rival shot he saves: +1 level (max 3); a goal conceded: level 0\\n[CPASSIVE01]save[C] power [CPASSIVE01]+5%[C] per level"
+description.es = "[CPASSIVE01]Las lecciones de David Evans[C]\\nCada tiro rival que para: +1 nivel (máx. 3); gol encajado: nivel 0\\npoder de [CPASSIVE01]parada[C] [CPASSIVE01]+5 %[C] por nivel"
+description.fr = "[CPASSIVE01]Les leçons de David Evans[C]\\nChaque tir adverse arrêté : +1 niveau (max 3) ; but encaissé : niveau 0\\npuissance d'[CPASSIVE01]arrêt[C] [CPASSIVE01]+5 %[C] par niveau"
+description.de = "[CPASSIVE01]Die Lektionen von David Evans[C]\\nJeder gehaltene gegnerische Schuss: +1 Stufe (max. 3); Gegentor: Stufe 0\\n[CPASSIVE01]Fang[C]-Stärke [CPASSIVE01]+5 %[C] pro Stufe"
+description.it = "[CPASSIVE01]Le lezioni di David Evans[C]\\nOgni tiro avversario parato: +1 livello (max 3); gol subito: livello 0\\npotenza di [CPASSIVE01]parata[C] [CPASSIVE01]+5%[C] per livello"
+description.pt = "[CPASSIVE01]As lições de David Evans[C]\\nCada remate rival defendido: +1 nível (máx. 3); golo sofrido: nível 0\\npoder de [CPASSIVE01]defesa[C] [CPASSIVE01]+5%[C] por nível"
+description.ja = "[CPASSIVE01]円堂大介の教え[C]\\n相手のシュートをセーブするたびにレベル+1（最大3）、失点でレベル0\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（レベルごと）"
+description.zh_hans = "[CPASSIVE01]圆堂大介的教诲[C]\\n每扑出一次对方射门：等级+1（最多3级）；失球：等级归0\\n[CPASSIVE01]扑救[C]威力每级[CPASSIVE01]+5%[C]"
+description.zh_hant = "[CPASSIVE01]圓堂大介的教誨[C]\\n每撲出一次對方射門：等級+1（最多3級）；失球：等級歸0\\n[CPASSIVE01]撲救[C]威力每級[CPASSIVE01]+5%[C]"

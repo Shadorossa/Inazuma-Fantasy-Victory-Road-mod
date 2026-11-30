@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03037980"  # Amir Rika
+moves = [
+  { move = 0x3EC287DE, level = 5 },                         # Bubble Gum
+  { move = 0x13D845C9, level = 19 },                        # Samba Strike
+  { move = 0xA23AEC88, level = 33 },                        # Copy Cut
+  { move = 0x4FE09C7A, level = 41 },                        # Acrobatic Keep
+]
+
+[[edit.cards]]
+id = 0xA3AE1CA4  # FW/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 257, control = 246, technique = 219, pressure = 186, physical = 167, intelligence = 192, agility = 193, freedom = 309 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03037980_ball_control_of_the_wind"
+blocks = ["ie3_stat_team_control_2", "ie3_card_c03037980"]
+icon = "VictoryRoadDeluxe.passive_control_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03037980"
+passive = "c03037980_ball_control_of_the_wind"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03037980"
+tags = ["striker", "acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03037980"
+passive = "signature_c03037980"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03037980"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Ball Control of the Wind[C]\\nControl [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Balón dominado del viento[C]\\nControl [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Maîtrise du ballon du vent[C]\\nContrôle [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Ballkontrolle des Windes[C]\\nKontrolle [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Controllo palla del vento[C]\\nControllo [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Domínio de bola do vento[C]\\nControlo [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]風のボールコントロール[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]风之控球[C]\\n全队控球[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]風之控球[C]\\n全隊控球[CPASSIVE01]+2%[C]"

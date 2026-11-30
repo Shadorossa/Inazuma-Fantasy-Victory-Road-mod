@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01010200"  # Kurt Tweedy
+moves = [
+  { move = 0x53CD747F, level = 18 },                        # Tarzan Kick
+  { move = 0x2CFC3E63, level = 29 },                        # Dragon Crash
+  { move = 0x3069B219, level = 33 },                        # Super Sumo Stomp
+  { move = 0x5405771D, level = 42 },                        # Supreme Spin
+]
+
+[[edit.cards]]
+id = 0x17AA03BD  # FW/DF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 216, control = 223, technique = 181, pressure = 232, physical = 220, intelligence = 201, agility = 213, freedom = 251 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c01010200_fierce_fang_of_the_forest"
+blocks = ["ie1_count_own_saga_team_max3", "ie1_techniquepower_self_shoot_2", "ie1_card_c01010200"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01010200"
+passive = "c01010200_fierce_fang_of_the_forest"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01010200"
+tags = ["striker", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01010200"
+passive = "signature_c01010200"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01010200"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Fierce Fang of the Forest[C]\\nPer teammate of his saga on the pitch:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+2%[C] (max 3)"
+description.es = "[CPASSIVE01]Colmillo feroz del bosque[C]\\nPor cada compañero de su saga en el campo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+2 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Croc féroce de la forêt[C]\\nPar coéquipier de sa saga sur le terrain :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+2 %[C] (max 3)"
+description.de = "[CPASSIVE01]Grimmiger Reißzahn des Waldes[C]\\nPro Mitspieler aus seiner Saga auf dem Platz:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+2 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Zanna feroce del bosco[C]\\nPer ogni compagno della sua saga in campo:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+2%[C] (max 3)"
+description.pt = "[CPASSIVE01]Presa feroz da floresta[C]\\nPor cada colega da sua saga em campo:\\npoder de [CPASSIVE01]remate[C] [CPASSIVE01]+2%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]森の獰猛な牙[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]森之凶猛獠牙[C]\\n场上每有1名同系列的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]森之兇猛獠牙[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]（最多3名）"

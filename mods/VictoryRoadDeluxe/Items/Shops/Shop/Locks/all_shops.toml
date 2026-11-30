@@ -1,0 +1,13 @@
+type = "VRFW.Shop.Lock"
+# Every shop lists its not-yet-sold rows as locked; the text below names the one global flag without a match of its own.
+schema = 1
+
+[[add]]
+id = "all_shops"
+all_shops = true
+
+# the story cleared flag (a name VRFW publishes)
+[[VRFW.Shop.LockText]]
+id = "story_complete"
+flags = ["VRFW.story_cleared"]
+text = "VictoryRoadDeluxe.shop_lock_story_complete"

@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01007710"  # Rich Eden
+moves = [
+  { move = 0x4523C86D, level = 14 },                        # Killer Blade
+  { move = 0x44E1A25A, level = 15 },                        # Pressure Punch
+  { move = 0xE9968761, level = 29 },                        # Rocket Kobushi
+  { move = 0x422A60B1, level = 40 },                        # Barrier Reef
+]
+
+[[edit.cards]]
+id = 0xA8CDE11E  # GK/MF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 200, control = 198, technique = 181, pressure = 216, physical = 228, intelligence = 201, agility = 269, freedom = 251 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c01007710_energetic_opening"
+blocks = ["ie1_when_half_start_by_self", "ie1_tension_3", "ie1_card_c01007710"]
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01007710"
+passive = "c01007710_energetic_opening"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01007710"
+tags = ["wall", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01007710"
+passive = "signature_c01007710"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01007710"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Energetic Opening[C]\\nAt the start of each half: team tension [CPASSIVE01]+3[C]"
+description.es = "[CPASSIVE01]Apertura enérgica[C]\\nAl empezar cada parte: tensión del equipo [CPASSIVE01]+3[C]"
+description.fr = "[CPASSIVE01]Ouverture énergique[C]\\nAu début de chaque mi-temps :\\ntension de son équipe [CPASSIVE01]+3[C]"
+description.de = "[CPASSIVE01]Energische Eröffnung[C]\\nZu Beginn jeder Halbzeit: Spannung seines Teams [CPASSIVE01]+3[C]"
+description.it = "[CPASSIVE01]Apertura energica[C]\\nAll'inizio di ogni tempo:\\ntensione della sua squadra [CPASSIVE01]+3[C]"
+description.pt = "[CPASSIVE01]Abertura enérgica[C]\\nNo início de cada parte: tensão da sua equipa [CPASSIVE01]+3[C]"
+description.ja = "[CPASSIVE01]力強い切り出し[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+3[C]"
+description.zh_hans = "[CPASSIVE01]强劲开局[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+3[C]"
+description.zh_hant = "[CPASSIVE01]強勁開局[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+3[C]"

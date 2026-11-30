@@ -1,0 +1,75 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c05023420"  # Gerald Fuss
+moves = [
+  { move = 0xB0F8060A, level = 8 },                         # Ozone Flayer
+  { move = 0xB60E3C60, level = 19 },                        # Plasma Cut
+  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
+  { move = 0x25276CB9, level = 57 },                        # Solar Surprise
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0x70A3B320, level = 43 },                        # wkd00830
+]
+
+[[edit.cards]]
+id = 0x804BECA0  # DF/MF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 161, control = 204, technique = 176, pressure = 284, physical = 228, intelligence = 321, agility = 193, freedom = 225 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Gerald Fuss: Lunar Ozone
+[[edit.embed.add]]
+id = "c05023420_lunar_ozone"
+blocks = ["cs_when_dash_by_teammate", "cs_by_speedster", "cs_stack_max3_0s_per_half", "cs_stat_self_pressure_4", "cs_card_c05023420"]
+icon = "VictoryRoadDeluxe.passive_pressure_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05023420"
+passive = "c05023420_lunar_ozone"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05023420"
+tags = ["wall", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05023420"
+passive = "signature_c05023420"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05023420"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Lunar Ozone[C]\\nWhen a «Speedster» teammate sprints: pressure [CPASSIVE01]+4%[C]\\n(stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Ozono lunar[C]\\nCuando un compañero «Velocista» esprinta:\\npresión [CPASSIVE01]+4 %[C] (acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Ozone lunaire[C]\\nQuand un coéquipier «Sprinteur» sprinte :\\npression [CPASSIVE01]+4 %[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Mondozon[C]\\nWenn ein «Sprinter»-Mitspieler sprintet:\\nDruck [CPASSIVE01]+4 %[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Ozono lunare[C]\\nQuando un compagno «Velocista» scatta:\\npressione [CPASSIVE01]+4%[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Ozônio lunar[C]\\nQuando um colega «Velocista» faz um sprint:\\npressão [CPASSIVE01]+4%[C] (acumulável até 3 vezes por parte)"
+description.ja = "[CPASSIVE01]月のオゾン[C]\\n「スピードスター」の味方のダッシュ時：\\nプレッシャー[CPASSIVE01]+4％[C]（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]月之臭氧[C]\\n「速度型」的队友冲刺时：压迫[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]月之臭氧[C]\\n「速度型」的隊友衝刺時：壓迫[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"

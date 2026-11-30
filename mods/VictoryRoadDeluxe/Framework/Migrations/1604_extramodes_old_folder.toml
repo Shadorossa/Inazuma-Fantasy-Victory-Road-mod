@@ -1,0 +1,11 @@
+type = "VRFW.Framework.Migration"
+# The installer removes the folder of ExtraModes, whose game modes are VictoryRoadDeluxe's now; it is backed up first.
+schema = 1
+number = 1604
+id = "VictoryRoadDeluxe.extramodes_old_folder"
+description = "The ExtraModes folder is removed from the game, with a backup"
+phase = "installer"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_folder"
+path = "{game}/mods/ExtraModes"

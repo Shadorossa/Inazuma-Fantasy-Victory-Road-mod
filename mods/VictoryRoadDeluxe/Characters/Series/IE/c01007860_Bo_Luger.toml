@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01007860"  # Bo Luger
+moves = [
+  { move = 0x1ECA5CE1, level = 15 },                        # Wrath Shot
+  { move = 0x7CACF0B0, level = 29 },                        # Horn Train
+  { move = 0xE8F5C774, level = 37 },                        # Megalodon
+  { move = 0x1A472053, level = 55 },                        # Double Wrath Shot
+]
+
+[[edit.cards]]
+id = 0xECD030E4  # FW/DF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 335, control = 236, technique = 209, pressure = 184, physical = 167, intelligence = 186, agility = 170, freedom = 263 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Bo Luger: Unerring Scent
+[[edit.embed.add]]
+id = "c01007860_unerring_scent"
+blocks = ["ie1_score_trailing", "ie1_techniquepower_self_chain_shoot_6", "ie1_card_c01007860"]
+icon = "VictoryRoadDeluxe.passive_chain_shoot_self_trailing"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01007860"
+passive = "c01007860_unerring_scent"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01007860"
+tags = ["striker", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01007860"
+passive = "signature_c01007860"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01007860"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Unerring Scent[C]\\nWhen losing: [CPASSIVE01]chain shot[C] power [CPASSIVE01]+6%[C]"
+description.es = "[CPASSIVE01]Olfato certero[C]\\nSi va perdiendo: poder de [CPASSIVE01]tiro encadenado[C] [CPASSIVE01]+6 %[C]"
+description.fr = "[CPASSIVE01]Flair infaillible[C]\\nSi son équipe est menée :\\npuissance de [CPASSIVE01]tir enchaîné[C] [CPASSIVE01]+6 %[C]"
+description.de = "[CPASSIVE01]Treffsicherer Spürsinn[C]\\nBei Rückstand: [CPASSIVE01]Kettenschuss[C]-Stärke [CPASSIVE01]+6 %[C]"
+description.it = "[CPASSIVE01]Fiuto infallibile[C]\\nSe è in svantaggio:\\npotenza di [CPASSIVE01]tiro concatenato[C] [CPASSIVE01]+6%[C]"
+description.pt = "[CPASSIVE01]Faro certeiro[C]\\nSe estiver a perder: poder de [CPASSIVE01]remate encadeado[C] [CPASSIVE01]+6%[C]"
+description.ja = "[CPASSIVE01]的確な嗅覚[C]\\nビハインド中：[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+6％[C]"
+description.zh_hans = "[CPASSIVE01]精确嗅觉[C]\\n落后时：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+6%[C]"
+description.zh_hant = "[CPASSIVE01]精確嗅覺[C]\\n落後時：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+6%[C]"

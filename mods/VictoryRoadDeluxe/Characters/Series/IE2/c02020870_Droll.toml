@@ -1,0 +1,74 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c02020870"  # Droll
+moves = [
+  { move = 0x46FA651E, level = 1 },                         # Water Veil
+  { move = 0x039DBAAC, level = 25 },                        # Land of Ice
+  { move = 0x0D368F6B, level = 65 },                        # Heaven's Time
+  { move = 0x1B854A64, level = 70 },                        # Cosmic Blast
+]
+
+[[edit.cards]]
+id = 0x233470E1  # MF/DF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 235, control = 251, technique = 274, pressure = 204, physical = 182, intelligence = 250, agility = 182, freedom = 230 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Droll: Frozen Celestial Hour
+[[edit.embed.add]]
+id = "c02020870_frozen_celestial_hour"
+blocks = ["ie2_move_who00200_whd00240", "ie2_techniquepower_self_10", "ie2_card_c02020870"]
+icon = "VictoryRoadDeluxe.passive_wind_self"
+element = "wind"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02020870"
+passive = "c02020870_frozen_celestial_hour"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02020870"
+tags = ["divine", "cosmic"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Move]]
+id = "ie2_move_who00200_whd00240"
+moves = ["who00200", "whd00240"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02020870"
+passive = "signature_c02020870"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02020870"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Frozen Celestial Hour[C]\\nPower of [CR]Heaven's Time[C] and [CR]Land of Ice[C] [CPASSIVE01]+10%[C]"
+description.es = "[CPASSIVE01]Hora celestial helada[C]\\nPoder de [CR]Hora celestial[C] y [CR]Paisaje helado[C] [CPASSIVE01]+10 %[C]"
+description.fr = "[CPASSIVE01]Heure céleste glacée[C]\\nPuissance de [CR]Instant céleste[C] et [CR]Patinoire[C] [CPASSIVE01]+10 %[C]"
+description.de = "[CPASSIVE01]Gefrorene Himmelsstunde[C]\\nStärke von [CR]Himmelsstunde[C] und [CR]Eislauf-Block[C] [CPASSIVE01]+10 %[C]"
+description.it = "[CPASSIVE01]Ora celeste gelata[C]\\nPotenza di [CR]Salto Temporale[C] e [CR]Difesa di Ghiaccio[C] [CPASSIVE01]+10%[C]"
+description.pt = "[CPASSIVE01]Hora celestial gelada[C]\\nPoder de [CR]Tempo Celestial[C] e [CR]Chão de Gelo[C] [CPASSIVE01]+10%[C]"
+description.ja = "[CPASSIVE01]凍てつく天空の刻[C]\\n[CR]ヘブンズタイム[C]と[CR]アイスグランド[C]の威力[CPASSIVE01]+10％[C]"
+description.zh_hans = "[CPASSIVE01]冰封天时[C]\\n[CR]天堂之时[C]和[CR]冰天雪地[C]的威力[CPASSIVE01]+10%[C]"
+description.zh_hant = "[CPASSIVE01]冰封天時[C]\\n[CR]天堂之時[C]和[CR]冰天雪地[C]的威力[CPASSIVE01]+10%[C]"

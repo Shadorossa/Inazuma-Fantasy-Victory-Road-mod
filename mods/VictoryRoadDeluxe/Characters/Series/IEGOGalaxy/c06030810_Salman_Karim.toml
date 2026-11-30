@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c06030810"  # Salman Karim
+moves = [
+  { move = 0x37009B59, level = 1 },                         # Burnout Burst
+  { move = 0x4B3099D5, level = 16 },                        # Stomper Stopper
+  { move = 0x53E9C2A3, level = 38 },                        # Capable Hands
+  { move = 0xDBA0E5E3, level = 42 },                        # Gigant Wall
+]
+
+[[edit.cards]]
+id = 0xBC41DAC4  # GK/MF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 182, control = 238, technique = 153, pressure = 213, physical = 231, intelligence = 238, agility = 228, freedom = 225 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Salman Karim: Sand Wall
+[[edit.embed.add]]
+id = "c06030810_sand_wall"
+blocks = ["gx_ares_count_shamshir_team_max3", "gx_ares_techniquepower_self_catch_5", "gx_ares_card_c06030810"]
+icon = "VictoryRoadDeluxe.passive_catch_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06030810"
+passive = "c06030810_sand_wall"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06030810"
+tags = ["wall", "veteran"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06030810"
+passive = "signature_c06030810"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06030810"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Sand Wall[C]\\nPer teammate from [CPASSIVE01]Shamshir[C] on the pitch:\\n[CPASSIVE01]catch[C] power [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Muralla de arena[C]\\nPor cada aliado de [CPASSIVE01]Cimitarras[C] en el campo:\\npoder de [CPASSIVE01]parada[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Muraille de sable[C]\\nPar allié de [CPASSIVE01]Sabres Arides[C] sur le terrain :\\npuissance de [CPASSIVE01]arrêt[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Sandmauer[C]\\nPro Mitspieler von [CPASSIVE01]Shamshir[C] auf dem Platz:\\n[CPASSIVE01]Fang[C]-Stärke [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Muraglia di sabbia[C]\\nPer ogni alleato di [CPASSIVE01]Le Scimitarre[C] in campo:\\npotenza di [CPASSIVE01]parata[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Muralha de areia[C]\\nPor cada aliado de [CPASSIVE01]Cimitarra[C] em campo:\\npoder de [CPASSIVE01]defesa[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]砂の城壁[C]\\nピッチ上の[CPASSIVE01]シャムシール[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]沙之城墙[C]\\n场上每有1名[CPASSIVE01]波斯弯刀[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]沙之城牆[C]\\n場上每有1名[CPASSIVE01]波斯彎刀[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"

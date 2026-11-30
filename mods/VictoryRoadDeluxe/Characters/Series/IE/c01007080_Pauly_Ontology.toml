@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01007080"  # Pauly Ontology
+moves = [
+  { move = 0x6B1CF436, level = 12 },                        # Bewildered
+  { move = 0x2CFC3E63, level = 24 },                        # Dragon Crash
+  { move = 0x09BBF3D9, level = 34 },                        # Dark Whirlwind
+  { move = 0x5F989B9E, level = 48 },                        # Wyvern Crash
+]
+
+[[edit.cards]]
+id = 0x7C404CD2  # FW/MF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 178, control = 243, technique = 176, pressure = 228, physical = 176, intelligence = 180, agility = 162, freedom = 401 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Pauly Ontology: Striking Strike
+[[edit.embed.add]]
+id = "c01007080_striking_strike"
+blocks = ["ie1_when_goal_by_team", "ie1_reset_goal_by_opponent", "ie1_techniquepower_self_shoot_5", "ie1_card_c01007080"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01007080"
+passive = "c01007080_striking_strike"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01007080"
+tags = ["striker", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01007080"
+passive = "signature_c01007080"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01007080"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Striking Strike[C]\\nWhen his team scores:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+5%[C] until the opponents score"
+description.es = "[CPASSIVE01]Golpeo fulminante[C]\\nCuando su equipo marca:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+5 %[C] hasta que marque el rival"
+description.fr = "[CPASSIVE01]Frappe foudroyante[C]\\nQuand son équipe marque :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+5 %[C] jusqu'au prochain but adverse"
+description.de = "[CPASSIVE01]Blitzartiger Schlag[C]\\nWenn sein Team ein Tor schießt:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+5 %[C] bis zum nächsten Gegentor"
+description.it = "[CPASSIVE01]Colpo fulminante[C]\\nQuando la sua squadra segna:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+5%[C] finché non segnano gli avversari"
+description.pt = "[CPASSIVE01]Chute fulminante[C]\\nQuando a sua equipa marca:\\npoder de [CPASSIVE01]remate[C] [CPASSIVE01]+5%[C] até o adversário marcar"
+description.ja = "[CPASSIVE01]電撃の強打[C]\\n自チームのゴール時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]\\n（相手の得点まで）"
+description.zh_hans = "[CPASSIVE01]雷霆击球[C]\\n己方进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]（直到对方进球）"
+description.zh_hant = "[CPASSIVE01]雷霆擊球[C]\\n己方進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]（直到對方進球）"

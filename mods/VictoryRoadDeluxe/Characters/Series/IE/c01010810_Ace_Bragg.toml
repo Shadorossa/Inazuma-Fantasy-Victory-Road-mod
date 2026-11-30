@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01010810"  # Ace Bragg
+moves = [
+  { move = 0x1F0836D6, level = 15 },                        # Comet Shot
+  { move = 0xDCF43422, level = 35 },                        # Aurora Dribble
+  { move = 0xB633C4E1, level = 45 },                        # Photon Crash
+  { move = 0x78E027BC, level = 49 },                        # Shine Drive
+]
+
+[[edit.cards]]
+id = 0x0326B72A  # MF/FW · forest
+rank = 3
+growth = "normal"
+stats = { kick = 246, control = 244, technique = 257, pressure = 208, physical = 193, intelligence = 244, agility = 193, freedom = 242 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Ace Bragg: Awake Shadow
+[[edit.embed.add]]
+id = "c01010810_awake_shadow"
+blocks = ["ie1_present_forest_mf_team", "ie1_movespeed_self_6", "ie1_card_c01010810"]
+icon = "VictoryRoadDeluxe.passive_speed_self_present"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01010810"
+passive = "c01010810_awake_shadow"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01010810"
+tags = ["trickster", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01010810"
+passive = "signature_c01010810"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01010810"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Awake Shadow[C]\\nWith a Forest MF teammate on the pitch:\\nmove speed [CPASSIVE01]+6%[C]"
+description.es = "[CPASSIVE01]Sombra despierta[C]\\nCon un compañero centrocampista de bosque en el campo:\\nvelocidad de movimiento [CPASSIVE01]+6 %[C]"
+description.fr = "[CPASSIVE01]Ombre éveillée[C]\\nAvec un coéquipier milieu Forêt sur le terrain :\\nvitesse de déplacement [CPASSIVE01]+6 %[C]"
+description.de = "[CPASSIVE01]Wacher Schatten[C]\\nMit einem Wald-Mittelfeldspieler-Mitspieler auf dem Platz:\\nLaufgeschwindigkeit [CPASSIVE01]+6 %[C]"
+description.it = "[CPASSIVE01]Ombra sveglia[C]\\nCon un compagno centrocampista Foresta in campo:\\nvelocità di movimento [CPASSIVE01]+6%[C]"
+description.pt = "[CPASSIVE01]Sombra desperta[C]\\nCom um colega médio de Floresta em campo:\\nvelocidade de movimento [CPASSIVE01]+6%[C]"
+description.ja = "[CPASSIVE01]目覚めた影[C]\\n林属性のMFの味方がピッチにいる間：移動速度[CPASSIVE01]+6％[C]"
+description.zh_hans = "[CPASSIVE01]清醒暗影[C]\\n场上有林属性的中场的队友时：移动速度[CPASSIVE01]+6%[C]"
+description.zh_hant = "[CPASSIVE01]清醒暗影[C]\\n場上有林屬性的中場的隊友時：移動速度[CPASSIVE01]+6%[C]"

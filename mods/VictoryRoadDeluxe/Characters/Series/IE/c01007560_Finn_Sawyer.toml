@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01007560"  # Finn Sawyer
+moves = [
+  { move = 0x44E1A25A, level = 10 },                        # Pressure Punch
+  { move = 0x8DFA4265, level = 13 },                        # Toughness Block
+  { move = 0x47657634, level = 57 },                        # Flame Breath
+  { move = 0x96A7CD7D, level = 60 },                        # Tsunami Wall
+]
+
+[[edit.cards]]
+id = 0xE408A3B7  # GK/DF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 154, control = 258, technique = 271, pressure = 157, physical = 221, intelligence = 227, agility = 208, freedom = 313 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Finn Sawyer: Immovable Mirage
+[[edit.embed.add]]
+id = "c01007560_immovable_mirage"
+blocks = ["ie1_count_wall_team_max3", "ie1_techniquepower_self_catch_2", "ie1_card_c01007560"]
+icon = "VictoryRoadDeluxe.passive_catch_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01007560"
+passive = "c01007560_immovable_mirage"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01007560"
+tags = ["trickster", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01007560"
+passive = "signature_c01007560"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01007560"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Immovable Mirage[C]\\nPer «Wall» teammate on the pitch: [CPASSIVE01]catch[C] power [CPASSIVE01]+2%[C]\\n(max 3)"
+description.es = "[CPASSIVE01]Espejismo inamovible[C]\\nPor cada compañero «Muro» en el campo:\\npoder de [CPASSIVE01]parada[C] [CPASSIVE01]+2 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Mirage inébranlable[C]\\nPar coéquipier «Mur» sur le terrain :\\npuissance de [CPASSIVE01]arrêt[C] [CPASSIVE01]+2 %[C] (max 3)"
+description.de = "[CPASSIVE01]Unbewegliches Trugbild[C]\\nPro «Mauer»-Mitspieler auf dem Platz:\\n[CPASSIVE01]Fang[C]-Stärke [CPASSIVE01]+2 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Miraggio inamovibile[C]\\nPer ogni compagno «Muro» in campo:\\npotenza di [CPASSIVE01]parata[C] [CPASSIVE01]+2%[C] (max 3)"
+description.pt = "[CPASSIVE01]Miragem inamovível[C]\\nPor cada colega «Muralha» em campo:\\npoder de [CPASSIVE01]defesa[C] [CPASSIVE01]+2%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]不動の蜃気楼[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
+description.zh_hans = "[CPASSIVE01]不动海市蜃楼[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]不動海市蜃樓[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"

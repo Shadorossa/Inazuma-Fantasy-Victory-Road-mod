@@ -1,0 +1,73 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c08090030"  # Anton Kolosalyov
+moves = [
+  { move = 0x316A7390, level = 13 },                        # Land Dragon
+  { move = 0xA5F2EFEA, level = 20 },                        # Brave Shot
+  { move = 0xDEB28A7B, level = 30 },                        # Monkey Turn
+  { move = 0x38094535, level = 30 },                        # Sub-Terfuge
+]
+
+[[edit.cards]]
+id = 0x9AEB8A02  # FW/MF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 329, control = 227, technique = 178, pressure = 166, physical = 182, intelligence = 162, agility = 176, freedom = 288 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c08090030_dragon_of_the_steppe"
+blocks = ["orion_other_move_whs00670", "orion_other_techniquepower_team_6", "orion_other_card_c08090030"]
+icon = "VictoryRoadDeluxe.passive_forest_team"
+element = "forest"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c08090030"
+passive = "c08090030_dragon_of_the_steppe"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c08090030"
+tags = ["beast", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Move]]
+id = "orion_other_move_whs00670"
+moves = ["whs00670"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "orion_other_card_c08090030"
+passive = "signature_c08090030"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c08090030"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Dragon of the Steppe[C]\\nPower of [CR]Land Dragon[C] [CPASSIVE01]+6%[C] for the whole team"
+description.es = "[CPASSIVE01]Dragón de la estepa[C]\\nPoder de [CR]Dragón terrestre[C] [CPASSIVE01]+6 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Dragon de la steppe[C]\\nPuissance de [CR]Éveil du dragon[C] [CPASSIVE01]+6 %[C]\\npour toute l'équipe"
+description.de = "[CPASSIVE01]Drache der Steppe[C]\\nStärke von [CR]Landdrache[C] [CPASSIVE01]+6 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Drago della steppa[C]\\nPotenza di [CR]Drago della Terra[C] [CPASSIVE01]+6%[C]\\nper tutta la squadra"
+description.pt = "[CPASSIVE01]Dragão da estepe[C]\\nPoder de [CR]Dragão da Terra[C] [CPASSIVE01]+6%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]草原の龍[C]\\nチーム全員の[CR]ドラゴングランド[C]の威力[CPASSIVE01]+6％[C]"
+description.zh_hans = "[CPASSIVE01]草原之龙[C]\\n全队[CR]地龙咆哮[C]的威力[CPASSIVE01]+6%[C]"
+description.zh_hant = "[CPASSIVE01]草原之龍[C]\\n全隊[CR]地龍咆嘯[C]的威力[CPASSIVE01]+6%[C]"

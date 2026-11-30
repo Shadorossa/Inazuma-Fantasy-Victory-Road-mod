@@ -1,0 +1,253 @@
+type = "VRFW.Framework.Migration"
+# The rarities are gone (owner 2026-11-28, docs/plans/mods/card-skins.md «Done (2026-11-28)»): every owned game Hero
+# (chara_param special_rarity 5, 6, 7) and Fabled (8) card folds into the first normal card (special_rarity 0, first in
+# chara_param order) of the same character, the card those rarities were made from. A slot that has the normal card
+# (in the save or in the card box) loses the Hero / Fabled copies (their level and the items they wore with them); a
+# slot without it keeps one copy (the highest level) turned into the normal card, of saved rarity 4 (Legendary, the
+# rarity every card plays as). Copies boxed while «Rarezas» was «Quitar» fold the same way. Each folded copy unlocks,
+# for free, the look of its saved rarity on the normal card (Items/CardSkins/Cards/rarity_looks.toml, fabled_look.toml):
+# red / silver / pink Hero (5 / 6 / 7) its Hero look, Fabled (8) the Diamond look, worn when the card wore none. A copy
+# the game refuses to release (VRFW [config.card_box] release_refused_attributes) is turned, never deleted. The vanilla
+# save (the locked slot) is never changed (docs/framework/migrations.md «The vanilla save»). The Moment
+# cards (Characters/Rarities/MomentCards) are cards of their own and are not touched.
+# The pairs were read from the v7.2.1 chara_param (cols 0 id, 1 character, 41 special_rarity): 219 game cards. The
+# Inazuma Fantasy migration 0001 (its Idol cards to the game Idol cards) runs before this one (same phase, mod id order).
+schema = 1
+number = 1302
+id = "VictoryRoadDeluxe.special_cards_to_normal_cards"
+description = "Owned Hero and Fabled cards fold into their character's normal card, their look unlocked on it"
+phase = "game_save"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_fold_cards"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+card_box = "{saves}/slot*/VRFW/card_box.json"
+card_skins = "{saves}/slot*/VRFW/card_skins.json"
+rarity = 4
+keep_attributes = [0x80, 0x1000, 0x2000, 0x10000]
+skins = { 5 = "VictoryRoadDeluxe.hero", 6 = "VictoryRoadDeluxe.hero_silver", 7 = "VictoryRoadDeluxe.hero_pink", 8 = "VictoryRoadDeluxe.fabled" }
+pairs = [
+    ["0x9634AFB0", "0x288C9454"],  # silver Hero card
+    ["0xBFFC1B42", "0x288C9454"],  # pink Hero card
+    ["0x04F417C5", "0xBA4C2C21"],  # silver Hero card
+    ["0x2D3CA337", "0xBA4C2C21"],  # red Hero card
+    ["0x7BB218B5", "0xC50A2351"],  # silver Hero card
+    ["0x527AAC47", "0xC50A2351"],  # red Hero card
+    ["0xFA3ADF9E", "0x4482E47A"],  # red Hero card
+    ["0xD3F26B6C", "0x4482E47A"],  # silver Hero card
+    ["0x8033C66B", "0x3E8BFD8F"],  # red Hero card
+    ["0xA9FB7299", "0x3E8BFD8F"],  # pink Hero card
+    ["0xC40C8017", "0x7AB4BBF3"],  # red Hero card
+    ["0xEDC434E5", "0x7AB4BBF3"],  # silver Hero card
+    ["0xD1B08725", "0x6F08BCC1"],  # pink Hero card
+    ["0xF87833D7", "0x6F08BCC1"],  # red Hero card
+    ["0xD234534B", "0x6C8C68AF"],  # pink Hero card
+    ["0xFBFCE7B9", "0x6C8C68AF"],  # silver Hero card
+    ["0x01A0E982", "0xBF18D266"],  # silver Hero card
+    ["0x28685D70", "0xBF18D266"],  # pink Hero card
+    ["0x1FB2701F", "0xA10A4BFB"],  # pink Hero card
+    ["0x367AC4ED", "0xA10A4BFB"],  # silver Hero card
+    ["0x1C36A471", "0xA28E9F95"],  # red Hero card
+    ["0x35FE1083", "0xA28E9F95"],  # pink Hero card
+    ["0x176AE34C", "0xA9D2D8A8"],  # red Hero card
+    ["0x3EA257BE", "0xA9D2D8A8"],  # silver Hero card
+    ["0xA70E177A", "0x19B62C9E"],  # red Hero card
+    ["0x8EC6A388", "0x19B62C9E"],  # pink Hero card
+    ["0x098AA343", "0xB73298A7"],  # pink Hero card
+    ["0x204217B1", "0xB73298A7"],  # red Hero card
+    ["0x3887A738", "0x863F9CDC"],  # pink Hero card
+    ["0x114F13CA", "0x863F9CDC"],  # red Hero card
+    ["0x540A8E2B", "0xEAB2B5CF"],  # pink Hero card
+    ["0x7DC23AD9", "0xEAB2B5CF"],  # silver Hero card
+    ["0x0D176028", "0xB3AF5BCC"],  # silver Hero card
+    ["0x24DFD4DA", "0xB3AF5BCC"],  # pink Hero card
+    ["0x95B07BDE", "0x2B08403A"],  # silver Hero card
+    ["0xBC78CF2C", "0x2B08403A"],  # red Hero card
+    ["0xBC5CE6F9", "0x02E4DD1D"],  # silver Hero card
+    ["0x9594520B", "0x02E4DD1D"],  # pink Hero card
+    ["0x209B996D", "0x9E23A289"],  # pink Hero card
+    ["0x09532D9F", "0x9E23A289"],  # red Hero card
+    ["0x3ABE5A3B", "0x840661DF"],  # red Hero card
+    ["0x1376EEC9", "0x840661DF"],  # pink Hero card
+    ["0x65A08128", "0xDB18BACC"],  # silver Hero card
+    ["0x4C6835DA", "0xDB18BACC"],  # red Hero card
+    ["0x140C5169", "0xAAB46A8D"],  # silver Hero card
+    ["0x3DC4E59B", "0xAAB46A8D"],  # red Hero card
+    ["0xBCDB9644", "0x0263ADA0"],  # silver Hero card
+    ["0x951322B6", "0x0263ADA0"],  # pink Hero card
+    ["0xA5C0A705", "0x1B789CE1"],  # silver Hero card
+    ["0x8C0813F7", "0x1B789CE1"],  # red Hero card
+    ["0x75FFCCFC", "0xCB47F718"],  # pink Hero card
+    ["0x5C37780E", "0xCB47F718"],  # red Hero card
+    ["0x7CD71DC7", "0xC26F2623"],  # red Hero card
+    ["0x551FA935", "0xC26F2623"],  # silver Hero card
+    ["0xEEE3B9E3", "0x505B8207"],  # silver Hero card
+    ["0xC72B0D11", "0x505B8207"],  # pink Hero card
+    ["0x8EEDF4C6", "0x3055CF22"],  # silver Hero card
+    ["0xA7254034", "0x3055CF22"],  # pink Hero card
+    ["0xD963436D", "0x67DB7889"],  # pink Hero card
+    ["0xF0ABF79F", "0x67DB7889"],  # red Hero card
+    ["0x7EFD0E30", "0xC04535D4"],  # red Hero card
+    ["0x5735BAC2", "0xC04535D4"],  # pink Hero card
+    ["0xCCC5B975", "0x727D8291"],  # red Hero card
+    ["0xE50D0D87", "0x727D8291"],  # pink Hero card
+    ["0xF75F83DA", "0x49E7B83E"],  # pink Hero card
+    ["0xDE973728", "0x49E7B83E"],  # silver Hero card
+    ["0xDCD5DB61", "0x626DE085"],  # pink Hero card
+    ["0xF51D6F93", "0x626DE085"],  # silver Hero card
+    ["0xCDE4A0E1", "0x735C9B05"],  # pink Hero card
+    ["0xE42C1413", "0x735C9B05"],  # red Hero card
+    ["0xB8B91E65", "0x06012581"],  # silver Hero card
+    ["0x9171AA97", "0x06012581"],  # red Hero card
+    ["0x5ED29F3F", "0xE06AA4DB"],  # pink Hero card
+    ["0x771A2BCD", "0xE06AA4DB"],  # red Hero card
+    ["0x37D0DE29", "0x8968E5CD"],  # red Hero card
+    ["0x1E186ADB", "0x8968E5CD"],  # silver Hero card
+    ["0x8D6920A8", "0x33D11B4C"],  # pink Hero card
+    ["0xA4A1945A", "0x33D11B4C"],  # red Hero card
+    ["0xE273CBB4", "0x5CCBF050"],  # pink Hero card
+    ["0xCBBB7F46", "0x5CCBF050"],  # red Hero card
+    ["0xB02972DD", "0x0E914939"],  # red Hero card
+    ["0x99E1C62F", "0x0E914939"],  # pink Hero card
+    ["0x0502906E", "0xBBBAAB8A"],  # silver Hero card
+    ["0x2CCA249C", "0xBBBAAB8A"],  # pink Hero card
+    ["0x06864400", "0xB83E7FE4"],  # red Hero card
+    ["0x2F4EF0F2", "0xB83E7FE4"],  # silver Hero card
+    ["0xD30FB7F5", "0x6DB78C11"],  # pink Hero card
+    ["0xFAC70307", "0x6DB78C11"],  # red Hero card
+    ["0x030F668B", "0xBDB75D6F"],  # pink Hero card
+    ["0x2AC7D279", "0xBDB75D6F"],  # silver Hero card
+    ["0x8C0C41E7", "0x32B47A03"],  # pink Hero card
+    ["0xA5C4F515", "0x32B47A03"],  # red Hero card
+    ["0x951770A6", "0x2BAF4B42"],  # silver Hero card
+    ["0xBCDFC454", "0x2BAF4B42"],  # red Hero card
+    ["0x62A929F4", "0xDC111210"],  # red Hero card
+    ["0x4B619D06", "0xDC111210"],  # silver Hero card
+    ["0x0CEAB098", "0xB2528B7C"],  # silver Hero card
+    ["0x2522046A", "0xB2528B7C"],  # pink Hero card
+    ["0x43AB265F", "0xFD131DBB"],  # pink Hero card
+    ["0x6A6392AD", "0xFD131DBB"],  # red Hero card
+    ["0xC95E9877", "0x77E6A393"],  # pink Hero card
+    ["0xE0962C85", "0x77E6A393"],  # red Hero card
+    ["0xD4B76E4B", "0x6A0F55AF"],  # red Hero card
+    ["0xFD7FDAB9", "0x6A0F55AF"],  # silver Hero card
+    ["0x9A3492BB", "0x248CA95F"],  # red Hero card
+    ["0xB3FC2649", "0x248CA95F"],  # pink Hero card
+    ["0xD05DE84C", "0x6EE5D3A8"],  # red Hero card
+    ["0xF9955CBE", "0x6EE5D3A8"],  # silver Hero card
+    ["0x97FD929C", "0x2945A978"],  # red Hero card
+    ["0x105DB7FF", "0x2945A978"],  # pink Hero card
+    ["0xAA9DBB2C", "0x142580C8"],  # red Hero card
+    ["0x2D3D9E4F", "0x142580C8"],  # pink Hero card
+    ["0x0D4C419A", "0xB3F47A7E"],  # red Hero card
+    ["0x2484F568", "0xB3F47A7E"],  # silver Hero card
+    ["0xCB00F04E", "0x75B8CBAA"],  # red Hero card
+    ["0x4CA0D52D", "0x75B8CBAA"],  # pink Hero card
+    ["0xE86F81E8", "0x7F1F0EFE"],  # silver Hero card
+    ["0x46071079", "0x7F1F0EFE"],  # pink Hero card
+    ["0xC1A7351A", "0x7F1F0EFE"],  # red Hero card
+    ["0x30664B2F", "0x8EDE70CB"],  # pink Hero card
+    ["0xB7C66E4C", "0x8EDE70CB"],  # red Hero card
+    ["0x1B4B18EC", "0xA5F32308"],  # silver Hero card
+    ["0x3283AC1E", "0xA5F32308"],  # red Hero card
+    ["0x025029AD", "0xBCE81249"],  # red Hero card
+    ["0x85F00CCE", "0xBCE81249"],  # pink Hero card
+    ["0x00B5CE9C", "0x97C5418A"],  # pink Hero card
+    ["0xAEDD5F0D", "0x97C5418A"],  # silver Hero card
+    ["0x64D90B98", "0xF3A9848E"],  # silver Hero card
+    ["0xCAB19A09", "0xF3A9848E"],  # pink Hero card
+    ["0x2C2F3A7A", "0xBB5FB56C"],  # pink Hero card
+    ["0x8247ABEB", "0xBB5FB56C"],  # silver Hero card
+    ["0x75247A4F", "0xE254F559"],  # silver Hero card
+    ["0xDB4CEBDE", "0xE254F559"],  # pink Hero card
+    ["0x06644770", "0x3F7C59F7"],  # pink Hero card
+    ["0xA80CD6E1", "0x3F7C59F7"],  # silver Hero card
+    ["0x24F07F94", "0xB380F082"],  # silver Hero card
+    ["0x0D38CB66", "0xB380F082"],  # red Hero card
+    ["0x61C16889", "0xDF79536D"],  # red Hero card
+    ["0x4809DC7B", "0xDF79536D"],  # silver Hero card
+    ["0x91C5F607", "0xA8DDE880"],  # pink Hero card
+    ["0x1665D364", "0xA8DDE880"],  # red Hero card
+    ["0x712E0C7C", "0xE65E836A"],  # silver Hero card
+    ["0x58E6B88E", "0xE65E836A"],  # red Hero card
+    ["0x3DEB4ED5", "0xAA9BC1C3"],  # silver Hero card
+    ["0x9383DF44", "0xAA9BC1C3"],  # pink Hero card
+    ["0x13BE3226", "0x2AA62CA1"],  # pink Hero card
+    ["0xBDD6A3B7", "0x2AA62CA1"],  # silver Hero card
+    ["0xA41870E9", "0x288C9454"],  # Fabled card
+    ["0x36D8C89C", "0xBA4C2C21"],  # Fabled card
+    ["0x499EC7EC", "0xC50A2351"],  # Fabled card
+    ["0xC81600C7", "0x4482E47A"],  # Fabled card
+    ["0xB21F1932", "0x3E8BFD8F"],  # Fabled card
+    ["0xF6205F4E", "0x7AB4BBF3"],  # Fabled card
+    ["0xE39C587C", "0x6F08BCC1"],  # Fabled card
+    ["0xE0188C12", "0x6C8C68AF"],  # Fabled card
+    ["0x338C36DB", "0xBF18D266"],  # Fabled card
+    ["0x2D9EAF46", "0xA10A4BFB"],  # Fabled card
+    ["0x2E1A7B28", "0xA28E9F95"],  # Fabled card
+    ["0x25463C15", "0xA9D2D8A8"],  # Fabled card
+    ["0x9522C823", "0x19B62C9E"],  # Fabled card
+    ["0x3BA67C1A", "0xB73298A7"],  # Fabled card
+    ["0x0AAB7861", "0x863F9CDC"],  # Fabled card
+    ["0x66265172", "0xEAB2B5CF"],  # Fabled card
+    ["0x3F3BBF71", "0xB3AF5BCC"],  # Fabled card
+    ["0xA79CA487", "0x2B08403A"],  # Fabled card
+    ["0x8E7039A0", "0x02E4DD1D"],  # Fabled card
+    ["0x12B74634", "0x9E23A289"],  # Fabled card
+    ["0x08928562", "0x840661DF"],  # Fabled card
+    ["0x578C5E71", "0xDB18BACC"],  # Fabled card
+    ["0x26208E30", "0xAAB46A8D"],  # Fabled card
+    ["0x8EF7491D", "0x0263ADA0"],  # Fabled card
+    ["0x97EC785C", "0x1B789CE1"],  # Fabled card
+    ["0x47D313A5", "0xCB47F718"],  # Fabled card
+    ["0x4EFBC29E", "0xC26F2623"],  # Fabled card
+    ["0xDCCF66BA", "0x505B8207"],  # Fabled card
+    ["0xBCC12B9F", "0x3055CF22"],  # Fabled card
+    ["0xEB4F9C34", "0x67DB7889"],  # Fabled card
+    ["0x4CD1D169", "0xC04535D4"],  # Fabled card
+    ["0xFEE9662C", "0x727D8291"],  # Fabled card
+    ["0xC5735C83", "0x49E7B83E"],  # Fabled card
+    ["0xEEF90438", "0x626DE085"],  # Fabled card
+    ["0xFFC87FB8", "0x735C9B05"],  # Fabled card
+    ["0x8A95C13C", "0x06012581"],  # Fabled card
+    ["0x6CFE4066", "0xE06AA4DB"],  # Fabled card
+    ["0x05FC0170", "0x8968E5CD"],  # Fabled card
+    ["0xBF45FFF1", "0x33D11B4C"],  # Fabled card
+    ["0xD05F14ED", "0x5CCBF050"],  # Fabled card
+    ["0x8205AD84", "0x0E914939"],  # Fabled card
+    ["0x372E4F37", "0xBBBAAB8A"],  # Fabled card
+    ["0x34AA9B59", "0xB83E7FE4"],  # Fabled card
+    ["0xE12368AC", "0x6DB78C11"],  # Fabled card
+    ["0x3123B9D2", "0xBDB75D6F"],  # Fabled card
+    ["0xBE209EBE", "0x32B47A03"],  # Fabled card
+    ["0xA73BAFFF", "0x2BAF4B42"],  # Fabled card
+    ["0x5085F6AD", "0xDC111210"],  # Fabled card
+    ["0x3EC66FC1", "0xB2528B7C"],  # Fabled card
+    ["0x7187F906", "0xFD131DBB"],  # Fabled card
+    ["0xE69BB112", "0x6A0F55AF"],  # Fabled card
+    ["0xA8184DE2", "0x248CA95F"],  # Fabled card
+    ["0xFB72472E", "0x77E6A393"],  # Fabled card
+    ["0xE2713715", "0x6EE5D3A8"],  # Fabled card
+    ["0xA5D14DC5", "0x2945A978"],  # Fabled card
+    ["0x98B16475", "0x142580C8"],  # Fabled card
+    ["0x3F609EC3", "0xB3F47A7E"],  # Fabled card
+    ["0xF92C2F17", "0x75B8CBAA"],  # Fabled card
+    ["0xF38BEA43", "0x7F1F0EFE"],  # Fabled card
+    ["0x024A9476", "0x8EDE70CB"],  # Fabled card
+    ["0x2967C7B5", "0xA5F32308"],  # Fabled card
+    ["0x307CF6F4", "0xBCE81249"],  # Fabled card
+    ["0x1B51A537", "0x97C5418A"],  # Fabled card
+    ["0x7F3D6033", "0xF3A9848E"],  # Fabled card
+    ["0x37CB51D1", "0xBB5FB56C"],  # Fabled card
+    ["0x6EC011E4", "0xE254F559"],  # Fabled card
+    ["0xB3E8BD4A", "0x3F7C59F7"],  # Fabled card
+    ["0x3F14143F", "0xB380F082"],  # Fabled card
+    ["0x53EDB7D0", "0xDF79536D"],  # Fabled card
+    ["0x24490C3D", "0xA8DDE880"],  # Fabled card
+    ["0x6ACA67D7", "0xE65E836A"],  # Fabled card
+    ["0x260F257E", "0xAA9BC1C3"],  # Fabled card
+]

@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11090050"  # Hobie Chartwood
+moves = [
+  { move = 0xBFCC20E7, level = 13 },                        # Wood Chopper
+  { move = 0x5E7E4775, level = 20 },                        # Table-Turner
+  { move = 0x8DFA4265, level = 30 },                        # Toughness Block
+  { move = 0xDBA0E5E3, level = 38 },                        # Gigant Wall
+]
+
+[[edit.cards]]
+id = 0x958368C9  # GK/DF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 213, control = 204, technique = 198, pressure = 177, physical = 292, intelligence = 182, agility = 232, freedom = 221 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11090050_team_rope"
+blocks = ["ievr_b_holds_ball", "ievr_b_stat_team_technique_2", "ievr_b_card_c11090050"]
+icon = "VictoryRoadDeluxe.passive_technique_team_ball"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11090050"
+passive = "c11090050_team_rope"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11090050"
+tags = ["wall", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11090050"
+passive = "signature_c11090050"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11090050"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Team Rope[C]\\nWith the ball: technique [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Cuerda del equipo[C]\\nCon el balón: técnica [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Corde de l'équipe[C]\\nAvec le ballon :\\ntechnique [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Seil des Teams[C]\\nMit Ball: Technik [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Corda della squadra[C]\\nCon la palla: tecnica [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Corda da equipa[C]\\nCom a bola: técnica [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]チームのロープ[C]\\nボール保持中：チーム全員のテクニック[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]团队之绳[C]\\n持球时：全队技术[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]團隊之繩[C]\\n持球時：全隊技術[CPASSIVE01]+2%[C]"

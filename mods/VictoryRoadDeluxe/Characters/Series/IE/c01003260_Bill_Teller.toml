@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01003260"  # Bill Teller
+moves = [
+  { move = 0x4F58F805, level = 9 },                         # Coil Turn
+  { move = 0xB5B7108F, level = 20 },                        # Shadow Stitch
+  { move = 0x035C1112, level = 21 },                        # Gungnir
+  { move = 0x5781A373, level = 58 },                        # Hurricane Arrows
+]
+
+[[edit.cards]]
+id = 0x6E252265  # DF/FW · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 127, control = 224, technique = 240, pressure = 224, physical = 217, intelligence = 306, agility = 190, freedom = 293 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Bill Teller: Headstrong Breath
+[[edit.embed.add]]
+id = "c01003260_headstrong_breath"
+blocks = ["ie1_score_trailing", "ie1_stat_team_technique_2", "ie1_card_c01003260"]
+icon = "VictoryRoadDeluxe.passive_technique_team_trailing"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01003260"
+passive = "c01003260_headstrong_breath"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01003260"
+tags = ["brain", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01003260"
+passive = "signature_c01003260"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01003260"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Headstrong Breath[C]\\nWhen losing: technique [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Aliento tozudo[C]\\nSi va perdiendo: técnica [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Souffle entêté[C]\\nSi son équipe est menée :\\ntechnique [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Eigensinniger Atem[C]\\nBei Rückstand: Technik [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Fiato cocciuto[C]\\nSe è in svantaggio:\\ntecnica [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Fôlego cabeça-dura[C]\\nSe estiver a perder:\\ntécnica [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]強情な息[C]\\nビハインド中：チーム全員のテクニック[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]倔强气息[C]\\n落后时：全队技术[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]倔強氣息[C]\\n落後時：全隊技術[CPASSIVE01]+2%[C]"

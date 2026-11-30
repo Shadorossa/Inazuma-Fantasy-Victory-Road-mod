@@ -1,10 +1,11 @@
 # VRFW: pages, category tabs and the season carousel of the Battle Bay (BB Stadium) team grid.
-# Run time: winmm.dll bb_pages_rt (CMND_VRFW_BB_PAGE*); layers / keys: research/mods/VRFW/content/menus/bb_pages.toml;
+# Run time: winmm.dll bb_pages_rt (CMND_VRFW_BB_PAGE*); layers / keys: mods/VRFW/content/menus/bb_pages.toml;
 # texts: text\rows\bb_pages.toml; tab art: images\menu\107_vs\vrfw_bb_pages.toml (made from the player's game files).
 # Turn in place, crest preload and 1P handling are unchanged from retail.
 #   enjoy_team_select_menu_offline   vrfw_bbp_grid.lua: L1 / R1 pages, L2 / R2 categories, the bank's filter key
 #   enjoy_team_select_menu_campaign  (CMD_FUNC2, Tab) seasons; the line above the grid; empty slots of a short page
 #                                    hidden; campaign + vrfw_bbp_campaign.lua (redraw after the difficulty window)
+#                                    vrfw_bbp_random.lua (both): the team panel of an undrawn random tile («?» cards)
 #   enjoy_team_select_menu (online)  vrfw_bbp_online.lua: the game's own list, no pages (quick match, private rooms)
 # With one category of one page and no season carousel nothing is shown (the retail grid). Globals only (VRFW.battle_bay_pages*);
 # nothing runs at chunk load.
@@ -13,7 +14,8 @@ mod = "VRFW"
 order = 340
 requires = []
 conflicts = []
-wraps = ["OnInit", "OnSetupLayer", "OnOpenLayer", "OnFunction", "OnBack", "SetupEmblemIcon", "OnCloseEndLayer", "Step", "UpdateEmblemIconMesh"]
+wraps = ["OnInit", "OnSetupLayer", "OnOpenLayer", "OnFunction", "OnBack", "SetupEmblemIcon", "OnCloseEndLayer", "Step", "UpdateEmblemIconMesh",
+         "UpdateFormation", "UpdateTacticsLayer", "UpdateTeamNameText", "UpdateBackgroundIcon"]
 description = "Bahía Batalla: pages, category tabs and season carousel on the free-match and campaign team grids"
 
 [[files]]
@@ -23,6 +25,11 @@ stem = "enjoy_team_select_menu_offline"
   type = "append_block"
   source = "vrfw_bbp_grid.lua"
   marker = "vrfw_bb_pages"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "vrfw_bbp_random.lua"
+  marker = "vrfw_bb_pages random"
 
 
 [[files]]
@@ -38,6 +45,11 @@ stem = "enjoy_team_select_menu_campaign"
   source = "vrfw_bbp_campaign.lua"
   marker = "vrfw_bb_pages campaign"
   crc = "none"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "vrfw_bbp_random.lua"
+  marker = "vrfw_bb_pages random"
 
 
 # the online grid (quick match / private rooms): the game's own list only (vrfw_bbp_online.lua)

@@ -1,0 +1,32 @@
+type = "VRFW.Effect"
+# Cannonball: in-flight shot aura (a 3D fire beam with the ball hidden inside its head) and the cannon that stands where the shot starts; its objects are frozen built files beside this file.
+schema = 1
+
+[[add]]
+id = "cannonball"
+base = "ega0075c"
+object = "ev6308cb00/ev6308cb00.objbin"
+
+[[add]]
+id = "cannonball_stand"
+base = "ega0021"
+object = "ev6308cs00/ev6308cs00.objbin"
+clips = { in = "in", loop = "loop", out = "out" }
+
+[[VRFW.EffectShotAura]]
+id = "cannonball"
+when = { techniques = ["whs03080"] }
+aura = "cannonball"
+like = "ega0075c"
+anchor = "kick"
+drift = 0.75
+hide_ball = true
+ground_effect = { effect = "cannonball_stand" }
+
+[[VRFW.Game.File]]
+folder = "ev6308cb00"
+game_path = "effect/event/ev60/ev6308cb00"
+
+[[VRFW.Game.File]]
+folder = "ev6308cs00"
+game_path = "effect/event/ev60/ev6308cs00"

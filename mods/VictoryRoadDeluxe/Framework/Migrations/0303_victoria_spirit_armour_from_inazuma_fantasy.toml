@@ -1,0 +1,16 @@
+type = "VRFW.Framework.Migration"
+# The armour of the warrior spirit Victoria, Shadow of Triumph (kvct01) moved from InazumaFantasy to VictoryRoadDeluxe (the Spirit folders (`<kind>/Spirit/`)): its character keeps its numbers.
+schema = 1
+number = 303
+id = "VictoryRoadDeluxe.victoria_spirit_armour_from_inazuma_fantasy"
+description = "The armour character of Victoria, Shadow of Triumph moves from InazumaFantasy to VictoryRoadDeluxe: its ids keep their numbers"
+phase = "data"
+
+# Every key part InazumaFantasy.victoria_armour (its card, model and look rows) in the id registries and every save's id
+# map; keep_source: the old number is the one the saves hold. The armour of the keshin Victoria (kvct02) stays in InazumaFantasy.
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_id_keep_number"
+space = "all"
+from = "InazumaFantasy.victoria_armour"
+to = "VictoryRoadDeluxe.victoria_armour"
+if_target = "keep_source"

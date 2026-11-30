@@ -1,0 +1,30 @@
+type = "VRFW.Framework.DeclSchema"
+# Schema of the editor hair declarations (type VRFW.Character.EditorHair, docs/framework/editor-hair.md): a game
+# character's hair as a part of the character editor. The editor_hair type builds them; this schema describes the
+# same keys for the checker and the editors.
+schema = 1
+
+[[add]]
+id = "VRFW.Character.EditorHair"
+version = 1
+label = "Editor hairs"
+label_es = "Peinados del editor"
+doc = "A game character's hair as a hair part of the character editor, with its menu icon."
+doc_es = "El pelo de un personaje del juego como peinado del editor de personajes, con su icono del menú."
+
+[add.entry.EditorHair]
+entry_table = "editor_hair"
+doc = "one hair part: the head model it comes from, the editor list it joins and its icon"
+source = { type = "string", required = true, doc = "the head model's stem (c01000100): the game's chr/_face/<series>/<stem>/<stem>.g4md" }
+layer = { type = "string", required = true, doc = "the editor list: \"style\" (hair styles) or \"front\" (front hair); the framework's [defaults.editor_hair.layers]" }
+icon = { type = "string", required = true, doc = "the menu icon, a 256 x 256 PNG beside this file" }
+drop = { type = "array", doc = "optional: piece numbers of the hair mesh to drop (pieces: largest first; vrfw report lists them)" }
+keep = { type = "array", doc = "optional: piece numbers to keep whatever the strip tests say" }
+face = { type = "bool", doc = "optional: drop the pieces lying on the face mesh (default: the framework's strip.face)" }
+neck = { type = "bool", doc = "optional: drop the pieces weighted off the hair skeleton (default: the framework's strip.neck)" }
+
+[add.entry.EditorHair.id]
+type = "name"
+required = true
+doc = "key <mod>.<name> (a-z 0-9 _); the part's code value is pinned to it"
+v1_key = "name"

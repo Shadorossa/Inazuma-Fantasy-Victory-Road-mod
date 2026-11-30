@@ -1,0 +1,44 @@
+type = "VRFW.Passive.Config"
+# The «Reciclaje» archetype passives (Hissatsu/recycling_*.toml) in the archetype lists of the passive configuration
+# (docs/framework/passive-config.md; docs/plans/vrd-archetype-recycling.md): ordinary declared passives, listed in the
+# category of the declared archetype 7 (Characters/Passives/Archetype/Recycling/recycling.toml). The archetype and the
+# effects live in the Recycling folders (`<kind>/Recycling/`), switched by the PEG row «keshin_points»: while it is off the passives are hidden
+# (in no list; a slot holding one reads empty), never removed.
+#
+# Each passive's list icon (the passive plate and the team dock rows, the editor lists): the game's own icon_teambuff
+# glyph of its meaning, no copied picture: the prize bag with a star (18) for the roulette double prize, AT over DF (30)
+# for the duel power, the tension recovery arrow (38) for the returned tension; the keshin clash shows the keshin
+# silhouette, a [[VRFW.Icon]] of Characters/Passives/Archetype/Recycling/Images/RecyclingPassiveIcons (the game has no white keshin glyph).
+schema = 1
+
+[[VRFW.Passive.ConfigPassive]]
+passive = "victoryroaddeluxe_recycling_power"
+requires_option = "keshin_points"
+
+[[VRFW.Passive.ConfigPassive]]
+passive = "victoryroaddeluxe_recycling_tension"
+requires_option = "keshin_points"
+
+[[VRFW.Passive.ConfigPassive]]
+passive = "victoryroaddeluxe_recycling_keshin_clash"
+requires_option = "keshin_points"
+
+[[VRFW.Passive.ConfigPassive]]
+passive = "victoryroaddeluxe_recycling_double_prize"
+requires_option = "keshin_points"
+
+[[VRFW.Passive.ConfigEffectIcon]]
+effect = "victoryroaddeluxe_recycling_double_prize_effect"
+sprite = "icon_teambuff18"
+
+[[VRFW.Passive.ConfigEffectIcon]]
+effect = "victoryroaddeluxe_recycling_keshin_clash_effect"
+icon = "VictoryRoadDeluxe.recycling_keshin_clash"
+
+[[VRFW.Passive.ConfigEffectIcon]]
+effect = "victoryroaddeluxe_recycling_power_effect"
+sprite = "icon_teambuff30"
+
+[[VRFW.Passive.ConfigEffectIcon]]
+effect = "victoryroaddeluxe_recycling_tension_effect"
+sprite = "icon_teambuff38"

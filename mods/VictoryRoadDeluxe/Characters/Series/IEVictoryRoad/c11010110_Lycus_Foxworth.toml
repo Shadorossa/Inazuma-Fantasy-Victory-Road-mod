@@ -1,0 +1,76 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11010110"  # Lycus Foxworth
+moves = [
+  { move = 0x4F67ECC7, level = 13 },                        # Phantasm Dribble
+  { move = 0x09454CA5, level = 20 },                        # Legendary Silver Wolf
+  { move = 0xA2BF7076, level = 30 },                        # Side Swipe
+  { move = 0xAB6422AC, level = 38 },                        # Phantom Shot
+]
+
+[[edit.cards]]
+id = 0xC05D8C3B  # DF/FW · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 221, control = 193, technique = 207, pressure = 230, physical = 263, intelligence = 275, agility = 197, freedom = 234 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Lycus Foxworth: Silver Howl
+[[edit.embed.add]]
+id = "c11010110_silver_howl"
+blocks = ["ievr_a_when_possession_change_by_self", "ievr_a_stack_max2_30s", "ievr_a_movespeed_team_3_nagumohara", "ievr_a_card_c11010110"]
+icon = "VictoryRoadDeluxe.passive_speed_team_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11010110"
+passive = "c11010110_silver_howl"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11010110"
+tags = ["beast", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.MoveSpeed]]
+id = "ievr_a_movespeed_team_3_nagumohara"
+percent = 3
+target = "team"
+trait = "ievr_a_trait_nagumohara"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11010110"
+passive = "signature_c11010110"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11010110"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Silver Howl[C]\\nOn stealing the ball:\\nmove speed [CPASSIVE01]+3%[C] for every teammate from [CPASSIVE01]Nagumohara[C] for 30 s (stacks up to 2 times)"
+description.es = "[CPASSIVE01]Aullido plateado[C]\\nAl robar el balón:\\nvelocidad de movimiento [CPASSIVE01]+3 %[C] para cada aliado de [CPASSIVE01]Nagumohara[C] durante 30 s (acumulable hasta 2 veces)"
+description.fr = "[CPASSIVE01]Hurlement d'argent[C]\\nEn récupérant le ballon :\\nvitesse de déplacement [CPASSIVE01]+3 %[C] pour chaque allié de [CPASSIVE01]Nagumohara[C] pendant 30 s (cumulable jusqu'à 2 fois)"
+description.de = "[CPASSIVE01]Silbernes Heulen[C]\\nBei Balleroberung:\\nLaufgeschwindigkeit [CPASSIVE01]+3 %[C] für jeden Mitspieler von [CPASSIVE01]Nagumohara[C] für 30 s (bis zu 2× stapelbar)"
+description.it = "[CPASSIVE01]Ululato d'argento[C]\\nQuando recupera palla:\\nvelocità di movimento [CPASSIVE01]+3%[C] per ogni alleato di [CPASSIVE01]Nagumohara[C] per 30 s (cumulabile fino a 2 volte)"
+description.pt = "[CPASSIVE01]Uivo Prateado[C]\\nAo recuperar a bola:\\nvelocidade de movimento [CPASSIVE01]+3%[C] para cada aliado de [CPASSIVE01]Nagumohara[C] durante 30 s (acumulável até 2 vezes)"
+description.ja = "[CPASSIVE01]銀の遠吠え[C]\\nボール奪取時：[CPASSIVE01]南雲原中[C]の味方全員の移動速度[CPASSIVE01]+3％[C]\\n（30秒間、最大2回累積）"
+description.zh_hans = "[CPASSIVE01]银色嚎叫[C]\\n抢断成功时：所有[CPASSIVE01]南云原中学[C]的队友的移动速度[CPASSIVE01]+3%[C]\\n（持续30秒，最多叠加2次）"
+description.zh_hant = "[CPASSIVE01]銀色嚎叫[C]\\n搶斷成功時：所有[CPASSIVE01]南雲原中學[C]的隊友的移動速度[CPASSIVE01]+3%[C]\\n（持續30秒，最多疊加2次）"

@@ -1,0 +1,21 @@
+type = "VRFW.Menu"
+# The prompts of a pass scramble's window on the match HUD (graft vrfw_pass_scramble_hud, docs/framework/pass-scramble.md
+# section 5): one text row per option (a copy of the cmn03_01 back button's text box, its plates hidden). `count` = the
+# most options a declaration may show; the graft reads it from the layer. Places and colours: options.toml
+# [config.pass_scramble_hud].
+schema = 2
+
+[[VRFW.MenuObject]]
+name = "vrfw_pass_scramble_text"
+from = "cmn03_01_cmd_back"
+remove_block = ["MenuCollisionSetting", "MenuAnchorComponent"]
+set = [
+    { parameter = "m_drawPriority", match = { 1 = 301 }, values = { 1 = 310 } },
+]
+
+[[VRFW.MenuPatch]]
+menu = "soccer_constant_menu"
+add_layer = { name = "vrfw_pass_scramble_text", object = "vrfw_pass_scramble_text", count = 4, after = "soccer00_02_kp2_kp_empty_enemy", groups = [
+    { group = "soccer_constant_menu", flags = [0, 0, 0, 0, 1, 0] },
+    { group = "soccer_battle_constant_menu", flags = [0, 0, 0, 0, 1, 0] },
+] }

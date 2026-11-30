@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c05024010"  # Terracotta Warrior 1
+moves = [
+  { move = 0x50E88A33, level = 4 },                         # Fist Beam
+  { move = 0xBD8A9EBE, level = 38 },                        # Infinite Wall
+  { move = 0xDBA0E5E3, level = 42 },                        # Gigant Wall
+  { move = 0xDF2D9951, level = 46 },                        # Close Counter
+]
+
+[[edit.cards]]
+id = 0x31B82F06  # GK/DF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 96, control = 243, technique = 196, pressure = 221, physical = 270, intelligence = 244, agility = 221, freedom = 417 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c05024010_eternal_sentinel"
+blocks = ["cs_count_terracotta_army_team_max3", "cs_techniquepower_self_catch_5", "cs_card_c05024010"]
+icon = "VictoryRoadDeluxe.passive_catch_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05024010"
+passive = "c05024010_eternal_sentinel"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05024010"
+tags = ["wall", "veteran"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05024010"
+passive = "signature_c05024010"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05024010"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Eternal Sentinel[C]\\nPer teammate from [CPASSIVE01]The Terracotta Army[C] on the pitch:\\n[CPASSIVE01]catch[C] power [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Centinela eterno[C]\\nPor cada aliado de [CPASSIVE01]Ejército de terracota[C] en el campo:\\npoder de [CPASSIVE01]parada[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Sentinelle éternelle[C]\\nPar allié de [CPASSIVE01]Soldats de terre cuite[C] sur le terrain :\\npuissance de [CPASSIVE01]arrêt[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Ewiger Wächter[C]\\nPro Mitspieler von [CPASSIVE01]Terrakotta-Krieger[C] auf dem Platz:\\n[CPASSIVE01]Fang[C]-Stärke [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Sentinella eterna[C]\\nPer ogni alleato di [CPASSIVE01]Esercito di Terracotta[C] in campo:\\npotenza di [CPASSIVE01]parata[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Sentinela eterna[C]\\nPor cada aliado de [CPASSIVE01]Exército de Terracota[C] em campo:\\npoder de [CPASSIVE01]defesa[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]永遠の歩哨[C]\\nピッチ上の[CPASSIVE01]からくり兵馬俑[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]永恒哨兵[C]\\n场上每有1名[CPASSIVE01]傀儡机关兵马俑[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]永恆哨兵[C]\\n場上每有1名[CPASSIVE01]傀儡機關兵馬俑[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"

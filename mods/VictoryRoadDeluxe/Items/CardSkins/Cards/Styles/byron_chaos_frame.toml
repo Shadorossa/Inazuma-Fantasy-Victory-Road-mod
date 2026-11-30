@@ -1,0 +1,15 @@
+type = "VRFW.Card.Style"
+schema = 1
+# The animated card frame of Byron Love's «Momento» card with Chaos Break (owner 2026-11-23): the card never moves; its
+# frame base sprite runs through 12 pictures of one holographic loop (the foil band crossing the card, the sparkles
+# twinkling; the Chaos Break scene one still picture), the bust and the gradation drawn over it as on every card.
+# Sprites: Images/byron_chaos_frames (served from team00_01 by Sprites/moment_card_frames.toml).
+
+[[add]]
+id = "byron_chaos_frame"
+cards = ["c01001900_moment_card"]   # Characters/Rarities/MomentCards/byron_love_chaos_break.toml
+  [add.frame_animation]
+  large = "victoryroaddeluxe_byron_chaos_l%02d"
+  small = "victoryroaddeluxe_byron_chaos_s%02d"
+  frames = 12
+  seconds = 3.6

@@ -1,0 +1,66 @@
+type = "VRFW.Menu"
+schema = 2
+
+[[VRFW.MenuPatch]]
+menu = "keeper_hp_gauge_menu"
+layer = "soccer01_06_p1_element_icon_self"
+count = 5
+
+[[VRFW.MenuPatch]]
+menu = "keeper_hp_gauge_menu"
+layer = "soccer01_06_p1_element_icon_enemy"
+count = 5
+
+[[VRFW.MenuPatch]]
+menu = "keeper_hp_gauge_menu"
+layer = "soccer08_10_p4_skill_compatibility_arrow_self"
+count = 5
+
+[[VRFW.MenuPatch]]
+menu = "keeper_hp_gauge_menu"
+layer = "soccer08_10_p4_skill_compatibility_arrow_enemy"
+count = 5
+
+[[VRFW.MenuPatch]]
+menu = "soccer_vs_skill_menu"
+layer = "soccer01_06_p1_element_icon_self"
+count = 5
+
+[[VRFW.MenuPatch]]
+menu = "soccer_vs_skill_menu"
+layer = "soccer01_06_p1_element_icon_enemy"
+count = 5
+
+[[VRFW.MenuPatch]]
+menu = "soccer_vs_skill_menu"
+layer = "soccer08_10_p4_skill_compatibility_arrow_self"
+count = 5
+
+[[VRFW.MenuPatch]]
+menu = "soccer_vs_skill_menu"
+layer = "soccer08_10_p4_skill_compatibility_arrow_enemy"
+count = 5
+
+# instance 1 attach rows (self 0x14D92FB6, enemy 0x0D49EEE4) repeated for instances 2-4
+[[VRFW.MenuObjectSet]]
+object = "soccer08_47_keeper_hp_gauge_ev"
+copy = [
+    { parameter = "NullLayerName", match = { 3 = 0x14D92FB6, 4 = 1 }, values = { 4 = 2 } },
+    { parameter = "NullLayerName", match = { 3 = 0x14D92FB6, 4 = 1 }, values = { 4 = 3 } },
+    { parameter = "NullLayerName", match = { 3 = 0x14D92FB6, 4 = 1 }, values = { 4 = 4 } },
+    { parameter = "NullLayerName", match = { 3 = 0x0D49EEE4, 4 = 1 }, values = { 4 = 2 } },
+    { parameter = "NullLayerName", match = { 3 = 0x0D49EEE4, 4 = 1 }, values = { 4 = 3 } },
+    { parameter = "NullLayerName", match = { 3 = 0x0D49EEE4, 4 = 1 }, values = { 4 = 4 } },
+]
+
+# instance 1 attach rows (self 0x14D92FB6, enemy 0x0D49EEE4) repeated for instances 2-4
+[[VRFW.MenuObjectSet]]
+object = "soccer01_06_vs_skill_telop"
+copy = [
+    { parameter = "NullLayerName", match = { 3 = 0x14D92FB6, 4 = 1 }, values = { 4 = 2 } },
+    { parameter = "NullLayerName", match = { 3 = 0x14D92FB6, 4 = 1 }, values = { 4 = 3 } },
+    { parameter = "NullLayerName", match = { 3 = 0x14D92FB6, 4 = 1 }, values = { 4 = 4 } },
+    { parameter = "NullLayerName", match = { 3 = 0x0D49EEE4, 4 = 1 }, values = { 4 = 2 } },
+    { parameter = "NullLayerName", match = { 3 = 0x0D49EEE4, 4 = 1 }, values = { 4 = 3 } },
+    { parameter = "NullLayerName", match = { 3 = 0x0D49EEE4, 4 = 1 }, values = { 4 = 4 } },
+]

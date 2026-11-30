@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04015250"  # Keith Wellington
+moves = [
+  { move = 0x05567847, level = 2 },                         # Runaway Train
+  { move = 0x9B916289, level = 18 },                        # Jurassic Jaws
+  { move = 0x179492C5, level = 34 },                        # Center Scythe Slice
+  { move = 0x3C843987, level = 38 },                        # Flurry Dash
+]
+
+[[edit.cards]]
+id = 0x0F3B286D  # DF/MF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 234, control = 181, technique = 209, pressure = 185, physical = 259, intelligence = 204, agility = 189, freedom = 242 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Keith Wellington: Steady Hand
+[[edit.embed.add]]
+id = "c04015250_steady_hand"
+blocks = ["go_score_trailing", "go_techniquepower_team_shoot_2", "go_card_c04015250"]
+icon = "VictoryRoadDeluxe.passive_shoot_team_trailing"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04015250"
+passive = "c04015250_steady_hand"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04015250"
+tags = ["speedster", "rookie"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04015250"
+passive = "signature_c04015250"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04015250"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Steady Hand[C]\\nWhen losing: [CPASSIVE01]shot[C] power [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Pulso firme[C]\\nSi va perdiendo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Main sûre[C]\\nSi son équipe est menée :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Ruhige Hand[C]\\nBei Rückstand:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Polso fermo[C]\\nSe è in svantaggio:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Mão firme[C]\\nSe estiver a perder:\\npoder de [CPASSIVE01]remate[C] [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]揺るがぬ手[C]\\nビハインド中：チーム全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]沉稳之手[C]\\n落后时：全队[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]沉穩之手[C]\\n落後時：全隊[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]"

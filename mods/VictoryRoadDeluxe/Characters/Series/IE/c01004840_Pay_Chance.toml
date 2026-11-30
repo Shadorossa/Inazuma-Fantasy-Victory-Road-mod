@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01004840"  # Pay Chance
+moves = [
+  { move = 0xBE0E4AD0, level = 10 },                        # Fireball Knuckle
+  { move = 0x8DFA4265, level = 14 },                        # Toughness Block
+  { move = 0x5E7E4775, level = 40 },                        # Table-Turner
+  { move = 0x5B3151F0, level = 46 },                        # Nitro Slap
+]
+
+[[edit.cards]]
+id = 0xCC53FD88  # GK/DF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 212, control = 205, technique = 185, pressure = 207, physical = 216, intelligence = 194, agility = 235, freedom = 335 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Pay Chance: Impassable Guard
+[[edit.embed.add]]
+id = "c01004840_impassable_guard"
+blocks = ["ie1_count_wall_team_max3", "ie1_techniquepower_self_catch_2", "ie1_card_c01004840"]
+icon = "VictoryRoadDeluxe.passive_catch_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01004840"
+passive = "c01004840_impassable_guard"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01004840"
+tags = ["wall", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01004840"
+passive = "signature_c01004840"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01004840"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Impassable Guard[C]\\nPer «Wall» teammate on the pitch: [CPASSIVE01]catch[C] power [CPASSIVE01]+2%[C]\\n(max 3)"
+description.es = "[CPASSIVE01]Guardia infranqueable[C]\\nPor cada compañero «Muro» en el campo:\\npoder de [CPASSIVE01]parada[C] [CPASSIVE01]+2 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Garde infranchissable[C]\\nPar coéquipier «Mur» sur le terrain :\\npuissance de [CPASSIVE01]arrêt[C] [CPASSIVE01]+2 %[C] (max 3)"
+description.de = "[CPASSIVE01]Unüberwindliche Wache[C]\\nPro «Mauer»-Mitspieler auf dem Platz:\\n[CPASSIVE01]Fang[C]-Stärke [CPASSIVE01]+2 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Guardia invalicabile[C]\\nPer ogni compagno «Muro» in campo:\\npotenza di [CPASSIVE01]parata[C] [CPASSIVE01]+2%[C] (max 3)"
+description.pt = "[CPASSIVE01]Guarda intransponível[C]\\nPor cada colega «Muralha» em campo:\\npoder de [CPASSIVE01]defesa[C] [CPASSIVE01]+2%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]越えられぬ守り[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
+description.zh_hans = "[CPASSIVE01]难越守卫[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]難越守衛[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"

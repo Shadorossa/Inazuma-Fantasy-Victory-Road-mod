@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01008920"  # Jacky Lantern
+moves = [
+  { move = 0x44E1A25A, level = 16 },                        # Pressure Punch
+  { move = 0x8DFA4265, level = 16 },                        # Toughness Block
+  { move = 0xA7157B91, level = 24 },                        # Power Shield
+  { move = 0x5B3151F0, level = 33 },                        # Nitro Slap
+]
+
+[[edit.cards]]
+id = 0xD11D8F81  # GK/DF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 230, control = 197, technique = 167, pressure = 244, physical = 189, intelligence = 204, agility = 231, freedom = 400 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Jacky Lantern: Brave Breath
+[[edit.embed.add]]
+id = "c01008920_brave_breath"
+blocks = ["ie1_score_trailing", "ie1_stat_team_technique_2", "ie1_card_c01008920"]
+icon = "VictoryRoadDeluxe.passive_technique_team_trailing"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01008920"
+passive = "c01008920_brave_breath"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01008920"
+tags = ["wall", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01008920"
+passive = "signature_c01008920"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01008920"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Brave Breath[C]\\nWhen losing: technique [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Aliento valiente[C]\\nSi va perdiendo: técnica [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Souffle brave[C]\\nSi son équipe est menée :\\ntechnique [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Tapferer Atem[C]\\nBei Rückstand: Technik [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Fiato valoroso[C]\\nSe è in svantaggio:\\ntecnica [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Fôlego valente[C]\\nSe estiver a perder:\\ntécnica [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]勇敢な息吹[C]\\nビハインド中：チーム全員のテクニック[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]勇敢气息[C]\\n落后时：全队技术[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]勇敢氣息[C]\\n落後時：全隊技術[CPASSIVE01]+2%[C]"

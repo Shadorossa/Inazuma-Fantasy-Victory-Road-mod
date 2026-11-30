@@ -1,0 +1,8 @@
+type = "VRFW.Script"
+schema = 1
+# The player page's script: its settings, the Luck it shows and the match model's capture binding (player_page.lua).
+
+[settings]
+# player_page.lua reads the own stats of every card at load (VRFW.character.stats): more than the default 8 MB.
+budget = 2000000
+memory_kb = 32768

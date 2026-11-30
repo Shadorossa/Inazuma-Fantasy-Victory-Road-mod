@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01005580"  # Sayer Lemon
+moves = [
+  { move = 0x7CACF0B0, level = 12 },                        # Horn Train
+  { move = 0x4D1E465C, level = 24 },                        # Fake Bomber
+  { move = 0x17A96A44, level = 33 },                        # Clone Faker
+  { move = 0x2D3E5454, level = 60 },                        # Clone Shot
+]
+
+[[edit.cards]]
+id = 0xD08246B2  # DF/MF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 180, control = 201, technique = 192, pressure = 201, physical = 250, intelligence = 239, agility = 194, freedom = 343 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Sayer Lemon: Battle-Hardened Guard
+[[edit.embed.add]]
+id = "c01005580_battle_hardened_guard"
+blocks = ["ie1_count_own_saga_team_max3", "ie1_techniquepower_self_block_2", "ie1_card_c01005580"]
+icon = "VictoryRoadDeluxe.passive_block_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01005580"
+passive = "c01005580_battle_hardened_guard"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01005580"
+tags = ["wall", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01005580"
+passive = "signature_c01005580"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01005580"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Battle-Hardened Guard[C]\\nPer teammate of his saga on the pitch:\\n[CPASSIVE01]block[C] power [CPASSIVE01]+2%[C] (max 3)"
+description.es = "[CPASSIVE01]Guardia aguerrida[C]\\nPor cada compañero de su saga en el campo:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+2 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Garde aguerrie[C]\\nPar coéquipier de sa saga sur le terrain :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+2 %[C] (max 3)"
+description.de = "[CPASSIVE01]Kampferprobte Wache[C]\\nPro Mitspieler aus seiner Saga auf dem Platz:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+2 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Guardia agguerrita[C]\\nPer ogni compagno della sua saga in campo:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+2%[C] (max 3)"
+description.pt = "[CPASSIVE01]Guarda aguerrida[C]\\nPor cada colega da sua saga em campo:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+2%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]歴戦の守り[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]百战守卫[C]\\n场上每有1名同系列的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]百戰守衛[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]（最多3名）"

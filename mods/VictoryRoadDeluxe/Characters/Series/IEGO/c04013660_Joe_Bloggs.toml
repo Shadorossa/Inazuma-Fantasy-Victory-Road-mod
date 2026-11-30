@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04013660"  # Joe Bloggs
+moves = [
+  { move = 0xDA3FF6C9, level = 26 },                        # Criss-Cross
+  { move = 0x2354CA2D, level = 31 },                        # Wind God's Dance
+  { move = 0x6F918884, level = 41 },                        # Easy Breezy
+  { move = 0xCB79C825, level = 64 },                        # In-Line Stampede
+]
+
+[[edit.cards]]
+id = 0x06748CAE  # MF/DF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 192, control = 251, technique = 247, pressure = 190, physical = 180, intelligence = 209, agility = 166, freedom = 293 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Joe Bloggs: Wind Rhythm
+[[edit.embed.add]]
+id = "c04013660_wind_rhythm"
+blocks = ["go_movespeed_team_2_wind", "go_card_c04013660"]
+icon = "VictoryRoadDeluxe.passive_speed_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04013660"
+passive = "c04013660_wind_rhythm"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04013660"
+tags = ["speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04013660"
+passive = "signature_c04013660"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04013660"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Wind Rhythm[C]\\nMove speed [CPASSIVE01]+2%[C] for every Wind teammate"
+description.es = "[CPASSIVE01]Ritmo de Aire[C]\\nVelocidad de movimiento [CPASSIVE01]+2 %[C]\\npara cada compañero de aire"
+description.fr = "[CPASSIVE01]Rythme du Vent[C]\\nVitesse de déplacement [CPASSIVE01]+2 %[C]\\npour chaque coéquipier Vent"
+description.de = "[CPASSIVE01]Wind-Rhythmus[C]\\nLaufgeschwindigkeit [CPASSIVE01]+2 %[C] für jeden Wind-Mitspieler"
+description.it = "[CPASSIVE01]Ritmo del Vento[C]\\nVelocità di movimento [CPASSIVE01]+2%[C] per ogni compagno Vento"
+description.pt = "[CPASSIVE01]Ritmo do Vento[C]\\nVelocidade de movimento [CPASSIVE01]+2%[C]\\npara cada colega de Vento"
+description.ja = "[CPASSIVE01]風のリズム[C]\\n風属性の味方全員の移動速度[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]风之节奏[C]\\n所有风属性的队友的移动速度[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]風之節奏[C]\\n所有風屬性的隊友的移動速度[CPASSIVE01]+2%[C]"

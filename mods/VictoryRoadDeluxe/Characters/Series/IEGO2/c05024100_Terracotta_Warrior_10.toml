@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c05024100"  # Terracotta Warrior 10
+moves = [
+  { move = 0x4E22F64D, level = 1 },                         # Transporter Device
+  { move = 0x585098FC, level = 15 },                        # Slice and Dice
+  { move = 0x016DEA27, level = 38 },                        # Accelerator Gears
+  { move = 0xB60E3C60, level = 48 },                        # Plasma Cut
+]
+
+[[edit.cards]]
+id = 0x29617470  # MF/DF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 259, control = 262, technique = 236, pressure = 157, physical = 204, intelligence = 208, agility = 200, freedom = 417 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c05024100_armoury_march"
+blocks = ["cs_movespeed_team_2", "cs_card_c05024100"]
+icon = "VictoryRoadDeluxe.passive_speed_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05024100"
+passive = "c05024100_armoury_march"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05024100"
+tags = ["veteran", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05024100"
+passive = "signature_c05024100"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05024100"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Armoury March[C]\\nMove speed [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Marcha de la armería[C]\\nVelocidad de movimiento [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Marche de l'armurerie[C]\\nVitesse de déplacement [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Marsch der Waffenkammer[C]\\nLaufgeschwindigkeit [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Marcia dell'armeria[C]\\nVelocità di movimento [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Marcha do arsenal[C]\\nVelocidade de movimento [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]武器庫の行進[C]\\nチーム全員の移動速度[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]军械库行军[C]\\n全队移动速度[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]軍械庫行軍[C]\\n全隊移動速度[CPASSIVE01]+2%[C]"

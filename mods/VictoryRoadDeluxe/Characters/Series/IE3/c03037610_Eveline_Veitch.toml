@@ -1,0 +1,74 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03037610"  # Eveline Veitch
+moves = [
+  { move = 0xB633C4E1, level = 30 },                        # Photon Crash
+  { move = 0x1D4E888F, level = 34 },                        # Condor Dive
+  { move = 0x695A4A6F, level = 48 },                        # Magic
+  { move = 0x7207C577, level = 60 },                        # Boost Glider
+]
+
+[[edit.cards]]
+id = 0x7930E0D0  # MF/DF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 223, control = 244, technique = 231, pressure = 189, physical = 171, intelligence = 213, agility = 193, freedom = 301 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03037610_strategy_of_the_ember"
+blocks = ["ie3_tensioncost_team_minus5_fire", "ie3_card_c03037610"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03037610"
+passive = "c03037610_strategy_of_the_ember"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03037610"
+tags = ["brain", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.TensionCost]]
+id = "ie3_tensioncost_team_minus5_fire"
+percent = -5
+target = "team"
+trait = "ie3_trait_fire"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03037610"
+passive = "signature_c03037610"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03037610"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Strategy of the Ember[C]\\nTension cost [CPASSIVE01]-5%[C] for every Fire teammate"
+description.es = "[CPASSIVE01]Estrategia de la brasa[C]\\nCoste de tensión [CPASSIVE01]-5 %[C] para cada compañero de fuego"
+description.fr = "[CPASSIVE01]Stratégie de la braise[C]\\nCoût de tension [CPASSIVE01]-5 %[C] pour chaque coéquipier Feu"
+description.de = "[CPASSIVE01]Strategie der Glut[C]\\nSpannungskosten [CPASSIVE01]-5 %[C] für jeden Feuer-Mitspieler"
+description.it = "[CPASSIVE01]Strategia della brace[C]\\nCosto tensione [CPASSIVE01]-5%[C] per ogni compagno Fuoco"
+description.pt = "[CPASSIVE01]Estratégia da brasa[C]\\nCusto de tensão [CPASSIVE01]-5%[C] para cada colega de Fogo"
+description.ja = "[CPASSIVE01]熾火の戦略[C]\\n火属性の味方全員のテンション消費[CPASSIVE01]-5％[C]"
+description.zh_hans = "[CPASSIVE01]余烬之战略[C]\\n所有火属性的队友的气势消耗[CPASSIVE01]-5%[C]"
+description.zh_hant = "[CPASSIVE01]餘燼之戰略[C]\\n所有火屬性的隊友的氣勢消耗[CPASSIVE01]-5%[C]"

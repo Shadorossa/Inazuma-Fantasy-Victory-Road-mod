@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11702040"  # Caellum Orison
+moves = [
+  { move = 0x06130797, level = 13 },                        # Rolling Kick
+  { move = 0xDBFD9CFE, level = 20 },                        # Big Ball Trick
+  { move = 0x74B5C85D, level = 30 },                        # Security Shot
+  { move = 0x7748D3F2, level = 38 },                        # Devil Ball
+]
+
+[[edit.cards]]
+id = 0x3684C3CA  # MF/FW · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 225, control = 244, technique = 248, pressure = 182, physical = 205, intelligence = 215, agility = 184, freedom = 221 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11702040_deceptive_pass"
+blocks = ["ievr_a_holder_brain_team", "ievr_a_techniquepower_self_dribble_6", "ievr_a_card_c11702040"]
+icon = "VictoryRoadDeluxe.passive_dribble_self_ball"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11702040"
+passive = "c11702040_deceptive_pass"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11702040"
+tags = ["brain", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11702040"
+passive = "signature_c11702040"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11702040"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Deceptive Pass[C]\\nWhile a «Brain» teammate has the ball:\\n[CPASSIVE01]dribble[C] power [CPASSIVE01]+6%[C]"
+description.es = "[CPASSIVE01]Pase engañoso[C]\\nCuando un compañero «Cerebro» tiene el balón:\\npoder de [CPASSIVE01]regate[C] [CPASSIVE01]+6 %[C]"
+description.fr = "[CPASSIVE01]Passe Trompeuse[C]\\nQuand un coéquipier «Cerveau» a le ballon :\\npuissance de [CPASSIVE01]dribble[C] [CPASSIVE01]+6 %[C]"
+description.de = "[CPASSIVE01]Täuschungspass[C]\\nWenn ein «Stratege»-Mitspieler den Ball hat:\\n[CPASSIVE01]Dribbling[C]-Stärke [CPASSIVE01]+6 %[C]"
+description.it = "[CPASSIVE01]Passaggio Ingannevole[C]\\nQuando un compagno «Cervello» ha palla:\\npotenza di [CPASSIVE01]dribbling[C] [CPASSIVE01]+6%[C]"
+description.pt = "[CPASSIVE01]Passe Enganoso[C]\\nQuando um colega «Cérebro» tem a bola:\\npoder de [CPASSIVE01]drible[C] [CPASSIVE01]+6%[C]"
+description.ja = "[CPASSIVE01]欺きのパス[C]\\n「頭脳派」の味方がボール保持中：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+6％[C]"
+description.zh_hans = "[CPASSIVE01]欺骗传球[C]\\n「智将」的队友持球时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+6%[C]"
+description.zh_hant = "[CPASSIVE01]欺騙傳球[C]\\n「智將」的隊友持球時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+6%[C]"

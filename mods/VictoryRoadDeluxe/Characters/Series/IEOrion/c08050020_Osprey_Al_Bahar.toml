@@ -1,0 +1,79 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c08050020"  # Osprey Al-Bahar
+moves = [
+  { move = 0x72BFA108, level = 13 },                        # Wall of Atlantis
+  { move = 0x12DB8440, level = 20 },                        # Red Hot Shower
+  { move = 0x7CACF0B0, level = 30 },                        # Horn Train
+  { move = 0x029E7B25, level = 38 },                        # Gaia Break
+]
+
+[[edit.cards]]
+id = 0x46005642  # DF/FW · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 232, control = 171, technique = 143, pressure = 227, physical = 234, intelligence = 230, agility = 208, freedom = 259 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c08050020_wall_of_the_sands"
+blocks = ["orion_other_score_level", "orion_other_techniquepower_self_block_6", "orion_other_card_c08050020"]
+icon = "VictoryRoadDeluxe.passive_block_self_level"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c08050020"
+passive = "c08050020_wall_of_the_sands"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c08050020"
+tags = ["wall", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Score]]
+id = "orion_other_score_level"
+states = ["level"]
+
+[[edit.embed.VRFW.TechniquePower]]
+id = "orion_other_techniquepower_self_block_6"
+value = 6
+kinds = ["block"]
+target = "self"
+mode = "percent"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "orion_other_card_c08050020"
+passive = "signature_c08050020"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c08050020"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Wall of the Sands[C]\\nWhen drawing: [CPASSIVE01]block[C] power [CPASSIVE01]+6%[C]"
+description.es = "[CPASSIVE01]Muralla de las arenas[C]\\nSi va empatado: poder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+6 %[C]"
+description.fr = "[CPASSIVE01]Muraille des sables[C]\\nEn cas d'égalité : puissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+6 %[C]"
+description.de = "[CPASSIVE01]Mauer der Sande[C]\\nBei Gleichstand: [CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+6 %[C]"
+description.it = "[CPASSIVE01]Muraglia delle sabbie[C]\\nSe è in parità: potenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+6%[C]"
+description.pt = "[CPASSIVE01]Muralha das areias[C]\\nSe estiver empatado: poder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+6%[C]"
+description.ja = "[CPASSIVE01]砂の城壁[C]\\n同点時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
+description.zh_hans = "[CPASSIVE01]沙之城墙[C]\\n平局时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
+description.zh_hant = "[CPASSIVE01]沙之城牆[C]\\n平局時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"

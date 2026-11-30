@@ -1,0 +1,78 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04012370"  # Cara Mass
+moves = [
+  { move = 0x900C8E0A, level = 3 },                         # Maestro's Call
+  { move = 0xA23AEC88, level = 19 },                        # Copy Cut
+  { move = 0xA9E3374B, level = 35 },                        # Cyclone Sprint
+  { move = 0x25276CB9, level = 58 },                        # Solar Surprise
+]
+
+[[edit.cards]]
+id = 0xA1181861  # DF/MF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 203, control = 215, technique = 212, pressure = 192, physical = 212, intelligence = 250, agility = 193, freedom = 209 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Cara Mass: Wind Strategist
+[[edit.embed.add]]
+id = "c04012370_wind_strategist"
+blocks = ["go_stat_team_technique_2_wind", "go_card_c04012370"]
+icon = "VictoryRoadDeluxe.passive_technique_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04012370"
+passive = "c04012370_wind_strategist"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04012370"
+tags = ["brain", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Stat]]
+id = "go_stat_team_technique_2_wind"
+value = 2
+mode = "percent"
+stats = ["technique"]
+target = "team"
+trait = "go_trait_wind"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04012370"
+passive = "signature_c04012370"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04012370"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Wind Strategist[C]\\nTechnique [CPASSIVE01]+2%[C] for every Wind teammate"
+description.es = "[CPASSIVE01]Estratega de Aire[C]\\nTécnica [CPASSIVE01]+2 %[C] para cada compañero de aire"
+description.fr = "[CPASSIVE01]Stratège du Vent[C]\\nTechnique [CPASSIVE01]+2 %[C] pour chaque coéquipier Vent"
+description.de = "[CPASSIVE01]Wind-Stratege[C]\\nTechnik [CPASSIVE01]+2 %[C] für jeden Wind-Mitspieler"
+description.it = "[CPASSIVE01]Stratega del Vento[C]\\nTecnica [CPASSIVE01]+2%[C] per ogni compagno Vento"
+description.pt = "[CPASSIVE01]Estrategista do Vento[C]\\nTécnica [CPASSIVE01]+2%[C] para cada colega de Vento"
+description.ja = "[CPASSIVE01]風の策士[C]\\n風属性の味方全員のテクニック[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]风之策士[C]\\n所有风属性的队友的技术[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]風之策士[C]\\n所有風屬性的隊友的技術[CPASSIVE01]+2%[C]"

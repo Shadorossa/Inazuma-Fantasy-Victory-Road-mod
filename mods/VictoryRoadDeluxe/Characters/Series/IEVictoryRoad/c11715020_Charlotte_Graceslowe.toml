@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11715020"  # Charlotte Graceslowe
+moves = [
+  { move = 0x06130797, level = 13 },                        # Rolling Kick
+  { move = 0x21127474, level = 20 },                        # Ultra Moon
+  { move = 0x121A2FFE, level = 30 },                        # Mirage Shot
+  { move = 0x7748D3F2, level = 38 },                        # Devil Ball
+]
+
+[[edit.cards]]
+id = 0xC0697545  # MF/FW · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 248, control = 246, technique = 238, pressure = 165, physical = 211, intelligence = 200, agility = 180, freedom = 225 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11715020_silk_hands_for_the_team_ii"
+blocks = ["ievr_a_stat_team_control_2", "ievr_a_card_c11715020"]
+icon = "VictoryRoadDeluxe.passive_control_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11715020"
+passive = "c11715020_silk_hands_for_the_team_ii"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11715020"
+tags = ["brain", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11715020"
+passive = "signature_c11715020"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11715020"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Silk Hands for the Team II[C]\\nControl [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Manos de seda en el equipo II[C]\\nControl [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Mains de soie pour l'équipe II[C]\\nContrôle [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Seidenhände fürs Team II[C]\\nKontrolle [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Mani di seta per la squadra II[C]\\nControllo [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Mãos de Seda para o Time II[C]\\nControlo [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]チームへ絹の手II[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]全队的丝绸之手II[C]\\n全队控球[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]全隊的絲綢之手II[C]\\n全隊控球[CPASSIVE01]+2%[C]"

@@ -1,0 +1,76 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03032160"  # Chris Ellis
+moves = [
+  { move = 0x520F1E48, level = 1 },                         # Psycho Shot
+  { move = 0x06D2AC29, level = 10 },                        # Diabolical Cut
+  { move = 0xAB6422AC, level = 13 },                        # Phantom Shot
+  { move = 0x514A6198, level = 45 },                        # Asteroid Belt
+]
+
+[[edit.cards]]
+id = 0x04E090A0  # DF/FW · wind
+rank = 3
+growth = "normal"
+stats = { kick = 178, control = 236, technique = 261, pressure = 182, physical = 189, intelligence = 300, agility = 155, freedom = 209 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Chris Ellis: Frozen Mind
+[[edit.embed.add]]
+id = "c03032160_frozen_mind"
+blocks = ["ie3_zone_own_half", "ie3_stat_opponents_intelligence_minus3", "ie3_card_c03032160"]
+icon = "VictoryRoadDeluxe.passive_intelligence_rival_zone"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03032160"
+passive = "c03032160_frozen_mind"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03032160"
+tags = ["brain", "mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Stat]]
+id = "ie3_stat_opponents_intelligence_minus3"
+value = -3
+mode = "percent"
+stats = ["intelligence"]
+target = "opponents"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03032160"
+passive = "signature_c03032160"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03032160"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Frozen Mind[C]\\nIn his own half:\\nintelligence [CPASSIVE01]-3%[C] for the whole rival team"
+description.es = "[CPASSIVE01]Mente helada[C]\\nEn su campo:\\ninteligencia [CPASSIVE01]-3 %[C] para todo el equipo rival"
+description.fr = "[CPASSIVE01]Esprit glacé[C]\\nDans son camp :\\nintelligence [CPASSIVE01]-3 %[C] pour toute l'équipe adverse"
+description.de = "[CPASSIVE01]Eisiger Geist[C]\\nIn der eigenen Hälfte:\\nIntelligenz [CPASSIVE01]-3 %[C] für das ganze gegnerische Team"
+description.it = "[CPASSIVE01]Mente gelida[C]\\nNella propria metà campo:\\nintelligenza [CPASSIVE01]-3%[C] per tutta la squadra avversaria"
+description.pt = "[CPASSIVE01]Mente gélida[C]\\nNo seu meio-campo:\\ninteligência [CPASSIVE01]-3%[C] para toda a equipa adversária"
+description.ja = "[CPASSIVE01]凍てつく精神[C]\\n自陣：相手チーム全員のインテリジェンス[CPASSIVE01]-3％[C]"
+description.zh_hans = "[CPASSIVE01]冰封之心[C]\\n在己方半场：对方全队智力[CPASSIVE01]-3%[C]"
+description.zh_hant = "[CPASSIVE01]冰封之心[C]\\n在己方半場：對方全隊智力[CPASSIVE01]-3%[C]"

@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c05026780"  # Toshiie Maeda
+moves = [
+  { move = 0xADD8A52B, level = 11 },                        # Matchlock Bullet
+  { move = 0xAF150D21, level = 23 },                        # Swallow Counter
+  { move = 0xEFFC6FA8, level = 30 },                        # Warhead
+  { move = 0xC4D13C6B, level = 55 },                        # Katana Kick
+]
+
+[[edit.cards]]
+id = 0x4F3C4A41  # FW/MF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 363, control = 285, technique = 289, pressure = 109, physical = 213, intelligence = 178, agility = 130, freedom = 213 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c05026780_maeda_s_arquebus"
+blocks = ["cs_when_shot_start_by_teammate", "cs_by_cannon", "cs_stack_max3_0s_per_half", "cs_techniquepower_self_shoot_5", "cs_card_c05026780"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05026780"
+passive = "c05026780_maeda_s_arquebus"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05026780"
+tags = ["striker", "cannon"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05026780"
+passive = "signature_c05026780"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05026780"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Maeda's Arquebus[C]\\nWhen a «Cannon» teammate shoots: [CPASSIVE01]shot[C] power [CPASSIVE01]+5%[C]\\n(stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Arcabuz de Maeda[C]\\nCuando un compañero «Cañonero» tira a puerta:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+5 %[C] (acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Arquebuse de Maeda[C]\\nQuand un coéquipier «Canonnier» tire au but :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+5 %[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Maedas Arkebuse[C]\\nWenn ein «Kanonier»-Mitspieler aufs Tor schießt:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+5 %[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Archibugio di Maeda[C]\\nQuando un compagno «Cannoniere» tira in porta:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+5%[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Arcabuz de Maeda[C]\\nQuando um colega «Canhoneiro» remata à baliza:\\npoder de [CPASSIVE01]remate[C] [CPASSIVE01]+5%[C] (acumulável até 3 vezes por parte)"
+description.ja = "[CPASSIVE01]前田の鉄砲[C]\\n「キャノン」の味方のシュート時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]前田之铳[C]\\n「重炮手」的队友射门时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]前田之銃[C]\\n「重砲手」的隊友射門時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"

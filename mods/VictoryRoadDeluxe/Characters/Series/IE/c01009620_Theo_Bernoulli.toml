@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01009620"  # Theo Bernoulli
+moves = [
+  { move = 0xDF70E04C, level = 9 },                         # Rodeo Clown
+  { move = 0x60397CCA, level = 15 },                        # Cross Drive
+  { move = 0x7A67325B, level = 39 },                        # Flame Dance
+  { move = 0x47380F29, level = 48 },                        # Echo Ball
+]
+
+[[edit.cards]]
+id = 0x62FDAFD9  # MF/DF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 224, control = 220, technique = 205, pressure = 223, physical = 219, intelligence = 221, agility = 213, freedom = 255 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Theo Bernoulli: Precise Barrier
+[[edit.embed.add]]
+id = "c01009620_precise_barrier"
+blocks = ["ie1_count_wall_team_max3", "ie1_techniquepower_self_block_2", "ie1_card_c01009620"]
+icon = "VictoryRoadDeluxe.passive_block_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01009620"
+passive = "c01009620_precise_barrier"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01009620"
+tags = ["wall", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01009620"
+passive = "signature_c01009620"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01009620"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Precise Barrier[C]\\nPer «Wall» teammate on the pitch: [CPASSIVE01]block[C] power [CPASSIVE01]+2%[C]\\n(max 3)"
+description.es = "[CPASSIVE01]Barrera precisa[C]\\nPor cada compañero «Muro» en el campo:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+2 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Barrière précise[C]\\nPar coéquipier «Mur» sur le terrain :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+2 %[C] (max 3)"
+description.de = "[CPASSIVE01]Präzise Barriere[C]\\nPro «Mauer»-Mitspieler auf dem Platz:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+2 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Barriera precisa[C]\\nPer ogni compagno «Muro» in campo:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+2%[C] (max 3)"
+description.pt = "[CPASSIVE01]Barreira precisa[C]\\nPor cada colega «Muralha» em campo:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+2%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]正確な防壁[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
+description.zh_hans = "[CPASSIVE01]精准屏障[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]精準屏障[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"

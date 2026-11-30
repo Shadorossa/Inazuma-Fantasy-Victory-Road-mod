@@ -1,0 +1,34 @@
+type = "VRFW.Framework.Migration"
+# There are no spirits any more (owner 2026-11-28, docs/plans/player-builds-v2.md §2 decisions 12-15): every player
+# spirit of a played slot becomes points, counted from 1 (owner 2026-11-28): Normal 1, Growing 2, Advanced 3, Top 4,
+# Legendary 5 (the stock words 0-4 of an entry; the sixth word of the normal lists 6), Hero and basara 6; no spirit
+# is worth 0. The spirits leave the save (their entries emptied, the «new spirit» marks
+# cleared) and their totals go to this mod's slot store under [config.spirit_conversion] key; «Plantilla de equipo»
+# pays the points in each currency of [config.spirit_conversion] currencies (Passion Points and Friendship Points)
+# and tells it once (Items/NoSpirits). Slot files only (`_<n>`): the locked vanilla slot keeps its spirits.
+# Element and token spirits are fusion materials, not players: left as they are.
+schema = 1
+number = 1401
+id = "VictoryRoadDeluxe.spirits_to_points"
+description = "Every player spirit of a save becomes Passion Points and Friendship Points (Normal 1 ... Legendary 5, Hero 6, of each)"
+phase = "game_save"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_spirits_to_points"
+file = "{steam_save}/002AB8F4-USERDATALIVE_*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+store = "{saves}/slot*/VictoryRoadDeluxe.json"
+key = "spirits_converted"
+lists = { normalSpiritInfo = [1, 2, 3, 4, 5, 6], seasonalNormalSpiritInfo = [1, 2, 3, 4, 5, 6], heroSpiritInfo = [6], basaraSpiritInfo = [6] }
+clear = [
+    "m_globalChrSpiritNormalNewFlag",
+    "m_globalChrSpiritGrowingNewFlag",
+    "m_globalChrSpiritAdvancedNewFlag",
+    "m_globalChrSpiritTopNewFlag",
+    "m_globalChrSpiritLegendaryNewFlag",
+    "m_globalChrSpiritHeroNewFlag",
+    "m_globalChrSpiritBasaraNewFlag",
+]

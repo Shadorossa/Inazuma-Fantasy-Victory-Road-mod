@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03030290"  # Dolph Hensen
+moves = [
+  { move = 0xE8F5C774, level = 1 },                         # Megalodon
+  { move = 0x2BF596BF, level = 5 },                         # Tsunami Boost
+  { move = 0x0DCADC54, level = 26 },                        # Emperor Penguin 7
+  { move = 0x121A2FFE, level = 63 },                        # Mirage Shot
+]
+
+[[edit.cards]]
+id = 0x2B37FABD  # MF/DF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 248, control = 254, technique = 285, pressure = 176, physical = 188, intelligence = 242, agility = 211, freedom = 221 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Dolph Hensen: Pack Instinct
+[[edit.embed.add]]
+id = "c03030290_pack_instinct"
+blocks = ["ie3_score_leading", "ie3_stat_team_pressure_2", "ie3_card_c03030290"]
+icon = "VictoryRoadDeluxe.passive_pressure_team_leading"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03030290"
+passive = "c03030290_pack_instinct"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03030290"
+tags = ["beast", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03030290"
+passive = "signature_c03030290"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03030290"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Pack Instinct[C]\\nWhen winning: pressure [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Instinto de manada[C]\\nSi va ganando: presión [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Instinct de meute[C]\\nSi son équipe mène :\\npression [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Rudelinstinkt[C]\\nBei Führung: Druck [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Istinto del branco[C]\\nSe è in vantaggio:\\npressione [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Instinto de matilha[C]\\nSe estiver a ganhar:\\npressão [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]群れの本能[C]\\nリード中：チーム全員のプレッシャー[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]群体本能[C]\\n领先时：全队压迫[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]群體本能[C]\\n領先時：全隊壓迫[CPASSIVE01]+2%[C]"

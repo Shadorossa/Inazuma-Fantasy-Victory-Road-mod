@@ -1,0 +1,22 @@
+type = "VRFW.Character.Archetype"
+if_option = "keshin_points"
+# The «Reciclaje» archetype (docs/plans/vrd-archetype-recycling.md, docs/framework/archetype.md): a team whose starters
+# carry most of its passives is build 7, the user's or the CPU's alike. Its charge is the PEG / SP its team spent
+# (the team gauge VictoryRoadDeluxe.recycling_spent); the rank effects are passives (Passives/recycling.toml).
+schema = 1
+
+[[add]]
+id = "recycling"
+number = 7
+label = "VictoryRoadDeluxe.Archetype_recycling"
+description = "VictoryRoadDeluxe.ArchetypeDesc_recycling"
+rank_up_text = "VictoryRoadDeluxe.ArchetypeRankUp_recycling"  # explanation window: «Condiciones de subida»
+rank_down_text = "VictoryRoadDeluxe.ArchetypeRankDown_recycling"  # «Condiciones de bajada»
+effects_text = "VictoryRoadDeluxe.ArchetypeEffects_recycling"  # «Efectos»
+icon = "victoryroaddeluxe_icon_build_recycling"
+icon_large = "victoryroaddeluxe_icon_build_l_recycling"  # large icon (dock plate, team parameter guide)
+gauge_icon = "victoryroaddeluxe_icon_build_gauge_recycling"  # the controlled player's circle in a match
+passives = ["victoryroaddeluxe_recycling_power", "victoryroaddeluxe_recycling_tension",
+  "victoryroaddeluxe_recycling_keshin_clash", "victoryroaddeluxe_recycling_double_prize"]
+rank_charges = [100, 250, 400, 600, 800]  # PEG / SP spent by the team for ranks 1-5
+charge_resource = "VictoryRoadDeluxe.recycling_spent"

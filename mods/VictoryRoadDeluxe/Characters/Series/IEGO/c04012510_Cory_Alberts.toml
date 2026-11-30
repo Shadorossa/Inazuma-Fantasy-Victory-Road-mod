@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04012510"  # Cory Alberts
+moves = [
+  { move = 0xC2E6ADBF, level = 5 },                         # Log Roll
+  { move = 0xA2FB4736, level = 17 },                        # Flying Fish
+  { move = 0xE8F5C774, level = 27 },                        # Megalodon
+  { move = 0x65766A4F, level = 58 },                        # Meteor Blade
+]
+
+[[edit.cards]]
+id = 0xF3CFC355  # FW/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 225, control = 257, technique = 234, pressure = 184, physical = 177, intelligence = 189, agility = 169, freedom = 284 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Cory Alberts: Wind Pack
+[[edit.embed.add]]
+id = "c04012510_wind_pack"
+blocks = ["go_stat_team_physical_3_wind", "go_card_c04012510"]
+icon = "VictoryRoadDeluxe.passive_physical_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04012510"
+passive = "c04012510_wind_pack"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04012510"
+tags = ["beast", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04012510"
+passive = "signature_c04012510"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04012510"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Wind Pack[C]\\nPhysical [CPASSIVE01]+3%[C] for every Wind teammate"
+description.es = "[CPASSIVE01]Manada de Aire[C]\\nFísico [CPASSIVE01]+3 %[C] para cada compañero de aire"
+description.fr = "[CPASSIVE01]Meute du Vent[C]\\nPhysique [CPASSIVE01]+3 %[C] pour chaque coéquipier Vent"
+description.de = "[CPASSIVE01]Wind-Rudel[C]\\nPhysis [CPASSIVE01]+3 %[C] für jeden Wind-Mitspieler"
+description.it = "[CPASSIVE01]Branco del Vento[C]\\nFisico [CPASSIVE01]+3%[C] per ogni compagno Vento"
+description.pt = "[CPASSIVE01]Matilha do Vento[C]\\nFísico [CPASSIVE01]+3%[C] para cada colega de Vento"
+description.ja = "[CPASSIVE01]風の群れ[C]\\n風属性の味方全員のフィジカル[CPASSIVE01]+3％[C]"
+description.zh_hans = "[CPASSIVE01]风之群[C]\\n所有风属性的队友的体格[CPASSIVE01]+3%[C]"
+description.zh_hant = "[CPASSIVE01]風之群[C]\\n所有風屬性的隊友的體格[CPASSIVE01]+3%[C]"

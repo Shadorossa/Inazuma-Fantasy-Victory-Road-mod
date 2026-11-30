@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04013800"  # Lora Fayre
+moves = [
+  { move = 0xD3A09353, level = 25 },                        # Hoopsie-Daisy
+  { move = 0xC324C788, level = 27 },                        # Blast Mine
+  { move = 0x4A17EE80, level = 27 },                        # Hunter's Net
+  { move = 0xEDBAD1F1, level = 51 },                        # Brimstone Rain
+]
+
+[[edit.cards]]
+id = 0x5AB00622  # FW/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 325, control = 254, technique = 242, pressure = 235, physical = 154, intelligence = 248, agility = 188, freedom = 213 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Lora Fayre: Final Push
+[[edit.embed.add]]
+id = "c04013800_final_push"
+blocks = ["go_clock_last_third", "go_techniquepower_self_5", "go_card_c04013800"]
+icon = "VictoryRoadDeluxe.passive_all_moves_self_clock"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04013800"
+passive = "c04013800_final_push"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04013800"
+tags = ["acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04013800"
+passive = "signature_c04013800"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04013800"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Final Push[C]\\nIn the last third of each half:\\ntechnique power [CPASSIVE01]+5%[C]"
+description.es = "[CPASSIVE01]Impulso final[C]\\nEn el último tercio de cada parte:\\npoder de las supertécnicas [CPASSIVE01]+5 %[C]"
+description.fr = "[CPASSIVE01]Dernier élan[C]\\nDans le dernier tiers de chaque mi-temps :\\npuissance des supertechniques [CPASSIVE01]+5 %[C]"
+description.de = "[CPASSIVE01]Letzter Schwung[C]\\nIm letzten Drittel jeder Halbzeit:\\nTechnikstärke [CPASSIVE01]+5 %[C]"
+description.it = "[CPASSIVE01]Spinta finale[C]\\nNell'ultimo terzo di ogni tempo:\\npotenza delle supertecniche [CPASSIVE01]+5%[C]"
+description.pt = "[CPASSIVE01]Impulso final[C]\\nNo último terço de cada parte:\\npoder das supertécnicas [CPASSIVE01]+5%[C]"
+description.ja = "[CPASSIVE01]最後のひと押し[C]\\n各ハーフの最後の3分の1：必殺技の威力[CPASSIVE01]+5％[C]"
+description.zh_hans = "[CPASSIVE01]最后冲刺[C]\\n每个半场的最后三分之一：必杀技威力[CPASSIVE01]+5%[C]"
+description.zh_hant = "[CPASSIVE01]最後衝刺[C]\\n每個半場的最後三分之一：必殺技威力[CPASSIVE01]+5%[C]"

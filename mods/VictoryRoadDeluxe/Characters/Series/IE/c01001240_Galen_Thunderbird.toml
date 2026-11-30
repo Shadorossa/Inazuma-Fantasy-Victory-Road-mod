@@ -1,0 +1,75 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01001240"  # Galen Thunderbird
+moves = [
+  { move = 0x65B7C1F1, level = 1 },                         # Sumo Stomp
+  { move = 0x09BBF3D9, level = 1 },                         # Dark Whirlwind
+  { move = 0xB5B7108F, level = 30 },                        # Shadow Stitch
+  { move = 0x58E8FC83, level = 42 },                        # Rolling Hell
+]
+
+[[edit.cards]]
+id = 0xF61A886C  # DF/MF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 232, control = 198, technique = 209, pressure = 228, physical = 232, intelligence = 288, agility = 200, freedom = 225 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c01001240_mist_toad"
+blocks = ["ie1_present_captain_own_team_team", "ie1_stat_opponents_control_minus3", "ie1_card_c01001240"]
+icon = "VictoryRoadDeluxe.passive_control_rival_present"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01001240"
+passive = "c01001240_mist_toad"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01001240"
+tags = ["trickster", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Stat]]
+id = "ie1_stat_opponents_control_minus3"
+value = -3
+mode = "percent"
+stats = ["control"]
+target = "opponents"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01001240"
+passive = "signature_c01001240"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01001240"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Mist Toad[C]\\nWith a «Captain» teammate from his own team on the pitch:\\ncontrol [CPASSIVE01]-3%[C] for the whole rival team"
+description.es = "[CPASSIVE01]Sapo de niebla[C]\\nCon un compañero «Capitán» de su mismo equipo en el campo:\\ncontrol [CPASSIVE01]-3 %[C] para todo el equipo rival"
+description.fr = "[CPASSIVE01]Crapaud de brume[C]\\nAvec un coéquipier «Capitaine» de sa propre équipe sur le terrain :\\ncontrôle [CPASSIVE01]-3 %[C] pour toute l'équipe adverse"
+description.de = "[CPASSIVE01]Nebelkröte[C]\\nMit einem «Kapitän»-Mitspieler aus seinem eigenen Team auf dem Platz:\\nKontrolle [CPASSIVE01]-3 %[C] für das ganze gegnerische Team"
+description.it = "[CPASSIVE01]Rospo di nebbia[C]\\nCon un compagno «Capitano» della sua squadra in campo:\\ncontrollo [CPASSIVE01]-3%[C] per tutta la squadra avversaria"
+description.pt = "[CPASSIVE01]Sapo da névoa[C]\\nCom um colega «Capitão» da sua própria equipa em campo:\\ncontrolo [CPASSIVE01]-3%[C] para toda a equipa adversária"
+description.ja = "[CPASSIVE01]霧のガマ[C]\\n「キャプテン」の同じチームの味方がピッチにいる間：\\n相手チーム全員のコントロール[CPASSIVE01]-3％[C]"
+description.zh_hans = "[CPASSIVE01]迷雾蟾蜍[C]\\n场上有「队长」的同队的队友时：对方全队控球[CPASSIVE01]-3%[C]"
+description.zh_hant = "[CPASSIVE01]迷霧蟾蜍[C]\\n場上有「隊長」的同隊的隊友時：對方全隊控球[CPASSIVE01]-3%[C]"

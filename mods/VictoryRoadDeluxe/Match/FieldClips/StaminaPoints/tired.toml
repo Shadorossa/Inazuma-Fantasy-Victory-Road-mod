@@ -1,0 +1,35 @@
+type = "VRFW.Match.FieldClip"
+read_order = "StaminaPoints"
+if_option = "stamina_points"
+# The tired run of an exhausted player: the locomotion sets the stamina script switches ([config.tired_motion]).
+schema = 1
+
+# ふらふら走り01 (CS): the staggering run of a player out of TP.
+[[add]]
+id = "tired_run_cs"
+glb = "./cs_tired_run.glb"
+loop = "move"
+
+[[add]]
+id = "tired_run_vr"
+retail = "戦1疲れ走り1L"
+loop = "move"
+
+# 疲労01 (CS): bent over, out of breath, hands low.
+[[add]]
+id = "tired_idle_cs"
+glb = "./cs_tired_idle.glb"
+loop = "stand"
+
+[[VRFW.Match.FieldClipLocomotion]]
+id = "tired_cs"
+actions = { WALK = "tired_run_cs", RUN = "tired_run_cs" }
+
+[[VRFW.Match.FieldClipLocomotion]]
+id = "tired_vr"
+actions = { WALK = "tired_run_vr", RUN = "tired_run_vr" }
+
+# the exhausted pause: whatever the engine asks for (stand, walk, run), the idle; the speed is idle_speed meanwhile
+[[VRFW.Match.FieldClipLocomotion]]
+id = "tired_idle"
+actions = { STAND = "tired_idle_cs", WALK = "tired_idle_cs", RUN = "tired_idle_cs" }

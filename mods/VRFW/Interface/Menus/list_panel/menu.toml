@@ -1,0 +1,67 @@
+type = "VRFW.Menu"
+schema = 2
+
+# The list panel screen vrfw_list_panel_menu (its script vrfw_list_panel_menu.lua beside this file;
+# docs/framework/list-panel.md): a small centred panel of rows over the menu that opens it, with an optional card
+# It is built like the pick cards screen (Interface/Menus/pick_cards.toml) and reuses its objects: plates are cmn01_10
+# quads (vrfw_pc_plate), every text line a save list item (save01_02_list_item). The footer is the game's button guide
+# (B / A). The pools hold [config.list_panel] max_rows rows: the shade, the edge, the panel and the focus marker plus a
+# plate and a tick per row (24 = plate_pool), a label and a note per row (20 = text_pool).
+
+[[VRFW.MenuScreen]]
+name = "vrfw_list_panel_menu"
+like = "language_option_menu"
+# input priority 240 as the pick cards screen: above the menu it opens over, under the question / message windows
+set = { priority = 240 }
+base = "savedata_management_menu"
+script = "vrfw_list_panel_menu.lua"
+
+[VRFW.MenuScreen.rows]
+layer = [
+    { layer = "save01_01_list_attach_base", object = "vrfw_pr_rows" },
+    { layer = "save01_02_list_item", count = 1 },
+    { layer = "mainmenu90_00_background" },
+    { layer = "vrfw_list_panel_plate", object = "vrfw_pc_plate", count = 24, align = [1, 8], scale = 0.20000000298023224 },
+    { layer = "vrfw_list_panel_text", object = "save01_02_list_item", count = 20, align = [1, 8], scale = 0.20000000298023224 },
+    { layer = "mainmenu90_01_header" },
+    { layer = "mainmenu90_05_content_guide_line01" },
+    { layer = "cmn05_01_cursor" },
+    { layer = "mainmenu01_10_return_arrow_button_guide" },
+    { layer = "mainmenu01_06_base_button_guide" },
+    { layer = "mainmenu01_07_button_guide" },
+]
+# Up / Down move (CMD_FUNCTION VRFW.list_panel_up / _down), Accept picks, Back / right click leave with no pick.
+commands = [
+    { layer = "save01_02_list_item", input = "CMD_ENTER", command = "CMD_ENTER", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_BACK", command = "CMD_BACK", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_UP", command = "CMD_FUNCTION", arg = "VRFW.list_panel_up", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_DOWN", command = "CMD_FUNCTION", arg = "VRFW.list_panel_down", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_MOUSE_RIGHT_CLICK", command = "CMD_BACK", flag = 1 },
+]
+# the plain shapes and the header
+resources = [
+    "#/menu/220_img/vrfw_plain/vrfw_plain.g4tx",
+    "#/menu/100_mainmenu/mainmenu90/mainmenu90_01/<LG>/mainmenu90_01.g4tx",
+]
+group_base = [
+    { layer = "mainmenu90_00_background", flags = [0, 1, 1, 0, 1, 0] },
+    { layer = "mainmenu90_01_header", flags = [0, 1, 1, 0, 1, 0] },
+    { layer = "cmn05_01_cursor", flags = [0, 0, 1, 0, 1, 0] },
+    { layer = "save01_01_list_attach_base", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "save01_02_list_item", flags = [1, 1, 0, 0, 1, 0] },
+    { layer = "mainmenu90_05_content_guide_line01", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "mainmenu01_10_return_arrow_button_guide", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "mainmenu01_06_base_button_guide", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "mainmenu01_07_button_guide", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "vrfw_list_panel_plate", flags = [0, 0, 0, 0, 1, 0] },
+    { layer = "vrfw_list_panel_text", flags = [0, 0, 0, 0, 1, 0] },
+]
+group = [
+    { group = "common", slice = [0, 3] },
+    { group = "vrfw_list_panel_menu", flags = [1], slice = [3, 8] },
+]
+focus_group = [
+    { layer = "save01_02_list_item", flags = [0, 0, 0], slice = [0, 1] },
+]
+shift_base = []
+shift = []

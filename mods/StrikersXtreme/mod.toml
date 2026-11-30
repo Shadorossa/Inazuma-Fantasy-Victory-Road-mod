@@ -1,0 +1,59 @@
+# StrikersXtreme (formerly InazumaStrikers): shot camera, shot auras, Goal Smash and the Strikers 2013 banners; data only.
+id = "StrikersXtreme"
+name = "Strikers Xtreme"
+version = "0.4.0"
+vrfw = "0.4.0"
+description.en = "Shots at goal like a TV broadcast: a touchline camera follows your team's shots, shot auras keep the look of the move's cut-in and a few special moves smash the goal. Name banners for special moves and keshin from the Inazuma Eleven GO Strikers 2013 fan translation. Strikers titles by @IEGOStrikersESP, @ShinAngelico, @adridebolsillo."
+description.es = "Tiros a portería como en la tele: una cámara desde la banda sigue los tiros de tu equipo, las auras de tiro conservan el aspecto de la técnica y algunas supertécnicas destrozan la portería. Rótulos de supertécnicas y espíritus guerreros de la traducción de fans de Inazuma Eleven GO Strikers 2013. Títulos de Strikers de @IEGOStrikersESP, @ShinAngelico, @adridebolsillo."
+description.fr = "Des tirs au but comme à la télé : une caméra depuis la touche suit les tirs de ton équipe, les auras de tir gardent l'aspect de la technique et quelques supertechniques détruisent le but. Bandeaux des supertechniques et keshin de la traduction de fans d'Inazuma Eleven GO Strikers 2013. Titres Strikers de @IEGOStrikersESP, @ShinAngelico, @adridebolsillo."
+description.de = "Torschüsse wie im Fernsehen: Eine Kamera an der Seitenlinie folgt den Schüssen deines Teams, Schuss-Auren behalten den Look der Technik und einige Spezialtechniken zertrümmern das Tor. Namensbanner für Spezialtechniken und Keshin aus der Fan-Übersetzung von Inazuma Eleven GO Strikers 2013. Strikers-Titel von @IEGOStrikersESP, @ShinAngelico, @adridebolsillo."
+description.it = "Tiri in porta come in TV: una telecamera dalla linea laterale segue i tiri della tua squadra, le aure di tiro mantengono l'aspetto della tecnica e alcune supertecniche sfondano la porta. Banner di supertecniche e keshin dalla traduzione dei fan di Inazuma Eleven GO Strikers 2013. Titoli Strikers di @IEGOStrikersESP, @ShinAngelico, @adridebolsillo."
+description.pt = "Remates à baliza como na televisão: uma câmara na linha lateral segue os remates da tua equipa, as auras de remate mantêm o aspeto da técnica e algumas supertécnicas destroem a baliza. Letreiros de supertécnicas e keshin da tradução de fãs de Inazuma Eleven GO Strikers 2013. Títulos Strikers de @IEGOStrikersESP, @ShinAngelico, @adridebolsillo."
+description.ja = "テレビ中継のようなシュート演出です。自チームのシュートをカメラがタッチライン側から追い、シュートのオーラは必殺技カットインの見た目を保ち、一部の必殺技ではゴールが粉砕されます（Modオプションでスキップ可能）。『イナズマイレブンGO ストライカーズ2013』のファン翻訳による必殺技・化身の名前表示は、Modが追加した技にも対応します。ストライカーズのタイトル：@IEGOStrikersESP、@ShinAngelico、@adridebolsillo。"
+description.zh_hans = "像电视转播一样的射门演出：镜头会从边线跟拍你队的射门，射门灵气保留招式演出时的外观，部分必杀技进球时会击碎球门（可在模组选项中跳过）。必杀技和化身的名称横幅取自《闪电十一人GO 强袭者2013》的粉丝翻译，模组新增的招式也同样适用。强袭者标题由 @IEGOStrikersESP、@ShinAngelico、@adridebolsillo 制作。"
+description.zh_hant = "像電視轉播一樣的射門演出：鏡頭會從邊線跟拍你隊的射門，射門靈氣保留招式演出時的外觀，部分必殺技進球時會擊碎球門（可在模組選項中跳過）。必殺技和化身的名稱橫幅取自《閃電十一人GO 強襲者2013》的粉絲翻譯，模組新增的招式也同樣適用。強襲者標題由 @IEGOStrikersESP、@ShinAngelico、@adridebolsillo 製作。"
+icon = "#/menu/200_icon/16_icon_list_tab/icon_list_tab.g4tx:icon_list_tab_tutorialmovie01"
+author = "Fantasy Team, adridebolsillo, angelico, toniorz01, zlimy__"
+author_steam = "76561199013321372"
+prefix = "StrikersXtreme"
+tags = ["Visual"]
+updated = "2026-11-16"
+# the mod under its old id is the same mod: never both at once (migration 0001 moves the old id's data).
+conflicts = ["InazumaStrikers"]
+
+# «Opciones de mods» offers these banner languages (docs/framework/content-languages.md): es has the Strikers list and hand-made banners, ja and en have hand-made banners, it has the Italian banners of toniorz01 (the Spanish ones of zlimy__ are es).
+[content.languages]
+telops = ["es", "ja", "en", "it"]
+
+[dependencies]
+VRFW = ">=0.4.0"
+
+# Techniques/Hissatsu/IEAres/celestial_saw_cuts_Celestial_Saw2.toml (`if_mod = "InazumaFantasy"`) edits a move of Inazuma
+# Fantasy: it loads after that mod when both are enabled.
+[dependencies.InazumaFantasy]
+optional = true
+
+# Its files with `if_mod = "VictoryRoadDeluxe"` (Techniques/Telops/VictoryRoadDeluxe, Techniques/Hissatsu/IE/fire_tornado_x_Fire_Tornado_X.toml)
+# give moves of Victory Road Deluxe their Japanese banners and a shot flight: it loads after that mod when both are enabled.
+[dependencies.VictoryRoadDeluxe]
+optional = true
+
+[text]
+goal_scene.en = "Special goal scene"
+goal_scene.es = "Cinemática de gol especial"
+goal_scene.fr = "Scène de but spéciale"
+goal_scene.de = "Spezial-Torszene"
+goal_scene.it = "Scena del gol speciale"
+goal_scene.pt = "Cena de golo especial"
+goal_scene.ja = "特殊ゴール演出"
+goal_scene.zh_hans = "特殊进球演出"
+goal_scene.zh_hant = "特殊進球演出"
+strikers_telops.en = "Strikers banners"
+strikers_telops.es = "Rótulos de Strikers"
+strikers_telops.fr = "Bannières Strikers"
+strikers_telops.de = "Strikers-Banner"
+strikers_telops.it = "Banner di Strikers"
+strikers_telops.pt = "Letreiros de Strikers"
+strikers_telops.ja = "ストライカーズのテロップ"
+strikers_telops.zh_hans = "Strikers 字幕"
+strikers_telops.zh_hant = "Strikers 字幕"

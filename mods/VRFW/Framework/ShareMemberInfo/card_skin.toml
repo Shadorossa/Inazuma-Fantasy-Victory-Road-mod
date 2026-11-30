@@ -1,0 +1,10 @@
+type = "VRFW.Share.MemberInfo"
+# Each member of an exported team file and the player of a player file carry his card's look: the skin he wears and the skins he has unlocked
+# (Scripts/card_skin.lua, ShareMember.CardSkin; docs/framework/card-skins.md). Information only: an import never writes it.
+schema = 1
+
+[[add]]
+id = "card_skin"
+kinds = ["team", "player"]
+field = "VRFW.card_skin"
+provide = "ShareMember.CardSkin"

@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03031250"
+moves = [
+  { move = 0x31ABD82E, level = 1 },                         # Circus Block
+  { move = 0x66F2BE21, level = 15 },                        # Leaping Thunder
+  { move = 0x4CDC2C6B, level = 38 },                        # Shooting Star
+  { move = 0x4E5B398C, level = 55 },                        # Acrobat Bomber
+]
+
+[[edit.cards]]
+id = 0x3F3ED2D4  # DF/FW · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 173, control = 171, technique = 161, pressure = 270, physical = 227, intelligence = 270, agility = 220, freedom = 225 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03031250_imperial_circus"
+blocks = ["ie3_count_acrobat_team_max4", "ie3_techniquepower_self_chain_shoot_4", "ie3_card_c03031250"]
+icon = "VictoryRoadDeluxe.passive_chain_shoot_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03031250"
+passive = "c03031250_imperial_circus"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03031250"
+tags = ["acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03031250"
+passive = "signature_c03031250"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03031250"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Imperial Circus[C]\\nPer «Acrobat» teammate on the pitch:\\n[CPASSIVE01]chain shot[C] power [CPASSIVE01]+4%[C] (max 4)"
+description.es = "[CPASSIVE01]Circo imperial[C]\\nPor cada compañero «Acróbata» en el campo:\\npoder de [CPASSIVE01]tiro encadenado[C] [CPASSIVE01]+4 %[C] (máx. 4)"
+description.fr = "[CPASSIVE01]Cirque impérial[C]\\nPar coéquipier «Acrobate» sur le terrain :\\npuissance de [CPASSIVE01]tir enchaîné[C] [CPASSIVE01]+4 %[C] (max 4)"
+description.de = "[CPASSIVE01]Imperialer Zirkus[C]\\nPro «Akrobat»-Mitspieler auf dem Platz:\\n[CPASSIVE01]Kettenschuss[C]-Stärke [CPASSIVE01]+4 %[C] (max. 4)"
+description.it = "[CPASSIVE01]Circo imperiale[C]\\nPer ogni compagno «Acrobata» in campo:\\npotenza di [CPASSIVE01]tiro concatenato[C] [CPASSIVE01]+4%[C] (max 4)"
+description.pt = "[CPASSIVE01]Circo imperial[C]\\nPor cada colega «Acrobata» em campo:\\npoder de [CPASSIVE01]remate encadeado[C] [CPASSIVE01]+4%[C] (máx. 4)"
+description.ja = "[CPASSIVE01]帝国のサーカス[C]\\nピッチ上の「アクロバット」の味方1人につき：\\n[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+4％[C]（最大4人）"
+description.zh_hans = "[CPASSIVE01]帝国马戏团[C]\\n场上每有1名「杂技型」的队友：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+4%[C]\\n（最多4名）"
+description.zh_hant = "[CPASSIVE01]帝國馬戲團[C]\\n場上每有1名「雜技型」的隊友：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+4%[C]\\n（最多4名）"

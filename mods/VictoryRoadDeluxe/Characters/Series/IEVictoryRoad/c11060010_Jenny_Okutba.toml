@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11060010"  # Jenny Okutba
+moves = [
+  { move = 0x3D794772, level = 13 },                        # Deep Diver
+  { move = 0x1C4D4906, level = 20 },                        # Whirlpool
+  { move = 0xDCF43422, level = 30 },                        # Aurora Dribble
+  { move = 0x5E5AF1A9, level = 38 },                        # Northern Impact
+]
+
+[[edit.cards]]
+id = 0x73BF3A1C  # DF/MF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 234, control = 197, technique = 204, pressure = 236, physical = 259, intelligence = 288, agility = 184, freedom = 221 }
+cells = { rogue_rarity = 3 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11060010_high_tide_on_the_flank"
+blocks = ["ievr_a_count_eastwind_team_max3", "ievr_a_movespeed_self_4", "ievr_a_card_c11060010"]
+icon = "VictoryRoadDeluxe.passive_speed_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11060010"
+passive = "c11060010_high_tide_on_the_flank"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11060010"
+tags = ["speedster", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11060010"
+passive = "signature_c11060010"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11060010"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]High Tide on the Flank[C]\\nPer teammate from [CPASSIVE01]Eastwind[C] on the pitch:\\nmove speed [CPASSIVE01]+4%[C] (max 3)"
+description.es = "[CPASSIVE01]Pleamar en el flanco[C]\\nPor cada aliado de [CPASSIVE01]Eastwind[C] en el campo:\\nvelocidad de movimiento [CPASSIVE01]+4 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Marée haute sur le flanc[C]\\nPar allié d'[CPASSIVE01]Eastwind[C] sur le terrain :\\nvitesse de déplacement [CPASSIVE01]+4 %[C] (max 3)"
+description.de = "[CPASSIVE01]Flut auf der Flanke[C]\\nPro Mitspieler von [CPASSIVE01]Eastwind[C] auf dem Platz:\\nLaufgeschwindigkeit [CPASSIVE01]+4 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Alta marea sulla fascia[C]\\nPer ogni alleato di [CPASSIVE01]Eastwind[C] in campo:\\nvelocità di movimento [CPASSIVE01]+4%[C] (max 3)"
+description.pt = "[CPASSIVE01]Maré Cheia no Flanco[C]\\nPor cada aliado de [CPASSIVE01]Toufuu[C] em campo:\\nvelocidade de movimento [CPASSIVE01]+4%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]サイドの満ち潮[C]\\nピッチ上の[CPASSIVE01]東風異国館[C]の味方1人につき：移動速度[CPASSIVE01]+4％[C]\\n（最大3人）"
+description.zh_hans = "[CPASSIVE01]边路涨潮[C]\\n场上每有1名[CPASSIVE01]东风异国馆[C]的队友：移动速度[CPASSIVE01]+4%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]邊路漲潮[C]\\n場上每有1名[CPASSIVE01]東風異國館[C]的隊友：移動速度[CPASSIVE01]+4%[C]\\n（最多3名）"

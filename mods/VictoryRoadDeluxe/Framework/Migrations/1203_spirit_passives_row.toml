@@ -1,0 +1,15 @@
+type = "VRFW.Framework.Migration"
+# The part SpiritPassives folded into the base (2026-11-26, docs/plans/mod-reorganisation-plan.md phase 1): its switch row,
+# made from its part.toml under the folder name SpiritPassives, is the options.toml row spirit_passives; the stored choice is kept.
+schema = 1
+number = 1203
+id = "VictoryRoadDeluxe.spirit_passives_row"
+description = "The part switch VictoryRoadDeluxe.SpiritPassives becomes the row VictoryRoadDeluxe.spirit_passives with its stored value"
+phase = "data"
+
+# keep_target: a choice made on the new row wins over an older one left beside it.
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_option_row"
+from = "VictoryRoadDeluxe.SpiritPassives"
+to = "VictoryRoadDeluxe.spirit_passives"
+if_target = "keep_target"

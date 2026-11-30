@@ -1,0 +1,76 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c07100080"  # Nigel August
+birthday = { month = 6, day = 6 }
+moves = [
+  { move = 0x7FE98F60, level = 13 },                        # Ganymede Ray
+  { move = 0xABA58912, level = 20 },                        # Ignited Steal
+  { move = 0x3B8D915B, level = 30 },                        # Meteor Shower
+  { move = 0xAE2B3429, level = 38 },                        # Atomic Flare
+]
+
+[[edit.cards]]
+id = 0x491B92F4  # FW/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 302, control = 244, technique = 236, pressure = 157, physical = 200, intelligence = 176, agility = 194, freedom = 230 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Nigel August: Double Drive
+[[edit.embed.add]]
+id = "c07100080_double_drive"
+blocks = ["gx_ares_holder_fire_team", "gx_ares_techniquepower_self_shoot_5", "gx_ares_card_c07100080"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_ball"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c07100080"
+passive = "c07100080_double_drive"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c07100080"
+tags = ["striker", "cannon"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Holder]]
+id = "gx_ares_holder_fire_team"
+trait = "gx_ares_trait_fire"
+side = "team"
+others = false
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c07100080"
+passive = "signature_c07100080"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c07100080"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Double Drive[C]\\nWhile a Fire teammate has the ball: [CPASSIVE01]shot[C] power [CPASSIVE01]+5%[C]"
+description.es = "[CPASSIVE01]Doble impulso[C]\\nCuando un compañero de fuego tiene el balón:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+5 %[C]"
+description.fr = "[CPASSIVE01]Double élan[C]\\nQuand un coéquipier Feu a le ballon :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+5 %[C]"
+description.de = "[CPASSIVE01]Doppelschub[C]\\nWenn ein Feuer-Mitspieler den Ball hat:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+5 %[C]"
+description.it = "[CPASSIVE01]Doppio slancio[C]\\nQuando un compagno Fuoco ha palla:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+5%[C]"
+description.pt = "[CPASSIVE01]Impulso duplo[C]\\nQuando um colega de Fogo tem a bola:\\npoder de [CPASSIVE01]remate[C] [CPASSIVE01]+5%[C]"
+description.ja = "[CPASSIVE01]ダブルブースト[C]\\n火属性の味方がボール保持中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
+description.zh_hans = "[CPASSIVE01]双重推进[C]\\n火属性的队友持球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
+description.zh_hant = "[CPASSIVE01]雙重推進[C]\\n火屬性的隊友持球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"

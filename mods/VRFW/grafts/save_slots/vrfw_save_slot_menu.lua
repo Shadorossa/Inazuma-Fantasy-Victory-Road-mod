@@ -1,8 +1,5 @@
 -- vrfw_save_slot_menu (plain Lua 5.2 source)
 VRFW.save_slots = VRFW.save_slots or {}
-if funcLuaCommand ~= nil then
-  pcall(funcLuaCommand, @crc:CMND_VRFW_LOG@, "slot_menu chunk loaded (early)")
-end
 VRFW.slot_menu_build = "2026-11-10 v5.0"
 INCLUDE("LUA_PROG_BASE")
 INCLUDE("LUA_SAVEDATA_MANAGEMENT_MENU_INC")   -- UpdateHeader + soccer-top header helpers (+ general window inc)
@@ -11,7 +8,7 @@ INCLUDE("LUA_MENU_DEF")                       -- MENU_DEF.OpenSubWindow (options
 local loader_commands = {
   VERSION = @crc:CMND_VRFW_LOADER_VERSION@,         -- () -> api, modules (bit1 = save_slots)
   GET_SLOT = @crc:CMND_VRFW_SLOT_ACTIVE@,              -- () -> active slot 1..3
-  SLOT_INFO = 1195222835,
+  SLOT_INFO = @crc:CMND_VRFW_SLOT_INFO@,
                                                    -- Slot info fields: hour, minute, victories, maxLevel, storyPhase, gameClear, leaderCharaId, memberCount.
   SLOT_INFO_TEXT = 4119688835,
   SLOT_INFO_EXT = 1726369109,
@@ -26,11 +23,15 @@ local loader_commands = {
   LAYOUT = @crc:CMND_VRFW_SLOT_LAYOUT@,
   STORY_GET = @crc:CMND_VRFW_STORY_START_GET@,
   STORY_SET = @crc:CMND_VRFW_STORY_START_SET@,       -- CMND_VRFW_STORY_START_SET (n, 0|1) -> ok
+  BACKUP_COUNT = @crc:CMND_VRFW_BACKUP_COUNT@,       -- (n) -> how many good copies of the slot the backups hold
+  BACKUP_INFO = @crc:CMND_VRFW_BACKUP_INFO@,         -- (n, index) -> set id, date, seconds of play, kind (1 = the newest)
+  BACKUP_RESTORE = @crc:CMND_VRFW_BACKUP_RESTORE@,   -- (n, set id) -> ok (made at the next game start)
+  BACKUP_IMPORT = @crc:CMND_VRFW_BACKUP_IMPORT@,     -- (n) -> ok: opens the file picker
+  BACKUP_IMPORT_STATE = @crc:CMND_VRFW_BACKUP_IMPORT_STATE@, -- () -> idle | picking | queued | cancelled | failed
 }
 
 local TXT = {
   HEADER = "Save Slots",
-  GROUP_PLAYER = "Saves",
   GUIDE = "Choose the slot you want to play with.",
   TAB_SLOT = "Slot %d",
   TAB_LOCKED = "Slot %d · Original",
@@ -62,6 +63,14 @@ local TXT = {
   KB_FAILED = "The keyboard could not be opened.\nChoose a name from the list.",
   USE_NAME = "Use «%s» as the slot's name?",
   O_CANCEL = "Cancel",
+  BACKUP_RESTORE = "Restore a backup",
+  BACKUP_IMPORT = "Import save",
+  BACKUP_NONE = "There is no backup of Slot %d yet.",
+  BACKUP_COPY = "%s · %dh %02dm",
+  BACKUP_ASK = "Put the backup of %s into Slot %d?\nWhat the slot holds now is backed up first.",
+  BACKUP_QUEUED = "Done the next time the game starts.\nClose the game and open it again.",
+  BACKUP_FAILED = "The backup could not be prepared.\nThe slot is unchanged.",
+  BACKUP_IMPORT_BAD = "The chosen file is not a valid save.\nThe slot is unchanged.",
   O_SLOT = "Slot %d%s",
   O_ASK = "%s?",                         -- fallback (chained yes/no): one question per option
   O_CLEAR_NAME = "(no name)",
@@ -84,7 +93,6 @@ local TXT = {
 -- Row ids.
 local TXT_ID = {
   HEADER = 1041698948,   -- vrfw_slot_header
-  GROUP_PLAYER = 1425625918,   -- vrfw_slot_group_player
   GUIDE = 2857877061,   -- vrfw_slot_guide
   TAB_SLOT = 1493071877,   -- vrfw_slot_tab
   TAB_LOCKED = 1595229800,   -- vrfw_slot_tab_locked
@@ -116,6 +124,14 @@ local TXT_ID = {
   KB_FAILED = 934332807,   -- vrfw_slot_kb_failed
   USE_NAME = 2310749529,   -- vrfw_slot_use_name
   O_CANCEL = 108231991,   -- vrfw_slot_cancel
+  BACKUP_RESTORE = 669490834,   -- vrfw_slot_backup_restore
+  BACKUP_IMPORT = 2803751933,   -- vrfw_slot_backup_import
+  BACKUP_NONE = 1491230848,   -- vrfw_slot_backup_none
+  BACKUP_COPY = 1791548365,   -- vrfw_slot_backup_copy
+  BACKUP_ASK = 403115921,   -- vrfw_slot_backup_ask
+  BACKUP_QUEUED = 1984598705,   -- vrfw_slot_backup_queued
+  BACKUP_FAILED = 2765665943,   -- vrfw_slot_backup_failed
+  BACKUP_IMPORT_BAD = 2370727677,   -- vrfw_slot_backup_import_bad
   O_SLOT = 182696181,   -- vrfw_slot_option
   O_ASK = 3393123094,   -- vrfw_slot_option_ask
   O_CLEAR_NAME = 1097846848,   -- vrfw_slot_clear_name
@@ -125,29 +141,27 @@ local TXT_ID = {
   STORY_ASK = 2876748982,   -- vrfw_slot_story_ask
 }
 local LOCKED_SLOT = 1
+local LINE_JOIN = " · "   -- joins a card's level line and its extra note (the locked hint, a mod card's footer)
 local PLAYER = {1, 2, 3}
-local SLOT_RESERVED = @crc:CMND_VRFW_SLOT_RESERVED@              -- (n) -> reserved, owner, enterable, rootMenu, groupTitle
+local SLOT_RESERVED = @crc:CMND_VRFW_SLOT_RESERVED@              -- (n) -> reserved, owner, enterable, rootMenu
 local SLOT_RESERVED_LIST = @crc:CMND_VRFW_SLOT_RESERVED_LIST@    -- () -> count, slot1, slot2, ...
 local MAX_SLOT = 99       -- save engine MAX_SLOT
--- The carousel (VRFW.layer_carousel): the place of a card by its distance from the centre (px; x mirrored on the left),
--- each part's origin measured from the centre of the 424 x 700 card (y up; the band is its top 76 px) and the slide.
+-- The carousel (VRFW.layer_carousel): the place of a card by its distance from the centre (px; x mirrored on the left)
+-- and the slide; each part's origin from the card's centre comes from the card's geometry (VRFW.slot_card.geometry).
 local CAROUSEL = {
   places = {[0] = {x = 0, scale = 1, alpha = 1}, {x = 430, scale = 0.86, alpha = 0.92}, {x = 790, scale = 0.72, alpha = 0.6},
     {x = 1150, scale = 0.6, alpha = 0}},
-  band_pivot = {x = 0, y = 312}, window_pivot = {x = 0, y = -38},
   frames = 8,
 }
 local RING = 6            -- card instances of each part (two neighbours per side and one parked)
--- Group chips and position marks are further instances of the band layer, placed from the cards' attach point.
-local CHIPS = {first = RING, limit = 6, scale = 0.7, x = -748, y = 112, pitch = 309}
-local MARKS = {first = RING + 6, limit = 24, x = 0, y = -682, pitch = 26, group_gap = 26, scale = {x = 0.05, y = 0.16}}
-local ITEMS = {}          -- the carousel's cards in order: { slot, group, reserved = { owner, p, locked } }
-local GROUPS = {}         -- { title, first, size, at }: `first` and `at` are 0-based items
+-- The position marks are further instances of the band layer, placed from the cards' attach point (`y` from the card's
+-- geometry); band instances 6..11 are the «Game modes» scene's arrows (Interface/Menus/modes_hub.toml), unused here.
+local MARKS = {first = RING + 6, limit = 24, x = 0, pitch = 26, group_gap = 26, scale = {x = 0.05, y = 0.16}}
+local ITEMS = {}          -- the carousel's cards in order: { slot, reserved = { owner, p, locked } }
+local GROUPS = {}         -- { size }: the player slots, then each mod's slots (a wider gap between their marks)
 local carousel = nil
 local opened = false
 VRFW.save_slots_reserved = {}
--- Path of the 1.x art.
-local ART_PATH = "#/menu/220_img/vrfw_slot/vrfw_slot_base.g4tx"
 -- Art of v4.1.
 local ART = {
   tex = 2144005326,
@@ -157,23 +171,25 @@ local ART = {
   emblem_generic = 28802727,                                               -- 128x128 fallback
   ri_vic = 2432256778, ri_time = 991268618, ri_saved = 533990963,
 }
--- retail row icons of the "Guardar" list (save01_02.g4tx), used unchanged on the title bands
-local RETAIL_ICONS = {
-  row_tex = 1253411383, row_on = 3989988929, row_off = 3208381064,   -- save_icon_list_s01_on / _off
-}
-local ROW_OK = 3292070381
+-- the card's parts shared with the other card screens (VRFW.slot_card: retail row icons, the "current" mark, window
+-- nodes, number primitives, band nodes); bound in OnInit, when the shared helpers are loaded
+local RETAIL_ICONS, ROW_OK, N, P, BAND
+local function BindSlotCard()
+  local card = VRFW.slot_card
+  RETAIL_ICONS, ROW_OK, N, P, BAND = card.RETAIL_ICONS, card.CURRENT_MARK, card.NODES, card.PRIMS, card.BAND
+end
 local MENU = 2103230976
 local KEY_RESULT = 2449975398
 
 -- layers
-local L_ROW = 3455690937        -- save01_02_list_item (4 instances: the title bands)
+local L_ROW = @crc:save01_02_list_item@        -- save01_02_list_item (4 instances: the title bands)
 local L_ROWBASE = 2782306059    -- save01_01_list_attach_base (cloned layout: 4 row locators)
 local L_WINBASE = 3903826878
 local L_WIN = 536044352
-local L_HEADER = 575058101      -- mainmenu90_01_header
-local L_GUIDE_LINE = 3078308064 -- mainmenu90_05_content_guide_line01
-local L_CURSOR = 2296367164     -- cmn05_01_cursor
-local L_BTN_GUIDE = 1138543975  -- mainmenu01_06_base_button_guide
+local L_HEADER = @crc:mainmenu90_01_header@      
+local L_GUIDE_LINE = @crc:mainmenu90_05_content_guide_line01@ 
+local L_CURSOR = @crc:cmn05_01_cursor@     
+local L_BTN_GUIDE = @crc:mainmenu01_06_base_button_guide@  
 local WIN_LABELS = {1743182552, 482811290, 1807756556, 4121213103, 1619730113, 4186066811}   -- the windows' attach labels (objbin); the last two: vrfw_slot_win05 / 06
 
 local C = {
@@ -183,8 +199,6 @@ local C = {
   MESH_VISIBLE = @crc:CMND_SET_MESH_VISIBLE@,  -- (layer, mesh, bool, idx)
   LAYER_VISIBLE = @crc:CMND_SET_LAYER_VISIBLE@,  -- (layer, idx, bool)
   SPRITE = 558735651,         -- (layer, textureCrc, spriteCrc, nodeCrc, 0, idx)
-  LOAD_TEX = @crc:CMND_LOAD_MENU_RES_TEXTURE@,       -- CMND_LOAD_MENU_RES_TEXTURE (path)
-  TEX_LOADING = 1506186496,   -- (textureCrc) -> true while still loading (kizuna_town_menu_inc)
   PRIM_INDEX = @crc:CMND_SEARCH_PRIM_INDEX@,    -- CMND_SEARCH_PRIM_INDEX (layer, idx, primName) -> prim
   PRIM_VALUE = 3609943765,    -- (layer, idx, prim, value)
   PRIM_VISIBLE = 1233047821,  -- (layer, idx, primName, bool)
@@ -195,7 +209,7 @@ local C = {
   FOCUS_ACTIVE = @crc:CMND_IS_CTRL_FOCUS_ACTIVE@,   -- CMND_IS_CTRL_FOCUS_ACTIVE (layer)
   FOCUS_IDX = 2603265800,     -- (layer) -> focused instance
   FOCUS_SET = 3466097042,     -- (layer, idx) set the focused instance (retail OnChangeLayerGroup)
-  FOCUS_MARK = 1778826357,    -- (layer, idx, bool) (retail OnChangeFocus)
+  FOCUS_MARK = @crc:CMND_LAYER_SET_FOCUS@,    -- (layer, idx, bool) (retail OnChangeFocus)
   LIST_NUM = 3252599449,      -- (layer, count) (retail OnOpenLayer of the list)
   CURSOR_LOC = @crc:CMND_SET_CURSOR_LOCATOR@,
   GUIDE_SET = 2209673388,     -- button guide (menu, layer, texts, icons, a, b, c)
@@ -236,7 +250,7 @@ local function LoadTexts()
   end
 end
 
-local SUB_WINDOW = 968210065      -- sub_window
+local SUB_WINDOW = @crc:sub_window@      
 local KB_MENU = 1671247147        -- keyboard_input_menu
 local PLACEHOLDER_TEXT = 968662090 -- any valid text id; every row is overwritten with SUBWIN_TEXT
 -- Extra keys on the rows (MENU_CMD_INFO added by slot_build.py).
@@ -255,39 +269,13 @@ local K_FUNC4, I_FUNC4 = 1435897304 --[[CMD_FUNC4]], 2085238077 --[[<CMD_FUNC4>]
 -- The reserved card's provider `reset` (button text id, texts, run) uses CMD_FUNC2, which this screen does not use and polls in Step like X.
 local K_FUNC2, I_FUNC2 = 3170216173 --[[CMD_FUNC2]], 2387151820 --[[<CMD_FUNC2>]]
 local G_DUP = 1825141567
--- Groups (L1 / R1).
-local K_GROUP_PREVIOUS, K_GROUP_NEXT = 3559725168, 2955903379
-local G_GROUP, I_R1, K_R1 = 2511301214 --[[vrfw_slot_guide_group]], 1596629152 --[[<CMD_FUNCR1>]], 942075773 --[[CMD_FUNCR1]]
+-- The slot's backups: CMD_FUNC2 on a player card (polled in Step like the provider's reset).
+-- GUIDE = vrfw_slot_guide_backups; LIST_MAX = the copies of a slot offered at most in the restore list, newest first;
+-- on = the loader answers the backup commands.
+local BACKUPS = {GUIDE = 2318562920, LIST_MAX = 12, SECONDS_PER_HOUR = 3600, SECONDS_PER_MINUTE = 60, on = false}
 local MENU_CTRL, CHECK_INPUT = 1332654303, @crc:CMND_CHECK_INPUT_CMD@   -- (MENU_CTRL, cmd)
 local SE_OK, SE_DECIDE, SE_BACK = 3848881948, 4235359837, 202039849
 
-local N = {
-  TITLE = 3034079643,
-  CAT = {713023922, 3010899976, 3295772830, 1511331133, 756164011, 3021698065},
-  SUB = {3220414085, 653971263, 1375600553, 3482937866},
-  DATE = 1259583259,
-  STORY_IMG = 3518571570,
-  STORY_IMG_NODE = 2597729045, -- savedata_story_img01_dmy (sprite target)
-  CH_IMG = 2041544085,
-  CH_IMG_NODE = 799111224,     -- savedata_ch_img01_dmy (texture slot)
-  STORY_STAR = 4023127831,
-  CH_STARS = {2046236296, 3774760754, 2549708708, 161341959, 2124075665, 3885204267, 2425664445, 2862636, 1999412922},
-  FACES = {616408107, 3182753169, 3400779015, 1423397028, 600858674, 3134796168, 3453878558, 1566645391, 711339033, 1252107772},
-  PLATFORM = {4063249485, 2766120397, 1037497463, 1255261409, 3568652610},
-  PLATFORM_NODES = {3110032234, 2201512143, 439433589, 1832258019, 4082277440},
-  MODE_PLATES = {2824491253, 827523407},
-  COLONS = {2607508411, 1633965784},
-  VICTORY_MESH = {1177874785, 3542215152},
-  BASE_NODE = 3786803635,      -- save_info_base01 (the body sprite target)
-}
-local P = {
-  H = 973998683, M = 1292450509, S = 3556797303,              -- retail total play time (off screen, hidden)
-  H2 = 683386293, M2 = 1606194467, S2 = 3333801113,           -- compare copy (hidden)
-  MAX = 4178101926, MAX2 = 1610716956,                        -- MAX: row 3 count (victories / fragments); MAX2 hidden
-  AVG = 2856230673, AVG2 = 859295403,                         -- retail players (off screen, hidden)
-  VIC = 3602710871, VIC_BIG = 1337217261,                     -- retail victories (off screen, hidden)
-}
-local HIDDEN_PRIMS = {P.H, P.M, P.S, P.H2, P.M2, P.S2, P.MAX2, P.AVG, P.AVG2, P.VIC, P.VIC_BIG}
 
 local info = {}
 local names = {unnamed = {}}
@@ -307,35 +295,25 @@ local function Provider(owner)
   return type(p) == "table" and p or {}
 end
 
--- The chip text of the group of mod `owner`: its declared text key ([[VRFW.SaveSlot]] group_title), else the mod id.
-local function GroupTitle(owner, text_key)
-  if type(text_key) == "string" and text_key ~= "" then
-    local ok, s = pcall(funcLuaCommand, C.TEXT_GET, CRC32(text_key))
-    if ok and type(s) == "string" and s ~= "" then
-      return s
-    end
-  end
-  return owner
-end
-
--- Builds the cards and their groups: the player slots first, then one group per mod that owns slots.
+-- Builds the cards and their groups: the player slots first, then one group per mod that owns slots; every slot of a
+-- mod is a card of its own.
 -- A mod's slot has a card while its mode can be entered, or while its provider shows it locked.
 local function BuildItems()
   ITEMS, GROUPS = {}, {}
   for _, n in ipairs(PLAYER) do
-    ITEMS[#ITEMS + 1] = {slot = n, group = 1}
+    ITEMS[#ITEMS + 1] = {slot = n}
   end
-  GROUPS[1] = {title = TXT.GROUP_PLAYER, first = 0, size = #ITEMS}
+  GROUPS[1] = {size = #ITEMS}
   local list = {Call(SLOT_RESERVED_LIST)}
   local owners, slots_of = {}, {}
   for k = 2, 1 + Int(list[1]) do
     local n = Int(list[k])
-    local reserved, owner, enterable, _, text_key = Call(SLOT_RESERVED, n)
+    local reserved, owner, enterable = Call(SLOT_RESERVED, n)
     if reserved == true and type(owner) == "string" and owner ~= "" then
       local p = Provider(owner)
       if enterable == true or p.locked == true then
         if slots_of[owner] == nil then
-          slots_of[owner] = {title = GroupTitle(owner, text_key)}
+          slots_of[owner] = {}
           owners[#owners + 1] = owner
         end
         table.insert(slots_of[owner], {slot = n, reserved = {owner = owner, p = p, locked = enterable ~= true}})
@@ -343,10 +321,8 @@ local function BuildItems()
     end
   end
   for _, owner in ipairs(owners) do
-    local g = #GROUPS + 1
-    GROUPS[g] = {title = slots_of[owner].title, first = #ITEMS, size = #slots_of[owner]}
+    GROUPS[#GROUPS + 1] = {size = #slots_of[owner]}
     for _, it in ipairs(slots_of[owner]) do
-      it.group = g
       ITEMS[#ITEMS + 1] = it
     end
   end
@@ -394,7 +370,7 @@ end
 
 -- Returns the team emblem texture.
 local function EmblemTex(em)
-  return "#/menu/200_icon/01_icon_emblem/" .. em .. ".g4tx", em
+  return VRFW.atlases.EMBLEM_FOLDER .. em .. ".g4tx", em
 end
 
 -- The card instance i shows; nil when it shows none.
@@ -525,17 +501,21 @@ local function Sprite(idx, tex, sprite, node)
   funcLuaMenuCommand(C.SPRITE, L_WIN, tex, sprite, node, 0, idx)
 end
 
-local wait_tex = {}
+local FillCards   -- defined below (a texture that comes in draws the cards again)
 local windows_ready = false
-local wait_frames = 0
+
+-- True once texture `crc` came in through LoadTexture.
 local function TexReady(crc)
-  if funcLuaCommand(C.TEX_LOADING, crc) == true then
-    if wait_frames < 900 then
-      wait_tex[crc] = true
+  return VRFW.paint.texture_in(crc)
+end
+
+-- Asks for texture file `path`; the cards are drawn again when it comes in.
+local function LoadTexture(path)
+  VRFW.paint.texture(path, "VRFW.save_slots.card_art", function()
+    if opened then
+      FillCards()
     end
-    return false
-  end
-  return true
+  end)
 end
 
 -- Draws the row 4 value.
@@ -548,7 +528,7 @@ local function TimeText(idx, s, visible)
       t = string.format("%d:%02d:%02d", math.floor(secs / 3600), math.floor(secs / 60) % 60, secs % 60)
     end
   end
-  Text(idx, N.TITLE, t)
+  Text(idx, N.TIME, t)
 end
 
 -- Draws the row 3 value.
@@ -588,35 +568,7 @@ end
 
 -- everything a card can show, off (the fill functions turn on what they use)
 local function ClearCard(idx)
-  Text(idx, N.TITLE, "")
-  for _, node in ipairs(N.CAT) do
-    Text(idx, node, "")
-  end
-  for _, node in ipairs(N.SUB) do
-    Text(idx, node, "")
-  end
-  Text(idx, N.DATE, "")
-  for _, m in ipairs(N.CH_STARS) do
-    Mesh(idx, m, false)
-  end
-  for k = 1, #N.FACES do
-    Mesh(idx, N.FACES[k], false)
-  end
-  for _, m in ipairs(N.VICTORY_MESH) do
-    Mesh(idx, m, false)
-  end
-  Mesh(idx, N.STORY_IMG, false)
-  Mesh(idx, N.CH_IMG, false)
-  Mesh(idx, N.STORY_STAR, false)
-  for _, name in ipairs(HIDDEN_PRIMS) do
-    SetPrim(idx, name, 0, false)
-  end
-  CountPrim(idx, 0, false)
-  TimeText(idx, nil, false)
-  for _, m in ipairs(N.COLONS) do
-    Mesh(idx, m, false)
-  end
-  RowIcons(idx, "none")
+  VRFW.slot_card.blank_window(idx)
 end
 
 local function FillReservedWindow(idx, it)
@@ -637,7 +589,11 @@ local function FillReservedWindow(idx, it)
     Mesh(idx, N.STORY_IMG, true)
   end
   Text(idx, N.CAT[6], ResText(p.title, it) or it.reserved.owner)
-  Text(idx, N.SUB[1], tostring(d.line or ""))
+  local line = tostring(d.line or "")
+  if d.footer ~= nil then
+    line = line .. LINE_JOIN .. tostring(d.footer)
+  end
+  Text(idx, N.SUB[1], line)
   local rows = type(d.rows) == "table" and d.rows or {}
   for r = 1, 3 do
     local row = rows[r]
@@ -655,9 +611,6 @@ local function FillReservedWindow(idx, it)
   TimeText(idx, s, s.exists)
   Text(idx, N.CAT[5], TXT.T_SAVED)
   Text(idx, N.DATE, s.exists and s.date or tostring(d.empty or TXT.EMPTY_HINT))
-  if d.footer ~= nil then
-    Text(idx, N.SUB[4], tostring(d.footer))
-  end
   RowIcons(idx, "reserved", it)
 end
 
@@ -677,7 +630,7 @@ local function FillWindow(idx)
     -- the dashed circle + plus is in the body (vrfw_slot_card_empty_*, SetBase)
     Text(idx, N.CAT[6], TXT.NEW_GAME)
     Text(idx, N.SUB[1], TXT.EMPTY_HINT)
-    Text(idx, N.SUB[4], has_ext and TXT.HINT_EMPTY or "")
+    Text(idx, N.TITLE, has_ext and TXT.HINT_EMPTY or "")
     return
   end
   local ch = Chapter(s)
@@ -694,12 +647,15 @@ local function FillWindow(idx)
       etex, esprite = CRC32(epath), CRC32(ename)
     end
   end
-  TexReady(ART.tex)
   Sprite(idx, etex, esprite, N.CH_IMG_NODE)
   Mesh(idx, N.CH_IMG, true)
   local team = s.teamName ~= "" and s.teamName or TXT.NO_TEAM
   Text(idx, N.CAT[6], team)
-  Text(idx, N.SUB[1], string.format(TXT.LEVEL_LINE, Int(s.avgLevel)))
+  local level_line = string.format(TXT.LEVEL_LINE, Int(s.avgLevel))
+  if n == LOCKED_SLOT then
+    level_line = level_line .. LINE_JOIN .. TXT.HINT_LOCKED
+  end
+  Text(idx, N.SUB[1], level_line)
   local function Num(textId, v)
     return funcLuaCommand(C.TEXT_NUM, funcLuaCommand(C.TEXT_GET, textId), "NUM", v)
   end
@@ -714,9 +670,6 @@ local function FillWindow(idx)
   TimeText(idx, s, true)
   Text(idx, N.CAT[5], TXT.T_SAVED)
   Text(idx, N.DATE, s.date)
-  if n == LOCKED_SLOT then
-    Text(idx, N.SUB[4], TXT.HINT_LOCKED)
-  end
   RowIcons(idx, "slot")
 end
 
@@ -734,7 +687,6 @@ local function SetBase(i)
   elseif it.reserved ~= nil then
     local t, b = ResArt(it, on and "body_on" or "body_off")
     if t ~= nil then
-      TexReady(t)
       Sprite(i, t, b, N.BASE_NODE)
       return
     end
@@ -746,7 +698,6 @@ local function SetBase(i)
   else
     sp = on and ART.card_on or ART.card_off
   end
-  TexReady(ART.tex)
   Sprite(i, ART.tex, sp, N.BASE_NODE)
 end
 
@@ -757,13 +708,6 @@ local function RowText(it)
   return TabLabel(it.slot)
 end
 
--- band nodes and meshes (save01_02): the two texts, the plate of the unfocused state, the icon dummies, the "current" mark
-local BAND = {
-  text_on = 931545948, text_off = 3705682548,               -- _text_list01_on / _text_list01_off
-  plate_on = 496140502, plate_off = 3517400201,             -- list_base_s01_on / list_base_s01_off (node and sprite names)
-  icon_on = 2880627768, icon_ok = 3688370359, icon_off = 2527308690,   -- list_icon_dmy_s01_on / _ok / _off (nodes)
-  icon_meshes = {376662541, 1712955010, 3232607807},        -- _list_icon_dmy_s01_on / _ok / _off (meshes)
-}
 
 -- retail "Guardar" row icon (save_icon_list_s01) on the icon dummies of band instance i
 local function RetailBandIcons(i)
@@ -786,7 +730,6 @@ local function SetupRow(i)
   local bt, bon = ResArt(it, "band_on")
   local _, boff = ResArt(it, "band_off")
   if bt ~= nil and boff ~= nil then
-    TexReady(bt)
     funcLuaMenuCommand(C.SPRITE, L_ROW, bt, bon, BAND.plate_on, 0, i)
     funcLuaMenuCommand(C.SPRITE, L_ROW, bt, boff, BAND.plate_off, 0, i)
   else
@@ -797,7 +740,6 @@ local function SetupRow(i)
   local itex, ion = ResArt(it, "icon")
   local _, ioff = ResArt(it, "icon_off")
   if itex ~= nil then
-    TexReady(itex)
     funcLuaMenuCommand(C.SPRITE, L_ROW, itex, ion, BAND.icon_on, 0, i)
     funcLuaMenuCommand(C.SPRITE, L_ROW, itex, ion, BAND.icon_ok, 0, i)
     funcLuaMenuCommand(C.SPRITE, L_ROW, itex, ioff or ion, BAND.icon_off, 0, i)
@@ -809,6 +751,11 @@ end
 -- Returns whether slot n can be renamed (Accept always).
 local function CanRename(n)
   return has_ext and n ~= nil and info[n] ~= nil and info[n].exists
+end
+
+-- The backups of a slot can be opened (the loader answers the backup commands; never the locked slot).
+function BACKUPS.can(n)
+  return BACKUPS.on and n ~= nil and n ~= LOCKED_SLOT
 end
 
 local function CanDelete(n)
@@ -823,9 +770,6 @@ local function UpdateButtonGuide()
     table.insert(icons, icon)
     table.insert(cmds, cmd)
     table.insert(z, 0)
-  end
-  if #GROUPS > 1 then
-    Add(G_GROUP, I_R1, K_R1)
   end
   if it ~= nil and it.reserved ~= nil then
     local rs = not it.reserved.locked and it.reserved.p.reset or nil
@@ -842,6 +786,9 @@ local function UpdateButtonGuide()
     end
     if CanDelete(it.slot) then
       Add(G_DELETE, I_FUNC3, K_FUNC3)
+    end
+    if BACKUPS.can(it.slot) then
+      Add(BACKUPS.GUIDE, I_FUNC2, K_FUNC2)
     end
   end
   funcLuaMenuCommand(C.GUIDE_SET, MENU, L_BTN_GUIDE, texts, icons, z, z, z)
@@ -933,7 +880,7 @@ local function LoadCardTextures(s)
   for _, path in ipairs(paths) do
     if not loaded_tex[path] then
       loaded_tex[path] = true
-      funcLuaMenuCommand(C.LOAD_TEX, path)
+      LoadTexture(path)
     end
   end
 end
@@ -959,7 +906,7 @@ local function FillCard(i)
   SetBase(i)
 end
 
-local function FillCards()
+FillCards = function()
   for i = 0, RING - 1 do
     FillCard(i)
   end
@@ -994,7 +941,7 @@ end
 
 local subwin_result = -1
 
-function vrfw_save_slots_on_sub_window(a1)
+function VRFW_save_slots_on_sub_window(a1)
   subwin_result = type(a1) == "number" and a1 or -1
   Log("subwindow callback", tostring(a1))
   funcLuaCommand(C.CLOSE_MENU, SUB_WINDOW)
@@ -1021,7 +968,7 @@ local function Choose(tag, options)
   local opened = false
   if MENU_DEF ~= nil and MENU_DEF.OpenSubWindow ~= nil then
     funcLuaMenuCommand(C.MENU_ACTIVE, MENU, false)
-    MENU_DEF.OpenSubWindow("vrfw_save_slots_on_sub_window", "", #ids, ids, 9, 0, {}, 0, false, false, 15)
+    MENU_DEF.OpenSubWindow("VRFW_save_slots_on_sub_window", "", #ids, ids, 9, 0, {}, 0, false, false, 15)
     for i = 1, #options do
       funcLuaCommand(C.SUBWIN_TEXT, i - 1, options[i])
     end
@@ -1349,6 +1296,68 @@ local function Decide(i)
   end
 end
 
+-- Restore: the player picks one of the slot's copies; it is put back at the next game start.
+function BACKUPS.restore(n)
+  local count = math.min(Call(loader_commands.BACKUP_COUNT, n) or 0, BACKUPS.LIST_MAX)
+  if count <= 0 then
+    Message(string.format(TXT.BACKUP_NONE, n))
+    return
+  end
+  local ids, dates, opts = {}, {}, {}
+  for k = 1, count do
+    local id, date, seconds = Call(loader_commands.BACKUP_INFO, n, k)
+    if type(id) == "string" and id ~= "" then
+      seconds = type(seconds) == "number" and seconds or 0
+      table.insert(ids, id)
+      table.insert(dates, date)
+      table.insert(opts, string.format(TXT.BACKUP_COPY, date, math.floor(seconds / BACKUPS.SECONDS_PER_HOUR), math.floor(seconds % BACKUPS.SECONDS_PER_HOUR / BACKUPS.SECONDS_PER_MINUTE)))
+    end
+  end
+  table.insert(opts, TXT.O_CANCEL)
+  local k = Choose("backup copy", opts)
+  if k <= 0 or not Ask(string.format(TXT.BACKUP_ASK, dates[k], n)) then
+    return
+  end
+  local ok = Call(loader_commands.BACKUP_RESTORE, n, ids[k])
+  Log("backup restore", n, ids[k], ok == true)
+  Message(ok == true and TXT.BACKUP_QUEUED or TXT.BACKUP_FAILED)
+end
+
+-- Import: the file picker opens in the backups folder; the picked game save is put into the slot at the next game start.
+-- The screen acts on no key while this coroutine runs (every callback checks it), so the wait needs no input switch.
+function BACKUPS.import(n)
+  if Call(loader_commands.BACKUP_IMPORT, n) ~= true then
+    Message(TXT.BACKUP_FAILED)
+    return
+  end
+  local state = "picking"
+  while state == "picking" do
+    coroutine.yield()
+    state = Call(loader_commands.BACKUP_IMPORT_STATE)
+  end
+  Log("backup import", n, tostring(state))
+  if state == "queued" then
+    Message(TXT.BACKUP_QUEUED)
+  elseif state ~= "cancelled" then
+    Message(TXT.BACKUP_IMPORT_BAD)
+  end
+end
+
+-- Handles CMD_FUNC2 on a player card (the slot's backups).
+function BACKUPS.open(i)
+  local n = SlotAt(i)
+  if not BACKUPS.can(n) then
+    return
+  end
+  funcLuaCommand(C.SE, SE_OK)
+  local k = Choose("backups", {TXT.BACKUP_RESTORE, TXT.BACKUP_IMPORT, TXT.O_CANCEL})
+  if k == 1 then
+    BACKUPS.restore(n)
+  elseif k == 2 then
+    BACKUPS.import(n)
+  end
+end
+
 -- Handles X (duplicate).
 local function Duplicate(i)
   local it = ItemAt(i)
@@ -1374,9 +1383,8 @@ local function Duplicate(i)
   end
 end
 
-local LAYER_SET, LAYER_SCALE = @crc:CMND_SET_LAYER_LOCAL_POS@, @crc:CMND_SET_LAYER_LOCAL_SCALE@   -- (layer, x, y, z, instance)
 local ANIME_FOCUS, ANIME_BUTTON = 2734777837, 973515837   -- Focus, button
-local marked = {item = nil, group = nil, count = 0}
+local marked = {item = nil, count = 0}
 
 -- Makes instance i (the carousel's centre card) the list's focused row.
 local function FocusCard(i)
@@ -1391,26 +1399,6 @@ local function FocusCard(i)
   focus = i
   SetBase(before)
   SetBase(i)
-end
-
--- The group chips: one small band per group, shown while there is more than one group.
-local function SetupChips()
-  for k = 1, CHIPS.limit do
-    local i = CHIPS.first + k - 1
-    local group = #GROUPS > 1 and GROUPS[k] or nil
-    funcLuaMenuCommand(C.LAYER_VISIBLE, L_ROW, i, group ~= nil)
-    if group ~= nil then
-      funcLuaMenuCommand(LAYER_SET, L_ROW, CHIPS.x + (k - 1) * CHIPS.pitch, CHIPS.y, 0, i)
-      funcLuaMenuCommand(LAYER_SCALE, L_ROW, CHIPS.scale, CHIPS.scale, 1, i)
-      funcLuaMenuCommand(C.TEXT, L_ROW, BAND.text_on, group.title, i)
-      funcLuaMenuCommand(C.TEXT, L_ROW, BAND.text_off, group.title, i)
-      funcLuaMenuCommand(C.MESH_VISIBLE, L_ROW, ROW_OK, false, i)
-      RetailBandIcons(i)
-    end
-  end
-  if #GROUPS > CHIPS.limit then
-    Log("WARN", #GROUPS, "groups, chips for the first", CHIPS.limit)
-  end
 end
 
 -- The position marks: one small plate per card, a wider gap between groups.
@@ -1438,32 +1426,17 @@ local function MarkLook(item, on)
   end
 end
 
-local function ChipLook(group, on)
-  if group <= CHIPS.limit then
-    funcLuaMenuCommand(C.ANIME, L_ROW, CHIPS.first + group - 1, ANIME_FOCUS, on and 0 or 2, ANIME_BUTTON)
-  end
-end
-
--- The centre card changed: the focused row, the guide, the lit mark and the lit chip follow it.
+-- The centre card changed: the focused row, the guide and the lit mark follow it.
 local function CentreChanged()
   FocusCard(carousel:centre_instance())
   UpdateButtonGuide()
   local item = carousel:centre_item()
-  local group = ITEMS[item + 1].group
-  GROUPS[group].at = item
   if item ~= marked.item then
     if marked.item ~= nil then
       MarkLook(marked.item, false)
     end
     MarkLook(item, true)
     marked.item = item
-  end
-  if group ~= marked.group and #GROUPS > 1 then
-    if marked.group ~= nil then
-      ChipLook(marked.group, false)
-    end
-    ChipLook(group, true)
-    marked.group = group
   end
 end
 
@@ -1488,17 +1461,6 @@ local function MoveToInstance(i)
   end
 end
 
--- Switches to the next (1) or previous (-1) group: its card last seen, else its first one.
-local function MoveGroup(direction)
-  local group = ITEMS[carousel:centre_item() + 1].group
-  local to = GROUPS[(group - 1 + direction) % #GROUPS + 1]
-  funcLuaCommand(C.SE, SE_OK)
-  Log("group", to.title, "card", (to.at or to.first) + 1, "of", #ITEMS)
-  carousel:jump(to.at or to.first)
-  FillCards()
-  CentreChanged()
-end
-
 --@lib vrfw_menu_kit.lua#StartCo
 
 local IDENT_KEY = "vrfw_slot_screen_identified"
@@ -1509,13 +1471,14 @@ local function LogIdentification()
   end
   VRFW.param.replace(IDENT_KEY, now, "plain")
   if now == 1 then
-    Log("screen identified as", VRFW.save_slots.IDENTIFIED, "by the framework's fingerprint (require vrfw_save_slots_on_sub_window)")
+    Log("screen identified as", VRFW.save_slots.IDENTIFIED, "by the framework's fingerprint (require VRFW_save_slots_on_sub_window)")
   else
     Log("WARN screen not identified by the framework's fingerprint: its patch folder did not run")
   end
 end
 
 function OnInit()
+  BindSlotCard()
   LoadTexts()
   LogIdentification()
   Log("OnInit build", VRFW.slot_menu_build, "MENU_DEF", MENU_DEF ~= nil and MENU_DEF.OpenSubWindow ~= nil and "yes" or "no")
@@ -1537,10 +1500,13 @@ function OnInit()
     LOCKED_SLOT = type(lay[2]) == "number" and math.floor(lay[2]) or LOCKED_SLOT
   end
   has_ext = type(Call(loader_commands.NAME_GET, PLAYER[1])) == "string"
+  BACKUPS.on = type(Call(loader_commands.BACKUP_COUNT, PLAYER[1])) == "number"
   BuildItems()
   Log("layout: player slots", table.concat(PLAYER, ","), "locked", LOCKED_SLOT, "cards", #ITEMS, "groups", #GROUPS)
+  local card = VRFW.slot_card.geometry()
+  MARKS.y = card.marks_y
   carousel = VRFW.layer_carousel.new({
-    parts = {{layer = L_ROW, pivot = CAROUSEL.band_pivot}, {layer = L_WIN, pivot = CAROUSEL.window_pivot}},
+    parts = {{layer = L_ROW, pivot = card.band_pivot}, {layer = L_WIN, pivot = card.window_pivot}},
     places = CAROUSEL.places, frames = CAROUSEL.frames, wrap = true,
   })
   if carousel:instances() ~= RING then
@@ -1558,15 +1524,14 @@ function OnInit()
       local art = it.reserved.p.art
       if type(art) == "table" and type(art.tex) == "string" and not loaded_tex[art.tex] then
         loaded_tex[art.tex] = true
-        funcLuaMenuCommand(C.LOAD_TEX, art.tex)
+        LoadTexture(art.tex)
       end
       info[it.slot] = ReadInfo(it.slot)
     else
       ReadSlot(it.slot)
     end
   end
-  GROUPS[ITEMS[start_item + 1].group].at = start_item
-  funcLuaMenuCommand(C.LOAD_TEX, ART_PATH)
+  LoadTexture(VRFW.slot_card.ATLAS)
   VRFW.param.clear(KEY_RESULT)
 end
 
@@ -1585,10 +1550,9 @@ local function StepOpen()
   opened = true
   focus = carousel:centre_instance()
   FillCards()
-  SetupChips()
   SetupMarks()
   CentreChanged()
-  Log("carousel open: card", start_item + 1, "of", #ITEMS, "marks", marked.count, "chips", #GROUPS > 1 and #GROUPS or 0)
+  Log("carousel open: card", start_item + 1, "of", #ITEMS, "marks", marked.count)
 end
 
 function OnSetupLayer(a1, a2)
@@ -1714,29 +1678,11 @@ function OnBack(a1)
   return 1
 end
 
--- Redraws when the loading is waiting.
-local function RedrawWhenLoaded()
-  if not opened or next(wait_tex) == nil then
-    return
-  end
-  wait_frames = wait_frames + 1
-  for crc in pairs(wait_tex) do
-    if funcLuaCommand(C.TEX_LOADING, crc) ~= true then
-      wait_tex[crc] = nil
-    end
-  end
-  if next(wait_tex) == nil or wait_frames >= 900 then
-    Log("textures in after frames", wait_frames, "pending", next(wait_tex) ~= nil and "yes" or "no")
-    wait_tex = {}
-    FillCards()
-  end
-end
-
+-- frame-calls: own screen: reads the reset key each frame while the focused card offers a reset or backups (no engine input event yet); the carousel moves only while it slides, the coroutine runs only while one is up
 function Step()
   StepOpen()
   if opened then
     carousel:step()
-    RedrawWhenLoaded()
   end
   if vrfw_co == nil and opened then
     -- the provider's reset (CMD_FUNC2) on a mod's card
@@ -1744,13 +1690,8 @@ function Step()
     if it ~= nil and it.reserved ~= nil and not it.reserved.locked and type(it.reserved.p.reset) == "table"
         and funcLuaCommand(CHECK_INPUT, MENU_CTRL, K_FUNC2) == true then
       StartCo(ReservedReset, it)
-    elseif #GROUPS > 1 then
-      -- the groups (L1 / R1)
-      if funcLuaCommand(CHECK_INPUT, MENU_CTRL, K_GROUP_PREVIOUS) == true then
-        MoveGroup(-1)
-      elseif funcLuaCommand(CHECK_INPUT, MENU_CTRL, K_GROUP_NEXT) == true then
-        MoveGroup(1)
-      end
+    elseif it ~= nil and it.reserved == nil and BACKUPS.can(it.slot) and funcLuaCommand(CHECK_INPUT, MENU_CTRL, K_FUNC2) == true then
+      StartCo(BACKUPS.open, focus)
     end
   end
   if vrfw_co ~= nil then

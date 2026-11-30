@@ -1,0 +1,76 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01001470"  # Ike Steiner
+moves = [
+  { move = 0x4031A7F5, level = 1 },                         # Mole Fake
+  { move = 0xDD365E15, level = 1 },                         # Mole Shuffle
+  { move = 0x78E027BC, level = 1 },                         # Shine Drive
+  { move = 0x2B343D01, level = 1 },                         # Cyclone
+]
+
+[[edit.cards]]
+id = 0xD9BAA71D  # MF/DF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 95, control = 261, technique = 279, pressure = 254, physical = 180, intelligence = 301, agility = 211, freedom = 213 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Ike Steiner: Double Furrow
+[[edit.embed.add]]
+id = "c01001470_double_furrow"
+blocks = ["ie1_present_who00170_team", "ie1_techniquepower_self_dribble_8", "ie1_card_c01001470"]
+icon = "VictoryRoadDeluxe.passive_dribble_self_present"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01001470"
+passive = "c01001470_double_furrow"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01001470"
+tags = ["beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Present]]
+id = "ie1_present_who00170_team"
+trait = "ie1_trait_who00170"
+side = "team"
+min = 1
+others = true
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01001470"
+passive = "signature_c01001470"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01001470"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Double Furrow[C]\\nWith a teammate carrying [CR]Mole Fake[C] on the pitch:\\n[CPASSIVE01]dribble[C] power [CPASSIVE01]+8%[C]"
+description.es = "[CPASSIVE01]Surco doble[C]\\nCon un compañero con [CR]Regate topo[C] en el campo:\\npoder de [CPASSIVE01]regate[C] [CPASSIVE01]+8 %[C]"
+description.fr = "[CPASSIVE01]Double sillon[C]\\nAvec un coéquipier avec [CR]Feinte de la taupe[C] sur le terrain :\\npuissance de [CPASSIVE01]dribble[C] [CPASSIVE01]+8 %[C]"
+description.de = "[CPASSIVE01]Doppelte Furche[C]\\nMit einem Mitspieler mit [CR]Maulwurfsdribbling[C] auf dem Platz:\\n[CPASSIVE01]Dribbling[C]-Stärke [CPASSIVE01]+8 %[C]"
+description.it = "[CPASSIVE01]Solco doppio[C]\\nCon un compagno con [CR]Effetto Talpa[C] in campo:\\npotenza di [CPASSIVE01]dribbling[C] [CPASSIVE01]+8%[C]"
+description.pt = "[CPASSIVE01]Sulco duplo[C]\\nCom um colega com [CR]Finta Toupeira[C] em campo:\\npoder de [CPASSIVE01]drible[C] [CPASSIVE01]+8%[C]"
+description.ja = "[CPASSIVE01]二重の畝[C]\\n[CR]モグラフェイント[C]を持つの味方がピッチにいる間：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+8％[C]"
+description.zh_hans = "[CPASSIVE01]双重垄沟[C]\\n场上有持有[CR]鼹鼠遁地[C]的队友时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+8%[C]"
+description.zh_hant = "[CPASSIVE01]雙重壟溝[C]\\n場上有持有[CR]鼴鼠遁地[C]的隊友時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+8%[C]"

@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c05022640"  # Ludeau
+moves = [
+  { move = 0x17110E3B, level = 2 },                         # Jumbo Sandwich
+  { move = 0x414BA9BD, level = 35 },                        # Pincer Pinch
+  { move = 0xA8215D7C, level = 38 },                        # The Mountain
+  { move = 0x04941270, level = 58 },                        # Vac Attack
+]
+
+[[edit.cards]]
+id = 0x6D29F82D  # DF/MF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 203, control = 171, technique = 190, pressure = 257, physical = 292, intelligence = 266, agility = 193, freedom = 317 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c05022640_containment_grotto"
+blocks = ["cs_count_wall_team_max4", "cs_stat_opponents_agility_minus1", "cs_card_c05022640"]
+icon = "VictoryRoadDeluxe.passive_agility_rival_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05022640"
+passive = "c05022640_containment_grotto"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05022640"
+tags = ["wall", "veteran"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05022640"
+passive = "signature_c05022640"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05022640"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Containment Grotto[C]\\nPer «Wall» teammate on the pitch:\\nagility [CPASSIVE01]-1%[C] for the whole rival team (max 4)"
+description.es = "[CPASSIVE01]Gruta de contención[C]\\nPor cada compañero «Muro» en el campo:\\nagilidad [CPASSIVE01]-1 %[C] para todo el equipo rival (máx. 4)"
+description.fr = "[CPASSIVE01]Grotte de confinement[C]\\nPar coéquipier «Mur» sur le terrain :\\nagilité [CPASSIVE01]-1 %[C] pour toute l'équipe adverse (max 4)"
+description.de = "[CPASSIVE01]Grotte der Eindämmung[C]\\nPro «Mauer»-Mitspieler auf dem Platz:\\nAgilität [CPASSIVE01]-1 %[C] für das ganze gegnerische Team (max. 4)"
+description.it = "[CPASSIVE01]Grotta di contenimento[C]\\nPer ogni compagno «Muro» in campo:\\nagilità [CPASSIVE01]-1%[C] per tutta la squadra avversaria (max 4)"
+description.pt = "[CPASSIVE01]Gruta de contenção[C]\\nPor cada colega «Muralha» em campo:\\nagilidade [CPASSIVE01]-1%[C] para toda a equipa adversária (máx. 4)"
+description.ja = "[CPASSIVE01]封じの洞窟[C]\\nピッチ上の「壁」の味方1人につき：\\n相手チーム全員のアジリティ[CPASSIVE01]-1％[C]（最大4人）"
+description.zh_hans = "[CPASSIVE01]遏制洞窟[C]\\n场上每有1名「铁壁」的队友：对方全队敏捷[CPASSIVE01]-1%[C]\\n（最多4名）"
+description.zh_hant = "[CPASSIVE01]遏制洞窟[C]\\n場上每有1名「鐵壁」的隊友：對方全隊敏捷[CPASSIVE01]-1%[C]\\n（最多4名）"

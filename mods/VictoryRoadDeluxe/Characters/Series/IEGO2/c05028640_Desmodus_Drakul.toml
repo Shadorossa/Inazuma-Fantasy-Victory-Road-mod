@@ -1,0 +1,73 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c05028640"  # Desmodus Drakul
+moves = [
+  { move = 0xD2E9EF37, level = 11 },                        # Bloodsucker Bite
+  { move = 0x0D368F6B, level = 25 },                        # Heaven's Time
+  { move = 0xB501FE5D, level = 58 },                        # Holy Roller
+  { move = 0xCBF2DE76, level = 81 },                        # Nocturne
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0x037F72A2, level = 20 },                        # wko00820
+]
+
+[[edit.cards]]
+id = 0x02941849  # MF/FW · mountain
+growth_pattern = 1
+growth = "normal"
+stats = { kick = 308, control = 254, technique = 321, pressure = 220, physical = 147, intelligence = 265, agility = 153, freedom = 209 }
+cells = { rogue_rarity = 4 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c05028640_time_for_a_toast_with_fangs"
+blocks = ["cs_when_goal_by_team", "cs_tension_2", "cs_card_c05028640"]
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05028640"
+passive = "c05028640_time_for_a_toast_with_fangs"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05028640"
+tags = ["captain", "mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05028640"
+passive = "signature_c05028640"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05028640"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Time for a Toast with Fangs[C]\\nWhen his team scores: team tension [CPASSIVE01]+2[C]"
+description.es = "[CPASSIVE01]Hora de brindar con colmillos[C]\\nCuando su equipo marca: tensión del equipo [CPASSIVE01]+2[C]"
+description.fr = "[CPASSIVE01]L'heure de trinquer, crocs dehors[C]\\nQuand son équipe marque : tension de son équipe [CPASSIVE01]+2[C]"
+description.de = "[CPASSIVE01]Zeit für einen Toast mit Fängen[C]\\nWenn sein Team ein Tor schießt:\\nSpannung seines Teams [CPASSIVE01]+2[C]"
+description.it = "[CPASSIVE01]Ora di brindare con le zanne[C]\\nQuando la sua squadra segna:\\ntensione della sua squadra [CPASSIVE01]+2[C]"
+description.pt = "[CPASSIVE01]Hora de brindar com presas[C]\\nQuando a sua equipa marca: tensão da sua equipa [CPASSIVE01]+2[C]"
+description.ja = "[CPASSIVE01]牙で乾杯の時[C]\\n自チームのゴール時：自チームのテンション[CPASSIVE01]+2[C]"
+description.zh_hans = "[CPASSIVE01]獠牙举杯时[C]\\n己方进球时：己方的气势[CPASSIVE01]+2[C]"
+description.zh_hant = "[CPASSIVE01]獠牙舉杯時[C]\\n己方進球時：己方的氣勢[CPASSIVE01]+2[C]"

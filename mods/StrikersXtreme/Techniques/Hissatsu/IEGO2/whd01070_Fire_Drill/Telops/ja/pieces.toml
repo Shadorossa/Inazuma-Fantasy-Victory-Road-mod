@@ -1,0 +1,35 @@
+type = "VRFW.TelopPieces"
+schema = 1
+# DF/whd0037_screw_driver (scn.bin@0xBEE4000): the pane tree and keys of the GO Strikers 2013 telop; frames at `fps`, layout units (y up).
+fps = 60
+length = 100
+canvas = [640.0, 480.0]
+picture = "telop.png"
+
+[[node]]
+name = "RootPane"
+position = [0.0, 0.0]
+size = [640.0, 480.0]
+
+[[node]]
+name = "Master"
+parent = "RootPane"
+position = [0.0, 0.0]
+size = [852.0, 436.0]
+
+[[node]]
+name = "btm"
+parent = "Master"
+box = [0, 0, 496, 72]
+position = [8.0, -111.0]
+size = [496.0, 72.0]
+alpha = 0.749
+keys.alpha = [[0.0, 0.0, 0.0749], [10.0, 0.749, 0.0749]]
+
+[[node]]
+name = "top"
+parent = "Master"
+box = [0, 74, 496, 72]
+position = [3.0, -108.0]
+size = [496.0, 72.0]
+keys.alpha = [[0.0, 0.0, 0.1], [10.0, 1.0, 0.1]]

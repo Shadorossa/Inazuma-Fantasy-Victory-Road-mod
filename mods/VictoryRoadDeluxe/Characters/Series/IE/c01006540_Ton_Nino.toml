@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01006540"  # Ton Nino
+moves = [
+  { move = 0x60397CCA, level = 14 },                        # Cross Drive
+  { move = 0xC66BD10D, level = 22 },                        # Zigzag Spark
+  { move = 0x3663DB4C, level = 36 },                        # Utter Gutsiness Bat
+  { move = 0x47380F29, level = 51 },                        # Echo Ball
+]
+
+[[edit.cards]]
+id = 0x6E82A650  # MF/DF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 240, control = 270, technique = 208, pressure = 163, physical = 198, intelligence = 225, agility = 159, freedom = 343 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Ton Nino: Support Batting
+[[edit.embed.add]]
+id = "c01006540_support_batting"
+blocks = ["ie1_stat_team_technique_2", "ie1_card_c01006540"]
+icon = "VictoryRoadDeluxe.passive_technique_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01006540"
+passive = "c01006540_support_batting"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01006540"
+tags = ["brain", "cannon"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01006540"
+passive = "signature_c01006540"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01006540"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Support Batting[C]\\nTechnique [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Bateo de apoyo[C]\\nTécnica [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Frappe de soutien[C]\\nTechnique [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Unterstützungsschlag[C]\\nTechnik [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Battuta di supporto[C]\\nTecnica [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Rebatida de apoio[C]\\nTécnica [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]援護打撃[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]支援击球[C]\\n全队技术[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]支援擊球[C]\\n全隊技術[CPASSIVE01]+2%[C]"

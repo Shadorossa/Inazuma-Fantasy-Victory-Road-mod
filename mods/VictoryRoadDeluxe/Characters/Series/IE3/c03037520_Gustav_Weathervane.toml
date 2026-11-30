@@ -1,0 +1,77 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03037520"  # Gustav Weathervane
+moves = [
+  { move = 0x62BE692D, level = 25 },                        # Whirlwind Force
+  { move = 0xB7F1AED6, level = 32 },                        # Double Cyclone
+  { move = 0x3F00EDE9, level = 40 },                        # Dash Storm
+  { move = 0x2354CA2D, level = 50 },                        # Wind God's Dance
+]
+VRFW.MoveGrades = [
+  { Move = 0xB7F1AED6, Grade = 1 },                         # Double Cyclone
+]
+
+[[edit.cards]]
+id = 0x505B0D4A  # DF/MF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 107, control = 224, technique = 198, pressure = 285, physical = 217, intelligence = 346, agility = 205, freedom = 217 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03037520_wall_of_the_wind"
+blocks = ["ie3_zone_own_half", "ie3_move_whd00390", "ie3_techniquepower_self_15", "ie3_card_c03037520"]
+icon = "VictoryRoadDeluxe.passive_wind_self_zone"
+element = "wind"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03037520"
+passive = "c03037520_wall_of_the_wind"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03037520"
+tags = ["wall", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Move]]
+id = "ie3_move_whd00390"
+moves = ["whd00390"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03037520"
+passive = "signature_c03037520"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03037520"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Wall of the Wind[C]\\nIn his own half: power of [CR]Double Cyclone[C] [CPASSIVE01]+15%[C]"
+description.es = "[CPASSIVE01]Muralla del viento[C]\\nEn su campo: poder de [CR]Ciclón doble[C] [CPASSIVE01]+15 %[C]"
+description.fr = "[CPASSIVE01]Muraille du vent[C]\\nDans son camp : puissance de [CR]Double Cyclone[C] [CPASSIVE01]+15 %[C]"
+description.de = "[CPASSIVE01]Mauer des Windes[C]\\nIn der eigenen Hälfte:\\nStärke von [CR]Doppelwirbel[C] [CPASSIVE01]+15 %[C]"
+description.it = "[CPASSIVE01]Muraglia del vento[C]\\nNella propria metà campo:\\npotenza di [CR]Doppio Ciclone[C] [CPASSIVE01]+15%[C]"
+description.pt = "[CPASSIVE01]Muralha do vento[C]\\nNo seu meio-campo: poder de [CR]Ciclone Duplo[C] [CPASSIVE01]+15%[C]"
+description.ja = "[CPASSIVE01]風の城壁[C]\\n自陣：[CR]ダブルサイクロン[C]の威力[CPASSIVE01]+15％[C]"
+description.zh_hans = "[CPASSIVE01]风之城墙[C]\\n在己方半场：[CR]双重气旋[C]的威力[CPASSIVE01]+15%[C]"
+description.zh_hant = "[CPASSIVE01]風之城牆[C]\\n在己方半場：[CR]雙倍氣旋[C]的威力[CPASSIVE01]+15%[C]"

@@ -1,0 +1,145 @@
+type = "VRFW.Character"
+read_order = "CrossSeries"
+schema = 2
+language = "en"
+
+# Farley Seabrook (Cross カナタ, Kanata): the twin younger brother of the Inazuma Eleven Cross protagonist, who is
+# Rayley Seabrook in this mod (rayley_seabrook.toml; the Karma Tower Cross story casts him as the protagonist). Kanata
+# is the genius Inazuma Japan scouted; he vanished and almost everyone forgot him, so his brother took his place (Cross
+# story chapters 1 and 4). Cross gives him only a given name and a head (c90000001, Models/c90000001), no stats, body,
+# kit or voice. As Rayley's twin he shares his brother's templates: Spike Pitt for the base row (gender, year; not his
+# voice: he has none), Cedric Freud's model row (youth body, kit, shoes) with the Cross head on it, and a clone of
+# Riccardo Di Rigo's first card with stats of his own design (Characters/Roster/cross_series.toml). Names: «Farley
+# Seabrook» (the owner's name for the family) in the Latin-script languages, the Cross カナタ in Japanese and the
+# Chinese 彼方 of the Karma Tower Cross story.
+[[add]]
+id = "farley_seabrook"  # Farley Seabrook
+base = "c01005470"  # template: Spike Pitt (as his twin Rayley Seabrook)
+order = 95
+gender = "male"
+name.ja = "カナタ"
+name.en = "Farley Seabrook"
+name.zh_hans = "彼方"
+name.zh_hant = "彼方"
+name.es = "Farley Seabrook"
+name.fr = "Farley Seabrook"
+name.de = "Farley Seabrook"
+name.it = "Farley Seabrook"
+name.pt = "Farley Seabrook"
+short.ja = "カナタ"
+short.en = "Farley"
+short.zh_hans = "彼方"
+short.zh_hant = "彼方"
+short.es = "Farley"
+short.fr = "Farley"
+short.de = "Farley"
+short.it = "Farley"
+short.pt = "Farley"
+upper = "SEABROOK"
+description.ja = "レイリーの[双子/ふたご]の[弟/おとうと]。\nイナズマジャパンにスカウトされた[天才/てんさい]だが\n[姿/すがた]を[消/け]し、みんなに[忘/わす]れられた。"
+description.en = "Rayley's twin brother, the genius\nInazuma Japan scouted, who vanished\nand was forgotten by almost everyone."
+description.es = "El hermano gemelo de Rayley, el genio\nque fichó Inazuma Japón, desapareció\ny casi todos lo olvidaron."
+description.fr = "Le frère jumeau de Rayley, le génie\nrecruté par Inazuma Japan, a disparu\net presque tout le monde l'a oublié."
+description.de = "Rayleys Zwillingsbruder, das Genie, das\nInazuma Japan entdeckt hat, verschwand\nund fast alle haben ihn vergessen."
+description.it = "Il gemello di Rayley, il genio scoperto\ndall'Inazuma Japan, è scomparso\ne quasi tutti lo hanno dimenticato."
+description.pt = "O irmão gémeo de Rayley, o génio\nque o Inazuma Japan recrutou, desapareceu\ne quase todos o esqueceram."
+description.zh_hans = "雷利的双胞胎弟弟。\n被闪电日本相中的天才，\n却消失了，几乎被所有人遗忘。"
+description.zh_hant = "雷利的雙胞胎弟弟。\n被閃電日本相中的天才，\n卻消失了，幾乎被所有人遺忘。"
+
+[add.base_row]
+id = 0x4E85D018  # crc32("c90000001")
+name = "c90000001"
+name_text = 0xFCC6D027  # crc32("c90000001_name")
+short_name_text = 0xC3E36552  # crc32("c90000001_short")
+upper_name_text = 0x22942A6C  # crc32("c90000001_upper")
+description_text = 0x206E9BB1  # crc32("c90000001_description")
+voice_bank = 0  # no voice: no recording of his own (none of the Cross voice banks at hand is his): the row's own bank, which the game does not have
+team_1 = 0x654AA7B3  # crc32("cross_belong_team")
+team_2 = 0  # no team of origin: the template's teams are cleared
+team_3 = 0
+
+# The Cross head on Cedric Freud's model row, the body his twin Rayley Seabrook plays with.
+[add.new_model]
+id = 0x9B5E8729  # crc32("c90000001_model")
+from = 0x95204B3B  # model of c11010050 (Cedric Freud)
+order = 103
+[add.new_model.cells]
+head_mesh_path = "_face/90_CROSS/c90000001/c90000001.g4md"
+
+# A clone of Riccardo Di Rigo's first card (his twin's card template), wind like his brother, MF / FW for the genius
+# tactician, and moves of twins and copies (Double Touch, Twin Boost) and of reading the game (Matrix Eye, Copy Cut).
+[[add.cards]]
+id = 0xB4F136F2  # crc32("c90000001_card")
+from = 0xAAB46A8D  # Riccardo Di Rigo's first card (c04000090)
+order = 100
+element = "wind"
+position = "mf"
+sub_position = "fw"
+moves = [
+    { move = 0x0CF4E55C, level = 1 },                     # Double Touch
+    { move = 0x2B0B29C3, level = 13 },                    # Matrix Eye
+    { move = 0xA23AEC88, level = 20 },                    # Copy Cut
+    { move = 0x4890FB67, level = 30 },                    # Twin Boost
+    { move = 0x60397CCA, level = 38 },                    # Cross Drive
+    { move = 0x30A819A7, level = 43 },                    # Twin Boost F
+  ]
+
+# An office row on the page of his card template, beside his brother's.
+[add.recruit]
+beside = "c04000090"
+
+# Farley Seabrook: Winning Pattern — in the opponent's half: his shot power +6 %
+[[edit]]
+id = "VictoryRoadDeluxe.farley_seabrook"
+
+[[edit.cards]]
+id = 0xB4F136F2
+growth_pattern = 1
+growth = "normal"
+stats = { kick = 300, control = 268, technique = 284, pressure = 190, physical = 168, intelligence = 290, agility = 196, freedom = 172 }  # own design, total 1868 (Cross cards 1824-1915): the genius tactician, shot, technique and intelligence; a light body
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c90000001_winning_pattern"
+blocks = ["cross_zone_opponent_half", "cross_techniquepower_self_shoot_6", "cross_card_c90000001"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_zone"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "VictoryRoadDeluxe.farley_seabrook"
+passive = "c90000001_winning_pattern"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cross_card_c90000001"
+passive = "own_c90000001"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "own_c90000001"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Winning Pattern[C]\\nIn the opponent's half: [CPASSIVE01]shot[C] power [CPASSIVE01]+6%[C]"
+description.es = "[CPASSIVE01]Patrón ganador[C]\\nEn campo rival: poder de [CPASSIVE01]tiro[C] [CPASSIVE01]+6 %[C]"
+description.fr = "[CPASSIVE01]Schéma gagnant[C]\\nDans le camp adverse : puissance de [CPASSIVE01]tir[C] [CPASSIVE01]+6 %[C]"
+description.de = "[CPASSIVE01]Siegesmuster[C]\\nIn der gegnerischen Hälfte: [CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+6 %[C]"
+description.it = "[CPASSIVE01]Schema vincente[C]\\nNella metà campo avversaria: potenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+6%[C]"
+description.pt = "[CPASSIVE01]Padrão vencedor[C]\\nNo meio-campo adversário: poder de [CPASSIVE01]remate[C] [CPASSIVE01]+6%[C]"
+description.ja = "[CPASSIVE01]必勝パターン[C]\\n敵陣：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]"
+description.zh_hans = "[CPASSIVE01]必胜模式[C]\\n在对方半场：[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]"
+description.zh_hant = "[CPASSIVE01]必勝模式[C]\\n在對方半場：[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]"

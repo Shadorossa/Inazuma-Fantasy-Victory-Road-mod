@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11060050"  # Robart Anderson
+moves = [
+  { move = 0x6588D533, level = 13 },                        # Niagara Falls
+  { move = 0x36A270F2, level = 20 },                        # Rolling Slide
+  { move = 0x21127474, level = 30 },                        # Ultra Moon
+  { move = 0x7A67325B, level = 30 },                        # Flame Dance
+]
+
+[[edit.cards]]
+id = 0x17D3FF18  # MF/DF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 247, control = 240, technique = 247, pressure = 181, physical = 230, intelligence = 215, agility = 182, freedom = 225 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11060050_quiet_current_of_the_center"
+blocks = ["ievr_a_stat_team_control_2", "ievr_a_card_c11060050"]
+icon = "VictoryRoadDeluxe.passive_control_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11060050"
+passive = "c11060050_quiet_current_of_the_center"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11060050"
+tags = ["brain", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11060050"
+passive = "signature_c11060050"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11060050"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Quiet Current of the Center[C]\\nControl [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Corriente tranquila del centro[C]\\nControl [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Courant tranquille du centre[C]\\nContrôle [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Ruhige Strömung der Mitte[C]\\nKontrolle [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Corrente tranquilla del centro[C]\\nControllo [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Correnteza Calma do Centro[C]\\nControlo [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]中央の静かな流れ[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]中路的静水流深[C]\\n全队控球[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]中路的靜水流深[C]\\n全隊控球[CPASSIVE01]+2%[C]"

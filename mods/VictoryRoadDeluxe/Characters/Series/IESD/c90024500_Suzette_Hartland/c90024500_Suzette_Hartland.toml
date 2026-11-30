@@ -1,0 +1,73 @@
+type = "VRFW.Character"
+schema = 2
+language = "en"
+
+# Sue Hartland (Suzette Hartland, 浦部 リカ, c02024500) in the pastry-chef look of her SD figure 490188400, as a card
+# of her own. Owner 2026-11-20: the game's own name in every language (no suffix), her own card, voice and stats; a
+# reward only (achievement «Miximax Pâtisserie», Modes/Achievements/new_players.toml), listed in the album's «Inazuma Eleven
+# SD» tab.
+# * base row: Sue's own row c02024500 (names, description and voice in the nine languages, gender, year); album only:
+#   no team, the «Inazuma Eleven SD» belong team as team_3 (Cards/Filters/SDSeries/sd.toml);
+# * model row: Sue's model (skin colour, facial motion, body c000101 group 1) with her own head wearing the chef hat
+#   (Characters/Series/IESD/c90024500_Suzette_Hartland/Model: the hat goes with the head, owner 2026-11-20) and her chef outfit as her own
+#   clothes and shoes (Characters/Outfits/Looks/figure_outfits.toml; in a team she wears the team's kit, as every card);
+# * card: her first card (forest FW / MF) with her VRD learn list; own stats and passive in Characters/Roster/new_players.toml;
+# * face icon: Face/c90024500_l.g4tx, her retail icon with the chef hat drawn on it.
+[[add]]
+id = "sue_hartland_chef"  # Sue Hartland (chef)
+base = "c02024500"  # template: Sue Hartland
+order = 122
+
+[add.base_row]
+id = 0xCAEBE652  # crc32("c90024500")
+name = "c90024500"
+team_1 = 0
+team_2 = 0
+team_3 = 0xDA6593C5  # crc32("sd_belong_team"): the bank and album «Inazuma Eleven SD» tab
+
+[add.new_model]
+id = 0x2639D069  # crc32("c90024500_model")
+from = 0xDB1C8A11  # Sue's model (body c000101)
+order = 122
+[add.new_model.cells]
+head_mesh_path = "_face/91_VRD/c90024500/c90024500.g4md"  # her head with the beret / hat (Characters/Series/IESD/c90024500_Suzette_Hartland/Model)
+clothes = 0xDFFDC3B7  # crc32("victoryroaddeluxe_ucafe_chef_sue"): the chef outfit
+shoes = 0x273F8801  # crc32("victoryroaddeluxe_scafe_chef_sue"): its brown shoes
+
+[[add.cards]]
+id = 0x6E546A02  # crc32("c90024500_card")
+from = 0x5A098D99  # Sue's first card
+order = 122
+title = 0  # no title: an «Inazuma Eleven SD» player wears none (the template card's title is not copied)
+element = "forest"
+position = "fw"
+sub_position = "mf"
+moves = [
+    { move = 0x4C1D87D5, level = 1 },                     # Bed of Roses
+    { move = 0x54C4DCA3, level = 1 },                     # Butterfly Trance
+    { move = 0x27D9B69F, level = 31 },                    # Prima Donna
+    { move = 0xC5EF0563, level = 45 },                    # Three-Legged Rush
+  ]
+
+# Sue Hartland (chef): Sue's own VRD stats and passive Flower Gala (the same person, as the Chronicle copies)
+[[edit]]
+id = "VictoryRoadDeluxe.sue_hartland_chef"
+
+[[edit.cards]]
+id = 0x6E546A02
+rank = 3
+growth = "normal"
+stats = { kick = 273, control = 250, technique = 220, pressure = 185, physical = 169, intelligence = 205, agility = 178, freedom = 301 }  # copy of Sue's (c02024500, Characters/Roster/inazuma_eleven_2.toml)
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Character]]
+character = "VictoryRoadDeluxe.sue_hartland_chef"
+passive = "c02024500_flower_gala"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.sue_hartland_chef"
+tags = ["noble", "captain"]

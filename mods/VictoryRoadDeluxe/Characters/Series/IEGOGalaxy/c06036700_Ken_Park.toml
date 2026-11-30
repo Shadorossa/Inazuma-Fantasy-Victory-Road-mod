@@ -1,0 +1,75 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c06036700"  # Ken Park
+moves = [
+  { move = 0x37601AC5, level = 10 },                        # Card Shark
+  { move = 0xB13A6C3D, level = 13 },                        # Zigzag Flame
+  { move = 0xCF7FA2C4, level = 29 },                        # Gold Rush
+  { move = 0x066442FB, level = 45 },                        # Gusher Crusher
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0x68B9C2A6, level = 20 },                        # wsd000480
+]
+
+[[edit.cards]]
+id = 0x8B6DF364  # DF/FW · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 167, control = 211, technique = 207, pressure = 259, physical = 189, intelligence = 325, agility = 212, freedom = 225 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Ken Park: Reinforced Defence
+[[edit.embed.add]]
+id = "c06036700_reinforced_defence"
+blocks = ["gx_ares_count_wall_team_max3", "gx_ares_techniquepower_self_block_3", "gx_ares_card_c06036700"]
+icon = "VictoryRoadDeluxe.passive_block_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06036700"
+passive = "c06036700_reinforced_defence"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06036700"
+tags = ["wall", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06036700"
+passive = "signature_c06036700"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06036700"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Reinforced Defence[C]\\nPer «Wall» teammate on the pitch: [CPASSIVE01]block[C] power [CPASSIVE01]+3%[C]\\n(max 3)"
+description.es = "[CPASSIVE01]Defensa reforzada[C]\\nPor cada compañero «Muro» en el campo:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+3 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Défense renforcée[C]\\nPar coéquipier «Mur» sur le terrain :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+3 %[C] (max 3)"
+description.de = "[CPASSIVE01]Verstärkte Abwehr[C]\\nPro «Mauer»-Mitspieler auf dem Platz:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+3 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Difesa rinforzata[C]\\nPer ogni compagno «Muro» in campo:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+3%[C] (max 3)"
+description.pt = "[CPASSIVE01]Defesa reforçada[C]\\nPor cada colega «Muralha» em campo:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+3%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]強化ディフェンス[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]\\n（最大3人）"
+description.zh_hans = "[CPASSIVE01]强化防守[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]強化防守[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"

@@ -1,0 +1,24 @@
+type = "VRFW.Framework.Migration"
+# The «Inazuma Eleven SD» card Kirina Hiura (Werewolf) was removed until his look is redone (owner 2026-11-24,
+# docs/plans/mods/victoryroaddeluxe-new-players.md §4c). His card had the pinned id 0x5CC58EF7 (crc32("c90010100_card")),
+# whose chara_param row no longer exists, so an owned copy becomes a copy of the card it was made from: Kirina Hiura's
+# own first card 0x763C88DE (Valentin Eisner, c07010100), which every build keeps and the player sees.
+# The player rows and team captains move (param_id_crc, captainParamId); the record keeps its level, experience, rarity
+# and equipment. The game's save allows several rows of one card, so a player who also owns Kirina keeps both.
+# The spirit stock rows are left on the old id: they are unique per card and the step cannot merge them.
+schema = 1
+number = 800
+id = "VictoryRoadDeluxe.kirina_werewolf_card_removed"
+description = "An owned Kirina Hiura (Werewolf) card becomes Kirina Hiura's own card"
+phase = "game_save"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["param_id_crc", "captainParamId"]
+from = "0x5CC58EF7"
+to = "0x763C88DE"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"

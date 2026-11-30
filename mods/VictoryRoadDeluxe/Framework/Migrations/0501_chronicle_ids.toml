@@ -1,0 +1,30 @@
+type = "VRFW.Framework.Migration"
+# ChronicleDeluxe became the Chronicle part of VictoryRoadDeluxe: its ids, flags and option row keep the numbers, bits and
+# values that the id registries and the saves hold.
+schema = 1
+number = 501
+id = "VictoryRoadDeluxe.chronicle_ids"
+description = "The Chronicle teams, players, kits, items, chain wins, Players Universe days and the Heroic Battle row keep their numbers and values under the Victory Road Deluxe ids"
+phase = "data"
+
+# A move manual's catalog key holds the mod id twice (`<mod>.<move id>#catalog`), so both are renamed before the plain prefix.
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_id_keep_number"
+space = "all"
+from = "ChronicleDeluxe.ChronicleDeluxe.*"
+to = "VictoryRoadDeluxe.VictoryRoadDeluxe.*"
+if_target = "keep_target"
+
+# Every space, the global flags too (the chain wins and the Players Universe days of Framework/Flags keep their bits).
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_id_keep_number"
+space = "all"
+from = "ChronicleDeluxe"
+to = "VictoryRoadDeluxe"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_option_row"
+from = "ChronicleDeluxe.heroic_requirements"
+to = "VictoryRoadDeluxe.heroic_requirements"
+if_target = "keep_target"

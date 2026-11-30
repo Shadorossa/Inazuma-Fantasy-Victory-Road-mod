@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01010070"  # Dec O'Rator
+moves = [
+  { move = 0x627FC293, level = 15 },                        # Meteor Attack
+  { move = 0xA8E0F6C2, level = 25 },                        # Kung Fu Header
+  { move = 0x65B7C1F1, level = 28 },                        # Sumo Stomp
+  { move = 0x166B0073, level = 33 },                        # Super Armadillo
+]
+
+[[edit.cards]]
+id = 0x5B6F4114  # FW/MF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 250, control = 247, technique = 211, pressure = 161, physical = 193, intelligence = 166, agility = 182, freedom = 335 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Dec O'Rator: Bold Scent
+[[edit.embed.add]]
+id = "c01010070_bold_scent"
+blocks = ["ie1_count_own_group_team_max4", "ie1_tensioncost_self_shoot_minus2", "ie1_card_c01010070"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01010070"
+passive = "c01010070_bold_scent"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01010070"
+tags = ["striker", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01010070"
+passive = "signature_c01010070"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01010070"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Bold Scent[C]\\nPer teammate from [CPASSIVE01]Unaffiliated[C] on the pitch:\\ntension cost of [CPASSIVE01]shot[C] moves [CPASSIVE01]-2%[C] (max 4)"
+description.es = "[CPASSIVE01]Olfato audaz[C]\\nPor cada compañero del equipo [CPASSIVE01]No afiliados[C] en el campo:\\ncoste de tensión de [CPASSIVE01]tiro[C] [CPASSIVE01]-2 %[C] (máx. 4)"
+description.fr = "[CPASSIVE01]Flair hardi[C]\\nPar coéquipier de [CPASSIVE01]Non-affilié[C] sur le terrain :\\ncoût de tension de [CPASSIVE01]tir[C] [CPASSIVE01]-2 %[C] (max 4)"
+description.de = "[CPASSIVE01]Mutiger Spürsinn[C]\\nPro Mitspieler aus [CPASSIVE01]Unbeteiligt[C] auf dem Platz:\\nSpannungskosten von [CPASSIVE01]Schuss[C] [CPASSIVE01]-2 %[C] (max. 4)"
+description.it = "[CPASSIVE01]Fiuto audace[C]\\nPer ogni compagno di [CPASSIVE01]Non affiliati[C] in campo:\\ncosto tensione di [CPASSIVE01]tiro[C] [CPASSIVE01]-2%[C] (max 4)"
+description.pt = "[CPASSIVE01]Faro audaz[C]\\nPor cada colega de [CPASSIVE01]Sem Afiliação[C] em campo:\\ncusto de tensão de [CPASSIVE01]remate[C] [CPASSIVE01]-2%[C] (máx. 4)"
+description.ja = "[CPASSIVE01]果敢な嗅覚[C]\\nピッチ上の[CPASSIVE01]無所属[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]のテンション消費[CPASSIVE01]-2％[C]（最大4人）"
+description.zh_hans = "[CPASSIVE01]果敢嗅觉[C]\\n场上每有1名[CPASSIVE01]无所属[C]的队友：[CPASSIVE01]射门[C]的气势消耗[CPASSIVE01]-2%[C]\\n（最多4名）"
+description.zh_hant = "[CPASSIVE01]果敢嗅覺[C]\\n場上每有1名[CPASSIVE01]無所屬[C]的隊友：[CPASSIVE01]射門[C]的氣勢消耗[CPASSIVE01]-2%[C]\\n（最多4名）"

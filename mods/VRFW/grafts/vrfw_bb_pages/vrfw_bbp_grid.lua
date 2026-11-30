@@ -14,11 +14,11 @@ VRFW.battle_bay_pages = {
   FN_SEASON = @crc:vrfw_bb_season_next@,
   FN_SEASON_PREV = @crc:vrfw_bb_season_prev@,
   MENU = 786045682 --[[enjoy_team_select_menu]],
-  GRID = 106197494 --[[vs01_43_enjoy_team_select_emblem_icon]],
+  GRID = @crc:vs01_43_enjoy_team_select_emblem_icon@ --[[vs01_43_enjoy_team_select_emblem_icon]],
   OPTLIST = 2039103112 --[[win05_43_soccer_game_option_list_base]],
   DIFFWIN = 2996147312 --[[win05_11_select_difficulty_win_base]],
-  SUBWIN = 968210065 --[[sub_window]],
-  LOCK = 892105257 --[[mainmenu90_30_lock_icon]],
+  SUBWIN = @crc:sub_window@ --[[sub_window]],
+  LOCK = @crc:mainmenu90_30_lock_icon@ --[[mainmenu90_30_lock_icon]],
   PANEL_PITCH = {
     [3003299608 --[[team00_01_chara_card_left]]] = 1324325467 --[[vs01_46_enjoy_team_select_formation_frame_left]],
     [3825623416 --[[team00_01_chara_card_right]]] = 187604095 --[[vs01_46_enjoy_team_select_formation_frame_right]],
@@ -27,22 +27,22 @@ VRFW.battle_bay_pages = {
   SET_PRIO = @crc:CMND_SET_DRAW_PRIORITY@,
   -- "win it to unlock it"
   UNLOCK = @crc:CMND_VRFW_BB_UNLOCK@,
-  LOCK_GUIDE = 1205262648 --[[_pos_lock_guide01]],
+  LOCK_GUIDE = @crc:_pos_lock_guide01@ --[[_pos_lock_guide01]],
   -- The padlock's two looks (the gallery's recipe, gallery_menu UpdateItem).
   LOCK_OFF = 868450029 --[[_lock_icon01_off]],
   LOCK_ON = 3251826719 --[[`_lock_icon01_on`]],
-  LOCK_ANIME = 1286797620 --[[Active]],
+  LOCK_ANIME = @crc:Active@ --[[Active]],
   LOCK_ANIME_TYPE = 2274335502 --[[lock]],
   TEAM_INFO = 2151743654 --[[team info by hash: field 2 = name]],
   SE_NG = 2086672038 --[[sy0003]],
-  EMBLEM_TEX = 618311715 --[[enjoy_list_icon_dmy01: the emblem's texture of SetupEmblemIcon]],
-  EMBLEM_NODE = 3933090681 --[[_pos_enjoy_list01: parent of the emblem and its outline (vs01_43)]],
+  EMBLEM_TEX = @crc:enjoy_list_icon_dmy01@ --[[enjoy_list_icon_dmy01: the emblem's texture of SetupEmblemIcon]],
+  EMBLEM_NODE = @crc:_pos_enjoy_list01@ --[[_pos_enjoy_list01: parent of the emblem and its outline (vs01_43)]],
   LAYER = @crc:vrfw_bb_page_guide@,
   BG = @crc:vrfw_bb_strip_bg@,
   TAB_PLATE = @crc:vrfw_bb_tab_plate@,
   TAB_ICON = @crc:vrfw_bb_tab_icon@,
   SEASON_ICON = @crc:vrfw_bb_season_icon@,
-  TEXT = 378156699 --[[_text_guide01]],
+  TEXT = @crc:_text_guide01@ --[[_text_guide01]],
   BTN = @crc:_text_btn01@,
   LABEL = @crc:vrfw_bb_page@,          -- menu_text "Page" (text\rows\bb_pages.toml)
   PLATE_TEX = "#/menu/107_vs/vrfw_bb_pages/vrfw_bb_pages.g4tx",
@@ -65,12 +65,11 @@ VRFW.battle_bay_pages = {
   DIM = 0.55,
   PRIO = 690,
   Q = 36,                                 -- cmn01_10 quad size
-  NODE_QUAD = 1909474081 --[[icon_new01]], MESH_QUAD = 312193881,
+  NODE_QUAD = @crc:icon_new01@ --[[icon_new01]], MESH_QUAD = 312193881,
   C_VISIBLE = @crc:CMND_SET_LAYER_VISIBLE@, C_POS = @crc:CMND_SET_LAYER_LOCAL_POS@, C_SCALE = @crc:CMND_SET_LAYER_LOCAL_SCALE@, C_SPRITE = 558735651, C_PRIM_COLOR = @crc:CMND_SET_PRIM_COLOR@,
-  C_LOAD_TEX = @crc:CMND_LOAD_MENU_RES_TEXTURE@, C_TEX_LOADING = 1506186496,
-  TEX_MIN = 10, TEX_MAX = 600,
+  ART_PAINT = "VRFW.battle_bay_pages.art",
   page = 1, pages = 1, count = 28, p1slot = -1, cat = 1, cats = 1, total = 1, season = 0, seasons = 0,
-  catinfo = {}, cat_cursor = {}, zone_turn = {}, seasoninfo = {}, textures = {}, tex_ready = false, tex_t = 0, hidden = false,
+  catinfo = {}, cat_cursor = {}, zone_turn = {}, seasoninfo = {}, textures = {}, tex_ready = false, hidden = false,
   on = false,
 }
 
@@ -137,31 +136,35 @@ function VRFW.battle_bay_pages.load_info()
   B.textures = {}
   for tex in pairs(want) do
     if not B.asked[tex] then
-      VRFW.host.menu_command(B.C_LOAD_TEX, tex)
       B.asked[tex] = true
-      B.textures[#B.textures + 1] = CRC32(tex)
+      B.textures[#B.textures + 1] = tex
     end
   end
-  if #B.textures > 0 then
-    B.tex_ready, B.tex_t = false, 0
+  B.tex_ready = #B.textures == 0
+  for _, tex in ipairs(B.textures) do
+    VRFW.paint.texture(tex, B.ART_PAINT, VRFW.battle_bay_pages.art_in)
   end
 end
 
-function VRFW.battle_bay_pages.poll_textures_ready()
+-- The strip's textures came in: once every asked one is in, the strip is drawn again with its icons.
+function VRFW.battle_bay_pages.art_in()
   local B = VRFW.battle_bay_pages
   if B.tex_ready then
-    return true
+    return
   end
-  B.tex_t = B.tex_t + 1
-  local busy = false
-  for _, crc in ipairs(B.textures) do
-    local b = VRFW.host.command(B.C_TEX_LOADING, crc)
-    if b == true then busy = true end
+  for _, tex in ipairs(B.textures) do
+    if not VRFW.paint.texture_in(tex) then
+      return
+    end
   end
-  if (not busy and B.tex_t >= B.TEX_MIN) or B.tex_t >= B.TEX_MAX then
-    B.tex_ready = true
+  B.tex_ready = true
+  if B.on then
+    B.shown = {}
+    local ok, err = pcall(VRFW.battle_bay_pages.draw)
+    if not ok then
+      VRFW.battle_bay_pages.log("draw error", tostring(err))
+    end
   end
-  return B.tex_ready
 end
 
 VRFW.battle_bay_pages.shown = {}
@@ -359,18 +362,11 @@ end
 
 -- Every slot of the grid from the live records.
 VRFW.battle_bay_pages.ICON_REQ = 3190452549
-VRFW.battle_bay_pages.ICON_LOADING = 1277042906
 VRFW.battle_bay_pages.TEAM_INFO = 2151743654
 VRFW.battle_bay_pages.PRE_KEY = @crc:vrfw_bbp_preload_emblem@
 VRFW.battle_bay_pages.CLOCK = @crc:CMND_VRFW_BB_PAGE_CLOCK@
-VRFW.battle_bay_pages.PRELOAD_MS = 1200
-VRFW.battle_bay_pages.REVEAL_MS = 600
-VRFW.battle_bay_pages.LATE_MS = 5000
-VRFW.battle_bay_pages.PRELOAD_STEPS = 400
-VRFW.battle_bay_pages.REVEAL_STEPS = 200
-VRFW.battle_bay_pages.LATE_STEPS = 1600
-VRFW.battle_bay_pages.SETTLE = 2
-VRFW.battle_bay_pages.LOG_FRAMES = 6
+-- The paint id of a turn's crest waits (VRFW.paint.loaded): the preload on a slot's spare key, then its reveal.
+VRFW.battle_bay_pages.TURN_PAINT = "VRFW.battle_bay_pages.turn"
 VRFW.battle_bay_pages.hidden_slots = {}
 VRFW.battle_bay_pages.drawn = {}
 VRFW.battle_bay_pages.spares = {}
@@ -387,25 +383,6 @@ function VRFW.battle_bay_pages.now()
     return t
   end
   return nil
-end
-
--- the per-cell state string, whether any cell is loading, and the loading cells (slot -> true)
-function VRFW.battle_bay_pages.load_state()
-  local B = VRFW.battle_bay_pages
-  local teams = B.pend ~= nil and B.pend.teams or {}
-  local t, busy, loading = {}, false, {}
-  for i = 0, VRFW.battle_bay_pages.grid_slot_count() - 1 do
-    if teams[i] == nil and B.hidden_slots[i] == true then
-      t[#t + 1] = "-"
-    elseif funcLuaMenuCommand(B.ICON_LOADING, B.GRID, i) == true then
-      t[#t + 1] = "1"
-      busy = true
-      loading[i] = true
-    else
-      t[#t + 1] = "0"
-    end
-  end
-  return table.concat(t), busy, loading
 end
 
 function VRFW.battle_bay_pages.release_spares()
@@ -462,28 +439,29 @@ function VRFW.battle_bay_pages.show_nodes(only)
   return table.concat(t)
 end
 
+-- Drops the crest waits of turn p (their slots stay as they are).
+local function unload_turn(p)
+  local B = VRFW.battle_bay_pages
+  for i in pairs(p.waiting or {}) do
+    VRFW.paint.unload(B.GRID, i, B.TURN_PAINT)
+  end
+  for i in pairs(p.changed or {}) do
+    VRFW.paint.unload(B.GRID, i, B.TURN_PAINT)
+  end
+end
+
 function VRFW.battle_bay_pages.cancel(why)
   local B = VRFW.battle_bay_pages
   local p = B.pend
   B.pend = nil
   if p ~= nil then
     VRFW.battle_bay_pages.log("turn cancelled", why, "phase", p.phase)
+    unload_turn(p)
     if p.phase ~= "preload" then
       VRFW.battle_bay_pages.show_nodes(p.changed)
     end
   end
   VRFW.battle_bay_pages.release_spares()
-end
-
--- has the current phase of turn p lasted ms (wall time) / steps (without the clock)?
-function VRFW.battle_bay_pages.over(p, ms, steps)
-  if p.t_phase ~= nil then
-    local now = VRFW.battle_bay_pages.now()
-    if now ~= nil then
-      return now - p.t_phase >= ms
-    end
-  end
-  return p.frames >= steps
 end
 
 function VRFW.battle_bay_pages.ms(from)
@@ -494,18 +472,37 @@ function VRFW.battle_bay_pages.ms(from)
   return now - from
 end
 
-function VRFW.battle_bay_pages.slots(set)
-  local t = {}
-  for i in pairs(set) do
-    t[#t + 1] = i
+-- A preloaded crest is in: the turn swaps once every one it waits for is in.
+local function preload_in(_, i)
+  local p = VRFW.battle_bay_pages.pend
+  if p == nil or p.phase ~= "preload" or not p.waiting[i] then
+    return
   end
-  table.sort(t)
-  return table.concat(t, " ")
+  p.waiting[i] = nil
+  if next(p.waiting) == nil then
+    VRFW.battle_bay_pages.swap()
+  end
 end
 
+-- A changed slot's new crest is in: the slot shows it, and the turn is done once every changed slot shows.
+local function reveal_in(_, i)
+  local B = VRFW.battle_bay_pages
+  local p = B.pend
+  if p == nil or p.phase ~= "reveal" or not p.changed[i] then
+    return
+  end
+  p.changed[i] = nil
+  VRFW.battle_bay_pages.show_nodes({[i] = true})
+  if next(p.changed) == nil then
+    VRFW.battle_bay_pages.done(p)
+  end
+end
+
+-- A turn keeps the old crests on screen while the new ones load into spare icon slots, then swaps in one go; each
+-- changed slot shows its crest once it is in (VRFW.paint.loaded: no Lua runs while they load).
 function VRFW.battle_bay_pages.preload(what)
   local B = VRFW.battle_bay_pages
-  -- A turn during the previous turn's reveal.
+  -- A turn during the previous turn's reveal carries the slots that still wait for their crest.
   local carry = {}
   local old = B.pend
   if old ~= nil and old.phase ~= "preload" and old.changed ~= nil then
@@ -515,8 +512,12 @@ function VRFW.battle_bay_pages.preload(what)
   elseif old ~= nil and old.carry ~= nil then
     carry = old.carry
   end
+  if old ~= nil then
+    unload_turn(old)
+  end
   VRFW.battle_bay_pages.release_spares()
-  local teams, asked = {}, 0
+  local teams, waiting, asked = {}, {}, 0
+  B.pend = {phase = "preload", teams = teams, waiting = waiting, page = what, carry = carry, t0 = VRFW.battle_bay_pages.now()}
   for i = 0, VRFW.battle_bay_pages.grid_slot_count() - 1 do
     local team = funcLuaCommand(B.SLOT, i)
     if type(team) == "number" and team ~= 0 then
@@ -527,124 +528,46 @@ function VRFW.battle_bay_pages.preload(what)
           funcLuaMenuCommand(B.ICON_REQ, B.GRID, i, B.PRE_KEY, B.PRE_KEY, emblem, false, false)
           B.spares[i] = true
           asked = asked + 1
+          waiting[i] = VRFW.paint.loaded(B.GRID, i, B.TURN_PAINT, preload_in) or nil
         end
       end
     end
   end
-  local now = VRFW.battle_bay_pages.now()
-  B.pend = {phase = "preload", frames = 0, teams = teams, page = what, carry = carry, t0 = now, t_phase = now,
-            preload_ms = -1, reveal_ms = -1}
   VRFW.battle_bay_pages.log("preload", what, "crests", asked)
-  if asked == 0 then
+  if next(waiting) == nil then
     VRFW.battle_bay_pages.swap()
   end
 end
 
 function VRFW.battle_bay_pages.swap()
   local B = VRFW.battle_bay_pages
-  local p = B.pend or {frames = 0, teams = {}}
+  local p = B.pend or {teams = {}}
   local changed = VRFW.battle_bay_pages.redraw(true)
   for i in pairs(p.carry or {}) do
     if B.hidden_slots[i] ~= true then
       changed[i] = true
     end
   end
-  local now = VRFW.battle_bay_pages.now()
-  B.pend = {phase = "reveal", frames = 0, teams = p.teams, page = p.page, changed = changed, clear = {},
-            t0 = p.t0, t_phase = now, preload_ms = VRFW.battle_bay_pages.ms(p.t0), late = 0}
-  local state = VRFW.battle_bay_pages.load_state()
-  VRFW.battle_bay_pages.log("swap", p.page, "after", p.frames, "frames", B.pend.preload_ms, "ms", state)
+  local turn = {phase = "reveal", teams = p.teams, page = p.page, changed = changed, t0 = p.t0,
+                preload_ms = VRFW.battle_bay_pages.ms(p.t0)}
+  B.pend = turn
+  VRFW.battle_bay_pages.log("swap", p.page, "after", turn.preload_ms, "ms")
+  for i in pairs(changed) do
+    if not VRFW.paint.loaded(B.GRID, i, B.TURN_PAINT, reveal_in) then
+      reveal_in(B.GRID, i)
+    end
+  end
+  if B.pend == turn and next(changed) == nil then
+    VRFW.battle_bay_pages.done(turn)
+  end
 end
 
-function VRFW.battle_bay_pages.done(p, state, plates, failed)
+function VRFW.battle_bay_pages.done(p)
   local B = VRFW.battle_bay_pages
   B.pend = nil
   VRFW.battle_bay_pages.release_spares()
-  VRFW.battle_bay_pages.log("reveal", p.page, "after", p.frames, "frames", state, "plates", plates)
-  VRFW.battle_bay_pages.log(string.format("ready %s in %d ms (preload %d ms, reveal %d ms), late %d, failed %s", tostring(p.page),
-               VRFW.battle_bay_pages.ms(p.t0), p.preload_ms or -1, p.reveal_ms or -1, p.late or 0, failed or "none"))
-end
-
-function VRFW.battle_bay_pages.pump()
-  local B = VRFW.battle_bay_pages
-  local p = B.pend
-  if p == nil then
-    return
-  end
-  p.frames = p.frames + 1
-  local state, busy, loading = VRFW.battle_bay_pages.load_state()
-  if p.frames <= B.LOG_FRAMES then
-    VRFW.battle_bay_pages.log(p.phase, p.page, "frame", p.frames, state)
-  end
-  if p.phase == "preload" then
-    if not busy then
-      VRFW.battle_bay_pages.swap()
-    elseif VRFW.battle_bay_pages.over(p, B.PRELOAD_MS, B.PRELOAD_STEPS) then
-      VRFW.battle_bay_pages.log("preload timeout", p.page, VRFW.battle_bay_pages.ms(p.t0), "ms", state)
-      VRFW.battle_bay_pages.swap()
-    end
-    return
-  end
-  local all = true
-  for i in pairs(p.changed) do
-    if loading[i] then
-      p.clear[i] = 0
-      all = false
-    else
-      p.clear[i] = (p.clear[i] or 0) + 1
-      if p.clear[i] < B.SETTLE then
-        all = false
-      end
-    end
-  end
-  if p.phase == "reveal" then
-    if all then
-      p.reveal_ms = VRFW.battle_bay_pages.ms(p.t_phase)
-      VRFW.battle_bay_pages.done(p, state, VRFW.battle_bay_pages.show_nodes(p.changed), nil)
-      return
-    end
-    if not VRFW.battle_bay_pages.over(p, B.REVEAL_MS, B.REVEAL_STEPS) then
-      return
-    end
-    p.reveal_ms = VRFW.battle_bay_pages.ms(p.t_phase)
-    p.phase = "late"
-  end
-  local show, rest = {}, {}
-  for i in pairs(p.changed) do
-    if (p.clear[i] or 0) >= B.SETTLE then
-      show[i] = true
-    else
-      rest[i] = true
-    end
-  end
-  local plates = ""
-  if next(show) ~= nil then
-    plates = VRFW.battle_bay_pages.show_nodes(show)
-    if p.late > 0 or next(rest) ~= nil then
-      VRFW.battle_bay_pages.log("late crests in", p.page, VRFW.battle_bay_pages.slots(show), "at", VRFW.battle_bay_pages.ms(p.t0), "ms")
-    end
-  end
-  p.changed = rest
-  if next(rest) == nil then
-    VRFW.battle_bay_pages.done(p, state, plates, nil)
-    return
-  end
-  if p.late == 0 then
-    for _ in pairs(rest) do
-      p.late = p.late + 1
-    end
-    VRFW.battle_bay_pages.log("crests late", p.page, VRFW.battle_bay_pages.slots(rest), "hidden until in", state)
-  end
-  -- LATE_MS after the turn began (its steps without the clock)
-  local over
-  if p.t0 ~= nil and VRFW.battle_bay_pages.now() ~= nil then
-    over = VRFW.battle_bay_pages.ms(p.t0) >= B.LATE_MS
-  else
-    over = p.frames >= B.LATE_STEPS
-  end
-  if over then
-    VRFW.battle_bay_pages.done(p, state, plates, VRFW.battle_bay_pages.slots(rest))
-  end
+  VRFW.battle_bay_pages.log(string.format("ready %s in %d ms (preload %d ms)", tostring(p.page),
+               VRFW.battle_bay_pages.ms(p.t0), p.preload_ms or -1))
 end
 
 -- A mod's screen that only hid the grid's layers (the crest textures stay loaded) calls
@@ -936,6 +859,7 @@ do
     end
     return table.unpack(r, 1, r.n)
   end
+  if type(VRFW) == "table" and type(VRFW.host) == "table" then VRFW.host.record_wrapper(OnInit, init) end
 
   local function ours(a1)
     local B = VRFW.battle_bay_pages
@@ -959,6 +883,7 @@ do
     end
     return table.unpack(r, 1, r.n)
   end
+  if type(VRFW) == "table" and type(VRFW.host) == "table" then VRFW.host.record_wrapper(OnSetupLayer, setup) end
 
   local open = OnOpenLayer
   function OnOpenLayer(a1, a2, ...)
@@ -972,6 +897,7 @@ do
     end
     return open(a1, a2, ...)
   end
+  if type(VRFW) == "table" and type(VRFW.host) == "table" then VRFW.host.record_wrapper(OnOpenLayer, open) end
 
   local fn = OnFunction
   function OnFunction(a1, a2, ...)
@@ -993,6 +919,7 @@ do
     end
     return fn(a1, a2, ...)
   end
+  if type(VRFW) == "table" and type(VRFW.host) == "table" then VRFW.host.record_wrapper(OnFunction, fn) end
 
   local back = OnBack
   function OnBack(a1, a2, ...)
@@ -1002,6 +929,7 @@ do
     end
     return back(a1, a2, ...)
   end
+  if type(VRFW) == "table" and type(VRFW.host) == "table" then VRFW.host.record_wrapper(OnBack, back) end
 
   local setupIcon = SetupEmblemIcon
   function SetupEmblemIcon(a1, a2, a3, a4, ...)
@@ -1029,29 +957,13 @@ do
   end
 
   local step = Step
+  -- frame-calls: loop left: the unlock hint asks the grid's focus and the slot's unlock state (two VRFW commands, which also carry the locked-press buzz) each frame; the pointer and the padlock sync run only while due
   function Step(...)
     local r = {n = 0}
     if step ~= nil then
       r = table.pack(step(...))
     end
     local B = VRFW.battle_bay_pages
-    if B.on and not B.tex_ready then
-      local ok, ready = pcall(VRFW.battle_bay_pages.poll_textures_ready)
-      if ok and ready then
-        VRFW.battle_bay_pages.shown = {}
-        local dok, derr = pcall(VRFW.battle_bay_pages.draw)
-        if not dok then
-          VRFW.battle_bay_pages.log("draw error", tostring(derr))
-        end
-      end
-    end
-    if B.pend ~= nil then
-      local ok, err = pcall(VRFW.battle_bay_pages.pump)
-      if not ok then
-        VRFW.battle_bay_pages.log("turn step error", tostring(err))
-        pcall(VRFW.battle_bay_pages.cancel, "error")
-      end
-    end
     if B.ptr ~= nil then
       local pok, perr = pcall(VRFW.battle_bay_pages.pointer_step)
       if not pok then
@@ -1075,4 +987,5 @@ do
     end
     return table.unpack(r, 1, r.n)
   end
+  if type(VRFW) == "table" and type(VRFW.host) == "table" then VRFW.host.record_wrapper(Step, step) end
 end

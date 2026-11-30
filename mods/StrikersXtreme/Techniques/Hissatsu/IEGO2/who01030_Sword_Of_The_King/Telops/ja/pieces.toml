@@ -1,0 +1,42 @@
+type = "VRFW.TelopPieces"
+schema = 1
+# MF/who0040_ou_no_tsurugi (scn.bin@0xC034000): the pane tree and keys of the GO Strikers 2013 telop; frames at `fps`, layout units (y up).
+fps = 60
+length = 100
+canvas = [640.0, 480.0]
+picture = "telop.png"
+
+[[node]]
+name = "RootPane"
+position = [0.0, 0.0]
+size = [640.0, 480.0]
+
+[[node]]
+name = "Master"
+parent = "RootPane"
+position = [0.0, 0.0]
+size = [852.0, 436.0]
+
+[[node]]
+name = "003bg"
+parent = "Master"
+box = [0, 0, 580, 160]
+position = [1.0, -124.0]
+size = [580.0, 160.0]
+keys.alpha = [[0.0, 0.0, 0.125], [8.0, 1.0, 0.125]]
+
+[[node]]
+name = "002btm"
+parent = "Master"
+box = [582, 0, 348, 138]
+position = [-6.0, -141.0]
+size = [348.0, 138.0]
+keys.alpha = [[0.0, 0.0, 0.125], [8.0, 1.0, 0.125]]
+
+[[node]]
+name = "001top"
+parent = "Master"
+box = [0, 162, 344, 134]
+position = [-7.0, -137.0]
+size = [344.0, 134.0]
+keys.alpha = [[0.0, 0.0, 0.125], [8.0, 1.0, 0.125]]

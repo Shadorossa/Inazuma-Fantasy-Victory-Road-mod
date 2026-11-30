@@ -1,0 +1,15 @@
+type = "VRFW.Game.Code"
+schema = 2
+
+# A save slot that opens its owner's root menu (a mode slot, [[VRFW.SaveSlot]] root_menu) never runs the retail first
+# run: inside it «avatar created», «title tutorial seen» and the first-run team step read as done
+# (docs/framework/save-slots.md §5.2, scripts\root_menu_slots.lua).
+[[VRFW.CommandFilter]]
+name = "VRFW.RootMenuSlotAvatar"
+command = "CMND_GET_GLOBAL_BIT_FLAG"
+handler = "VRFW.root_menu_slots.FirstRunFlag"
+
+[[VRFW.CommandFilter]]
+name = "VRFW.RootMenuSlotFirstRun"
+command = 0xBF458D28  # the title's first-run step query (step)
+handler = "VRFW.root_menu_slots.FirstRunStep"

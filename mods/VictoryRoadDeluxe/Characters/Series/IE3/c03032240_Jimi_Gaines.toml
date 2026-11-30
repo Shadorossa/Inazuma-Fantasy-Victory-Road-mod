@@ -1,0 +1,80 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03032240"  # Jimi Gaines
+moves = [
+  { move = 0xB5B7108F, level = 1 },                         # Shadow Stitch
+  { move = 0x5B6C28ED, level = 1 },                         # Invisible Fake
+  { move = 0xB7F1AED6, level = 10 },                        # Double Cyclone
+  { move = 0xAEEA9F97, level = 38 },                        # Sigma Zone
+]
+
+[[edit.cards]]
+id = 0x34904C7B  # DF/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 182, control = 209, technique = 228, pressure = 248, physical = 216, intelligence = 319, agility = 184, freedom = 221 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Jimi Gaines: Shadow Stitching
+[[edit.embed.add]]
+id = "c03032240_shadow_stitching"
+blocks = ["ie3_holder_trickster_opponents", "ie3_move_whd00090", "ie3_techniquepower_self_15", "ie3_card_c03032240"]
+icon = "VictoryRoadDeluxe.passive_forest_self_ball"
+element = "forest"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03032240"
+passive = "c03032240_shadow_stitching"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03032240"
+tags = ["trickster", "mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Holder]]
+id = "ie3_holder_trickster_opponents"
+trait = "ie3_trait_trickster"
+side = "opponents"
+others = false
+
+[[edit.embed.VRFW.Move]]
+id = "ie3_move_whd00090"
+moves = ["whd00090"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03032240"
+passive = "signature_c03032240"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03032240"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Shadow Stitching[C]\\nWhile a «Trickster» opponent has the ball:\\npower of [CR]Shadow Stitch[C] [CPASSIVE01]+15%[C]"
+description.es = "[CPASSIVE01]Costura de sombras[C]\\nCuando un rival «Ilusionista» tiene el balón:\\npoder de [CR]Ataque sombrío[C] [CPASSIVE01]+15 %[C]"
+description.fr = "[CPASSIVE01]Couture d'ombres[C]\\nQuand un adversaire «Illusionniste» a le ballon :\\npuissance de [CR]Ombre furtive[C] [CPASSIVE01]+15 %[C]"
+description.de = "[CPASSIVE01]Schattennaht[C]\\nWenn ein «Trickser»-Gegner den Ball hat:\\nStärke von [CR]Schattenattacke[C] [CPASSIVE01]+15 %[C]"
+description.it = "[CPASSIVE01]Cucitura d'ombre[C]\\nQuando un avversario «Illusionista» ha palla:\\npotenza di [CR]Ombra Avvolgente[C] [CPASSIVE01]+15%[C]"
+description.pt = "[CPASSIVE01]Costura de sombras[C]\\nQuando um adversário «Ilusionista» tem a bola:\\npoder de [CR]Dança das Sombras[C] [CPASSIVE01]+15%[C]"
+description.ja = "[CPASSIVE01]影の縫い目[C]\\n「トリックスター」の相手がボール保持中：\\n[CR]影縫い[C]の威力[CPASSIVE01]+15％[C]"
+description.zh_hans = "[CPASSIVE01]影之缝线[C]\\n「幻术师」的对手持球时：[CR]影缝[C]的威力[CPASSIVE01]+15%[C]"
+description.zh_hant = "[CPASSIVE01]影之縫線[C]\\n「幻術師」的對手持球時：[CR]影子搶奪之術[C]的威力[CPASSIVE01]+15%[C]"

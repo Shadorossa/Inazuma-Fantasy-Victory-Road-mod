@@ -1,0 +1,105 @@
+type = "VRFW.Menu"
+schema = 2
+
+# The showroom screen vrfw_showroom_menu (its script vrfw_showroom_menu.lua beside this file;
+# docs/framework/showroom.md §4): a «collection in rooms» a mod declares (VRFW.Menu.Showroom), drawn in 2D: the tab row,
+# the hall with its room (wall, floor, pedestals, bases, figures, doorways), the detail panel and the hint bar. Built
+# like the card box screen (Interface/Menus/card_box/menu.toml): every picture is a cmn01_10 quad of the plate pool
+# (vrfw_pc_plate), every text line a save list item (save01_02_list_item), each instance at its own draw priority (the
+# painter's order of [config.showroom.layout] priority). The pools hold [config.showroom] plate_pool and text_pool. The
+# player cards an entry gives are the game's card on the layer vrfw_showroom_card (VRFW's list panel card object, the
+# formation card), [config.showroom] card_pool instances; the layer is a place of the card surface card_view
+# (Menus/card_layout.toml), so a mod's card layout gives it that mod's card.
+# The game's background and button guide are hidden: the screen draws its own ground and hint bar; the header stays
+# (the title, and the top bar's shortcuts on its right).
+[[VRFW.MenuScreen]]
+name = "vrfw_showroom_menu"
+like = "language_option_menu"
+# input priority 240 as the card box and the pose row: above a menu it opens over, under the question / message windows
+set = { priority = 240 }
+base = "savedata_management_menu"
+script = "vrfw_showroom_menu.lua"
+
+[VRFW.MenuScreen.rows]
+layer = [
+    { layer = "save01_01_list_attach_base", object = "vrfw_pr_rows" },
+    { layer = "save01_02_list_item", count = 1 },
+    { layer = "mainmenu90_00_background" },
+    { layer = "vrfw_showroom_plate", object = "vrfw_pc_plate", count = 170, align = [1, 8], scale = 0.20000000298023224 },
+    { layer = "vrfw_showroom_text", object = "save01_02_list_item", count = 170, align = [1, 8], scale = 0.20000000298023224 },
+    { layer = "vrfw_showroom_card", object = "vrfw_view_card", count = 3 },
+    { layer = "mainmenu90_01_header" },
+    { layer = "mainmenu90_05_content_guide_line01" },
+    { layer = "cmn05_01_cursor" },
+    { layer = "mainmenu01_10_return_arrow_button_guide" },
+    { layer = "mainmenu01_06_base_button_guide" },
+    { layer = "mainmenu01_07_button_guide" },
+]
+# The arrows move between places (onto the neighbouring room past a row's end), L1 / R1 change the room, L2 / R2 the
+# tab, Y (FUNC3) opens the filter and sort panel, X (FUNC2) goes to the next place whose claim waits, Accept claims the
+# focused place; Back / right click leave.
+commands = [
+    { layer = "save01_02_list_item", input = "CMD_ENTER", command = "CMD_ENTER", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_BACK", command = "CMD_BACK", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_MOUSE_RIGHT_CLICK", command = "CMD_BACK", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_UP", command = "CMD_FUNCTION", arg = "VRFW.showroom_up", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_DOWN", command = "CMD_FUNCTION", arg = "VRFW.showroom_down", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_LEFT", command = "CMD_FUNCTION", arg = "VRFW.showroom_left", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_RIGHT", command = "CMD_FUNCTION", arg = "VRFW.showroom_right", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_FUNCL1", command = "CMD_FUNCTION", arg = "VRFW.showroom_room_prev", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_FUNCR1", command = "CMD_FUNCTION", arg = "VRFW.showroom_room_next", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_FUNCL2", command = "CMD_FUNCTION", arg = "VRFW.showroom_group_prev", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_FUNCR2", command = "CMD_FUNCTION", arg = "VRFW.showroom_group_next", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_FUNC3", command = "CMD_FUNCTION", arg = "VRFW.showroom_popup", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_FUNC2", command = "CMD_FUNCTION", arg = "VRFW.showroom_next_claim", flag = 1 },
+]
+# the plain shapes, the header, the button glyphs of the texts, the reward icons, the tab icons and what a reward card
+# draws (card bases and frames, element icons, level numbers, rarity logos); a declaration's own
+# art (the room, the figures, the bases) is loaded by the script on demand
+resources = [
+    "#/menu/220_img/vrfw_plain/vrfw_plain.g4tx",
+    "#/menu/100_mainmenu/mainmenu90/mainmenu90_00/mainmenu90_00.g4tx",
+    "#/menu/100_mainmenu/mainmenu90/mainmenu90_01/mainmenu90_01.g4tx",
+    "#/menu/100_mainmenu/mainmenu90/mainmenu90_01/<LG>/mainmenu90_01.g4tx",
+    "#/menu/200_icon/15_icon_common/icon_common.g4tx",
+    "#/menu/200_icon/15_icon_common/<LG>/icon_common.g4tx",
+    "#/menu/200_icon/15_icon_common2/<LG>/icon_common2.g4tx",
+    "#/menu/200_icon/02_icon_item/icon_item10.g4tx",
+    "#/menu/102_team/team00/team00_01/<LG>/team00_01.g4tx",
+    "#/menu/200_icon/100_num/num_menu01.g4tx",
+    "#/menu/200_icon/05_icon_rarity/<LG>/icon_rarity.g4tx",
+    "#/menu/50_title/title00/title00_07/title00_07.g4tx",
+]
+group_base = [
+    { layer = "mainmenu90_00_background", flags = [0, 1, 1, 0, 1, 0] },
+    { layer = "mainmenu90_01_header", flags = [0, 1, 1, 0, 1, 0] },
+    { layer = "cmn05_01_cursor", flags = [0, 0, 1, 0, 1, 0] },
+    { layer = "save01_01_list_attach_base", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "save01_02_list_item", flags = [1, 1, 0, 0, 1, 0] },
+    { layer = "mainmenu90_05_content_guide_line01", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "mainmenu01_10_return_arrow_button_guide", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "mainmenu01_06_base_button_guide", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "mainmenu01_07_button_guide", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "vrfw_showroom_plate", flags = [0, 0, 0, 0, 1, 0] },
+    { layer = "vrfw_showroom_text", flags = [0, 0, 0, 0, 1, 0] },
+    { layer = "vrfw_showroom_card", flags = [0, 0, 0, 0, 1, 0] },
+]
+group = [
+    { group = "common", slice = [0, 3] },
+    { group = "vrfw_showroom_menu", flags = [1], slice = [3, 9] },
+]
+focus_group = [
+    { layer = "save01_02_list_item", flags = [0, 0, 0], slice = [0, 1] },
+]
+shift_base = []
+shift = []
+
+# The top bar's shortcuts on the header's right (docs/framework/top-bar.md §19): the bar's shared layers of the mod that
+# styles it, while the open showroom's declaration says `top_bar = true` (the gate the screen's script sets).
+[[VRFW.ExtensionPoint]]
+id = "vrfw_showroom_menu"
+top_bar = true
+shared_layers = true
+gate = "VRFW.showroom.top_bar_shown"
+dpad = false
+open = true

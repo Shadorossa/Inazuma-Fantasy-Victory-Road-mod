@@ -1,0 +1,35 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema of the VRFW.Menu.Showroom type, schema 1 (docs/framework/showroom.md): a «collection in rooms»
+# screen a mod declares; the framework pages, filters, sorts and counts its source's entries (CMND_VRFW_SHOWROOM_*).
+schema = 1
+
+[[add]]
+id = "VRFW.Menu.Showroom"
+version = 1
+label = "Showrooms"
+label_es = "Salas de exposición"
+doc = "A collection shown in rooms: one tab per group of the source's entries, rooms of one place per layout place, a detail panel, filters, sorts and claims."
+doc_es = "Una colección expuesta en salas: una pestaña por grupo de las entradas de la fuente, salas de un sitio por sitio del diseño, panel de detalle, filtros, orden y reclamaciones."
+
+[add.entry.Showroom]
+doc = "one showroom screen: its source command and the places of one room (their count is the room's size: rooms are computed, never declared)"
+source = { type = "string", required = true, doc = "the game Lua command (CMND_…) that gives the entries: () -> { entries, ranks } packed for CMND_VRFW_SHOWROOM_LOAD, groups, items, colours (e.g. CMND_VRFW_ACHIEVEMENT_ENTRIES)" }
+sprite_suffix = { type = "string", default = "_sprite", doc = "the naming rule of an entry's pictures: a model id <mod>.<name> (a figure, a base) is drawn as the image <mod>.<name><sprite_suffix>" }
+dark_suffix = { type = "string", default = "_dark", doc = "the picture of a figure not earned yet: its sprite's image id followed by this (a solid black silhouette)" }
+top_bar = { type = "bool", default = true, doc = "the shortcuts of the top bar show at the header's right" }
+title = { type = "string", default = "", doc = "the text key of the screen's title in the header" }
+sub = { type = "string", default = "", doc = "the text key of the line after the title" }
+art = { type = "string", default = "", doc = "the screen art screen (VRFW.Menu.ScreenArt) of the room's pictures: wall, floor, wall_pool, floor_pool, light_cone, pedestal_<kind>, door_lit, door_dark, plaque_lit, plaque_dark, focus_frame, claim_badge; a role nobody declares is the screen's own flat art (screen art showroom)" }
+figure_atlas = { type = "string", default = "#/menu/220_img/{sprite}/{sprite}.g4tx", doc = "the atlas of an entry's figure sprite, {sprite} = its sprite name (the colour one: the dark one is in the same atlas)" }
+base_atlas = { type = "string", default = "#/menu/220_img/{sprite}/{sprite}.g4tx", doc = "the atlas of an entry's base sprite, {sprite} = its sprite name" }
+claim = { type = "string", default = "", doc = "the game Lua command (CMND_…) that claims one entry's reward: (key) -> true when claimed (e.g. CMND_VRFW_ACHIEVEMENT_CLAIM); empty = no claim" }
+claim_all = { type = "string", default = "", doc = "the game Lua command that claims every waiting reward: () -> how many were claimed (e.g. CMND_VRFW_ACHIEVEMENT_CLAIM_ALL); empty = no «claim all» row" }
+layout = { type = "table", default = {}, doc = "the screen's layout: keys of VRFW's [config.showroom.layout] that differ, plus the art's geometry: sprite = { figure, figure_anchor, figure_top, base, base_anchor, base_bottom }, room = { wall, floor, door_lit, door_dark, plaque, glyph_dy, cone_top, cone, wall_pool, floor_pool, frame, frame_pad, badge, badge_dy }, pedestal = { <kind> = { size, stand, lift, name_dy, name_w, floor_pool_dy, wall_pool, cone_dy } } (docs/framework/showroom.md §4)" }
+place = { type = "records", required = true, doc = "the places of one room in reading order (one entry each, the sorted list fills them in this order): x, y = the ground point of the place on the 1920 x 1080 canvas, row = its row (Up / Down go between rows in the order of their first place), pedestal = its kind (layout pedestal.<kind>, e.g. \"tall\" or \"low\"), scale = the entry's sprites (figure and base) drawn at this scale", fields = { x = { type = "number", doc = "x of the ground point (pixels)" }, y = { type = "number", doc = "y of the ground point (pixels)" }, row = { type = "int", min = 1, doc = "the row of the place" }, pedestal = { type = "string", doc = "the pedestal kind (layout pedestal.<kind>, art role pedestal_<kind>)" }, scale = { type = "number", min = 0, doc = "the sprite's scale" } } }
+when = { type = "when", doc = "conditions on the declaring mod's config: all must hold, else the declaration is left out" }
+
+[add.entry.Showroom.id]
+type = "name"
+required = true
+doc = "key <mod>.<name> (a-z 0-9 _): CMND_VRFW_SHOWROOM_* load and query the screen under it"
+v1_key = "name"

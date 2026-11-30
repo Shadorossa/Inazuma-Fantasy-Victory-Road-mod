@@ -1,0 +1,16 @@
+type = "VRFW.Game.Code"
+schema = 2
+
+# () -> { pieceId, … } of every hideable group's nodes
+[[VRFW.Command]]
+name = "CMND_VRFW_BOARD_GROUPS"
+handler = "BoardGroup.Pieces"
+
+# () -> on; ("set", 0 | 1) -> on: the hide switch (kept for the game session)
+[[VRFW.Command]]
+name = "CMND_VRFW_BOARD_HIDE"
+handler = "BoardGroup.Hide"
+
+[[VRFW.Command]]
+name = "CMND_VRFW_BOARD_HIDDEN"
+handler = "BoardGroup.Hidden"

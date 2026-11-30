@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c02027350"  # Doug Lapp
+moves = [
+  { move = 0x00196EC2, level = 16 },                        # Earthquake
+  { move = 0x2B343D01, level = 24 },                        # Cyclone
+  { move = 0xB7F1AED6, level = 40 },                        # Double Cyclone
+  { move = 0xA8215D7C, level = 54 },                        # The Mountain
+]
+
+[[edit.cards]]
+id = 0x8080C53B  # DF/MF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 204, control = 185, technique = 188, pressure = 243, physical = 252, intelligence = 278, agility = 219, freedom = 213 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c02027350_quarry_marking"
+blocks = ["ie2_count_mountain_team_max3", "ie2_techniquepower_self_block_2", "ie2_card_c02027350"]
+icon = "VictoryRoadDeluxe.passive_block_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02027350"
+passive = "c02027350_quarry_marking"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02027350"
+tags = ["wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02027350"
+passive = "signature_c02027350"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02027350"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Quarry Marking[C]\\nPer Mountain teammate on the pitch:\\n[CPASSIVE01]block[C] power [CPASSIVE01]+2%[C] (max 3)"
+description.es = "[CPASSIVE01]Marca de cantera[C]\\nPor cada compañero de montaña en el campo:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+2 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Marquage de carrière[C]\\nPar coéquipier Montagne sur le terrain :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+2 %[C] (max 3)"
+description.de = "[CPASSIVE01]Steinbruch-Deckung[C]\\nPro Berg-Mitspieler auf dem Platz:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+2 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Marcatura di cava[C]\\nPer ogni compagno Montagna in campo:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+2%[C] (max 3)"
+description.pt = "[CPASSIVE01]Marcação de pedreira[C]\\nPor cada colega de Montanha em campo:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+2%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]石切り場のマーク[C]\\nピッチ上の山属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
+description.zh_hans = "[CPASSIVE01]采石场盯防[C]\\n场上每有1名山属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]採石場盯防[C]\\n場上每有1名山屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]（最多3名）"

@@ -1,0 +1,80 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11908140"  # Arion Sherwind
+moves = [
+  { move = 0x9349F1DA, level = 1 },                         # Zephyr Shot
+  { move = 0x6F918884, level = 1 },                         # Easy Breezy
+  { move = 0xA37D1A41, level = 1 },                         # Hyper-Swiper
+  { move = 0x7C1494CF, level = 40 },                        # Tornado Tunnel
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0x62256EE2, level = 20 },                        # wks00330
+]
+celebrations = ["VictoryRoadDeluxe.cross_matsukaze"]
+celebration_auto = "VictoryRoadDeluxe.cross_matsukaze"
+
+[[edit.cards]]
+id = 0x62F128E9  # MF/FW · wind
+growth = "normal"
+stats = { kick = 266, control = 220, technique = 305, pressure = 200, physical = 197, intelligence = 219, agility = 174, freedom = 230 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11908140_wind_pushing_forward"
+blocks = ["cs_when_dash_by_teammate", "cs_by_raimon_rosters", "cs_stack_max3_0s_per_half", "cs_techniquepower_self_dribble_5", "cs_card_c11908140"]
+icon = "VictoryRoadDeluxe.passive_dribble_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11908140"
+passive = "c11908140_wind_pushing_forward"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11908140"
+tags = ["captain", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.TechniquePower]]
+id = "cs_techniquepower_self_dribble_5"
+value = 5
+kinds = ["dribble"]
+target = "self"
+mode = "percent"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c11908140"
+passive = "signature_c11908140"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11908140"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Wind Pushing Forward[C]\\nWhen a teammate from [CPASSIVE01]Raimon[C] sprints:\\n[CPASSIVE01]dribble[C] power [CPASSIVE01]+5%[C] (stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Viento hacia adelante[C]\\nCuando un aliado de [CPASSIVE01]Raimon[C] esprinta:\\npoder de [CPASSIVE01]regate[C] [CPASSIVE01]+5 %[C] (acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Vent vers l'avant[C]\\nQuand un allié de [CPASSIVE01]Raimon[C] sprinte :\\npuissance de [CPASSIVE01]dribble[C] [CPASSIVE01]+5 %[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Wind nach vorn[C]\\nWenn ein Mitspieler von [CPASSIVE01]Raimon[C] sprintet:\\n[CPASSIVE01]Dribbling[C]-Stärke [CPASSIVE01]+5 %[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Vento in avanti[C]\\nQuando un alleato di [CPASSIVE01]Raimon[C] scatta:\\npotenza di [CPASSIVE01]dribbling[C] [CPASSIVE01]+5%[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Vento para a frente[C]\\nQuando um aliado de [CPASSIVE01]Raimon[C] faz um sprint:\\npoder de [CPASSIVE01]drible[C] [CPASSIVE01]+5%[C] (acumulável até 3 vezes por parte)"
+description.ja = "[CPASSIVE01]前へ吹く風[C]\\n[CPASSIVE01]雷門中[C]の味方のダッシュ時：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+5％[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]向前之风[C]\\n[CPASSIVE01]雷门中学[C]的队友冲刺时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]向前之風[C]\\n[CPASSIVE01]雷門中學[C]的隊友衝刺時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"

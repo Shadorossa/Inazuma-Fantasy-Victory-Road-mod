@@ -1,0 +1,27 @@
+type = "VRFW.Framework.DeclSchema"
+# Schema of the item sprites: the icon sprite of the items of one category and sub-kind, or of single items (docs/framework/item-sprites.md).
+# Unknown keys, wrong types or out-of-range values leave the declaration out with a warning.
+schema = 1
+
+[[add]]
+id = "VRFW.Item.Sprite"
+version = 1
+label = "Item sprites"
+label_es = "Sprites de objetos"
+doc = "The items of one category and sub-kind, or the items listed, are drawn with a sprite of the declaring mod as their icon."
+doc_es = "Los objetos de una categoría y un subtipo se dibujan con un sprite del mod que lo declara como icono."
+
+[add.entry.ItemSprite]
+doc = "the icon of every item of one item category and sub-kind, or of the items listed: the game draws the declared sprite instead of its own"
+item_category = { type = "int", min = 0, max = 65535, doc = "the item category of the items, e.g. 160 the special-move items (with item_sub; not with items)" }
+item_sub = { type = "sub_kind", doc = "the item sub-kind (item_config column 6) of the items: a number, e.g. 161 the shot technique books, or a <mod>.<name> of VRFW.Item.SubKind (with item_category; not with items)" }
+items = { type = "ids", doc = "instead of a category and sub-kind: these items only (item keys, e.g. mode_change_c02023520, or ids 0x...); only items whose icon comes from their kind (categories 110, 120, 160, 190, 240) take it" }
+sprite = { type = "string", required = true, doc = "the sprite name the icon asks the game's item icon atlas for; the declaring mod serves it with a sprite redirect of that atlas (Sprites)" }
+priority = { type = "int", doc = "when two declarations name the same category and sub-kind, the higher priority wins (default 0; equal: the later declaration)" }
+when = { type = "when", doc = "conditions on the declaring mod's config: all must hold, else the declaration is left out" }
+
+[add.entry.ItemSprite.id]
+type = "name"
+required = true
+doc = "key <mod>.<name> (a-z 0-9 _)"
+v1_key = "name"

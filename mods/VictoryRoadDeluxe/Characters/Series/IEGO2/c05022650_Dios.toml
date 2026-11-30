@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c05022650"  # Dios
+moves = [
+  { move = 0xF94FAAA7, level = 15 },                        # Decoy Deploy
+  { move = 0xC324C788, level = 23 },                        # Blast Mine
+  { move = 0xC41097D5, level = 30 },                        # Acrobotics
+  { move = 0x64CDCFB9, level = 50 },                        # Rising Dragon
+]
+
+[[edit.cards]]
+id = 0x7432C96C  # MF/DF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 146, control = 259, technique = 265, pressure = 205, physical = 211, intelligence = 247, agility = 178, freedom = 209 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c05022650_joy_of_the_gods"
+blocks = ["cs_when_goal_by_team", "cs_tension_2", "cs_card_c05022650"]
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05022650"
+passive = "c05022650_joy_of_the_gods"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05022650"
+tags = ["wall", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05022650"
+passive = "signature_c05022650"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05022650"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Joy of the Gods[C]\\nWhen his team scores: team tension [CPASSIVE01]+2[C]"
+description.es = "[CPASSIVE01]Júbilo de los dioses[C]\\nCuando su equipo marca: tensión del equipo [CPASSIVE01]+2[C]"
+description.fr = "[CPASSIVE01]Liesse des dieux[C]\\nQuand son équipe marque : tension de son équipe [CPASSIVE01]+2[C]"
+description.de = "[CPASSIVE01]Jubel der Götter[C]\\nWenn sein Team ein Tor schießt:\\nSpannung seines Teams [CPASSIVE01]+2[C]"
+description.it = "[CPASSIVE01]Giubilo degli dei[C]\\nQuando la sua squadra segna:\\ntensione della sua squadra [CPASSIVE01]+2[C]"
+description.pt = "[CPASSIVE01]Júbilo dos deuses[C]\\nQuando a sua equipa marca: tensão da sua equipa [CPASSIVE01]+2[C]"
+description.ja = "[CPASSIVE01]神々の歓喜[C]\\n自チームのゴール時：自チームのテンション[CPASSIVE01]+2[C]"
+description.zh_hans = "[CPASSIVE01]众神之喜[C]\\n己方进球时：己方的气势[CPASSIVE01]+2[C]"
+description.zh_hant = "[CPASSIVE01]眾神之喜[C]\\n己方進球時：己方的氣勢[CPASSIVE01]+2[C]"

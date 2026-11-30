@@ -1,0 +1,21 @@
+type = "VRFW.Framework.DeclSchema"
+# Schema of the era kit rules (Teams/EraKits): which cards get the kit of their era and where each era's kit is read.
+schema = 1
+
+[[add]]
+id = "VictoryRoadDeluxe.Team.EraKit"
+version = 1
+label = "Era kits"
+label_es = "Equipaciones por época"
+doc = "The kit each team wears in each era, and which card rarities use them."
+doc_es = "La equipación que lleva cada equipo en cada época y qué rarezas de carta la usan."
+
+[add.entry.EraKit]
+single = true
+doc = "one set of rules; a later declaration replaces the lists it writes and adds its eras and team kits"
+cards = { type = "strings", doc = "chara_param ids of the cards that get an era kit (names or 0x hex)" }
+team_columns = { type = "strings", doc = "chara_base columns of the character's teams, asked in this order" }
+any_era = { type = "bool", doc = "a team without a kit of the character's era gives its first kit in era_order" }
+era_order = { type = "strings", doc = "belong_team kit columns, in the order any_era tries them" }
+eras = { type = "table", doc = "chara_series type -> the belong_team column holding the kit of that era" }
+team_kits = { type = "table", doc = "a team without kits of its own -> the team whose kits it wears (belong_team ids)" }

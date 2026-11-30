@@ -1,0 +1,22 @@
+type = "VRFW.Framework.Migration"
+# The move «Escáner portero» (Keeper Scan, VictoryRoadDeluxe.keeper_scan) is gone (owner 2026-11-24). The skill board keeps a
+# player's move slots, named rows and learned moves in {saves}/<slot>/VictoryRoadDeluxe/skill_board.json as move ids.
+# Its id is crc32 of its internal key `whk9<10 digits>`, the digits being the number the skill id registry gave
+# `VictoryRoadDeluxe.keeper_scan#key`: each stored copy becomes 0, an empty usable slot and no learned move.
+# The registry keeps the number, so the id is never given to another move.
+# Builds and dock records hold moves inside encoded texts, which no step rewrites; the skill board's sweep of moves that
+# no longer exist empties them at the next save. A copy of its manual still in the bag names no move now.
+schema = 1
+number = 112
+id = "VictoryRoadDeluxe.keeper_scan_removed"
+description = "The removed move Keeper Scan leaves the skill boards: its move slots are empty again and it is no longer learned"
+phase = "saves"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rehash_registry_names"
+space = "skill"
+registry_key = "VictoryRoadDeluxe.keeper_scan#key"
+files = ["{saves}/*/VictoryRoadDeluxe/skill_board.json"]
+key = "players"
+from = "whk9##########"
+to = ""

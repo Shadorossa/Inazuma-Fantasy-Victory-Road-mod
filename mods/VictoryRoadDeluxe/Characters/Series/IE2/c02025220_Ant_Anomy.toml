@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c02025220"  # Ant Anomy
+moves = [
+  { move = 0x2CFC3E63, level = 18 },                        # Dragon Crash
+  { move = 0xC66BD10D, level = 23 },                        # Zigzag Spark
+  { move = 0xC0A013E6, level = 48 },                        # Liar Shot
+  { move = 0x2F78EA0D, level = 55 },                        # Triangle Z
+]
+
+[[edit.cards]]
+id = 0x640AF140  # MF/FW · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 250, control = 248, technique = 261, pressure = 205, physical = 177, intelligence = 244, agility = 182, freedom = 247 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Ant Anomy: Locker-Room Pulse
+[[edit.embed.add]]
+id = "c02025220_locker_room_pulse"
+blocks = ["ie2_stat_team_control_2", "ie2_card_c02025220"]
+icon = "VictoryRoadDeluxe.passive_control_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02025220"
+passive = "c02025220_locker_room_pulse"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02025220"
+tags = ["brain", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02025220"
+passive = "signature_c02025220"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02025220"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Locker-Room Pulse[C]\\nControl [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Pulso de vestuario[C]\\nControl [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Pouls de vestiaire[C]\\nContrôle [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Kabinen-Puls[C]\\nKontrolle [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Battito da spogliatoio[C]\\nControllo [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Pulso de balneário[C]\\nControlo [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]ロッカールームの鼓動[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]更衣室的脉动[C]\\n全队控球[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]更衣室的脈動[C]\\n全隊控球[CPASSIVE01]+2%[C]"

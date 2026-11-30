@@ -1,0 +1,36 @@
+type = "VRFW.Game.Code"
+schema = 2
+
+# Shop tab split.
+
+# void ShopListView::BuildTabList(view), post hook: view + 0x2040 shop id, + 0x1FE8 tab count, + 0x1FEC tab slot types.
+[[VRFW.Hook]]
+name = "ShopTabs.List"
+game = "Shop.BuildTabList"
+kind = "function"
+arguments = ["ptr"]
+returns = "u64"
+apply = "script"
+
+[[VRFW.Hook]]
+name = "ShopTabs.Row"
+game = "Shop.TabRowTest"
+kind = "mid"
+apply = "script"
+
+# --- commands ---
+
+# () -> n, key 1 … key n: the declared shops given as keys (the menu resolves them with CMND_VRFW_REG_FIND).
+[[VRFW.Command]]
+name = "CMND_VRFW_SHOP_TAB_KEYS"
+handler = "ShopTabs.Keys"
+
+# (key, shop id) -> bound: the id of a declared shop key.
+[[VRFW.Command]]
+name = "CMND_VRFW_SHOP_TAB_BIND"
+handler = "ShopTabs.Bind"
+
+# (shop id) -> split, n, icon 1, text id 1, … icon n, text id n (split 0 = the shop's tabs are the game's).
+[[VRFW.Command]]
+name = "CMND_VRFW_SHOP_TABS"
+handler = "ShopTabs.Of"

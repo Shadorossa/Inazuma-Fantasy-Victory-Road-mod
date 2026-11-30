@@ -1,0 +1,67 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11010230"  # Cade Shelby
+moves = [
+  { move = 0x3F00EDE9, level = 1 },                         # Dash Storm
+  { move = 0x400EB337, level = 11 },                        # Twirling Turtle
+  { move = 0x91CC087E, level = 21 },                        # Kraken Seaquake
+  { move = 0x3AB14410, level = 31 },                        # Swirly Shot
+]
+
+[[edit.cards]]
+id = 0xF02D50E0  # DF/MF · wind
+growth = "normal"
+stats = { kick = 250, control = 198, technique = 225, pressure = 231, physical = 248, intelligence = 294, agility = 181, freedom = 259 }
+cells = { rogue_rarity = 5 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11010230_dancing_tortoise"
+blocks = ["ievr_a_when_dash_by_self", "ievr_a_stack_max3_20s", "ievr_a_techniquepower_self_dribble_4", "ievr_a_card_c11010230"]
+icon = "VictoryRoadDeluxe.passive_dribble_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11010230"
+passive = "c11010230_dancing_tortoise"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11010230"
+tags = ["speedster", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11010230"
+passive = "signature_c11010230"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11010230"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Dancing Tortoise[C]\\nOn sprinting: [CPASSIVE01]dribble[C] power [CPASSIVE01]+4%[C] for 20 s\\n(stacks up to 3 times)"
+description.es = "[CPASSIVE01]Tortuga que baila[C]\\nAl esprintar: poder de [CPASSIVE01]regate[C] [CPASSIVE01]+4 %[C] durante 20 s\\n(acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Tortue qui danse[C]\\nEn sprintant :\\npuissance de [CPASSIVE01]dribble[C] [CPASSIVE01]+4 %[C] pendant 20 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Tanzende Schildkröte[C]\\nBeim Sprinten: [CPASSIVE01]Dribbling[C]-Stärke [CPASSIVE01]+4 %[C] für 20 s\\n(bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Tartaruga che danza[C]\\nQuando scatta: potenza di [CPASSIVE01]dribbling[C] [CPASSIVE01]+4%[C] per 20 s\\n(cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Tartaruga Dançante[C]\\nAo fazer um sprint:\\npoder de [CPASSIVE01]drible[C] [CPASSIVE01]+4%[C] durante 20 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]舞う亀[C]\\nダッシュ時：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]\\n（20秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]起舞的乌龟[C]\\n冲刺时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]（持续20秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]起舞的烏龜[C]\\n衝刺時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]（持續20秒，最多疊加3次）"

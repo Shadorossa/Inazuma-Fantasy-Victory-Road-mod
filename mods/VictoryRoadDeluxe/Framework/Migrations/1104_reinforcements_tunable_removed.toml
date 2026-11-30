@@ -1,0 +1,18 @@
+type = "VRFW.Framework.Migration"
+# The Talent «Refuerzos» is gone (owner 2026-11-26, with the group duels; saves: 1102 and 1103). Its tunable
+# [config.talents.reinforcements] share_mult has no reader, so a player's config.toml override of it is removed.
+schema = 1
+number = 1104
+id = "VictoryRoadDeluxe.reinforcements_tunable_removed"
+description = "The config overrides of talents.reinforcements are removed (the Talent Refuerzos is gone)"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.VictoryRoadDeluxe.talents.reinforcements.*"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "VictoryRoadDeluxe.talents.reinforcements.*"

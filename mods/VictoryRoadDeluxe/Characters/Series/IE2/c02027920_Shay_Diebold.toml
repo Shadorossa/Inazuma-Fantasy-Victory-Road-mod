@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c02027920"  # Shay Diebold
+moves = [
+  { move = 0x18C035B4, level = 8 },                         # Ghost Pull
+  { move = 0x4B142F09, level = 14 },                        # Teleport Shot
+  { move = 0x592A96B4, level = 25 },                        # Afterimage
+  { move = 0x2D3E5454, level = 52 },                        # Clone Shot
+]
+
+[[edit.cards]]
+id = 0xC256D62A  # FW/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 290, control = 243, technique = 220, pressure = 167, physical = 190, intelligence = 182, agility = 178, freedom = 279 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c02027920_oak_grove_shot"
+blocks = ["ie2_when_goal_by_teammate", "ie2_by_trickster", "ie2_stack_max3_0s_per_half", "ie2_stat_self_kick_4", "ie2_card_c02027920"]
+icon = "VictoryRoadDeluxe.passive_kick_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02027920"
+passive = "c02027920_oak_grove_shot"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02027920"
+tags = ["striker", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02027920"
+passive = "signature_c02027920"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02027920"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Oak Grove Shot[C]\\nWhen a «Trickster» teammate scores: kick [CPASSIVE01]+4%[C]\\n(stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Disparo del robledal[C]\\nCuando un compañero «Ilusionista» marca: tiro [CPASSIVE01]+4 %[C]\\n(acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Tir de la chênaie[C]\\nQuand un coéquipier «Illusionniste» marque :\\ntir [CPASSIVE01]+4 %[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Eichenhain-Schuss[C]\\nWenn ein «Trickser»-Mitspieler ein Tor schießt:\\nSchuss [CPASSIVE01]+4 %[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Tiro del querceto[C]\\nQuando un compagno «Illusionista» segna: tiro [CPASSIVE01]+4%[C]\\n(cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Remate do carvalhal[C]\\nQuando um colega «Ilusionista» marca: remate [CPASSIVE01]+4%[C]\\n(acumulável até 3 vezes por parte)"
+description.ja = "[CPASSIVE01]樫林のシュート[C]\\n「トリックスター」の味方のゴール時：キック[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]橡树林射门[C]\\n「幻术师」的队友进球时：踢力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]橡樹林射門[C]\\n「幻術師」的隊友進球時：踢力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"

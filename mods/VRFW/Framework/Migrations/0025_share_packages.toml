@@ -1,0 +1,80 @@
+type = "VRFW.Framework.Migration"
+# Shared files (docs/framework/share-files.md): the technique and shot aura packages of the old ModManager (`.vrtech`,
+# `.vraura`, docs/framework/packages.md) become the archive kinds `technique` (`.vrtc`) and `shot_aura` (`.vrsa`) of the
+# registry VRFW.Framework.ShareKind. The zip stays the same; its manifest's top-level type, schema and kind move into the
+# `[share]` header. The extensions below are the registry's when this migration was written.
+schema = 1
+number = 25
+id = "VRFW.share_packages"
+description = "Technique and shot aura packages get the shared file extensions (.vrtc, .vrsa) and the [share] header"
+phase = "data"
+after = ["VRFW.share_file_extensions"]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "move_file"
+from = "{game}/modloader_exports/**/*.vrtech"
+to = "{game}/modloader_exports/**/*.vrtc"
+if_target = "skip"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "move_file"
+from = "{game}/modloader_exports/**/*.vraura"
+to = "{game}/modloader_exports/**/*.vrsa"
+if_target = "skip"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+file = "{game}/modloader_exports/**/*.vrtc"
+from = "kind"
+to = "share.kind"
+archive_entry = "manifest.toml"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+file = "{game}/modloader_exports/**/*.vrsa"
+from = "kind"
+to = "share.kind"
+archive_entry = "manifest.toml"
+
+# The old `type` and `schema` lines go into the header and take the share values just below.
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+file = "{game}/modloader_exports/**/*.vrtc"
+from = "type"
+to = "share.type"
+archive_entry = "manifest.toml"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+file = "{game}/modloader_exports/**/*.vrsa"
+from = "type"
+to = "share.type"
+archive_entry = "manifest.toml"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+file = "{game}/modloader_exports/**/*.vrtc"
+from = "schema"
+to = "share.schema"
+archive_entry = "manifest.toml"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+file = "{game}/modloader_exports/**/*.vrsa"
+from = "schema"
+to = "share.schema"
+archive_entry = "manifest.toml"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "set_value"
+files = ["{game}/modloader_exports/**/*.vrtc", "{game}/modloader_exports/**/*.vrsa"]
+key = "share.type"
+value = "VRFW.Share"
+archive_entry = "manifest.toml"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "set_value"
+files = ["{game}/modloader_exports/**/*.vrtc", "{game}/modloader_exports/**/*.vrsa"]
+key = "share.schema"
+value = 1
+archive_entry = "manifest.toml"

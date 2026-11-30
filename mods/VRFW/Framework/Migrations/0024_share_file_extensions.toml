@@ -1,0 +1,62 @@
+type = "VRFW.Framework.Migration"
+# Shared files (docs/framework/share-files.md): `.vrmod` is a whole mod package now, and each shared data kind has its own
+# extension (registry VRFW.Framework.ShareKind). The team files 0.4.0 and older versions wrote as `.vrmod` with a `[vrmod]`
+# header become `.vrtm` files with the `[share]` header. The extension and area below are those of the registry's `team`
+# row when this migration was written: a migration describes one change and never follows later registry edits.
+# Their checksum was made with the old header, so an import asks once whether to take the file anyway.
+schema = 1
+number = 24
+id = "VRFW.share_file_extensions"
+description = "Shared team files get their own extension (.vrtm) and the [share] header"
+phase = "data"
+
+# The default team folder of BasicQOL (vrmod/teams) becomes the team kind's area (teams).
+[[VRFW.Framework.MigrationStep]]
+kind = "move_file"
+from = "{game}/modloader_exports/vrmod/teams/*.vrmod"
+to = "{game}/modloader_exports/teams/*.vrtm"
+match_key = "vrmod.kind"
+match_value = "team"
+format = "toml"
+if_target = "skip"
+
+# A team file anywhere else in the export folders keeps its folder.
+[[VRFW.Framework.MigrationStep]]
+kind = "move_file"
+from = "{game}/modloader_exports/**/*.vrmod"
+to = "{game}/modloader_exports/**/*.vrtm"
+match_key = "vrmod.kind"
+match_value = "team"
+format = "toml"
+if_target = "skip"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+file = "{game}/modloader_exports/**/*.vrtm"
+from = "vrmod"
+to = "share"
+format = "toml"
+
+# Every older header form gets the one type and schema: `type = "VRFW.Vrmod"`, the schema text BasicQOL's migration 0005
+# wrote (`schema = "VRFW.Vrmod"`) and the 0.3.1 schema texts (`BetterQoL.vrmod/1`).
+[[VRFW.Framework.MigrationStep]]
+kind = "set_value"
+files = ["{game}/modloader_exports/**/*.vrtm"]
+key = "share.type"
+value = "VRFW.Share"
+format = "toml"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "set_value"
+files = ["{game}/modloader_exports/**/*.vrtm"]
+key = "share.schema"
+value = 1
+format = "toml"
+
+# The import tells the player once that the file was converted, then removes the mark (docs/framework/share-files.md).
+[[VRFW.Framework.MigrationStep]]
+kind = "set_value"
+files = ["{game}/modloader_exports/**/*.vrtm"]
+key = "share.migrated"
+value = true
+format = "toml"

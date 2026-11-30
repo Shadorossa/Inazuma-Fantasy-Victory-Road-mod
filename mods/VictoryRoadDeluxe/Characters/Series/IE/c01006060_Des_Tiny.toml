@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01006060"  # Des Tiny
+moves = [
+  { move = 0x19025F83, level = 10 },                        # Quick Draw
+  { move = 0xB5B7108F, level = 28 },                        # Shadow Stitch
+  { move = 0x427719AC, level = 39 },                        # Gale Dash
+  { move = 0x4CDC2C6B, level = 70 },                        # Shooting Star
+]
+
+[[edit.cards]]
+id = 0x5A7F0639  # DF/MF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 174, control = 190, technique = 178, pressure = 223, physical = 231, intelligence = 246, agility = 182, freedom = 343 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Des Tiny: United Fence
+[[edit.embed.add]]
+id = "c01006060_united_fence"
+blocks = ["ie1_techniquepower_team_shoot_block_2", "ie1_card_c01006060"]
+icon = "VictoryRoadDeluxe.passive_shoot_block_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01006060"
+passive = "c01006060_united_fence"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01006060"
+tags = ["wall", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01006060"
+passive = "signature_c01006060"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01006060"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]United Fence[C]\\n[CPASSIVE01]Shot block[C] power [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Valla unida[C]\\nPoder de [CPASSIVE01]bloqueo de tiro[C] [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Clôture unie[C]\\nPuissance de [CPASSIVE01]contre de tir[C] [CPASSIVE01]+2 %[C]\\npour toute l'équipe"
+description.de = "[CPASSIVE01]Vereinter Zaun[C]\\n[CPASSIVE01]Schussblock[C]-Stärke [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Recinzione unita[C]\\nPotenza di [CPASSIVE01]blocco tiro[C] [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Cerca unida[C]\\nPoder de [CPASSIVE01]bloqueio de remate[C] [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]結束した柵[C]\\nチーム全員の[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]团结栅栏[C]\\n全队[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]團結柵欄[C]\\n全隊[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+2%[C]"

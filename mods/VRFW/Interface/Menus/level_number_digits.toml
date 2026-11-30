@@ -1,0 +1,166 @@
+type = "VRFW.Menu"
+schema = 2
+# Team and player level numbers show up to 999: the display maximum of each level number (retail 99) rises to what its 3
+# retail digit slots draw, so a level above the game's cap ([VRFW.Level] Max, [VRFW.RivalLevel] Max) is shown as it is.
+# A level of 99 or less is drawn exactly as before (docs/framework/system.md §3.4).
+
+[[VRFW.MenuObjectSet]]
+object = "soccer00_01_scoreboard"
+set = [
+    { parameter = "DispMaxValue", match = { 1 = 0x8F7049BE }, values = { 2 = 999 } },  # match HUD scoreboard, left team level (soccer_constant_menu_inc, GetSoccerTeamInfo(2))
+    { parameter = "DispMaxValue", match = { 1 = 0x16791804 }, values = { 2 = 999 } },  # match HUD scoreboard, right team level
+]
+
+[[VRFW.MenuObjectSet]]
+object = "soccer00_01b_scoreboard_battle"
+set = [
+    { parameter = "DispMaxValue", match = { 1 = 0x8F7049BE }, values = { 2 = 999 } },  # match HUD scoreboard (battle), left team level
+    { parameter = "DispMaxValue", match = { 1 = 0x16791804 }, values = { 2 = 999 } },  # match HUD scoreboard (battle), right team level
+]
+
+[[VRFW.MenuObjectSet]]
+object = "soccer20_04_vs_team_info_self_p1"
+set = [
+    { parameter = "DispMaxValue", match = { 1 = { crc = "num_lv_vs01" } }, values = { 2 = 999 } },  # pre-match VS screen, own banner level
+    { parameter = "DispMaxValue", match = { 1 = 0xC78806EE }, values = { 2 = 999 } },  # pre-match VS screen, own banner level (variant)
+]
+
+[[VRFW.MenuObjectSet]]
+object = "soccer20_05_vs_team_info_enemy_p1"
+set = [
+    { parameter = "DispMaxValue", match = { 1 = { crc = "num_lv_vs02" } }, values = { 2 = 999 } },  # pre-match VS screen, rival banner level
+    { parameter = "DispMaxValue", match = { 1 = 0x80287C3E }, values = { 2 = 999 } },  # pre-match VS screen, rival banner level (variant)
+]
+
+[[VRFW.MenuObjectSet]]
+object = "soccer25_01_chronicle_mode_vs_locator"
+set = [
+    { parameter = "DispMaxValue", match = { 1 = { crc = "num_lv_vs02" } }, values = { 2 = 999 } },  # Chronicle VS screen, rival level
+    { parameter = "DispMaxValue", match = { 1 = 0x0B342B6C }, values = { 2 = 999 } },  # Chronicle VS screen, own level
+]
+
+[[VRFW.MenuObjectSet]]
+object = "soccer25_01_chronicle_mode_vs_locator_model"
+set = [
+    { parameter = "DispMaxValue", match = { 1 = { crc = "num_lv_vs02" } }, values = { 2 = 999 } },  # Chronicle VS screen (model), rival level
+    { parameter = "DispMaxValue", match = { 1 = 0x0B342B6C }, values = { 2 = 999 } },  # Chronicle VS screen (model), own level
+]
+
+[[VRFW.MenuObjectSet]]
+object = "soccer25_01_chronicle_mode_vs_locator_ui"
+set = [
+    { parameter = "DispMaxValue", match = { 1 = { crc = "num_lv_vs02" } }, values = { 2 = 999 } },  # Chronicle VS screen (ui), rival level
+    { parameter = "DispMaxValue", match = { 1 = 0x0B342B6C }, values = { 2 = 999 } },  # Chronicle VS screen (ui), own level
+]
+
+[[VRFW.MenuObjectSet]]
+object = "soccer20_10_team_info_header_enemy"
+set = [
+    { parameter = "DispMaxValue", match = { 1 = { crc = "num_team_lv01" } }, values = { 2 = 999 } },  # in-match formation / lineup header, rival level
+]
+
+[[VRFW.MenuObjectSet]]
+object = "soccer20_10_team_info_header_self"
+set = [
+    { parameter = "DispMaxValue", match = { 1 = { crc = "num_team_lv01" } }, values = { 2 = 999 } },  # in-match formation / lineup header, own level
+]
+
+[[VRFW.MenuObjectSet]]
+object = "soccer24_04_p1_self_team_info"
+set = [
+    { parameter = "DispMaxValue", match = { 1 = { crc = "num_team_lv01" } }, values = { 2 = 999 } },  # 5v5 VS screen, own level
+]
+
+[[VRFW.MenuObjectSet]]
+object = "soccer24_05_p1_enemy_team_info"
+set = [
+    { parameter = "DispMaxValue", match = { 1 = { crc = "num_team_lv01" } }, values = { 2 = 999 } },  # 5v5 VS screen, rival level
+]
+
+[[VRFW.MenuObjectSet]]
+object = "mainmenu90_34_cpu_team_formation"
+set = [
+    { parameter = "DispMaxValue", match = { 1 = 0x03185924 }, values = { 2 = 999 } },  # VS CPU list preview, rival team level
+    { parameter = "DispMaxValue", match = { 1 = 0x83777AFE }, values = { 2 = 999 } },  # VS CPU / own dock preview, second level number
+]
+
+[[VRFW.MenuObjectSet]]
+object = "mainmenu90_34_practice_match_formation"
+set = [
+    { parameter = "DispMaxValue", match = { 1 = 0x03185924 }, values = { 2 = 999 } },  # practice match preview, team level
+    { parameter = "DispMaxValue", match = { 1 = 0x83777AFE }, values = { 2 = 999 } },  # practice match preview, second level number
+]
+
+[[VRFW.MenuObjectSet]]
+object = "vsroute02_04_vs"
+set = [
+    { parameter = "DispMaxValue", match = { 1 = 0x03185924 }, values = { 2 = 999 } },  # Chronicle piece VS team panel, team level
+    { parameter = "DispMaxValue", match = { 1 = 0xB8A71920 }, values = { 2 = 999 } },  # Chronicle piece VS team panel, team level (variant)
+    { parameter = "DispMaxValue", match = { 1 = { crc = "num_chronicle_lv02" } }, values = { 2 = 999 } },  # Chronicle piece VS team panel, Chronicle level
+]
+
+[[VRFW.MenuObjectSet]]
+object = "vsroute01_16_sub_list"
+set = [
+    { parameter = "DispMaxValue", match = { 1 = 0x32C4EC17 }, values = { 2 = 999 } },  # Chronicle difficulty list, rival level of each difficulty row
+]
+
+[[VRFW.MenuObjectSet]]
+object = "team01_04_team_name_bar"
+set = [
+    { parameter = "DispMaxValue", match = { 1 = 0xB2361BF2 }, values = { 2 = 999 } },  # team dock / rival formation, team level
+]
+
+[[VRFW.MenuObjectSet]]
+object = "team01_04b_my_team_name_plate"
+set = [
+    { parameter = "DispMaxValue", match = { 1 = 0xB2361BF2 }, values = { 2 = 999 } },  # own team name plate, team level
+]
+
+[[VRFW.MenuObjectSet]]
+object = "title02_10_my_team_banner"
+set = [
+    { parameter = "DispMaxValue", match = { 1 = 0x8745EF0C }, values = { 2 = 999 } },  # title/main menu «MI EQUIPO» banner, team level
+    { parameter = "DispMaxValue", match = { 1 = 0x1E4CBEB6 }, values = { 2 = 999 } },  # title/main menu «MI EQUIPO» banner, team level (variant)
+]
+
+[[VRFW.MenuObjectSet]]
+object = "vsroute01_17_myteam_banner"
+set = [
+    { parameter = "DispMaxValue", match = { 1 = 0x8745EF0C }, values = { 2 = 999 } },  # Chronicle own-team banner, team level
+    { parameter = "DispMaxValue", match = { 1 = 0x1E4CBEB6 }, values = { 2 = 999 } },  # Chronicle own-team banner, team level (variant)
+]
+
+[[VRFW.MenuObjectSet]]
+object = "mainmenu90_19_02_list_item"
+set = [
+    { parameter = "DispMaxValue", match = { 1 = 0xB49DEFB2 }, values = { 2 = 999 } },  # team dock list item, team level
+    { parameter = "DispMaxValue", match = { 1 = 0xC4F71B3D }, values = { 2 = 999 } },  # team dock list item, team level (variant)
+]
+
+[[VRFW.MenuObjectSet]]
+object = "mainmenu90_31_doc_item"
+set = [
+    { parameter = "DispMaxValue", match = { 1 = 0xB49DEFB2 }, values = { 2 = 999 } },  # team dock item, team level
+    { parameter = "DispMaxValue", match = { 1 = 0x2D94BE08 }, values = { 2 = 999 } },  # team dock item, team level (variant)
+]
+
+[[VRFW.MenuObjectSet]]
+object = "town02_21_avatar_list_item"
+set = [
+    { parameter = "DispMaxValue", match = { 1 = 0xB49DEFB2 }, values = { 2 = 999 } },  # Kizuna Town dock list item, team level
+    { parameter = "DispMaxValue", match = { 1 = 0x2D94BE08 }, values = { 2 = 999 } },  # Kizuna Town dock list item, team level (variant)
+]
+
+[[VRFW.MenuObjectSet]]
+object = "soccer02_22_chara_face_balloon"
+set = [
+    { parameter = "DispMaxValue", match = { 1 = { crc = "num_lv_face01" } }, values = { 2 = 999 } },  # match face balloon, player level
+]
+
+[[VRFW.MenuObjectSet]]
+object = "soccer08_40_scramble_gauge"
+set = [
+    { parameter = "DispMaxValue", match = { 1 = { crc = "num_lv_face01" } }, values = { 2 = 999 } },  # scramble gauge, player level
+    { parameter = "DispMaxValue", match = { 1 = 0x9BC39764 }, values = { 2 = 999 } },  # scramble gauge, player level (second face)
+]

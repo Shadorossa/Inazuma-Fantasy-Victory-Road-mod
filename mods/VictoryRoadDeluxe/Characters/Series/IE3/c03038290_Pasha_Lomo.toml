@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03038290"  # Pasha Lomo
+moves = [
+  { move = 0x35E70F22, level = 9 },                         # Grenade Shot
+  { move = 0xB1FBC783, level = 14 },                        # Reflect Buster
+  { move = 0x5B6C28ED, level = 21 },                        # Invisible Fake
+  { move = 0xDD365E15, level = 51 },                        # Mole Shuffle
+]
+
+[[edit.cards]]
+id = 0xEE83D252  # FW/MF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 320, control = 250, technique = 231, pressure = 186, physical = 170, intelligence = 203, agility = 176, freedom = 221 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03038290_precise_pass_of_the_breeze"
+blocks = ["ie3_stat_team_control_2", "ie3_card_c03038290"]
+icon = "VictoryRoadDeluxe.passive_control_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03038290"
+passive = "c03038290_precise_pass_of_the_breeze"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03038290"
+tags = ["striker", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03038290"
+passive = "signature_c03038290"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03038290"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Precise Pass of the Breeze[C]\\nControl [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Pase preciso de la brisa[C]\\nControl [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Passe précise de la brise[C]\\nContrôle [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Präzisionspass der Brise[C]\\nKontrolle [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Passaggio preciso della brezza[C]\\nControllo [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Passe preciso da brisa[C]\\nControlo [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]そよ風の精密パス[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]微风之精准传球[C]\\n全队控球[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]微風之精準傳球[C]\\n全隊控球[CPASSIVE01]+2%[C]"

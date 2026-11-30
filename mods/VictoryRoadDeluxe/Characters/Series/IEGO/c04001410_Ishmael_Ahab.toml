@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04001410"  # Ishmael Ahab
+moves = [
+  { move = 0xF400CA92, level = 1 },                         # Anchors Aweigh
+  { move = 0x58B5859E, level = 19 },                        # Whip Crack
+  { move = 0x2D9F7E76, level = 19 },                        # Breath Taker
+  { move = 0x41AEB4DF, level = 48 },                        # Crystal Barrier
+]
+
+[[edit.cards]]
+id = 0xDDD82F3C  # GK/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 173, control = 213, technique = 211, pressure = 198, physical = 189, intelligence = 201, agility = 251, freedom = 381 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c04001410_captain_at_the_bow"
+blocks = ["go_count_pirates_cove_team_max3", "go_techniquepower_self_catch_5", "go_card_c04001410"]
+icon = "VictoryRoadDeluxe.passive_catch_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04001410"
+passive = "c04001410_captain_at_the_bow"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04001410"
+tags = ["wall", "veteran"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04001410"
+passive = "signature_c04001410"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04001410"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Captain at the Bow[C]\\nPer teammate from [CPASSIVE01]Pirates Cove[C] on the pitch:\\n[CPASSIVE01]catch[C] power [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Capitán de proa[C]\\nPor cada aliado de [CPASSIVE01]Cala Pirata[C] en el campo:\\npoder de [CPASSIVE01]parada[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Capitaine de proue[C]\\nPar allié de [CPASSIVE01]Baie des pirates[C] sur le terrain :\\npuissance de [CPASSIVE01]arrêt[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Kapitän am Bug[C]\\nPro Mitspieler von [CPASSIVE01]Pirates Cove[C] auf dem Platz:\\n[CPASSIVE01]Fang[C]-Stärke [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Capitano di prua[C]\\nPer ogni alleato di [CPASSIVE01]Accademia Baia dei Pirati[C] in campo:\\npotenza di [CPASSIVE01]parata[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Capitão de proa[C]\\nPor cada aliado de [CPASSIVE01]Instituto Kaiou[C] em campo:\\npoder de [CPASSIVE01]defesa[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]船首の船長[C]\\nピッチ上の[CPASSIVE01]海王学園[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]船首船长[C]\\n场上每有1名[CPASSIVE01]海王[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]船首船長[C]\\n場上每有1名[CPASSIVE01]海王[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]（最多3名）"

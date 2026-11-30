@@ -1,0 +1,71 @@
+type = "VRFW.Framework.GameMode"
+# Retail game modes for the current-mode service (type VRFW.Framework.GameMode, schema 1). Mods may add rules or contexts in their own game_modes.toml.
+schema = 1
+
+[[add]]
+id = "title"
+order = 10
+scene = "SceneTitle"
+
+[[add]]
+id = "boot"
+order = 20
+play_mode = [0]
+
+# Framework pachanga (friendly match), wherever it is played
+[[add]]
+id = "pachanga"
+order = 30
+state = "match.friendly.running"
+
+# Play mode 6: the title dispatcher (v7.2.1 0x1411710) writes it with no reserved menu while the game state's title
+# flag (+0x2720) is set, then goes to the title (next state 0x19); story is play mode 2. Between two title scenes (a
+# save load) SceneTitle is gone for a moment: the play mode still says title.
+[[add]]
+id = "title"
+order = 15
+play_mode = [6]
+
+[[add]]
+id = "story"
+order = 50
+play_mode = [2]
+
+# Kizuna town: the retail free walk
+[[add]]
+id = "free_walk"
+order = 50
+play_mode = [3]
+
+[[add]]
+id = "chronicle"
+order = 50
+play_mode = [4]
+
+[[add]]
+id = "victory_road"
+order = 50
+play_mode = [5]
+
+[[add]]
+id = "match"
+order = 80
+state = "match.in_match"
+
+[[add]]
+id = "menus"
+order = 90
+play_mode = [1]
+
+[[VRFW.Framework.GameModeContext]]
+id = "battle_bay"
+enter_menus = ["bb_stadium_top_menu", "enjoy_team_select_menu"]
+leave_menus = ["soccer_top_menu", "market_menu", "item_menu", "play_guide_top_menu", "chronicle_mode_top_menu",
+  "victory_road_top_menu", "information_top_menu", "team_dock_common_top_menu", "title_menu_2"]
+
+# Free Match: the Competition menu (soccer_top_menu) and its list of bot teams, with their matches
+[[VRFW.Framework.GameModeContext]]
+id = "free_match"
+enter_menus = ["soccer_top_menu", "soccer_vs_cpu_list_menu"]
+leave_menus = ["bb_stadium_top_menu", "enjoy_team_select_menu", "market_menu", "item_menu", "play_guide_top_menu", "chronicle_mode_top_menu",
+  "victory_road_top_menu", "information_top_menu", "team_dock_common_top_menu", "title_menu_2"]

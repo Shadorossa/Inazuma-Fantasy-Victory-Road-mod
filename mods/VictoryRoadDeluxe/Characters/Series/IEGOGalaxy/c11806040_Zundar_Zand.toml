@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11806040"  # Zundar Zand
+moves = [
+  { move = 0xB0F8060A, level = 1 },                         # Ozone Flayer
+  { move = 0x5049A011, level = 13 },                        # Spinning Shot
+  { move = 0xDF8CB373, level = 30 },                        # Sonic Shot
+  { move = 0x828A53C8, level = 38 },                        # Plasma Ball
+]
+
+[[edit.cards]]
+id = 0x48B0E648  # FW/GK · wind
+rank = 3
+growth = "normal"
+stats = { kick = 282, control = 240, technique = 216, pressure = 197, physical = 185, intelligence = 205, agility = 207, freedom = 213 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Zundar Zand: Step by Step
+[[edit.embed.add]]
+id = "c11806040_step_by_step"
+blocks = ["gx_ares_when_duel_won_by_teammate", "gx_ares_stack_max3_0s_per_half", "gx_ares_tension_1", "gx_ares_card_c11806040"]
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11806040"
+passive = "c11806040_step_by_step"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11806040"
+tags = ["captain", "cannon"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c11806040"
+passive = "signature_c11806040"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11806040"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Step by Step[C]\\nWhen a teammate wins a duel: team tension [CPASSIVE01]+1[C]\\n(stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Paso a paso[C]\\nCuando un compañero gana un duelo:\\ntensión del equipo [CPASSIVE01]+1[C] (acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Pas à pas[C]\\nQuand un coéquipier gagne un duel :\\ntension de son équipe [CPASSIVE01]+1[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Schritt für Schritt[C]\\nWenn ein Mitspieler ein Duell gewinnt:\\nSpannung seines Teams [CPASSIVE01]+1[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Passo dopo passo[C]\\nQuando un compagno vince un duello:\\ntensione della sua squadra [CPASSIVE01]+1[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Passo a passo[C]\\nQuando um colega ganha um duelo:\\ntensão da sua equipa [CPASSIVE01]+1[C] (acumulável até 3 vezes por parte)"
+description.ja = "[CPASSIVE01]一歩ずつ[C]\\n味方のデュエル勝利時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]步步为营[C]\\n队友赢得对决时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]步步為營[C]\\n隊友贏得對決時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加3次）"

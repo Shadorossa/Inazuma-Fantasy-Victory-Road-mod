@@ -1,0 +1,87 @@
+type = "VRFW.Menu"
+schema = 2
+# The player page's provider hosts: a part or another feature of the mod declares an entry ({ command = ... }) that
+# answers for a status handle; the page asks the last declared entry first and falls back to the game's own value.
+
+# (charaStHdl, stat index) -> the stat the page shows, or a negative number to pass.
+[[VRFW.ExtensionPoint]]
+id = "VictoryRoadDeluxe.page_stat"
+label.es = "Página del jugador: estadísticas"
+label.en = "Player page: stats"
+label.fr = "Page du joueur : statistiques"
+label.de = "Spielerseite: Werte"
+label.it = "Pagina del giocatore: statistiche"
+label.pt = "Página do jogador: estatísticas"
+label.ja = "選手ページ：能力値"
+label.zh_hans = "球员页面：能力值"
+label.zh_hant = "球員頁面：能力值"
+
+# (charaStHdl) -> Luck points added to the game's Luck (every answer is summed).
+[[VRFW.ExtensionPoint]]
+id = "VictoryRoadDeluxe.page_luck_bonus"
+label.es = "Página del jugador: Suerte extra"
+label.en = "Player page: Luck bonus"
+label.fr = "Page du joueur : bonus de Chance"
+label.de = "Spielerseite: Glücksbonus"
+label.it = "Pagina del giocatore: bonus Fortuna"
+label.pt = "Página do jogador: bónus de Sorte"
+label.ja = "選手ページ：運の加算"
+label.zh_hans = "球员页面：运气加成"
+label.zh_hant = "球員頁面：運氣加成"
+
+# (charaStHdl, item, slot) -> 8 stat points (the engine's stat order) the match adds to the player (every answer is
+# summed), with `item` tried on in equip slot `slot` when given: the equipment screen's stats panel shows the stats the
+# match uses and the item card's rows the change an item brings.
+[[VRFW.ExtensionPoint]]
+id = "VictoryRoadDeluxe.page_stat_bonus"
+label.es = "Página del jugador: bonus de estadísticas"
+label.en = "Player page: stat bonus"
+label.fr = "Page du joueur : bonus de statistiques"
+label.de = "Spielerseite: Wertbonus"
+label.it = "Pagina del giocatore: bonus statistiche"
+label.pt = "Página do jogador: bónus de estatísticas"
+label.ja = "選手ページ：能力値の加算"
+label.zh_hans = "球员页面：能力值加成"
+label.zh_hant = "球員頁面：能力值加成"
+
+# (charaStHdl, stat index) -> answered, _, base, bonus, delta, _, _, max: the end of that stat's ATRIBUTOS gauge is
+# base + max; the item card's rows read base + bonus + delta for a stat the game shows at its minimum 1.
+[[VRFW.ExtensionPoint]]
+id = "VictoryRoadDeluxe.page_stat_max"
+label.es = "Página del jugador: tope de estadística"
+label.en = "Player page: stat limit"
+label.fr = "Page du joueur : limite de statistique"
+label.de = "Spielerseite: Wertgrenze"
+label.it = "Pagina del giocatore: limite statistica"
+label.pt = "Página do jogador: limite de estatística"
+label.ja = "選手ページ：能力値の上限"
+label.zh_hans = "球员页面：能力值上限"
+label.zh_hant = "球員頁面：能力值上限"
+
+# (charaStHdl, stat index, shown value) -> points a temporary boost adds on top of the shown value (every answer is
+# summed; entries { lua = "<global function>" }); the ATRIBUTOS gauge draws them orange. Never saved.
+[[VRFW.ExtensionPoint]]
+id = "VictoryRoadDeluxe.page_stat_boost"
+label.es = "Página del jugador: aumento temporal de estadística"
+label.en = "Player page: temporary stat boost"
+label.fr = "Page du joueur : bonus temporaire de statistique"
+label.de = "Spielerseite: vorübergehender Wertbonus"
+label.it = "Pagina del giocatore: aumento temporaneo di statistica"
+label.pt = "Página do jogador: aumento temporário de estatística"
+label.ja = "選手ページ：一時的な能力値アップ"
+label.zh_hans = "球员页面：临时能力值提升"
+label.zh_hant = "球員頁面：臨時能力值提升"
+
+# (charaStHdl) -> ok, favouredMask, g0 .. g8: the stats the player's running form (the miximax) adds; ATRIBUTOS draws
+# them past the gauge fill and in the chart's raised number style while the chosen form wears the miximax.
+[[VRFW.ExtensionPoint]]
+id = "VictoryRoadDeluxe.page_stat_gain"
+label.es = "Página del jugador: aumentos de forma"
+label.en = "Player page: form gains"
+label.fr = "Page du joueur : gains de forme"
+label.de = "Spielerseite: Formbonus"
+label.it = "Pagina del giocatore: aumenti di forma"
+label.pt = "Página do jogador: ganhos de forma"
+label.ja = "選手ページ：形態の上昇値"
+label.zh_hans = "球员页面：形态加成"
+label.zh_hant = "球員頁面：形態加成"

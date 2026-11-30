@@ -1,0 +1,77 @@
+type = "VRFW.Game.Code"
+schema = 2
+
+# Skill tab registry (type VRFW.Menu.SkillTab, schema 1, content\skill_tabs\*.toml; run time scripts\skill_tabs.lua). Nothing is written unless a mod declares tabs or aura list rows (`apply = "script"`).
+
+# ------------------------------------------------------------------------------------------------ the tab table
+
+# Stub: reads the table window `start << 8 | count` from the script's data cell (imm at 2: the cell's address, a
+# VRFW.memory.buffer), then points the loop at the window; the script appends the table bytes. A window change writes
+# the cell (data), never code: the old count immediate (SkillTabs.Count) was rewritten at every change, and a code write
+# stops every thread of the game (102-1209 ms stalls in the 2026-11-24 log). The game's count immediate stays 10 (the
+# loop's vectors are reserved for it; a window is never longer).
+[[VRFW.Patch]]
+name = "SkillTabs.Table"
+game = "Technique.SkillTabsTable"
+kind = "stub"
+apply = "script"
+code = "48 B8 ?? ?? ?? ?? ?? ?? ?? ?? 8B 28 48 8D 3D 13 00 00 00 89 E8 C1 E8 08 48 01 C7 81 E5 FF 00 00 00 E9 ?? ?? ?? ??"
+tail = false
+refs = [{ at = 34, to = 0x20 }]
+# The cell's address: the script's apply gives its imm (VRFW.memory.buffer); 0 only declares the bytes it fills.
+imm = [{ at = 2, width = "u64", value = 0 }]
+
+# ------------------------------------------------------------------------------------------------ own row kinds
+
+# A tab category the list view does not know gets a row kind of its own (skill_tab.toml [add.list_view] free_bits):
+# the tab setup's stub turns the category into its mask, the rows' stub turns the mask's bit into the category the
+# rows must have. The heads below keep the game's own test; the script appends one unit per category and the tail
+# ([add.code.tab_kind] / [add.code.row_kind]).
+[[VRFW.Patch]]
+name = "SkillTabs.TabKind"
+game = "Technique.ListTabKind"
+kind = "stub"
+apply = "script"
+code = "40 80 FF FA 0F 84 ?? ?? ?? ??"
+tail = false
+refs = [{ at = 6, to = 0x43 }]
+
+[[VRFW.Patch]]
+name = "SkillTabs.RowKind"
+game = "Technique.ListRowKind"
+kind = "stub"
+apply = "script"
+code = "48 0F BA E2 23 0F 82 ?? ?? ?? ??"
+tail = false
+refs = [{ at = 7, to = 0x25 }]
+
+# ------------------------------------------------------------------------------------------------ the team aura list
+
+[[VRFW.Patch]]
+name = "SkillTabs.AuraList"
+game = "Technique.AuraListSkip"
+kind = "stub"
+apply = "script"
+code = "48 8B 44 24 78 48 85 C0 0F 84 ?? ?? ?? ??"
+refs = [{ at = 10, branch = 0x1B }]
+
+# ------------------------------------------------------------------------------------------------ commands
+
+# () -> n, category 1, ..., category n: the native list's tabs in order (0 = service off: the game's own tabs)
+[[VRFW.Command]]
+name = "CMND_VRFW_SKILL_TABS"
+handler = "SkillTabs.CmdTabs"
+
+[[VRFW.Command]]
+name = "CMND_VRFW_SKILL_TAB_WINDOW"
+handler = "SkillTabs.CmdWindow"
+
+# (category) -> bool: the native list has that tab
+[[VRFW.Command]]
+name = "CMND_VRFW_SKILL_TAB_HAS"
+handler = "SkillTabs.CmdHas"
+
+# (category) -> game index, icon, atlas, sprite, sprite off, text id, text, filter, filter group, own row kind (1 / 0)
+[[VRFW.Command]]
+name = "CMND_VRFW_SKILL_TAB_INFO"
+handler = "SkillTabs.CmdInfo"

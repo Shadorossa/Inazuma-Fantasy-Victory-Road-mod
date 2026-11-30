@@ -4,10 +4,10 @@ INCLUDE("LUA_SAVEDATA_MANAGEMENT_MENU_INC")   -- header helpers (soccer top inc)
 INCLUDE("LUA_SOCCER_COMMON")                  -- the panel's status plate (UpdateCharaStatusPlateInfoByCharaParamId)
 INCLUDE("LUA_SOCCER_FORMATION_MENU_INC")
 
-local MENU = 1355292071
-local KEY_SET = 1128821923        -- crc32("vrfw_contact_set"): parameter in, the set
+local MENU = @crc:vrfw_contact_map_menu@
+local KEY_SET = @crc:vrfw_contact_set@        -- crc32("vrfw_contact_set"): parameter in, the set
 local KEY_RESULT = 1506951015
-local KEY_PARENT = 2740862541
+local KEY_PARENT = @crc:vrfw_contact_parent@
 -- Text key crc32("vrfw_contact_game") (3811836272).
 local OWNER = "VRFW"
 
@@ -44,14 +44,14 @@ local T = {
 }
 local MARK_ON, MARK_OFF = "[$gaiji_check01_on] ", "[$gaiji_check01_off] "   -- the office's requirement marks
 
-local L_ROW = 3455690937        -- save01_02_list_item (1 instance: the input anchor, off screen)
-local L_HEADER = 575058101      -- mainmenu90_01_header
-local L_GUIDE_LINE = 3078308064 -- mainmenu90_05_content_guide_line01
-local L_CURSOR = 2296367164     -- cmn05_01_cursor (hidden: the ring is the cursor)
-local L_BTN_GUIDE = 1138543975  -- mainmenu01_06_base_button_guide
-local L_BTN = 9396745           -- mainmenu01_07_button_guide
-local L_RET = 2005383485        -- mainmenu01_10_return_arrow_button_guide
-local L_RETAIL_BG = 367379312
+local L_ROW = @crc:save01_02_list_item@        -- save01_02_list_item (1 instance: the input anchor, off screen)
+local L_HEADER = @crc:mainmenu90_01_header@      
+local L_GUIDE_LINE = @crc:mainmenu90_05_content_guide_line01@ 
+local L_CURSOR = @crc:cmn05_01_cursor@     -- cmn05_01_cursor (hidden: the ring is the cursor)
+local L_BTN_GUIDE = @crc:mainmenu01_06_base_button_guide@  
+local L_BTN = @crc:mainmenu01_07_button_guide@           
+local L_RET = @crc:mainmenu01_10_return_arrow_button_guide@        
+local L_RETAIL_BG = @crc:mainmenu90_00_background@
 local L_BACK = 707542725
 local L_ZONEART = 1849226512
 local L_LINE = 2532723460       -- vrfw_cm_line    x210 (453) links
@@ -62,7 +62,7 @@ local L_UI = 302224576          -- vrfw_cm_ui      x8   (459) 0 ring, 1-2 page a
 local L_CARD = 1375102753
 local L_PANEL = 4049183424
 local L_MODEL = 2220950294
-local L_SHADOW = 858725131
+local L_SHADOW = @crc:mainmenu01_08_chara_3d_shadow@
 local L_STATUS = 561386529
 -- (the player's header as the green ROW of the team screens, not the shop's two-row block)
 local L_PPROW = 1844915256      -- soccer11_04_formation_chara_status (team_dock_menu's header plate)
@@ -79,7 +79,7 @@ local L_BUSTICON = 2593122072  -- vrfw_cm_busticon x1   (461) the card's player 
 local N = {LINE = 210, TILE = 200, FACE = 60, BUST = 162, TAG = 70, UI = 8, TITLE = 20, CARDTXT = 12, REQ = 5,
            CARD_BUSTS = 4, full = false}
 local BUST = {
-  MESH = 2828003679 --[[_icon_chr_dmy_l01]], TEX = 21929195 --[[icon_chr_dmy_l01]], NAME = 170976702 --[[_text_chr01]],
+  MESH = @crc:_icon_chr_dmy_l01@ --[[_icon_chr_dmy_l01]], TEX = 21929195 --[[icon_chr_dmy_l01]], NAME = 170976702 --[[_text_chr01]],
   RH = 156, OX = 59, OY = 11,
   -- (the face cut at the edges, offset)
   T_MASK = 3073015345 --[[icon_chr_msk_l01]], T_COLOR = 3896534971 --[[icon_chr_color01_l01]],
@@ -98,7 +98,7 @@ local C = {
   TEXT = @crc:CMND_SET_MENU_TEXT_STRING@, MESH_VISIBLE = @crc:CMND_SET_MESH_VISIBLE@, LAYER_VISIBLE = @crc:CMND_SET_LAYER_VISIBLE@,
   SPRITE = 558735651, SCALE = @crc:CMND_SET_LAYER_LOCAL_SCALE@, POS = @crc:CMND_SET_LAYER_LOCAL_POS@,
   ATTACH_TRACE = @crc:CMND_SET_LAYER_ATTACH_LOCATOR_TRACE@, OPEN_LAYER = @crc:CMND_OPEN_LAYER@,
-  HIT_ZONE = 855005857,        -- (layer, idx, bool): the instance's engine mouse zone
+  HIT_ZONE = @crc:CMND_SET_MENU_COLLISION_HIT_ALL@,        -- (layer, idx, bool): the instance's engine mouse zone
   HOVER_FOCUS = @crc:CMND_SET_ON_CHANGE_FOCUS_MOUSE@,   -- (layer, idx, bool): CMND_SET_ON_CHANGE_FOCUS_MOUSE
   GUIDE_SET = 2209673388, GUIDE_CMD = 452337289, GUIDE_OPT = 1432240275,
   SE = @crc:CMND_SND_PLAY_SE@, MENU_ACTIVE = 1558704558, CLOSE_MENU = @crc:CMND_CLOSE_MENU_OBJECT@,
@@ -115,9 +115,9 @@ local C = {
   NAME_VISIBLE = 2735666188, CHARA_OF_PARAM = 347353059, LAYER_NUM = @crc:CMND_GET_CREATE_LAYER_NUM@, IS_VISIBLE = @crc:CMND_IS_LAYER_VISIBLE@,
   MENU_CALL = 830228314,
 }
-local MESH_QUAD = 312193881     -- the cmn01_10 quad's mesh
-local NODE_QUAD = 1909474081    -- icon_new01 (the cmn01_10 quad's sprite node)
-local CUR = 3313461902
+local MESH_QUAD = @crc:_icon_new01@     -- the cmn01_10 quad's mesh
+local NODE_QUAD = @crc:icon_new01@    -- icon_new01 (the cmn01_10 quad's sprite node)
+local CUR = @crc:cursor@
 local FN = {UP = 1986542592, DOWN = 1528655817, LEFT = 1032132762, RIGHT = 3879601371, SHOP = 3951604560,
             TRIAL = 659959792, RELEASE = 4113029826}   -- vrfw_cm_trial (CMD_FUNC3), vrfw_cm_release (CMD_FUNC4)
 local G_ACCEPT = 1847312674 --[[Accept]]
@@ -176,7 +176,6 @@ local FALLBACK_ANY = {"square", {1, 1, 1}}
 local art = {}
 local HUB = {menu = nil, on = false}   -- the menu this screen opened over (HubYield)
 local FACE_DIR = "#/menu/200_icon/10_icon_chr/face/"
-local COMMON_TEX = "#/menu/200_icon/15_icon_common/icon_common.g4tx"   -- the game's element icons
 local ELEM_ICON = {"icon_cmd_type01", "icon_cmd_type02", "icon_cmd_type03", "icon_cmd_type04"}   -- wind forest fire mountain
 -- Layout of the requirement icons on the card.
 local REQ = {X = 1590, DX = 50, Y = 716, SIZE = 40, BADGE = 20}
@@ -251,23 +250,23 @@ local Kit, Ptr                  -- set in OnInit
 local Model = nil
 
 -- Returns a map's name.
-CmPages = {series = {}, own = {}, trail = {}}
-function CmPages.map_title(m)
+VRFW_ContactMapPages = {series = {}, own = {}, trail = {}}
+function VRFW_ContactMapPages.map_title(m)
   local sid = m and Int(m.series) or 0
   if sid ~= 0 then
-    if CmPages.series[sid] == nil then
+    if VRFW_ContactMapPages.series[sid] == nil then
       local ok, okc, s = pcall(funcLuaMenuCommand, @crc:CMND_GET_CHARA_SERIES_INFO@, 1, sid)
-      CmPages.series[sid] = (ok and okc and type(s) == "string" and s ~= "") and s or false
+      VRFW_ContactMapPages.series[sid] = (ok and okc and type(s) == "string" and s ~= "") and s or false
     end
-    if CmPages.series[sid] then
-      return CmPages.series[sid]
+    if VRFW_ContactMapPages.series[sid] then
+      return VRFW_ContactMapPages.series[sid]
     end
   end
   return Kit.text(m and m.title or 0)
 end
 
 -- Returns the recruit currency's name.
-function CmPages.currency_name()
+function VRFW_ContactMapPages.currency_name()
   local s = SET ~= nil and Kit.text(SET.rct) or ""
   if s == "" and SET ~= nil and Int(SET.rc) ~= 0 then
     local ok, name = pcall(funcLuaCommand, @crc:CMND_GET_ITEM_PARAM@ --[[item name (item, 0)]], SET.rc, 0)
@@ -279,7 +278,7 @@ function CmPages.currency_name()
 end
 
 -- Returns a zone's name.
-function CmPages.zone_title(z)
+function VRFW_ContactMapPages.zone_title(z)
   if z ~= nil and type(z.label) == "string" and z.label ~= "" then
     return z.label
   end
@@ -458,10 +457,10 @@ local function IsSigned(i)
     return false
   end
   if type(n.cards) == "table" and #n.cards > 0 then
-    if CmPages.own[i] == nil then
-      CmPages.own[i] = VRFW.recruit.owned_any(n.cards) > 0
+    if VRFW_ContactMapPages.own[i] == nil then
+      VRFW_ContactMapPages.own[i] = VRFW.recruit.owned_any(n.cards) > 0
     end
-    return CmPages.own[i]
+    return VRFW_ContactMapPages.own[i]
   end
   return VRFW.recruit.owned(n.card) > 0
 end
@@ -517,7 +516,7 @@ local function Price(node)
 end
 
 local function CanAfford(node)
-  return VRFW.recruit.wallet(CmPages.price_of(node)) >= Price(node)
+  return VRFW.recruit.wallet(VRFW_ContactMapPages.price_of(node)) >= Price(node)
 end
 
 -- Returns a player's state.
@@ -568,7 +567,7 @@ local function ItemTitle(id)
     return Kit.text(SET.ict)
   end
   if SET ~= nil and id == SET.rc then
-    return CmPages.currency_name()
+    return VRFW_ContactMapPages.currency_name()
   end
   return "#" .. tostring(id)
 end
@@ -580,14 +579,14 @@ local function ReqLines(node)
     local mark = have >= (r.count or 1) and MARK_ON or MARK_OFF
     local count = "  " .. tostring(math.min(have, r.count or 1)) .. "/" .. tostring(r.count or 1)
     if r.kind == "player" and (r.level or 0) > 1 then
-      out[#out + 1] = mark .. Kit.format(T.REQ_PLAYER_LEVEL, CmClip((r.name or "") ~= "" and r.name or Kit.text(T.UNKNOWN), INFO.CLIP - 14),
+      out[#out + 1] = mark .. Kit.format(T.REQ_PLAYER_LEVEL, VRFW_ContactMapClip((r.name or "") ~= "" and r.name or Kit.text(T.UNKNOWN), INFO.CLIP - 14),
         r.level)
     elseif r.kind == "player" then
       -- the name, cut so the count stays visible
-      out[#out + 1] = mark .. CmClip((r.name or "") ~= "" and r.name or Kit.text(T.UNKNOWN), INFO.CLIP - 8) .. count
+      out[#out + 1] = mark .. VRFW_ContactMapClip((r.name or "") ~= "" and r.name or Kit.text(T.UNKNOWN), INFO.CLIP - 8) .. count
     elseif r.kind == "item" then
       local title = (r.title ~= nil and r.title ~= 0) and Kit.text(r.title) or ItemTitle(r.id)
-      out[#out + 1] = mark .. CmClip(title, INFO.CLIP - 8) .. count
+      out[#out + 1] = mark .. VRFW_ContactMapClip(title, INFO.CLIP - 8) .. count
     elseif r.kind == "team_level" then
       out[#out + 1] = mark .. Kit.format(T.REQ_TEAM_LEVEL, r.count or 1, have)
     elseif r.kind == "element" then
@@ -599,11 +598,11 @@ local function ReqLines(node)
     elseif r.kind == "goals" then
       out[#out + 1] = mark .. Kit.format(T.REQ_GOALS, r.count or 1, have)
     elseif r.kind == "cleared" then
-      out[#out + 1] = mark .. Kit.format(T.REQ_BEAT, CmClip((r.name or "") ~= "" and r.name or Kit.text(T.UNKNOWN), INFO.CLIP - 8))
+      out[#out + 1] = mark .. Kit.format(T.REQ_BEAT, VRFW_ContactMapClip((r.name or "") ~= "" and r.name or Kit.text(T.UNKNOWN), INFO.CLIP - 8))
     elseif r.kind == "unlock" then
-      out[#out + 1] = mark .. Kit.format(T.REQ_BEAT_MORE, CmClip((r.name or "") ~= "" and r.name or Kit.text(T.UNKNOWN), INFO.CLIP - 14))
+      out[#out + 1] = mark .. Kit.format(T.REQ_BEAT_MORE, VRFW_ContactMapClip((r.name or "") ~= "" and r.name or Kit.text(T.UNKNOWN), INFO.CLIP - 14))
     elseif r.kind == "trial" then
-      out[#out + 1] = mark .. CmPages.trial_text(r)
+      out[#out + 1] = mark .. VRFW_ContactMapPages.trial_text(r)
     end
   end
   return out

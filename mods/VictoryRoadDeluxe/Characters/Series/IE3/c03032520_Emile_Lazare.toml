@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03032520"  # Émile Lazare
+moves = [
+  { move = 0xECD991E4, level = 20 },                        # The Stinger
+  { move = 0xBD8A9EBE, level = 38 },                        # Infinite Wall
+  { move = 0x8AF3EAB9, level = 42 },                        # Hammer of Fury
+  { move = 0xF14FDC17, level = 55 },                        # Shot Pocket
+]
+
+[[edit.cards]]
+id = 0x6785FD78  # GK/FW · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 155, control = 203, technique = 194, pressure = 221, physical = 250, intelligence = 217, agility = 284, freedom = 225 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Émile Lazare: Bell for Every Duel
+[[edit.embed.add]]
+id = "c03032520_bell_for_every_duel"
+blocks = ["ie3_when_duel_won_by_team", "ie3_by_anyone", "ie3_stack_max3_0s_per_half", "ie3_tension_1", "ie3_card_c03032520"]
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03032520"
+passive = "c03032520_bell_for_every_duel"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03032520"
+tags = ["wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03032520"
+passive = "signature_c03032520"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03032520"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Bell for Every Duel[C]\\nWhen a teammate wins a duel: team tension [CPASSIVE01]+1[C]\\n(stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Campanada de cada duelo[C]\\nCuando un compañero gana un duelo:\\ntensión del equipo [CPASSIVE01]+1[C] (acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Coup de cloche à chaque duel[C]\\nQuand un coéquipier gagne un duel :\\ntension de son équipe [CPASSIVE01]+1[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Glockenschlag jedes Duells[C]\\nWenn ein Mitspieler ein Duell gewinnt:\\nSpannung seines Teams [CPASSIVE01]+1[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Rintocco di ogni duello[C]\\nQuando un compagno vince un duello:\\ntensione della sua squadra [CPASSIVE01]+1[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Badalada de cada duelo[C]\\nQuando um colega ganha um duelo:\\ntensão da sua equipa [CPASSIVE01]+1[C] (acumulável até 3 vezes por parte)"
+description.ja = "[CPASSIVE01]決闘ごとの鐘[C]\\n味方のデュエル勝利時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]每场对决的钟声[C]\\n队友赢得对决时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]每場對決的鐘聲[C]\\n隊友贏得對決時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加3次）"

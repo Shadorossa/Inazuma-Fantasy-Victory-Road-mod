@@ -1,0 +1,39 @@
+type = "VRFW.Framework.Migration"
+# Two Battle Bay teams of VictoryRoadDeluxe were exact copies of the game's own Battle Bay teams and were removed (owner
+# 2026-11-24, docs/audit/taisen-route-teams-fidelity.md §5, doubtful case D6): legend_ie1_01 (key
+# battlebaydeluxe_legend_ie1_01_bb) copied Raimon (bb_01_team_raimon) and legend_ie1_09 (key
+# battlebaydeluxe_legend_ie1_09_bb) copied Zeus (bb_03_team_zeus). A team's id is the CRC-32 of its key, so every saved id
+# of a removed copy becomes the id of the game team it copied, and every saved key the game team's key: the Battle Bay
+# documents (Draft squad, league, tournament, daily challenge, campaign fields), the Career Mode documents and the VRFW
+# slot documents (team loadouts, docks, beaten teams). Tables keyed by the id's decimal text are renamed too.
+schema = 1
+number = 605
+id = "VictoryRoadDeluxe.battle_bay_retail_copies_removed"
+description = "Saved Battle Bay copies of Raimon and Zeus become the game's own Raimon and Zeus"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rehash_name"
+files = ["{saves}/*/VictoryRoadDeluxe/battle_bay_*.json", "{saves}/*/ExtraModes/*.json", "{saves}/*/VRFW/*.json"]
+from = "battlebaydeluxe_legend_ie1_01_bb"
+to = "bb_01_team_raimon"
+object_keys = true
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rehash_name"
+files = ["{saves}/*/VictoryRoadDeluxe/battle_bay_*.json", "{saves}/*/ExtraModes/*.json", "{saves}/*/VRFW/*.json"]
+from = "battlebaydeluxe_legend_ie1_09_bb"
+to = "bb_03_team_zeus"
+object_keys = true
+
+[[VRFW.Framework.MigrationStep]]
+kind = "replace_value"
+files = ["{saves}/*/VictoryRoadDeluxe/battle_bay_*.json", "{saves}/*/ExtraModes/*.json", "{saves}/*/VRFW/*.json"]
+from = "battlebaydeluxe_legend_ie1_01_bb"
+to = "bb_01_team_raimon"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "replace_value"
+files = ["{saves}/*/VictoryRoadDeluxe/battle_bay_*.json", "{saves}/*/ExtraModes/*.json", "{saves}/*/VRFW/*.json"]
+from = "battlebaydeluxe_legend_ie1_09_bb"
+to = "bb_03_team_zeus"

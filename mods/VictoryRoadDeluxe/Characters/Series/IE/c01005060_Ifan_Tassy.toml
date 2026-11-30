@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01005060"  # Ifan Tassy
+moves = [
+  { move = 0xDF70E04C, level = 9 },                         # Rodeo Clown
+  { move = 0x6B1CF436, level = 16 },                        # Bewildered
+  { move = 0x55C71D2A, level = 20 },                        # About Face
+  { move = 0x4D1E465C, level = 33 },                        # Fake Bomber
+]
+
+[[edit.cards]]
+id = 0x48CAA9D7  # MF/DF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 232, control = 250, technique = 250, pressure = 185, physical = 169, intelligence = 217, agility = 158, freedom = 343 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Ifan Tassy: Fluid Juggling
+[[edit.embed.add]]
+id = "c01005060_fluid_juggling"
+blocks = ["ie1_when_duel_won_by_self", "ie1_stack_max3_0s_per_half", "ie1_techniquepower_self_dribble_4", "ie1_card_c01005060"]
+icon = "VictoryRoadDeluxe.passive_dribble_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01005060"
+passive = "c01005060_fluid_juggling"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01005060"
+tags = ["trickster", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01005060"
+passive = "signature_c01005060"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01005060"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Fluid Juggling[C]\\nOn winning a duel: [CPASSIVE01]dribble[C] power [CPASSIVE01]+4%[C]\\n(stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Malabar fluido[C]\\nAl ganar un duelo: poder de [CPASSIVE01]regate[C] [CPASSIVE01]+4 %[C]\\n(acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Jonglage fluide[C]\\nEn gagnant un duel : puissance de [CPASSIVE01]dribble[C] [CPASSIVE01]+4 %[C]\\n(cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Fließende Jonglage[C]\\nBei gewonnenem Duell: [CPASSIVE01]Dribbling[C]-Stärke [CPASSIVE01]+4 %[C]\\n(bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Giocoleria fluida[C]\\nQuando vince un duello: potenza di [CPASSIVE01]dribbling[C] [CPASSIVE01]+4%[C]\\n(cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Malabarismo fluido[C]\\nAo ganhar um duelo: poder de [CPASSIVE01]drible[C] [CPASSIVE01]+4%[C]\\n(acumulável até 3 vezes por parte)"
+description.ja = "[CPASSIVE01]流麗なジャグリング[C]\\nデュエル勝利時：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]流畅杂耍[C]\\n赢得对决时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]流暢雜耍[C]\\n贏得對決時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"

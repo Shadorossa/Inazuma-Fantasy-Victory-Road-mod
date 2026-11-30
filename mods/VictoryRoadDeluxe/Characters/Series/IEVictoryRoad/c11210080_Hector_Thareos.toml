@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11210080"  # Hector Thareos
+moves = [
+  { move = 0x24E5068E, level = 13 },                        # Fractal Repeller
+  { move = 0x7F2824DE, level = 20 },                        # Dual Storm
+  { move = 0xEEFFAE21, level = 30 },                        # Jungle Jam
+  { move = 0x19B4B151, level = 30 },                        # Great Blaster
+]
+
+[[edit.cards]]
+id = 0x5D95FC4E  # DF/FW · fire
+rank = 3
+growth = "normal"
+stats = { kick = 236, control = 192, technique = 185, pressure = 231, physical = 262, intelligence = 274, agility = 201, freedom = 263 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11210080_strength_of_a_trojan_hero"
+blocks = ["ievr_b_score_trailing", "ievr_b_techniquepower_self_block_8", "ievr_b_card_c11210080"]
+icon = "VictoryRoadDeluxe.passive_block_self_trailing"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11210080"
+passive = "c11210080_strength_of_a_trojan_hero"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11210080"
+tags = ["wall", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11210080"
+passive = "signature_c11210080"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11210080"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Strength of a Trojan Hero[C]\\nWhen losing: [CPASSIVE01]block[C] power [CPASSIVE01]+8%[C]"
+description.es = "[CPASSIVE01]Fuerza de héroe troyano[C]\\nSi va perdiendo: poder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+8 %[C]"
+description.fr = "[CPASSIVE01]Force du héros troyen[C]\\nSi son équipe est menée :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+8 %[C]"
+description.de = "[CPASSIVE01]Kraft des trojanischen Helden[C]\\nBei Rückstand: [CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+8 %[C]"
+description.it = "[CPASSIVE01]Forza dell'eroe troiano[C]\\nSe è in svantaggio: potenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+8%[C]"
+description.pt = "[CPASSIVE01]Força do herói troiano[C]\\nSe estiver a perder: poder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+8%[C]"
+description.ja = "[CPASSIVE01]トロイアの英雄の力[C]\\nビハインド中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+8％[C]"
+description.zh_hans = "[CPASSIVE01]特洛伊英雄之力[C]\\n落后时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+8%[C]"
+description.zh_hant = "[CPASSIVE01]特洛伊英雄之力[C]\\n落後時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+8%[C]"

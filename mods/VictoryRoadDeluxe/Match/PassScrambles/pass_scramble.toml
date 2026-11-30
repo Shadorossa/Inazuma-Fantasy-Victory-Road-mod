@@ -1,0 +1,70 @@
+type = "VRFW.Match.PassScramble"
+# The pass scramble (row pass_scramble, docs/plans/mods/victoryroaddeluxe-pass-scramble.md, docs/framework/pass-scramble.md):
+# a contested ball no longer stops the match with «Choose!». During the ball's flight the side that had it picks one
+# option with one press: A receive, LB + A pass to the teammate on the left of the screen, RB + A to the one on the
+# right, X volley. No press in time = the option whose stat of this side's player is the highest (declared order on a
+# tie). The rival defends with the stat that counters the option. An option wins when its value is at least
+# decisive_margin above the rival's, a closer duel goes to the player nearer the ball. The numbers are the
+# [config.pass_scramble] table of options.toml; the CPU's miss rate follows the rival AI level. Modifiers are input
+# commands held at the press (the shoulder buttons are the game's pass target change commands).
+schema = 1
+
+[[add]]
+id = "pass_scramble"
+option = "pass_scramble"
+tunables = "pass_scramble"
+cpu_level = "VictoryRoadDeluxe.rival_difficulty"
+
+  # A: the receiver's Control against the rival's Pressure; won = he keeps it, lost = the rival takes it
+  [[add.choice]]
+  id = "receive"
+  text = "VictoryRoadDeluxe.pass_scramble_receive"
+  button = "A"
+  commands = ["CMD_PASS_01"]
+  player = "receiver"
+  stat = "control"
+  rival_stats = ["pressure"]
+  won = "keep"
+  lost = "interception"
+
+  # LB + A: the passer's Technique against the rival's Intelligence; won = on to the teammate on the left of the
+  # screen, lost = intercepted
+  [[add.choice]]
+  id = "pass_left"
+  text = "VictoryRoadDeluxe.pass_scramble_pass_left"
+  button = "LB+A"
+  commands = ["CMD_PASS_01"]
+  modifiers = ["CMD_PASS_TRG_CHANGE_L"]
+  target = "left"
+  player = "passer"
+  stat = "technique"
+  rival_stats = ["intelligence"]
+  won = "pass"
+  lost = "interception"
+
+  # RB + A: the same to the teammate on the right of the screen
+  [[add.choice]]
+  id = "pass_right"
+  text = "VictoryRoadDeluxe.pass_scramble_pass_right"
+  button = "RB+A"
+  commands = ["CMD_PASS_01"]
+  modifiers = ["CMD_PASS_TRG_CHANGE_R"]
+  target = "right"
+  player = "passer"
+  stat = "technique"
+  rival_stats = ["intelligence"]
+  won = "pass"
+  lost = "interception"
+
+  # X (the shot button): the receiver's Physical against the mean of the rival's Technique and Control; won = a
+  # volley toward the rival goal in a cone, lost = the ball drops loose ahead, the rival closer
+  [[add.choice]]
+  id = "volley"
+  text = "VictoryRoadDeluxe.pass_scramble_volley"
+  button = "X"
+  commands = ["CMD_ACTION_SHOOT", "CMD_KICK_01", "CMD_KICK_02"]
+  player = "receiver"
+  stat = "physical"
+  rival_stats = ["technique", "control"]
+  won = "volley"
+  lost = "loose_ball"

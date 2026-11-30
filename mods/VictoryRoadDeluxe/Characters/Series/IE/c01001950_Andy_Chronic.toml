@@ -1,0 +1,74 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01001950"  # Andy Chronic
+moves = [
+  { move = 0x0D368F6B, level = 1 },                         # Heaven's Time
+  { move = 0xA8E0F6C2, level = 1 },                         # Kung Fu Header
+  { move = 0x6ADE9E01, level = 46 },                        # Illusory Ball
+  { move = 0x73C5AF40, level = 59 },                        # Dash Accelerator
+]
+
+[[edit.cards]]
+id = 0xE35456CC  # DF/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 136, control = 198, technique = 208, pressure = 234, physical = 261, intelligence = 289, agility = 217, freedom = 217 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Andy Chronic: Clock of Cronus
+[[edit.embed.add]]
+id = "c01001950_clock_of_cronus"
+blocks = ["ie1_half_2", "ie1_recasttime_team_minus4", "ie1_card_c01001950"]
+icon = "VictoryRoadDeluxe.passive_recast_team_half"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01001950"
+passive = "c01001950_clock_of_cronus"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01001950"
+tags = ["divine"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.RecastTime]]
+id = "ie1_recasttime_team_minus4"
+percent = -4
+target = "team"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01001950"
+passive = "signature_c01001950"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01001950"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Clock of Cronus[C]\\nIn the second half:\\nrecast time [CPASSIVE01]-4%[C] for the whole team"
+description.es = "[CPASSIVE01]Reloj de Cronos[C]\\nEn la segunda parte:\\ntiempo de recarga [CPASSIVE01]-4 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Horloge de Cronos[C]\\nEn seconde mi-temps :\\ntemps de recharge [CPASSIVE01]-4 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Uhr des Kronos[C]\\nIn der zweiten Halbzeit:\\nAbklingzeit [CPASSIVE01]-4 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Orologio di Crono[C]\\nNel secondo tempo:\\ntempo di ricarica [CPASSIVE01]-4%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Relógio de Cronos[C]\\nNa segunda parte:\\ntempo de recarga [CPASSIVE01]-4%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]クロノスの時計[C]\\n後半：チーム全員のリキャスト時間[CPASSIVE01]-4％[C]"
+description.zh_hans = "[CPASSIVE01]克洛诺斯之钟[C]\\n下半场：全队冷却时间[CPASSIVE01]-4%[C]"
+description.zh_hant = "[CPASSIVE01]克羅諾斯之鐘[C]\\n下半場：全隊冷卻時間[CPASSIVE01]-4%[C]"

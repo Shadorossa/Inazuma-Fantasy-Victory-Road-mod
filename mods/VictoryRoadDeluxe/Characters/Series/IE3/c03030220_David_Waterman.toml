@@ -1,0 +1,73 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03030220"  # David Waterman
+moves = [
+  { move = 0x60F8D774, level = 5 },                         # Gravestone
+  { move = 0x039DBAAC, level = 20 },                        # Land of Ice
+  { move = 0x259F08C6, level = 36 },                        # Whirlwind Twister
+  { move = 0x2296A01A, level = 53 },                        # Southern Cross
+]
+
+[[edit.cards]]
+id = 0xC8C32376  # DF/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 230, control = 169, technique = 151, pressure = 240, physical = 207, intelligence = 238, agility = 203, freedom = 247 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03030220_southern_cross_breath"
+blocks = ["ie3_holds_ball", "ie3_zone_own_half", "ie3_move_who00430", "ie3_techniquepower_self_15", "ie3_card_c03030220"]
+icon = "VictoryRoadDeluxe.passive_forest_self_ball"
+element = "forest"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03030220"
+passive = "c03030220_southern_cross_breath"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03030220"
+tags = ["wall", "mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Move]]
+id = "ie3_move_who00430"
+moves = ["who00430"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03030220"
+passive = "signature_c03030220"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03030220"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Southern Cross Breath[C]\\nWith the ball, in his own half:\\npower of [CR]Southern Cross[C] [CPASSIVE01]+15%[C]"
+description.es = "[CPASSIVE01]Aliento de la Cruz del Sur[C]\\nCon el balón, en su campo:\\npoder de [CR]Cruz del Sur[C] [CPASSIVE01]+15 %[C]"
+description.fr = "[CPASSIVE01]Souffle de la Croix du Sud[C]\\nAvec le ballon, dans son camp :\\npuissance de [CR]Croix du Sud[C] [CPASSIVE01]+15 %[C]"
+description.de = "[CPASSIVE01]Atem des Kreuz des Südens[C]\\nMit Ball, in der eigenen Hälfte:\\nStärke von [CR]Sternenkreuzer[C] [CPASSIVE01]+15 %[C]"
+description.it = "[CPASSIVE01]Respiro della Croce del Sud[C]\\nCon la palla, nella propria metà campo:\\npotenza di [CR]Croce di Fuoco[C] [CPASSIVE01]+15%[C]"
+description.pt = "[CPASSIVE01]Sopro do Cruzeiro do Sul[C]\\nCom a bola, no seu meio-campo:\\npoder de [CR]Cruzeiro do Sul[C] [CPASSIVE01]+15%[C]"
+description.ja = "[CPASSIVE01]南十字星の吐息[C]\\nボール保持中、自陣：[CR]サザンクロスカット[C]の威力[CPASSIVE01]+15％[C]"
+description.zh_hans = "[CPASSIVE01]南十字星之息[C]\\n持球时、在己方半场：[CR]南十字星爆[C]的威力[CPASSIVE01]+15%[C]"
+description.zh_hant = "[CPASSIVE01]南十字星之息[C]\\n持球時、在己方半場：[CR]南十字星爆[C]的威力[CPASSIVE01]+15%[C]"

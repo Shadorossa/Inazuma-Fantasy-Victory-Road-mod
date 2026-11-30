@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c05020390"  # King Arthur
+moves = [
+  { move = 0x9D236FA3, level = 15 },                        # Sword of the King
+  { move = 0x518BCA26, level = 25 },                        # Fire Tornado
+  { move = 0x8D5B6847, level = 70 },                        # Odin Sword
+  { move = 0x2B8C597E, level = 75 },                        # Fugue Wave
+]
+
+[[edit.cards]]
+id = 0x74458C00  # FW/MF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 298, control = 255, technique = 234, pressure = 230, physical = 185, intelligence = 244, agility = 173, freedom = 217 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c05020390_law_of_the_sword_in_the_stone"
+blocks = ["cs_zone_own_half", "cs_stat_team_pressure_2", "cs_card_c05020390"]
+icon = "VictoryRoadDeluxe.passive_pressure_team_zone"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05020390"
+passive = "c05020390_law_of_the_sword_in_the_stone"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05020390"
+tags = ["noble", "divine"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05020390"
+passive = "signature_c05020390"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05020390"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Law of the Sword in the Stone[C]\\nIn his own half: pressure [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Ley de la espada en la roca[C]\\nEn su campo: presión [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Loi de l'épée dans le rocher[C]\\nDans son camp : pression [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Gesetz des Schwerts im Stein[C]\\nIn der eigenen Hälfte:\\nDruck [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Legge della spada nella roccia[C]\\nNella propria metà campo:\\npressione [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Lei da espada na pedra[C]\\nNo seu meio-campo: pressão [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]石に刺さった剣の掟[C]\\n自陣：チーム全員のプレッシャー[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]石中剑之律[C]\\n在己方半场：全队压迫[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]石中劍之律[C]\\n在己方半場：全隊壓迫[CPASSIVE01]+2%[C]"

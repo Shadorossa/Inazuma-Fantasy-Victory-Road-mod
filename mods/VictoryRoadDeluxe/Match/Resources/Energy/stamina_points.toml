@@ -1,0 +1,17 @@
+type = "VRFW.Game.Code"
+read_order = "StaminaPoints"
+if_option = "stamina_points"
+# The PE commands of the HUD and the plates (Scripts/stamina_points.lua); the profile structs MatchActor and MatchUnit
+# the script reads are bound in Match/Resources/points.toml, which is always read.
+schema = 2
+
+# (hdl | character handle, 0 = the controlled player) -> false | true, cur, max, exhausted, 1, user, hdl, auraMult,
+# sprintRatio (-1 = no sprint bar), winded, miximax (1 while a miximax or a Mix slot fusion runs on him)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_POINTS_STAMINA"
+handler = "VictoryRoadDeluxe.PointsStamina"
+
+# (physical, character handle) -> false | true, max, 1: the full PE bar of that character outside matches (plates)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_POINTS_STAMINA_MAX"
+handler = "VictoryRoadDeluxe.PointsStaminaMax"

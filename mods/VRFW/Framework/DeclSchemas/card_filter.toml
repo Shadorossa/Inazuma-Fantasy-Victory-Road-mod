@@ -1,0 +1,27 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema of the VRFW.Card.Filter type, schema 2 (Items/Cards\Filters): fields read from the records the mods ship. `vrfw check` validates the files with it and the ModManager draws their forms from it.
+schema = 1
+
+[[add]]
+# v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
+id = "VRFW.Card.Filter"
+version = 2
+label = "Card bank filters"
+label_es = "Filtros del banco de cartas"
+doc = "The card bank screens' filter header and tab bar layouts (the series tabs are the VRFW.Series)."
+doc_es = "La cabecera de filtro y las barras de pestañas de las pantallas del banco de cartas (las pestañas de serie son las VRFW.Series)."
+
+[add.entry.Screen]
+entry_table = "screen"
+stem = { type = "string", required = true }
+offset = { type = "numbers", required = true }
+function = { type = "int", required = true }
+args = { type = "ints", required = true }
+idle_local = { type = "string" }
+tabs_per_page = { type = "int" }
+pinned_tabs = { type = "int" }
+
+[add.entry.BankTabBar]
+entry_table = "bank_tab_bar"
+tabs = { type = "int" }
+attach = { type = "string" }

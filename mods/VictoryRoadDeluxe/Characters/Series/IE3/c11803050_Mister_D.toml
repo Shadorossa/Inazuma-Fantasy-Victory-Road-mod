@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11803050"  # Mister D
+moves = [
+  { move = 0x7DAF3139, level = 1 },                         # Emperor Penguin No. 2
+  { move = 0x6ADE9E01, level = 1 },                         # Illusory Ball
+  { move = 0x5643C944, level = 1 },                         # Killer Slide
+  { move = 0xBF6D0AC5, level = 26 },                        # Emperor Penguin No. 3
+]
+
+[[edit.cards]]
+id = 0x6675273B  # MF/DF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 212, control = 248, technique = 238, pressure = 190, physical = 173, intelligence = 220, agility = 192, freedom = 225 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Mr.
+[[edit.embed.add]]
+id = "c11803050_mine_dribble"
+blocks = ["ie3_techniquepower_team_dribble_2", "ie3_card_c11803050"]
+icon = "VictoryRoadDeluxe.passive_dribble_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11803050"
+passive = "c11803050_mine_dribble"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11803050"
+tags = ["veteran", "mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c11803050"
+passive = "signature_c11803050"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11803050"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Mine Dribble[C]\\n[CPASSIVE01]Dribble[C] power [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Regate de mina[C]\\nPoder de [CPASSIVE01]regate[C] [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Dribble de mineur[C]\\nPuissance de [CPASSIVE01]dribble[C] [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Minenfinte[C]\\n[CPASSIVE01]Dribbling[C]-Stärke [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Dribbling da miniera[C]\\nPotenza di [CPASSIVE01]dribbling[C] [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Drible de mina[C]\\nPoder de [CPASSIVE01]drible[C] [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]鉱山のドリブル[C]\\nチーム全員の[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]矿山盘带[C]\\n全队[CPASSIVE01]盘带[C]威力[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]礦山盤帶[C]\\n全隊[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+2%[C]"

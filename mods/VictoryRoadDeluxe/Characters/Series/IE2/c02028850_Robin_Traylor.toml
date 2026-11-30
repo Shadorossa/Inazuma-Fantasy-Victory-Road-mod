@@ -1,0 +1,72 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c02028850"  # Robin Traylor
+moves = [
+  { move = 0xAB6422AC, level = 12 },                        # Phantom Shot
+  { move = 0x4031A7F5, level = 28 },                        # Mole Fake
+  { move = 0xAC6D8A70, level = 35 },                        # Rainbow Arc
+  { move = 0x8EDFBC29, level = 58 },                        # Double Jaw
+]
+VRFW.MoveGrades = [
+  { Move = 0xAB6422AC, Grade = 1 },                         # Phantom Shot
+]
+
+[[edit.cards]]
+id = 0xD4B63A8C  # MF/FW · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 215, control = 239, technique = 243, pressure = 212, physical = 208, intelligence = 239, agility = 204, freedom = 271 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c02028850_squad_pulse"
+blocks = ["ie2_stat_team_control_2", "ie2_card_c02028850"]
+icon = "VictoryRoadDeluxe.passive_control_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02028850"
+passive = "c02028850_squad_pulse"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02028850"
+tags = ["brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02028850"
+passive = "signature_c02028850"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02028850"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Squad Pulse[C]\\nControl [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Pulso de la plantilla[C]\\nControl [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Pouls de l'effectif[C]\\nContrôle [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Kader-Puls[C]\\nKontrolle [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Battito della rosa[C]\\nControllo [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Pulso do plantel[C]\\nControlo [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]チームの鼓動[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]阵容的脉动[C]\\n全队控球[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]陣容的脈動[C]\\n全隊控球[CPASSIVE01]+2%[C]"

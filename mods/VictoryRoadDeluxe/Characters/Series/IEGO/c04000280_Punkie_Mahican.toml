@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04000280"  # Punkie Mahican
+moves = [
+  { move = 0x5DA7EA06, level = 15 },                        # Boomerang Bluff
+  { move = 0x4031A7F5, level = 15 },                        # Mole Fake
+  { move = 0x14D1ED15, level = 22 },                        # Jumping Jack
+  { move = 0x19BA3BFC, level = 42 },                        # Dance on Air
+]
+
+[[edit.cards]]
+id = 0xB02B8FA2  # MF/FW · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 150, control = 251, technique = 161, pressure = 259, physical = 189, intelligence = 266, agility = 161, freedom = 267 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Punkie Mahican: Rebel Crest
+[[edit.embed.add]]
+id = "c04000280_rebel_crest"
+blocks = ["go_when_foul_by_opponent", "go_stack_max3_0s_per_half", "go_stat_self_physical_4", "go_card_c04000280"]
+icon = "VictoryRoadDeluxe.passive_physical_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04000280"
+passive = "c04000280_rebel_crest"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04000280"
+tags = ["rebel"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04000280"
+passive = "signature_c04000280"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04000280"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Rebel Crest[C]\\nWhen an opponent commits a foul: physical [CPASSIVE01]+4%[C]\\n(stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Cresta rebelde[C]\\nCuando un rival comete falta: físico [CPASSIVE01]+4 %[C]\\n(acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Crête rebelle[C]\\nQuand un adversaire commet une faute :\\nphysique [CPASSIVE01]+4 %[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Rebellischer Kamm[C]\\nWenn ein Gegner foult: Physis [CPASSIVE01]+4 %[C]\\n(bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Cresta ribelle[C]\\nQuando un avversario commette fallo: fisico [CPASSIVE01]+4%[C]\\n(cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Crista rebelde[C]\\nQuando um adversário comete falta: físico [CPASSIVE01]+4%[C]\\n(acumulável até 3 vezes por parte)"
+description.ja = "[CPASSIVE01]反逆のトサカ[C]\\n相手のファウル時：フィジカル[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]叛逆鸡冠头[C]\\n对手犯规时：体格[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]叛逆雞冠頭[C]\\n對手犯規時：體格[CPASSIVE01]+4%[C]（每半場最多疊加3次）"

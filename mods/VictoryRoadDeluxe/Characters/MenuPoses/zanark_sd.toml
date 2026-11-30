@@ -1,0 +1,15 @@
+type = "VRFW.Character.MenuPose"
+schema = 1
+# Characters' own standing poses in the menus (docs/framework/menu-pose.md).
+
+# Zanark Avalonic stands in the pose of his Inazuma Eleven SD figure 490118900 (Level-5-derived, legal review pending):
+# the figure's own clip solved with the SD avatar's muscle limits, mirrored as the figure picture shows it, retargeted onto
+# his c000301 body with a breathing loop (scratch repo research/scripts/zanark_menu_pose.py, owner-approved 2026-11-20).
+# The .glb is git-ignored: tools/VictoryRoadDeluxe/zanark_menu_pose_frozen_assets.tsv.
+[[add]]
+id = "zanark_sd"
+glb = "./zanark_sd/zanark_sd_pose.glb"
+action = "zanark_sd_pose"
+characters = ["c05021500"]
+# Every identity of Zanark takes it: the rows with his name text or his short name «Zanark» in every language.
+namesakes = true

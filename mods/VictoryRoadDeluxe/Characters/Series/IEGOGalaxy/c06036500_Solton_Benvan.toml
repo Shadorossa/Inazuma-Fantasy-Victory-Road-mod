@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c06036500"  # Solton Benvan
+moves = [
+  { move = 0xA23AEC88, level = 1 },                         # Copy Cut
+  { move = 0xC8FD1C4B, level = 30 },                        # Holograb
+  { move = 0x737DCB3F, level = 33 },                        # Pancake Defence
+  { move = 0xB4488239, level = 46 },                        # Look! UFO
+]
+
+[[edit.cards]]
+id = 0x88E9270A  # DF/MF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 190, control = 188, technique = 159, pressure = 224, physical = 261, intelligence = 252, agility = 225, freedom = 225 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c06036500_closing_the_line"
+blocks = ["gx_ares_score_leading", "gx_ares_techniquepower_self_block_8", "gx_ares_card_c06036500"]
+icon = "VictoryRoadDeluxe.passive_block_self_leading"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06036500"
+passive = "c06036500_closing_the_line"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06036500"
+tags = ["wall", "veteran"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06036500"
+passive = "signature_c06036500"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06036500"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Closing the Line[C]\\nWhen winning: [CPASSIVE01]block[C] power [CPASSIVE01]+8%[C]"
+description.es = "[CPASSIVE01]Cierre de línea[C]\\nSi va ganando: poder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+8 %[C]"
+description.fr = "[CPASSIVE01]Fermeture de ligne[C]\\nSi son équipe mène : puissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+8 %[C]"
+description.de = "[CPASSIVE01]Linie schließen[C]\\nBei Führung: [CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+8 %[C]"
+description.it = "[CPASSIVE01]Chiusura della linea[C]\\nSe è in vantaggio: potenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+8%[C]"
+description.pt = "[CPASSIVE01]Fecho de linha[C]\\nSe estiver a ganhar: poder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+8%[C]"
+description.ja = "[CPASSIVE01]ライン封鎖[C]\\nリード中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+8％[C]"
+description.zh_hans = "[CPASSIVE01]封锁防线[C]\\n领先时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+8%[C]"
+description.zh_hant = "[CPASSIVE01]封鎖防線[C]\\n領先時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+8%[C]"

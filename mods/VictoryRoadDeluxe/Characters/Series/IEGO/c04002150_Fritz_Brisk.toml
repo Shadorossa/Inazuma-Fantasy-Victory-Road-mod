@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04002150"  # Fritz Brisk
+moves = [
+  { move = 0x530CDFC1, level = 19 },                        # Mystifying Mist
+  { move = 0xF626F557, level = 19 },                        # Electric Impedance
+  { move = 0x4E9A9232, level = 23 },                        # Spinning Cut
+  { move = 0x768AB9C5, level = 46 },                        # Frosticle
+]
+
+[[edit.cards]]
+id = 0xADCA873D  # MF/DF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 196, control = 304, technique = 182, pressure = 196, physical = 177, intelligence = 279, agility = 155, freedom = 284 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Fritz Brisk: Polar Wind
+[[edit.embed.add]]
+id = "c04002150_polar_wind"
+blocks = ["go_when_possession_change_by_team", "go_stack_max3_30s", "go_movespeed_self_4", "go_card_c04002150"]
+icon = "VictoryRoadDeluxe.passive_speed_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04002150"
+passive = "c04002150_polar_wind"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04002150"
+tags = ["speedster", "veteran"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04002150"
+passive = "signature_c04002150"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04002150"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Polar Wind[C]\\nWhen anyone on his team steals the ball:\\nmove speed [CPASSIVE01]+4%[C] for 30 s (stacks up to 3 times)"
+description.es = "[CPASSIVE01]Viento polar[C]\\nCuando alguien de su equipo roba el balón:\\nvelocidad de movimiento [CPASSIVE01]+4 %[C] durante 30 s (acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Vent polaire[C]\\nQuand quelqu'un de son équipe récupère le ballon :\\nvitesse de déplacement [CPASSIVE01]+4 %[C] pendant 30 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Polarwind[C]\\nWenn jemand aus seinem Team den Ball erobert:\\nLaufgeschwindigkeit [CPASSIVE01]+4 %[C] für 30 s (bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Vento polare[C]\\nQuando qualcuno della sua squadra recupera palla:\\nvelocità di movimento [CPASSIVE01]+4%[C] per 30 s (cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Vento polar[C]\\nQuando alguém da sua equipa recupera a bola:\\nvelocidade de movimento [CPASSIVE01]+4%[C] durante 30 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]極地の風[C]\\n自チームの選手のボール奪取時：移動速度[CPASSIVE01]+4％[C]\\n（30秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]极地之风[C]\\n己方球员抢断成功时：移动速度[CPASSIVE01]+4%[C]\\n（持续30秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]極地之風[C]\\n己方球員搶斷成功時：移動速度[CPASSIVE01]+4%[C]\\n（持續30秒，最多疊加3次）"

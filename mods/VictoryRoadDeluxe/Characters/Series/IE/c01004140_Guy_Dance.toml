@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01004140"  # Guy Dance
+moves = [
+  { move = 0x73C5AF40, level = 12 },                        # Dash Accelerator
+  { move = 0x166B0073, level = 23 },                        # Super Armadillo
+  { move = 0x0455B9CE, level = 33 },                        # Run Ball Run
+  { move = 0xB4757AB8, level = 46 },                        # Divine Stamp
+]
+
+[[edit.cards]]
+id = 0xC382C607  # MF/DF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 126, control = 262, technique = 271, pressure = 211, physical = 193, intelligence = 250, agility = 186, freedom = 289 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Guy Dance: Fluid Spell
+[[edit.embed.add]]
+id = "c01004140_fluid_spell"
+blocks = ["ie1_when_duel_won_by_self", "ie1_stack_max3_0s_per_half", "ie1_recasttime_self_dribble_minus3", "ie1_card_c01004140"]
+icon = "VictoryRoadDeluxe.passive_recast_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01004140"
+passive = "c01004140_fluid_spell"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01004140"
+tags = ["trickster", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01004140"
+passive = "signature_c01004140"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01004140"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Fluid Spell[C]\\nOn winning a duel:\\nrecast time of [CPASSIVE01]dribble[C] moves [CPASSIVE01]-3%[C] (stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Hechizo fluido[C]\\nAl ganar un duelo:\\ntiempo de recarga de [CPASSIVE01]regate[C] [CPASSIVE01]-3 %[C] (acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Sort fluide[C]\\nEn gagnant un duel :\\ntemps de recharge de [CPASSIVE01]dribble[C] [CPASSIVE01]-3 %[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Fließender Zauber[C]\\nBei gewonnenem Duell:\\nAbklingzeit von [CPASSIVE01]Dribbling[C] [CPASSIVE01]-3 %[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Incantesimo fluido[C]\\nQuando vince un duello:\\ntempo di ricarica di [CPASSIVE01]dribbling[C] [CPASSIVE01]-3%[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Feitiço fluido[C]\\nAo ganhar um duelo: tempo de recarga de [CPASSIVE01]drible[C] [CPASSIVE01]-3%[C]\\n(acumulável até 3 vezes por parte)"
+description.ja = "[CPASSIVE01]流麗な呪文[C]\\nデュエル勝利時：[CPASSIVE01]ドリブル[C]のリキャスト時間[CPASSIVE01]-3％[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]流畅咒语[C]\\n赢得对决时：[CPASSIVE01]盘带[C]的冷却时间[CPASSIVE01]-3%[C]\\n（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]流暢咒語[C]\\n贏得對決時：[CPASSIVE01]盤帶[C]的冷卻時間[CPASSIVE01]-3%[C]\\n（每半場最多疊加3次）"

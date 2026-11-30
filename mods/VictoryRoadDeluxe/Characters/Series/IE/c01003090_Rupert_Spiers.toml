@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01003090"  # Rupert Spiers
+moves = [
+  { move = 0x259F08C6, level = 6 },                         # Whirlwind Twister
+  { move = 0x3C843987, level = 8 },                         # Flurry Dash
+  { move = 0xC7A9BB3A, level = 24 },                        # Whirlwind Cut
+  { move = 0xB7F1AED6, level = 32 },                        # Double Cyclone
+]
+
+[[edit.cards]]
+id = 0xEA39EAC4  # MF/DF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 185, control = 254, technique = 271, pressure = 220, physical = 188, intelligence = 262, agility = 196, freedom = 279 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c01003090_silent_vision"
+blocks = ["ie1_score_trailing", "ie1_recasttime_self_minus5", "ie1_card_c01003090"]
+icon = "VictoryRoadDeluxe.passive_recast_self_trailing"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01003090"
+passive = "c01003090_silent_vision"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01003090"
+tags = ["brain", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01003090"
+passive = "signature_c01003090"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01003090"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Silent Vision[C]\\nWhen losing: recast time [CPASSIVE01]-5%[C]"
+description.es = "[CPASSIVE01]Visión callada[C]\\nSi va perdiendo: tiempo de recarga [CPASSIVE01]-5 %[C]"
+description.fr = "[CPASSIVE01]Vision silencieuse[C]\\nSi son équipe est menée : temps de recharge [CPASSIVE01]-5 %[C]"
+description.de = "[CPASSIVE01]Leiser Weitblick[C]\\nBei Rückstand: Abklingzeit [CPASSIVE01]-5 %[C]"
+description.it = "[CPASSIVE01]Visione silenziosa[C]\\nSe è in svantaggio: tempo di ricarica [CPASSIVE01]-5%[C]"
+description.pt = "[CPASSIVE01]Visão silenciosa[C]\\nSe estiver a perder: tempo de recarga [CPASSIVE01]-5%[C]"
+description.ja = "[CPASSIVE01]無言の視野[C]\\nビハインド中：リキャスト時間[CPASSIVE01]-5％[C]"
+description.zh_hans = "[CPASSIVE01]无声视野[C]\\n落后时：冷却时间[CPASSIVE01]-5%[C]"
+description.zh_hant = "[CPASSIVE01]無聲視野[C]\\n落後時：冷卻時間[CPASSIVE01]-5%[C]"

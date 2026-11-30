@@ -1,0 +1,78 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c07080060"  # Danny Wood
+birthday = { month = 5, day = 13 }
+moves = [
+  { move = 0x67F17FA8, level = 13 },                        # Mega Quake
+  { move = 0xC66BD10D, level = 20 },                        # Zigzag Spark
+  { move = 0x3F00EDE9, level = 30 },                        # Dash Storm
+  { move = 0xB1FBC783, level = 38 },                        # Reflect Buster
+]
+
+[[edit.cards]]
+id = 0x2CB4271E  # DF/MF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 219, control = 186, technique = 192, pressure = 244, physical = 232, intelligence = 285, agility = 223, freedom = 417 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Danny Wood: Colossus Tremor
+[[edit.embed.add]]
+id = "c07080060_colossus_tremor"
+blocks = ["gx_ares_score_leading", "gx_ares_techniquepower_opponents_dribble_minus3", "gx_ares_card_c07080060"]
+icon = "VictoryRoadDeluxe.passive_dribble_rival_leading"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c07080060"
+passive = "c07080060_colossus_tremor"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c07080060"
+tags = ["divine", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.TechniquePower]]
+id = "gx_ares_techniquepower_opponents_dribble_minus3"
+value = -3
+kinds = ["dribble"]
+target = "opponents"
+mode = "percent"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c07080060"
+passive = "signature_c07080060"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c07080060"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Colossus Tremor[C]\\nWhen winning:\\n[CPASSIVE01]dribble[C] power [CPASSIVE01]-3%[C] for the whole rival team"
+description.es = "[CPASSIVE01]Temblor de coloso[C]\\nSi va ganando:\\npoder de [CPASSIVE01]regate[C] [CPASSIVE01]-3 %[C] para todo el equipo rival"
+description.fr = "[CPASSIVE01]Tremblement du colosse[C]\\nSi son équipe mène :\\npuissance de [CPASSIVE01]dribble[C] [CPASSIVE01]-3 %[C] pour toute l'équipe adverse"
+description.de = "[CPASSIVE01]Beben des Kolosses[C]\\nBei Führung:\\n[CPASSIVE01]Dribbling[C]-Stärke [CPASSIVE01]-3 %[C] für das ganze gegnerische Team"
+description.it = "[CPASSIVE01]Tremore del colosso[C]\\nSe è in vantaggio:\\npotenza di [CPASSIVE01]dribbling[C] [CPASSIVE01]-3%[C] per tutta la squadra avversaria"
+description.pt = "[CPASSIVE01]Tremor de colosso[C]\\nSe estiver a ganhar:\\npoder de [CPASSIVE01]drible[C] [CPASSIVE01]-3%[C] para toda a equipa adversária"
+description.ja = "[CPASSIVE01]巨人の震動[C]\\nリード中：相手チーム全員の[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]-3％[C]"
+description.zh_hans = "[CPASSIVE01]巨像震颤[C]\\n领先时：对方全队[CPASSIVE01]盘带[C]威力[CPASSIVE01]-3%[C]"
+description.zh_hant = "[CPASSIVE01]巨像震顫[C]\\n領先時：對方全隊[CPASSIVE01]盤帶[C]威力[CPASSIVE01]-3%[C]"

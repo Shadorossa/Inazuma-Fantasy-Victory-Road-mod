@@ -1,0 +1,75 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c05028480"  # Cee Eff
+moves = [
+  { move = 0xCB79C825, level = 10 },                        # In-Line Stampede
+  { move = 0x530CDFC1, level = 15 },                        # Mystifying Mist
+  { move = 0xDF8CB373, level = 23 },                        # Sonic Shot
+  { move = 0x7F15DC5F, level = 52 },                        # Desert Drift
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0x8CEAA470, level = 43 },                        # wkd00722
+]
+
+[[edit.cards]]
+id = 0xADA5832B  # MF/DF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 184, control = 252, technique = 234, pressure = 178, physical = 200, intelligence = 220, agility = 208, freedom = 385 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Cee Eff: Sand Rampart
+[[edit.embed.add]]
+id = "c05028480_sand_rampart"
+blocks = ["cs_clock_last_third", "cs_techniquepower_team_block_2", "cs_card_c05028480"]
+icon = "VictoryRoadDeluxe.passive_block_team_clock"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05028480"
+passive = "c05028480_sand_rampart"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05028480"
+tags = ["brain", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05028480"
+passive = "signature_c05028480"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05028480"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Sand Rampart[C]\\nIn the last third of each half:\\n[CPASSIVE01]block[C] power [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Muralla de arena[C]\\nEn el último tercio de cada parte:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Rempart de sable[C]\\nDans le dernier tiers de chaque mi-temps :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Sandwall[C]\\nIm letzten Drittel jeder Halbzeit:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Bastione di sabbia[C]\\nNell'ultimo terzo di ogni tempo:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Muralha de areia[C]\\nNo último terço de cada parte:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]砂の防壁[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]沙之城墙[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]沙之城牆[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"

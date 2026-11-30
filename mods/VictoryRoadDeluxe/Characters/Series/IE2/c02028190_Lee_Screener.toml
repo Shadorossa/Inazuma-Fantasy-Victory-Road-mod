@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c02028190"  # Lee Screener
+moves = [
+  { move = 0x65B7C1F1, level = 8 },                         # Sumo Stomp
+  { move = 0x53CD747F, level = 15 },                        # Tarzan Kick
+  { move = 0x5405771D, level = 27 },                        # Supreme Spin
+  { move = 0x3BF45E9A, level = 36 },                        # Triple Boost
+]
+
+[[edit.cards]]
+id = 0x77D24E0F  # DF/FW · forest
+rank = 3
+growth = "normal"
+stats = { kick = 153, control = 235, technique = 252, pressure = 161, physical = 220, intelligence = 269, agility = 171, freedom = 375 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Lee Screener: Savings as One
+[[edit.embed.add]]
+id = "c02028190_savings_as_one"
+blocks = ["ie2_tensioncost_team_minus3", "ie2_card_c02028190"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02028190"
+passive = "c02028190_savings_as_one"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02028190"
+tags = ["wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02028190"
+passive = "signature_c02028190"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02028190"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Savings as One[C]\\nTension cost [CPASSIVE01]-3%[C] for the whole team"
+description.es = "[CPASSIVE01]Ahorro en bloque[C]\\nCoste de tensión [CPASSIVE01]-3 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Économies en bloc[C]\\nCoût de tension [CPASSIVE01]-3 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Gemeinsames Sparen[C]\\nSpannungskosten [CPASSIVE01]-3 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Risparmio in blocco[C]\\nCosto tensione [CPASSIVE01]-3%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Poupança em bloco[C]\\nCusto de tensão [CPASSIVE01]-3%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]一丸の節約[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
+description.zh_hans = "[CPASSIVE01]全队的节省[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
+description.zh_hant = "[CPASSIVE01]全隊的節省[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"

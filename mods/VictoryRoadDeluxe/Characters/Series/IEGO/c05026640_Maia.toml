@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c05026640"  # Maia
+moves = [
+  { move = 0x6BA49049, level = 1 },                         # Mystic Mist
+  { move = 0x20D01E43, level = 10 },                        # Hey Presto
+  { move = 0xA2BF7076, level = 38 },                        # Side Swipe
+  { move = 0xEC78BBC6, level = 62 },                        # Black Ash
+]
+
+[[edit.cards]]
+id = 0xE24B6F7A  # DF/MF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 188, control = 198, technique = 213, pressure = 223, physical = 239, intelligence = 267, agility = 180, freedom = 230 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Maia: Maia's Mist
+[[edit.embed.add]]
+id = "c05026640_maia_s_mist"
+blocks = ["go_techniquepower_team_block_2_forest", "go_card_c05026640"]
+icon = "VictoryRoadDeluxe.passive_block_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05026640"
+passive = "c05026640_maia_s_mist"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05026640"
+tags = ["mystic", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c05026640"
+passive = "signature_c05026640"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05026640"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Maia's Mist[C]\\n[CPASSIVE01]Block[C] power [CPASSIVE01]+2%[C] for every Forest teammate"
+description.es = "[CPASSIVE01]Niebla de Maia[C]\\nPoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+2 %[C]\\npara cada compañero de bosque"
+description.fr = "[CPASSIVE01]Brume de Maia[C]\\nPuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+2 %[C]\\npour chaque coéquipier Forêt"
+description.de = "[CPASSIVE01]Maias Nebel[C]\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+2 %[C] für jeden Wald-Mitspieler"
+description.it = "[CPASSIVE01]Nebbia di Maia[C]\\nPotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+2%[C] per ogni compagno Foresta"
+description.pt = "[CPASSIVE01]Névoa de Maia[C]\\nPoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+2%[C] para cada colega de Floresta"
+description.ja = "[CPASSIVE01]マイアの霧[C]\\n林属性の味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]玛雅之雾[C]\\n所有林属性的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]瑪雅之霧[C]\\n所有林屬性的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"

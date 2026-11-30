@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c07050050"  # Trice Topper
+moves = [
+  { move = 0x8DFA4265, level = 13 },                        # Toughness Block
+  { move = 0xE9968761, level = 20 },                        # Rocket Kobushi
+  { move = 0xDBA0E5E3, level = 30 },                        # Gigant Wall
+  { move = 0xC636A810, level = 38 },                        # Combustion Catch
+]
+
+[[edit.cards]]
+id = 0xFF09B06C  # GK/FW · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 198, control = 203, technique = 186, pressure = 246, physical = 227, intelligence = 235, agility = 263, freedom = 251 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Trice Topper: Relay of Strength
+[[edit.embed.add]]
+id = "c07050050_relay_of_strength"
+blocks = ["gx_ares_staminarecovery_team_5", "gx_ares_card_c07050050"]
+icon = "VictoryRoadDeluxe.passive_stamina_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c07050050"
+passive = "c07050050_relay_of_strength"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c07050050"
+tags = ["wall", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c07050050"
+passive = "signature_c07050050"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c07050050"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Relay of Strength[C]\\nStamina recovery [CPASSIVE01]+5%[C] for the whole team"
+description.es = "[CPASSIVE01]Relevo de fuerzas[C]\\nRecuperación de aguante [CPASSIVE01]+5 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Relais des forces[C]\\nRécupération d'endurance [CPASSIVE01]+5 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Kräftestaffel[C]\\nAusdauererholung [CPASSIVE01]+5 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Staffetta di forze[C]\\nRecupero di resistenza [CPASSIVE01]+5%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Revezamento de forças[C]\\nRecuperação de fôlego [CPASSIVE01]+5%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]力のリレー[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+5％[C]"
+description.zh_hans = "[CPASSIVE01]力量接力[C]\\n全队体力恢复[CPASSIVE01]+5%[C]"
+description.zh_hant = "[CPASSIVE01]力量接力[C]\\n全隊體力恢復[CPASSIVE01]+5%[C]"

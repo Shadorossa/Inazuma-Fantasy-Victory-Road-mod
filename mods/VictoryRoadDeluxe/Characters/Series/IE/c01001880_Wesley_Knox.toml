@@ -1,0 +1,71 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01001880"  # Wesley Knox
+birthday = { month = 7, day = 14 }
+moves = [
+  { move = 0x3F00EDE9, level = 1 },                         # Dash Storm
+  { move = 0x4E9A9232, level = 1 },                         # Spinning Cut
+  { move = 0x0710C61E, level = 45 },                        # Perimeter Zone
+  { move = 0xAEEA9F97, level = 55 },                        # Sigma Zone
+]
+
+[[edit.cards]]
+id = 0x573842B6  # MF/DF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 231, control = 236, technique = 262, pressure = 165, physical = 177, intelligence = 197, agility = 184, freedom = 321 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Wesley Knox: Athena's Strategy
+[[edit.embed.add]]
+id = "c01001880_athena_s_strategy"
+blocks = ["ie1_stat_team_technique_2", "ie1_card_c01001880"]
+icon = "VictoryRoadDeluxe.passive_technique_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01001880"
+passive = "c01001880_athena_s_strategy"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01001880"
+tags = ["divine", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01001880"
+passive = "signature_c01001880"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01001880"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Athena's Strategy[C]\\nTechnique [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Estrategia de Atenea[C]\\nTécnica [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Stratégie d'Athéna[C]\\nTechnique [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Strategie der Athene[C]\\nTechnik [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Strategia di Atena[C]\\nTecnica [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Estratégia de Atena[C]\\nTécnica [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]アテナの戦略[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]雅典娜的战略[C]\\n全队技术[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]雅典娜的戰略[C]\\n全隊技術[CPASSIVE01]+2%[C]"

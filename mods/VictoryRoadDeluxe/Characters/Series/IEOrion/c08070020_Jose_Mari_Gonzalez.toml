@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c08070020"
+moves = [
+  { move = 0x8C58A9CE, level = 13 },                        # Formidable Fortress
+  { move = 0xDCF43422, level = 20 },                        # Aurora Dribble
+  { move = 0x1FC99D68, level = 30 },                        # Snow Angel
+  { move = 0x5E5AF1A9, level = 38 },                        # Northern Impact
+]
+
+[[edit.cards]]
+id = 0x3CC00522  # MF/FW · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 292, control = 234, technique = 243, pressure = 190, physical = 158, intelligence = 219, agility = 173, freedom = 221 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c08070020_northern_light"
+blocks = ["orion_other_stat_team_control_2", "orion_other_card_c08070020"]
+icon = "VictoryRoadDeluxe.passive_control_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c08070020"
+passive = "c08070020_northern_light"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c08070020"
+tags = ["brain", "noble"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "orion_other_card_c08070020"
+passive = "signature_c08070020"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c08070020"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Northern Light[C]\\nControl [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Luz del norte[C]\\nControl [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Lumière du nord[C]\\nContrôle [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Licht des Nordens[C]\\nKontrolle [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Luce del nord[C]\\nControllo [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Luz do norte[C]\\nControlo [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]北の光[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]北方之光[C]\\n全队控球[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]北方之光[C]\\n全隊控球[CPASSIVE01]+2%[C]"

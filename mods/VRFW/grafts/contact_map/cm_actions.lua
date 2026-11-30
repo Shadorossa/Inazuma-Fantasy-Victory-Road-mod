@@ -31,18 +31,18 @@ local function Recruit(i)
     Message(Kit.format(T.NEED_REQS, table.concat(lines, "\n")))
     return
   end
-  local have = VRFW.recruit.wallet(CmPages.price_of(n))
+  local have = VRFW.recruit.wallet(VRFW_ContactMapPages.price_of(n))
   if have < Price(n) then
     funcLuaCommand(C.SE, SE_NG)
-    Message(Kit.format(T.NEED_PRICE, Price(n), CmPages.pay_name(n), have))
+    Message(Kit.format(T.NEED_PRICE, Price(n), VRFW_ContactMapPages.pay_name(n), have))
     return
   end
   funcLuaCommand(C.SE, SE_DECIDE)
-  if not Ask(Kit.format(T.ASK, n.name, n.level, Price(n), CmPages.pay_name(n))) then
+  if not Ask(Kit.format(T.ASK, n.name, n.level, Price(n), VRFW_ContactMapPages.pay_name(n))) then
     return
   end
   local ok, why = VRFW.recruit.recruit({param = n.card, level = n.level, reqs = n.reqs,
-                                       rarity = SET ~= nil and SET.join_rarity or nil, price = CmPages.price_of(n)})
+                                       rarity = SET ~= nil and SET.join_rarity or nil, price = VRFW_ContactMapPages.price_of(n)})
   if not ok then
     Log("recruit refused", MAP.key, i, n.card, why)
     funcLuaCommand(C.SE, SE_NG)
@@ -51,8 +51,8 @@ local function Recruit(i)
   end
   signed[i] = true
   SaveRecord()
-  CmPages.own = {}
-  CmPages.waive_signed()
+  VRFW_ContactMapPages.own = {}
+  VRFW_ContactMapPages.waive_signed()
   if MAP.kind == "network" then
     NetState()
   end
@@ -99,7 +99,7 @@ local function Decide()
   elseif mode == "grid" then
     local i = members[focus.grid]
     if i ~= nil and MAP.nodes[i].kind == "ghost" then
-      CmPages.ghost_ask(i)
+      VRFW_ContactMapPages.ghost_ask(i)
     elseif i ~= nil then
       Recruit(i)
     end
@@ -120,10 +120,10 @@ local function Decide()
   end
 end
 
-function CmNetZoom(f)                -- the target only: CmNetEase shows it
+function NET.zoom(f)                -- the target only: NET.ease shows it
   NET.T = math.max(NET.FIT, math.min(NET.MAX, (NET.T or NET.S) * f))
 end
-function CmNetEase()
+function NET.ease()
   local t = NET.T or NET.S
   if math.abs(t - NET.S) <= t * 0.0015 then
     if t ~= NET.S then
@@ -140,7 +140,7 @@ function CmNetEase()
   KeepFocusInView()
   DrawAll()
 end
-function CmNetPan(dx, dy)            -- screen px
+function NET.pan(dx, dy)            -- screen px
   local bx, by = NET.cx, NET.cy
   NET.cx, NET.cy = NET.cx + dx / NET.S, NET.cy + dy / NET.S
   ClampCamera()
@@ -149,7 +149,7 @@ function CmNetPan(dx, dy)            -- screen px
     DrawAll()
   end
 end
-function CmNetViewStep(free)
+function NET.view_step(free)
   if mode ~= "network" or MAP == nil or not free then
     NET.drag = nil
     return
@@ -165,11 +165,11 @@ function CmNetViewStep(free)
     return (NET[name] or -1) >= KEYS.frame
   end
   if Held("lt", {3833829418 --[[CMD_FUNCL2_ON]], 1520574355 --[[CMD_FUNCL2_REPEAT]], 1970176280 --[[CMD_FUNCL2]]}) then
-    CmNetZoom(NET.ZOOM_RATE ^ -NET.DT)
+    NET.zoom(NET.ZOOM_RATE ^ -NET.DT)
   elseif Held("rt", {995340745 --[[CMD_FUNCR2_ON]], 1050707568 --[[CMD_FUNCR2_REPEAT]], 2704260807 --[[CMD_FUNCR2]]}) then
-    CmNetZoom(NET.ZOOM_RATE ^ NET.DT)
+    NET.zoom(NET.ZOOM_RATE ^ NET.DT)
   end
-  CmNetEase()
+  NET.ease()
   -- Reads the right stick (CMND_GET_ANALOG_VALUE 2 and 3, y above 0 means up).
   local okx, x = pcall(funcLuaCommand, KEYS.ANALOG, 2)
   local oky, y = pcall(funcLuaCommand, KEYS.ANALOG, 3)
@@ -185,7 +185,7 @@ function CmNetViewStep(free)
   end
   local px_, py_ = speed(x), -speed(y)
   if px_ ~= 0 or py_ ~= 0 then
-    CmNetPan(px_, py_)
+    NET.pan(px_, py_)
   end
   -- Handles the mouse drag (left button held on empty space).
   local held = Kit.key_pressed(749879980 --[[CMD_VRFW_MOUSE_LEFT]])
@@ -197,7 +197,7 @@ function CmNetViewStep(free)
       local dx, dy = px - NET.drag.x, py - NET.drag.y
       if dx ~= 0 or dy ~= 0 then
         NET.drag.x, NET.drag.y = px, py
-        CmNetPan(-dx, -dy)
+        NET.pan(-dx, -dy)
       end
     end
   else
@@ -221,6 +221,6 @@ local function PollPointer()
     StartCo(Decide)
   end
   if mode == "network" and type(ev.wheel) == "number" then
-    CmNetZoom(ev.wheel < 0 and NET.WHEEL or 1 / NET.WHEEL)   -- wheel up = zoom in (the target: eased)
+    NET.zoom(ev.wheel < 0 and NET.WHEEL or 1 / NET.WHEEL)   -- wheel up = zoom in (the target: eased)
   end
 end

@@ -1,0 +1,16 @@
+type = "VRFW.Image"
+# The card skin token's item icon: the Inazuma Eleven Cross token Icon_Token_MaxAwakening (128 px, owner's choice of
+# 2026-11-19), at the size of the game's item icons (Items/card_skin_token.toml, Sprites/card_skin_token.toml).
+schema = 1
+
+[[VRFW.ImageRecipe]]
+id = "token"
+png = "card_skin_token.png"
+ops = [{ op = "resize", size = [256, 256] }]
+
+[[VRFW.ImageTexture]]
+atlas = "#/menu/200_icon/02_icon_item/victoryroaddeluxe_card_skin_icons.g4tx"
+id = "tk_vrd_skin01"
+recipe = "token"
+size = [256, 256]
+mips = 1

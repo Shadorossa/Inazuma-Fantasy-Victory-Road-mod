@@ -1,0 +1,79 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03031610"  # Gigi Blasi
+moves = [
+  { move = 0xA3980723, level = 1 },                         # Colosseum Guard
+  { move = 0xDBA0E5E3, level = 42 },                        # Gigant Wall
+  { move = 0x41AEB4DF, level = 43 },                        # Crystal Barrier
+  { move = 0xED1BFBD3, level = 56 },                        # Fingers of Gaia
+]
+VRFW.MoveGrades = [
+  { Move = 0xA3980723, Grade = 1 },                         # Colosseum Guard
+]
+
+[[edit.cards]]
+id = 0x5C5BBF0C  # GK/MF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 225, control = 225, technique = 239, pressure = 259, physical = 123, intelligence = 258, agility = 235, freedom = 209 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03031610_captain_of_the_colosseum"
+blocks = ["ie3_count_orpheus_team_max3", "ie3_techniquepower_self_catch_5", "ie3_card_c03031610"]
+icon = "VictoryRoadDeluxe.passive_catch_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03031610"
+passive = "c03031610_captain_of_the_colosseum"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03031610"
+tags = ["wall", "captain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Count]]
+id = "ie3_count_orpheus_team_max3"
+trait = "ie3_trait_orpheus"
+side = "team"
+max = 3
+others = true
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03031610"
+passive = "signature_c03031610"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03031610"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Captain of the Colosseum[C]\\nPer teammate from [CPASSIVE01]Orpheus[C] on the pitch:\\n[CPASSIVE01]catch[C] power [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Capitán del Coliseo[C]\\nPor cada aliado de [CPASSIVE01]Orfeo[C] en el campo:\\npoder de [CPASSIVE01]parada[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Capitaine du Colisée[C]\\nPar allié d'[CPASSIVE01]Orphée[C] sur le terrain :\\npuissance de [CPASSIVE01]arrêt[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Kapitän des Kolosseums[C]\\nPro Mitspieler von [CPASSIVE01]Orpheus[C] auf dem Platz:\\n[CPASSIVE01]Fang[C]-Stärke [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Capitano del Colosseo[C]\\nPer ogni alleato di [CPASSIVE01]Orfeo[C] in campo:\\npotenza di [CPASSIVE01]parata[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Capitão do Coliseu[C]\\nPor cada aliado de [CPASSIVE01]Orfeu[C] em campo:\\npoder de [CPASSIVE01]defesa[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]コロッセオの主将[C]\\nピッチ上の[CPASSIVE01]オルフェウス[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]斗兽场队长[C]\\n场上每有1名[CPASSIVE01]吟游诗人[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]鬥獸場隊長[C]\\n場上每有1名[CPASSIVE01]吟遊詩人[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"

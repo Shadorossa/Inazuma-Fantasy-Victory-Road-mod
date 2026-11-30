@@ -1,0 +1,75 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01009860"  # John Baird
+moves = [
+  { move = 0xDEB28A7B, level = 14 },                        # Monkey Turn
+  { move = 0x5B6C28ED, level = 23 },                        # Invisible Fake
+  { move = 0x4031A7F5, level = 38 },                        # Mole Fake
+  { move = 0x7B64F3D2, level = 47 },                        # Hawk Shot
+]
+
+[[edit.cards]]
+id = 0x0C0F47D7  # MF/FW · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 200, control = 234, technique = 227, pressure = 219, physical = 182, intelligence = 230, agility = 194, freedom = 259 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c01009860_balanced_vision"
+blocks = ["ie1_count_own_group_team_max4", "ie1_stat_self_technique_3", "ie1_card_c01009860"]
+icon = "VictoryRoadDeluxe.passive_technique_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01009860"
+passive = "c01009860_balanced_vision"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01009860"
+tags = ["brain", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Stat]]
+id = "ie1_stat_self_technique_3"
+value = 3
+mode = "percent"
+stats = ["technique"]
+target = "self"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01009860"
+passive = "signature_c01009860"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01009860"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Balanced Vision[C]\\nPer teammate from [CPASSIVE01]Unaffiliated[C] on the pitch:\\ntechnique [CPASSIVE01]+3%[C] (max 4)"
+description.es = "[CPASSIVE01]Visión equilibrada[C]\\nPor cada compañero del equipo [CPASSIVE01]No afiliados[C] en el campo:\\ntécnica [CPASSIVE01]+3 %[C] (máx. 4)"
+description.fr = "[CPASSIVE01]Vision équilibrée[C]\\nPar coéquipier de [CPASSIVE01]Non-affilié[C] sur le terrain :\\ntechnique [CPASSIVE01]+3 %[C] (max 4)"
+description.de = "[CPASSIVE01]Ausgewogener Weitblick[C]\\nPro Mitspieler aus [CPASSIVE01]Unbeteiligt[C] auf dem Platz:\\nTechnik [CPASSIVE01]+3 %[C] (max. 4)"
+description.it = "[CPASSIVE01]Visione equilibrata[C]\\nPer ogni compagno di [CPASSIVE01]Non affiliati[C] in campo:\\ntecnica [CPASSIVE01]+3%[C] (max 4)"
+description.pt = "[CPASSIVE01]Visão equilibrada[C]\\nPor cada colega de [CPASSIVE01]Sem Afiliação[C] em campo:\\ntécnica [CPASSIVE01]+3%[C] (máx. 4)"
+description.ja = "[CPASSIVE01]均衡の視野[C]\\nピッチ上の[CPASSIVE01]無所属[C]の味方1人につき：テクニック[CPASSIVE01]+3％[C]\\n（最大4人）"
+description.zh_hans = "[CPASSIVE01]均衡视野[C]\\n场上每有1名[CPASSIVE01]无所属[C]的队友：技术[CPASSIVE01]+3%[C]（最多4名）"
+description.zh_hant = "[CPASSIVE01]均衡視野[C]\\n場上每有1名[CPASSIVE01]無所屬[C]的隊友：技術[CPASSIVE01]+3%[C]（最多4名）"

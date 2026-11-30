@@ -1,0 +1,69 @@
+# VRFW move badges (docs/internal/types/technique.md §4c «Badge row»): the per-row badge registry. Every mod that shows a
+# badge on the move rows (long shot, counter shot, shot block, a player's shout…) adds a provider with a `badge` to
+# VRFW.move_badge_providers; the rows draw them side by side in priority order (each badge's number in its mod's
+# [config]): the first in the row's badge quad, the next ones in the row's badge slots 2, 3 (layers a mod registers with
+# `badge_slots`: the retail quad moved one step left per slot by their layouts); a badge beyond a row's slots is not
+# drawn. The game's own badge keeps the quad unless a registered set covers it.
+#   * soccer_common: the VRFW.move_badges library and the row function; SetupCommandActionSkillInfoCategoryIcon (the
+#     retail badge pass of every move row) wrapped: retail first, then the badges.
+#   * personal_plate_inc: SetVisibleSkillItemLayer / SetVisiblePersonalPlateLayerAll / SetVisibleStatusBaseChildLayerAll
+#     give every shown own slot layer its row's visibility (VRFW.move_badges.follow_rows), so a page that hides the
+#     rows hides their badges too.
+#   * soccer_command_action_menu / soccer_battle_command_action_menu: the match command rows' slots follow their rows
+#     after every retail fill, clear, hide or resume of those rows (SetupSkillCmdInfo, ...).
+#   * VRFW.paint: a badge slot instance is painted at every setup (VRFW.paint.every through library/vrfw_paint_every.lua) and when a fill changes
+#     its claim (VRFW.paint.again), never before its setup and never per frame.
+#   * A row the badge pass never reaches (the chara edit status screens) is drawn by calling VRFW.move_badges.row.
+#   * A screen that scales a plate at run time does it through VRFW.move_badges.set_row_scale, which sizes the plate's
+#     slots the same.
+# Always on; with no mod registering a badge the rows stay retail. Wrappers only (retail first, its results returned); no
+# engine call at load. The wraps go through VRFW.host.wrap (library/vrfw_early_wrap.lua queues them when the include
+# runs before the menu library).
+name = "vrfw_move_badges"
+mod = "VRFW"
+order = 290
+module = ""
+requires = []
+conflicts = []
+wraps = ["SetupCommandActionSkillInfoCategoryIcon", "SetVisibleSkillItemLayer", "SetVisiblePersonalPlateLayerAll", "SetVisibleStatusBaseChildLayerAll", "SetupSkillCmdInfo",
+  "SetupSkillCmdOverrideInfo", "ResetSkillCmdInfo", "ResetSkillCmdOverrideInfo", "OnPlayCommandSkillI",
+  "OnUpdateCtrlCharaBaseCommandActionInfo"]
+description = "Move row badges: the registry every mod's badges go through (a row of badges side by side)"
+
+[[files]]
+stem = "soccer_common"
+
+  [[files.ops]]
+  type = "bytecode_child"
+  source = "move_badges_rows.lua"
+  include = { "@EARLY_WRAP@" = "../library/vrfw_early_wrap.lua", "@PAINT_EVERY@" = "../library/vrfw_paint_every.lua" }
+  marker = "move_badges"
+
+[[files]]
+stem = "personal_plate_inc"
+
+  [[files.ops]]
+  type = "bytecode_child"
+  source = "move_badges_plate.lua"
+  include = { "@EARLY_WRAP@" = "../library/vrfw_early_wrap.lua" }
+  marker = "move_badges personal_plate"
+
+[[files]]
+stem = "soccer_command_action_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "move_badges_cmd.lua"
+  include = { "@EARLY_WRAP@" = "../library/vrfw_early_wrap.lua" }
+  marker = "move_badges command rows"
+  crc = "none"
+
+[[files]]
+stem = "soccer_battle_command_action_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "move_badges_cmd.lua"
+  include = { "@EARLY_WRAP@" = "../library/vrfw_early_wrap.lua" }
+  marker = "move_badges command rows"
+  crc = "none"

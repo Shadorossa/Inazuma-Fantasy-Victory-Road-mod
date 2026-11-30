@@ -1,0 +1,72 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11100050"  # Benton Zellner
+moves = [
+  { move = 0xDF8CB373, level = 13 },                        # Sonic Shot
+  { move = 0xC324C788, level = 20 },                        # Blast Mine
+  { move = 0xA2FB4736, level = 30 },                        # Flying Fish
+  { move = 0x2354CA2D, level = 38 },                        # Wind God's Dance
+]
+
+[[edit.cards]]
+id = 0x53CFD91D  # MF/GK · wind
+rank = 3
+growth = "normal"
+stats = { kick = 239, control = 228, technique = 224, pressure = 205, physical = 213, intelligence = 217, agility = 188, freedom = 242 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11100050_sound_of_the_long_shot"
+blocks = ["ievr_a_when_dash_by_teammate", "ievr_a_by_crosswind_fauxshore", "ievr_a_stack_max3_20s", "ievr_a_techniquepower_self_long_shoot_4", "ievr_a_card_c11100050"]
+icon = "VictoryRoadDeluxe.passive_long_shoot_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11100050"
+passive = "c11100050_sound_of_the_long_shot"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11100050"
+tags = ["speedster", "cannon"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.By]]
+id = "ievr_a_by_crosswind_fauxshore"
+trait = "ievr_a_trait_crosswind_fauxshore"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11100050"
+passive = "signature_c11100050"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11100050"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Sound of the Long Shot[C]\\nWhen a teammate from [CPASSIVE01]Crosswind-Fauxshore[C] sprints:\\n[CPASSIVE01]long shot[C] power [CPASSIVE01]+4%[C] for 20 s (stacks up to 3 times)"
+description.es = "[CPASSIVE01]Sonido del tiro lejano[C]\\nCuando un aliado de [CPASSIVE01]Crosswind-Fauxshore[C] esprinta:\\npoder de [CPASSIVE01]tiro lejano[C] [CPASSIVE01]+4 %[C] durante 20 s (acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Son du Tir Lointain[C]\\nQuand un allié de [CPASSIVE01]Crosswind-Fauxshore[C] sprinte :\\npuissance de [CPASSIVE01]tir lointain[C] [CPASSIVE01]+4 %[C] pendant 20 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Klang des Fernschusses[C]\\nWenn ein Mitspieler von [CPASSIVE01]Crosswind-Fauxshore[C] sprintet:\\n[CPASSIVE01]Fernschuss[C]-Stärke [CPASSIVE01]+4 %[C] für 20 s (bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Suono del Tiro da Lontano[C]\\nQuando un alleato di [CPASSIVE01]Crosswind-Fauxshore[C] scatta:\\npotenza di [CPASSIVE01]tiro da lontano[C] [CPASSIVE01]+4%[C] per 20 s (cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Som do Chute de Longe[C]\\nQuando um aliado de [CPASSIVE01]Batten-Yokato[C] faz um sprint:\\npoder de [CPASSIVE01]remate de longe[C] [CPASSIVE01]+4%[C] durante 20 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]ロングシュートの響き[C]\\n[CPASSIVE01]伐天・陽花戸中[C]の味方のダッシュ時：\\n[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+4％[C]（20秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]远射之声[C]\\n[CPASSIVE01]伐天·阳花户中学[C]的队友冲刺时：[CPASSIVE01]远射[C]威力[CPASSIVE01]+4%[C]\\n（持续20秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]遠射之聲[C]\\n[CPASSIVE01]伐天·陽花戶中學[C]的隊友衝刺時：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+4%[C]\\n（持續20秒，最多疊加3次）"

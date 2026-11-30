@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03037500"  # Bella Baker
+moves = [
+  { move = 0x10A0C298, level = 12 },                        # Warp Drive
+  { move = 0x35E70F22, level = 22 },                        # Grenade Shot
+  { move = 0xAA67E325, level = 34 },                        # Desert Blast
+  { move = 0x5FE1545F, level = 49 },                        # Flame Veil
+]
+
+[[edit.cards]]
+id = 0x626D6FC8  # FW/MF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 246, control = 270, technique = 193, pressure = 154, physical = 203, intelligence = 190, agility = 186, freedom = 335 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03037500_light_feet_of_fire"
+blocks = ["ie3_stat_team_agility_2", "ie3_card_c03037500"]
+icon = "VictoryRoadDeluxe.passive_agility_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03037500"
+passive = "c03037500_light_feet_of_fire"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03037500"
+tags = ["striker", "mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03037500"
+passive = "signature_c03037500"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03037500"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Light Feet of Fire[C]\\nAgility [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Pies ligeros del fuego[C]\\nAgilidad [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Pieds légers du feu[C]\\nAgilité [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Leichte Füße des Feuers[C]\\nAgilität [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Piedi leggeri del fuoco[C]\\nAgilità [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Pés leves do fogo[C]\\nAgilidade [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]炎の軽やかな足[C]\\nチーム全員のアジリティ[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]火焰之轻盈步伐[C]\\n全队敏捷[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]火焰之輕盈步伐[C]\\n全隊敏捷[CPASSIVE01]+2%[C]"

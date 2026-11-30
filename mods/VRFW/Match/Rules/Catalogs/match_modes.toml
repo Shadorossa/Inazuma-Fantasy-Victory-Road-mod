@@ -1,0 +1,39 @@
+type = "VRFW.Rule.Catalog"
+schema = 1
+# Maps a match's engine fields to the mode key used by `[modes]` in a mod's rules/bindings.toml.
+
+[VRFW.Rule.CatalogMatchModes]
+# Mode for a play mode not listed below (or unreadable): VS CPU, friendlies, free matches
+default = "free"
+# Match types that get `<key><small_suffix>` (small friendlies and story matches)
+small_types = [2]
+small_suffix = "_small"
+# Match types treated as training whatever the play mode
+training = "training"
+training_types = [3, 4]
+
+# The first entry whose play mode and user team both match gives the key.
+# user_team: "named" = the match row names the user's team, "own" = the player's own team, absent = either.
+[[VRFW.Rule.CatalogMatchMode]]
+# Story matches: play mode 2 (6 is the title flow, where no match starts: docs/framework/match-start.md)
+key = "story"
+play_mode = [2]
+
+# Chronicle battle whose match row names the team the user plays (a story team against a story team).
+[[VRFW.Rule.CatalogMatchMode]]
+key = "chronicle_story_team"
+play_mode = [4]
+user_team = "named"
+
+# Every other Chronicle battle: the user plays the player's own team (heroic battles, gates, route nodes).
+[[VRFW.Rule.CatalogMatchMode]]
+key = "chronicle"
+play_mode = [4]
+
+[[VRFW.Rule.CatalogMatchMode]]
+key = "kizuna"
+play_mode = [3]
+
+[[VRFW.Rule.CatalogMatchMode]]
+key = "victory_road"
+play_mode = [5]

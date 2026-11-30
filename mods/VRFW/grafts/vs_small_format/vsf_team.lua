@@ -37,4 +37,5 @@ do
     end
     return table.unpack(r, 1, r.n)
   end
+  if type(VRFW) == "table" and type(VRFW.host) == "table" then VRFW.host.record_wrapper(SetTeamDockFormation, vrfw_vsf_dock_formation) end
 end

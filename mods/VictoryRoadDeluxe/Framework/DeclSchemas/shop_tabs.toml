@@ -1,0 +1,16 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema of the VictoryRoadDeluxe.Rogue.ShopTab type: `vrfw check` validates its files with it and the ModManager draws their forms from it.
+schema = 1
+
+[[add]]
+id = "VictoryRoadDeluxe.Rogue.ShopTab"
+label = "Shop tabs"
+label_es = "Pestañas de tienda"
+doc = "The tabs of the run shop, with their text and icon."
+doc_es = "Las pestañas de la tienda de la partida, con su texto e icono."
+
+[add.entry.Tab]
+entry_table = "tab"
+id = { type = "name", required = true }
+text = { type = "string", required = true }
+icon = { type = "int", required = true }

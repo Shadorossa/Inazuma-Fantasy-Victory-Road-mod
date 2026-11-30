@@ -1,0 +1,20 @@
+type = "VRFW.Game.Code"
+if_mod = "BasicQOL"
+read_order = "4BasicQOL"
+# The album signing's price commands (Scripts/album_price.lua), asked by all_scripts/album_signing.lua.
+schema = 2
+
+# (rarity, level, card) -> item id, count; nothing when signing is free
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_ALBUM_PRICE"
+handler = "VictoryRoadDeluxe.AlbumPrice"
+
+# (level, "rarity:card,rarity:card,...") -> { count per entry }, the currency's icon atlas, its sprite
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_ALBUM_PRICES"
+handler = "VictoryRoadDeluxe.AlbumPrices"
+
+# (level of the team in use) -> the join level of an album signing
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_ALBUM_JOIN_LEVEL"
+handler = "VictoryRoadDeluxe.AlbumJoinLevel"

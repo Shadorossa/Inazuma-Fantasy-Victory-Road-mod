@@ -1,0 +1,33 @@
+type = "VRFW.Framework.Migration"
+# The Battle Bay Deluxe Tournament and League documents of a slot join the slot's VictoryRoadDeluxe folder under the Battle
+# Bay part's names: the running run, the Campaign's fields lent to it, the one-run marker and the team picker's last order.
+schema = 1
+number = 602
+id = "VictoryRoadDeluxe.battle_bay_tournament_saves"
+description = "A slot's Battle Bay Deluxe Tournament and League documents move into the slot's VictoryRoadDeluxe folder"
+phase = "data"
+
+# A slot whose VictoryRoadDeluxe folder already holds the document keeps both files as they are.
+[[VRFW.Framework.MigrationStep]]
+kind = "move_file"
+from = "{saves}/slot*/BattleBayDeluxe/bb_tournament.json"
+to = "{saves}/slot*/VictoryRoadDeluxe/battle_bay_tournament.json"
+if_target = "skip"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "move_file"
+from = "{saves}/slot*/BattleBayDeluxe/bb_tournament_campaign.json"
+to = "{saves}/slot*/VictoryRoadDeluxe/battle_bay_tournament_campaign.json"
+if_target = "skip"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "move_file"
+from = "{saves}/slot*/BattleBayDeluxe/bb_one_run.json"
+to = "{saves}/slot*/VictoryRoadDeluxe/battle_bay_one_run.json"
+if_target = "skip"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "move_file"
+from = "{saves}/slot*/BattleBayDeluxe/bb_picks.json"
+to = "{saves}/slot*/VictoryRoadDeluxe/battle_bay_tournament_picks.json"
+if_target = "skip"

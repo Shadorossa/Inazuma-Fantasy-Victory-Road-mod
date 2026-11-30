@@ -1,0 +1,21 @@
+type = "VRFW.Rule"
+schema = 1
+
+[[add]]
+# Base ruleset for story matches: every rule is taken from the match row ("row"), i.e.
+id = "story"
+name = "Story (original)"
+version = 1
+
+[add.time]
+half_minutes = "row"
+halves = "row"
+
+[add.teams]
+players = "row"
+
+[add.end]
+extra_time = false
+golden_goal = false
+penalties = false
+extended_vgoal = "row"

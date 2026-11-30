@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c05020100"  # Creepy
+moves = [
+  { move = 0xF6E75EE9, level = 3 },                         # Headbanger
+  { move = 0xA9A7000B, level = 23 },                        # Bouncing Bunny
+  { move = 0xF5A22139, level = 31 },                        # Bindweed
+  { move = 0x1876DB66, level = 43 },                        # Disaster Strike
+]
+
+[[edit.cards]]
+id = 0xA603E327  # FW/DF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 205, control = 244, technique = 203, pressure = 146, physical = 165, intelligence = 149, agility = 223, freedom = 251 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c05020100_nightmare_grin"
+blocks = ["cs_count_mystic_team_max4", "cs_stat_opponents_physical_minus1", "cs_card_c05020100"]
+icon = "VictoryRoadDeluxe.passive_physical_rival_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05020100"
+passive = "c05020100_nightmare_grin"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05020100"
+tags = ["beast", "mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05020100"
+passive = "signature_c05020100"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05020100"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Nightmare Grin[C]\\nPer «Mystic» teammate on the pitch:\\nphysical [CPASSIVE01]-1%[C] for the whole rival team (max 4)"
+description.es = "[CPASSIVE01]Sonrisa de pesadilla[C]\\nPor cada compañero «Místico» en el campo:\\nfísico [CPASSIVE01]-1 %[C] para todo el equipo rival (máx. 4)"
+description.fr = "[CPASSIVE01]Sourire de cauchemar[C]\\nPar coéquipier «Mystique» sur le terrain :\\nphysique [CPASSIVE01]-1 %[C] pour toute l'équipe adverse (max 4)"
+description.de = "[CPASSIVE01]Albtraumgrinsen[C]\\nPro «Mystiker»-Mitspieler auf dem Platz:\\nPhysis [CPASSIVE01]-1 %[C] für das ganze gegnerische Team (max. 4)"
+description.it = "[CPASSIVE01]Sorriso da incubo[C]\\nPer ogni compagno «Mistico» in campo:\\nfisico [CPASSIVE01]-1%[C] per tutta la squadra avversaria (max 4)"
+description.pt = "[CPASSIVE01]Sorriso de pesadelo[C]\\nPor cada colega «Místico» em campo:\\nfísico [CPASSIVE01]-1%[C] para toda a equipa adversária (máx. 4)"
+description.ja = "[CPASSIVE01]悪夢の笑み[C]\\nピッチ上の「神秘」の味方1人につき：\\n相手チーム全員のフィジカル[CPASSIVE01]-1％[C]（最大4人）"
+description.zh_hans = "[CPASSIVE01]梦魇之笑[C]\\n场上每有1名「神秘」的队友：对方全队体格[CPASSIVE01]-1%[C]\\n（最多4名）"
+description.zh_hant = "[CPASSIVE01]夢魘之笑[C]\\n場上每有1名「神秘」的隊友：對方全隊體格[CPASSIVE01]-1%[C]\\n（最多4名）"

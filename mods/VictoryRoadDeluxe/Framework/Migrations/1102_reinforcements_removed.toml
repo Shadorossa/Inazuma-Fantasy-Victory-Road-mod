@@ -1,0 +1,23 @@
+type = "VRFW.Framework.Migration"
+# The Talent «Refuerzos» (VictoryRoadDeluxe.reinforcements, the 3DS アシスト!) is gone with the group duels (owner
+# 2026-11-26: «quita por completo lo de foco de grupo»; the Talent only worked as a group duel helper). The skill board
+# keeps a player's move slots and learned moves in {saves}/<slot>/VictoryRoadDeluxe/skill_board.json as move ids; its id
+# is crc32 of its internal key `whp9<10 digits>`, the digits being the number the skill id registry gave
+# `VictoryRoadDeluxe.reinforcements#key`: each stored copy becomes 0, the empty slot and no learned move (as
+# 1101_neutral_plus_removed.toml). Its manual in the bag and any retail board cell leave the game save in migration 1103;
+# a card build or player set that holds it loses it at the next save (VictoryRoadDeluxe.RewriteBuild, the moves that no
+# longer exist).
+schema = 1
+number = 1102
+id = "VictoryRoadDeluxe.reinforcements_removed"
+description = "The removed Talent Refuerzos leaves the skill boards: its move slots are empty again and it is no longer learned"
+phase = "saves"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rehash_registry_names"
+space = "skill"
+registry_key = "VictoryRoadDeluxe.reinforcements#key"
+files = ["{saves}/*/VictoryRoadDeluxe/skill_board.json"]
+key = "players"
+from = "whp9##########"
+to = ""

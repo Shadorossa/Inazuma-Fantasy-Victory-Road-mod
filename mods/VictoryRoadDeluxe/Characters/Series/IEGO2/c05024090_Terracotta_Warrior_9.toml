@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c05024090"  # Terracotta Warrior 9
+moves = [
+  { move = 0x4E22F64D, level = 5 },                         # Transporter Device
+  { move = 0xF626F557, level = 16 },                        # Electric Impedance
+  { move = 0x016DEA27, level = 35 },                        # Accelerator Gears
+  { move = 0xDA3FF6C9, level = 38 },                        # Criss-Cross
+]
+
+[[edit.cards]]
+id = 0xF961A50E  # MF/FW · fire
+rank = 3
+growth = "normal"
+stats = { kick = 244, control = 251, technique = 246, pressure = 166, physical = 197, intelligence = 203, agility = 211, freedom = 417 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c05024090_ember_of_the_first_emperor"
+blocks = ["cs_score_trailing", "cs_techniquepower_self_shoot_6", "cs_card_c05024090"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_trailing"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05024090"
+passive = "c05024090_ember_of_the_first_emperor"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05024090"
+tags = ["veteran", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05024090"
+passive = "signature_c05024090"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05024090"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Ember of the First Emperor[C]\\nWhen losing: [CPASSIVE01]shot[C] power [CPASSIVE01]+6%[C]"
+description.es = "[CPASSIVE01]Brasa del primer emperador[C]\\nSi va perdiendo: poder de [CPASSIVE01]tiro[C] [CPASSIVE01]+6 %[C]"
+description.fr = "[CPASSIVE01]Braise du premier empereur[C]\\nSi son équipe est menée : puissance de [CPASSIVE01]tir[C] [CPASSIVE01]+6 %[C]"
+description.de = "[CPASSIVE01]Glut des ersten Kaisers[C]\\nBei Rückstand: [CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+6 %[C]"
+description.it = "[CPASSIVE01]Brace del primo imperatore[C]\\nSe è in svantaggio: potenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+6%[C]"
+description.pt = "[CPASSIVE01]Brasa do primeiro imperador[C]\\nSe estiver a perder: poder de [CPASSIVE01]remate[C] [CPASSIVE01]+6%[C]"
+description.ja = "[CPASSIVE01]始皇帝の燠火[C]\\nビハインド中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]"
+description.zh_hans = "[CPASSIVE01]始皇余烬[C]\\n落后时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]"
+description.zh_hant = "[CPASSIVE01]始皇餘燼[C]\\n落後時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]"

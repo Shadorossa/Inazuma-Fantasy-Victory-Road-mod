@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c06036390"  # Maneuver Gibbs
+moves = [
+  { move = 0xB0BC314A, level = 1 },                         # Spin Meister
+  { move = 0xDE4ED944, level = 30 },                        # Snowstorm Leopard
+  { move = 0x3F00EDE9, level = 30 },                        # Dash Storm
+  { move = 0xD9BB22A7, level = 43 },                        # Air Ride
+]
+
+[[edit.cards]]
+id = 0x5DA6E0F1  # FW/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 292, control = 247, technique = 236, pressure = 193, physical = 188, intelligence = 213, agility = 198, freedom = 217 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c06036390_wind_strike"
+blocks = ["gx_ares_techniquepower_team_shoot_3_wind_fw", "gx_ares_card_c06036390"]
+icon = "VictoryRoadDeluxe.passive_shoot_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06036390"
+passive = "c06036390_wind_strike"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06036390"
+tags = ["striker", "cannon"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06036390"
+passive = "signature_c06036390"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06036390"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Wind Strike[C]\\n[CPASSIVE01]Shot[C] power [CPASSIVE01]+3%[C] for every Wind FW teammate"
+description.es = "[CPASSIVE01]Remate del viento[C]\\nPoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+3 %[C]\\npara cada compañero delantero de aire"
+description.fr = "[CPASSIVE01]Frappe du vent[C]\\nPuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+3 %[C]\\npour chaque coéquipier attaquant Vent"
+description.de = "[CPASSIVE01]Windschuss[C]\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+3 %[C]\\nfür jeden Wind-Stürmer-Mitspieler"
+description.it = "[CPASSIVE01]Tiro del vento[C]\\nPotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+3%[C]\\nper ogni compagno attaccante Vento"
+description.pt = "[CPASSIVE01]Remate do vento[C]\\nPoder de [CPASSIVE01]remate[C] [CPASSIVE01]+3%[C]\\npara cada colega avançado de Vento"
+description.ja = "[CPASSIVE01]風のシュート[C]\\n風属性のFWの味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]"
+description.zh_hans = "[CPASSIVE01]风之射门[C]\\n所有风属性的前锋的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]"
+description.zh_hant = "[CPASSIVE01]風之射門[C]\\n所有風屬性的前鋒的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]"

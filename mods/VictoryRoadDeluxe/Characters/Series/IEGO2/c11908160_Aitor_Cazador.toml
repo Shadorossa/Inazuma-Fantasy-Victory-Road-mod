@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11908160"  # Aitor Cazador
+moves = [
+  { move = 0x4A17EE80, level = 1 },                         # Hunter's Net
+  { move = 0xC324C788, level = 25 },                        # Blast Mine
+  { move = 0x6ADE9E01, level = 37 },                        # Illusory Ball
+  { move = 0x0E0A3F7A, level = 63 },                        # Spatial Portal
+]
+
+[[edit.cards]]
+id = 0x50C74A6B  # DF/MF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 158, control = 198, technique = 220, pressure = 243, physical = 224, intelligence = 288, agility = 219, freedom = 417 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11908160_hunter_of_the_thicket"
+blocks = ["cs_count_beast_opponents_max3", "cs_techniquepower_self_block_4", "cs_card_c11908160"]
+icon = "VictoryRoadDeluxe.passive_block_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11908160"
+passive = "c11908160_hunter_of_the_thicket"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11908160"
+tags = ["wall", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c11908160"
+passive = "signature_c11908160"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11908160"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Hunter of the Thicket[C]\\nPer «Beast» opponent on the pitch: [CPASSIVE01]block[C] power [CPASSIVE01]+4%[C]\\n(max 3)"
+description.es = "[CPASSIVE01]Cazador de la espesura[C]\\nPor cada rival «Bestia» en el campo:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+4 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Chasseur du fourré[C]\\nPar adversaire «Bête» sur le terrain :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+4 %[C] (max 3)"
+description.de = "[CPASSIVE01]Jäger des Dickichts[C]\\nPro «Bestie»-Gegner auf dem Platz:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+4 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Cacciatore della boscaglia[C]\\nPer ogni avversario «Bestia» in campo:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+4%[C] (max 3)"
+description.pt = "[CPASSIVE01]Caçador da mata[C]\\nPor cada adversário «Fera» em campo:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+4%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]茂みの狩人[C]\\nピッチ上の「野獣」の相手1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]密林猎手[C]\\n场上每有1名「野兽」的对手：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]密林獵手[C]\\n場上每有1名「野獸」的對手：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"

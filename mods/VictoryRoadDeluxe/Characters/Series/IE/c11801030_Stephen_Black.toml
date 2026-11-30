@@ -1,0 +1,76 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11801030"  # Stephen Black
+moves = [
+  { move = 0x592A96B4, level = 13 },                        # Afterimage
+  { move = 0xAD6E4BF9, level = 20 },                        # Harvest
+  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
+  { move = 0x7748D3F2, level = 38 },                        # Devil Ball
+]
+
+[[edit.cards]]
+id = 0x9A264836  # DF/MF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 154, control = 203, technique = 181, pressure = 211, physical = 235, intelligence = 246, agility = 194, freedom = 293 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Stephen Black: Dirty Play
+[[edit.embed.add]]
+id = "c11801030_dirty_play"
+blocks = ["ie1_holder_raimon_rosters_opponents", "ie1_techniquepower_self_block_6", "ie1_card_c11801030"]
+icon = "VictoryRoadDeluxe.passive_block_self_ball"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11801030"
+passive = "c11801030_dirty_play"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11801030"
+tags = ["rebel", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Holder]]
+id = "ie1_holder_raimon_rosters_opponents"
+trait = "ie1_trait_raimon_rosters"
+side = "opponents"
+others = false
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c11801030"
+passive = "signature_c11801030"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11801030"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Dirty Play[C]\\nWhile an opponent from [CPASSIVE01]Raimon[C] has the ball:\\n[CPASSIVE01]block[C] power [CPASSIVE01]+6%[C]"
+description.es = "[CPASSIVE01]Juego sucio[C]\\nCuando un rival de [CPASSIVE01]Raimon[C] tiene el balón:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+6 %[C]"
+description.fr = "[CPASSIVE01]Jeu sale[C]\\nQuand un adversaire de [CPASSIVE01]Raimon[C] a le ballon :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+6 %[C]"
+description.de = "[CPASSIVE01]Schmutziges Spiel[C]\\nWenn ein Gegner von [CPASSIVE01]Raimon[C] den Ball hat:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+6 %[C]"
+description.it = "[CPASSIVE01]Gioco sporco[C]\\nQuando un avversario di [CPASSIVE01]Raimon[C] ha palla:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+6%[C]"
+description.pt = "[CPASSIVE01]Jogo sujo[C]\\nQuando um adversário de [CPASSIVE01]Raimon[C] tem a bola:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+6%[C]"
+description.ja = "[CPASSIVE01]汚いプレー[C]\\n[CPASSIVE01]雷門中[C]の相手がボール保持中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
+description.zh_hans = "[CPASSIVE01]肮脏打法[C]\\n[CPASSIVE01]雷门中学[C]的对手持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
+description.zh_hant = "[CPASSIVE01]骯髒打法[C]\\n[CPASSIVE01]雷門中學[C]的對手持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"

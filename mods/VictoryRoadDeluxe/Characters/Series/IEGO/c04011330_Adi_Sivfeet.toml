@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04011330"  # Adi Sivfeet
+moves = [
+  { move = 0x20D01E43, level = 23 },                        # Hey Presto
+  { move = 0x4031A7F5, level = 38 },                        # Mole Fake
+  { move = 0xC324C788, level = 39 },                        # Blast Mine
+  { move = 0x56FBAD3B, level = 50 },                        # Seal Matrix
+]
+
+[[edit.cards]]
+id = 0xD7C1728B  # MF/DF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 178, control = 254, technique = 257, pressure = 185, physical = 180, intelligence = 207, agility = 170, freedom = 305 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Adi Sivfeet: Eager to Help
+[[edit.embed.add]]
+id = "c04011330_eager_to_help"
+blocks = ["go_stat_team_agility_2", "go_card_c04011330"]
+icon = "VictoryRoadDeluxe.passive_agility_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04011330"
+passive = "c04011330_eager_to_help"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04011330"
+tags = ["mystic", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04011330"
+passive = "signature_c04011330"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04011330"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Eager to Help[C]\\nAgility [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Ganas de ayudar[C]\\nAgilidad [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Envie d'aider[C]\\nAgilité [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Hilfsbereit[C]\\nAgilität [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Voglia di aiutare[C]\\nAgilità [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Vontade de ajudar[C]\\nAgilidade [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]助けたい気持ち[C]\\nチーム全員のアジリティ[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]乐于助人[C]\\n全队敏捷[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]樂於助人[C]\\n全隊敏捷[CPASSIVE01]+2%[C]"

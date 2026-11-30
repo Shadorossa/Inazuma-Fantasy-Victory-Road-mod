@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c08080060"  # Hunter
+moves = [
+  { move = 0x4A17EE80, level = 13 },                        # Hunter's Net
+  { move = 0xDD365E15, level = 20 },                        # Mole Shuffle
+  { move = 0xA0CABC03, level = 30 },                        # Cannonball
+  { move = 0xE937AD43, level = 38 },                        # Dragon Slayer
+]
+
+[[edit.cards]]
+id = 0xDAFC57F7  # DF/FW · forest
+rank = 3
+growth = "normal"
+stats = { kick = 240, control = 181, technique = 170, pressure = 235, physical = 205, intelligence = 257, agility = 204, freedom = 230 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c08080060_hunter_s_net"
+blocks = ["orion_other_stat_team_pressure_2", "orion_other_card_c08080060"]
+icon = "VictoryRoadDeluxe.passive_pressure_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c08080060"
+passive = "c08080060_hunter_s_net"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c08080060"
+tags = ["veteran", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "orion_other_card_c08080060"
+passive = "signature_c08080060"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c08080060"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Hunter's Net[C]\\nPressure [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Red del cazador[C]\\nPresión [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Filet du chasseur[C]\\nPression [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Netz des Jägers[C]\\nDruck [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Rete del cacciatore[C]\\nPressione [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Rede do caçador[C]\\nPressão [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]狩人の網[C]\\nチーム全員のプレッシャー[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]猎人之网[C]\\n全队压迫[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]獵人之網[C]\\n全隊壓迫[CPASSIVE01]+2%[C]"

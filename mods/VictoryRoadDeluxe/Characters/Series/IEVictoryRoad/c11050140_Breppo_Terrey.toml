@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11050140"  # Breppo Terrey
+moves = [
+  { move = 0xACAC21CE, level = 13 },                        # Fake Ball
+  { move = 0x57BEB7B1, level = 20 },                        # Endeavor Rush
+  { move = 0xB3BD79DA, level = 38 },                        # Patriot Shot
+  { move = 0xABA58912, level = 38 },                        # Ignited Steal
+]
+
+[[edit.cards]]
+id = 0x48AADEBE  # MF/DF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 232, control = 242, technique = 223, pressure = 182, physical = 211, intelligence = 207, agility = 186, freedom = 225 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Breppo Terrey: Team Pride
+[[edit.embed.add]]
+id = "c11050140_team_pride"
+blocks = ["ievr_b_score_trailing", "ievr_b_stat_team_kick_2", "ievr_b_card_c11050140"]
+icon = "VictoryRoadDeluxe.passive_kick_team_trailing"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11050140"
+passive = "c11050140_team_pride"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11050140"
+tags = ["brain", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11050140"
+passive = "signature_c11050140"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11050140"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Team Pride[C]\\nWhen losing: kick [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Orgullo de equipo[C]\\nSi va perdiendo: tiro [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Fierté d'équipe[C]\\nSi son équipe est menée :\\ntir [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Teamstolz[C]\\nBei Rückstand: Schuss [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Orgoglio di squadra[C]\\nSe è in svantaggio: tiro [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Orgulho de equipa[C]\\nSe estiver a perder: remate [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]チームの誇り[C]\\nビハインド中：チーム全員のキック[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]团队之傲[C]\\n落后时：全队踢力[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]團隊之傲[C]\\n落後時：全隊踢力[CPASSIVE01]+2%[C]"

@@ -1,0 +1,74 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04014020"  # Drummond Bays
+moves = [
+  { move = 0xA2FB4736, level = 26 },                        # Flying Fish
+  { move = 0x066442FB, level = 40 },                        # Gusher Crusher
+  { move = 0x518BCA26, level = 55 },                        # Fire Tornado
+  { move = 0x7D536206, level = 56 },                        # Atlas Sword
+]
+
+[[edit.cards]]
+id = 0xFB420DA1  # FW/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 294, control = 261, technique = 251, pressure = 142, physical = 192, intelligence = 180, agility = 196, freedom = 325 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Drummond Bays: Fire Tornado Legacy
+[[edit.embed.add]]
+id = "c04014020_fire_tornado_legacy"
+blocks = ["go_move_whs02490", "go_techniquepower_team_8", "go_card_c04014020"]
+icon = "VictoryRoadDeluxe.passive_fire_team"
+element = "fire"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04014020"
+passive = "c04014020_fire_tornado_legacy"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04014020"
+tags = ["beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Move]]
+id = "go_move_whs02490"
+moves = ["whs02490"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04014020"
+passive = "signature_c04014020"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04014020"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Fire Tornado Legacy[C]\\nPower of [CR]Gusher Crusher[C] [CPASSIVE01]+8%[C] for the whole team"
+description.es = "[CPASSIVE01]Herencia Tornado de fuego[C]\\nPoder de [CR]Balón de petróleo[C] [CPASSIVE01]+8 %[C]\\npara todo el equipo"
+description.fr = "[CPASSIVE01]Héritage de la Tornade de feu[C]\\nPuissance de [CR]Marée noire[C] [CPASSIVE01]+8 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Feuertornado-Erbe[C]\\nStärke von [CR]Ölfontäne[C] [CPASSIVE01]+8 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Eredità del Tornado di fuoco[C]\\nPotenza di [CR]Eruzione Viscosa[C] [CPASSIVE01]+8%[C]\\nper tutta la squadra"
+description.pt = "[CPASSIVE01]Herança do Tornado de Fogo[C]\\nPoder de [CR]Chute Jazida de Petróleo[C] [CPASSIVE01]+8%[C]\\npara toda a equipa"
+description.ja = "[CPASSIVE01]ファイアトルネードの継承[C]\\nチーム全員の[CR]オイルラッシュ[C]の威力[CPASSIVE01]+8％[C]"
+description.zh_hans = "[CPASSIVE01]火焰龙卷风之传承[C]\\n全队[CR]石油冲袭[C]的威力[CPASSIVE01]+8%[C]"
+description.zh_hant = "[CPASSIVE01]火焰龍捲風之傳承[C]\\n全隊[CR]石油衝進[C]的威力[CPASSIVE01]+8%[C]"

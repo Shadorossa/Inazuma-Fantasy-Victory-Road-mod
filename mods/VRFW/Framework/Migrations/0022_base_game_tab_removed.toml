@@ -1,0 +1,13 @@
+type = "VRFW.Framework.Migration"
+# The Mods screen's «Base game» tab is removed: it was the only place to see, change or reset the player's own technique
+# values (power, tension, cooldown), which it stored in mod_options/VRFW.technique_stats.json and the build applied over
+# every mod. Kept, they would keep changing techniques with no way to see or undo them, so the file goes (backed up).
+schema = 1
+number = 22
+id = "VRFW.base_game_tab_removed"
+description = "The «Base game» tab is removed: the player's own technique values it stored are cleared (backed up)"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_file"
+path = "{data}/mod_options/VRFW.technique_stats.json"

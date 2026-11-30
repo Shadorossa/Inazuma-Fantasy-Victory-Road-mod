@@ -1,0 +1,71 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c07060070"  # Francis Tell
+birthday = { month = 2, day = 11 }
+moves = [
+  { move = 0x520F1E48, level = 20 },                        # Psycho Shot
+  { move = 0x245D62F1, level = 30 },                        # Attack Scan
+  { move = 0xB5B7108F, level = 38 },                        # Shadow Stitch
+  { move = 0x1755397B, level = 38 },                        # Dark Energy Star
+]
+
+[[edit.cards]]
+id = 0x8A9FA83E  # MF/FW · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 154, control = 252, technique = 248, pressure = 238, physical = 157, intelligence = 254, agility = 200, freedom = 271 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Francis Tell: Team Punch
+[[edit.embed.add]]
+id = "c07060070_team_punch"
+blocks = ["gx_ares_stat_team_kick_2", "gx_ares_card_c07060070"]
+icon = "VictoryRoadDeluxe.passive_kick_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c07060070"
+passive = "c07060070_team_punch"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c07060070"
+tags = ["brain", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c07060070"
+passive = "signature_c07060070"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c07060070"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Team Punch[C]\\nKick [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Pegada de equipo[C]\\nTiro [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Frappe d'équipe[C]\\nTir [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Teamwucht[C]\\nSchuss [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Potenza di squadra[C]\\nTiro [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Pontaria de equipa[C]\\nRemate [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]チームの一撃[C]\\nチーム全員のキック[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]团队重击[C]\\n全队踢力[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]團隊重擊[C]\\n全隊踢力[CPASSIVE01]+2%[C]"

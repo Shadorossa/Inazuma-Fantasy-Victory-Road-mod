@@ -1,0 +1,1456 @@
+type = "VRFW.Framework.Migration"
+# The Taisen Route progress migrations 0507, 0510, 0512 and 0515 named the save key of each board by hand
+# (`chain.<name>`), not the key the runtime keeps it at (`chain.<mod>.<name>`, docs/framework/chain-board.md), so they
+# found nothing and every save kept the progress of the boards as they were. This one replays their steps in order,
+# now through the chain ids (VRFW derives the key), and ends with the tiles boards lost after 0515 was written.
+# Every step that changes a board's progress runs only on a progress string of a length the board had when the step
+# was written (`if_length`), so a save already in a later layout, or one these steps already changed, stays as it is.
+# One shape cannot be told apart: an ie3_lizzy of 13 tiles or an ie3_david of 20 with no ie3_ultimate in the slot is
+# read as the pre-0507 board of that name (its progress goes through the merge and the splits back to the same board).
+schema = 1
+number = 516
+id = "VictoryRoadDeluxe.chronicle_chain_progress_replay"
+description = "Each save's Taisen Route progress follows the board changes of 0507, 0510, 0512 and 0515"
+phase = "saves"
+
+# ---- 0507: VictoryRoadDeluxe.chronicle_chain_merge_saves ----
+# ie2_marytimes -> ie2_coach_routes: 24 tiles from tile number 1
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie2_marytimes"
+to_chain = "VictoryRoadDeluxe.ie2_coach_routes_0507"
+part = "ranks"
+separator = ";"
+index_offset = 0
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.ie2_coach_routes"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie2_marytimes"
+to_chain = "VictoryRoadDeluxe.ie2_coach_routes_0507"
+part = "paid"
+separator = ";"
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.ie2_coach_routes"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie2_marytimes"
+to_chain = "VictoryRoadDeluxe.ie2_coach_routes_0507"
+part = "news"
+separator = ","
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.ie2_coach_routes"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie2_marytimes"
+to_chain = "VictoryRoadDeluxe.ie2_coach_routes_0507"
+pad_to = 24
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.ie2_coach_routes"
+
+# ie2_rika -> ie2_coach_routes: 22 tiles from tile number 25
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie2_rika"
+to_chain = "VictoryRoadDeluxe.ie2_coach_routes_0507"
+part = "ranks"
+separator = ";"
+index_offset = 24
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.ie2_coach_routes"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie2_rika"
+to_chain = "VictoryRoadDeluxe.ie2_coach_routes_0507"
+part = "paid"
+separator = ";"
+item_prefix = "rk_"
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.ie2_coach_routes"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie2_rika"
+to_chain = "VictoryRoadDeluxe.ie2_coach_routes_0507"
+part = "news"
+separator = ","
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.ie2_coach_routes"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie2_rika"
+to_chain = "VictoryRoadDeluxe.ie2_coach_routes_0507"
+pad_to = 22
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.ie2_coach_routes"
+to_pad_to = 24
+
+# ie3_tournaments -> ie3_ultimate: 11 tiles from tile number 1
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie3_tournaments"
+to_chain = "VictoryRoadDeluxe.ie3_ultimate_0507"
+part = "ranks"
+separator = ";"
+index_offset = 0
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.ie3_ultimate"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie3_tournaments"
+to_chain = "VictoryRoadDeluxe.ie3_ultimate_0507"
+part = "paid"
+separator = ";"
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.ie3_ultimate"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie3_tournaments"
+to_chain = "VictoryRoadDeluxe.ie3_ultimate_0507"
+part = "news"
+separator = ","
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.ie3_ultimate"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie3_tournaments"
+to_chain = "VictoryRoadDeluxe.ie3_ultimate_0507"
+pad_to = 11
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.ie3_ultimate"
+
+# ie3_david -> ie3_ultimate: 20 tiles from tile number 12
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie3_david"
+to_chain = "VictoryRoadDeluxe.ie3_ultimate_0507"
+part = "ranks"
+separator = ";"
+index_offset = 11
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.ie3_ultimate"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie3_david"
+to_chain = "VictoryRoadDeluxe.ie3_ultimate_0507"
+part = "paid"
+separator = ";"
+item_prefix = "dv_"
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.ie3_ultimate"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie3_david"
+to_chain = "VictoryRoadDeluxe.ie3_ultimate_0507"
+part = "news"
+separator = ","
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.ie3_ultimate"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie3_david"
+to_chain = "VictoryRoadDeluxe.ie3_ultimate_0507"
+pad_to = 20
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.ie3_ultimate"
+to_pad_to = 11
+
+# ie3_julia -> ie3_ultimate: 15 tiles from tile number 32
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie3_julia"
+to_chain = "VictoryRoadDeluxe.ie3_ultimate_0507"
+part = "ranks"
+separator = ";"
+index_offset = 31
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.ie3_ultimate"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie3_julia"
+to_chain = "VictoryRoadDeluxe.ie3_ultimate_0507"
+part = "paid"
+separator = ";"
+item_prefix = "jl_"
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.ie3_ultimate"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie3_julia"
+to_chain = "VictoryRoadDeluxe.ie3_ultimate_0507"
+part = "news"
+separator = ","
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.ie3_ultimate"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie3_julia"
+to_chain = "VictoryRoadDeluxe.ie3_ultimate_0507"
+pad_to = 15
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.ie3_ultimate"
+to_pad_to = 31
+
+# ie3_dream -> ie3_ultimate: 7 tiles from tile number 47
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie3_dream"
+to_chain = "VictoryRoadDeluxe.ie3_ultimate_0507"
+part = "ranks"
+separator = ";"
+index_offset = 46
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.ie3_ultimate"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie3_dream"
+to_chain = "VictoryRoadDeluxe.ie3_ultimate_0507"
+part = "paid"
+separator = ";"
+item_prefix = "dr_"
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.ie3_ultimate"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie3_dream"
+to_chain = "VictoryRoadDeluxe.ie3_ultimate_0507"
+part = "news"
+separator = ","
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.ie3_ultimate"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie3_dream"
+to_chain = "VictoryRoadDeluxe.ie3_ultimate_0507"
+pad_to = 7
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.ie3_ultimate"
+to_pad_to = 46
+
+# ie3_sonny -> ie3_ultimate: 13 tiles from tile number 54
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie3_sonny"
+to_chain = "VictoryRoadDeluxe.ie3_ultimate_0507"
+part = "ranks"
+separator = ";"
+index_offset = 53
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.ie3_ultimate"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie3_sonny"
+to_chain = "VictoryRoadDeluxe.ie3_ultimate_0507"
+part = "paid"
+separator = ";"
+item_prefix = "sn_"
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.ie3_ultimate"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie3_sonny"
+to_chain = "VictoryRoadDeluxe.ie3_ultimate_0507"
+part = "news"
+separator = ","
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.ie3_ultimate"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie3_sonny"
+to_chain = "VictoryRoadDeluxe.ie3_ultimate_0507"
+pad_to = 13
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.ie3_ultimate"
+to_pad_to = 53
+
+# ie3_lizzy -> ie3_ultimate: 13 tiles from tile number 67
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie3_lizzy"
+to_chain = "VictoryRoadDeluxe.ie3_ultimate_0507"
+part = "ranks"
+separator = ";"
+index_offset = 66
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.ie3_ultimate"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie3_lizzy"
+to_chain = "VictoryRoadDeluxe.ie3_ultimate_0507"
+part = "paid"
+separator = ";"
+item_prefix = "lz_"
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.ie3_ultimate"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie3_lizzy"
+to_chain = "VictoryRoadDeluxe.ie3_ultimate_0507"
+part = "news"
+separator = ","
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.ie3_ultimate"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie3_lizzy"
+to_chain = "VictoryRoadDeluxe.ie3_ultimate_0507"
+pad_to = 13
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.ie3_ultimate"
+to_pad_to = 66
+
+# go_julia_faythe -> go_special: 21 tiles from tile number 1
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.go_julia_faythe"
+to_chain = "VictoryRoadDeluxe.go_special_0507"
+part = "ranks"
+separator = ";"
+index_offset = 0
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.go_special"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.go_julia_faythe"
+to_chain = "VictoryRoadDeluxe.go_special_0507"
+part = "paid"
+separator = ";"
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.go_special"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.go_julia_faythe"
+to_chain = "VictoryRoadDeluxe.go_special_0507"
+part = "news"
+separator = ","
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.go_special"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.go_julia_faythe"
+to_chain = "VictoryRoadDeluxe.go_special_0507"
+pad_to = 21
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.go_special"
+
+# go_gus -> go_special: 23 tiles from tile number 22
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.go_gus"
+to_chain = "VictoryRoadDeluxe.go_special_0507"
+part = "ranks"
+separator = ";"
+index_offset = 21
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.go_special"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.go_gus"
+to_chain = "VictoryRoadDeluxe.go_special_0507"
+part = "paid"
+separator = ";"
+item_prefix = "gs_"
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.go_special"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.go_gus"
+to_chain = "VictoryRoadDeluxe.go_special_0507"
+part = "news"
+separator = ","
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.go_special"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.go_gus"
+to_chain = "VictoryRoadDeluxe.go_special_0507"
+pad_to = 23
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.go_special"
+to_pad_to = 21
+
+# go_vladimir -> go_special: 22 tiles from tile number 45
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.go_vladimir"
+to_chain = "VictoryRoadDeluxe.go_special_0507"
+part = "ranks"
+separator = ";"
+index_offset = 44
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.go_special"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.go_vladimir"
+to_chain = "VictoryRoadDeluxe.go_special_0507"
+part = "paid"
+separator = ";"
+item_prefix = "vl_"
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.go_special"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.go_vladimir"
+to_chain = "VictoryRoadDeluxe.go_special_0507"
+part = "news"
+separator = ","
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.go_special"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.go_vladimir"
+to_chain = "VictoryRoadDeluxe.go_special_0507"
+pad_to = 22
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.go_special"
+to_pad_to = 44
+
+# go_sonny -> go_special: 24 tiles from tile number 67
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.go_sonny"
+to_chain = "VictoryRoadDeluxe.go_special_0507"
+part = "ranks"
+separator = ";"
+index_offset = 66
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.go_special"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.go_sonny"
+to_chain = "VictoryRoadDeluxe.go_special_0507"
+part = "paid"
+separator = ";"
+item_prefix = "sn_"
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.go_special"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.go_sonny"
+to_chain = "VictoryRoadDeluxe.go_special_0507"
+part = "news"
+separator = ","
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.go_special"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.go_sonny"
+to_chain = "VictoryRoadDeluxe.go_special_0507"
+pad_to = 24
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.go_special"
+to_pad_to = 66
+
+# go_archer_secret -> go_special: 39 tiles from tile number 91
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.go_archer_secret"
+to_chain = "VictoryRoadDeluxe.go_special_0507"
+part = "ranks"
+separator = ";"
+index_offset = 90
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.go_special"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.go_archer_secret"
+to_chain = "VictoryRoadDeluxe.go_special_0507"
+part = "paid"
+separator = ";"
+item_prefix = "ar_"
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.go_special"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.go_archer_secret"
+to_chain = "VictoryRoadDeluxe.go_special_0507"
+part = "news"
+separator = ","
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.go_special"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.go_archer_secret"
+to_chain = "VictoryRoadDeluxe.go_special_0507"
+pad_to = 39
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.go_special"
+to_pad_to = 90
+
+# cs_showdown -> cs_main_routes: 28 tiles from tile number 1
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.cs_showdown"
+to_chain = "VictoryRoadDeluxe.cs_main_routes_0507"
+part = "ranks"
+separator = ";"
+index_offset = 0
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.cs_main_routes"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.cs_showdown"
+to_chain = "VictoryRoadDeluxe.cs_main_routes_0507"
+part = "paid"
+separator = ";"
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.cs_main_routes"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.cs_showdown"
+to_chain = "VictoryRoadDeluxe.cs_main_routes_0507"
+part = "news"
+separator = ","
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.cs_main_routes"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.cs_showdown"
+to_chain = "VictoryRoadDeluxe.cs_main_routes_0507"
+pad_to = 28
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.cs_main_routes"
+
+# cs_truth -> cs_main_routes: 29 tiles from tile number 29
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.cs_truth"
+to_chain = "VictoryRoadDeluxe.cs_main_routes_0507"
+part = "ranks"
+separator = ";"
+index_offset = 28
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.cs_main_routes"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.cs_truth"
+to_chain = "VictoryRoadDeluxe.cs_main_routes_0507"
+part = "paid"
+separator = ";"
+item_prefix = "tr_"
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.cs_main_routes"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.cs_truth"
+to_chain = "VictoryRoadDeluxe.cs_main_routes_0507"
+part = "news"
+separator = ","
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.cs_main_routes"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.cs_truth"
+to_chain = "VictoryRoadDeluxe.cs_main_routes_0507"
+pad_to = 29
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.cs_main_routes"
+to_pad_to = 28
+
+# cs_old_ultimate -> cs_main_routes: 25 tiles from tile number 58
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.cs_old_ultimate"
+to_chain = "VictoryRoadDeluxe.cs_main_routes_0507"
+part = "ranks"
+separator = ";"
+index_offset = 57
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.cs_main_routes"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.cs_old_ultimate"
+to_chain = "VictoryRoadDeluxe.cs_main_routes_0507"
+part = "paid"
+separator = ";"
+item_prefix = "ou_"
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.cs_main_routes"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.cs_old_ultimate"
+to_chain = "VictoryRoadDeluxe.cs_main_routes_0507"
+part = "news"
+separator = ","
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.cs_main_routes"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.cs_old_ultimate"
+to_chain = "VictoryRoadDeluxe.cs_main_routes_0507"
+pad_to = 25
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.cs_main_routes"
+to_pad_to = 57
+
+# cs_hidden -> cs_main_routes: 30 tiles from tile number 83
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.cs_hidden"
+to_chain = "VictoryRoadDeluxe.cs_main_routes_0507"
+part = "ranks"
+separator = ";"
+index_offset = 82
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.cs_main_routes"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.cs_hidden"
+to_chain = "VictoryRoadDeluxe.cs_main_routes_0507"
+part = "paid"
+separator = ";"
+item_prefix = "hd_"
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.cs_main_routes"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.cs_hidden"
+to_chain = "VictoryRoadDeluxe.cs_main_routes_0507"
+part = "news"
+separator = ","
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.cs_main_routes"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.cs_hidden"
+to_chain = "VictoryRoadDeluxe.cs_main_routes_0507"
+pad_to = 30
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.cs_main_routes"
+to_pad_to = 82
+
+# cs_lost -> cs_main_routes: 27 tiles from tile number 113
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.cs_lost"
+to_chain = "VictoryRoadDeluxe.cs_main_routes_0507"
+part = "ranks"
+separator = ";"
+index_offset = 112
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.cs_main_routes"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.cs_lost"
+to_chain = "VictoryRoadDeluxe.cs_main_routes_0507"
+part = "paid"
+separator = ";"
+item_prefix = "ls_"
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.cs_main_routes"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.cs_lost"
+to_chain = "VictoryRoadDeluxe.cs_main_routes_0507"
+part = "news"
+separator = ","
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.cs_main_routes"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.cs_lost"
+to_chain = "VictoryRoadDeluxe.cs_main_routes_0507"
+pad_to = 27
+if_length = [0]
+if_length_of = "VictoryRoadDeluxe.cs_main_routes"
+to_pad_to = 112
+
+# Each fused chain takes the progress gathered above under its id with `_0507`: until this point every step
+# above reads the fused chain as not started (`if_length = [0]`), so a save that already holds it is left as it is.
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "VictoryRoadDeluxe.ie2_coach_routes_0507"
+to_chain = "VictoryRoadDeluxe.ie2_coach_routes"
+part = "news"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "VictoryRoadDeluxe.ie2_coach_routes_0507"
+to_chain = "VictoryRoadDeluxe.ie2_coach_routes"
+part = "paid"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "VictoryRoadDeluxe.ie2_coach_routes_0507"
+to_chain = "VictoryRoadDeluxe.ie2_coach_routes"
+part = "ranks"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "VictoryRoadDeluxe.ie2_coach_routes_0507"
+to_chain = "VictoryRoadDeluxe.ie2_coach_routes"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "VictoryRoadDeluxe.ie3_ultimate_0507"
+to_chain = "VictoryRoadDeluxe.ie3_ultimate"
+part = "news"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "VictoryRoadDeluxe.ie3_ultimate_0507"
+to_chain = "VictoryRoadDeluxe.ie3_ultimate"
+part = "paid"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "VictoryRoadDeluxe.ie3_ultimate_0507"
+to_chain = "VictoryRoadDeluxe.ie3_ultimate"
+part = "ranks"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "VictoryRoadDeluxe.ie3_ultimate_0507"
+to_chain = "VictoryRoadDeluxe.ie3_ultimate"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "VictoryRoadDeluxe.go_special_0507"
+to_chain = "VictoryRoadDeluxe.go_special"
+part = "news"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "VictoryRoadDeluxe.go_special_0507"
+to_chain = "VictoryRoadDeluxe.go_special"
+part = "paid"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "VictoryRoadDeluxe.go_special_0507"
+to_chain = "VictoryRoadDeluxe.go_special"
+part = "ranks"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "VictoryRoadDeluxe.go_special_0507"
+to_chain = "VictoryRoadDeluxe.go_special"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "VictoryRoadDeluxe.cs_main_routes_0507"
+to_chain = "VictoryRoadDeluxe.cs_main_routes"
+part = "news"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "VictoryRoadDeluxe.cs_main_routes_0507"
+to_chain = "VictoryRoadDeluxe.cs_main_routes"
+part = "paid"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "VictoryRoadDeluxe.cs_main_routes_0507"
+to_chain = "VictoryRoadDeluxe.cs_main_routes"
+part = "ranks"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "VictoryRoadDeluxe.cs_main_routes_0507"
+to_chain = "VictoryRoadDeluxe.cs_main_routes"
+if_target = "keep_target"
+
+# ---- 0510: VictoryRoadDeluxe.chronicle_chains_one_page ----
+# ie2_coach_routes: the path tiles at positions 25
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.ie2_coach_routes"
+part = "ranks"
+positions = [25]
+separator = ";"
+if_length = [46, 50]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.ie2_coach_routes"
+positions = [25]
+if_length = [46, 50]
+
+# cs_brawl: the path tiles at positions 11, 12, 13, 14, 19, 21, 22, 24, 25, 27
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.cs_brawl"
+part = "ranks"
+positions = [11, 12, 13, 14, 19, 21, 22, 24, 25, 27]
+separator = ";"
+if_length = [28]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.cs_brawl"
+positions = [11, 12, 13, 14, 19, 21, 22, 24, 25, 27]
+if_length = [28]
+
+# cs_inferno: the path tiles at positions 7, 10, 11, 12, 15, 16, 17, 18
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.cs_inferno"
+part = "ranks"
+positions = [7, 10, 11, 12, 15, 16, 17, 18]
+separator = ";"
+if_length = [19]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.cs_inferno"
+positions = [7, 10, 11, 12, 15, 16, 17, 18]
+if_length = [19]
+
+# go_maddie: the path tiles at positions 7, 8, 9, 10, 13, 14, 17, 19, 22, 23
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.go_maddie"
+part = "ranks"
+positions = [7, 8, 9, 10, 13, 14, 17, 19, 22, 23]
+separator = ";"
+if_length = [21, 23]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.go_maddie"
+positions = [7, 8, 9, 10, 13, 14, 17, 19, 22, 23]
+if_length = [21, 23]
+
+# gx_managers: the path tiles at positions 13, 15, 16, 19, 20, 22, 25
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.gx_managers"
+part = "ranks"
+positions = [13, 15, 16, 19, 20, 22, 25]
+separator = ";"
+if_length = [28]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.gx_managers"
+positions = [13, 15, 16, 19, 20, 22, 25]
+if_length = [28]
+
+# gx_earth_space: the path tiles at positions 21, 24, 25, 26, 27, 28, 30, 31, 32, 33, 36, 37, 39, 40, 42, 45, 47, 49, 50, 52, 58, 60, 61, 63, 64, 65, 70, 71, 72, 74, 75, 78, 79, 81, 82, 83, 85, 87, 90, 92, 93, 95, 96, 97
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.gx_earth_space"
+part = "ranks"
+positions = [21, 24, 25, 26, 27, 28, 30, 31, 32, 33, 36, 37, 39, 40, 42, 45, 47, 49, 50, 52, 58, 60, 61, 63, 64, 65, 70, 71, 72, 74, 75, 78, 79, 81, 82, 83, 85, 87, 90, 92, 93, 95, 96, 97]
+separator = ";"
+if_length = [95, 97]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.gx_earth_space"
+positions = [21, 24, 25, 26, 27, 28, 30, 31, 32, 33, 36, 37, 39, 40, 42, 45, 47, 49, 50, 52, 58, 60, 61, 63, 64, 65, 70, 71, 72, 74, 75, 78, 79, 81, 82, 83, 85, 87, 90, 92, 93, 95, 96, 97]
+if_length = [95, 97]
+
+# ---- 0512: VictoryRoadDeluxe.chronicle_chains_split_saves ----
+# ie3_ultimate (98 tiles at the split) -> ie3_ultimate + ie3_ultimate_2
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie3_ultimate"
+to_chain = "VictoryRoadDeluxe.ie3_ultimate_2"
+part = "ranks"
+separator = ";"
+keep_from = true
+if_length = [79, 98]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie3_ultimate"
+to_chain = "VictoryRoadDeluxe.ie3_ultimate_2"
+part = "paid"
+separator = ";"
+keep_from = true
+if_length = [79, 98]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie3_ultimate"
+to_chain = "VictoryRoadDeluxe.ie3_ultimate_2"
+part = "news"
+separator = ","
+keep_from = true
+if_length = [79, 98]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie3_ultimate"
+to_chain = "VictoryRoadDeluxe.ie3_ultimate_2"
+pad_to = 98
+keep_from = true
+if_length = [79, 98]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.ie3_ultimate"
+part = "ranks"
+positions = [12, 32, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 92, 93, 94, 95, 96, 97, 98]
+separator = ";"
+if_length = [79, 98]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.ie3_ultimate"
+positions = [12, 32, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 92, 93, 94, 95, 96, 97, 98]
+if_length = [79, 98]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.ie3_ultimate_2"
+part = "ranks"
+positions = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 54, 67, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91]
+separator = ";"
+if_length = [98]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.ie3_ultimate_2"
+positions = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 54, 67, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91]
+if_length = [98]
+
+# go_special (143 tiles at the split) -> go_special + go_special_2
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.go_special"
+to_chain = "VictoryRoadDeluxe.go_special_2"
+part = "ranks"
+separator = ";"
+keep_from = true
+if_length = [129, 130, 143]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.go_special"
+to_chain = "VictoryRoadDeluxe.go_special_2"
+part = "paid"
+separator = ";"
+keep_from = true
+if_length = [129, 130, 143]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.go_special"
+to_chain = "VictoryRoadDeluxe.go_special_2"
+part = "news"
+separator = ","
+keep_from = true
+if_length = [129, 130, 143]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.go_special"
+to_chain = "VictoryRoadDeluxe.go_special_2"
+pad_to = 143
+keep_from = true
+if_length = [129, 130, 143]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.go_special"
+part = "ranks"
+positions = [13, 14, 18, 20, 22, 36, 40, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143]
+separator = ";"
+if_length = [129, 130, 143]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.go_special"
+positions = [13, 14, 18, 20, 22, 36, 40, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143]
+if_length = [129, 130, 143]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.go_special_2"
+part = "ranks"
+positions = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 91, 115, 116, 121, 123, 124, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143]
+separator = ";"
+if_length = [143]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.go_special_2"
+positions = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 91, 115, 116, 121, 123, 124, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143]
+if_length = [143]
+
+# cs_main_routes (139 tiles at the split) -> cs_main_routes + cs_main_routes_2
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.cs_main_routes"
+to_chain = "VictoryRoadDeluxe.cs_main_routes_2"
+part = "ranks"
+separator = ";"
+keep_from = true
+if_length = [139]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.cs_main_routes"
+to_chain = "VictoryRoadDeluxe.cs_main_routes_2"
+part = "paid"
+separator = ";"
+keep_from = true
+if_length = [139]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.cs_main_routes"
+to_chain = "VictoryRoadDeluxe.cs_main_routes_2"
+part = "news"
+separator = ","
+keep_from = true
+if_length = [139]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.cs_main_routes"
+to_chain = "VictoryRoadDeluxe.cs_main_routes_2"
+pad_to = 139
+keep_from = true
+if_length = [139]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.cs_main_routes"
+part = "ranks"
+positions = [9, 10, 12, 14, 16, 17, 22, 23, 25, 29, 41, 43, 45, 46, 50, 52, 58, 71, 73, 74, 75, 78, 81, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139]
+separator = ";"
+if_length = [139]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.cs_main_routes"
+positions = [9, 10, 12, 14, 16, 17, 22, 23, 25, 29, 41, 43, 45, 46, 50, 52, 58, 71, 73, 74, 75, 78, 81, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139]
+if_length = [139]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.cs_main_routes_2"
+part = "ranks"
+positions = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 91, 93, 94, 95, 97, 98, 101, 104, 105, 106, 108, 113, 121, 122, 124, 125, 127, 131, 133, 135, 136, 137]
+separator = ";"
+if_length = [139]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.cs_main_routes_2"
+positions = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 91, 93, 94, 95, 97, 98, 101, 104, 105, 106, 108, 113, 121, 122, 124, 125, 127, 131, 133, 135, 136, 137]
+if_length = [139]
+
+# ---- 0515: VictoryRoadDeluxe.chronicle_chain_layout_audit_saves ----
+# ie2_coach_routes (49 tiles) -> ie2_rika: a copy of its progress first
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie2_coach_routes"
+to_chain = "VictoryRoadDeluxe.ie2_rika"
+part = "ranks"
+separator = ";"
+keep_from = true
+if_length = [45, 49]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie2_coach_routes"
+to_chain = "VictoryRoadDeluxe.ie2_rika"
+part = "paid"
+separator = ";"
+keep_from = true
+if_length = [45, 49]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie2_coach_routes"
+to_chain = "VictoryRoadDeluxe.ie2_rika"
+part = "news"
+separator = ","
+keep_from = true
+if_length = [45, 49]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie2_coach_routes"
+to_chain = "VictoryRoadDeluxe.ie2_rika"
+pad_to = 49
+keep_from = true
+if_length = [45, 49]
+
+# ie3_ultimate (56 tiles) -> ie3_david: a copy of its progress first
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie3_ultimate"
+to_chain = "VictoryRoadDeluxe.ie3_david"
+part = "ranks"
+separator = ";"
+keep_from = true
+if_length = [44, 56]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie3_ultimate"
+to_chain = "VictoryRoadDeluxe.ie3_david"
+part = "paid"
+separator = ";"
+keep_from = true
+if_length = [44, 56]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie3_ultimate"
+to_chain = "VictoryRoadDeluxe.ie3_david"
+part = "news"
+separator = ","
+keep_from = true
+if_length = [44, 56]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie3_ultimate"
+to_chain = "VictoryRoadDeluxe.ie3_david"
+pad_to = 56
+keep_from = true
+if_length = [44, 56]
+
+# ie3_ultimate_2 (38 tiles) -> ie3_lizzy: a copy of its progress first
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie3_ultimate_2"
+to_chain = "VictoryRoadDeluxe.ie3_lizzy"
+part = "ranks"
+separator = ";"
+keep_from = true
+if_length = [38]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie3_ultimate_2"
+to_chain = "VictoryRoadDeluxe.ie3_lizzy"
+part = "paid"
+separator = ";"
+keep_from = true
+if_length = [38]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie3_ultimate_2"
+to_chain = "VictoryRoadDeluxe.ie3_lizzy"
+part = "news"
+separator = ","
+keep_from = true
+if_length = [38]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie3_ultimate_2"
+to_chain = "VictoryRoadDeluxe.ie3_lizzy"
+pad_to = 38
+keep_from = true
+if_length = [38]
+
+# ie2_rika: the tiles that left it (26 of the 49 of ie2_coach_routes); a tile appended after them starts not done
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.ie2_rika"
+part = "ranks"
+positions = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 46, 47]
+separator = ";"
+if_length = [49]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.ie2_rika"
+positions = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 46, 47]
+if_length = [49]
+
+# ie3_david: the tiles that left it (37 of the 56 of ie3_ultimate, and Brocken Brigade 13, Cape Crusaders 16, Young
+# Inazuma 28, now Chronicle nodes of their own); a tile appended after them starts not done
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.ie3_david"
+part = "ranks"
+positions = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 16, 28, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56]
+separator = ";"
+if_length = [56]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.ie3_david"
+positions = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 16, 28, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56]
+if_length = [56]
+
+# ie3_lizzy: the tiles that left it (26 of the 38 of ie3_ultimate_2); a tile appended after them starts not done
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.ie3_lizzy"
+part = "ranks"
+positions = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 32, 33, 34, 35, 36, 37, 38]
+separator = ";"
+if_length = [38]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.ie3_lizzy"
+positions = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 32, 33, 34, 35, 36, 37, 38]
+if_length = [38]
+
+# ie2_coach_routes: the tiles that left it (23 of the 49 of ie2_coach_routes, and Young Inazuma m01 6, now the route
+# node ie2_young_inazuma); a tile appended after them starts not done
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.ie2_coach_routes"
+part = "ranks"
+positions = [6, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 48, 49]
+separator = ";"
+if_length = [45, 49]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.ie2_coach_routes"
+positions = [6, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 48, 49]
+if_length = [45, 49]
+
+# ie3_ultimate: the tiles that left it (21 of the 56 of ie3_ultimate); a tile appended after them starts not done
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.ie3_ultimate"
+part = "ranks"
+positions = [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 49, 50]
+separator = ";"
+if_length = [44, 56]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.ie3_ultimate"
+positions = [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 49, 50]
+if_length = [44, 56]
+
+# ie3_ultimate_2: the tiles that left it (13 of the 38 of ie3_ultimate_2, and Rose Griffons 9, now a Chronicle node
+# of its own); a tile appended after them starts not done
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.ie3_ultimate_2"
+part = "ranks"
+positions = [9, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 38]
+separator = ";"
+if_length = [38]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.ie3_ultimate_2"
+positions = [9, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 38]
+if_length = [38]
+
+# cs_brawl: the tiles that left it (7 of the 18 of cs_brawl); a tile appended after them starts not done
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.cs_brawl"
+part = "ranks"
+positions = [7, 8, 9, 10, 11, 17, 18]
+separator = ";"
+if_length = [18]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.cs_brawl"
+positions = [7, 8, 9, 10, 11, 17, 18]
+if_length = [18]
+
+# cs_main_routes: the tiles that left it (9 of the 59 of cs_main_routes); a tile appended after them starts not done
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.cs_main_routes"
+part = "ranks"
+positions = [9, 10, 16, 17, 29, 30, 54, 57, 58]
+separator = ";"
+if_length = [59]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.cs_main_routes"
+positions = [9, 10, 16, 17, 29, 30, 54, 57, 58]
+if_length = [59]
+
+# cs_main_routes_2: the tiles that left it (8 of the 35 of cs_main_routes_2); a tile appended after them starts not done
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.cs_main_routes_2"
+part = "ranks"
+positions = [9, 10, 11, 14, 15, 17, 19, 27]
+separator = ";"
+if_length = [35]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.cs_main_routes_2"
+positions = [9, 10, 11, 14, 15, 17, 19, 27]
+if_length = [35]
+
+# go_maddie: the tiles that left it (1 of the 13 of go_maddie); a tile appended after them starts not done
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.go_maddie"
+part = "ranks"
+positions = [7]
+separator = ";"
+if_length = [13]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.go_maddie"
+positions = [7]
+if_length = [13]
+
+# gx_earth_space: the tiles that left it (9 of the 53 of gx_earth_space); a tile appended after them starts not done
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.gx_earth_space"
+part = "ranks"
+positions = [21, 25, 28, 33, 37, 42, 46, 50, 51]
+separator = ";"
+if_length = [53]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.gx_earth_space"
+positions = [21, 25, 28, 33, 37, 42, 46, 50, 51]
+if_length = [53]
+
+# gx_managers: the tiles that left it (8 of the 21 of gx_managers); a tile appended after them starts not done
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.gx_managers"
+part = "ranks"
+positions = [10, 11, 15, 17, 18, 19, 20, 21]
+separator = ";"
+if_length = [21]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.gx_managers"
+positions = [10, 11, 15, 17, 18, 19, 20, 21]
+if_length = [21]
+
+# ---- after 0515: the boards that lost tiles once 0515 was written, from the version each one had then ----
+# ie2_coach_routes (27 tiles): m01
+# ie3_david (20 tiles): dv_brocken_briga, dv_cape_crusader, dv_young_inazuma
+# ie3_ultimate_2 (25 tiles): sn_m02
+# go_special_2 (59 tiles): ar_c_end1
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.ie2_coach_routes"
+part = "ranks"
+positions = [6]
+separator = ";"
+if_length = [27]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.ie2_coach_routes"
+positions = [6]
+if_length = [27]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.ie3_david"
+part = "ranks"
+positions = [2, 5, 17]
+separator = ";"
+if_length = [20]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.ie3_david"
+positions = [2, 5, 17]
+if_length = [20]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.ie3_ultimate_2"
+part = "ranks"
+positions = [9]
+separator = ";"
+if_length = [25]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.ie3_ultimate_2"
+positions = [9]
+if_length = [25]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.go_special_2"
+part = "ranks"
+positions = [59]
+separator = ";"
+if_length = [59]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.go_special_2"
+positions = [59]
+if_length = [59]

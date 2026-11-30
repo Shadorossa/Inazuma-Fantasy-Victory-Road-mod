@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03031460"  # Steve Woodmark
+moves = [
+  { move = 0x5643C944, level = 1 },                         # Killer Slide
+  { move = 0x6ADE9E01, level = 10 },                        # Illusory Ball
+  { move = 0x4890FB67, level = 35 },                        # Twin Boost
+  { move = 0x3A4FFB6C, level = 55 },                        # The Ikaros
+]
+
+[[edit.cards]]
+id = 0x109EFDA5  # MF/DF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 186, control = 228, technique = 221, pressure = 182, physical = 232, intelligence = 203, agility = 203, freedom = 230 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03031460_champion_s_head"
+blocks = ["ie3_clock_first_third", "ie3_stat_team_intelligence_3", "ie3_card_c03031460"]
+icon = "VictoryRoadDeluxe.passive_intelligence_team_clock"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03031460"
+passive = "c03031460_champion_s_head"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03031460"
+tags = ["acrobat", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03031460"
+passive = "signature_c03031460"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03031460"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Champion's Head[C]\\nIn the first third of each half:\\nintelligence [CPASSIVE01]+3%[C] for the whole team"
+description.es = "[CPASSIVE01]Cabeza de campeón[C]\\nEn el primer tercio de cada parte:\\ninteligencia [CPASSIVE01]+3 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Tête de champion[C]\\nDans le premier tiers de chaque mi-temps :\\nintelligence [CPASSIVE01]+3 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Kopf eines Champions[C]\\nIm ersten Drittel jeder Halbzeit:\\nIntelligenz [CPASSIVE01]+3 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Testa da campione[C]\\nNel primo terzo di ogni tempo:\\nintelligenza [CPASSIVE01]+3%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Cabeça de campeão[C]\\nNo primeiro terço de cada parte:\\ninteligência [CPASSIVE01]+3%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]王者の頭脳[C]\\n各ハーフの最初の3分の1：\\nチーム全員のインテリジェンス[CPASSIVE01]+3％[C]"
+description.zh_hans = "[CPASSIVE01]冠军头脑[C]\\n每个半场的最初三分之一：全队智力[CPASSIVE01]+3%[C]"
+description.zh_hant = "[CPASSIVE01]冠軍頭腦[C]\\n每個半場的最初三分之一：全隊智力[CPASSIVE01]+3%[C]"

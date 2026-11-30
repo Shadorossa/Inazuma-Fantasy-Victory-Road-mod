@@ -1,0 +1,45 @@
+type = "VRFW.Framework.Migration"
+# The Chronicle market player Celia Hills (key celia_hills, card 0xFFF7C50F made from the game card 0x8C27F348) was removed
+# (owner 2026-11-21): Celia is no market player. An owned copy becomes a copy of the game card it was made from, Celia
+# Hills' own card of c02024740 (0x8C27F348), which every build keeps and the player sees, so the save never holds a
+# card that no longer exists. The player rows and team captains move (param_id_crc, captainParamId); the record keeps
+# its level, experience, rarity and equipment. The game's save allows several rows of one card, so a player who also
+# owns the game card keeps both. The spirit stock rows are left on the old id: they are unique per card and the step
+# cannot merge them. The card's skins (VRFW card_skins.json, keyed by card id = param:get order) follow it: the get
+# order stays, so each key only changes its param.
+schema = 1
+number = 508
+id = "VictoryRoadDeluxe.celia_market_card_removed"
+description = "Owned copies of the removed Chronicle market card of Celia Hills become her game card"
+phase = "game_save"
+
+# The card's id is pinned in its old declaration (no name hashes to it), so both ids are written as `0x…`.
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["param_id_crc", "captainParamId"]
+from = "0xFFF7C50F"
+to = "0x8C27F348"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# The skins of each copy follow it to the new card id (docs/framework/card-skins.md).
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+file = "{saves}/slot*/VRFW/card_skins.json"
+from = 'cards."FFF7C50F:*"'
+to = 'cards."8C27F348:*"'
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+file = "{saves}/slot*/VRFW/card_skins.json"
+from = 'granted."FFF7C50F:*"'
+to = 'granted."8C27F348:*"'
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+file = "{saves}/slot*/VRFW/card_skins.json"
+from = 'orphans."FFF7C50F:*"'
+to = 'orphans."8C27F348:*"'

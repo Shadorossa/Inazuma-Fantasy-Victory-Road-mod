@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04000150"  # Aitor Cazador
+moves = [
+  { move = 0x4A17EE80, level = 1 },                         # Hunter's Net
+  { move = 0xC324C788, level = 25 },                        # Blast Mine
+  { move = 0x6ADE9E01, level = 37 },                        # Illusory Ball
+  { move = 0x0E0A3F7A, level = 63 },                        # Spatial Portal
+]
+
+[[edit.cards]]
+id = 0x07C34FB6  # DF/MF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 158, control = 198, technique = 220, pressure = 243, physical = 224, intelligence = 288, agility = 219, freedom = 417 }
+cells = { rogue_rarity = 3 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Aitor Cazador: Patient Hunter
+[[edit.embed.add]]
+id = "c04000150_patient_hunter"
+blocks = ["go_count_striker_opponents_max3", "go_techniquepower_self_block_4", "go_card_c04000150"]
+icon = "VictoryRoadDeluxe.passive_block_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04000150"
+passive = "c04000150_patient_hunter"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04000150"
+tags = ["trickster", "rookie"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04000150"
+passive = "signature_c04000150"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04000150"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Patient Hunter[C]\\nPer «Striker» opponent on the pitch:\\n[CPASSIVE01]block[C] power [CPASSIVE01]+4%[C] (max 3)"
+description.es = "[CPASSIVE01]Cazador paciente[C]\\nPor cada rival «Goleador» en el campo:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+4 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Chasseur patient[C]\\nPar adversaire «Buteur» sur le terrain :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+4 %[C] (max 3)"
+description.de = "[CPASSIVE01]Geduldiger Jäger[C]\\nPro «Torjäger»-Gegner auf dem Platz:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+4 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Cacciatore paziente[C]\\nPer ogni avversario «Bomber» in campo:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+4%[C] (max 3)"
+description.pt = "[CPASSIVE01]Caçador paciente[C]\\nPor cada adversário «Goleador» em campo:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+4%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]辛抱強い狩人[C]\\nピッチ上の「ストライカー」の相手1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]耐心的猎手[C]\\n场上每有1名「射手」的对手：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]耐心的獵手[C]\\n場上每有1名「射手」的對手：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"

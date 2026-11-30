@@ -1,0 +1,75 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04011540"  # Shai Klopps
+moves = [
+  { move = 0xC2E6ADBF, level = 22 },                        # Log Roll
+  { move = 0x7D6E9A87, level = 25 },                        # The Wall
+  { move = 0x17110E3B, level = 27 },                        # Jumbo Sandwich
+  { move = 0xDD0BA694, level = 49 },                        # Okehazama Ravine
+]
+
+[[edit.cards]]
+id = 0x9C0D98FE  # DF/MF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 163, control = 193, technique = 119, pressure = 224, physical = 277, intelligence = 250, agility = 190, freedom = 209 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Shai Klopps: Wall Specialist
+[[edit.embed.add]]
+id = "c04011540_wall_specialist"
+blocks = ["go_count_wall_team_max3", "go_move_whd00010", "go_techniquepower_self_5", "go_card_c04011540"]
+icon = "VictoryRoadDeluxe.passive_mountain_self_count"
+element = "mountain"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04011540"
+passive = "c04011540_wall_specialist"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04011540"
+tags = ["wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Move]]
+id = "go_move_whd00010"
+moves = ["whd00010"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04011540"
+passive = "signature_c04011540"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04011540"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Wall Specialist[C]\\nPer «Wall» teammate on the pitch:\\npower of [CR]The Wall[C] [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Especialista en Muro[C]\\nPor cada compañero «Muro» en el campo:\\npoder de [CR]El muro[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Spécialiste du Mur[C]\\nPar coéquipier «Mur» sur le terrain :\\npuissance de [CR]Le Mur[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Mauer-Spezialist[C]\\nPro «Mauer»-Mitspieler auf dem Platz:\\nStärke von [CR]Die Mauer[C] [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Specialista del Muro[C]\\nPer ogni compagno «Muro» in campo:\\npotenza di [CR]Muro di Roccia[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Especialista em Muro[C]\\nPor cada colega «Muralha» em campo:\\npoder de [CR]O Muro[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]壁のスペシャリスト[C]\\nピッチ上の「壁」の味方1人につき：\\n[CR]ザ・ウォール[C]の威力[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]铁壁专家[C]\\n场上每有1名「铁壁」的队友：[CR]大岩壁[C]的威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]鐵壁專家[C]\\n場上每有1名「鐵壁」的隊友：[CR]大岩壁[C]的威力[CPASSIVE01]+5%[C]\\n（最多3名）"

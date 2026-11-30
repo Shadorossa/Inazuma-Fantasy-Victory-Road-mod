@@ -1,0 +1,100 @@
+type = "VRFW.Framework.TableMap"
+# Maps [[news_entry]] (Interface/Menus/NewsEntries/**/*.toml) to the game's «Información» banners (post/post_notice_config):
+# one banner background row (the entry's picture), one badge row, one icon row, one banner picture row and one notice row, listed first, shown
+# while the entry's global bit flag is on (docs/framework/news-entry.md).
+schema = 1
+
+# The banner background: the picture `#/menu/220_img/banner_img/<image>.g4tx` (a 664x248 texture the mod builds).
+[[VRFW.Framework.TableMapMap]]
+entry = "news_entry"
+table = "post/post_notice_banner_bg_info"
+mode = "append"
+key = "key"
+row_key = { crc32 = "{mod}.news.{key}.background" }
+[VRFW.Framework.TableMapMap.fields]
+key = { type = "string", check = "name", required = true, max_len = 64 }
+image = { type = "string", check = "name", required = true }  # the banner texture's name
+[VRFW.Framework.TableMapMap.derive]
+banner_bg_texture_name_crc = { crc32 = "{image}" }
+banner_bg_texture_path_crc = { crc32 = "#/menu/220_img/banner_img/{image}.g4tx" }
+banner_bg_texture_path = "#/menu/220_img/banner_img/{image}.g4tx"
+
+# The badge on the banner's left: a star of the game's banner atlas (#/menu/55_information/info01/info01_03), named by
+# its sprite `info_banner_<badge>`: badge01 yellow, badge02 light blue, badge03 lilac-to-green with sparkles.
+# Default badge01, the game's own news look (release, beta, pre-order, deluxe banners).
+[[VRFW.Framework.TableMapMap]]
+entry = "news_entry"
+table = "post/post_notice_banner_badge_info"
+mode = "append"
+key = "key"
+row_key = { crc32 = "{mod}.news.{key}.badge" }
+[VRFW.Framework.TableMapMap.fields]
+badge = { type = "string", check = "name", default = "badge01" }  # the star sprite `info_banner_<badge>`
+[VRFW.Framework.TableMapMap.derive]
+banner_badge_texture_name_crc = { crc32 = "info_banner_{badge}" }
+
+# The icon on the badge: a sprite of the same atlas, `info_banner_<icon>`: icon01 gift, icon02 info, icon03 car,
+# icon04 trophy, icon05 warning (navy); icon01_pre .. icon04_pre the same drawings in bright blue.
+# Default icon01, the gift the game puts on its own news (with badge01).
+[[VRFW.Framework.TableMapMap]]
+entry = "news_entry"
+table = "post/post_notice_banner_icon_info"
+mode = "append"
+key = "key"
+row_key = { crc32 = "{mod}.news.{key}.icon" }
+[VRFW.Framework.TableMapMap.fields]
+icon = { type = "string", check = "name", default = "icon01" }  # the icon sprite `info_banner_<icon>`
+[VRFW.Framework.TableMapMap.derive]
+banner_icon_texture_name_crc = { crc32 = "info_banner_{icon}" }
+
+# The banner picture: the background, the badge and its icon.
+[[VRFW.Framework.TableMapMap]]
+entry = "news_entry"
+table = "post/post_notice_banner_img_info"
+mode = "append"
+key = "key"
+row_key = { crc32 = "{mod}.news.{key}.picture" }
+[VRFW.Framework.TableMapMap.derive]
+banner_bg_id_crc = { crc32 = "{mod}.news.{key}.background" }
+banner_badge_id_crc = { crc32 = "{mod}.news.{key}.badge" }
+banner_icon_id_crc = { crc32 = "{mod}.news.{key}.icon" }
+
+# The notice: first in the list, shown while `flag` is on; its title on the banner (unless `banner_title = false`) and in the detail window.
+[[VRFW.Framework.TableMapMap]]
+entry = "news_entry"
+table = "post/post_notice_info"
+mode = "append"
+key = "key"
+row_key = { crc32 = "{mod}.news.{key}" }
+first = true
+unique = true
+count = "news entries"
+[VRFW.Framework.TableMapMap.fields]
+flag = { type = "string", required = true }  # the global bit flag (a VRFW.Framework.Flag the mod declares and sets)
+flag_no = { column = "flag_no", type = "int", required = true }  # the notice's read mark: a number no other notice uses (docs/framework/news-entry.md §2)
+title = { text = "post_text", text_id = "{mod}.news.{key}.title", text_field = "text", required = true }
+banner_title = { type = "bool", default = true }  # false: the title shows only in the detail window (a picture that carries its own lettering)
+body = { column = "detail_window_main_txt_id_crc", text = "post_text", text_id = "{mod}.news.{key}.body", text_field = "text", required = true }
+[VRFW.Framework.TableMapMap.derive]
+is_advance_notice = false
+banner_img_id_crc = { crc32 = "{mod}.news.{key}.picture" }
+banner_title_text_id_crc = { lua = "news_entry.lua:banner_title" }
+banner_graphics_text_id_crc = 729228751  # the game's empty text overlay (banner02_0001.g4tx), as its titled notices use
+banner_title_text_font_style_type = 2  # the titled notices' style
+banner_overview_two_line_text_id_crc = 0
+banner_overview_two_line_text_font_style_type = 1
+banner_overview_one_line_text_id_crc = 0
+banner_overview_one_line_text_font_style_type = 4
+detail_window_title_txt_id_crc = { crc32 = "{mod}.news.{key}.title" }
+is_use_utc = true
+start_enable_time_0 = 0
+start_enable_time_1 = 0
+start_enable_time_2 = 0
+start_enable_time_3 = 0
+start_enable_time_4 = 0
+end_enable_time_0 = 0
+end_enable_time_1 = 0
+end_enable_time_2 = 0
+end_enable_time_3 = 0
+end_enable_time_4 = 0
+valid_cond = { flag_condition = "{flag}" }

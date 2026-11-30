@@ -6,7 +6,10 @@ VRFW.route_nodes.CMD = {NODE_COUNT = @crc:CMND_VRFW_TEAM_ROUTE_NODE_COUNT@, NODE
 VRFW.route_nodes.CMD_CLEAR = @crc:CMND_GET_CHRONICLE_CLEAR_STATUS@     -- (slot, difficulty)
 VRFW.route_nodes.CMD_LOCK = @crc:CMND_GET_CHRONICLE_LOCK_STATUS@      -- (slot, difficulty)
 VRFW.route_nodes.CMD_SET_LOCK = @crc:CMND_SET_CHRONICLE_LOCK_STATUS@  -- (slot, locked, difficulty)
+VRFW.route_nodes.CMD_SET_CLEAR = @crc:CMND_SET_CHRONICLE_CLEAR_STATUS@ -- (slot, cleared, difficulty)
 VRFW.route_nodes.CMD_PIECE_IDX = 1064555639 -- pieceId -> ok, piece index
+VRFW.route_nodes.CMD_GET_FLAG = @crc:CMND_GET_GLOBAL_BIT_FLAG@        -- (flag id) -> whether the flag is set
+VRFW.route_nodes.CMD_SET_FLAG = @crc:CMND_SET_GLOBAL_BIT_FLAG@        -- (flag id, on)
 
 function VRFW.route_nodes.log(...)
   if PRINT ~= nil then
@@ -26,7 +29,7 @@ function VRFW.route_nodes.load()
   if VRFW.route_nodes.map ~= nil then
     return VRFW.route_nodes.map
   end
-  VRFW.route_nodes.map = {nodes = {}, bySlot = {}, byIdx = {}, roads = {}}
+  VRFW.route_nodes.map = {nodes = {}, bySlot = {}, byIdx = {}, byGate = {}, roads = {}, replacedIdx = {}}
   if VRFW.route_slots ~= nil then
     VRFW.route_slots.install() -- extended slots: normally in already, from the script's OnInit
   end
@@ -35,11 +38,15 @@ function VRFW.route_nodes.load()
     return VRFW.route_nodes.map
   end
   for i = 0, n - 1 do
-    local piece, slot, parents, diffs, game, field, linked, beside, path, gates, hub, lockedGuide, scalePct = VRFW.host.command(VRFW.route_nodes.CMD.NODE_GET, i)
+    local piece, slot, parents, diffs, game, field, linked, beside, path, gates, hub, lockedGuide, scalePct, replaced, replacedSlot, gatesText, wonFlags, winFlag = VRFW.host.command(VRFW.route_nodes.CMD.NODE_GET, i)
     if type(slot) == "number" and slot > 0 then
       local node = {i = i, piece = piece, slot = slot, parents = {}, diffs = VRFW.route_nodes.csv(diffs), game = game, field = field, linked = linked == true, idx = -1, beside = beside, bidx = -1, path = {}, gates = VRFW.route_nodes.csv(type(gates) == "string" and gates or ""),
                     hub = VRFW.route_nodes.csv(type(hub) == "string" and hub or ""), lockedGuide = type(lockedGuide) == "number" and lockedGuide or 0,
-                    pieceScale = (type(scalePct) == "number" and scalePct > 0) and scalePct / 100 or 1}
+                    pieceScale = (type(scalePct) == "number" and scalePct > 0) and scalePct / 100 or 1,
+                    replacedSlot = type(replacedSlot) == "number" and replacedSlot or 0,
+                    gatesText = type(gatesText) == "number" and gatesText or 0,
+                    wonFlags = VRFW.route_nodes.csv(type(wonFlags) == "string" and wonFlags or ""),
+                    winFlag = type(winFlag) == "number" and winFlag or 0}
       for part in string.gmatch(type(path) == "string" and path or "", "[^;]+") do
         local x, y = string.match(part, "^([^,]+),(.+)$")
         if tonumber(x) ~= nil and tonumber(y) ~= nil then
@@ -61,6 +68,12 @@ function VRFW.route_nodes.load()
       if #node.diffs == 0 then
         node.diffs = {1, 4}
       end
+      if type(replaced) == "number" and replaced ~= 0 then
+        local okR, ridx = funcLuaCommand(VRFW.route_nodes.CMD_PIECE_IDX, replaced)
+        if okR and type(ridx) == "number" then
+          VRFW.route_nodes.map.replacedIdx[ridx] = true
+        end
+      end
       local okI, idx = funcLuaCommand(VRFW.route_nodes.CMD_PIECE_IDX, piece)
       if okI and type(idx) == "number" then
         node.idx = idx
@@ -68,6 +81,11 @@ function VRFW.route_nodes.load()
       end
       VRFW.route_nodes.map.nodes[#VRFW.route_nodes.map.nodes + 1] = node
       VRFW.route_nodes.map.bySlot[slot] = node
+      for g = 1, #node.gates do
+        if VRFW.route_nodes.map.byGate[node.gates[g]] == nil then
+          VRFW.route_nodes.map.byGate[node.gates[g]] = node
+        end
+      end
     end
   end
   local nr = VRFW.host.command(VRFW.route_nodes.CMD.ROAD_COUNT)
@@ -163,6 +181,9 @@ function VRFW.route_nodes.hidden(idx)
   if idx == nil or idx < 0 then
     return false
   end
+  if VRFW.route_nodes.load().replacedIdx[idx] then
+    return true
+  end
   local node = VRFW.route_nodes.load().byIdx[idx]
   if node ~= nil and VRFW.route_nodes.group_hidden(node) then
     return true
@@ -241,6 +262,8 @@ function VRFW.route_nodes.set_hide(on)
       end
     end
   end
+  -- The switched nodes' roads (and the pads at their ends) follow their pieces.
+  VRFW.route_nodes.roads()
   VRFW.route_nodes.log("groups: hidden", tostring(on))
 end
 
@@ -253,14 +276,25 @@ function VRFW.route_nodes.guide_text(idx, id)
   return id
 end
 
--- Accept on a locked piece (retail OnEnter, the lock message `s`)
+-- A menu_text row's text, nil when the row is missing or empty
+function VRFW.route_nodes.text(id)
+  local ok, t = pcall(funcLuaCommand, @crc:CMND_TEXT_GET@, id)
+  if ok and type(t) == "string" and t ~= "" then
+    return t
+  end
+  return nil
+end
+
+-- Accept on a locked piece (retail OnEnter, the lock message `s`): a closed node drawn locked says what opens it
+-- (`LockedTitle`), a piece a node gates says what its gate node asks (`GatesTextKey`) while that node is not won
 function VRFW.route_nodes.locked_text(slot, s)
   local node = VRFW.route_nodes.by_slot(slot)
   if node ~= nil and node.lockedGuide ~= 0 and not VRFW.route_nodes.shown(node) then
-    local ok, t = pcall(funcLuaCommand, @crc:CMND_TEXT_GET@, node.lockedGuide)
-    if ok and type(t) == "string" and t ~= "" then
-      return t
-    end
+    return VRFW.route_nodes.text(node.lockedGuide) or s
+  end
+  local gate = slot ~= nil and VRFW.route_nodes.load().byGate[slot] or nil
+  if gate ~= nil and gate.gatesText ~= 0 and not VRFW.route_nodes.won(gate) then
+    return VRFW.route_nodes.text(gate.gatesText) or s
   end
   return s
 end
@@ -290,12 +324,17 @@ function VRFW.route_nodes.won(node)
   return false
 end
 
--- The pieces a node gates (`gates`)
+-- The pieces a node gates (`gates`): a gated piece never played stays locked until the node is won. A gated piece
+-- found open while the node's prerequisites are already won was opened before the gate existed (an older save: the
+-- build moved its unlock link onto the node, so nothing else opens it now) and stays open: a gate never takes back
+-- what a save had. The retail one-time lock set-up opens a gated piece next to a start piece before the prerequisites
+-- are won, so a new save still meets the gate.
 function VRFW.route_nodes.sync_gates(node, effect)
   if #node.gates == 0 then
     return false
   end
   local won = VRFW.route_nodes.won(node)
+  local ready = VRFW.route_nodes.ready(node)
   local opened = false
   for g = 1, #node.gates do
     local gs = node.gates[g]
@@ -310,7 +349,13 @@ function VRFW.route_nodes.sync_gates(node, effect)
       end
     end
     if not played then
-      if not won and open then
+      if not won and open and ready then
+        node.kept = node.kept or {}
+        if not node.kept[gs] then
+          node.kept[gs] = true
+          VRFW.route_nodes.log("gate", "slot", gs, "kept open (opened before node", node.slot, "gated it)")
+        end
+      elseif not won and open then
         for k = 1, #VRFW.route_nodes.DIFFS do
           funcLuaCommand(VRFW.route_nodes.CMD_SET_LOCK, gs, true, VRFW.route_nodes.DIFFS[k])
         end
@@ -425,12 +470,83 @@ function VRFW.route_nodes.start_neighbours_step()
   VRFW.route_nodes.start_redraw()
 end
 
+-- `Replaces`: a save that played the replaced piece gives its clear and open bits to the node once (the node has none yet)
+function VRFW.route_nodes.carry(node)
+  if node.replacedSlot <= 0 then
+    return
+  end
+  for k = 1, #VRFW.route_nodes.DIFFS do
+    if VRFW.route_nodes.clear(node.slot, VRFW.route_nodes.DIFFS[k]) then
+      return
+    end
+  end
+  local carried = 0
+  for k = 1, #VRFW.route_nodes.DIFFS do
+    local d = VRFW.route_nodes.DIFFS[k]
+    if VRFW.route_nodes.clear(node.replacedSlot, d) then
+      funcLuaCommand(VRFW.route_nodes.CMD_SET_CLEAR, node.slot, true, d)
+      carried = carried + 1
+    end
+  end
+  if carried == 0 then
+    return
+  end
+  for k = 1, #VRFW.route_nodes.DIFFS do
+    local d = VRFW.route_nodes.DIFFS[k]
+    if not VRFW.route_nodes.locked(node.replacedSlot, d) then
+      funcLuaCommand(VRFW.route_nodes.CMD_SET_LOCK, node.slot, false, d)
+    end
+  end
+  VRFW.route_nodes.log("carry", "slot", node.replacedSlot, "to node slot", node.slot, "difficulties cleared", carried)
+end
+
+-- `WonFlags`: a save with one of the node's won flags set (e.g. the Taisen Route tile it took over, won before) and no
+-- clear of the node gets its first difficulty cleared and every difficulty open, once (the flag stays as it is)
+function VRFW.route_nodes.carry_won_flags(node)
+  if #node.wonFlags == 0 then
+    return
+  end
+  for k = 1, #VRFW.route_nodes.DIFFS do
+    if VRFW.route_nodes.clear(node.slot, VRFW.route_nodes.DIFFS[k]) then
+      return
+    end
+  end
+  for k = 1, #node.wonFlags do
+    if funcLuaCommand(VRFW.route_nodes.CMD_GET_FLAG, node.wonFlags[k]) == true then
+      funcLuaCommand(VRFW.route_nodes.CMD_SET_CLEAR, node.slot, true, node.diffs[1])
+      for j = 1, #node.diffs do
+        funcLuaCommand(VRFW.route_nodes.CMD_SET_LOCK, node.slot, false, node.diffs[j])
+      end
+      VRFW.route_nodes.log("won flag", node.wonFlags[k], "counts as a win of node slot", node.slot, "difficulty", node.diffs[1])
+      return
+    end
+  end
+end
+
+-- `WinFlag`: a node cleared on any difficulty (now or in an earlier session) gets its win flag set, once (a game
+-- condition, such as a free match listed after the node, reads it)
+function VRFW.route_nodes.raise_win_flag(node)
+  if node.winFlag == 0 or funcLuaCommand(VRFW.route_nodes.CMD_GET_FLAG, node.winFlag) == true then
+    return
+  end
+  for k = 1, #VRFW.route_nodes.DIFFS do
+    if VRFW.route_nodes.clear(node.slot, VRFW.route_nodes.DIFFS[k]) then
+      funcLuaCommand(VRFW.route_nodes.CMD_SET_FLAG, node.winFlag, true)
+      VRFW.route_nodes.log("node slot", node.slot, "cleared: win flag", node.winFlag, "set")
+      return
+    end
+  end
+end
+
 -- Save state of every node
 function VRFW.route_nodes.sync(effect)
   local rn = VRFW.route_nodes.load()
   local opened = false
   for i = 1, #rn.nodes do
     local node = rn.nodes[i]
+    VRFW.route_nodes.carry(node)
+    VRFW.route_nodes.carry_won_flags(node)
+    VRFW.route_nodes.raise_win_flag(node)
     local any_clear, all_open = false, true
     for k = 1, #VRFW.route_nodes.DIFFS do
       local d = VRFW.route_nodes.DIFFS[k]
@@ -509,10 +625,11 @@ function VRFW.route_nodes.road_set(i, road, shown)
   VRFW.route_nodes.ROAD_SHOWN[i] = true
 end
 
--- Whether road `road` is drawn
+-- Whether road `road` is drawn. A node its board group hides draws nothing: no road and no pad at the road's end.
 function VRFW.route_nodes.road_shown(road, extra)
   local node = VRFW.route_nodes.load().nodes[road.node + 1]
-  return node ~= nil and (node == extra or VRFW.route_nodes.shown(node) or node.lockedGuide ~= 0)
+  return node ~= nil and not VRFW.route_nodes.group_hidden(node)
+    and (node == extra or VRFW.route_nodes.shown(node) or node.lockedGuide ~= 0)
 end
 
 function VRFW.route_nodes.road_setup(i)
@@ -546,7 +663,7 @@ end
 
 -- A node opens while the board is shown (its unlock effect)
 function VRFW.route_nodes.reveal(node)
-  if not VRFW.route_nodes.main_board() then
+  if not VRFW.route_nodes.main_board() or VRFW.route_nodes.group_hidden(node) then
     return
   end
   local rn = VRFW.route_nodes.load()

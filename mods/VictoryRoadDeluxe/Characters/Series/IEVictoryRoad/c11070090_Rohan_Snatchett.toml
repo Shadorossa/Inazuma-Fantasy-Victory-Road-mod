@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11070090"  # Rohan Snatchett
+moves = [
+  { move = 0xAF150D21, level = 13 },                        # Swallow Counter
+  { move = 0xD0A1DBC3, level = 20 },                        # Bungee Ball Burst
+  { move = 0x3B8D915B, level = 30 },                        # Meteor Shower
+  { move = 0x25276CB9, level = 38 },                        # Solar Surprise
+]
+
+[[edit.cards]]
+id = 0x860699A4  # MF/GK · fire
+rank = 3
+growth = "normal"
+stats = { kick = 265, control = 231, technique = 243, pressure = 205, physical = 213, intelligence = 227, agility = 181, freedom = 225 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Rohan Snatchett: Win and Win Again
+[[edit.embed.add]]
+id = "c11070090_win_and_win_again"
+blocks = ["ievr_b_when_duel_won_by_team", "ievr_b_tension_1", "ievr_b_card_c11070090"]
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11070090"
+passive = "c11070090_win_and_win_again"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11070090"
+tags = ["brain", "cannon"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11070090"
+passive = "signature_c11070090"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11070090"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Win and Win Again[C]\\nWhen anyone on his team wins a duel:\\nteam tension [CPASSIVE01]+1[C]"
+description.es = "[CPASSIVE01]Ganar y volver a ganar[C]\\nCuando alguien de su equipo gana un duelo:\\ntensión del equipo [CPASSIVE01]+1[C]"
+description.fr = "[CPASSIVE01]Gagner et regagner[C]\\nQuand quelqu'un de son équipe gagne un duel :\\ntension de son équipe [CPASSIVE01]+1[C]"
+description.de = "[CPASSIVE01]Gewinnen und wieder gewinnen[C]\\nWenn jemand aus seinem Team ein Duell gewinnt:\\nSpannung seines Teams [CPASSIVE01]+1[C]"
+description.it = "[CPASSIVE01]Vincere e rivincere[C]\\nQuando qualcuno della sua squadra vince un duello:\\ntensione della sua squadra [CPASSIVE01]+1[C]"
+description.pt = "[CPASSIVE01]Ganhar e voltar a ganhar[C]\\nQuando alguém da sua equipa ganha um duelo:\\ntensão da sua equipa [CPASSIVE01]+1[C]"
+description.ja = "[CPASSIVE01]勝って、また勝つ[C]\\n自チームの選手のデュエル勝利時：\\n自チームのテンション[CPASSIVE01]+1[C]"
+description.zh_hans = "[CPASSIVE01]赢了再赢[C]\\n己方球员赢得对决时：己方的气势[CPASSIVE01]+1[C]"
+description.zh_hant = "[CPASSIVE01]贏了再贏[C]\\n己方球員贏得對決時：己方的氣勢[CPASSIVE01]+1[C]"

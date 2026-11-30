@@ -1,0 +1,14 @@
+type = "VRFW.Framework.Migration"
+# Taisen Route wins are counted per board and tile (chain-board.md §2): chain.<chain key>.wins. The old counter per team,
+# stats.wins.<team id>, summed the wins of every board that plays the team, so it cannot be split per board; it is
+# removed (backed up). Each won tile whose mark joins the start reads at least 1 win, so no board loses a won tile.
+schema = 1
+number = 23
+id = "VRFW.chain_wins_per_board"
+description = "Taisen Route wins count per board: the shared counter per team is removed (backed up), every won tile keeps 1 win"
+phase = "saves"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{saves}/slot*/VRFW.json"
+key = 'data."stats.wins.*"'

@@ -1,0 +1,93 @@
+type = "VRFW.Menu"
+schema = 2
+
+# victoryroaddeluxe_training_menu, the player training window: 8 layers on the retail bean window ability_learning_set_beans_menu.
+# The built layout cr_win06_06_training is a frozen asset.
+[[VRFW.MenuScreen]]
+name = "victoryroaddeluxe_training_menu"
+like = "ability_learning_set_beans_menu"
+base = "ability_learning_set_beans_menu"
+script = "victoryroaddeluxe_training_menu.lua"   # the graft's whole script, placed here by vrfw build
+
+# The lists as in ability_learning_set_beans_menu.
+[VRFW.MenuScreen.rows]
+layer = [
+    { layer = "cmn05_01_cursor" },
+    { layer = "win06_06_beans_lump_use_window", object = "cr_win06_06_training" },
+    { layer = "team13_16_beans_gauge", count = 9 },
+    { layer = "cmn03_10_sub_window_button" },
+    { layer = "win05_42_parameter_graph_base" },
+    { layer = "soccer11_06_formation_status_graph_base" },
+    { layer = "soccer11_06_p1_formation_status_graph_param_num" },
+    { layer = "soccer11_07_formation_status_graph" },
+]
+commands = [
+    { layer = "cmn03_10_sub_window_button", input = "CMD_ENTER", command = "CMD_ENTER" },
+    { layer = "cmn03_10_sub_window_button", input = "CMD_BACK", command = "CMD_BACK" },
+    { layer = "cmn03_10_sub_window_button", input = "CMD_MOUSE_RIGHT_CLICK", command = "CMD_BACK" },
+    { layer = "cmn03_10_sub_window_button", input = "CMD_UP", command = "CMD_FUNCTION", arg = 0x74ADFB2C },  # VictoryRoadDeluxe.training_up
+    { layer = "cmn03_10_sub_window_button", input = "CMD_DOWN", command = "CMD_FUNCTION", arg = 0x672C51B1 },  # VictoryRoadDeluxe.training_down
+    { layer = "cmn03_10_sub_window_button", input = "CMD_LEFT", command = "CMD_FUNCTION", arg = 0x01B426E2 },  # VictoryRoadDeluxe.training_left
+    { layer = "cmn03_10_sub_window_button", input = "CMD_RIGHT", command = "CMD_FUNCTION", arg = 0xB9DCCCEB },  # VictoryRoadDeluxe.training_right
+    { layer = "cmn03_10_sub_window_button", input = "CMD_FUNCL1", command = "CMD_FUNCTION", arg = 0x7D84099C },  # VictoryRoadDeluxe.training_previous
+    { layer = "cmn03_10_sub_window_button", input = "CMD_FUNCR1", command = "CMD_FUNCTION", arg = 0x7FFCD1B6 },  # VictoryRoadDeluxe.training_next
+    { layer = "cmn03_10_sub_window_button", input = "CMD_FUNC1", command = "CMD_FUNCTION", arg = 0x5D8B06B2 },  # VictoryRoadDeluxe.training_reset
+    { layer = "cmn03_10_sub_window_button", input = "CMD_FUNC2", command = "CMD_FUNCTION", arg = 0x386A3FB6 },  # VictoryRoadDeluxe.training_step
+]
+group_base = [
+    { layer = "cmn05_01_cursor", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "win06_06_beans_lump_use_window", flags = [0, 1, 1, 0, 1, 0] },
+    { layer = "team13_16_beans_gauge", flags = [0, 1, 1, 0, 1, 0] },
+    { layer = "cmn03_10_sub_window_button", flags = [1, 1, 1, 0, 1, 0] },
+    { layer = "win05_42_parameter_graph_base", flags = [0, 1, 1, 0, 1, 0] },
+    { layer = "soccer11_06_formation_status_graph_base", flags = [0, 1, 1, 0, 1, 0] },
+    { layer = "soccer11_06_p1_formation_status_graph_param_num", flags = [0, 1, 1, 0, 1, 0] },
+    { layer = "soccer11_07_formation_status_graph", flags = [0, 1, 1, 0, 1, 0] },
+]
+group = [
+    { group = "common", slice = [0, 1] },
+    { group = "victoryroaddeluxe_training_menu", flags = [1], slice = [1, 7] },
+]
+focus_base = [
+    [0x3A06AC3D, 0, 0],  # button
+]
+focus_group = [
+    { layer = "cmn03_10_sub_window_button", flags = [0, 0, 0], slice = [0, 1] },
+]
+shift_base = []
+shift = []
+
+[[VRFW.MenuObject]]
+name = "cr_win06_06_training"
+from = "win06_06_beans_lump_use_window"
+keep_name = true
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/10_win/win06/win06_06/win06_06.g4pkm" }, values = { 1 = "common/menu/10_win/win06/cr_win06_06_training/cr_win06_06_training.g4pkm" } },
+    { parameter = "NullLayerName", match = { 1 = 0x51BECE2B, 2 = 0x51BECE2B, 3 = 0x759467F5, 4 = 0 }, values = { 1 = 0x239F862B, 2 = 0x239F862B, 3 = 0xC80E2C1F, 4 = 3 } },
+    { parameter = "NullLayerName", match = { 1 = 0xC8B79F91, 2 = 0xC8B79F91, 3 = 0x759467F5, 4 = 1 }, values = { 1 = 0x5498B6BD, 2 = 0x5498B6BD, 3 = 0xC80E2C1F, 4 = 4 } },
+    { parameter = "NullLayerName", match = { 1 = 0xBFB0AF07, 2 = 0xBFB0AF07, 3 = 0x759467F5, 4 = 2 }, values = { 1 = 0xCD91E707, 2 = 0xCD91E707, 3 = 0xC80E2C1F, 4 = 5 } },
+]
+# The 10 text nodes appended to the layout (_text_trn01.._text_trn09, _text_trnhelp) draw their default text below, but
+# the engine takes CMND_SET_MENU_TEXT_STRING only on the first of them (CharacterReforged's training window, 2026-10:
+# «the others show the objbin default text»). So each row's label is its default text here: the stat names in the rows'
+# order (Rapidez is retired: row 8 is luck), no text on the unused 9th row, the key help on the help line. The script writes
+# only the window's own nodes (_text_equip01..03: title, free points, level / position / hints).
+add = [
+    { block = "MenuTextSetting", parameter = "_text_trn01", values = [0x71EC064A, 0x1D702CD5], after = { parameter = "_text_equip03", match = { 1 = 0x71EC064A, 2 = 0x591A82E2 } } },  # kick (the game's stat name)
+    { block = "MenuTextSetting", parameter = "_text_trn02", values = [0x71EC064A, 0xBF19862F], after = { parameter = "_text_trn01", match = { 1 = 0x71EC064A } } },  # control
+    { block = "MenuTextSetting", parameter = "_text_trn03", values = [0x71EC064A, 0xD02A224B], after = { parameter = "_text_trn02", match = { 1 = 0x71EC064A } } },  # technique
+    { block = "MenuTextSetting", parameter = "_text_trn04", values = [0x71EC064A, 0xDEF6C7BD], after = { parameter = "_text_trn03", match = { 1 = 0x71EC064A } } },  # pressure
+    { block = "MenuTextSetting", parameter = "_text_trn05", values = [0x71EC064A, 0xA9F1F72B], after = { parameter = "_text_trn04", match = { 1 = 0x71EC064A } } },  # physical
+    { block = "MenuTextSetting", parameter = "_text_trn06", values = [0x71EC064A, 0xAC95CB90], after = { parameter = "_text_trn05", match = { 1 = 0x71EC064A } } },  # intelligence
+    { block = "MenuTextSetting", parameter = "_text_trn07", values = [0x71EC064A, 0xE0F20046], after = { parameter = "_text_trn06", match = { 1 = 0x71EC064A } } },  # agility
+    { block = "MenuTextSetting", parameter = "_text_trn08", values = [0x71EC064A, { crc = "VictoryRoadDeluxe.TrainingLuck" }], after = { parameter = "_text_trn07", match = { 1 = 0x71EC064A } } },  # luck
+    { block = "MenuTextSetting", parameter = "_text_trn09", values = [0x71EC064A], after = { parameter = "_text_trn08", match = { 1 = 0x71EC064A } } },  # the layout's 9th row (no stat): no text
+    { block = "MenuTextSetting", parameter = "_text_trnhelp", values = [0x71EC064A, { crc = "VictoryRoadDeluxe.TrainingHelp" }], after = { parameter = "_text_trn09", match = { 1 = 0x71EC064A } } },  # the key help line
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0xBA96D791, 0xBA96D791, 0xC80E2C1F, 6], after = { parameter = "NullLayerName", match = { 1 = 0xCD91E707, 2 = 0xCD91E707, 3 = 0xC80E2C1F, 4 = 5 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x2A29CA00, 0x2A29CA00, 0xC80E2C1F, 7], after = { parameter = "NullLayerName", match = { 1 = 0xBA96D791, 2 = 0xBA96D791, 3 = 0xC80E2C1F, 4 = 6 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x5D2EFA96, 0x5D2EFA96, 0xC80E2C1F, 8], after = { parameter = "NullLayerName", match = { 1 = 0x2A29CA00, 2 = 0x2A29CA00, 3 = 0xC80E2C1F, 4 = 7 } } },
+]
+
+[[VRFW.Game.File]]
+folder = "cr_win06_06_training"
+game_path = "menu/10_win/win06/cr_win06_06_training"

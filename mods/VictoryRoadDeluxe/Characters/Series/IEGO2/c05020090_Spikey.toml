@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c05020090"  # Spikey
+moves = [
+  { move = 0x6ADE9E01, level = 4 },                         # Illusory Ball
+  { move = 0xA37D1A41, level = 16 },                        # Hyper-Swiper
+  { move = 0x1C4D4906, level = 38 },                        # Whirlpool
+  { move = 0x4A17EE80, level = 48 },                        # Hunter's Net
+]
+
+[[edit.cards]]
+id = 0x76033259  # MF/DF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 259, control = 263, technique = 263, pressure = 157, physical = 224, intelligence = 216, agility = 185, freedom = 230 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c05020090_counterattack_spikes"
+blocks = ["cs_count_rebel_team_max4", "cs_stat_opponents_agility_minus1", "cs_card_c05020090"]
+icon = "VictoryRoadDeluxe.passive_agility_rival_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05020090"
+passive = "c05020090_counterattack_spikes"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05020090"
+tags = ["rebel", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05020090"
+passive = "signature_c05020090"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05020090"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Counterattack Spikes[C]\\nPer «Rebel» teammate on the pitch:\\nagility [CPASSIVE01]-1%[C] for the whole rival team (max 4)"
+description.es = "[CPASSIVE01]Púas al contraataque[C]\\nPor cada compañero «Rebelde» en el campo:\\nagilidad [CPASSIVE01]-1 %[C] para todo el equipo rival (máx. 4)"
+description.fr = "[CPASSIVE01]Piquants en contre[C]\\nPar coéquipier «Rebelle» sur le terrain :\\nagilité [CPASSIVE01]-1 %[C] pour toute l'équipe adverse (max 4)"
+description.de = "[CPASSIVE01]Stacheln im Konter[C]\\nPro «Rebell»-Mitspieler auf dem Platz:\\nAgilität [CPASSIVE01]-1 %[C] für das ganze gegnerische Team (max. 4)"
+description.it = "[CPASSIVE01]Aculei in contropiede[C]\\nPer ogni compagno «Ribelle» in campo:\\nagilità [CPASSIVE01]-1%[C] per tutta la squadra avversaria (max 4)"
+description.pt = "[CPASSIVE01]Espinhos no contra-ataque[C]\\nPor cada colega «Rebelde» em campo:\\nagilidade [CPASSIVE01]-1%[C] para toda a equipa adversária (máx. 4)"
+description.ja = "[CPASSIVE01]カウンターの棘[C]\\nピッチ上の「反逆者」の味方1人につき：\\n相手チーム全員のアジリティ[CPASSIVE01]-1％[C]（最大4人）"
+description.zh_hans = "[CPASSIVE01]反击之刺[C]\\n场上每有1名「叛逆」的队友：对方全队敏捷[CPASSIVE01]-1%[C]\\n（最多4名）"
+description.zh_hant = "[CPASSIVE01]反擊之刺[C]\\n場上每有1名「叛逆」的隊友：對方全隊敏捷[CPASSIVE01]-1%[C]\\n（最多4名）"

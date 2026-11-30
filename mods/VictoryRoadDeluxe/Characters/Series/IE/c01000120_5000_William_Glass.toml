@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01000120_5000"  # William Glass
+moves = [
+  { move = 0x01DB04F5, level = 28 },                        # Defence Scan
+  { move = 0x29B328E6, level = 30 },                        # Spectacle Crash
+  { move = 0x61FB16FD, level = 75 },                        # Divine Arrows
+  { move = 0xBCE9DEAB, level = 75 },                        # Chaos Break
+]
+
+[[edit.cards]]
+id = 0xBB3C06C4  # FW/MF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 238, control = 279, technique = 282, pressure = 197, physical = 146, intelligence = 240, agility = 165, freedom = 417 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c01000120_5000_saving_calculation"
+blocks = ["ie1_tensioncost_team_minus3", "ie1_card_c01000120_5000"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01000120_5000"
+passive = "c01000120_5000_saving_calculation"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01000120_5000"
+tags = ["brain", "rookie"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01000120_5000"
+passive = "signature_c01000120_5000"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01000120_5000"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Saving Calculation[C]\\nTension cost [CPASSIVE01]-3%[C] for the whole team"
+description.es = "[CPASSIVE01]Cálculo de ahorro[C]\\nCoste de tensión [CPASSIVE01]-3 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Calcul d'économie[C]\\nCoût de tension [CPASSIVE01]-3 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Spar-Kalkül[C]\\nSpannungskosten [CPASSIVE01]-3 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Calcolo del risparmio[C]\\nCosto tensione [CPASSIVE01]-3%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Cálculo de poupança[C]\\nCusto de tensão [CPASSIVE01]-3%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]節約の計算[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
+description.zh_hans = "[CPASSIVE01]节能计算[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
+description.zh_hant = "[CPASSIVE01]節能計算[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"

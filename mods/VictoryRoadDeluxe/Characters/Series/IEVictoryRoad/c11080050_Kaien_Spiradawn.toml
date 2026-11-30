@@ -1,0 +1,72 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11080050"  # Kaien Spiradawn
+moves = [
+  { move = 0xFB0BF8BD, level = 13 },                        # Marshal's Light
+  { move = 0x5643C944, level = 20 },                        # Killer Slide
+  { move = 0x0F4F25F0, level = 30 },                        # The Stronghold
+  { move = 0x0DCADC54, level = 38 },                        # Emperor Penguin 7
+]
+
+[[edit.cards]]
+id = 0xA8E34179  # FW/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 304, control = 246, technique = 232, pressure = 194, physical = 205, intelligence = 208, agility = 170, freedom = 217 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11080050_seventh_heaven"
+blocks = ["ievr_b_when_goal_by_teammate", "ievr_b_by_royal_academy", "ievr_b_stack_max3_0s_per_half", "ievr_b_stat_self_kick_5", "ievr_b_card_c11080050"]
+icon = "VictoryRoadDeluxe.passive_kick_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11080050"
+passive = "c11080050_seventh_heaven"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11080050"
+tags = ["noble", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.By]]
+id = "ievr_b_by_royal_academy"
+trait = "ievr_b_trait_royal_academy"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11080050"
+passive = "signature_c11080050"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11080050"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Seventh Heaven[C]\\nWhen a teammate from [CPASSIVE01]Royal Academy[C] scores:\\nkick [CPASSIVE01]+5%[C] (stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Séptimo cielo[C]\\nCuando un aliado de [CPASSIVE01]Royal Academy[C] marca: tiro [CPASSIVE01]+5 %[C]\\n(acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Septième ciel[C]\\nQuand un allié de [CPASSIVE01]Royal Academy[C] marque : tir [CPASSIVE01]+5 %[C]\\n(cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Siebter Himmel[C]\\nWenn ein Mitspieler von [CPASSIVE01]Royal Academy[C] ein Tor schießt:\\nSchuss [CPASSIVE01]+5 %[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Settimo cielo[C]\\nQuando un alleato di [CPASSIVE01]Royal Academy[C] segna: tiro [CPASSIVE01]+5%[C]\\n(cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Sétimo céu[C]\\nQuando um aliado de [CPASSIVE01]Instituto Imperial[C] marca:\\nremate [CPASSIVE01]+5%[C] (acumulável até 3 vezes por parte)"
+description.ja = "[CPASSIVE01]第七天国[C]\\n[CPASSIVE01]帝国学園[C]の味方のゴール時：キック[CPASSIVE01]+5％[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]七重天[C]\\n[CPASSIVE01]帝国[C]的队友进球时：踢力[CPASSIVE01]+5%[C]（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]七重天[C]\\n[CPASSIVE01]帝國[C]的隊友進球時：踢力[CPASSIVE01]+5%[C]（每半場最多疊加3次）"

@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11700210"  # Aimee Porteret
+moves = [
+  { move = 0x35E70F22, level = 13 },                        # Grenade Shot
+  { move = 0x41F3CDC2, level = 20 },                        # Scorching Tackle
+  { move = 0x00A10ABD, level = 30 },                        # Ball Lightning
+  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
+]
+
+[[edit.cards]]
+id = 0xE27E2B6A  # MF/FW · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 246, control = 243, technique = 235, pressure = 167, physical = 215, intelligence = 201, agility = 185, freedom = 221 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Aimee Porteret: Cradle Touch II
+[[edit.embed.add]]
+id = "c11700210_cradle_touch_ii"
+blocks = ["ievr_a_stat_team_control_2", "ievr_a_card_c11700210"]
+icon = "VictoryRoadDeluxe.passive_control_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11700210"
+passive = "c11700210_cradle_touch_ii"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11700210"
+tags = ["striker", "acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11700210"
+passive = "signature_c11700210"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11700210"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Cradle Touch II[C]\\nControl [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Toque de cuna II[C]\\nControl [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Toucher de berceau II[C]\\nContrôle [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Wiegenberührung II[C]\\nKontrolle [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Tocco di culla II[C]\\nControllo [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Toque de Berço II[C]\\nControlo [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]ゆりかごの感触II[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]摇篮之触II[C]\\n全队控球[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]搖籃之觸II[C]\\n全隊控球[CPASSIVE01]+2%[C]"

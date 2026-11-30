@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11180500"  # Soyogi Soyogi
+moves = [
+  { move = 0x7238D1B5, level = 13 },                        # Foil Formula
+  { move = 0x2354CA2D, level = 30 },                        # Wind God's Dance
+  { move = 0xF1EEF635, level = 38 },                        # The Hurricane
+  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
+]
+
+[[edit.cards]]
+id = 0x1803A472  # MF/DF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 231, control = 242, technique = 240, pressure = 197, physical = 203, intelligence = 224, agility = 185, freedom = 259 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11180500_academy_gale"
+blocks = ["ievr_a_count_wind_team_max4", "ievr_a_movespeed_self_3", "ievr_a_card_c11180500"]
+icon = "VictoryRoadDeluxe.passive_speed_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11180500"
+passive = "c11180500_academy_gale"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11180500"
+tags = ["speedster", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11180500"
+passive = "signature_c11180500"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11180500"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Academy Gale[C]\\nPer Wind teammate on the pitch: move speed [CPASSIVE01]+3%[C]\\n(max 4)"
+description.es = "[CPASSIVE01]Vendaval de la academia[C]\\nPor cada compañero de aire en el campo:\\nvelocidad de movimiento [CPASSIVE01]+3 %[C] (máx. 4)"
+description.fr = "[CPASSIVE01]Bourrasque de l'académie[C]\\nPar coéquipier Vent sur le terrain :\\nvitesse de déplacement [CPASSIVE01]+3 %[C] (max 4)"
+description.de = "[CPASSIVE01]Sturm der Akademie[C]\\nPro Wind-Mitspieler auf dem Platz:\\nLaufgeschwindigkeit [CPASSIVE01]+3 %[C] (max. 4)"
+description.it = "[CPASSIVE01]Bufera dell'accademia[C]\\nPer ogni compagno Vento in campo:\\nvelocità di movimento [CPASSIVE01]+3%[C] (max 4)"
+description.pt = "[CPASSIVE01]Vendaval da Academia[C]\\nPor cada colega de Vento em campo:\\nvelocidade de movimento [CPASSIVE01]+3%[C] (máx. 4)"
+description.ja = "[CPASSIVE01]学園の疾風[C]\\nピッチ上の風属性の味方1人につき：移動速度[CPASSIVE01]+3％[C]\\n（最大4人）"
+description.zh_hans = "[CPASSIVE01]学院烈风[C]\\n场上每有1名风属性的队友：移动速度[CPASSIVE01]+3%[C]（最多4名）"
+description.zh_hant = "[CPASSIVE01]學院烈風[C]\\n場上每有1名風屬性的隊友：移動速度[CPASSIVE01]+3%[C]（最多4名）"

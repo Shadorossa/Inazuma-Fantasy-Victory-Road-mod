@@ -1,0 +1,15 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema of the VictoryRoadDeluxe.Rogue.Archetype type: `vrfw check` validates its files with it and the ModManager draws their forms from it.
+schema = 1
+
+[[add]]
+id = "VictoryRoadDeluxe.Rogue.Archetype"
+label = "Item archetypes"
+label_es = "Arquetipos de objetos"
+doc = "What each item archetype does at each rank; the team's archetype is the one with most items."
+doc_es = "Lo que hace cada arquetipo de objetos en cada rango; el del equipo es el que tiene más objetos."
+
+[add.entry.Archetype]
+entry_table = "archetype"
+key = { type = "string" }
+scope = { type = "string" }

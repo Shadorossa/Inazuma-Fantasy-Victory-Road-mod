@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11140120"  # Imogen Greenbourne
+moves = [
+  { move = 0x530CDFC1, level = 13 },                        # Mystifying Mist
+  { move = 0x70417B2E, level = 20 },                        # Deceptor Dribble
+  { move = 0xAEEA9F97, level = 38 },                        # Sigma Zone
+  { move = 0x78218C02, level = 38 },                        # Duskfall
+]
+
+[[edit.cards]]
+id = 0xE8CC832D  # MF/DF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 225, control = 242, technique = 235, pressure = 188, physical = 213, intelligence = 215, agility = 184, freedom = 221 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11140120_cool_heads_all_round"
+blocks = ["ievr_b_tensioncost_team_minus3", "ievr_b_card_c11140120"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11140120"
+passive = "c11140120_cool_heads_all_round"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11140120"
+tags = ["trickster", "mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11140120"
+passive = "signature_c11140120"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11140120"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Cool Heads All Round[C]\\nTension cost [CPASSIVE01]-3%[C] for the whole team"
+description.es = "[CPASSIVE01]Cabeza fría para todos[C]\\nCoste de tensión [CPASSIVE01]-3 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Sang-froid pour tous[C]\\nCoût de tension [CPASSIVE01]-3 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Kühler Kopf für alle[C]\\nSpannungskosten [CPASSIVE01]-3 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Sangue freddo per tutti[C]\\nCosto tensione [CPASSIVE01]-3%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Cabeça fria para todos[C]\\nCusto de tensão [CPASSIVE01]-3%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]全員冷静に[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
+description.zh_hans = "[CPASSIVE01]全员冷静[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
+description.zh_hant = "[CPASSIVE01]全員冷靜[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"

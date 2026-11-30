@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01010600"  # Gill Able
+moves = [
+  { move = 0xBE0E4AD0, level = 10 },                        # Fireball Knuckle
+  { move = 0xBFCC20E7, level = 15 },                        # Wood Chopper
+  { move = 0xA7157B91, level = 18 },                        # Power Shield
+  { move = 0xF309624E, level = 55 },                        # Dual Smash
+]
+
+[[edit.cards]]
+id = 0x10A3AB61  # GK/DF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 236, control = 212, technique = 204, pressure = 200, physical = 239, intelligence = 208, agility = 212, freedom = 247 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Gill Able: Firm Shield of Fire
+[[edit.embed.add]]
+id = "c01010600_firm_shield_of_fire"
+blocks = ["ie1_score_trailing", "ie1_recasttime_self_catch_minus5", "ie1_card_c01010600"]
+icon = "VictoryRoadDeluxe.passive_recast_self_trailing"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01010600"
+passive = "c01010600_firm_shield_of_fire"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01010600"
+tags = ["wall", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01010600"
+passive = "signature_c01010600"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01010600"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Firm Shield of Fire[C]\\nWhen losing: recast time of [CPASSIVE01]catch[C] moves [CPASSIVE01]-5%[C]"
+description.es = "[CPASSIVE01]Escudo firme de fuego[C]\\nSi va perdiendo: tiempo de recarga de [CPASSIVE01]parada[C] [CPASSIVE01]-5 %[C]"
+description.fr = "[CPASSIVE01]Bouclier ferme de feu[C]\\nSi son équipe est menée :\\ntemps de recharge de [CPASSIVE01]arrêt[C] [CPASSIVE01]-5 %[C]"
+description.de = "[CPASSIVE01]Fester Schild des Feuers[C]\\nBei Rückstand: Abklingzeit von [CPASSIVE01]Fang[C] [CPASSIVE01]-5 %[C]"
+description.it = "[CPASSIVE01]Scudo saldo di fuoco[C]\\nSe è in svantaggio:\\ntempo di ricarica di [CPASSIVE01]parata[C] [CPASSIVE01]-5%[C]"
+description.pt = "[CPASSIVE01]Escudo firme de fogo[C]\\nSe estiver a perder:\\ntempo de recarga de [CPASSIVE01]defesa[C] [CPASSIVE01]-5%[C]"
+description.ja = "[CPASSIVE01]炎の揺るぎない盾[C]\\nビハインド中：[CPASSIVE01]キャッチ[C]のリキャスト時間[CPASSIVE01]-5％[C]"
+description.zh_hans = "[CPASSIVE01]火之坚定盾牌[C]\\n落后时：[CPASSIVE01]扑救[C]的冷却时间[CPASSIVE01]-5%[C]"
+description.zh_hant = "[CPASSIVE01]火之堅定盾牌[C]\\n落後時：[CPASSIVE01]撲救[C]的冷卻時間[CPASSIVE01]-5%[C]"

@@ -1,0 +1,71 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01007760"  # Carey Vanpark
+moves = [
+  { move = 0x0CF4E55C, level = 13 },                        # Double Touch
+  { move = 0x142DBE2A, level = 25 },                        # Foul Offence
+  { move = 0x34256515, level = 29 },                        # Dynamite Shot
+  { move = 0x97C48D68, level = 58 },                        # Astro Gate
+]
+VRFW.MoveGrades = [
+  { Move = 0x0CF4E55C, Grade = 1 },                         # Double Touch
+]
+
+[[edit.cards]]
+id = 0xE78C77D9  # MF/FW · fire
+rank = 3
+growth = "normal"
+stats = { kick = 250, control = 236, technique = 242, pressure = 236, physical = 189, intelligence = 257, agility = 203, freedom = 251 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c01007760_shared_spirit"
+blocks = ["ie1_stat_team_technique_2", "ie1_card_c01007760"]
+icon = "VictoryRoadDeluxe.passive_technique_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01007760"
+passive = "c01007760_shared_spirit"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01007760"
+tags = ["brain", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01007760"
+passive = "signature_c01007760"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01007760"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Shared Spirit[C]\\nTechnique [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Espíritu compartido[C]\\nTécnica [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Esprit partagé[C]\\nTechnique [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Geteilter Geist[C]\\nTechnik [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Spirito condiviso[C]\\nTecnica [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Espírito compartilhado[C]\\nTécnica [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]分かち合う魂[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]共享精神[C]\\n全队技术[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]共享精神[C]\\n全隊技術[CPASSIVE01]+2%[C]"

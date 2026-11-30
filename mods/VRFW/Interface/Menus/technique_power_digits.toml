@@ -1,0 +1,12 @@
+type = "VRFW.Menu"
+schema = 2
+# Technique power numbers show up to 9999: the move plate's power number (retail display maximum 999) rises to what its
+# 4 retail digit slots draw, so a technique above 999 shows its real power, the 4th digit growing to the left.
+# Every move plate copied from this object (move cards, skill board rows, the Spirit page) starts from this edit
+# (docs/framework/number-fit.md, "Technique power").
+
+[[VRFW.MenuObjectSet]]
+object = "soccer11_09_formation_chara_skill"
+set = [
+    { parameter = "DispMaxValue", match = { 1 = { crc = "num_at_cmd01" } }, values = { 2 = 9999 } },  # the move plate's power number
+]

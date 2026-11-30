@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11704090"  # Edmund Boon
+moves = [
+  { move = 0x7A67325B, level = 13 },                        # Flame Dance
+  { move = 0x47657634, level = 20 },                        # Flame Breath
+  { move = 0xFF5C8DAF, level = 30 },                        # Shot Stopper
+  { move = 0xBA833662, level = 38 },                        # Million Hands
+]
+
+[[edit.cards]]
+id = 0xA641E25B  # GK/DF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 213, control = 209, technique = 192, pressure = 176, physical = 269, intelligence = 184, agility = 234, freedom = 221 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Edmund Boon: Collective Saving
+[[edit.embed.add]]
+id = "c11704090_collective_saving"
+blocks = ["ievr_a_tensioncost_team_minus3", "ievr_a_card_c11704090"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11704090"
+passive = "c11704090_collective_saving"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11704090"
+tags = ["wall", "rebel"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11704090"
+passive = "signature_c11704090"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11704090"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Collective Saving[C]\\nTension cost [CPASSIVE01]-3%[C] for the whole team"
+description.es = "[CPASSIVE01]Ahorro colectivo[C]\\nCoste de tensión [CPASSIVE01]-3 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Épargne Collective[C]\\nCoût de tension [CPASSIVE01]-3 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Gemeinsames Sparen[C]\\nSpannungskosten [CPASSIVE01]-3 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Risparmio Collettivo[C]\\nCosto tensione [CPASSIVE01]-3%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Economia Coletiva[C]\\nCusto de tensão [CPASSIVE01]-3%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]みんなで節約[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
+description.zh_hans = "[CPASSIVE01]集体节约[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
+description.zh_hant = "[CPASSIVE01]集體節約[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"

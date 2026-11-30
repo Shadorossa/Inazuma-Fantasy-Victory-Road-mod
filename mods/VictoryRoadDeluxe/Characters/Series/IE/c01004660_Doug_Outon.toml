@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01004660"  # Doug Outon
+moves = [
+  { move = 0x6B1CF436, level = 12 },                        # Bewildered
+  { move = 0x3EC287DE, level = 30 },                        # Bubble Gum
+  { move = 0x3663DB4C, level = 40 },                        # Utter Gutsiness Bat
+  { move = 0x36A270F2, level = 46 },                        # Rolling Slide
+]
+
+[[edit.cards]]
+id = 0xF4FBB200  # MF/DF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 119, control = 317, technique = 324, pressure = 139, physical = 155, intelligence = 190, agility = 151, freedom = 417 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Doug Outon: Fine Pass
+[[edit.embed.add]]
+id = "c01004660_fine_pass"
+blocks = ["ie1_stat_team_control_3", "ie1_card_c01004660"]
+icon = "VictoryRoadDeluxe.passive_control_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01004660"
+passive = "c01004660_fine_pass"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01004660"
+tags = ["trickster", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01004660"
+passive = "signature_c01004660"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01004660"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Fine Pass[C]\\nControl [CPASSIVE01]+3%[C] for the whole team"
+description.es = "[CPASSIVE01]Pase fino[C]\\nControl [CPASSIVE01]+3 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Passe fine[C]\\nContrôle [CPASSIVE01]+3 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Feiner Pass[C]\\nKontrolle [CPASSIVE01]+3 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Passaggio fine[C]\\nControllo [CPASSIVE01]+3%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Passe fino[C]\\nControlo [CPASSIVE01]+3%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]繊細なパス[C]\\nチーム全員のコントロール[CPASSIVE01]+3％[C]"
+description.zh_hans = "[CPASSIVE01]精妙传球[C]\\n全队控球[CPASSIVE01]+3%[C]"
+description.zh_hant = "[CPASSIVE01]精妙傳球[C]\\n全隊控球[CPASSIVE01]+3%[C]"

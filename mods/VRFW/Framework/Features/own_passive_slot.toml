@@ -1,0 +1,60 @@
+type = "VRFW.Game.Code"
+schema = 2
+
+# The own passive slot (scripts\own_passive_slot.lua): the custom passive slot (board equip slot 9) of a card answers the
+# game passive of its character's own passive ([[VRFW.GamePassive]] block). The mode answers of archetype.toml
+# (`order = 100`) run outside these, so a signature-only mode keeps its own answer.
+
+# The custom passive slot reader.
+[[VRFW.Hook]]
+name = "VRFW.OwnPassiveSlotId"
+game = "Passive.SignatureSlotId"
+kind = "function"
+arguments = ["ptr", "u32"]
+returns = "ptr"
+
+# In a mode without player passives the slot is empty.
+[[VRFW.Hook.answer]]
+value = "0"
+when = { state = "VRFW.passive.all_off", equals = 1 }
+write = "[args[1]]:u32"
+
+[[VRFW.Hook.answer]]
+table = "Passive.OwnSignature"
+key = ["[record(args[2]) + 4]:u32"]
+write = "[args[1]]:u32"
+
+# The custom passive slot as the passive slot reader answers it (slot index 5).
+[[VRFW.Hook]]
+name = "VRFW.OwnPassiveSlotIdByIndex"
+game = "Passive.TeamPassiveId"
+kind = "function"
+arguments = ["ptr", "u32", "u8", "u8"]
+returns = "ptr"
+
+[[VRFW.Hook.answer]]
+value = "0"
+when = [{ value = "mask(args[3], 0xFF)", equals = 5 }, { state = "VRFW.passive.all_off", equals = 1 }]
+write = "[args[1]]:u32"
+
+[[VRFW.Hook.answer]]
+table = "Passive.OwnSignature"
+key = ["[record(args[2]) + 4]:u32"]
+when = { value = "mask(args[3], 0xFF)", equals = 5 }
+write = "[args[1]]:u32"
+
+# The custom passive piece's open state: an own passive with unlock = "always" is open from level 1.
+[[VRFW.Hook]]
+name = "VRFW.OwnPassivePieceOpen"
+game = "Passive.SignaturePieceOpen"
+kind = "function"
+arguments = ["ptr"]
+returns = "u8"
+
+[[VRFW.Hook.answer]]
+value = "0"
+when = { state = "VRFW.passive.all_off", equals = 1 }
+
+[[VRFW.Hook.answer]]
+table = "Passive.OwnSignatureOpen"
+key = ["[record([args[1]]:u32) + 4]:u32"]

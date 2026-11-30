@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01005510"  # Ed Halley
+moves = [
+  { move = 0x3C843987, level = 10 },                        # Flurry Dash
+  { move = 0x427719AC, level = 37 },                        # Gale Dash
+  { move = 0x43B5739B, level = 40 },                        # Lightning Bolt
+  { move = 0x7B64F3D2, level = 55 },                        # Hawk Shot
+]
+
+[[edit.cards]]
+id = 0x0140FDFB  # MF/FW · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 173, control = 242, technique = 194, pressure = 221, physical = 150, intelligence = 181, agility = 174, freedom = 417 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Ed Halley: Subtle Spark
+[[edit.embed.add]]
+id = "c01005510_subtle_spark"
+blocks = ["ie1_count_own_saga_team_max3", "ie1_techniquepower_self_dribble_2", "ie1_card_c01005510"]
+icon = "VictoryRoadDeluxe.passive_dribble_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01005510"
+passive = "c01005510_subtle_spark"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01005510"
+tags = ["speedster", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01005510"
+passive = "signature_c01005510"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01005510"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Subtle Spark[C]\\nPer teammate of his saga on the pitch:\\n[CPASSIVE01]dribble[C] power [CPASSIVE01]+2%[C] (max 3)"
+description.es = "[CPASSIVE01]Chispa sutil[C]\\nPor cada compañero de su saga en el campo:\\npoder de [CPASSIVE01]regate[C] [CPASSIVE01]+2 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Étincelle subtile[C]\\nPar coéquipier de sa saga sur le terrain :\\npuissance de [CPASSIVE01]dribble[C] [CPASSIVE01]+2 %[C] (max 3)"
+description.de = "[CPASSIVE01]Subtiler Funke[C]\\nPro Mitspieler aus seiner Saga auf dem Platz:\\n[CPASSIVE01]Dribbling[C]-Stärke [CPASSIVE01]+2 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Scintilla sottile[C]\\nPer ogni compagno della sua saga in campo:\\npotenza di [CPASSIVE01]dribbling[C] [CPASSIVE01]+2%[C] (max 3)"
+description.pt = "[CPASSIVE01]Faísca sutil[C]\\nPor cada colega da sua saga em campo:\\npoder de [CPASSIVE01]drible[C] [CPASSIVE01]+2%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]巧妙な火花[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+2％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]细腻火花[C]\\n场上每有1名同系列的队友：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]細膩火花[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+2%[C]（最多3名）"

@@ -1,0 +1,71 @@
+type = "VRFW.Framework.DeclSchema"
+# Tower of Karma › the declaration schema of a tower (type VictoryRoadDeluxe.KarmaTower, Towers/*.toml; docs/mods/victoryroaddeluxe-game-modes.md).
+# A floor is either a story sequence (VRFW.Story.Sequence: its talks, its match and its rewards, played in order; its
+# progress per save slot) or, for a floor with no talks (an IE Cross event), one match tile; the matches and the reward
+# chest are tiles of one [[VRFW.Chain]] board (team type). This type only adds what the tower screen shows: the formats
+# (its tabs) and their groups (sub-tabs), the towers' cards and stars, the order of the floors, their card art and
+# backgrounds, and the coming towers («coming soon» cards).
+schema = 1
+
+[[add]]
+label = "Tower of Karma"
+label_es = "Torre del Karma"
+doc = "A tower of the Tower of Karma mode: its format tab, its card, its star, its floors (story sequences or match tiles of its chain board) and its reward; the formats, the groups and the coming towers."
+doc_es = "Una torre del modo Torre del Karma: la pestaña de su formato, su tarjeta, su estrella, sus pisos (secuencias de historia o casillas de partido de su tablero de cadena) y su recompensa; los formatos, los grupos y las torres que vendrán."
+id = "VictoryRoadDeluxe.KarmaTower"
+version = 1
+
+[add.entry.KarmaTower]
+doc = "one tower: a card of its format's tab, the star shown left of its cards and floors"
+unique = "id"
+id = { type = "name", required = true, doc = "the tower's id (a-z 0-9 _), what another tower's `after` names" }
+order = { type = "int", default = 100, doc = "the tower's place among its format's cards (lowest first: the first one is the large card)" }
+format = { type = "string", default = "", doc = "the id of the format (a tab, [[VictoryRoadDeluxe.KarmaTower.Format]]) the tower is listed under (empty or unknown: the first format)" }
+group = { type = "string", default = "", doc = "the id of the format's group (a sub-tab, [[VictoryRoadDeluxe.KarmaTower.Group]]: the source the tower adapts) it is listed under (empty or unknown: the format's first group)" }
+title = { type = "string", default = "", doc = "the text key of the card's small top line (a chapter number; empty: none)" }
+name = { type = "string", default = "", doc = "the text key of the card's name (empty: the chain's title)" }
+art = { type = "string", default = "", doc = "the card's picture, `<atlas>:<sprite>` (empty: the crest)" }
+art_small = { type = "string", default = "", doc = "the small card's picture, a cut of the art at the small card's aspect, `<atlas>:<sprite>` (empty: the art)" }
+chain = { type = "string", required = true, doc = "the key of the tower's [[VRFW.Chain]] board (<mod>.<name>): its match tiles are the floors' matches, its title is the tower's format name" }
+star = { type = "int", required = true, min = 1, doc = "the card (chara_param id) the star shows until the reward is earned: his base look, no spoiler" }
+star_unlocked = { type = "int", default = 0, min = 0, doc = "the card the star shows once the reward is earned (the special version); 0: the first player the reward chest gives" }
+crest = { type = "string", required = true, doc = "the crest the card shows when it declares no art: an emblem key of the star's team (em010010)" }
+reward = { type = "string", required = true, doc = "the id of the chain's chest tile the last floor pays (its sequence's reward step, or opened after the last tile floor): once paid, the star shows his special version" }
+after = { type = "string", default = "", doc = "the id of the tower whose reward opens this one (empty: open from the start)" }
+
+[add.entry.Floor]
+entry_table = "VictoryRoadDeluxe.KarmaTower.Floor"
+doc = "one floor of a tower, in climbing order: a story sequence or a match tile, its card art and the screen background shown while its card has the focus"
+tower = { type = "string", required = true, ref = "entry:KarmaTower", doc = "the tower's id" }
+sequence = { type = "string", default = "", doc = "the VRFW.Story.Sequence the floor plays (<mod>.<id>, or <id> of the declaring mod): its first match step's tile is the floor's rival; finished = cleared, the next floor opens. A floor names `sequence` or `tile`, not both" }
+tile = { type = "string", default = "", doc = "a floor with no talks: the id of the match tile of the tower's chain it plays (a win clears it). A floor names `sequence` or `tile`, not both" }
+art = { type = "string", default = "", doc = "the card's picture once the floor is open, `<atlas>:<sprite>` (empty: the rival's crest)" }
+background = { type = "string", default = "", doc = "the screen background while the floor's card has the focus, `<atlas>:<sprite>` (empty: the screen's own background)" }
+
+[add.entry.Format]
+entry_table = "VictoryRoadDeluxe.KarmaTower.Format"
+doc = "one format of the screen: a tab, only its icon; its cards are the towers and coming towers that name it"
+unique = "id"
+id = { type = "name", required = true, doc = "the format's id (a-z 0-9 _), what a tower's `format` names" }
+order = { type = "int", default = 100, doc = "the format's place among the tabs (lowest first)" }
+icon = { type = "string", required = true, doc = "the tab's icon, `<atlas>:<sprite>`" }
+page = { type = "string", values = ["towers", "rewards"], default = "towers", doc = "what the tab shows: towers = its towers' cards; rewards = the rewards pass of every tower (its own towers none)" }
+
+[add.entry.Group]
+entry_table = "VictoryRoadDeluxe.KarmaTower.Group"
+doc = "one group of a format: a sub-tab under the format tabs, only its icon, grouping the towers by their source (a game, a series)"
+unique = "id"
+id = { type = "name", required = true, doc = "the group's id (a-z 0-9 _), what a tower's `group` names" }
+format = { type = "string", required = true, ref = "entry:Format", doc = "the id of the format it belongs to" }
+order = { type = "int", default = 100, doc = "the group's place among the format's sub-tabs (lowest first)" }
+icon = { type = "string", required = true, doc = "the sub-tab's icon, `<atlas>:<sprite>` (a source's icon in the game's tab icon style)" }
+title = { type = "string", default = "", doc = "the text key of the group's name, what the R1 prompt of the button guide names when this group is the next one (empty: «Series»)" }
+
+[add.entry.Upcoming]
+entry_table = "VictoryRoadDeluxe.KarmaTower.Upcoming"
+doc = "one tower still to come: a locked «coming soon» card of its format, after the format's towers"
+format = { type = "string", required = true, ref = "entry:Format", doc = "the id of the format it is listed under" }
+order = { type = "int", default = 100, doc = "its place among the format's coming towers (lowest first)" }
+group = { type = "string", default = "", doc = "the id of the format's group it is listed under (empty or unknown: the format's first group)" }
+title = { type = "string", required = true, doc = "the text key of the card's top line (a chapter number)" }
+art = { type = "string", default = "", doc = "the card's picture, shown shaded, `<atlas>:<sprite>` (empty: none)" }

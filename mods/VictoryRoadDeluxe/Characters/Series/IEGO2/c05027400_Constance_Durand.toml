@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c05027400"  # Constance Durand
+moves = [
+  { move = 0xBBE07677, level = 7 },                         # Sidewinder
+  { move = 0x6F918884, level = 19 },                        # Easy Breezy
+  { move = 0x8D5B6847, level = 48 },                        # Odin Sword
+  { move = 0x89D614F5, level = 55 },                        # White Hurricane
+]
+
+[[edit.cards]]
+id = 0x3D1F1975  # FW/MF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 352, control = 224, technique = 263, pressure = 190, physical = 176, intelligence = 194, agility = 216, freedom = 297 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Constance Durand: Speedster's Momentum
+[[edit.embed.add]]
+id = "c05027400_speedster_s_momentum"
+blocks = ["cs_when_dash_by_teammate", "cs_by_speedster", "cs_stack_max3_0s_per_half", "cs_techniquepower_self_shoot_4", "cs_card_c05027400"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05027400"
+passive = "c05027400_speedster_s_momentum"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05027400"
+tags = ["speedster", "divine"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05027400"
+passive = "signature_c05027400"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05027400"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Speedster's Momentum[C]\\nWhen a «Speedster» teammate sprints:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+4%[C] (stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Impulso de velocista[C]\\nCuando un compañero «Velocista» esprinta:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+4 %[C] (acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Élan du sprinteur[C]\\nQuand un coéquipier «Sprinteur» sprinte :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+4 %[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Schwung des Sprinters[C]\\nWenn ein «Sprinter»-Mitspieler sprintet:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+4 %[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Slancio del velocista[C]\\nQuando un compagno «Velocista» scatta:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+4%[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Impulso de velocista[C]\\nQuando um colega «Velocista» faz um sprint:\\npoder de [CPASSIVE01]remate[C] [CPASSIVE01]+4%[C] (acumulável até 3 vezes por parte)"
+description.ja = "[CPASSIVE01]スピードスターの勢い[C]\\n「スピードスター」の味方のダッシュ時：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]飞毛腿的冲劲[C]\\n「速度型」的队友冲刺时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]飛毛腿的衝勁[C]\\n「速度型」的隊友衝刺時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"

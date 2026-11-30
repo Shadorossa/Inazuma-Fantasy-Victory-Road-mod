@@ -1,0 +1,17 @@
+type = "VRFW.Framework.DeclSchema"
+# Schema of the stadium sets (type VRFW.Stadium.Set, a mod's Stadiums\Sets\*.toml): named lists of stadium maps that
+# scripts read with VRFW.stadiums (docs/internal/types/stadium.md, section 9).
+schema = 1
+
+[[add]]
+id = "VRFW.Stadium.Set"
+version = 1
+label = "Stadium sets"
+label_es = "Conjuntos de estadios"
+doc = "A named list of stadiums that mods read as data (for example the stadiums a cup final may be played in)."
+doc_es = "Una lista de estadios con nombre que los mods leen como dato (por ejemplo, los estadios donde puede jugarse una final)."
+
+[add.entry.StadiumSet]
+doc = "a named list of stadiums; a later declaration of the same set adds its stadiums to the list"
+set = { type = "string", required = true, doc = "the set, <mod>.<name> (a-z 0-9 _), e.g. MyMod.cup_finals" }
+stadiums = { type = "strings", ref = "map", required = true, doc = "the stadium maps of the set, e.g. s01g001" }

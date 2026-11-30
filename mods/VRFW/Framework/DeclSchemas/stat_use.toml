@@ -1,0 +1,35 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema of the VRFW.Character.StatUse type, schema 1 (docs/framework/stat-uses.md): a match action that depends on
+# a stat, with its line (text and icon) and how much one point of the stat adds to it. The menus that show a stat (the
+# skill board's training mode) list every use of it, so any mod's mechanic that reads a stat shows there by itself.
+schema = 1
+
+[[add]]
+id = "VRFW.Character.StatUse"
+version = 1
+label = "Stat uses"
+label_es = "Usos de las estadísticas"
+doc = "A match action that depends on a stat: its box in the menus that show the stat (name, icon, colour, rule and amount texts) and how much one point of the stat adds to the action."
+doc_es = "Una acción del partido que depende de una estadística: su recuadro en los menús que muestran la estadística (nombre, icono, color, textos de regla y cantidad) y cuánto suma a la acción un punto de la estadística."
+
+[add.entry.StatUse]
+doc = "one box under a stat: «this match action depends on stat X, one point adds this much»"
+stat = { type = "string", required = true, doc = "the stat: a word of VRFW.character.stats.INDEX (kick ... agility, speed, luck); another word leaves the declaration out" }
+name = { type = "string", required = true, doc = "the menu_text row id of the action's short name (the box title: «Regate»)" }
+rule = { type = "string", default = "vrfw_stat_use_rule", doc = "the menu_text row id of the box's rule line; <VALUE> is the figure of one point (default «×<VALUE>»)" }
+amount = { type = "string", default = "vrfw_stat_use_amount", doc = "the menu_text row id of the box's amount; <VALUE> is the figure times the stat's total (default «+<VALUE>»)" }
+colour = { type = "string", required = true, doc = "the action's colour #RRGGBB: the box's amount is written in it (the move category's: shot red, dribble green, block blue, keeper orange)" }
+per_point = { type = "number", doc = "what one point of the stat adds to the action (the game's own formula); give exactly one of per_point, per_point_config and per_point_param" }
+per_point_config = { type = "string", doc = "instead of per_point: the `section.key` of the declaring mod's [config] that holds the figure (one value, one source)" }
+per_point_param = { type = "string", doc = "instead of per_point: `<class>.<member>` of the game property class member the game itself multiplies the stat by (CSoccerGlobalParam.calcKP_AGMultiply), read live through VRFW.game_param" }
+icon = { type = "string", required = true, doc = "the line's icon: a sprite name of `atlas`" }
+atlas = { type = "string", default = "#/menu/200_icon/15_icon_common/<LG>/icon_common.g4tx", doc = "the atlas of `icon` (default: the game's common icons, where the move categories icon_sp_area01-04 are)" }
+option = { type = "string", doc = "a toggle row of the declaring mod: the line shows only while the row is on (read each time the stat is shown); none = always" }
+order = { type = "int", default = 0, doc = "place among the lines of the stat (lower first; equal: load order)" }
+when = { type = "when", doc = "conditions on the declaring mod's config: all must hold, else the declaration is left out" }
+
+[add.entry.StatUse.id]
+type = "name"
+required = true
+doc = "key <mod>.<name> (a-z 0-9 _)"
+v1_key = "name"

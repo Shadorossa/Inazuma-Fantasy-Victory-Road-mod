@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01008410"  # Andy Sided
+moves = [
+  { move = 0x73C5AF40, level = 7 },                         # Dash Accelerator
+  { move = 0x55C71D2A, level = 12 },                        # About Face
+  { move = 0xACAC21CE, level = 24 },                        # Fake Ball
+  { move = 0x17A96A44, level = 36 },                        # Clone Faker
+]
+
+[[edit.cards]]
+id = 0xF2E84F11  # DF/MF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 209, control = 196, technique = 196, pressure = 239, physical = 238, intelligence = 277, agility = 211, freedom = 238 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c01008410_iron_rampart"
+blocks = ["ie1_count_wall_team_max3", "ie1_techniquepower_team_block_2_wall", "ie1_card_c01008410"]
+icon = "VictoryRoadDeluxe.passive_block_team_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01008410"
+passive = "c01008410_iron_rampart"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01008410"
+tags = ["wall", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01008410"
+passive = "signature_c01008410"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01008410"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Iron Rampart[C]\\nPer «Wall» teammate on the pitch:\\n[CPASSIVE01]block[C] power [CPASSIVE01]+2%[C] for each of them (max 3)"
+description.es = "[CPASSIVE01]Muralla férrea[C]\\nPor cada compañero «Muro» en el campo:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+2 %[C] para cada uno (máx. 3)"
+description.fr = "[CPASSIVE01]Muraille de fer[C]\\nPar coéquipier «Mur» sur le terrain :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+2 %[C] pour chacun d'eux (max 3)"
+description.de = "[CPASSIVE01]Eiserne Mauer[C]\\nPro «Mauer»-Mitspieler auf dem Platz:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+2 %[C] für jeden von ihnen (max. 3)"
+description.it = "[CPASSIVE01]Muraglia ferrea[C]\\nPer ogni compagno «Muro» in campo:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+2%[C] per ciascuno di loro (max 3)"
+description.pt = "[CPASSIVE01]Muralha férrea[C]\\nPor cada colega «Muralha» em campo:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+2%[C] para cada um deles (máx. 3)"
+description.ja = "[CPASSIVE01]鉄の城壁[C]\\nピッチ上の「壁」の味方1人につき：\\nその全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]钢铁城墙[C]\\n场上每有1名「铁壁」的队友：其中每人的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]鋼鐵城牆[C]\\n場上每有1名「鐵壁」的隊友：其中每人的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"

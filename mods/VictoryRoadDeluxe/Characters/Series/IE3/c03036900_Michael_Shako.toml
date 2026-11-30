@@ -1,0 +1,76 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03036900"  # Michael Shako
+moves = [
+  { move = 0x58B5859E, level = 2 },                         # Whip Crack
+  { move = 0xF400CA92, level = 20 },                        # Anchors Aweigh
+  { move = 0xF5C2A0A5, level = 39 },                        # Capoeira Grab
+  { move = 0x41AEB4DF, level = 49 },                        # Crystal Barrier
+]
+
+[[edit.cards]]
+id = 0xD3CBF1C9  # GK/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 201, control = 207, technique = 190, pressure = 211, physical = 207, intelligence = 205, agility = 254, freedom = 335 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03036900_somersault_of_the_wind"
+blocks = ["ie3_techniquepower_team_chain_shoot_3_striker", "ie3_card_c03036900"]
+icon = "VictoryRoadDeluxe.passive_chain_shoot_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03036900"
+passive = "c03036900_somersault_of_the_wind"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03036900"
+tags = ["wall", "acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.TechniquePower]]
+id = "ie3_techniquepower_team_chain_shoot_3_striker"
+value = 3
+kinds = ["chain_shoot"]
+target = "team"
+trait = "ie3_trait_striker"
+mode = "percent"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03036900"
+passive = "signature_c03036900"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03036900"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Somersault of the Wind[C]\\n[CPASSIVE01]Chain shot[C] power [CPASSIVE01]+3%[C] for every «Striker» teammate"
+description.es = "[CPASSIVE01]Voltereta del viento[C]\\nPoder de [CPASSIVE01]tiro encadenado[C] [CPASSIVE01]+3 %[C]\\npara cada compañero «Goleador»"
+description.fr = "[CPASSIVE01]Culbute du vent[C]\\nPuissance de [CPASSIVE01]tir enchaîné[C] [CPASSIVE01]+3 %[C]\\npour chaque coéquipier «Buteur»"
+description.de = "[CPASSIVE01]Purzelbaum des Windes[C]\\n[CPASSIVE01]Kettenschuss[C]-Stärke [CPASSIVE01]+3 %[C]\\nfür jeden «Torjäger»-Mitspieler"
+description.it = "[CPASSIVE01]Capovolta del vento[C]\\nPotenza di [CPASSIVE01]tiro concatenato[C] [CPASSIVE01]+3%[C]\\nper ogni compagno «Bomber»"
+description.pt = "[CPASSIVE01]Cambalhota do vento[C]\\nPoder de [CPASSIVE01]remate encadeado[C] [CPASSIVE01]+3%[C]\\npara cada colega «Goleador»"
+description.ja = "[CPASSIVE01]風の宙返り[C]\\n「ストライカー」の味方全員の[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+3％[C]"
+description.zh_hans = "[CPASSIVE01]风之空翻[C]\\n所有「射手」的队友的[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+3%[C]"
+description.zh_hant = "[CPASSIVE01]風之空翻[C]\\n所有「射手」的隊友的[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+3%[C]"

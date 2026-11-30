@@ -1,0 +1,13 @@
+type = "VRFW.Card.Look"
+read_order = "CrossSeries"
+schema = 1
+
+[[add]]
+id = "own_kit"
+column = "moment_kit"
+label = "VictoryRoadDeluxe.OwnKit"
+on = ["match", "menu", "face"]
+rarity = [0, 4]
+not_cards = ["c04000080_moment_card", "c01001900_moment_card"]   # the Moment cards wear their kit by the era kit switch (era_kit.toml)
+switch_bit = 0x800
+priority = 5

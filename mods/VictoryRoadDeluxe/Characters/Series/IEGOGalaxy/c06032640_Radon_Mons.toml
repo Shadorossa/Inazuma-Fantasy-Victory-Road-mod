@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c06032640"  # Radon Mons
+moves = [
+  { move = 0xBAE3B7FE, level = 11 },                        # Stealth Step
+  { move = 0xC8FD1C4B, level = 21 },                        # Holograb
+  { move = 0x64485347, level = 30 },                        # Psi Arrow
+  { move = 0xB8A509A7, level = 48 },                        # Asterocks
+]
+
+[[edit.cards]]
+id = 0x61A1CB00  # DF/MF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 217, control = 185, technique = 204, pressure = 231, physical = 263, intelligence = 254, agility = 234, freedom = 225 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Radon Mons: Feet Play
+[[edit.embed.add]]
+id = "c06032640_feet_play"
+blocks = ["gx_ares_stat_team_control_3", "gx_ares_card_c06032640"]
+icon = "VictoryRoadDeluxe.passive_control_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06032640"
+passive = "c06032640_feet_play"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06032640"
+tags = ["wall", "mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06032640"
+passive = "signature_c06032640"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06032640"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Feet Play[C]\\nControl [CPASSIVE01]+3%[C] for the whole team"
+description.es = "[CPASSIVE01]Juego al pie[C]\\nControl [CPASSIVE01]+3 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Jeu au pied[C]\\nContrôle [CPASSIVE01]+3 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Flachpassspiel[C]\\nKontrolle [CPASSIVE01]+3 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Gioco palla al piede[C]\\nControllo [CPASSIVE01]+3%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Jogo de pé para pé[C]\\nControlo [CPASSIVE01]+3%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]足元のパス回し[C]\\nチーム全員のコントロール[CPASSIVE01]+3％[C]"
+description.zh_hans = "[CPASSIVE01]脚下传递[C]\\n全队控球[CPASSIVE01]+3%[C]"
+description.zh_hant = "[CPASSIVE01]腳下傳遞[C]\\n全隊控球[CPASSIVE01]+3%[C]"

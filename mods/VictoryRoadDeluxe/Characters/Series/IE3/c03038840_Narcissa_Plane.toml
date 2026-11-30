@@ -1,0 +1,76 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03038840"  # Narcissa Plane
+moves = [
+  { move = 0x18C035B4, level = 1 },                         # Ghost Pull
+  { move = 0x087999EE, level = 22 },                        # Heel Drop
+  { move = 0xB633C4E1, level = 37 },                        # Photon Crash
+  { move = 0x61FB16FD, level = 53 },                        # Divine Arrows
+]
+
+[[edit.cards]]
+id = 0x56BA29C9  # DF/MF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 194, control = 194, technique = 185, pressure = 223, physical = 213, intelligence = 254, agility = 205, freedom = 317 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03038840_omen_of_the_ember"
+blocks = ["ie3_clock_last_third", "ie3_stat_team_pressure_4_fire", "ie3_card_c03038840"]
+icon = "VictoryRoadDeluxe.passive_pressure_team_clock"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03038840"
+passive = "c03038840_omen_of_the_ember"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03038840"
+tags = ["wall", "mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Stat]]
+id = "ie3_stat_team_pressure_4_fire"
+value = 4
+mode = "percent"
+stats = ["pressure"]
+target = "team"
+trait = "ie3_trait_fire"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03038840"
+passive = "signature_c03038840"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03038840"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Omen of the Ember[C]\\nIn the last third of each half:\\npressure [CPASSIVE01]+4%[C] for every Fire teammate"
+description.es = "[CPASSIVE01]Presagio de la brasa[C]\\nEn el último tercio de cada parte:\\npresión [CPASSIVE01]+4 %[C] para cada compañero de fuego"
+description.fr = "[CPASSIVE01]Présage de la braise[C]\\nDans le dernier tiers de chaque mi-temps :\\npression [CPASSIVE01]+4 %[C] pour chaque coéquipier Feu"
+description.de = "[CPASSIVE01]Omen der Glut[C]\\nIm letzten Drittel jeder Halbzeit:\\nDruck [CPASSIVE01]+4 %[C] für jeden Feuer-Mitspieler"
+description.it = "[CPASSIVE01]Presagio della brace[C]\\nNell'ultimo terzo di ogni tempo:\\npressione [CPASSIVE01]+4%[C] per ogni compagno Fuoco"
+description.pt = "[CPASSIVE01]Presságio da brasa[C]\\nNo último terço de cada parte:\\npressão [CPASSIVE01]+4%[C] para cada colega de Fogo"
+description.ja = "[CPASSIVE01]熾火の予兆[C]\\n各ハーフの最後の3分の1：\\n火属性の味方全員のプレッシャー[CPASSIVE01]+4％[C]"
+description.zh_hans = "[CPASSIVE01]余烬之预兆[C]\\n每个半场的最后三分之一：所有火属性的队友的压迫[CPASSIVE01]+4%[C]"
+description.zh_hant = "[CPASSIVE01]餘燼之預兆[C]\\n每個半場的最後三分之一：所有火屬性的隊友的壓迫[CPASSIVE01]+4%[C]"

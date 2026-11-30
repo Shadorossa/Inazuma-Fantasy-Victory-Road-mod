@@ -1,0 +1,13 @@
+type = "VRFW.Game.Code"
+schema = 2
+
+# Shop redirect.
+
+# () -> n, from 1, to 1, … from n, to n: a shop id (number) or a mod's shop key (text) each.
+[[VRFW.Command]]
+name = "CMND_VRFW_SHOP_REDIRECTS"
+handler = "ShopRedirects.List"
+
+[[VRFW.Command]]
+name = "CMND_VRFW_SHOP_SCREENS"
+handler = "ShopRedirects.Screens"

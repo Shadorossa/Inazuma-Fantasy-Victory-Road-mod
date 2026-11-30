@@ -1,0 +1,50 @@
+type = "VRFW.Framework.Migration"
+# Legendary AI was the module VictoryRoadDeluxeAI of VictoryRoadDeluxe (Parts/LegendaryAI, a mod of its own on the Mods
+# screen); it is VictoryRoadDeluxe's own now (Match/Ai/), switched live by the row legendary_ai (owner 2026-11-28,
+# docs/plans/mod-domain-layout.md «left 7»). A player keeps his three rows, his config.toml overrides and the module's
+# on / off: on when it was enabled, off when he had switched it off, the row's default (on) when he never had it.
+schema = 1
+number = 1501
+id = "VictoryRoadDeluxe.legendary_ai_fold"
+description = "The module Legendary AI (VictoryRoadDeluxeAI) becomes VictoryRoadDeluxe's row Legendary AI: its rows, overrides and on / off are kept"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_option_row"
+from = "VictoryRoadDeluxeAI.rival_difficulty"
+to = "VictoryRoadDeluxe.rival_difficulty"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_option_row"
+from = "VictoryRoadDeluxeAI.canon_chronicle_battles"
+to = "VictoryRoadDeluxe.canon_chronicle_battles"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_option_row"
+from = "VictoryRoadDeluxeAI.user_shot_zone_box"
+to = "VictoryRoadDeluxe.user_shot_zone_box"
+if_target = "keep_target"
+
+# The module's config.toml overrides ([mods.VictoryRoadDeluxeAI.legendary_ai] ...) become VictoryRoadDeluxe's; before
+# the next step, which removes the module's config sections.
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+file = "{data}/config.toml"
+from = "mods.VictoryRoadDeluxeAI.*"
+to = "mods.VictoryRoadDeluxe.*"
+if_target = "keep_target"
+
+# The module's own switch becomes the live switch row; the module leaves the mod lists.
+[[VRFW.Framework.MigrationStep]]
+kind = "mod_to_option_row"
+id = "VictoryRoadDeluxeAI"
+to = "VictoryRoadDeluxe.legendary_ai"
+if_target = "keep_target"
+
+# Its changelog is VictoryRoadDeluxe's.
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{state}/changelog_seen.json"
+key = "mods.VictoryRoadDeluxeAI"

@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11729100"  # Lior Morrissey
+moves = [
+  { move = 0x3B8D915B, level = 13 },                        # Meteor Shower
+  { move = 0x4741C0E8, level = 20 },                        # Steeple Shot
+  { move = 0xB3BD79DA, level = 30 },                        # Patriot Shot
+  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
+]
+
+[[edit.cards]]
+id = 0xFEEBB898  # FW/MF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 282, control = 243, technique = 205, pressure = 169, physical = 213, intelligence = 180, agility = 185, freedom = 228 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Lior Morrissey: Torpedo
+[[edit.embed.add]]
+id = "c11729100_torpedo"
+blocks = ["ievr_b_count_water_polo_club_team_max3", "ievr_b_techniquepower_self_shoot_4", "ievr_b_card_c11729100"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11729100"
+passive = "c11729100_torpedo"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11729100"
+tags = ["striker", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11729100"
+passive = "signature_c11729100"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11729100"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Torpedo[C]\\nPer teammate from [CPASSIVE01]Water Polo Club[C] on the pitch:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+4%[C] (max 3)"
+description.es = "[CPASSIVE01]Torpedo[C]\\nPor cada aliado de [CPASSIVE01]Club de waterpolo[C] en el campo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+4 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Torpille[C]\\nPar allié de [CPASSIVE01]Club de water-polo[C] sur le terrain :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+4 %[C] (max 3)"
+description.de = "[CPASSIVE01]Torpedo[C]\\nPro Mitspieler von [CPASSIVE01]Wasserballclub[C] auf dem Platz:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+4 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Siluro[C]\\nPer ogni alleato di [CPASSIVE01]Club di pallanuoto[C] in campo:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+4%[C] (max 3)"
+description.pt = "[CPASSIVE01]Torpedo[C]\\nPor cada aliado de [CPASSIVE01]Clube de Polo Aquático[C] em campo:\\npoder de [CPASSIVE01]remate[C] [CPASSIVE01]+4%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]魚雷[C]\\nピッチ上の[CPASSIVE01]水球部[C]の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
+description.zh_hans = "[CPASSIVE01]鱼雷[C]\\n场上每有1名[CPASSIVE01]水球社[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]魚雷[C]\\n場上每有1名[CPASSIVE01]水球社[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（最多3名）"

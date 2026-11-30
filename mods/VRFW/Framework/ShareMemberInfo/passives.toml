@@ -1,0 +1,12 @@
+type = "VRFW.Share.MemberInfo"
+# Each member of an exported team file and the player of a player file carry the passives chosen for his card (Scripts/passive_config.lua,
+# ShareMember.Passives; docs/framework/passive-config.md). Information only: an import never writes them.
+schema = 1
+
+[[add]]
+id = "passives"
+kinds = ["team", "player"]
+field = "VRFW.passives"
+provide = "ShareMember.Passives"
+# what a team member converted from a team file takes (share-files.md «Team files»)
+member = { passives = "slots" }

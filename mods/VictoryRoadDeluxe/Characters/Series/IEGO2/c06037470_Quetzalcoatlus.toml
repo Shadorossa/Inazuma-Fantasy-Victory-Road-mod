@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c06037470"  # Quetzalcoatlus
+moves = [
+  { move = 0xBA662B00, level = 1 },                         # Pterrordactyl Swoop
+  { move = 0xE0549BE6, level = 20 },                        # Easy Breezy Kid
+  { move = 0xAF150D21, level = 39 },                        # Swallow Counter
+  { move = 0xEEFFAE21, level = 59 },                        # Jungle Jam
+]
+
+[[edit.cards]]
+id = 0x7ED6BC9F  # DF/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 227, control = 211, technique = 184, pressure = 279, physical = 219, intelligence = 331, agility = 231, freedom = 225 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c06037470_flight_of_the_quetzal"
+blocks = ["cs_when_technique_result_won_by_teammate", "cs_by_acrobat", "cs_outcome_succeeds", "cs_stack_max3_0s_per_half", "cs_techniquepower_self_block_4", "cs_card_c06037470"]
+icon = "VictoryRoadDeluxe.passive_block_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06037470"
+passive = "c06037470_flight_of_the_quetzal"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06037470"
+tags = ["beast", "acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c06037470"
+passive = "signature_c06037470"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06037470"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Flight of the Quetzal[C]\\nWhen a «Acrobat» teammate wins with a technique:\\n[CPASSIVE01]block[C] power [CPASSIVE01]+4%[C] (stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Vuelo del quetzal[C]\\nCuando un compañero «Acróbata» gana con una supertécnica:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+4 %[C] (acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Vol du quetzal[C]\\nQuand un coéquipier «Acrobate» gagne avec une supertechnique :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+4 %[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Flug des Quetzals[C]\\nWenn ein «Akrobat»-Mitspieler mit einer Technik gewinnt:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+4 %[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Volo del quetzal[C]\\nQuando un compagno «Acrobata» vince con una supertecnica:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+4%[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Voo do quetzal[C]\\nQuando um colega «Acrobata» ganha com uma supertécnica:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+4%[C] (acumulável até 3 vezes por parte)"
+description.ja = "[CPASSIVE01]ケツァールの飛翔[C]\\n「アクロバット」の味方の必殺技の成功時：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]格查尔鸟之翔[C]\\n「杂技型」的队友的必杀技成功时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]格查爾鳥之翔[C]\\n「雜技型」的隊友的必殺技成功時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"

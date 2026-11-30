@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11210160"  # Hugo Severian
+moves = [
+  { move = 0x19B4B151, level = 13 },                        # Great Blaster
+  { move = 0xB0F8060A, level = 20 },                        # Ozone Flayer
+  { move = 0x828A53C8, level = 30 },                        # Plasma Ball
+  { move = 0x19BA3BFC, level = 30 },                        # Dance on Air
+]
+
+[[edit.cards]]
+id = 0xC2D4BBF7  # FW/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 336, control = 248, technique = 247, pressure = 192, physical = 197, intelligence = 216, agility = 171, freedom = 234 }
+cells = { rogue_rarity = 3 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Hugo Severian: Hugo's Lightning
+[[edit.embed.add]]
+id = "c11210160_hugo_s_lightning"
+blocks = ["ievr_b_when_dash_by_self", "ievr_b_stack_max3_20s", "ievr_b_techniquepower_self_shoot_3", "ievr_b_card_c11210160"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11210160"
+passive = "c11210160_hugo_s_lightning"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11210160"
+tags = ["striker", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11210160"
+passive = "signature_c11210160"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11210160"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Hugo's Lightning[C]\\nOn sprinting: [CPASSIVE01]shot[C] power [CPASSIVE01]+3%[C] for 20 s\\n(stacks up to 3 times)"
+description.es = "[CPASSIVE01]Rayo de Hugo[C]\\nAl esprintar: poder de [CPASSIVE01]tiro[C] [CPASSIVE01]+3 %[C] durante 20 s\\n(acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Éclair d'Hugo[C]\\nEn sprintant : puissance de [CPASSIVE01]tir[C] [CPASSIVE01]+3 %[C] pendant 20 s\\n(cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Hugos Blitz[C]\\nBeim Sprinten: [CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+3 %[C] für 20 s\\n(bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Fulmine di Hugo[C]\\nQuando scatta: potenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+3%[C] per 20 s\\n(cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Raio de Hugo[C]\\nAo fazer um sprint:\\npoder de [CPASSIVE01]remate[C] [CPASSIVE01]+3%[C] durante 20 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]ヒューゴの稲妻[C]\\nダッシュ時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]雨果之雷[C]\\n冲刺时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]（持续20秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]雨果之雷[C]\\n衝刺時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]（持續20秒，最多疊加3次）"

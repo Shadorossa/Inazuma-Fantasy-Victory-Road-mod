@@ -1,0 +1,936 @@
+type = "VRFW.Game.Text"
+# Contact map screen texts: menu_text rows read by id = crc32(row id); %s / %d are filled by the script.
+
+schema = 2
+table = "menu_text"
+
+# the button guide of the item shelf (pad X / keyboard FUNC2)
+[[add]]
+id = "vrfw_cm_shop_btn"
+text.en = "Items"
+text.es = "Objetos"
+text.fr = "Objets"
+text.de = "Gegenstände"
+text.it = "Oggetti"
+text.pt = "Objetos"
+text.ja = "アイテム"
+text.zh_hans = "道具"
+text.zh_hant = "道具"
+
+# the card's requirement rows: a player to sign / an item to get (%s = its name)
+[[add]]
+id = "vrfw_cm_req_sign"
+text.en = "Sign %s"
+text.es = "Ficha a %s"
+text.fr = "Recrute %s"
+text.de = "Verpflichte %s"
+text.it = "Ingaggia %s"
+text.pt = "Contrata %s"
+text.ja = "%sを仲間にする"
+text.zh_hans = "签下%s"
+text.zh_hant = "簽下%s"
+
+[[add]]
+id = "vrfw_cm_req_get"
+text.en = "Get %s"
+text.es = "Obtén %s"
+text.fr = "Obtiens %s"
+text.de = "Hol dir %s"
+text.it = "Ottieni %s"
+text.pt = "Obtém %s"
+text.ja = "%sを入手"
+text.zh_hans = "获得%s"
+text.zh_hant = "獲得%s"
+
+# a map / zone line: players signed / players on it
+[[add]]
+id = "vrfw_cm_count"
+text.en = "Signed: %d / %d"
+text.es = "Fichados: %d / %d"
+text.fr = "Recrutés : %d / %d"
+text.de = "Verpflichtet: %d / %d"
+text.it = "Ingaggiati: %d / %d"
+text.pt = "Contratados: %d / %d"
+text.ja = "加入済み：%d / %d"
+text.zh_hans = "已签约：%d / %d"
+text.zh_hant = "已簽約：%d / %d"
+
+# a player's card: level, price and the price's currency
+[[add]]
+id = "vrfw_cm_level_price"
+text.en = "Lv. %d  ·  %d %s"
+text.es = "Nv. %d  ·  %d %s"
+text.fr = "Niv. %d  ·  %d %s"
+text.it = "Liv. %d  ·  %d %s"
+text.pt = "Nv. %d  ·  %d %s"
+text.ja = "Lv.%d　%d %s"
+text.zh_hans = "Lv.%d　%d %s"
+text.zh_hant = "Lv.%d　%d %s"
+text.same_in_all = true
+
+# a requirement: that player in the club
+[[add]]
+id = "vrfw_cm_req_player"
+text.en = "%s in your club"
+text.es = "%s en tu club"
+text.fr = "%s dans ton club"
+text.de = "%s in deinem Verein"
+text.it = "%s nel tuo club"
+text.pt = "%s no teu clube"
+text.ja = "%sがクラブにいる"
+text.zh_hans = "俱乐部中有%s"
+text.zh_hant = "俱樂部中有%s"
+
+# a requirement: an item, how many, how many the player has
+[[add]]
+id = "vrfw_cm_req_item"
+text.en = "%s x%d (you have %d)"
+text.es = "%s x%d (tienes %d)"
+text.fr = "%s x%d (tu en as %d)"
+text.de = "%s x%d (du hast %d)"
+text.it = "%s x%d (ne hai %d)"
+text.pt = "%s x%d (tens %d)"
+text.ja = "%s x%d（所持 %d）"
+text.zh_hans = "%s x%d（持有 %d）"
+text.zh_hant = "%s x%d（持有 %d）"
+
+# a player without requirements
+[[add]]
+id = "vrfw_cm_no_req"
+text.en = "No requirements"
+text.es = "Sin requisitos"
+text.fr = "Aucune condition"
+text.de = "Keine Bedingungen"
+text.it = "Nessun requisito"
+text.pt = "Sem requisitos"
+text.ja = "条件なし"
+text.zh_hans = "无条件"
+text.zh_hant = "無條件"
+
+[[add]]
+id = "vrfw_cm_state_ready"
+text.en = "You can sign him now!"
+text.es = "¡Puedes ficharlo!"
+text.fr = "Tu peux le recruter !"
+text.de = "Du kannst ihn verpflichten!"
+text.it = "Puoi ingaggiarlo!"
+text.pt = "Já o podes contratar!"
+text.ja = "スカウトできる！"
+text.zh_hans = "可以签下他！"
+text.zh_hant = "可以簽下他！"
+
+# a player whose requirements or price are not met
+[[add]]
+id = "vrfw_cm_state_missing"
+text.en = "You don't meet his terms yet"
+text.es = "Aún no cumples lo que pide"
+text.fr = "Tu ne remplis pas encore ses conditions"
+text.de = "Du erfüllst seine Bedingungen noch nicht"
+text.it = "Non soddisfi ancora le sue condizioni"
+text.pt = "Ainda não cumpres o que pede"
+text.ja = "まだ条件を満たしていない"
+text.zh_hans = "尚未满足条件"
+text.zh_hant = "尚未滿足條件"
+
+# a player already signed from the map
+[[add]]
+id = "vrfw_cm_state_done"
+text.en = "Already signed"
+text.es = "Ya fichado"
+text.fr = "Déjà recruté"
+text.de = "Bereits verpflichtet"
+text.it = "Già ingaggiato"
+text.pt = "Já contratado"
+text.ja = "加入済み"
+text.zh_hans = "已签约"
+text.zh_hant = "已簽約"
+
+# a Connection Map tile not open yet
+[[add]]
+id = "vrfw_cm_state_locked"
+text.en = "Locked: sign the linked players first"
+text.es = "Bloqueado: ficha antes a los jugadores enlazados"
+text.fr = "Verrouillé : recrute d'abord les joueurs liés"
+text.de = "Gesperrt: verpflichte zuerst die verbundenen Spieler"
+text.it = "Bloccato: ingaggia prima i giocatori collegati"
+text.pt = "Bloqueado: contrata primeiro os jogadores ligados"
+text.ja = "ロック中：つながっている選手を先にスカウトしよう"
+text.zh_hans = "未开放：先签下相连的球员"
+text.zh_hant = "未開放：先簽下相連的球員"
+
+# a Connection Map tile whose player is signed elsewhere (office page, pachanga, another map)
+[[add]]
+id = "vrfw_cm_gate"
+text.en = "Have %s in your club to open the way"
+text.es = "Ten a %s en tu club para abrir el camino"
+text.fr = "Aie %s dans ton club pour ouvrir la voie"
+text.de = "Hab %s in deinem Verein, um den Weg zu öffnen"
+text.it = "Avere %s nel tuo club apre la strada"
+text.pt = "Tem %s no teu clube para abrir o caminho"
+text.ja = "%sをクラブに入れると道が開く"
+text.zh_hans = "俱乐部中有%s即可开路"
+text.zh_hant = "俱樂部中有%s即可開路"
+
+# a gate tile passed
+[[add]]
+id = "vrfw_cm_gate_done"
+text.en = "Way open"
+text.es = "Camino abierto"
+text.fr = "Voie ouverte"
+text.de = "Weg offen"
+text.it = "Strada aperta"
+text.pt = "Caminho aberto"
+text.ja = "道が開いた"
+text.zh_hans = "道路已开"
+text.zh_hant = "道路已開"
+
+# a Connection Map tile that passes by itself (story / treasure tiles of the original)
+[[add]]
+id = "vrfw_cm_open_tile"
+text.en = "Free passage"
+text.es = "Paso libre"
+text.fr = "Passage libre"
+text.de = "Freier Durchgang"
+text.it = "Passaggio libero"
+text.pt = "Passagem livre"
+text.ja = "通過できる"
+text.zh_hans = "可以通过"
+text.zh_hant = "可以通過"
+
+# the Connection Map's first tile
+[[add]]
+id = "vrfw_cm_start"
+text.en = "Start"
+text.es = "Inicio"
+text.fr = "Départ"
+text.it = "Inizio"
+text.pt = "Início"
+text.ja = "スタート"
+text.zh_hans = "起点"
+text.zh_hant = "起點"
+text.same_in_all = true
+
+[[add]]
+id = "vrfw_cm_ask"
+text.en = "Sign %s (Lv. %d) for %d %s?"
+text.es = "¿Fichar a %s (Nv. %d) por %d %s?"
+text.fr = "Recruter %s (Niv. %d) pour %d %s ?"
+text.de = "%s (Lv. %d) für %d %s verpflichten?"
+text.it = "Ingaggiare %s (Liv. %d) per %d %s?"
+text.pt = "Contratar %s (Nv. %d) por %d %s?"
+text.ja = "%s（Lv.%d）を%d %sでスカウトする？"
+text.zh_hans = "签下%s（Lv.%d），花费%d %s？"
+text.zh_hant = "簽下%s（Lv.%d），花費%d %s？"
+
+# after signing
+[[add]]
+id = "vrfw_cm_joined"
+text.en = "%s joined the team!"
+text.es = "¡%s se ha unido al equipo!"
+text.fr = "%s a rejoint l'équipe !"
+text.de = "%s ist dem Team beigetreten!"
+text.it = "%s si è unito alla squadra!"
+text.pt = "%s juntou-se à equipa!"
+text.ja = "%sが仲間になった！"
+text.zh_hans = "%s加入了球队！"
+text.zh_hant = "%s加入了球隊！"
+
+# not enough currency: price, currency, how much the player has
+[[add]]
+id = "vrfw_cm_need_price"
+text.en = "You need %d %s (you have %d)."
+text.es = "Necesitas %d %s (tienes %d)."
+text.fr = "Il te faut %d %s (tu en as %d)."
+text.de = "Du brauchst %d %s (du hast %d)."
+text.it = "Ti servono %d %s (ne hai %d)."
+text.pt = "Precisas de %d %s (tens %d)."
+text.ja = "%d %sが必要（所持 %d）。"
+text.zh_hans = "需要%d %s（持有%d）。"
+text.zh_hant = "需要%d %s（持有%d）。"
+
+# requirements not met: the missing lines follow
+[[add]]
+id = "vrfw_cm_need_reqs"
+text.en = "You still need:\n%s"
+text.es = "Aún te falta:\n%s"
+text.fr = "Il te manque encore :\n%s"
+text.de = "Dir fehlt noch:\n%s"
+text.it = "Ti manca ancora:\n%s"
+text.pt = "Ainda te falta:\n%s"
+text.ja = "まだ足りない：\n%s"
+text.zh_hans = "还缺少：\n%s"
+text.zh_hant = "還缺少：\n%s"
+
+# the club's bank is full
+[[add]]
+id = "vrfw_cm_bank_full"
+text.en = "Your player bank is full."
+text.es = "Tu banco de jugadores está lleno."
+text.fr = "Ta réserve de joueurs est pleine."
+text.de = "Deine Spielerbank ist voll."
+text.it = "La tua riserva di giocatori è piena."
+text.pt = "O teu banco de jogadores está cheio."
+text.ja = "選手バンクがいっぱい。"
+text.zh_hans = "球员库已满。"
+text.zh_hant = "球員庫已滿。"
+
+# the player is already in the club
+[[add]]
+id = "vrfw_cm_owned"
+text.en = "He is already in your club."
+text.es = "Ya está en tu club."
+text.fr = "Il est déjà dans ton club."
+text.de = "Er ist schon in deinem Verein."
+text.it = "È già nel tuo club."
+text.pt = "Já está no teu clube."
+text.ja = "すでにクラブにいる。"
+text.zh_hans = "他已在俱乐部中。"
+text.zh_hant = "他已在俱樂部中。"
+
+# signing failed
+[[add]]
+id = "vrfw_cm_failed"
+text.en = "The signing failed."
+text.es = "No se ha podido fichar."
+text.fr = "Le recrutement a échoué."
+text.de = "Die Verpflichtung ist fehlgeschlagen."
+text.it = "Ingaggio non riuscito."
+text.pt = "Não foi possível contratar."
+text.ja = "スカウトできなかった。"
+text.zh_hans = "签约失败。"
+text.zh_hant = "簽約失敗。"
+
+# an item for sale: name, price, currency, how many the player has
+[[add]]
+id = "vrfw_cm_shop_row"
+text.en = "%s  ·  %d %s  (you have %d)"
+text.es = "%s  ·  %d %s  (tienes %d)"
+text.fr = "%s  ·  %d %s  (tu en as %d)"
+text.de = "%s  ·  %d %s  (du hast %d)"
+text.it = "%s  ·  %d %s  (ne hai %d)"
+text.pt = "%s  ·  %d %s  (tens %d)"
+text.ja = "%s　%d %s（所持 %d）"
+text.zh_hans = "%s　%d %s（持有 %d）"
+text.zh_hant = "%s　%d %s（持有 %d）"
+
+# buy one item: name, price, currency
+[[add]]
+id = "vrfw_cm_shop_ask"
+text.en = "Buy %s for %d %s?"
+text.es = "¿Comprar %s por %d %s?"
+text.fr = "Acheter %s pour %d %s ?"
+text.de = "%s für %d %s kaufen?"
+text.it = "Comprare %s per %d %s?"
+text.pt = "Comprar %s por %d %s?"
+text.ja = "%sを%d %sで買う？"
+text.zh_hans = "购买%s，花费%d %s？"
+text.zh_hant = "購買%s，花費%d %s？"
+
+# after buying
+[[add]]
+id = "vrfw_cm_shop_bought"
+text.en = "You got %s."
+text.es = "Has conseguido %s."
+text.fr = "Tu as obtenu %s."
+text.de = "Du hast %s erhalten."
+text.it = "Hai ottenuto %s."
+text.pt = "Obtiveste %s."
+text.ja = "%sを手に入れた。"
+text.zh_hans = "获得了%s。"
+text.zh_hant = "獲得了%s。"
+
+# no item for sale here
+[[add]]
+id = "vrfw_cm_shop_empty"
+text.en = "No items for sale here."
+text.es = "Aquí no se vende ningún objeto."
+text.fr = "Aucun objet en vente ici."
+text.de = "Hier gibt es keine Gegenstände."
+text.it = "Qui non si vende nessun oggetto."
+text.pt = "Aqui não se vende nenhum objeto."
+text.ja = "ここで売っているアイテムはない。"
+text.zh_hans = "这里没有出售的道具。"
+text.zh_hant = "這裡沒有出售的道具。"
+
+# no room for the item
+[[add]]
+id = "vrfw_cm_bag_full"
+text.en = "You can't carry more."
+text.es = "No te caben más."
+text.fr = "Tu ne peux pas en porter plus."
+text.de = "Du kannst nicht mehr tragen."
+text.it = "Non puoi portarne altri."
+text.pt = "Não cabem mais."
+text.ja = "これ以上持てない。"
+text.zh_hans = "无法携带更多。"
+text.zh_hant = "無法攜帶更多。"
+
+# a zone pin's card: what Accept does
+[[add]]
+id = "vrfw_cm_zone_hint"
+text.en = "Accept: see its players"
+text.es = "Aceptar: ver a sus jugadores"
+text.fr = "Valider : voir ses joueurs"
+text.de = "Bestätigen: Spieler ansehen"
+text.it = "Conferma: vedi i giocatori"
+text.pt = "Aceitar: ver os jogadores"
+text.ja = "決定：選手を見る"
+text.zh_hans = "确定：查看球员"
+text.zh_hant = "確定：查看球員"
+
+# a player not open yet on the Connection Map
+[[add]]
+id = "vrfw_cm_unknown"
+text.en = "???"
+text.ja = "？？？"
+text.zh_hans = "？？？"
+text.zh_hant = "？？？"
+text.same_in_all = true
+
+# a requirement: the level of the team in use (needed, current)
+[[add]]
+id = "vrfw_cm_req_team_level"
+text.en = "Team level %d (yours: %d)"
+text.es = "Nivel del equipo %d (tienes %d)"
+text.fr = "Niveau d'équipe %d (le tien : %d)"
+text.de = "Teamstufe %d (deine: %d)"
+text.it = "Livello squadra %d (il tuo: %d)"
+text.pt = "Nível da equipa %d (o teu: %d)"
+text.ja = "チームレベル%d（現在%d）"
+text.zh_hans = "球队等级%d（当前%d）"
+text.zh_hant = "球隊等級%d（目前%d）"
+
+# a requirement: players of an element / a position in the club (label, needed, current)
+[[add]]
+id = "vrfw_cm_req_elem"
+text.en = "%s x%d (you have %d)"
+text.es = "%s x%d (tienes %d)"
+text.fr = "%s x%d (tu en as %d)"
+text.de = "%s x%d (du hast %d)"
+text.it = "%s x%d (ne hai %d)"
+text.pt = "%s x%d (tens %d)"
+text.ja = "%s x%d（所持 %d）"
+text.zh_hans = "%s x%d（持有 %d）"
+text.zh_hant = "%s x%d（持有 %d）"
+
+# a requirement: matches won in this save (needed, current)
+[[add]]
+id = "vrfw_cm_req_wins"
+text.en = "Matches won: %d (so far %d)"
+text.es = "Partidos ganados: %d (llevas %d)"
+text.fr = "Matchs gagnés : %d (déjà %d)"
+text.de = "Gewonnene Spiele: %d (bisher %d)"
+text.it = "Partite vinte: %d (finora %d)"
+text.pt = "Jogos ganhos: %d (já tens %d)"
+text.ja = "勝利した試合：%d（現在%d）"
+text.zh_hans = "获胜场数：%d（当前%d）"
+text.zh_hant = "獲勝場數：%d（目前%d）"
+
+# a requirement: goals scored in this save (needed, current)
+[[add]]
+id = "vrfw_cm_req_goals"
+text.en = "Goals scored: %d (so far %d)"
+text.es = "Goles marcados: %d (llevas %d)"
+text.fr = "Buts marqués : %d (déjà %d)"
+text.de = "Erzielte Tore: %d (bisher %d)"
+text.it = "Gol segnati: %d (finora %d)"
+text.pt = "Golos marcados: %d (já tens %d)"
+text.ja = "得点：%d（現在%d）"
+text.zh_hans = "进球数：%d（当前%d）"
+text.zh_hant = "進球數：%d（目前%d）"
+
+# label: players of the wind element
+[[add]]
+id = "vrfw_cm_elem_1"
+text.en = "Wind players"
+text.es = "Jugadores de aire"
+text.fr = "Joueurs Vent"
+text.de = "Wind-Spieler"
+text.it = "Giocatori Vento"
+text.pt = "Jogadores de ar"
+text.ja = "風属性の選手"
+text.zh_hans = "风属性球员"
+text.zh_hant = "風屬性球員"
+
+# label: players of the forest element
+[[add]]
+id = "vrfw_cm_elem_2"
+text.en = "Forest players"
+text.es = "Jugadores de bosque"
+text.fr = "Joueurs Bois"
+text.de = "Wald-Spieler"
+text.it = "Giocatori Bosco"
+text.pt = "Jogadores de bosque"
+text.ja = "林属性の選手"
+text.zh_hans = "林属性球员"
+text.zh_hant = "林屬性球員"
+
+# label: players of the fire element
+[[add]]
+id = "vrfw_cm_elem_3"
+text.en = "Fire players"
+text.es = "Jugadores de fuego"
+text.fr = "Joueurs Feu"
+text.de = "Feuer-Spieler"
+text.it = "Giocatori Fuoco"
+text.pt = "Jogadores de fogo"
+text.ja = "火属性の選手"
+text.zh_hans = "火属性球员"
+text.zh_hant = "火屬性球員"
+
+# label: players of the mountain element
+[[add]]
+id = "vrfw_cm_elem_4"
+text.en = "Mountain players"
+text.es = "Jugadores de montaña"
+text.fr = "Joueurs Terre"
+text.de = "Berg-Spieler"
+text.it = "Giocatori Montagna"
+text.pt = "Jogadores de montanha"
+text.ja = "山属性の選手"
+text.zh_hans = "山属性球员"
+text.zh_hant = "山屬性球員"
+
+# label: players of the void element
+[[add]]
+id = "vrfw_cm_elem_5"
+text.en = "Void players"
+text.es = "Jugadores de vacío"
+text.fr = "Joueurs Néant"
+text.de = "Leere-Spieler"
+text.it = "Giocatori Vuoto"
+text.pt = "Jogadores de vazio"
+text.ja = "無属性の選手"
+text.zh_hans = "无属性球员"
+text.zh_hant = "無屬性球員"
+
+# label: goalkeepers
+[[add]]
+id = "vrfw_cm_pos_1"
+text.en = "Goalkeepers"
+text.es = "Porteros"
+text.fr = "Gardiens"
+text.de = "Torhüter"
+text.it = "Portieri"
+text.pt = "Guarda-redes"
+text.ja = "GK"
+text.zh_hans = "门将"
+text.zh_hant = "門將"
+
+# label: forwards
+[[add]]
+id = "vrfw_cm_pos_2"
+text.en = "Forwards"
+text.es = "Delanteros"
+text.fr = "Attaquants"
+text.de = "Stürmer"
+text.it = "Attaccanti"
+text.pt = "Avançados"
+text.ja = "FW"
+text.zh_hans = "前锋"
+text.zh_hant = "前鋒"
+
+# label: midfielders
+[[add]]
+id = "vrfw_cm_pos_3"
+text.en = "Midfielders"
+text.es = "Centrocampistas"
+text.fr = "Milieux"
+text.de = "Mittelfeldspieler"
+text.it = "Centrocampisti"
+text.pt = "Médios"
+text.ja = "MF"
+text.zh_hans = "中场"
+text.zh_hant = "中場"
+
+# label: defenders
+[[add]]
+id = "vrfw_cm_pos_4"
+text.en = "Defenders"
+text.es = "Defensas"
+text.fr = "Défenseurs"
+text.de = "Verteidiger"
+text.it = "Difensori"
+text.pt = "Defesas"
+text.ja = "DF"
+text.zh_hans = "后卫"
+text.zh_hant = "後衛"
+
+# a player signed only in story mode: the card's line and the notice on Accept
+[[add]]
+id = "vrfw_cm_story_only"
+text.en = "Recruited in story mode"
+text.es = "Se ficha en el modo historia"
+text.fr = "Se recrute en mode histoire"
+text.de = "Wird im Story-Modus verpflichtet"
+text.it = "Si ingaggia in modalità storia"
+text.pt = "Contrata-se no modo história"
+text.ja = "ストーリーモードでスカウト"
+text.zh_hans = "在剧情模式中招募"
+text.zh_hant = "在劇情模式中招募"
+
+# Mark shown in the header while the debug reveal_all mode is on.
+[[add]]
+id = "vrfw_reveal_all_mark"
+text.en = "VIEW MODE"
+text.es = "MODO VISTA"
+text.fr = "MODE APERÇU"
+text.de = "ANSICHTSMODUS"
+text.it = "MODALITÀ VISTA"
+text.pt = "MODO VISTA"
+text.ja = "閲覧モード"
+text.zh_hans = "浏览模式"
+text.zh_hant = "瀏覽模式"
+
+# a requirement of a team page: a match against that team won (the team's name)
+[[add]]
+id = "vrfw_cm_req_beat"
+text.en = "Beat %s"
+text.es = "Vence a %s"
+text.fr = "Battre %s"
+text.de = "Besiege %s"
+text.it = "Batti %s"
+text.pt = "Vence %s"
+text.ja = "%sに勝利"
+text.zh_hans = "击败%s"
+text.zh_hant = "擊敗%s"
+
+# a map of team pages with no team open yet
+[[add]]
+id = "vrfw_cm_teams_none"
+text.en = "No teams here yet: win a match against one of them."
+text.es = "Aún no hay equipos aquí: gana un partido contra uno de ellos."
+text.fr = "Aucune équipe ici pour l'instant : gagne un match contre l'une d'elles."
+text.de = "Noch keine Teams hier: Gewinne ein Spiel gegen eines von ihnen."
+text.it = "Ancora nessuna squadra qui: vinci una partita contro una di esse."
+text.pt = "Ainda não há equipas aqui: vence um jogo contra uma delas."
+text.ja = "まだチームがいません。いずれかのチームとの試合に勝利しよう。"
+text.zh_hans = "这里还没有队伍：赢下与其中一支队伍的比赛。"
+text.zh_hant = "這裡還沒有隊伍：贏下與其中一支隊伍的比賽。"
+
+# a requirement of a team page: a player of the club at a level (name, level)
+[[add]]
+id = "vrfw_cm_req_player_level"
+text.en = "%s at Lv. %d"
+text.es = "%s a Nv. %d"
+text.fr = "%s au Niv. %d"
+text.de = "%s auf St. %d"
+text.it = "%s al Liv. %d"
+text.pt = "%s no Nv. %d"
+text.ja = "%s Lv.%d以上"
+text.zh_hans = "%s 达到 Lv.%d"
+text.zh_hant = "%s 達到 Lv.%d"
+
+# a requirement of a team page: a harder win against that team (the team's name)
+[[add]]
+id = "vrfw_cm_req_beat_more"
+text.en = "Beat %s on a harder level"
+text.es = "Vence a %s en difícil"
+text.fr = "Battre %s en difficile"
+text.de = "Besiege %s auf schwerer Stufe"
+text.it = "Batti %s a difficoltà alta"
+text.pt = "Vence %s no difícil"
+text.ja = "%sに高難度で勝利"
+text.zh_hans = "在高难度下击败%s"
+text.zh_hant = "在高難度下擊敗%s"
+
+# a trial: keep the ball (part, of, seconds)
+[[add]]
+id = "vrfw_cm_trial_hold"
+text.en = "Trial %d/%d: keep the ball for %d s"
+text.es = "Prueba %d/%d: mantén el balón %d s"
+text.fr = "Essai %d/%d : garde le ballon %d s"
+text.de = "Probe %d/%d: halte den Ball %d s"
+text.it = "Prova %d/%d: tieni palla per %d s"
+text.pt = "Prova %d/%d: mantém a bola %d s"
+text.ja = "テスト %d/%d：%d秒ボールをキープ"
+text.zh_hans = "测试 %d/%d：控球%d秒"
+text.zh_hant = "測試 %d/%d：控球%d秒"
+
+# a trial: score goals in time (part, of, goals, seconds)
+[[add]]
+id = "vrfw_cm_trial_goals"
+text.en = "Trial %d/%d: score %d goals in %d s"
+text.es = "Prueba %d/%d: marca %d goles en %d s"
+text.fr = "Essai %d/%d : marque %d buts en %d s"
+text.de = "Probe %d/%d: erziele %d Tore in %d s"
+text.it = "Prova %d/%d: segna %d gol in %d s"
+text.pt = "Prova %d/%d: marca %d golos em %d s"
+text.ja = "テスト %d/%d：%d点を%d秒以内に"
+text.zh_hans = "测试 %d/%d：%d球，限时%d秒"
+text.zh_hant = "測試 %d/%d：%d球，限時%d秒"
+
+# a trial: win the ball (part, of, times)
+[[add]]
+id = "vrfw_cm_trial_steals"
+text.en = "Trial %d/%d: win the ball %d times"
+text.es = "Prueba %d/%d: roba el balón %d veces"
+text.fr = "Essai %d/%d : récupère le ballon %d fois"
+text.de = "Probe %d/%d: erobere den Ball %d-mal"
+text.it = "Prova %d/%d: ruba palla %d volte"
+text.pt = "Prova %d/%d: rouba a bola %d vezes"
+text.ja = "テスト %d/%d：ボールを%d回奪う"
+text.zh_hans = "测试 %d/%d：抢断%d次"
+text.zh_hant = "測試 %d/%d：搶斷%d次"
+
+# the button guide: play the focused player's trial
+[[add]]
+id = "vrfw_cm_trial_btn"
+text.en = "Trial"
+text.es = "Prueba"
+text.fr = "Essai"
+text.de = "Probe"
+text.it = "Prova"
+text.pt = "Prova"
+text.ja = "テスト"
+text.zh_hans = "测试"
+text.zh_hant = "測試"
+
+[[add]]
+id = "vrfw_cm_trial_ask"
+text.en = "Play the trial?\n%s"
+text.es = "¿Jugar la prueba?\n%s"
+text.fr = "Jouer l'essai ?\n%s"
+text.de = "Die Probe spielen?\n%s"
+text.it = "Giocare la prova?\n%s"
+text.pt = "Jogar a prova?\n%s"
+text.ja = "テストをプレイしますか？\n%s"
+text.zh_hans = "进行测试吗？\n%s"
+text.zh_hant = "進行測試嗎？\n%s"
+
+[[add]]
+id = "vrfw_cm_trial_fail"
+text.en = "The trial could not be started."
+text.es = "No se ha podido iniciar la prueba."
+text.fr = "Impossible de lancer l'essai."
+text.de = "Die Probe konnte nicht gestartet werden."
+text.it = "Impossibile avviare la prova."
+text.pt = "Não foi possível iniciar a prova."
+text.ja = "テストを開始できませんでした。"
+text.zh_hans = "无法开始测试。"
+text.zh_hant = "無法開始測試。"
+
+[[add]]
+id = "vrfw_cm_trial_passed"
+text.en = "Trial passed"
+text.es = "Prueba superada"
+text.fr = "Essai réussi"
+text.de = "Probe bestanden"
+text.it = "Prova superata"
+text.pt = "Prova superada"
+text.ja = "テスト合格"
+text.zh_hans = "测试通过"
+text.zh_hant = "測試通過"
+
+# the button guide: release the focused player from the club
+[[add]]
+id = "vrfw_cm_release_btn"
+text.en = "Release"
+text.es = "Dimitir"
+text.fr = "Libérer"
+text.de = "Entlassen"
+text.it = "Svincola"
+text.pt = "Dispensar"
+text.ja = "解雇"
+text.zh_hans = "解约"
+text.zh_hant = "解約"
+
+[[add]]
+id = "vrfw_cm_release_q"
+text.en = "Release %s? He will leave your club."
+text.es = "¿Quieres dimitir a %s? Dejará tu club."
+text.fr = "Libérer %s ? Il quittera ton club."
+text.de = "%s entlassen? Er verlässt deinen Verein."
+text.it = "Svincolare %s? Lascerà il tuo club."
+text.pt = "Dispensar %s? Vai sair do teu clube."
+text.ja = "%sを解雇しますか？クラブから外れます。"
+text.zh_hans = "要解约%s吗？他将离开你的俱乐部。"
+text.zh_hant = "要解約%s嗎？他將離開你的俱樂部。"
+
+[[add]]
+id = "vrfw_cm_release_done"
+text.en = "%s has left your club."
+text.es = "%s ha dejado tu club."
+text.fr = "%s a quitté ton club."
+text.de = "%s hat deinen Verein verlassen."
+text.it = "%s ha lasciato il tuo club."
+text.pt = "%s saiu do teu clube."
+text.ja = "%sがクラブを去りました。"
+text.zh_hans = "%s离开了你的俱乐部。"
+text.zh_hant = "%s離開了你的俱樂部。"
+
+[[add]]
+id = "vrfw_cm_release_fail"
+text.en = "This player could not be released. If he is in a squad, take him out of it first."
+text.es = "No se ha podido dimitir a este jugador. Si está en una plantilla, quítalo de ella primero."
+text.fr = "Impossible de libérer ce joueur. S'il est dans un effectif, retire-le d'abord."
+text.de = "Dieser Spieler konnte nicht entlassen werden. Ist er in einem Kader, nimm ihn zuerst heraus."
+text.it = "Impossibile svincolare questo giocatore. Se è in una rosa, toglilo prima."
+text.pt = "Não foi possível dispensar este jogador. Se estiver num plantel, tira-o primeiro."
+text.ja = "この選手は解雇できません。チームに入っている場合は先に外してください。"
+text.zh_hans = "无法解约该球员。如果他在阵容中，请先将他移出。"
+text.zh_hant = "無法解約該球員。如果他在陣容中，請先將他移出。"
+
+[[add]]
+id = "vrfw_cm_release_busy"
+text.en = "This player is part of a Mixi Max: undo it first."
+text.es = "Este jugador forma parte de un Mixi Max: deshazlo primero."
+text.fr = "Ce joueur fait partie d'un Mixi Max : annule-le d'abord."
+text.de = "Dieser Spieler ist Teil eines Mixi Max: Hebe es zuerst auf."
+text.it = "Questo giocatore fa parte di un Mixi Max: annullalo prima."
+text.pt = "Este jogador faz parte de um Mixi Max: desfá-lo primeiro."
+text.ja = "この選手はミキシマックス中です。先に解除してください。"
+text.zh_hans = "该球员处于混合最大化中：请先解除。"
+text.zh_hant = "該球員處於混合最大化中：請先解除。"
+
+# the help line of a contact set's team hub (the free-match list as the office)
+[[add]]
+id = "vrfw_cm_hub_help"
+text.en = "Choose a team to see the players you can sign."
+text.es = "Elige un equipo para ver los jugadores que puedes fichar."
+text.fr = "Choisis une équipe pour voir les joueurs que tu peux recruter."
+text.de = "Wähle ein Team, um die Spieler zu sehen, die du verpflichten kannst."
+text.it = "Scegli una squadra per vedere i giocatori che puoi ingaggiare."
+text.pt = "Escolhe uma equipa para ver os jogadores que podes contratar."
+text.ja = "チームを選ぶと、スカウトできる選手が表示されます。"
+text.zh_hans = "选择一支队伍，查看可以招募的球员。"
+text.zh_hant = "選擇一支隊伍，查看可以招募的球員。"
+
+# a team of the hub with no player to sign
+[[add]]
+id = "vrfw_cm_hub_empty"
+text.en = "This team has no players to sign."
+text.es = "Este equipo no tiene jugadores que fichar."
+text.fr = "Cette équipe n'a aucun joueur à recruter."
+text.de = "Dieses Team hat keine Spieler zum Verpflichten."
+text.it = "Questa squadra non ha giocatori da ingaggiare."
+text.pt = "Esta equipa não tem jogadores para contratar."
+text.ja = "このチームにはスカウトできる選手がいません。"
+text.zh_hans = "这支队伍没有可以招募的球员。"
+text.zh_hant = "這支隊伍沒有可以招募的球員。"
+
+# the cost line of a team page's player card, after the spirit's name and its element icon: the price, what the player has
+[[add]]
+id = "vrfw_cm_req_pay"
+text.en = "x%d (%d)"
+text.ja = "×%d（%d）"
+text.zh_hans = "×%d（%d）"
+text.zh_hant = "×%d（%d）"
+text.same_in_all = true
+
+# the requirement card of a player: its header, a plate's / the header's count (%s = the first number, coloured)
+[[add]]
+id = "vrfw_cm_req_title"
+text.en = "Requirements"
+text.es = "Requisitos"
+text.fr = "Conditions"
+text.de = "Voraussetzungen"
+text.it = "Requisiti"
+text.pt = "Requisitos"
+text.ja = "条件"
+text.zh_hans = "条件"
+text.zh_hant = "條件"
+
+[[add]]
+id = "vrfw_cm_req_count"
+text = "%s / %d"
+
+# a plate's name of a counted requirement (the plate shows have / need itself); elem: %s = the element / position
+[[add]]
+id = "vrfw_cm_req_team_level_short"
+text.en = "Team level"
+text.es = "Nivel del equipo"
+text.fr = "Niveau de l'équipe"
+text.de = "Teamstufe"
+text.it = "Livello della squadra"
+text.pt = "Nível da equipa"
+text.ja = "チームレベル"
+text.zh_hans = "队伍等级"
+text.zh_hant = "隊伍等級"
+
+[[add]]
+id = "vrfw_cm_req_elem_short"
+text.en = "%s players"
+text.es = "Jugadores de %s"
+text.fr = "Joueurs %s"
+text.de = "%s-Spieler"
+text.it = "Giocatori %s"
+text.pt = "Jogadores de %s"
+text.ja = "%sの選手"
+text.zh_hans = "%s球员"
+text.zh_hant = "%s球員"
+
+[[add]]
+id = "vrfw_cm_req_wins_short"
+text.en = "Matches won"
+text.es = "Partidos ganados"
+text.fr = "Matchs gagnés"
+text.de = "Gewonnene Spiele"
+text.it = "Partite vinte"
+text.pt = "Jogos ganhos"
+text.ja = "勝利数"
+text.zh_hans = "胜场"
+text.zh_hant = "勝場"
+
+[[add]]
+id = "vrfw_cm_req_goals_short"
+text.en = "Goals scored"
+text.es = "Goles marcados"
+text.fr = "Buts marqués"
+text.de = "Erzielte Tore"
+text.it = "Gol segnati"
+text.pt = "Golos marcados"
+text.ja = "得点数"
+text.zh_hans = "进球数"
+text.zh_hant = "進球數"
+
+# a team page: a player shown here who is signed on another page («Se ficha en: Raimon»)
+[[add]]
+id = "vrfw_cm_sold_at"
+text.en = "Signed on: %s"
+text.es = "Se ficha en: %s"
+text.fr = "Recrutement : %s"
+text.de = "Verpflichtung bei: %s"
+text.it = "Si ingaggia in: %s"
+text.pt = "Contrata-se em: %s"
+text.ja = "スカウト先: %s"
+text.zh_hans = "招募于：%s"
+text.zh_hant = "招募於：%s"
+
+# a ghost's card, under «Signed on»: Accept asks to open that team page
+[[add]]
+id = "vrfw_cm_go_hint"
+text.en = "Accept: go and sign him there"
+text.es = "Aceptar: ir a ficharlo allí"
+text.fr = "Valider : aller le recruter là-bas"
+text.de = "Bestätigen: dort verpflichten"
+text.it = "Conferma: vai a ingaggiarlo lì"
+text.pt = "Aceitar: ir contratá-lo lá"
+text.ja = "決定: そのチームでスカウトする"
+text.zh_hans = "确定：前往该队招募"
+text.zh_hant = "確定：前往該隊招募"
+
+# a ghost's window: the button that opens his home page / the one that closes the window
+[[add]]
+id = "vrfw_cm_go"
+text.en = "Go"
+text.es = "Ir"
+text.fr = "Y aller"
+text.de = "Hingehen"
+text.it = "Vai"
+text.pt = "Ir"
+text.ja = "行く"
+text.zh_hans = "前往"
+text.zh_hant = "前往"
+
+[[add]]
+id = "vrfw_cm_close"
+text.en = "Close"
+text.es = "Cerrar"
+text.fr = "Fermer"
+text.de = "Schließen"
+text.it = "Chiudi"
+text.pt = "Fechar"
+text.ja = "閉じる"
+text.zh_hans = "关闭"
+text.zh_hant = "關閉"

@@ -1,0 +1,25 @@
+type = "VRFW.Framework.Migration"
+# The game save stores a player's celebration as the crc of its id: the Cross celebrations now have Victory Road Deluxe ids.
+schema = 1
+number = 402
+id = "VictoryRoadDeluxe.cross_celebration_picks"
+description = "Players who picked a Cross celebration keep it"
+phase = "game_save"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["performanceId"]
+from = "IECross.*"
+to = "VictoryRoadDeluxe.*"
+names = [
+    "cross_endo", "cross_kazemaru", "cross_goenji", "cross_kidou", "cross_fubuki", "cross_someoka", "cross_tachimukai",
+    "cross_kabeyama", "cross_kiyama", "cross_fudou", "cross_sakuma", "cross_afuro", "cross_burn", "cross_gazel",
+    "cross_matsukaze", "cross_tsurugi", "cross_shindo", "cross_kirino", "cross_fei", "cross_nanobana", "cross_raimon",
+    "cross_otonashi", "cross_kino", "cross_goenji_royal", "cross_ulvida", "cross_toko", "cross_pose_cheerful",
+    "cross_pose_cool", "cross_pose_daring", "cross_pose_elegant",
+]
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"

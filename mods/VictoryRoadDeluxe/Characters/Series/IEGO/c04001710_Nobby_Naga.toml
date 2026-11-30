@@ -1,0 +1,75 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04001710"  # Nobby Naga
+moves = [
+  { move = 0xEFFC6FA8, level = 4 },                         # Warhead
+  { move = 0xC4D13C6B, level = 19 },                        # Katana Kick
+  { move = 0xC324C788, level = 37 },                        # Blast Mine
+  { move = 0x9FEEC7A9, level = 62 },                        # Gigaton Head
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0x4C472BA4, level = 1 },                         # wks00400
+]
+
+[[edit.cards]]
+id = 0xDF9E9165  # FW/MF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 161, control = 248, technique = 325, pressure = 174, physical = 207, intelligence = 177, agility = 132, freedom = 217 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Nobby Naga: Ancestral Hunger
+[[edit.embed.add]]
+id = "c04001710_ancestral_hunger"
+blocks = ["go_score_trailing", "go_techniquepower_self_shoot_5", "go_card_c04001710"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_trailing"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04001710"
+passive = "c04001710_ancestral_hunger"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04001710"
+tags = ["striker", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04001710"
+passive = "signature_c04001710"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04001710"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Ancestral Hunger[C]\\nWhen losing: [CPASSIVE01]shot[C] power [CPASSIVE01]+5%[C]"
+description.es = "[CPASSIVE01]Hambre ancestral[C]\\nSi va perdiendo: poder de [CPASSIVE01]tiro[C] [CPASSIVE01]+5 %[C]"
+description.fr = "[CPASSIVE01]Faim ancestrale[C]\\nSi son équipe est menée : puissance de [CPASSIVE01]tir[C] [CPASSIVE01]+5 %[C]"
+description.de = "[CPASSIVE01]Uralter Hunger[C]\\nBei Rückstand: [CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+5 %[C]"
+description.it = "[CPASSIVE01]Fame ancestrale[C]\\nSe è in svantaggio: potenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+5%[C]"
+description.pt = "[CPASSIVE01]Fome ancestral[C]\\nSe estiver a perder: poder de [CPASSIVE01]remate[C] [CPASSIVE01]+5%[C]"
+description.ja = "[CPASSIVE01]太古の飢え[C]\\nビハインド中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
+description.zh_hans = "[CPASSIVE01]远古之饥[C]\\n落后时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
+description.zh_hant = "[CPASSIVE01]遠古之飢[C]\\n落後時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"

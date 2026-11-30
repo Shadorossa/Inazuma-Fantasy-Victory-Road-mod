@@ -1,0 +1,73 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c08110120"  # Oliviero Albizzi
+moves = [
+  { move = 0xE38D3695, level = 13 },                        # Tricera Stops
+  { move = 0x04F493EC, level = 20 },                        # Dragon Rage Dunk
+  { move = 0x316A7390, level = 30 },                        # Land Dragon
+  { move = 0x536C5E5D, level = 38 },                        # Volcano Head
+]
+
+[[edit.cards]]
+id = 0x791E4910  # GK/FW · forest
+rank = 3
+growth = "normal"
+stats = { kick = 223, control = 190, technique = 153, pressure = 230, physical = 192, intelligence = 203, agility = 261, freedom = 261 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c08110120_dragon_s_fury"
+blocks = ["orion_other_family_dragon", "orion_other_techniquepower_team_6", "orion_other_card_c08110120"]
+icon = "VictoryRoadDeluxe.passive_forest_team"
+element = "forest"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c08110120"
+passive = "c08110120_dragon_s_fury"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c08110120"
+tags = ["wall", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.MoveFamily]]
+id = "orion_other_family_dragon"
+families = ["VictoryRoadDeluxe.Dragon"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "orion_other_card_c08110120"
+passive = "signature_c08110120"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c08110120"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Dragon's Fury[C]\\n[CPASSIVE01]Dragon Crash[C] technique power [CPASSIVE01]+6%[C]\\nfor the whole team"
+description.es = "[CPASSIVE01]Furia de dragón[C]\\nPoder de supertécnica [CPASSIVE01]Remate dragón[C] [CPASSIVE01]+6 %[C]\\npara todo el equipo"
+description.fr = "[CPASSIVE01]Fureur du dragon[C]\\nPuissance des supertechniques [CPASSIVE01]Choc du dragon[C] [CPASSIVE01]+6 %[C]\\npour toute l'équipe"
+description.de = "[CPASSIVE01]Drachenzorn[C]\\nStärke der [CPASSIVE01]Dragonball[C]-Supertechniken [CPASSIVE01]+6 %[C]\\nfür das ganze Team"
+description.it = "[CPASSIVE01]Furia del drago[C]\\nPotenza delle supertecniche [CPASSIVE01]Dragon Crash[C] [CPASSIVE01]+6%[C]\\nper tutta la squadra"
+description.pt = "[CPASSIVE01]Fúria do dragão[C]\\nPoder das supertécnicas [CPASSIVE01]Impacto Dragão[C] [CPASSIVE01]+6%[C]\\npara toda a equipa"
+description.ja = "[CPASSIVE01]龍の怒り[C]\\nチーム全員の[CPASSIVE01]ドラゴンクラッシュ[C]系の必殺技の威力[CPASSIVE01]+6％[C]"
+description.zh_hans = "[CPASSIVE01]龙之怒[C]\\n全队[CPASSIVE01]猛龙冲击[C]系必杀技威力[CPASSIVE01]+6%[C]"
+description.zh_hant = "[CPASSIVE01]龍之怒[C]\\n全隊[CPASSIVE01]青龍咆哮[C]系必殺技威力[CPASSIVE01]+6%[C]"

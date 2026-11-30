@@ -1,0 +1,28 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema of the VRFW.Card.Look type, schema 1 (content\card_looks\**\*.toml; docs/framework/card-look.md): [[VRFW.CardLook]]. It lists the keys the framework reads, so `vrfw check` validates the files and the ModManager draws their forms from it.
+schema = 1
+
+[[add]]
+# v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
+id = "VRFW.Card.Look"
+version = 1
+
+[add.entry.CardLook]
+column = { type = "string", doc = "chara_param column holding the uniform: its index, or its schema name (schemas/character/chara_param.toml)" }
+table = { type = "string", doc = "optional: a native table (param id -> uniform) asked when the column's cell is 0" }
+label = { type = "string", doc = "optional: menu_text row id naming the switch in «Equipamiento» (§3.1)" }
+on = { type = "strings", doc = "surfaces" }
+rarity = { type = "ints", doc = "card rarity range, inclusive (save record +0x10; not re-checked on v7.2.1; an unowned card: chara_param col 41). Omit = any card" }
+switch_bit = { type = "int", doc = "the player's switch: a bit of the record's attribute word (+0x20; not re-checked on v7.2.1); set = off for him. Omit = no switch" }
+switch_default = { type = "string", doc = "with switch_bit: on (default, bit set = off) or off (a player starts off, bit set = on; a card with no record stays off)" }
+priority = { type = "int", doc = "several rules: the highest that gives the card a look wins (then load order)" }
+rarity_also = { type = "ints", doc = "more rarities" }
+face_rarity = { type = "ints", doc = "face icons: this range instead of rarity + rarity_also" }
+with_kit_column = { type = "int", doc = "only while the team kit is this column's uniform (0 in the cell = any team kit)" }
+staff = { type = "bool", doc = "the rule also dresses coaches and managers (look flags 0x10 / 0x20); without it they keep their retail look" }
+
+[add.entry.CardLook.id]
+type = "name"
+required = true
+doc = "key <mod>.<name>"
+v1_key = "name"

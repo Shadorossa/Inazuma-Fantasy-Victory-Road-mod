@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c07130100"  # Antoni Valls
+moves = [
+  { move = 0x2FB941B3, level = 13 },                        # Stone Prison
+  { move = 0x47380F29, level = 20 },                        # Echo Ball
+  { move = 0xD9BB22A7, level = 30 },                        # Air Ride
+  { move = 0x3F00EDE9, level = 30 },                        # Dash Storm
+]
+
+[[edit.cards]]
+id = 0xC7A0081B  # DF/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 186, control = 198, technique = 190, pressure = 235, physical = 230, intelligence = 279, agility = 209, freedom = 313 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c07130100_echo_of_the_wind"
+blocks = ["gx_ares_count_wind_team_max3", "gx_ares_movespeed_self_4", "gx_ares_card_c07130100"]
+icon = "VictoryRoadDeluxe.passive_speed_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c07130100"
+passive = "c07130100_echo_of_the_wind"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c07130100"
+tags = ["speedster", "acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c07130100"
+passive = "signature_c07130100"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c07130100"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Echo of the Wind[C]\\nPer Wind teammate on the pitch: move speed [CPASSIVE01]+4%[C]\\n(max 3)"
+description.es = "[CPASSIVE01]Eco del viento[C]\\nPor cada compañero de aire en el campo:\\nvelocidad de movimiento [CPASSIVE01]+4 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Écho du vent[C]\\nPar coéquipier Vent sur le terrain :\\nvitesse de déplacement [CPASSIVE01]+4 %[C] (max 3)"
+description.de = "[CPASSIVE01]Echo des Windes[C]\\nPro Wind-Mitspieler auf dem Platz:\\nLaufgeschwindigkeit [CPASSIVE01]+4 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Eco del vento[C]\\nPer ogni compagno Vento in campo:\\nvelocità di movimento [CPASSIVE01]+4%[C] (max 3)"
+description.pt = "[CPASSIVE01]Eco do vento[C]\\nPor cada colega de Vento em campo:\\nvelocidade de movimento [CPASSIVE01]+4%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]風のこだま[C]\\nピッチ上の風属性の味方1人につき：移動速度[CPASSIVE01]+4％[C]\\n（最大3人）"
+description.zh_hans = "[CPASSIVE01]风之回响[C]\\n场上每有1名风属性的队友：移动速度[CPASSIVE01]+4%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]風之迴響[C]\\n場上每有1名風屬性的隊友：移動速度[CPASSIVE01]+4%[C]（最多3名）"

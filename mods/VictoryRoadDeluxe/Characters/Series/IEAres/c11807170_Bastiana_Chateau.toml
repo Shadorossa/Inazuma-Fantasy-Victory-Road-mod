@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11807170"  # Bastiana Chateau
+moves = [
+  { move = 0x592A96B4, level = 13 },                        # Afterimage
+  { move = 0x0E0A3F7A, level = 20 },                        # Spatial Portal
+  { move = 0xB5B7108F, level = 30 },                        # Shadow Stitch
+  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
+]
+
+[[edit.cards]]
+id = 0xDAE3B8D9  # DF/MF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 166, control = 197, technique = 190, pressure = 232, physical = 230, intelligence = 269, agility = 207, freedom = 267 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Bastiana Chateau: Unbound
+[[edit.embed.add]]
+id = "c11807170_unbound"
+blocks = ["gx_ares_stat_team_agility_2", "gx_ares_card_c11807170"]
+icon = "VictoryRoadDeluxe.passive_agility_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11807170"
+passive = "c11807170_unbound"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11807170"
+tags = ["mystic", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c11807170"
+passive = "signature_c11807170"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11807170"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Unbound[C]\\nAgility [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Sin ataduras[C]\\nAgilidad [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Sans entraves[C]\\nAgilité [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Ungebunden[C]\\nAgilität [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Senza catene[C]\\nAgilità [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Sem amarras[C]\\nAgilidade [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]束縛なし[C]\\nチーム全員のアジリティ[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]无拘无束[C]\\n全队敏捷[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]無拘無束[C]\\n全隊敏捷[CPASSIVE01]+2%[C]"

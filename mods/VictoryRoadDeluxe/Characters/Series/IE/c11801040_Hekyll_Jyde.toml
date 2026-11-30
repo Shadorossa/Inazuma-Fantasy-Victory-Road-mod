@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11801040"  # Hekyll Jyde
+moves = [
+  { move = 0x18C035B4, level = 13 },                        # Ghost Pull
+  { move = 0x4890FB67, level = 30 },                        # Twin Boost
+  { move = 0xB5B7108F, level = 30 },                        # Shadow Stitch
+  { move = 0x592A96B4, level = 38 },                        # Afterimage
+]
+
+[[edit.cards]]
+id = 0xD567DEF1  # DF/FW · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 185, control = 193, technique = 180, pressure = 215, physical = 255, intelligence = 246, agility = 193, freedom = 271 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Hekyll Jyde: Brutal Awakening
+[[edit.embed.add]]
+id = "c11801040_brutal_awakening"
+blocks = ["ie1_count_occult_team_max3", "ie1_techniquepower_self_block_5", "ie1_card_c11801040"]
+icon = "VictoryRoadDeluxe.passive_block_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11801040"
+passive = "c11801040_brutal_awakening"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11801040"
+tags = ["mystic", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c11801040"
+passive = "signature_c11801040"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11801040"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Brutal Awakening[C]\\nPer teammate from [CPASSIVE01]Occult[C] on the pitch:\\n[CPASSIVE01]block[C] power [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Despertar brutal[C]\\nPor cada aliado de [CPASSIVE01]Occult[C] en el campo:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Réveil brutal[C]\\nPar allié d'[CPASSIVE01]Occulte[C] sur le terrain :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Brutales Erwachen[C]\\nPro Mitspieler von [CPASSIVE01]Occult[C] auf dem Platz:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Risveglio brutale[C]\\nPer ogni alleato di [CPASSIVE01]Occult[C] in campo:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Despertar brutal[C]\\nPor cada aliado de [CPASSIVE01]Escola Sobrenatural[C] em campo:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]凶暴な目覚め[C]\\nピッチ上の[CPASSIVE01]尾刈斗中[C]の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]野蛮觉醒[C]\\n场上每有1名[CPASSIVE01]尾刈斗[C]的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]野蠻覺醒[C]\\n場上每有1名[CPASSIVE01]尾刈斗[C]的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]（最多3名）"

@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11170050"  # Norwin Naeve
+moves = [
+  { move = 0x4890FB67, level = 13 },                        # Twin Boost
+  { move = 0xE35B59DB, level = 20 },                        # Twin Sun Smash
+  { move = 0x12E67CC1, level = 30 },                        # Future Eye
+  { move = 0x3BF45E9A, level = 38 },                        # Triple Boost
+]
+
+[[edit.cards]]
+id = 0xE1EF050D  # FW/MF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 275, control = 244, technique = 212, pressure = 176, physical = 213, intelligence = 186, agility = 188, freedom = 251 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11170050_lawyer_s_double_drive"
+blocks = ["ievr_a_when_dash_by_teammate", "ievr_a_by_fire", "ievr_a_stack_max3_20s", "ievr_a_techniquepower_self_shoot_3", "ievr_a_card_c11170050"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11170050"
+passive = "c11170050_lawyer_s_double_drive"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11170050"
+tags = ["striker", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11170050"
+passive = "signature_c11170050"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11170050"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Lawyer's Double Drive[C]\\nWhen a Fire teammate sprints:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+3%[C] for 20 s (stacks up to 3 times)"
+description.es = "[CPASSIVE01]Doble impulso del abogado[C]\\nCuando un compañero de fuego esprinta:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+3 %[C] durante 20 s (acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Double Élan de l'Avocat[C]\\nQuand un coéquipier Feu sprinte :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+3 %[C] pendant 20 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Doppelschub des Anwalts[C]\\nWenn ein Feuer-Mitspieler sprintet:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+3 %[C] für 20 s (bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Doppia Spinta dell'Avvocato[C]\\nQuando un compagno Fuoco scatta:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+3%[C] per 20 s (cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Duplo Impulso do Advogado[C]\\nQuando um colega de Fogo faz um sprint:\\npoder de [CPASSIVE01]remate[C] [CPASSIVE01]+3%[C] durante 20 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]弁護士のダブルドライブ[C]\\n火属性の味方のダッシュ時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]律师的双重冲击[C]\\n火属性的队友冲刺时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（持续20秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]律師的雙重衝擊[C]\\n火屬性的隊友衝刺時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]\\n（持續20秒，最多疊加3次）"

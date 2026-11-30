@@ -1,0 +1,13 @@
+type = "VRFW.Passive"
+read_order = "StaminaPoints"
+if_option = "stamina_points"
+schema = 1
+# «Energía+», a generic passive (Characters/Passives/Generic/energy_plus_move.toml of the mod root): a player carrying its game passive in a
+# passive slot has a bigger full PE bar every match, by the % its game row holds (game_value: the row's value, the
+# number its text shows, is the one source). In this part, so it works only while the PE option is on.
+
+[[add]]
+id = "energy_plus"
+blocks = ["energy_plus_max_pe"]
+carried_by = ["victoryroaddeluxe_energy_plus"]
+game_value = true

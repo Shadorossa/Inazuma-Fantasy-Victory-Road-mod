@@ -1,0 +1,74 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c02021070"  # Grengo
+moves = [
+  { move = 0x10A0C298, level = 1 },                         # Warp Drive
+  { move = 0x695A4A6F, level = 19 },                        # Magic
+  { move = 0x33ED6677, level = 28 },                        # Doppelganger
+  { move = 0x035C1112, level = 60 },                        # Gungnir
+]
+
+[[edit.cards]]
+id = 0x959B463C  # MF/DF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 221, control = 246, technique = 251, pressure = 200, physical = 205, intelligence = 235, agility = 185, freedom = 247 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c02021070_illusory_save"
+blocks = ["ie2_catchrate_team_5", "ie2_card_c02021070"]
+icon = "VictoryRoadDeluxe.passive_catch_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02021070"
+passive = "c02021070_illusory_save"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02021070"
+tags = ["trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.CatchRate]]
+id = "ie2_catchrate_team_5"
+percent = 5
+target = "team"
+positions = ["gk"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02021070"
+passive = "signature_c02021070"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02021070"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Illusory Save[C]\\nSave Rate [CPASSIVE01]+5%[C] for his team's GKs"
+description.es = "[CPASSIVE01]Parada ilusoria[C]\\nTasa de Parada [CPASSIVE01]+5 %[C] para los porteros de su equipo"
+description.fr = "[CPASSIVE01]Parade illusoire[C]\\nTaux de parade [CPASSIVE01]+5 %[C]\\npour les gardiens de son équipe"
+description.de = "[CPASSIVE01]Trügerische Parade[C]\\nGlanzparadenrate [CPASSIVE01]+5 %[C]\\nfür die Torhüter seines Teams"
+description.it = "[CPASSIVE01]Parata illusoria[C]\\nProbabilità di Parata portentosa [CPASSIVE01]+5%[C]\\nper i portieri della sua squadra"
+description.pt = "[CPASSIVE01]Defesa ilusória[C]\\nTaxa de Grande Defesa [CPASSIVE01]+5%[C]\\npara os guarda-redes da sua equipa"
+description.ja = "[CPASSIVE01]幻のセーブ[C]\\n自チームのGKのきあい率[CPASSIVE01]+5％[C]"
+description.zh_hans = "[CPASSIVE01]幻影必守[C]\\n己方门将的必守率[CPASSIVE01]+5%[C]"
+description.zh_hant = "[CPASSIVE01]幻影必守[C]\\n己方門將的必守率[CPASSIVE01]+5%[C]"

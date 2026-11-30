@@ -1,0 +1,26 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema of the VRFW.Match.Camera type, schema 1 (content\cameras): fields read from the records the mods ship. `vrfw check` validates the files with it and the ModManager draws their forms from it.
+schema = 1
+
+[[add]]
+# v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
+id = "VRFW.Match.Camera"
+version = 1
+label = "Match camera presets"
+label_es = "Preajustes de cámara de partido"
+doc = "A match camera preset: its angle, distance and field of view."
+doc_es = "Un preajuste de cámara de partido: su ángulo, distancia y campo de visión."
+
+[add.entry.Preset]
+entry_table = "preset"
+kind = { type = "string" }
+yaw = { type = "number" }
+pitch = { type = "number" }
+distance = { type = "number" }
+fov = { type = "number" }
+fixed_pitch = { type = "bool" }
+option = { type = "string" }
+
+[add.entry.Preset.id]
+type = "name"
+v1_key = "name"

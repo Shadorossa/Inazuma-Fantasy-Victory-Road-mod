@@ -1,0 +1,21 @@
+type = "VRFW.Framework.Migration"
+schema = 1
+# The rest of HissatsuReforged (its Hissatsu Effects module) becomes VictoryRoadDeluxe's; numbers 110+ keep clear of the
+# special move levels' 101 (docs/plans/mods/victoryroaddeluxe-hissatsu-rest-port.md).
+number = 110
+id = "VictoryRoadDeluxe.hissatsu_effects_data"
+description = "Hissatsu Effects' option row and settings become VictoryRoadDeluxe's; the removed power changes row is dropped"
+phase = "data"
+
+# The «Pasivas de supertécnicas» row (HissatsuEffects.technique_passives -> VictoryRoadDeluxe.technique_passives) and the
+# rest of the module's data; a value already set under VictoryRoadDeluxe wins.
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_mod_id"
+from = "HissatsuEffects"
+to = "VictoryRoadDeluxe"
+if_target = "keep_target"
+
+# The power changes are always on (owner 2026-11-16): their old row (HissatsuReforged.power_changes, renamed by 0101) goes.
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_option_row"
+id = "VictoryRoadDeluxe.power_changes"

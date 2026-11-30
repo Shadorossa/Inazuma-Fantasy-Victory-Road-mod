@@ -1,0 +1,853 @@
+type = "VRFW.Framework.Migration"
+# ExtraModes' four game modes became the Modes/<Mode> folders of VictoryRoadDeluxe
+# (docs/mods/victoryroaddeluxe-game-modes.md): every id, option row, config section, save file and saved value of
+# ExtraModes takes the VictoryRoadDeluxe name and keeps its value. Runs after 1601 (InaRogue and CareerMode into
+# ExtraModes), so a 0.3.1 player of those two mods ends here too.
+schema = 1
+number = 1603
+id = "VictoryRoadDeluxe.extramodes_merged"
+description = "ExtraModes becomes part of VictoryRoadDeluxe: ids, option rows, config, save files and saved values keep their values"
+phase = "data"
+
+# Every id of ExtraModes (ExtraModes.InaRogue.*, ExtraModes.CareerMode.*, ExtraModes.karma_*, ...): same number.
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_id_keep_number"
+space = "all"
+from = "ExtraModes"
+to = "VictoryRoadDeluxe"
+if_target = "keep_source"
+
+# The player's config overrides of ExtraModes join VictoryRoadDeluxe's sections (both spellings of a section).
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+file = "{data}/config.toml"
+from = "ExtraModes.*"
+to = "VictoryRoadDeluxe.*"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+file = "{data}/config.toml"
+from = "mods.ExtraModes.*"
+to = "mods.VictoryRoadDeluxe.*"
+if_target = "keep_target"
+
+# Option rows the player set keep their value; a mode row the player never set is on when ExtraModes was enabled
+# (owner 2026-11-29: a player of ExtraModes keeps the modes; a new player starts with them off).
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_option_row"
+from = "ExtraModes.inarogue"
+to = "VictoryRoadDeluxe.inarogue"
+if_target = "keep_source"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_option_row"
+from = "ExtraModes.career_mode"
+to = "VictoryRoadDeluxe.career_mode"
+if_target = "keep_source"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_option_row"
+from = "ExtraModes.crazy_rules"
+to = "VictoryRoadDeluxe.crazy_rules"
+if_target = "keep_source"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_option_row"
+from = "ExtraModes.karma_tower"
+to = "VictoryRoadDeluxe.karma_tower"
+if_target = "keep_source"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_option_row"
+from = "ExtraModes.crazy_rules_frequency"
+to = "VictoryRoadDeluxe.crazy_rules_frequency"
+if_target = "keep_source"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "mod_to_option_row"
+id = "ExtraModes"
+to = "VictoryRoadDeluxe.inarogue"
+rows = ["VictoryRoadDeluxe.career_mode", "VictoryRoadDeluxe.crazy_rules", "VictoryRoadDeluxe.karma_tower"]
+if_target = "keep_target"
+
+# Save documents: VictoryRoadDeluxe's folder already exists, so file by file (no name is shared): first the files
+# of the save engine's subfolders (.backup, .archive, .unsaved), then the documents.
+
+[[VRFW.Framework.MigrationStep]]
+kind = "move_file"
+from = "{saves}/*/ExtraModes/*/*"
+to = "{saves}/*/VictoryRoadDeluxe/*/*"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "move_file"
+from = "{saves}/*/ExtraModes/*"
+to = "{saves}/*/VictoryRoadDeluxe/*"
+if_target = "keep_target"
+
+# The documents name ExtraModes' ids as text (the stores' schema strings, ids of teams and items).
+
+[[VRFW.Framework.MigrationStep]]
+kind = "replace_value"
+files = ["{saves}/*/VictoryRoadDeluxe/career*.json", "{saves}/*/VictoryRoadDeluxe/rogue_*.json"]
+from = "ExtraModes.*"
+to = "VictoryRoadDeluxe.*"
+
+# The key / value store: the story sequences' progress is keyed by sequence id; the file moves when
+# VictoryRoadDeluxe has none, else its keys join VictoryRoadDeluxe's.
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+file = "{saves}/*/ExtraModes.json"
+from = 'data."story.ExtraModes.*"'
+to = 'data."story.VictoryRoadDeluxe.*"'
+if_target = "keep_source"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "move_file"
+from = "{saves}/*/ExtraModes.json"
+to = "{saves}/*/VictoryRoadDeluxe.json"
+if_target = "skip"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "replace_value"
+files = ["{saves}/*/VictoryRoadDeluxe.json"]
+key = "mod"
+from = "ExtraModes"
+to = "VictoryRoadDeluxe"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "move_key_to_file"
+file = "{saves}/*/ExtraModes.json"
+to_file = "{saves}/*/VictoryRoadDeluxe.json"
+from = "data.*"
+to = "data.*"
+if_target = "keep_source"
+
+# INAROGUE's reserved slot: owner and claim name.
+
+[[VRFW.Framework.MigrationStep]]
+kind = "replace_value"
+files = ["{saves}/global/VRFW/reserved_slots.json"]
+from = "ExtraModes"
+to = "VictoryRoadDeluxe"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "replace_value"
+files = ["{saves}/global/VRFW/reserved_slots.json"]
+key = "names"
+from = "ExtraModes.InaRogue.SaveSlot"
+to = "VictoryRoadDeluxe.InaRogue.SaveSlot"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+file = "{saves}/global/VRFW/save_imports.json"
+from = 'done."ExtraModes<-inazuma_fantasy"'
+to = 'done."VictoryRoadDeluxe<-inazuma_fantasy"'
+if_target = "keep_target"
+
+# Chain board progress (Crazy Rules and the Tower of Karma), one step per board and part.
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.crazy_rules"
+to_chain = "VictoryRoadDeluxe.crazy_rules"
+if_target = "keep_source"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.crazy_rules"
+to_chain = "VictoryRoadDeluxe.crazy_rules"
+if_target = "keep_source"
+part = "ranks"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.crazy_rules"
+to_chain = "VictoryRoadDeluxe.crazy_rules"
+if_target = "keep_source"
+part = "wins"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.crazy_rules"
+to_chain = "VictoryRoadDeluxe.crazy_rules"
+if_target = "keep_source"
+part = "paid"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.crazy_rules"
+to_chain = "VictoryRoadDeluxe.crazy_rules"
+if_target = "keep_source"
+part = "news"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_cross"
+to_chain = "VictoryRoadDeluxe.karma_cross"
+if_target = "keep_source"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_cross"
+to_chain = "VictoryRoadDeluxe.karma_cross"
+if_target = "keep_source"
+part = "ranks"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_cross"
+to_chain = "VictoryRoadDeluxe.karma_cross"
+if_target = "keep_source"
+part = "wins"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_cross"
+to_chain = "VictoryRoadDeluxe.karma_cross"
+if_target = "keep_source"
+part = "paid"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_cross"
+to_chain = "VictoryRoadDeluxe.karma_cross"
+if_target = "keep_source"
+part = "news"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_cross_ch1"
+to_chain = "VictoryRoadDeluxe.karma_cross_ch1"
+if_target = "keep_source"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_cross_ch1"
+to_chain = "VictoryRoadDeluxe.karma_cross_ch1"
+if_target = "keep_source"
+part = "ranks"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_cross_ch1"
+to_chain = "VictoryRoadDeluxe.karma_cross_ch1"
+if_target = "keep_source"
+part = "wins"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_cross_ch1"
+to_chain = "VictoryRoadDeluxe.karma_cross_ch1"
+if_target = "keep_source"
+part = "paid"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_cross_ch1"
+to_chain = "VictoryRoadDeluxe.karma_cross_ch1"
+if_target = "keep_source"
+part = "news"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_cross_ch2"
+to_chain = "VictoryRoadDeluxe.karma_cross_ch2"
+if_target = "keep_source"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_cross_ch2"
+to_chain = "VictoryRoadDeluxe.karma_cross_ch2"
+if_target = "keep_source"
+part = "ranks"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_cross_ch2"
+to_chain = "VictoryRoadDeluxe.karma_cross_ch2"
+if_target = "keep_source"
+part = "wins"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_cross_ch2"
+to_chain = "VictoryRoadDeluxe.karma_cross_ch2"
+if_target = "keep_source"
+part = "paid"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_cross_ch2"
+to_chain = "VictoryRoadDeluxe.karma_cross_ch2"
+if_target = "keep_source"
+part = "news"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_cross_ch3"
+to_chain = "VictoryRoadDeluxe.karma_cross_ch3"
+if_target = "keep_source"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_cross_ch3"
+to_chain = "VictoryRoadDeluxe.karma_cross_ch3"
+if_target = "keep_source"
+part = "ranks"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_cross_ch3"
+to_chain = "VictoryRoadDeluxe.karma_cross_ch3"
+if_target = "keep_source"
+part = "wins"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_cross_ch3"
+to_chain = "VictoryRoadDeluxe.karma_cross_ch3"
+if_target = "keep_source"
+part = "paid"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_cross_ch3"
+to_chain = "VictoryRoadDeluxe.karma_cross_ch3"
+if_target = "keep_source"
+part = "news"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_cross_ch4"
+to_chain = "VictoryRoadDeluxe.karma_cross_ch4"
+if_target = "keep_source"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_cross_ch4"
+to_chain = "VictoryRoadDeluxe.karma_cross_ch4"
+if_target = "keep_source"
+part = "ranks"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_cross_ch4"
+to_chain = "VictoryRoadDeluxe.karma_cross_ch4"
+if_target = "keep_source"
+part = "wins"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_cross_ch4"
+to_chain = "VictoryRoadDeluxe.karma_cross_ch4"
+if_target = "keep_source"
+part = "paid"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_cross_ch4"
+to_chain = "VictoryRoadDeluxe.karma_cross_ch4"
+if_target = "keep_source"
+part = "news"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_cross_ch6"
+to_chain = "VictoryRoadDeluxe.karma_cross_ch6"
+if_target = "keep_source"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_cross_ch6"
+to_chain = "VictoryRoadDeluxe.karma_cross_ch6"
+if_target = "keep_source"
+part = "ranks"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_cross_ch6"
+to_chain = "VictoryRoadDeluxe.karma_cross_ch6"
+if_target = "keep_source"
+part = "wins"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_cross_ch6"
+to_chain = "VictoryRoadDeluxe.karma_cross_ch6"
+if_target = "keep_source"
+part = "paid"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_cross_ch6"
+to_chain = "VictoryRoadDeluxe.karma_cross_ch6"
+if_target = "keep_source"
+part = "news"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_cross_gve"
+to_chain = "VictoryRoadDeluxe.karma_cross_gve"
+if_target = "keep_source"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_cross_gve"
+to_chain = "VictoryRoadDeluxe.karma_cross_gve"
+if_target = "keep_source"
+part = "ranks"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_cross_gve"
+to_chain = "VictoryRoadDeluxe.karma_cross_gve"
+if_target = "keep_source"
+part = "wins"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_cross_gve"
+to_chain = "VictoryRoadDeluxe.karma_cross_gve"
+if_target = "keep_source"
+part = "paid"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_cross_gve"
+to_chain = "VictoryRoadDeluxe.karma_cross_gve"
+if_target = "keep_source"
+part = "news"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_cross_vr"
+to_chain = "VictoryRoadDeluxe.karma_cross_vr"
+if_target = "keep_source"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_cross_vr"
+to_chain = "VictoryRoadDeluxe.karma_cross_vr"
+if_target = "keep_source"
+part = "ranks"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_cross_vr"
+to_chain = "VictoryRoadDeluxe.karma_cross_vr"
+if_target = "keep_source"
+part = "wins"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_cross_vr"
+to_chain = "VictoryRoadDeluxe.karma_cross_vr"
+if_target = "keep_source"
+part = "paid"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_cross_vr"
+to_chain = "VictoryRoadDeluxe.karma_cross_vr"
+if_target = "keep_source"
+part = "news"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_ev_launch"
+to_chain = "VictoryRoadDeluxe.karma_ev_launch"
+if_target = "keep_source"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_ev_launch"
+to_chain = "VictoryRoadDeluxe.karma_ev_launch"
+if_target = "keep_source"
+part = "ranks"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_ev_launch"
+to_chain = "VictoryRoadDeluxe.karma_ev_launch"
+if_target = "keep_source"
+part = "wins"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_ev_launch"
+to_chain = "VictoryRoadDeluxe.karma_ev_launch"
+if_target = "keep_source"
+part = "paid"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_ev_launch"
+to_chain = "VictoryRoadDeluxe.karma_ev_launch"
+if_target = "keep_source"
+part = "news"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_ev_zeus"
+to_chain = "VictoryRoadDeluxe.karma_ev_zeus"
+if_target = "keep_source"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_ev_zeus"
+to_chain = "VictoryRoadDeluxe.karma_ev_zeus"
+if_target = "keep_source"
+part = "ranks"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_ev_zeus"
+to_chain = "VictoryRoadDeluxe.karma_ev_zeus"
+if_target = "keep_source"
+part = "wins"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_ev_zeus"
+to_chain = "VictoryRoadDeluxe.karma_ev_zeus"
+if_target = "keep_source"
+part = "paid"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_ev_zeus"
+to_chain = "VictoryRoadDeluxe.karma_ev_zeus"
+if_target = "keep_source"
+part = "news"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_ev_go1"
+to_chain = "VictoryRoadDeluxe.karma_ev_go1"
+if_target = "keep_source"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_ev_go1"
+to_chain = "VictoryRoadDeluxe.karma_ev_go1"
+if_target = "keep_source"
+part = "ranks"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_ev_go1"
+to_chain = "VictoryRoadDeluxe.karma_ev_go1"
+if_target = "keep_source"
+part = "wins"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_ev_go1"
+to_chain = "VictoryRoadDeluxe.karma_ev_go1"
+if_target = "keep_source"
+part = "paid"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_ev_go1"
+to_chain = "VictoryRoadDeluxe.karma_ev_go1"
+if_target = "keep_source"
+part = "news"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_ev_summer"
+to_chain = "VictoryRoadDeluxe.karma_ev_summer"
+if_target = "keep_source"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_ev_summer"
+to_chain = "VictoryRoadDeluxe.karma_ev_summer"
+if_target = "keep_source"
+part = "ranks"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_ev_summer"
+to_chain = "VictoryRoadDeluxe.karma_ev_summer"
+if_target = "keep_source"
+part = "wins"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_ev_summer"
+to_chain = "VictoryRoadDeluxe.karma_ev_summer"
+if_target = "keep_source"
+part = "paid"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_ev_summer"
+to_chain = "VictoryRoadDeluxe.karma_ev_summer"
+if_target = "keep_source"
+part = "news"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_ev_oden"
+to_chain = "VictoryRoadDeluxe.karma_ev_oden"
+if_target = "keep_source"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_ev_oden"
+to_chain = "VictoryRoadDeluxe.karma_ev_oden"
+if_target = "keep_source"
+part = "ranks"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_ev_oden"
+to_chain = "VictoryRoadDeluxe.karma_ev_oden"
+if_target = "keep_source"
+part = "wins"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_ev_oden"
+to_chain = "VictoryRoadDeluxe.karma_ev_oden"
+if_target = "keep_source"
+part = "paid"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_ev_oden"
+to_chain = "VictoryRoadDeluxe.karma_ev_oden"
+if_target = "keep_source"
+part = "news"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_ev_gemini"
+to_chain = "VictoryRoadDeluxe.karma_ev_gemini"
+if_target = "keep_source"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_ev_gemini"
+to_chain = "VictoryRoadDeluxe.karma_ev_gemini"
+if_target = "keep_source"
+part = "ranks"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_ev_gemini"
+to_chain = "VictoryRoadDeluxe.karma_ev_gemini"
+if_target = "keep_source"
+part = "wins"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_ev_gemini"
+to_chain = "VictoryRoadDeluxe.karma_ev_gemini"
+if_target = "keep_source"
+part = "paid"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_ev_gemini"
+to_chain = "VictoryRoadDeluxe.karma_ev_gemini"
+if_target = "keep_source"
+part = "news"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_ev_chaos"
+to_chain = "VictoryRoadDeluxe.karma_ev_chaos"
+if_target = "keep_source"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_ev_chaos"
+to_chain = "VictoryRoadDeluxe.karma_ev_chaos"
+if_target = "keep_source"
+part = "ranks"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_ev_chaos"
+to_chain = "VictoryRoadDeluxe.karma_ev_chaos"
+if_target = "keep_source"
+part = "wins"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_ev_chaos"
+to_chain = "VictoryRoadDeluxe.karma_ev_chaos"
+if_target = "keep_source"
+part = "paid"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_ev_chaos"
+to_chain = "VictoryRoadDeluxe.karma_ev_chaos"
+if_target = "keep_source"
+part = "news"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_ev_szeus"
+to_chain = "VictoryRoadDeluxe.karma_ev_szeus"
+if_target = "keep_source"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_ev_szeus"
+to_chain = "VictoryRoadDeluxe.karma_ev_szeus"
+if_target = "keep_source"
+part = "ranks"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_ev_szeus"
+to_chain = "VictoryRoadDeluxe.karma_ev_szeus"
+if_target = "keep_source"
+part = "wins"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_ev_szeus"
+to_chain = "VictoryRoadDeluxe.karma_ev_szeus"
+if_target = "keep_source"
+part = "paid"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_ev_szeus"
+to_chain = "VictoryRoadDeluxe.karma_ev_szeus"
+if_target = "keep_source"
+part = "news"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_ev_hallow"
+to_chain = "VictoryRoadDeluxe.karma_ev_hallow"
+if_target = "keep_source"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_ev_hallow"
+to_chain = "VictoryRoadDeluxe.karma_ev_hallow"
+if_target = "keep_source"
+part = "ranks"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_ev_hallow"
+to_chain = "VictoryRoadDeluxe.karma_ev_hallow"
+if_target = "keep_source"
+part = "wins"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_ev_hallow"
+to_chain = "VictoryRoadDeluxe.karma_ev_hallow"
+if_target = "keep_source"
+part = "paid"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_ev_hallow"
+to_chain = "VictoryRoadDeluxe.karma_ev_hallow"
+if_target = "keep_source"
+part = "news"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_ev_genesis"
+to_chain = "VictoryRoadDeluxe.karma_ev_genesis"
+if_target = "keep_source"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_ev_genesis"
+to_chain = "VictoryRoadDeluxe.karma_ev_genesis"
+if_target = "keep_source"
+part = "ranks"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_ev_genesis"
+to_chain = "VictoryRoadDeluxe.karma_ev_genesis"
+if_target = "keep_source"
+part = "wins"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_ev_genesis"
+to_chain = "VictoryRoadDeluxe.karma_ev_genesis"
+if_target = "keep_source"
+part = "paid"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_ev_genesis"
+to_chain = "VictoryRoadDeluxe.karma_ev_genesis"
+if_target = "keep_source"
+part = "news"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_ev_vroad"
+to_chain = "VictoryRoadDeluxe.karma_ev_vroad"
+if_target = "keep_source"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_ev_vroad"
+to_chain = "VictoryRoadDeluxe.karma_ev_vroad"
+if_target = "keep_source"
+part = "ranks"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_ev_vroad"
+to_chain = "VictoryRoadDeluxe.karma_ev_vroad"
+if_target = "keep_source"
+part = "wins"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_ev_vroad"
+to_chain = "VictoryRoadDeluxe.karma_ev_vroad"
+if_target = "keep_source"
+part = "paid"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+chain = "ExtraModes.karma_ev_vroad"
+to_chain = "VictoryRoadDeluxe.karma_ev_vroad"
+if_target = "keep_source"
+part = "news"
+
+# Mod lists, the option file and the now empty save folders and files.
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_mod_id"
+from = "ExtraModes"
+to = "VictoryRoadDeluxe"
+if_target = "keep_target"
+
+# ExtraModes' changelog is not VictoryRoadDeluxe's; its cache is rebuilt by nobody.
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{state}/changelog_seen.json"
+key = "mods.ExtraModes"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_folder"
+path = "{data}/cache/mods/ExtraModes"
+cache = true

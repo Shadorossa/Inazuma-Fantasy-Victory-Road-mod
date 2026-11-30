@@ -1,0 +1,25 @@
+type = "VRFW.Character.StatUse"
+# The stat tackles' uses of Control and Pressure (tackle_duel.toml beside: the carrier's Control against the tackler's
+# Pressure, one point = one point of the duel's value), shown under those stats while the row tackle_stat_duel is on
+# (docs/framework/stat-uses.md). Icons: the game's dribble and block move categories.
+schema = 1
+
+[[add]]
+id = "tackle_keep"
+stat = "control"
+name = "VictoryRoadDeluxe.StatUseTackleKeep"
+per_point = 1
+icon = "icon_sp_area02"
+colour = "#4CD964"
+option = "tackle_stat_duel"
+order = 35
+
+[[add]]
+id = "tackle_win"
+stat = "pressure"
+name = "VictoryRoadDeluxe.StatUseTackleWin"
+per_point = 1
+icon = "icon_sp_area03"
+colour = "#4DA6FF"
+option = "tackle_stat_duel"
+order = 35

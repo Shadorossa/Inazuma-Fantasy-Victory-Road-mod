@@ -1,0 +1,17 @@
+type = "VRFW.Menu.Input"
+# The talk on a walkable scene's field (docs/framework/menu-scene.md, «Talk»): pad A or the keyboard's E, facing a
+# source's person whose source talks on the input (talk_on = "talk"), runs that source's talk
+# (rpg_info_window 150_menu_scene.lua); next to a route walk's host it opens the chain seen from above
+# (rpg_info_window 152_route_walk.lua). One action for both walks, so one button talks on the whole field. Rebindable in
+# the game's «Configuración de controles».
+schema = 1
+
+[[VRFW.Menu.InputAction]]
+id = "VRFW.MenuScene.Talk"
+command = "CMD_VRFW_MENU_SCENE_TALK"
+ctrl = "RPG_CTRL"
+category = "town"
+label = "vrfw_menu_scene_talk_action"
+pad = "A"
+keyboard = "E"
+screens = ["rpg_info_window"]

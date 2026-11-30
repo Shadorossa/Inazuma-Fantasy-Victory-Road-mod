@@ -1,0 +1,14 @@
+type = "VRFW.Framework.Migration"
+# The Chronicle part's per-save values (the pachanga wins of the free match, the Players Universe orb counters) move to the
+# Victory Road Deluxe file of each save; a 0.3.1 save has no Victory Road Deluxe file yet.
+schema = 1
+number = 502
+id = "VictoryRoadDeluxe.chronicle_save_values"
+description = "Each save keeps its Chronicle pachanga wins and Players Universe orb counters"
+phase = "saves"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "move_file"
+from = "{saves}/*/ChronicleDeluxe.json"
+to = "{saves}/*/VictoryRoadDeluxe.json"
+if_target = "skip"

@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c06036600"  # Tri & Trot
+moves = [
+  { move = 0x016DEA27, level = 1 },                         # Accelerator Gears
+  { move = 0x13D845C9, level = 15 },                        # Samba Strike
+  { move = 0x14D1ED15, level = 28 },                        # Jumping Jack
+  { move = 0x6C6C932B, level = 38 },                        # Megaton Head
+]
+
+[[edit.cards]]
+id = 0x8AAF9953  # FW/MF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 285, control = 244, technique = 217, pressure = 190, physical = 194, intelligence = 201, agility = 197, freedom = 251 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c06036600_mountain_strike"
+blocks = ["gx_ares_techniquepower_team_shoot_3_mountain_fw", "gx_ares_card_c06036600"]
+icon = "VictoryRoadDeluxe.passive_shoot_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06036600"
+passive = "c06036600_mountain_strike"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06036600"
+tags = ["striker", "cannon"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06036600"
+passive = "signature_c06036600"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06036600"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Mountain Strike[C]\\n[CPASSIVE01]Shot[C] power [CPASSIVE01]+3%[C] for every Mountain FW teammate"
+description.es = "[CPASSIVE01]Remate de la montaña[C]\\nPoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+3 %[C]\\npara cada compañero delantero de montaña"
+description.fr = "[CPASSIVE01]Frappe de la montagne[C]\\nPuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+3 %[C]\\npour chaque coéquipier attaquant Montagne"
+description.de = "[CPASSIVE01]Bergschuss[C]\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+3 %[C]\\nfür jeden Berg-Stürmer-Mitspieler"
+description.it = "[CPASSIVE01]Tiro della montagna[C]\\nPotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+3%[C]\\nper ogni compagno attaccante Montagna"
+description.pt = "[CPASSIVE01]Remate da montanha[C]\\nPoder de [CPASSIVE01]remate[C] [CPASSIVE01]+3%[C]\\npara cada colega avançado de Montanha"
+description.ja = "[CPASSIVE01]山のシュート[C]\\n山属性のFWの味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]"
+description.zh_hans = "[CPASSIVE01]山之射门[C]\\n所有山属性的前锋的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]"
+description.zh_hant = "[CPASSIVE01]山之射門[C]\\n所有山屬性的前鋒的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]"

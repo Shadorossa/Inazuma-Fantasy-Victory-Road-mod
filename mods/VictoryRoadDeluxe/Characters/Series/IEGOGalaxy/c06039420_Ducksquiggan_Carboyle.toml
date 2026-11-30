@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c06039420"  # Ducksquiggan Carboyle
+moves = [
+  { move = 0x64CDCFB9, level = 13 },                        # Rising Dragon
+  { move = 0x56FBAD3B, level = 19 },                        # Seal Matrix
+  { move = 0x19BA3BFC, level = 20 },                        # Dance on Air
+  { move = 0xAC91D94F, level = 50 },                        # Major Miner
+]
+
+[[edit.cards]]
+id = 0xE37E3FE9  # MF/DF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 240, control = 238, technique = 262, pressure = 157, physical = 228, intelligence = 192, agility = 184, freedom = 225 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c06039420_pivot_of_the_pitch"
+blocks = ["gx_ares_when_duel_won_by_self", "gx_ares_stack_max3_0s_per_half", "gx_ares_tension_1", "gx_ares_card_c06039420"]
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06039420"
+passive = "c06039420_pivot_of_the_pitch"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06039420"
+tags = ["brain", "captain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06039420"
+passive = "signature_c06039420"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06039420"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Pivot of the Pitch[C]\\nOn winning a duel: team tension [CPASSIVE01]+1[C]\\n(stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Eje del campo[C]\\nAl ganar un duelo: tensión del equipo [CPASSIVE01]+1[C]\\n(acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Pivot du terrain[C]\\nEn gagnant un duel : tension de son équipe [CPASSIVE01]+1[C]\\n(cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Achse des Spielfelds[C]\\nBei gewonnenem Duell: Spannung seines Teams [CPASSIVE01]+1[C]\\n(bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Perno del campo[C]\\nQuando vince un duello:\\ntensione della sua squadra [CPASSIVE01]+1[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Eixo do campo[C]\\nAo ganhar um duelo: tensão da sua equipa [CPASSIVE01]+1[C]\\n(acumulável até 3 vezes por parte)"
+description.ja = "[CPASSIVE01]フィールドの要[C]\\nデュエル勝利時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]球场轴心[C]\\n赢得对决时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]球場軸心[C]\\n贏得對決時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加3次）"

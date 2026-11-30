@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c05020440"  # Golf
+moves = [
+  { move = 0xDCC9CCA3, level = 1 },                         # Tesla Coil
+  { move = 0x650FA58E, level = 9 },                         # Spin Out
+  { move = 0xAC91D94F, level = 42 },                        # Major Miner
+  { move = 0x457EB170, level = 43 },                        # Pyrokinetic
+]
+
+[[edit.cards]]
+id = 0xC4A4E4C8  # DF/MF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 251, control = 169, technique = 153, pressure = 247, physical = 217, intelligence = 239, agility = 240, freedom = 217 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Golf: Patrol Turn
+[[edit.embed.add]]
+id = "c05020440_patrol_turn"
+blocks = ["cs_when_dash_by_teammate", "cs_by_speedster", "cs_stack_max3_0s_per_half", "cs_stat_self_pressure_4", "cs_card_c05020440"]
+icon = "VictoryRoadDeluxe.passive_pressure_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05020440"
+passive = "c05020440_patrol_turn"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05020440"
+tags = ["wall", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05020440"
+passive = "signature_c05020440"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05020440"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Patrol Turn[C]\\nWhen a «Speedster» teammate sprints: pressure [CPASSIVE01]+4%[C]\\n(stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Giro de patrulla[C]\\nCuando un compañero «Velocista» esprinta:\\npresión [CPASSIVE01]+4 %[C] (acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Virage de patrouille[C]\\nQuand un coéquipier «Sprinteur» sprinte :\\npression [CPASSIVE01]+4 %[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Patrouillenwende[C]\\nWenn ein «Sprinter»-Mitspieler sprintet:\\nDruck [CPASSIVE01]+4 %[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Giro di pattuglia[C]\\nQuando un compagno «Velocista» scatta:\\npressione [CPASSIVE01]+4%[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Giro de patrulha[C]\\nQuando um colega «Velocista» faz um sprint:\\npressão [CPASSIVE01]+4%[C] (acumulável até 3 vezes por parte)"
+description.ja = "[CPASSIVE01]巡回ターン[C]\\n「スピードスター」の味方のダッシュ時：\\nプレッシャー[CPASSIVE01]+4％[C]（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]巡逻回旋[C]\\n「速度型」的队友冲刺时：压迫[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]巡邏迴旋[C]\\n「速度型」的隊友衝刺時：壓迫[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"

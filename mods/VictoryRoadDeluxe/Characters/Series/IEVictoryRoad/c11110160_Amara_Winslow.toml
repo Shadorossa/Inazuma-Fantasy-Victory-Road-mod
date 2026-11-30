@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11110160"  # Amara Winslow
+moves = [
+  { move = 0x4F58F805, level = 13 },                        # Coil Turn
+  { move = 0x1A868BED, level = 20 },                        # Clone Defence
+  { move = 0xB5B7108F, level = 30 },                        # Shadow Stitch
+  { move = 0x9D236FA3, level = 38 },                        # Sword of the King
+]
+
+[[edit.cards]]
+id = 0x4440C959  # DF/MF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 194, control = 188, technique = 170, pressure = 205, physical = 289, intelligence = 231, agility = 201, freedom = 242 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11110160_queen_s_multiple_guard"
+blocks = ["ievr_b_family_multiple", "ievr_b_techniquepower_self_10", "ievr_b_card_c11110160"]
+icon = "VictoryRoadDeluxe.passive_forest_self"
+element = "forest"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11110160"
+passive = "c11110160_queen_s_multiple_guard"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11110160"
+tags = ["noble", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11110160"
+passive = "signature_c11110160"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11110160"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Queen's Multiple Guard[C]\\n[CPASSIVE01]Clone[C] technique power [CPASSIVE01]+10%[C]"
+description.es = "[CPASSIVE01]Guardia múltiple de la reina[C]\\nPoder de supertécnica [CPASSIVE01]múltiple[C] [CPASSIVE01]+10 %[C]"
+description.fr = "[CPASSIVE01]Garde multiple de la reine[C]\\nPuissance des supertechniques [CPASSIVE01]Puissance 3[C] [CPASSIVE01]+10 %[C]"
+description.de = "[CPASSIVE01]Vielfache Wache der Königin[C]\\nStärke der [CPASSIVE01]Multi[C]-Supertechniken [CPASSIVE01]+10 %[C]"
+description.it = "[CPASSIVE01]Guardia multipla della regina[C]\\nPotenza delle supertecniche [CPASSIVE01]Illusione[C] [CPASSIVE01]+10%[C]"
+description.pt = "[CPASSIVE01]Guarda múltipla da rainha[C]\\nPoder das supertécnicas [CPASSIVE01]Multi[C] [CPASSIVE01]+10%[C]"
+description.ja = "[CPASSIVE01]女王の多重守備[C]\\n[CPASSIVE01]分身[C]系の必殺技の威力[CPASSIVE01]+10％[C]"
+description.zh_hans = "[CPASSIVE01]女王的多重守卫[C]\\n[CPASSIVE01]分身[C]系必杀技威力[CPASSIVE01]+10%[C]"
+description.zh_hant = "[CPASSIVE01]女王的多重守衛[C]\\n[CPASSIVE01]分身[C]系必殺技威力[CPASSIVE01]+10%[C]"

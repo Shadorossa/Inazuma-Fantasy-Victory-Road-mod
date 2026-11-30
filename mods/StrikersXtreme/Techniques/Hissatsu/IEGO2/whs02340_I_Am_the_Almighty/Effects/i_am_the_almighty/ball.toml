@@ -1,0 +1,21 @@
+type = "VRFW.Effect"
+# I Am the Almighty: in-flight shot aura (the cut-in's orange wind drill with its blue-white star head, halo and blue lightning; the ball hidden behind the star); its object is a frozen built file beside this file.
+schema = 1
+
+[[add]]
+id = "i_am_the_almighty_drill"
+base = "ega0075a"
+object = "ev6234ia00/ev6234ia00.objbin"
+
+[[VRFW.EffectShotAura]]
+id = "i_am_the_almighty_drill"
+when = { techniques = ["whs02340", "whs02340_mm"] }
+aura = "i_am_the_almighty_drill"
+like = "ega0075a"
+anchor = "kick"
+drift = 0.75
+hide_ball = true
+
+[[VRFW.Game.File]]
+folder = "ev6234ia00"
+game_path = "effect/event/ev60/ev6234ia00"

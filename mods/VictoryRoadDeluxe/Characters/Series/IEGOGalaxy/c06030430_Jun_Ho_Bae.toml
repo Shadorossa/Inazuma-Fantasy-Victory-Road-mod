@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c06030430"  # Jun-Ho Bae
+moves = [
+  { move = 0x79E3E635, level = 1 },                         # Racing Flame
+  { move = 0x5643C944, level = 15 },                        # Killer Slide
+  { move = 0x530CDFC1, level = 30 },                        # Mystifying Mist
+  { move = 0x457EB170, level = 41 },                        # Pyrokinetic
+]
+
+[[edit.cards]]
+id = 0x876D4122  # DF/MF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 167, control = 197, technique = 176, pressure = 208, physical = 266, intelligence = 248, agility = 236, freedom = 225 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Jun-Ho Bae: Iron Leg
+[[edit.embed.add]]
+id = "c06030430_iron_leg"
+blocks = ["gx_ares_stat_team_kick_2", "gx_ares_card_c06030430"]
+icon = "VictoryRoadDeluxe.passive_kick_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06030430"
+passive = "c06030430_iron_leg"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06030430"
+tags = ["wall", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06030430"
+passive = "signature_c06030430"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06030430"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Iron Leg[C]\\nKick [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Pierna dura[C]\\nTiro [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Jambe dure[C]\\nTir [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Harter Fuß[C]\\nSchuss [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Gamba dura[C]\\nTiro [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Perna dura[C]\\nRemate [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]鋼の脚[C]\\nチーム全員のキック[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]铁腿[C]\\n全队踢力[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]鐵腿[C]\\n全隊踢力[CPASSIVE01]+2%[C]"

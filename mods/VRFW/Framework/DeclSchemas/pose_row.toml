@@ -1,0 +1,41 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema of the pose rows (content\pose_rows\*.toml, docs/framework/pose-row.md): [[VRFW.PoseRow]].
+schema = 1
+
+[[add]]
+# v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
+id = "VRFW.Character.PoseRow"
+version = 1
+
+[add.entry.PoseRow]
+doc = "A pose row screen of a mod: the list and each entry's players come from the mod's own game Lua command"
+source = { type = "string", required = true, doc = "the mod's game Lua command (CMND_…) the screen asks: (context, 0) -> the header, (context, i) -> entry i (docs/framework/pose-row.md §2)" }
+pose = { type = "string", default = "0x8ACD3EBF", doc = "the models' pose (menu_chara_model_pose_config id, \"0x…\" or its name; default the retail shop's)" }
+models = { type = "int", default = 5, min = 1, max = 31, doc = "models per entry (the screen's model slots; several may share a place, e.g. a pedestal and its figure)" }
+title = { type = "string", default = "", doc = "menu_text row id of the header's title" }
+decide = { type = "string", default = "", doc = "menu_text row id of the Accept prompt (empty: the game's «Aceptar»)" }
+owned = { type = "string", default = "", doc = "menu_text row id of the tag of a player the club has" }
+new = { type = "string", default = "", doc = "menu_text row id of the tag of a player the club does not have" }
+label = { type = "string", default = "", doc = "menu_text row id of the label above each player's line of text (e.g. «Challenge:»)" }
+style = { type = "string", default = "list", doc = "\"list\" (the list screen), \"node_panel\" (the Chronicle board's node panel look with a side panel of the models), \"shelf\" (each entry a row of one tall shelf, its places side by side, the rows scrolled up / down) or \"carousel\" (a row of tall cards, one per entry, the focused one opening a panel of its places in rows of figures with a band under it); docs/framework/pose-row.md §3" }
+module = { type = "string", default = "", doc = "shelf: the VRFW.Model (\"<mod>.<id>\") of the shelf: open rows stacked, standing around the rows built; its menu body is the row named like the model (VRFW.ids.model_body)" }
+module_width = { type = "number", default = 0, doc = "shelf: the module's width in metres" }
+module_places = { type = "int", default = 5, min = 1, max = 20, doc = "shelf: the places of one row, side by side across the module's width" }
+module_rows = { type = "int", default = 1, min = 1, max = 20, doc = "shelf: the open rows of the module, stacked" }
+module_row_height = { type = "number", default = 0, doc = "shelf: the metres from one row's floor to the next (the rows' pitch)" }
+module_floor = { type = "number", default = 0, doc = "shelf: the height of the bottom row's floor above the module's bottom (metres)" }
+banner = { type = "string", default = "", doc = "node_panel: menu_text row id of the banner's label" }
+icon_atlas = { type = "string", default = "", doc = "node_panel: the banner's picture, a retail atlas (\"#/menu/…/x.g4tx\")" }
+icon_sprite = { type = "string", default = "", doc = "node_panel: the sprite of icon_atlas" }
+panel_title = { type = "string", default = "", doc = "node_panel: menu_text row id of the side panel's title" }
+team = { type = "string", default = "", doc = "menu_text row id of the Y action (none: no Y): the screen closes with pick -1, the opener runs it" }
+page = { type = "string", default = "", doc = "menu_text row id of the side panel's page line (%d / %d)" }
+hint = { type = "string", default = "", doc = "menu_text row id of the line under the models" }
+turn = { type = "bool", default = false, doc = "the right stick (or L2 / R2 held) turns the entry's models around their vertical axis (a showcase)" }
+when = { type = "when", doc = "conditions on the declaring mod's config: all must hold, else the declaration is left out" }
+
+[add.entry.PoseRow.id]
+type = "name"
+required = true
+doc = "key <mod>.<name> (a-z 0-9 _)"
+v1_key = "name"

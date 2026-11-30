@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c05020470"  # Bravo
+moves = [
+  { move = 0x650FA58E, level = 4 },                         # Spin Out
+  { move = 0x17110E3B, level = 10 },                        # Jumbo Sandwich
+  { move = 0xF7E49F60, level = 24 },                        # Magnetism
+  { move = 0xAC91D94F, level = 53 },                        # Major Miner
+]
+
+[[edit.cards]]
+id = 0xEF89B70B  # MF/DF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 236, control = 220, technique = 201, pressure = 215, physical = 208, intelligence = 213, agility = 235, freedom = 339 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Bravo: Well-Measured Mine
+[[edit.embed.add]]
+id = "c05020470_well_measured_mine"
+blocks = ["cs_recasttime_team_minus3", "cs_card_c05020470"]
+icon = "VictoryRoadDeluxe.passive_recast_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05020470"
+passive = "c05020470_well_measured_mine"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05020470"
+tags = ["brain", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05020470"
+passive = "signature_c05020470"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05020470"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Well-Measured Mine[C]\\nRecast time [CPASSIVE01]-3%[C] for the whole team"
+description.es = "[CPASSIVE01]Mina bien medida[C]\\nTiempo de recarga [CPASSIVE01]-3 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Mine bien dosée[C]\\nTemps de recharge [CPASSIVE01]-3 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Gut bemessene Mine[C]\\nAbklingzeit [CPASSIVE01]-3 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Mina ben calibrata[C]\\nTempo di ricarica [CPASSIVE01]-3%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Mina bem medida[C]\\nTempo de recarga [CPASSIVE01]-3%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]計算された地雷[C]\\nチーム全員のリキャスト時間[CPASSIVE01]-3％[C]"
+description.zh_hans = "[CPASSIVE01]精算地雷[C]\\n全队冷却时间[CPASSIVE01]-3%[C]"
+description.zh_hant = "[CPASSIVE01]精算地雷[C]\\n全隊冷卻時間[CPASSIVE01]-3%[C]"

@@ -1,8 +1,8 @@
 # Save slots (slot_build.py (old Inazuma Fantasy tool, removed 2026-11-12)): the slot screen before EMPEZAR
 # (include/menu/title_menu_inc: one patch in StartItemSelectMenuCoroutine + vrfw_title_slot_block) and the new menu
 # vrfw_save_slot_menu (src/vrfw_save_slot_menu.lua; the legacy build padded it to the installed size, not needed here).
-# A VRFW base service: built into mod VRFW (`menu_assemble.py build --mod
-# VRFW`, packed by framework_pack.py under save\lua\ + the screen script menus\scripts\); the slot commands
+# A VRFW base service: built into mod VRFW (`vrfw build --mod
+# VRFW`, packed by vrfw pack under save\lua\ + the screen script menus\scripts\); the slot commands
 # (CMND_VRFW_SLOT_*; 1.x CMND_VRFW_SLOT_* / GET_SLOT / SET_SLOT as aliases) are answered by VRFW.dll's save part (save_engine 1.3.0),
 # so no ModLoader module is named here. Generic: one carousel (VRFW.layer_carousel) of the player slots and of every slot a mod
 # owns, one group per mod (a mod card's content comes from the owner's VRFW.save_slots_reserved provider); other mods extend the screen through VRFW.save_slots.HOOKS / VRFW.save_slots.API (a Lua patch of the
@@ -55,4 +55,4 @@ source = "save_slots_title2.lua"
 [[hooks]]
 stem = "vrfw_save_slot_menu"
 source = "save_slots_screen_ident.lua"
-require = ["vrfw_save_slots_on_sub_window"]
+require = ["VRFW_save_slots_on_sub_window"]

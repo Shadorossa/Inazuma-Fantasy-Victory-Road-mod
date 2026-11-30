@@ -1,0 +1,23 @@
+type = "VRFW.Framework.Migration"
+# The banner rows are positive since 0.3.1 (on = the banner shows): `hide_aura` / `hide_technique` became
+# `aura_banners` / `technique_banners`. 0.3.1 moved them with migration 0011, which is gone; an option file 0011 never
+# reached (0.3.1 installed over 0.3.0 and not started, or 0.3.0 itself) still holds the old rows. The option files sit
+# in the loader folder, which the save stamp (`min_save_version`) does not guard.
+schema = 1
+number = 15
+id = "VRFW.positive_banner_rows"
+description = "The rows hide_aura and hide_technique become aura_banners and technique_banners with their stored values inverted"
+phase = "data"
+
+# keep_target: a choice made in 0.3.1 or later wins over an older one left beside it.
+[[VRFW.Framework.MigrationStep]]
+kind = "invert_option_row"
+from = "telop_engine.hide_aura"
+to = "telop_engine.aura_banners"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "invert_option_row"
+from = "telop_engine.hide_technique"
+to = "telop_engine.technique_banners"
+if_target = "keep_target"

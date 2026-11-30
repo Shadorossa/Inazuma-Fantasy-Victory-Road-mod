@@ -1,0 +1,130 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c07020010"  # Elliot Ember
+birthday = { month = 5, day = 25 }
+growth_pattern = 1
+growth = "normal"
+stats = { kick = 311, control = 265, technique = 258, pressure = 194, physical = 182, intelligence = 234, agility = 177, freedom = 271 }
+
+[[edit.cards]]
+id = 0x2945A978
+moves = [
+    { move = 0xE197629E, level = 13 },                      # Penguin Volley
+    { move = 0x16658ADE, level = 20 },                      # Perfect Penguin
+    { move = 0x0A02DF36, level = 30 },                      # Containment Field
+    { move = 0xB27F13ED, level = 38 },                      # Death Zone
+  ]
+cells = { rogue_rarity = 5 }
+
+[[edit.cards]]
+id = 0x248EB5AA  # normal card (the character's special cards keep their own set)
+moves = [
+    { move = 0xE197629E, level = 13 },                      # Penguin Volley
+    { move = 0x16658ADE, level = 20 },                      # Perfect Penguin
+    { move = 0x0A02DF36, level = 30 },                      # Containment Field
+    { move = 0xB27F13ED, level = 38 },                      # Death Zone
+  ]
+
+[[edit.cards]]
+id = 0x84FF0E3E  # normal card (the character's special cards keep their own set)
+moves = [
+    { move = 0xE197629E, level = 13 },                      # Penguin Volley
+    { move = 0x16658ADE, level = 20 },                      # Perfect Penguin
+    { move = 0x0A02DF36, level = 30 },                      # Containment Field
+    { move = 0xB27F13ED, level = 38 },                      # Death Zone
+  ]
+
+[[edit.cards]]
+id = 0x97FD929C  # special card, list of card 0x2945A978
+moves = [
+    { move = 0xE197629E, level = 13 },                      # Penguin Volley
+    { move = 0x16658ADE, level = 20 },                      # Perfect Penguin
+    { move = 0x0A02DF36, level = 30 },                      # Containment Field
+    { move = 0xB27F13ED, level = 38 },                      # Death Zone
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+  ]
+
+[[edit.cards]]
+id = 0x105DB7FF  # special card, list of card 0x2945A978
+moves = [
+    { move = 0xE197629E, level = 13 },                      # Penguin Volley
+    { move = 0x16658ADE, level = 20 },                      # Perfect Penguin
+    { move = 0x0A02DF36, level = 30 },                      # Containment Field
+    { move = 0xB27F13ED, level = 38 },                      # Death Zone
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+  ]
+
+[[edit.cards]]
+id = 0xA5D14DC5  # special card, list of card 0x2945A978
+moves = [
+    { move = 0xE197629E, level = 13 },                      # Penguin Volley
+    { move = 0x16658ADE, level = 20 },                      # Perfect Penguin
+    { move = 0x0A02DF36, level = 30 },                      # Containment Field
+    { move = 0xB27F13ED, level = 38 },                      # Death Zone
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+  ]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Elliot Ember: Saving Effort
+[[edit.embed.add]]
+id = "c07020010_saving_effort"
+blocks = ["gx_ares_tensioncost_team_minus3", "gx_ares_card_c07020010"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c07020010"
+passive = "c07020010_saving_effort"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c07020010"
+tags = ["captain", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c07020010"
+passive = "signature_c07020010"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c07020010"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Saving Effort[C]\\nTension cost [CPASSIVE01]-3%[C] for the whole team"
+description.es = "[CPASSIVE01]Ahorro de esfuerzo[C]\\nCoste de tensión [CPASSIVE01]-3 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Économie d'effort[C]\\nCoût de tension [CPASSIVE01]-3 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Kräfte sparen[C]\\nSpannungskosten [CPASSIVE01]-3 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Risparmio di energie[C]\\nCosto tensione [CPASSIVE01]-3%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Poupança de esforço[C]\\nCusto de tensão [CPASSIVE01]-3%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]省エネ[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
+description.zh_hans = "[CPASSIVE01]节省体力[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
+description.zh_hant = "[CPASSIVE01]節省體力[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"

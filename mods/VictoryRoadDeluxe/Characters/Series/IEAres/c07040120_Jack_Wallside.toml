@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c07040120"  # Jack Wallside
+birthday = { month = 7, day = 28 }
+moves = [
+  { move = 0x7D6E9A87, level = 13 },                        # The Wall
+  { move = 0x166B0073, level = 20 },                        # Super Armadillo
+  { move = 0x4031A7F5, level = 30 },                        # Mole Fake
+  { move = 0x67F17FA8, level = 38 },                        # Mega Quake
+]
+VRFW.MoveGrades = [
+  { Move = 0x7D6E9A87, Grade = 1 },                         # The Wall
+]
+celebrations = ["VictoryRoadDeluxe.cross_kabeyama"]
+celebration_auto = "VictoryRoadDeluxe.cross_kabeyama"
+
+[[edit.cards]]
+id = 0x8CEA652C  # DF/MF · mountain
+growth_pattern = 1
+growth = "normal"
+stats = { kick = 78, control = 211, technique = 221, pressure = 265, physical = 248, intelligence = 320, agility = 201, freedom = 297 }
+cells = { rogue_rarity = 5 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Jack Wallside: Master Wall
+[[edit.embed.add]]
+id = "c07040120_master_wall"
+blocks = ["gx_ares_when_keeper_save_by_team", "gx_ares_by_gk", "gx_ares_stack_max3_0s_per_half", "gx_ares_techniquepower_self_block_4", "gx_ares_card_c07040120"]
+icon = "VictoryRoadDeluxe.passive_block_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c07040120"
+passive = "c07040120_master_wall"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c07040120"
+tags = ["wall", "veteran"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Trigger]]
+id = "gx_ares_when_keeper_save_by_team"
+on = "match:keeper_save"
+by = "team"
+
+[[edit.embed.VRFW.By]]
+id = "gx_ares_by_gk"
+trait = "gx_ares_trait_gk"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c07040120"
+passive = "signature_c07040120"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c07040120"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Master Wall[C]\\nWhen a GK teammate makes a save: [CPASSIVE01]block[C] power [CPASSIVE01]+4%[C]\\n(stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Pared maestra[C]\\nCuando un compañero portero hace una parada:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+4 %[C] (acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Mur maître[C]\\nQuand un coéquipier gardien fait un arrêt :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+4 %[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Meisterwand[C]\\nWenn ein Torhüter-Mitspieler pariert:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+4 %[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Parete maestra[C]\\nQuando un compagno portiere fa una parata:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+4%[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Parede mestra[C]\\nQuando um colega guarda-redes faz uma defesa:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+4%[C] (acumulável até 3 vezes por parte)"
+description.ja = "[CPASSIVE01]達人の壁[C]\\nGKの味方のセーブ時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]大师之墙[C]\\n门将的队友扑救成功时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]大師之牆[C]\\n門將的隊友撲救成功時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"

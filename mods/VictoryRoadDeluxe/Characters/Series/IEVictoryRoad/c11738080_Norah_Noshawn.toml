@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11738080"  # Norah Noshawn
+moves = [
+  { move = 0x3C843987, level = 13 },                        # Flurry Dash
+  { move = 0x1C4D4906, level = 20 },                        # Whirlpool
+  { move = 0x613ABD43, level = 38 },                        # Dawnrise
+  { move = 0x6E53E2B3, level = 38 },                        # Angel Ball
+]
+
+[[edit.cards]]
+id = 0xB22C1672  # DF/MF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 196, control = 193, technique = 177, pressure = 204, physical = 273, intelligence = 240, agility = 197, freedom = 230 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Norah Noshawn: Restrained Spending II
+[[edit.embed.add]]
+id = "c11738080_restrained_spending_ii"
+blocks = ["ievr_a_tensioncost_team_minus3", "ievr_a_card_c11738080"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11738080"
+passive = "c11738080_restrained_spending_ii"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11738080"
+tags = ["speedster", "acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11738080"
+passive = "signature_c11738080"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11738080"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Restrained Spending II[C]\\nTension cost [CPASSIVE01]-3%[C] for the whole team"
+description.es = "[CPASSIVE01]Gasto contenido II[C]\\nCoste de tensión [CPASSIVE01]-3 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Dépense maîtrisée II[C]\\nCoût de tension [CPASSIVE01]-3 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Gezügelter Verbrauch II[C]\\nSpannungskosten [CPASSIVE01]-3 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Spesa contenuta II[C]\\nCosto tensione [CPASSIVE01]-3%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Gasto Contido II[C]\\nCusto de tensão [CPASSIVE01]-3%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]抑えた消費II[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
+description.zh_hans = "[CPASSIVE01]克制消耗II[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
+description.zh_hant = "[CPASSIVE01]克制消耗II[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"

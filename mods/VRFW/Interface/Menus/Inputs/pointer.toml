@@ -1,0 +1,21 @@
+type = "VRFW.Menu.Input"
+# The pointer commands polled by the framework's menus and the shared pointer helper (vrfw_menu_kit.lua#Pointer).
+schema = 1
+
+# Left mouse button alone (CMD_ENTER_CLICK also fires on Enter / A).
+[[VRFW.Menu.InputCommand]]
+ctrl = "MENU_CTRL"
+id = "CMD_VRFW_MOUSE_LEFT"
+mouse = [0, 0]
+
+# Wheel forward (the CMD_MOUSE_WHEEL row with direction 1).
+[[VRFW.Menu.InputCommand]]
+ctrl = "MENU_CTRL"
+id = "CMD_VRFW_WHEEL_UP"
+mouse = [4, 5, 1, 0.1, 1.0]
+
+# Wheel backward (the CMD_MOUSE_WHEEL row with direction 2).
+[[VRFW.Menu.InputCommand]]
+ctrl = "MENU_CTRL"
+id = "CMD_VRFW_WHEEL_DOWN"
+mouse = [4, 5, 2, -1.0, -0.1]

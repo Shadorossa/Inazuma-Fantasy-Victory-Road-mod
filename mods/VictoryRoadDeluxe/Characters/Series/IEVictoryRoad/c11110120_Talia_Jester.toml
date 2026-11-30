@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11110120"  # Talia Jester
+moves = [
+  { move = 0x47657634, level = 13 },                        # Flame Breath
+  { move = 0x5B3151F0, level = 20 },                        # Nitro Slap
+  { move = 0xC636A810, level = 30 },                        # Combustion Catch
+  { move = 0xEA12530F, level = 38 },                        # Double Rocket
+]
+
+[[edit.cards]]
+id = 0x202C0C5D  # GK/FW · fire
+rank = 3
+growth = "normal"
+stats = { kick = 227, control = 204, technique = 178, pressure = 192, physical = 259, intelligence = 192, agility = 242, freedom = 221 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11110120_close_out_the_match"
+blocks = ["ievr_b_score_leading", "ievr_b_techniquepower_team_block_2", "ievr_b_card_c11110120"]
+icon = "VictoryRoadDeluxe.passive_block_team_leading"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11110120"
+passive = "c11110120_close_out_the_match"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11110120"
+tags = ["rebel", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11110120"
+passive = "signature_c11110120"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11110120"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Close Out the Match[C]\\nWhen winning: [CPASSIVE01]block[C] power [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Cerrar el partido[C]\\nSi va ganando:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Verrouiller le match[C]\\nSi son équipe mène :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Das Spiel zumachen[C]\\nBei Führung: [CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Chiudere la partita[C]\\nSe è in vantaggio:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Fechar o jogo[C]\\nSe estiver a ganhar:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]試合を締める[C]\\nリード中：チーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]锁定比赛[C]\\n领先时：全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]鎖定比賽[C]\\n領先時：全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"

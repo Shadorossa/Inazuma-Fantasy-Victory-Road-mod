@@ -1,0 +1,33 @@
+# VRFW match banner (docs/framework/timed-events.md §4): a strip with a text over the match HUD while
+# CMND_VRFW_RULE_BANNER answers shown (a timed event's start, or a mod's CMND_VRFW_RULE_BANNER_SHOW). Layer
+# vrfw_match_banner (the framework's Interface/Menus\match_banner.toml: a copy of the retail camera change telop, the strip and the
+# text), the retail telop's own sprite, the text of the answered text key (CMND_VRFW_TEXT_ID + CMND_TEXT_GET). Placed by
+# measurement from the scoreboard's keeper bar locators, as the Furor banner. Wrapper only (the HUD frame library on
+# UpdateScoreboardKeeperHp, every frame from StepSoccerConstantMenu); nothing at chunk load but globals.
+name = "vrfw_match_banner"
+mod = "VRFW"
+order = 330
+module = "lua_bridge"
+requires = []
+conflicts = []
+wraps = ["UpdateScoreboardKeeperHp"]
+description = "Match banner: a timed event's text over the match HUD"
+
+[[files]]
+stem = "soccer_constant_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "match_banner.lua"
+  include = { "@HUD_FRAME@" = "../library/vrfw_hud_frame.lua" }
+  marker = "VRFW match banner"
+
+# 5v5 / pachanga / battle matches: their HUD is soccer_battle_constant_menu (own script, same include)
+[[files]]
+stem = "soccer_battle_constant_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "match_banner.lua"
+  include = { "@HUD_FRAME@" = "../library/vrfw_hud_frame.lua" }
+  marker = "VRFW match banner"

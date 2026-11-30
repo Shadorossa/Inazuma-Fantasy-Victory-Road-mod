@@ -1,0 +1,27 @@
+type = "VRFW.Framework.DeclSchema"
+# Schema of the menu redirect: a menu any script opens is opened as another menu (docs/framework/menu-redirect.md).
+# Unknown keys, wrong types or out-of-range values leave the declaration out with a warning.
+schema = 1
+
+[[add]]
+id = "VRFW.Menu.Redirect"
+version = 1
+label = "Menu redirects"
+label_es = "Redirecciones de menú"
+doc = "Every script that opens the `from` menu opens the `to` menu instead; with `root`, the game's own root reservations of `from` too."
+doc_es = "Todo script que abre el menú `from` abre el menú `to` en su lugar."
+
+[add.entry.MenuRedirect]
+doc = "every script that opens the `from` menu opens the `to` menu instead; the open and closing checks of `from` answer for `to`"
+from = { type = "string", required = true, doc = "the menu redirected: its registry name (e.g. ability_learning_board_menu)" }
+to = { type = "string", required = true, doc = "the menu opened instead: its registry name (a retail menu or a mod's new menu script)" }
+root = { type = "bool", doc = "true: the game's own root menu reservations of `from` (ReserveMenu: the VS root after a match, a reset into it) reserve `to` instead, so `to` opens as the root menu; a pass-through still reaches the real `from` (VRFW.menu_redirect.real_root)" }
+save = { type = "bool", doc = "with `root`: `to` starts the game's autosave once when it opens in place of `from` (as the retail menu saves when it opens, after a match among others)" }
+priority = { type = "int", doc = "when two declarations redirect the same menu, the higher priority wins (default 0; equal: the later declaration)" }
+when = { type = "when", doc = "conditions on the declaring mod's config: all must hold, else the declaration is left out" }
+
+[add.entry.MenuRedirect.id]
+type = "name"
+required = true
+doc = "key <mod>.<name> (a-z 0-9 _)"
+v1_key = "name"

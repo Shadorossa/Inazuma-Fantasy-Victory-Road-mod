@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c06035910"  # Herak Lestril
+moves = [
+  { move = 0x7D6E9A87, level = 1 },                         # The Wall
+  { move = 0xCABBA212, level = 19 },                        # Menacing Glare
+  { move = 0x4A17EE80, level = 33 },                        # Hunter's Net
+  { move = 0x7FE98F60, level = 46 },                        # Ganymede Ray
+]
+
+[[edit.cards]]
+id = 0x8A5D40C1  # DF/MF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 223, control = 182, technique = 239, pressure = 236, physical = 258, intelligence = 271, agility = 204, freedom = 225 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c06035910_closing_the_line"
+blocks = ["gx_ares_score_leading", "gx_ares_techniquepower_self_block_8", "gx_ares_card_c06035910"]
+icon = "VictoryRoadDeluxe.passive_block_self_leading"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06035910"
+passive = "c06035910_closing_the_line"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06035910"
+tags = ["wall", "veteran"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06035910"
+passive = "signature_c06035910"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06035910"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Closing the Line[C]\\nWhen winning: [CPASSIVE01]block[C] power [CPASSIVE01]+8%[C]"
+description.es = "[CPASSIVE01]Cierre de línea[C]\\nSi va ganando: poder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+8 %[C]"
+description.fr = "[CPASSIVE01]Fermeture de ligne[C]\\nSi son équipe mène : puissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+8 %[C]"
+description.de = "[CPASSIVE01]Linie schließen[C]\\nBei Führung: [CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+8 %[C]"
+description.it = "[CPASSIVE01]Chiusura della linea[C]\\nSe è in vantaggio: potenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+8%[C]"
+description.pt = "[CPASSIVE01]Fecho de linha[C]\\nSe estiver a ganhar: poder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+8%[C]"
+description.ja = "[CPASSIVE01]ライン封鎖[C]\\nリード中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+8％[C]"
+description.zh_hans = "[CPASSIVE01]封锁防线[C]\\n领先时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+8%[C]"
+description.zh_hant = "[CPASSIVE01]封鎖防線[C]\\n領先時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+8%[C]"

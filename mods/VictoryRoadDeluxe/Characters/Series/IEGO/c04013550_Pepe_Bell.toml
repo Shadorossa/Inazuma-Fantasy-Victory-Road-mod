@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04013550"  # Pepe Bell
+moves = [
+  { move = 0x7D6E9A87, level = 3 },                         # The Wall
+  { move = 0xBBA44137, level = 15 },                        # Great Wall
+  { move = 0x179492C5, level = 19 },                        # Center Scythe Slice
+  { move = 0xB37CD264, level = 46 },                        # Am-Bush
+]
+
+[[edit.cards]]
+id = 0x2F1F6134  # DF/MF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 169, control = 203, technique = 201, pressure = 200, physical = 235, intelligence = 240, agility = 190, freedom = 351 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Pepe Bell: Firm Wall
+[[edit.embed.add]]
+id = "c04013550_firm_wall"
+blocks = ["go_count_wall_team_max3", "go_techniquepower_self_block_2", "go_card_c04013550"]
+icon = "VictoryRoadDeluxe.passive_block_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04013550"
+passive = "c04013550_firm_wall"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04013550"
+tags = ["wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04013550"
+passive = "signature_c04013550"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04013550"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Firm Wall[C]\\nPer «Wall» teammate on the pitch: [CPASSIVE01]block[C] power [CPASSIVE01]+2%[C]\\n(max 3)"
+description.es = "[CPASSIVE01]Muro firme[C]\\nPor cada compañero «Muro» en el campo:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+2 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Mur ferme[C]\\nPar coéquipier «Mur» sur le terrain :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+2 %[C] (max 3)"
+description.de = "[CPASSIVE01]Feste Wand[C]\\nPro «Mauer»-Mitspieler auf dem Platz:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+2 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Muro saldo[C]\\nPer ogni compagno «Muro» in campo:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+2%[C] (max 3)"
+description.pt = "[CPASSIVE01]Muro firme[C]\\nPor cada colega «Muralha» em campo:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+2%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]揺るぎない壁[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
+description.zh_hans = "[CPASSIVE01]坚定墙[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]堅定牆[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"

@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04015200"  # Damien Blackloch
+moves = [
+  { move = 0x19C3F43D, level = 31 },                        # Eternal Blizzard
+  { move = 0x0E0A3F7A, level = 51 },                        # Spatial Portal
+  { move = 0x1C8CE2B8, level = 54 },                        # God Knows
+  { move = 0x1755397B, level = 82 },                        # Dark Energy Star
+]
+
+[[edit.cards]]
+id = 0x724CDC28  # FW/DF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 294, control = 240, technique = 259, pressure = 173, physical = 213, intelligence = 184, agility = 171, freedom = 251 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Damien Blackloch: Tense Calm
+[[edit.embed.add]]
+id = "c04015200_tense_calm"
+blocks = ["go_score_leading", "go_tensioncost_team_minus3", "go_card_c04015200"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_team_leading"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04015200"
+passive = "c04015200_tense_calm"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04015200"
+tags = ["mystic", "divine"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04015200"
+passive = "signature_c04015200"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04015200"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Tense Calm[C]\\nWhen winning: tension cost [CPASSIVE01]-3%[C] for the whole team"
+description.es = "[CPASSIVE01]Calma tensa[C]\\nSi va ganando:\\ncoste de tensión [CPASSIVE01]-3 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Calme tendu[C]\\nSi son équipe mène :\\ncoût de tension [CPASSIVE01]-3 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Gespannte Ruhe[C]\\nBei Führung:\\nSpannungskosten [CPASSIVE01]-3 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Calma tesa[C]\\nSe è in vantaggio:\\ncosto tensione [CPASSIVE01]-3%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Calma tensa[C]\\nSe estiver a ganhar:\\ncusto de tensão [CPASSIVE01]-3%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]張り詰めた静寂[C]\\nリード中：チーム全員のテンション消費[CPASSIVE01]-3％[C]"
+description.zh_hans = "[CPASSIVE01]紧绷的平静[C]\\n领先时：全队气势消耗[CPASSIVE01]-3%[C]"
+description.zh_hant = "[CPASSIVE01]緊繃的平靜[C]\\n領先時：全隊氣勢消耗[CPASSIVE01]-3%[C]"

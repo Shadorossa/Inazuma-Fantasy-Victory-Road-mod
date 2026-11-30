@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01007930"  # Paisley Onepiece
+moves = [
+  { move = 0x039DBAAC, level = 20 },                        # Land of Ice
+  { move = 0x79224D8B, level = 40 },                        # Freeze Shot
+  { move = 0x1A868BED, level = 42 },                        # Clone Defence
+  { move = 0x17A96A44, level = 45 },                        # Clone Faker
+]
+
+[[edit.cards]]
+id = 0x9065AE96  # DF/MF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 219, control = 180, technique = 166, pressure = 225, physical = 240, intelligence = 238, agility = 198, freedom = 267 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Paisley Onepiece: Calm Thrift
+[[edit.embed.add]]
+id = "c01007930_calm_thrift"
+blocks = ["ie1_tensioncost_team_minus2", "ie1_card_c01007930"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01007930"
+passive = "c01007930_calm_thrift"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01007930"
+tags = ["wall", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01007930"
+passive = "signature_c01007930"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01007930"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Calm Thrift[C]\\nTension cost [CPASSIVE01]-2%[C] for the whole team"
+description.es = "[CPASSIVE01]Ahorro tranquilo[C]\\nCoste de tensión [CPASSIVE01]-2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Économie tranquille[C]\\nCoût de tension [CPASSIVE01]-2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Ruhige Sparsamkeit[C]\\nSpannungskosten [CPASSIVE01]-2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Risparmio tranquillo[C]\\nCosto tensione [CPASSIVE01]-2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Economia tranquila[C]\\nCusto de tensão [CPASSIVE01]-2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]落ち着いた節約[C]\\nチーム全員のテンション消費[CPASSIVE01]-2％[C]"
+description.zh_hans = "[CPASSIVE01]安稳节省[C]\\n全队气势消耗[CPASSIVE01]-2%[C]"
+description.zh_hant = "[CPASSIVE01]安穩節省[C]\\n全隊氣勢消耗[CPASSIVE01]-2%[C]"

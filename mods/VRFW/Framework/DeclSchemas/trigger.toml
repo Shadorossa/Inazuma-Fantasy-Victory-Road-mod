@@ -1,0 +1,42 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema of the VRFW.Rule.Trigger type, schema 1 (content\triggers): fields read from the records the mods ship. `vrfw check` validates the files with it and the ModManager draws their forms from it.
+schema = 1
+
+[[add]]
+# v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
+id = "VRFW.Rule.Trigger"
+version = 1
+label = "Triggers"
+label_es = "Disparadores"
+
+[add.entry.Trigger]
+entry_table = "trigger"
+part = { type = "string" }
+folder = { type = "string" }
+lua = { type = "string" }
+rows = { type = "records", fields = { type = { type = "int" }, target = { type = "int" }, cond = { type = "string" } }, required = true }
+script = { type = "string" }
+vars = { type = "table" }
+
+[add.entry.Trigger.id]
+type = "name"
+required = true
+v1_key = "name"
+
+[add.entry.Script]
+entry_table = "script"
+file = { type = "string", required = true }
+
+[add.entry.Script.id]
+type = "name"
+required = true
+v1_key = "name"
+
+[add.entry.Copy]
+entry_table = "copy"
+from = { type = "string", required = true }
+
+[add.entry.Copy.id]
+type = "name"
+required = true
+v1_key = "name"

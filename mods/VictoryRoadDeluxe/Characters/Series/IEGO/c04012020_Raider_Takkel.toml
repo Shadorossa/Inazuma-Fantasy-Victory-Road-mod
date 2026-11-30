@@ -1,0 +1,74 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04012020"  # Raider Takkel
+moves = [
+  { move = 0x322F0C40, level = 23 },                        # Spider Web
+  { move = 0xAA67E325, level = 34 },                        # Desert Blast
+  { move = 0x6A66FA7E, level = 35 },                        # Killer Whale
+  { move = 0xBB21DDC9, level = 60 },                        # Trina Tumble
+]
+
+[[edit.cards]]
+id = 0xDE29527D  # DF/MF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 181, control = 169, technique = 213, pressure = 282, physical = 216, intelligence = 289, agility = 209, freedom = 225 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c04012020_mist_specialist"
+blocks = ["go_count_mystic_team_max3", "go_move_whd00900", "go_techniquepower_self_5", "go_card_c04012020"]
+icon = "VictoryRoadDeluxe.passive_forest_self_count"
+element = "forest"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04012020"
+passive = "c04012020_mist_specialist"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04012020"
+tags = ["mystic", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Move]]
+id = "go_move_whd00900"
+moves = ["whd00900"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04012020"
+passive = "signature_c04012020"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04012020"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Mist Specialist[C]\\nPer «Mystic» teammate on the pitch:\\npower of [CR]Mystic Mist[C] [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Especialista en Niebla[C]\\nPor cada compañero «Místico» en el campo:\\npoder de [CR]Niebla mística[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Spécialiste de la Brume[C]\\nPar coéquipier «Mystique» sur le terrain :\\npuissance de [CR]Brume épaisse[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Nebel-Spezialist[C]\\nPro «Mystiker»-Mitspieler auf dem Platz:\\nStärke von [CR]Dunstwirbel[C] [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Specialista della Nebbia[C]\\nPer ogni compagno «Mistico» in campo:\\npotenza di [CR]Nebbia Avvolgente[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Especialista em Névoa[C]\\nPor cada colega «Místico» em campo:\\npoder de [CR]Nevoeiro Profundo[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]霧のスペシャリスト[C]\\nピッチ上の「神秘」の味方1人につき：\\n[CR]ディープミスト[C]の威力[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]雾之专家[C]\\n场上每有1名「神秘」的队友：[CR]深层浓雾[C]的威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]霧之專家[C]\\n場上每有1名「神秘」的隊友：[CR]深層濃霧[C]的威力[CPASSIVE01]+5%[C]\\n（最多3名）"

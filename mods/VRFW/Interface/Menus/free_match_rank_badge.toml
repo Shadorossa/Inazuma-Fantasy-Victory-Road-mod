@@ -1,0 +1,51 @@
+type = "VRFW.Menu"
+# The rank badge of a free-match list row (docs/framework/free-match-tabs.md §4.1, Interface/MenuEngine/soccer_vs_cpu_list_menu/
+# 130_free_match_rows.lua): one badge per row on the row's left end, before the crest, hung on the row's _pos_base01 by a
+# NullLayerIndexName attach row (row instance i carries badge instance i), so it scrolls, fades and greys with its row.
+# * Layout: a copy of the Victory Road tournament notice (vroad01_71) where only its trophy quad is left: moved under the
+#   output joint onto the row's left end (the row base starts at x -98, the crest at 44; the list's scissor starts at -123,
+#   so the badge stays inside the row), 56 units square; the notice plate and texts (under _pos_base01) scaled to 0.
+# * The quad's sprite is icon_trophy01; the script swaps it for the tab's RankBadges sprite of the row's rank
+#   (the atlases a tab names are its mod's screen resources).
+# * Layer: opened by the script (flags [0, 0, 0, 0, 1, 0]) only on ranked rows, with the count, align and scale of the
+#   row's other attached layer (the clear orbs); 12 instances (the rows of the longest free match list, 10 rows).
+schema = 2
+
+[[VRFW.MenuLayout]]
+file = "common/menu/75_vroad/vroad01/vroad01_71/vroad01_71_vrfw_fm_rank_badge.g4pkm"
+from = "common/menu/75_vroad/vroad01/vroad01_71/vroad01_71.g4pkm"
+
+[[VRFW.MenuLayout]]
+file = "common/menu/75_vroad/vroad01/vroad01_71/vroad01_71_vrfw_fm_rank_badge.g4pkm"
+joint = "_icon_trophy01"
+parent = "vroad01_71_output"
+translate = [-88.0, 28.0, 0.0]
+scale = [56.0, 56.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/75_vroad/vroad01/vroad01_71/vroad01_71_vrfw_fm_rank_badge.g4pkm"
+joint = "_pos_base01"
+scale = [0.0, 0.0, 1.0]
+
+[[VRFW.MenuObject]]
+name = "vrfw_fm_rank_badge_icon"
+from = "vroad01_71_vroad_tournament_notice"
+priority = 104
+remove_block = ["MenuTextSetting", "MenuRateSetting", "RealStepSettingProperty"]
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/75_vroad/vroad01/vroad01_71/vroad01_71.g4pkm" }, values = { 1 = "common/menu/75_vroad/vroad01/vroad01_71/vroad01_71_vrfw_fm_rank_badge.g4pkm" } },
+]
+add = [
+    { block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/75_vroad/vroad01/vroad01_71/vroad01_71.g4tx"] },
+]
+
+# Row instance i carries badge instance i on _pos_base01.
+[[VRFW.MenuObjectSet]]
+object = "mainmenu90_19_vs_cpu_list_item"
+add = [
+    { block = "CMenuAttachLocator", parameter = "NullLayerIndexName", values = [{ crc = "_pos_base01" }, { crc = "_pos_base01" }, { crc = "vrfw_fm_rank_badge" }] },
+]
+
+[[VRFW.MenuPatch]]
+menu = "soccer_vs_cpu_list_menu"
+add_layer = { name = "vrfw_fm_rank_badge", object = "vrfw_fm_rank_badge_icon", count = 12, align = [1, 8], scale = 0.20000000298023224, after = "vsroute01_06b_town_map_piece_clear_icon", groups = [{ group = "soccer_vs_cpu_list_menu", flags = [0, 0, 0, 0, 1, 0], after = "vsroute01_06b_town_map_piece_clear_icon" }] }

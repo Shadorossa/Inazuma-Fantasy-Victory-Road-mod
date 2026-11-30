@@ -1,0 +1,18 @@
+type = "VRFW.Framework.Migration"
+# Hidetoshi Nakata moved from InazumaFantasy to VictoryRoadDeluxe (Characters/Series/IE3/c02024760_Hidetoshi_Nakata/):
+# his base row, card and model ids are written in his file, so the game saves keep him; this renames his keys in the id
+# registries and every save's id map (InazumaFantasy.nakata_hidetoshi and its parts such as #card), same numbers.
+schema = 1
+number = 505
+id = "VictoryRoadDeluxe.nakata_from_inazuma_fantasy"
+description = "Hidetoshi Nakata moves from InazumaFantasy to VictoryRoadDeluxe: his ids keep their numbers"
+phase = "data"
+
+# keep_source: the old number is the one the saves hold. His Idol card (nakata_hidetoshi_idol) stays InazumaFantasy's.
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_id_keep_number"
+space = "all"
+from = "InazumaFantasy.*"
+to = "VictoryRoadDeluxe.*"
+if_target = "keep_source"
+names = ["nakata_hidetoshi"]

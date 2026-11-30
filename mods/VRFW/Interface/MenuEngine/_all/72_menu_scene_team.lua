@@ -1,0 +1,84 @@
+-- lua_patch.scope: lazy
+-- menu_scene (VRFW): the people of a menu scene from the active team.
+if VRFW.menu_scene_team == nil then
+  local T = {
+    VS_SET = VRFW.commands.GET_VS_USE_TEAM_SET,       -- CMND_GET_VS_USE_TEAM_SET () -> the active team set
+    MEMBER = VRFW.commands.TEAM_SET_MEMBER,
+    STATUS = VRFW.commands.CHARA_STATUS,       -- character status (handle, 4) -> chara_param card
+    SET_INFO = VRFW.commands.GET_TEAM_SET_INFO,
+    CHARA_BASE = VRFW.commands.VRFW_CHARA_BASE,    -- CMND_VRFW_CHARA_BASE (card) -> chara_base
+    MOTION_SET = VRFW.commands.VRFW_CHARA_MOTION_SET,
+    FORMATION_INFO = VRFW.commands.GET_SOCCER_FORMATION_INFO,  -- (6, formation, place) -> scPosType bits of the place
+    MEMBER_SLOTS = 29,         -- the slots a team set holds
+    FORMATION_FIELD = 4,       -- CMND_GET_TEAM_SET_INFO field: the set's formation
+    UNIFORM_FIELD = 7,         -- CMND_GET_TEAM_SET_INFO field: the set's chosen kit (retail soccer_formation_menu: uniformId)
+    PLACE_KIND = 6,            -- CMND_GET_SOCCER_FORMATION_INFO kind: a formation place's scPosType bits
+    KEEPER_BIT = 16,           -- scPosType bit of the goalkeeper's place (16 GK, 32 DF, 64 MF, 128 FW)
+  }
+
+  -- Whether formation place `pos` of the set's formation is the goalkeeper's: he wears the keeper version of the kit.
+  local function keeper_place(formation, pos)
+    if type(formation) ~= "number" then return false end
+    local ok, bits = VRFW.host.command(T.FORMATION_INFO, T.PLACE_KIND, formation, pos)
+    return ok and type(bits) == "number" and math.floor(bits / T.KEEPER_BIT) % 2 == 1
+  end
+
+  --- Internal: The team parts for the menu scene: text ("player|keeper:<chara_base>:<motion set>",
+  --- "manager|coach:<chara_base>:<motion set>:<status handle>", the captain first), uniform, or "", 0, why. The starter in
+  --- the formation's goalkeeper place is "keeper".
+  function VRFW.menu_scene_team()
+    local set = VRFW.host.command(T.VS_SET)
+    if type(set) ~= "number" or set < 0 then
+      return "", 0, "no active team set"
+    end
+    local slots = VRFW.team_slots()   -- 0..15 players, then the managers, then the coach
+    local byPos, handles, captain = {}, {}, nil
+    for k = 0, T.MEMBER_SLOTS - 1 do
+      local has, hdl = VRFW.host.command(T.MEMBER, set, 0, k, 0)
+      if has and type(hdl) == "number" and hdl ~= 0 then
+        local hasp, pos = VRFW.host.command(T.MEMBER, set, 0, k, 1)
+        if hasp and type(pos) == "number" and pos >= 0 and pos <= slots.COACH_SLOT and byPos[pos] == nil then
+          local card = VRFW.host.command(T.STATUS, hdl, 4)
+          if type(card) == "number" and card ~= 0 then
+            byPos[pos], handles[pos] = card, hdl
+            local hask, cap = VRFW.host.command(T.SET_INFO, set, 0, 8, hdl)
+            if hask and cap == true then captain = pos end
+          end
+        end
+      end
+    end
+    local hasf, formation = VRFW.host.command(T.SET_INFO, set, 0, T.FORMATION_FIELD)
+    if not hasf then formation = nil end
+    local order = {}
+    if captain ~= nil then order[1] = captain end
+    for pos = 0, slots.COACH_SLOT do
+      if byPos[pos] ~= nil and pos ~= captain then order[#order + 1] = pos end
+    end
+    local parts, skipped = {}, 0
+    local counts = { players = 0, managers = 0, coaches = 0, keepers = 0 }
+    for _, pos in ipairs(order) do
+      local base = VRFW.host.command(T.CHARA_BASE, byPos[pos])
+      local mset = type(base) == "number" and VRFW.host.command(T.MOTION_SET, base) or nil
+      if type(base) == "number" and base ~= 0 and type(mset) == "string" then
+        local role = pos <= slots.LAST_BENCH_SLOT and "player" or (pos <= slots.LAST_MANAGER_SLOT and "manager" or "coach")
+        if role == "player" and pos < slots.STARTER_COUNT and keeper_place(formation, pos) then
+          role = "keeper"
+          counts.keepers = counts.keepers + 1
+        end
+        -- a staff member carries his status handle: the scene dresses him as the game's model view does (from the
+        -- handle, its role in the team: his own outfit, else the game's manager or coach outfit)
+        local staff = role == "manager" or role == "coach"
+        parts[#parts + 1] = string.format(staff and "%s:%.0f:%s:%.0f" or "%s:%.0f:%s", role, VRFW.ids.unsigned(base), mset, VRFW.ids.unsigned(handles[pos]))
+        if role == "player" or role == "keeper" then counts.players = counts.players + 1
+        elseif role == "manager" then counts.managers = counts.managers + 1
+        else counts.coaches = counts.coaches + 1 end
+      else
+        skipped = skipped + 1
+      end
+    end
+    local hasu, uniform = VRFW.host.command(T.SET_INFO, set, 0, T.UNIFORM_FIELD)
+    uniform = (hasu and type(uniform) == "number") and VRFW.ids.unsigned(uniform) or 0
+    return table.concat(parts, ","), uniform, string.format("team set %d: %d players (%d in the keeper kit), %d managers, %d coach, captain at %s, %d unreadable",
+      set, counts.players, counts.keepers, counts.managers, counts.coaches, tostring(captain), skipped)
+  end
+end

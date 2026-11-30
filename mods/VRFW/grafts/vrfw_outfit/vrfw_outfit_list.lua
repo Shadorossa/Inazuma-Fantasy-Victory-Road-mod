@@ -1,4 +1,4 @@
--- ===== VRFW outfit_list BEGIN ===== (research/grafts/vrfw_outfit) Item list of "Equipamiento" (equip_menu_list)
+-- ===== VRFW outfit_list BEGIN ===== (grafts/vrfw_outfit) Item list of "Equipamiento" (equip_menu_list)
 do
   VRFW.outfit = VRFW.outfit or {}
   VRFW.outfit.IS = @crc:CMND_VRFW_OUTFIT_IS@

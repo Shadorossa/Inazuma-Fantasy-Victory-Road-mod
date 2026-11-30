@@ -1,0 +1,44 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema of the VictoryRoadDeluxe.Rogue.Avatar type: `vrfw check` validates its files with it and the ModManager draws their forms from it.
+schema = 1
+
+[[add]]
+id = "VictoryRoadDeluxe.Rogue.Avatar"
+version = 2
+
+[add.entry.Tier]
+entry_table = "tier"
+tier = { type = "int", required = true }
+label = { type = "string", required = true }
+price = { type = "int", required = true }
+captain_price = { type = "int", required = true }
+best_phase = { type = "int", required = true }
+
+[add.entry.Team]
+entry_table = "team"
+id = { type = "int", required = true }
+name = { type = "string", required = true }
+tier = { type = "int", required = true }
+captain = { type = "string", required = true }
+captain_rule = { type = "string", required = true }
+crest = { type = "bool", required = true }
+
+[add.entry.Avatar]
+entry_table = "avatar"
+id = { type = "name", required = true }
+name = { type = "string", required = true }
+team = { type = "string", required = true, ref = "team" }
+ie3_team = { type = "int", required = true }
+texture = { type = "string", required = true }
+prefix = { type = "string", required = true }
+unit = { type = "int", required = true }
+kit_palette = { type = "int", required = true }
+body = { type = "int", required = true }
+tier = { type = "int", required = true }
+captain = { type = "bool", required = true }
+price = { type = "int", required = true }
+best_phase = { type = "int", required = true }
+
+[add.entry.File]
+file_root = true
+default = { type = "string" }

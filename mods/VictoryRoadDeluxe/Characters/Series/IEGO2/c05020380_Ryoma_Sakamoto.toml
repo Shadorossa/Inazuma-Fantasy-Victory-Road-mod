@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c05020380"  # Ryoma Sakamoto
+moves = [
+  { move = 0x84385EE2, level = 13 },                        # Black Tide Ride
+  { move = 0x141046AB, level = 30 },                        # Overnight Fortress
+  { move = 0x17110E3B, level = 30 },                        # Jumbo Sandwich
+  { move = 0x04941270, level = 51 },                        # Vac Attack
+]
+
+[[edit.cards]]
+id = 0x6D5EBD41  # MF/DF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 223, control = 227, technique = 274, pressure = 196, physical = 219, intelligence = 224, agility = 190, freedom = 251 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c05020380_wind_of_restoration"
+blocks = ["cs_movespeed_team_2", "cs_card_c05020380"]
+icon = "VictoryRoadDeluxe.passive_speed_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05020380"
+passive = "c05020380_wind_of_restoration"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05020380"
+tags = ["captain", "acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05020380"
+passive = "signature_c05020380"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05020380"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Wind of Restoration[C]\\nMove speed [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Viento de restauración[C]\\nVelocidad de movimiento [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Vent de la restauration[C]\\nVitesse de déplacement [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Wind der Restauration[C]\\nLaufgeschwindigkeit [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Vento della restaurazione[C]\\nVelocità di movimento [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Vento da restauração[C]\\nVelocidade de movimento [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]維新の風[C]\\nチーム全員の移動速度[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]维新之风[C]\\n全队移动速度[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]維新之風[C]\\n全隊移動速度[CPASSIVE01]+2%[C]"

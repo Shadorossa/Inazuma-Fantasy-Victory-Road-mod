@@ -1,0 +1,20 @@
+type = "VRFW.Effect"
+# Triple G Strike: in-flight shot aura (the cut-in's golden sun and its flapping wings on the ball); its objects are frozen built files beside this file.
+schema = 1
+
+[[add]]
+id = "triple_g_strike"
+base = "ega0075d"
+object = "ev6030tg00/ev6030tg00.objbin"
+
+[[VRFW.EffectShotAura]]
+id = "triple_g_strike"
+when = { techniques = ["whs03020"] }
+aura = "triple_g_strike"
+like = "ega0075d"
+anchor = "kick"
+drift = 0.75
+
+[[VRFW.Game.File]]
+folder = "ev6030tg00"
+game_path = "effect/event/ev60/ev6030tg00"

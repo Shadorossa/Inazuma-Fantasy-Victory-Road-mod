@@ -1,0 +1,35 @@
+type = "VRFW.TelopPieces"
+schema = 1
+# MF/who0035_bangee_thrust (scn.bin@0xC144000): the pane tree and keys of the GO Strikers 2013 telop; frames at `fps`, layout units (y up).
+fps = 60
+length = 100
+canvas = [640.0, 480.0]
+picture = "telop.png"
+
+[[node]]
+name = "RootPane"
+position = [0.0, 0.0]
+size = [640.0, 480.0]
+
+[[node]]
+name = "Master"
+parent = "RootPane"
+position = [0.0, 0.0]
+size = [852.0, 436.0]
+
+[[node]]
+name = "btm"
+parent = "Master"
+box = [0, 0, 442, 72]
+position = [5.0, -113.0]
+size = [442.0, 72.0]
+alpha = 0.749
+keys.alpha = [[0.0, 0.0, 0.0749], [10.0, 0.749, 0.0749]]
+
+[[node]]
+name = "top"
+parent = "Master"
+box = [0, 74, 442, 72]
+position = [0.0, -110.0]
+size = [442.0, 72.0]
+keys.alpha = [[0.0, 0.0, 0.1], [10.0, 1.0, 0.1]]

@@ -1,0 +1,74 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c07100030"  # Jordan Greenway
+birthday = { month = 9, day = 26 }
+moves = [
+  { move = 0x7C6D5B0E, level = 13 },                        # Astro Break
+  { move = 0x10A0C298, level = 20 },                        # Warp Drive
+  { move = 0x1B854A64, level = 30 },                        # Cosmic Blast
+  { move = 0x43B5739B, level = 38 },                        # Lightning Bolt
+]
+VRFW.MoveGrades = [
+  { Move = 0x7C6D5B0E, Grade = 1 },                         # Astro Break
+]
+
+[[edit.cards]]
+id = 0xAAEF4B3F  # MF/FW · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 294, control = 246, technique = 251, pressure = 189, physical = 185, intelligence = 234, agility = 161, freedom = 263 }
+cells = { rogue_rarity = 3 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Jordan Greenway: Plan Laid Out
+[[edit.embed.add]]
+id = "c07100030_plan_laid_out"
+blocks = ["gx_ares_stat_team_intelligence_2", "gx_ares_card_c07100030"]
+icon = "VictoryRoadDeluxe.passive_intelligence_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c07100030"
+passive = "c07100030_plan_laid_out"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c07100030"
+tags = ["brain", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c07100030"
+passive = "signature_c07100030"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c07100030"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Plan Laid Out[C]\\nIntelligence [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Plan trazado[C]\\nInteligencia [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Plan tracé[C]\\nIntelligence [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Durchdachter Plan[C]\\nIntelligenz [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Piano tracciato[C]\\nIntelligenza [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Plano traçado[C]\\nInteligência [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]描かれた計画[C]\\nチーム全員のインテリジェンス[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]既定计划[C]\\n全队智力[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]既定計畫[C]\\n全隊智力[CPASSIVE01]+2%[C]"

@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c02024730"  # Nelly Raimon
+moves = [
+  { move = 0x86F5F6E8, level = 3 },                         # Cupid's Arrow
+  { move = 0x8B90AAAC, level = 12 },                        # Fortissimo
+  { move = 0xDA3FF6C9, level = 26 },                        # Criss-Cross
+  { move = 0xBF6D0AC5, level = 60 },                        # Emperor Penguin No. 3
+]
+celebrations = ["VictoryRoadDeluxe.cross_raimon"]
+celebration_auto = "VictoryRoadDeluxe.cross_raimon"
+
+[[edit.cards]]
+id = 0xC366658F  # FW/MF · fire
+growth = "normal"
+stats = { kick = 333, control = 265, technique = 243, pressure = 200, physical = 177, intelligence = 238, agility = 163, freedom = 335 }
+cells = { rogue_rarity = 4 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Nelly Raimon: Contagious Spirit
+[[edit.embed.add]]
+id = "c02024730_contagious_spirit"
+blocks = ["ie1_tensioncost_team_minus2", "ie1_card_c02024730"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02024730"
+passive = "c02024730_contagious_spirit"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02024730"
+tags = ["brain", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c02024730"
+passive = "signature_c02024730"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02024730"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Contagious Spirit[C]\\nTension cost [CPASSIVE01]-2%[C] for the whole team"
+description.es = "[CPASSIVE01]Ánimo contagioso[C]\\nCoste de tensión [CPASSIVE01]-2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Moral contagieux[C]\\nCoût de tension [CPASSIVE01]-2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Ansteckender Mut[C]\\nSpannungskosten [CPASSIVE01]-2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Morale contagioso[C]\\nCosto tensione [CPASSIVE01]-2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Ânimo contagiante[C]\\nCusto de tensão [CPASSIVE01]-2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]伝染する士気[C]\\nチーム全員のテンション消費[CPASSIVE01]-2％[C]"
+description.zh_hans = "[CPASSIVE01]感染士气[C]\\n全队气势消耗[CPASSIVE01]-2%[C]"
+description.zh_hant = "[CPASSIVE01]感染士氣[C]\\n全隊氣勢消耗[CPASSIVE01]-2%[C]"

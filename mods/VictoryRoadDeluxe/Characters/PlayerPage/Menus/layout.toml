@@ -1,0 +1,591 @@
+type = "VRFW.Menu"
+schema = 2
+# The player page: the layout copies of the header plate and the page (screen px, y down), the 3D model layers, the band
+# and header copies, the ATRIBUTOS gauges, page dots 7 and 8, the passives page's strips and
+# sub-page dots, the archetype box and the type tag.
+# Written by the scratch repo's player page builder; this file is the source now.
+
+[[VRFW.MenuLayout]]  # description text 991..1891, bottom of the PERFIL page (shown by the Lua)
+file = "common/menu/00_soccer/soccer11/victoryroaddeluxe_soccer11_04pp/victoryroaddeluxe_soccer11_04pp.g4pkm"
+from = "common/menu/00_soccer/soccer11/soccer11_04pp/soccer11_04pp.g4pkm"
+joint = "_text_explain01"
+translate = [-929.0, -542.0, 0.0]
+scale = [900.0, 117.0, 1.0]
+
+[[VRFW.MenuLayout]]  # band 64 tall (top 163 kept; width 1052)
+file = "common/menu/102_team/team11/victoryroaddeluxe_team11_01pp/victoryroaddeluxe_team11_01pp.g4pkm"
+from = "common/menu/102_team/team11/team11_01/team11_01.g4pkm"
+joint = "_status_chr_plate01"
+scale = [1052.0, 64.0, 1.0]
+
+[[VRFW.MenuLayout]]  # portrait frame
+file = "common/menu/102_team/team11/victoryroaddeluxe_team11_01pp/victoryroaddeluxe_team11_01pp.g4pkm"
+from = "common/menu/102_team/team11/team11_01/team11_01.g4pkm"
+joint = "_icon_chr_status_base01"
+scale = [0.01, 0.01, 1.0]
+
+[[VRFW.MenuLayout]]  # description box 961..1909 from y 800 (bottom of the PERFIL page)
+file = "common/menu/102_team/team11/victoryroaddeluxe_team11_01pp/victoryroaddeluxe_team11_01pp.g4pkm"
+from = "common/menu/102_team/team11/team11_01/team11_01.g4pkm"
+joint = "_flavor_plate01"
+translate = [-474.0, -240.0, 0.0]
+scale = [948.0, 140.0, 1.0]
+
+[[VRFW.MenuLayout]]  # ATRIBUTOS chart centred on the page (x 1435; retail 1150)
+file = "common/menu/00_soccer/soccer11/cr_soccer11_05/cr_soccer11_05.g4pkm"
+joint = "_atc_parameter02"
+translate = [77.0, -206.0, 0.0]
+
+[[VRFW.MenuLayout]]  # the same, rpg plate type
+file = "common/menu/00_soccer/soccer11/cr_soccer11_05/cr_soccer11_05.g4pkm"
+joint = "_atc_parameter02_rpg"
+translate = [77.0, -190.0, 0.0]
+
+[[VRFW.MenuLayout]]  # passive 1: its icon tile centred at (1172, 880), in the band
+file = "common/menu/00_soccer/soccer11/cr_soccer11_05/cr_soccer11_05.g4pkm"
+joint = "_atc_passive01"
+translate = [137.0, -340.0, 0.0]
+
+[[VRFW.MenuLayout]]  # passive 2: its icon tile centred at (1312, 880), in the band
+file = "common/menu/00_soccer/soccer11/cr_soccer11_05/cr_soccer11_05.g4pkm"
+joint = "_atc_passive02"
+translate = [277.0, -340.0, 0.0]
+
+[[VRFW.MenuLayout]]  # passive 3: its icon tile centred at (1452, 880), in the band
+file = "common/menu/00_soccer/soccer11/cr_soccer11_05/cr_soccer11_05.g4pkm"
+joint = "_atc_passive03"
+translate = [417.0, -340.0, 0.0]
+
+[[VRFW.MenuLayout]]  # passive 4: its icon tile centred at (1592, 880), in the band
+file = "common/menu/00_soccer/soccer11/cr_soccer11_05/cr_soccer11_05.g4pkm"
+joint = "_atc_passive04"
+translate = [557.0, -340.0, 0.0]
+
+[[VRFW.MenuLayout]]  # passive 5: its icon tile centred at (1732, 880), in the band
+file = "common/menu/00_soccer/soccer11/cr_soccer11_05/cr_soccer11_05.g4pkm"
+joint = "_atc_passive05"
+translate = [697.0, -340.0, 0.0]
+
+[[VRFW.MenuLayout]]  # the passives page's sub-page key glyph, right of the sub-page dots (text set by the Lua)
+file = "common/menu/00_soccer/soccer11/victoryroaddeluxe_soccer11_04pp/victoryroaddeluxe_soccer11_04pp.g4pkm"
+from = "common/menu/00_soccer/soccer11/soccer11_04pp/soccer11_04pp.g4pkm"
+joint = "_text_grade01"
+translate = [-207.0, -642.0, 0.0]
+scale = [410.0, 30.0, 1.0]
+
+[[VRFW.MenuLayout]]  # page body = the ONE content band x 985..1920, y 705..955 (sprite victoryroaddeluxe_page_band_body, Lua)
+file = "common/menu/102_team/team11/victoryroaddeluxe_team11_01pp/victoryroaddeluxe_team11_01pp.g4pkm"
+from = "common/menu/102_team/team11/team11_01/team11_01.g4pkm"
+joint = "_personal_plate01"
+translate = [-450.0, -145.0, 0.0]
+scale = [935.0, 250.0, 1.0]
+
+[[VRFW.MenuLayout]]  # equipment item 1 centred at (1200, 760)
+file = "common/menu/00_soccer/soccer11/cr_soccer11_05/cr_soccer11_05.g4pkm"
+joint = "_atc_item01"
+translate = [-158.0, -220.0, 0.0]
+
+[[VRFW.MenuLayout]]  # equipment item 2 centred at (1670, 760)
+file = "common/menu/00_soccer/soccer11/cr_soccer11_05/cr_soccer11_05.g4pkm"
+joint = "_atc_item02"
+translate = [312.0, -220.0, 0.0]
+
+[[VRFW.MenuLayout]]  # equipment item 3 centred at (1200, 850)
+file = "common/menu/00_soccer/soccer11/cr_soccer11_05/cr_soccer11_05.g4pkm"
+joint = "_atc_item03"
+translate = [-158.0, -310.0, 0.0]
+
+[[VRFW.MenuLayout]]  # equipment item 4 centred at (1670, 850)
+file = "common/menu/00_soccer/soccer11/cr_soccer11_05/cr_soccer11_05.g4pkm"
+joint = "_atc_item04"
+translate = [312.0, -310.0, 0.0]
+
+[[VRFW.MenuLayout]]  # page dot 1 at x 1321
+file = "common/menu/00_soccer/soccer11/cr_soccer11_05/cr_soccer11_05.g4pkm"
+joint = "_page01_off"
+translate = [-37.0, -375.0, 0.0]
+
+[[VRFW.MenuLayout]]  # page dot 1 at x 1321
+file = "common/menu/00_soccer/soccer11/cr_soccer11_05/cr_soccer11_05.g4pkm"
+joint = "_page01_on"
+translate = [-37.0, -375.0, 0.0]
+
+[[VRFW.MenuLayout]]  # page dot 2 at x 1349
+file = "common/menu/00_soccer/soccer11/cr_soccer11_05/cr_soccer11_05.g4pkm"
+joint = "_page02_off"
+translate = [-9.0, -375.0, 0.0]
+
+[[VRFW.MenuLayout]]  # page dot 2 at x 1349
+file = "common/menu/00_soccer/soccer11/cr_soccer11_05/cr_soccer11_05.g4pkm"
+joint = "_page01_on_rpg"
+translate = [-9.0, -375.0, 0.0]
+
+[[VRFW.MenuLayout]]  # page dot 3 at x 1377
+file = "common/menu/00_soccer/soccer11/cr_soccer11_05/cr_soccer11_05.g4pkm"
+joint = "_page03_off"
+translate = [19.0, -375.0, 0.0]
+
+[[VRFW.MenuLayout]]  # page dot 3 at x 1377
+file = "common/menu/00_soccer/soccer11/cr_soccer11_05/cr_soccer11_05.g4pkm"
+joint = "_page02_on"
+translate = [19.0, -375.0, 0.0]
+
+[[VRFW.MenuLayout]]  # page dot 4 at x 1405
+file = "common/menu/00_soccer/soccer11/cr_soccer11_05/cr_soccer11_05.g4pkm"
+joint = "_page04_off"
+translate = [47.0, -375.0, 0.0]
+
+[[VRFW.MenuLayout]]  # page dot 4 at x 1405
+file = "common/menu/00_soccer/soccer11/cr_soccer11_05/cr_soccer11_05.g4pkm"
+joint = "_page03_on"
+translate = [47.0, -375.0, 0.0]
+
+[[VRFW.MenuLayout]]  # page dot 5 at x 1433
+file = "common/menu/00_soccer/soccer11/cr_soccer11_05/cr_soccer11_05.g4pkm"
+joint = "_page02_on_rpg"
+translate = [75.0, -375.0, 0.0]
+
+[[VRFW.MenuLayout]]  # page dot 5 at x 1433
+file = "common/menu/00_soccer/soccer11/cr_soccer11_05/cr_soccer11_05.g4pkm"
+joint = "_page04_on"
+translate = [75.0, -375.0, 0.0]
+
+[[VRFW.MenuLayout]]  # page dot 6 at x 1461
+file = "common/menu/00_soccer/soccer11/cr_soccer11_05/cr_soccer11_05.g4pkm"
+joint = "_gtxt_parameters01_rpg"
+translate = [103.0, -375.0, 0.0]
+
+[[VRFW.MenuLayout]]  # page dot 6 at x 1461
+file = "common/menu/00_soccer/soccer11/cr_soccer11_05/cr_soccer11_05.g4pkm"
+joint = "_gtxt_parameters02_rpg"
+translate = [103.0, -375.0, 0.0]
+
+[[VRFW.MenuLayout]]  # Q glyph left of the dots
+file = "common/menu/00_soccer/soccer11/cr_soccer11_05/cr_soccer11_05.g4pkm"
+joint = "_text_btn_l01"
+translate = [-77.0, -367.0, 0.0]
+
+[[VRFW.MenuLayout]]  # E glyph right of the dots
+file = "common/menu/00_soccer/soccer11/cr_soccer11_05/cr_soccer11_05.g4pkm"
+joint = "_text_btn_r01"
+translate = [195.0, -367.0, 0.0]
+
+[[VRFW.MenuLayout]]  # «Confirmación de supertécnica» guide, right of the E on the dots row
+file = "common/menu/00_soccer/soccer11/cr_soccer11_05/cr_soccer11_05.g4pkm"
+joint = "_atc_sp_guide01"
+translate = [550.0, -385.0, 0.0]
+scale = [0.8, 0.8, 1.0]
+
+[[VRFW.MenuLayout]]  # radar backdrop (octagon)
+file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
+joint = "_parameter_base01"
+scale = [0.01, 0.01, 1.0]
+
+[[VRFW.MenuLayout]]  # group 1 -> column 0 row 0: anchor = the column's left edge, the row's centre (screen 993, 740)
+file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
+joint = "_pos_gtxt01"
+translate = [-442.0, 6.0, 0.0]
+
+[[VRFW.MenuLayout]]  # group 1 -> column 0 row 0: the name, left of the gauge (28 right of the column edge: the stat icon before it, player_page_layout.toml [chart_numbers.rows])
+file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
+joint = "_gtxt_parameter01"
+translate = [27.9, 12.75, 0.0]
+scale = [112.2, 23.8, 1.0]
+
+[[VRFW.MenuLayout]]  # group 1 -> column 0 row 0: the value, right of the gauge
+file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
+joint = "_atc_num01"
+translate = [342.0, -13.0, 0.0]
+
+[[VRFW.MenuLayout]]  # group 1 -> column 0 row 0: position pill, right of the value
+file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
+joint = "_icon_position01_01"
+translate = [378.0, 8.9, 0.0]
+scale = [32.0, 17.8, 1.0]
+
+[[VRFW.MenuLayout]]  # group 2 -> column 0 row 1: anchor = the column's left edge, the row's centre (screen 993, 785)
+file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
+joint = "_pos_gtxt02"
+translate = [-442.0, -39.0, 0.0]
+
+[[VRFW.MenuLayout]]  # group 2 -> column 0 row 1: the name, left of the gauge
+file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
+joint = "_gtxt_parameter02"
+translate = [9.2, 12.75, 0.0]
+scale = [112.2, 23.8, 1.0]
+
+[[VRFW.MenuLayout]]  # group 2 -> column 0 row 1: the value, right of the gauge
+file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
+joint = "_atc_num02"
+translate = [342.0, -13.0, 0.0]
+
+[[VRFW.MenuLayout]]  # group 2 -> column 0 row 1: position pill, right of the value
+file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
+joint = "_icon_position02_01"
+translate = [378.0, 8.9, 0.0]
+scale = [32.0, 17.8, 1.0]
+
+[[VRFW.MenuLayout]]  # group 2 -> column 0 row 1: second position pill
+file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
+joint = "_icon_position02_02"
+translate = [413.0, 8.9, 0.0]
+scale = [32.0, 17.8, 1.0]
+
+[[VRFW.MenuLayout]]  # group 3 -> column 0 row 3: anchor = the column's left edge, the row's centre (screen 993, 875)
+file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
+joint = "_pos_gtxt03"
+translate = [-442.0, -129.0, 0.0]
+
+[[VRFW.MenuLayout]]  # group 3 -> column 0 row 3: the name, left of the gauge
+file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
+joint = "_gtxt_parameter03"
+translate = [35.55, 12.75, 0.0]
+scale = [112.2, 23.8, 1.0]
+
+[[VRFW.MenuLayout]]  # group 3 -> column 0 row 3: the value, right of the gauge
+file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
+joint = "_atc_num03"
+translate = [342.0, -13.0, 0.0]
+
+[[VRFW.MenuLayout]]  # group 3 -> column 0 row 3: position pill, right of the value
+file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
+joint = "_icon_position03_01"
+translate = [378.0, 8.9, 0.0]
+scale = [32.0, 17.8, 1.0]
+
+[[VRFW.MenuLayout]]  # group 3 -> column 0 row 3: second position pill
+file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
+joint = "_icon_position03_02"
+translate = [413.0, 8.9, 0.0]
+scale = [32.0, 17.8, 1.0]
+
+[[VRFW.MenuLayout]]  # group 4 -> column 1 row 1: anchor = the column's left edge, the row's centre (screen 1445, 785)
+file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
+joint = "_pos_gtxt04"
+translate = [10.0, -39.0, 0.0]
+
+[[VRFW.MenuLayout]]  # group 4 -> column 1 row 1: the name, left of the gauge
+file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
+joint = "_gtxt_parameter04"
+translate = [17.7, 12.75, 0.0]
+scale = [112.2, 23.8, 1.0]
+
+[[VRFW.MenuLayout]]  # group 4 -> column 1 row 1: the value, right of the gauge
+file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
+joint = "_atc_num04"
+translate = [342.0, -13.0, 0.0]
+
+[[VRFW.MenuLayout]]  # group 4 -> column 1 row 1: position pill, right of the value
+file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
+joint = "_icon_position04_01"
+translate = [378.0, 8.9, 0.0]
+scale = [32.0, 17.8, 1.0]
+
+[[VRFW.MenuLayout]]  # group 5 -> column 1 row 2: anchor = the column's left edge, the row's centre (screen 1445, 830)
+file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
+joint = "_pos_gtxt05"
+translate = [10.0, -84.0, 0.0]
+
+[[VRFW.MenuLayout]]  # group 5 -> column 1 row 2: the name, left of the gauge
+file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
+joint = "_gtxt_parameter05"
+translate = [35.55, 12.75, 0.0]
+scale = [112.2, 23.8, 1.0]
+
+[[VRFW.MenuLayout]]  # group 5 -> column 1 row 2: the value, right of the gauge
+file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
+joint = "_atc_num05"
+translate = [342.0, -13.0, 0.0]
+
+[[VRFW.MenuLayout]]  # group 5 -> column 1 row 2: position pill, right of the value
+file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
+joint = "_icon_position05_01"
+translate = [378.0, 8.9, 0.0]
+scale = [32.0, 17.8, 1.0]
+
+[[VRFW.MenuLayout]]  # group 5 -> column 1 row 2: second position pill
+file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
+joint = "_icon_position05_02"
+translate = [413.0, 8.9, 0.0]
+scale = [32.0, 17.8, 1.0]
+
+[[VRFW.MenuLayout]]  # group 6 -> column 1 row 0: anchor = the column's left edge, the row's centre (screen 1445, 740)
+file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
+joint = "_pos_gtxt06"
+translate = [10.0, 6.0, 0.0]
+
+[[VRFW.MenuLayout]]  # group 6 -> column 1 row 0: the name, left of the gauge
+file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
+joint = "_gtxt_parameter06"
+translate = [40.65, 12.75, 0.0]
+scale = [112.2, 23.8, 1.0]
+
+[[VRFW.MenuLayout]]  # group 6 -> column 1 row 0: the value, right of the gauge
+file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
+joint = "_atc_num06"
+translate = [342.0, -13.0, 0.0]
+
+[[VRFW.MenuLayout]]  # group 6 -> column 1 row 0: position pill, right of the value
+file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
+joint = "_icon_position06_01"
+translate = [378.0, 8.9, 0.0]
+scale = [32.0, 17.8, 1.0]
+
+[[VRFW.MenuLayout]]  # group 6 -> column 1 row 0: second position pill
+file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
+joint = "_icon_position06_02"
+translate = [413.0, 8.9, 0.0]
+scale = [32.0, 17.8, 1.0]
+
+[[VRFW.MenuLayout]]  # group 7 -> column 0 row 2: anchor = the column's left edge, the row's centre (screen 993, 830)
+file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
+joint = "_pos_gtxt07"
+translate = [-442.0, -84.0, 0.0]
+
+[[VRFW.MenuLayout]]  # group 7 -> column 0 row 2: the name, left of the gauge
+file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
+joint = "_gtxt_parameter07"
+translate = [44.05, 12.75, 0.0]
+scale = [112.2, 23.8, 1.0]
+
+[[VRFW.MenuLayout]]  # group 7 -> column 0 row 2: the value, right of the gauge
+file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
+joint = "_atc_num07"
+translate = [342.0, -13.0, 0.0]
+
+[[VRFW.MenuLayout]]  # group 7 -> column 0 row 2: position pill, right of the value
+file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
+joint = "_icon_position07_01"
+translate = [378.0, 8.9, 0.0]
+scale = [32.0, 17.8, 1.0]
+
+[[VRFW.MenuLayout]]  # group 7 -> column 0 row 2: second position pill
+file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
+joint = "_icon_position07_02"
+translate = [413.0, 8.9, 0.0]
+scale = [32.0, 17.8, 1.0]
+
+[[VRFW.MenuLayout]]  # group 8 -> column 1 row 3: anchor = the column's left edge, the row's centre (screen 1445, 875)
+file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9x/cr_soccer11_06_9x.g4pkm"
+joint = "_pos_gtxt07"
+translate = [10.0, -129.0, 0.0]
+
+[[VRFW.MenuLayout]]  # group 8 -> column 1 row 3: the name, left of the gauge
+file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9x/cr_soccer11_06_9x.g4pkm"
+joint = "_gtxt_parameter07"
+translate = [54.533, 12.75, 0.0]
+scale = [112.2, 23.8, 1.0]
+
+[[VRFW.MenuLayout]]  # group 8 -> column 1 row 3: the value, right of the gauge
+file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9x/cr_soccer11_06_9x.g4pkm"
+joint = "_atc_num07"
+translate = [342.0, -13.0, 0.0]
+
+[[VRFW.MenuLayout]]  # group 8 -> column 1 row 3: position pill, right of the value
+file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9x/cr_soccer11_06_9x.g4pkm"
+joint = "_icon_position07_01"
+translate = [378.0, 8.9, 0.0]
+scale = [32.0, 17.8, 1.0]
+
+# The page object drawn BEFORE the 3D pass (m_drawType 1, like the transfer office's backgrounds), so the model shows over it;
+# only in personal_plate_menu. Its attach rows hang the archetype box, the type tag, its icons and the band copy at the
+# page's _pos_base01.
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_team11_01_personal_plate"
+from = "team11_01_personal_plate"
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team11/team11_01/team11_01.g4pkm" }, values = { 1 = "common/menu/102_team/team11/victoryroaddeluxe_team11_01pp/victoryroaddeluxe_team11_01pp.g4pkm" } },
+]
+add = [
+    # An object without a Texture row takes the atlas beside its layout (the layout copy has none): the retail page atlas.
+    { block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/102_team/team11/team11_01/team11_01.g4tx"], after = { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team11/victoryroaddeluxe_team11_01pp/victoryroaddeluxe_team11_01pp.g4pkm" } } },
+    { block = "CMenuRenderComponent", parameter = "m_drawType", values = [1] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x9A04872C, 0x5A709C12, 0x9A04872C, 0] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x618E30A8, 0x5A709C12, 0x618E30A8, 0] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0xE013C9B9, 0x5A709C12, 0xC94AD71C, 0] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x9714F92F, 0x5A709C12, 0xC94AD71C, 1] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x0E1DA895, 0x5A709C12, 0xC94AD71C, 2] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x138AF1D3, 0x5A709C12, 0x138AF1D3, 0] },
+]
+
+# The 3D model on the menu camera: the retail minimal model layer without its render-to-texture rows, a layout of
+# locators only (team01_01) and the model rows of the retail «Ver apariencia» view, started farther from the camera so
+# the whole body fits between the name band and the description card.
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_page_model"
+from = "rpg99_99_chara_model_only_view"
+set = [
+    { parameter = "SkeletonAnime", values = { 1 = "common/menu/102_team/team01/team01_01/team01_01.g4pkm" } },
+    { parameter = "m_lightObjDataPathName", values = { 1 = "Menu_2dLight" } },
+    { parameter = "m_menuCameraNameCrc", values = { 1 = 935586083 } },
+    { parameter = "m_isRotateSelf", values = { 1 = 0 } },
+]
+remove = [
+    { parameter = "m_isShareRenderTexture" },
+    { parameter = "m_isEnablePreBuildResource" },
+]
+add = [
+    { block = "CMenuCharaModelComponent", parameter = "m_startX", values = [2.15] },
+    { block = "CMenuCharaModelComponent", parameter = "m_startY", values = [0.55] },
+    { block = "CMenuCharaModelComponent", parameter = "m_startZ", values = [-2.0] },
+    { block = "CMenuCharaModelComponent", parameter = "m_startRotY", values = [-7.5] },
+]
+# The 3D model in a match: every model the game shows during a match is a render-to-texture capture, so this is a copy
+# of the VS screen's captain capture object with one model and its own render target in pool type 3 (one 1024 x 1024
+# cell, the VS camera's size and aspect); its quad _chr_3d01_01 shows the render target and the model graft places it.
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_page_model_capture"
+from = "soccer20_04_vs_team_info_self"
+set = [
+    { parameter = "m_drawPriority", values = { 1 = 299 } },
+    { parameter = "m_useObjectNum", values = { 1 = 1 } },
+]
+# m_drawType 1 stays as in the retail capture: the «before» pass writes the capture cell's alpha.
+remove = [
+    { parameter = "m_screenStretch" },
+    { parameter = "m_isShareRenderTexture" },
+]
+add = [
+    { block = "CMenuCharaModelComponent", parameter = "m_startX", values = [0.0] },
+    { block = "CMenuCharaModelComponent", parameter = "m_startY", values = [0.35] },
+    { block = "CMenuCharaModelComponent", parameter = "m_startZ", values = [4.05] },
+    { block = "CMenuCharaModelComponent", parameter = "m_startRotY", values = [-7.5] },
+    { block = "CMenuCharaModelComponent", parameter = "m_useCharaRenderTextureIndex", values = [1] },
+]
+# The band and the description box as a normal 2D layer: a copy of the page object without drawType 1 and without its
+# attach rows, hung at the page's _pos_base01 so it follows the page's slide animations.
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_page_band"
+from = "team11_01_personal_plate"
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team11/team11_01/team11_01.g4pkm" }, values = { 1 = "common/menu/102_team/team11/victoryroaddeluxe_team11_01pp/victoryroaddeluxe_team11_01pp.g4pkm" } },
+]
+add = [
+    { block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/102_team/team11/team11_01/team11_01.g4tx"], after = { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team11/victoryroaddeluxe_team11_01pp/victoryroaddeluxe_team11_01pp.g4pkm" } } },
+]
+remove = [
+    { parameter = "NullLayerName" },
+]
+
+# ---- the ATRIBUTOS gauges, attached to the radar base
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_page_stat_bar"
+from = "team13_16_beans_gauge"
+priority = 304
+# ---- page dots 7 and 8 and the passives page's sub-page dots: four instances of a copy of the retail status base (its dot meshes), attached to
+# the mod's status base at its animated root _pos_base01; the Lua hides everything but _page01_off / _page01_on and
+# places each instance on its slot
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_page_dots"
+from = "soccer11_05_formation_status_base"
+remove = [
+    { parameter = "NullLayerName" },
+    { parameter = "_touch_arw01_l" },
+    { parameter = "_touch_arw01_r" },
+]
+
+# ---- the header band slanted like the office's name plate: a copy of the status plate object of the office
+# (soccer11_04 layout, rarity-coloured status_chr_base sprites); the Lua fills it with the same player
+# (UpdateCharaStatusPlateInfoByCharaStHdl), hides everything but the two plate sprites and squashes it to the row
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_page_slant"
+from = "soccer11_04_universe_chara_stasus"
+priority = 301
+remove = [
+    { parameter = "NullLayerName" },
+    { parameter = "NullLayerIndexName" },
+]
+
+# ---- the archetype icon's slanted box: a gauge copy (its frame mesh shows victoryroaddeluxe_page_archetype_box), attached to the
+# page at _pos_base01 (attach row in victoryroaddeluxe_team11_01_personal_plate), under the header plate's icons (303)
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_page_archetype"
+from = "btl06_13_stamina_gauge"
+priority = 302
+# ---- the player's type tag right of the header's rarity title: a gauge copy showing victoryroaddeluxe_page_type_tag_band<n> (the rarity
+# title's band slant, n = icon count) and one gauge copy per archetype tag showing its icon (victoryroaddeluxe_page_type_icon, 3 instances),
+# attached to the page at _pos_base01; the player page graft places and fills them.
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_page_type_tag"
+from = "btl06_13_stamina_gauge"
+priority = 302
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_page_type_icon"
+from = "btl06_13_stamina_gauge"
+priority = 303
+
+[[VRFW.MenuPatch]]
+menu = "personal_plate_menu"
+layer = "team11_01_personal_plate"
+object = "victoryroaddeluxe_team11_01_personal_plate"
+
+
+[[VRFW.MenuPatch]]
+menu = "personal_plate_menu"
+add_layer = { name = "victoryroaddeluxe_page_model", object = "victoryroaddeluxe_page_model", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "team11_01_personal_plate", groups = [{ group = "personal_plate_menu", flags = [0, 0, 0, 0, 1, 0], after = "team11_01_personal_plate" }] }
+
+[[VRFW.MenuPatch]]
+menu = "personal_plate_menu"
+add_layer = { name = "victoryroaddeluxe_page_model_capture", object = "victoryroaddeluxe_page_model_capture", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_page_model", groups = [{ group = "personal_plate_menu", flags = [0, 0, 0, 0, 1, 0], after = "victoryroaddeluxe_page_model" }] }
+
+[[VRFW.MenuPatch]]
+menu = "personal_plate_menu"
+add_layer = { name = "victoryroaddeluxe_page_band", object = "victoryroaddeluxe_page_band", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_page_model", groups = [{ group = "personal_plate_menu", flags = [0, 0, 0, 0, 1, 0], after = "victoryroaddeluxe_page_model" }] }
+
+[[VRFW.MenuPatch]]
+menu = "personal_plate_menu"
+add_layer = { name = "victoryroaddeluxe_page_stat_bar", object = "victoryroaddeluxe_page_stat_bar", count = 8, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_page_band", groups = [{ group = "personal_plate_menu", flags = [0, 0, 0, 0, 1, 0], after = "victoryroaddeluxe_page_band" }] }
+
+[[VRFW.MenuPatch]]
+menu = "personal_plate_menu"
+add_layer = { name = "victoryroaddeluxe_page_dots", object = "victoryroaddeluxe_page_dots", count = 4, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_page_stat_bar", groups = [{ group = "personal_plate_menu", flags = [0, 0, 0, 0, 1, 0], after = "victoryroaddeluxe_page_stat_bar" }] }
+
+[[VRFW.MenuPatch]]
+menu = "personal_plate_menu"
+add_layer = { name = "victoryroaddeluxe_page_slant", object = "victoryroaddeluxe_page_slant", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_page_dots", groups = [{ group = "personal_plate_menu", flags = [0, 0, 0, 0, 1, 0], after = "victoryroaddeluxe_page_dots" }] }
+
+[[VRFW.MenuPatch]]
+menu = "personal_plate_menu"
+add_layer = { name = "victoryroaddeluxe_page_archetype", object = "victoryroaddeluxe_page_archetype", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_page_slant", groups = [{ group = "personal_plate_menu", flags = [0, 0, 0, 0, 1, 0], after = "victoryroaddeluxe_page_slant" }] }
+
+[[VRFW.MenuPatch]]
+menu = "personal_plate_menu"
+add_layer = { name = "victoryroaddeluxe_page_type_tag", object = "victoryroaddeluxe_page_type_tag", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_page_archetype", groups = [{ group = "personal_plate_menu", flags = [0, 0, 0, 0, 1, 0], after = "victoryroaddeluxe_page_archetype" }] }
+
+[[VRFW.MenuPatch]]
+menu = "personal_plate_menu"
+add_layer = { name = "victoryroaddeluxe_page_type_icon", object = "victoryroaddeluxe_page_type_icon", count = 3, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_page_type_tag", groups = [{ group = "personal_plate_menu", flags = [0, 0, 0, 0, 1, 0], after = "victoryroaddeluxe_page_type_tag" }] }
+
+# The attach rows of the eight ATRIBUTOS gauges on the radar base copy.
+[[VRFW.MenuObjectSet]]
+object = "cr_soccer11_06_9_formation_status_graph_base"
+add = [
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x9837AAC0, 0x5A709C12, 0xEAE00C54, 0] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0xEF309A56, 0x5A709C12, 0xEAE00C54, 1] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x7639CBEC, 0x5A709C12, 0xEAE00C54, 2] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x013EFB7A, 0x5A709C12, 0xEAE00C54, 3] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x9F5A6ED9, 0x5A709C12, 0xEAE00C54, 4] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0xE85D5E4F, 0x5A709C12, 0xEAE00C54, 5] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x71540FF5, 0x5A709C12, 0xEAE00C54, 6] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x06533F63, 0x5A709C12, 0xEAE00C54, 7] },
+]
+
+# The attach rows of page dots 7 and 8 and of the passives page's two sub-page dots on the status base copy.
+[[VRFW.MenuObjectSet]]
+object = "cr_soccer11_05_formation_status_base"
+add = [
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x90BFF61D, 0x5A709C12, 0x0F81FC19, 0] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0xE7B8C68B, 0x5A709C12, 0x0F81FC19, 1] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x7EB19731, 0x5A709C12, 0x0F81FC19, 2] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x09B6A7A7, 0x5A709C12, 0x0F81FC19, 3] },
+]
+
+# The radar base and its eighth axis: frozen built layouts beside this file.
+[[VRFW.Game.File]]
+folder = "cr_soccer11_06_9"
+game_path = "menu/00_soccer/soccer11/cr_soccer11_06_9"
+
+[[VRFW.Game.File]]
+folder = "cr_soccer11_06_9x"
+game_path = "menu/00_soccer/soccer11/cr_soccer11_06_9x"

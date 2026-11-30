@@ -1,0 +1,75 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c06037400"  # Victoria Vanguard
+moves = [
+  { move = 0xAF28F5A0, level = 1 },                         # The Tower
+  { move = 0x54C4DCA3, level = 21 },                        # Butterfly Trance
+  { move = 0xC42D6F54, level = 34 },                        # Aikido
+  { move = 0x49933AEE, level = 69 },                        # Perfect Tower
+]
+VRFW.MoveGrades = [
+  { Move = 0xAF28F5A0, Grade = 1 },                         # The Tower
+]
+celebrations = ["VictoryRoadDeluxe.cross_toko"]
+celebration_auto = "VictoryRoadDeluxe.cross_toko"
+
+[[edit.cards]]
+id = 0x31972A58  # MF/DF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 236, control = 250, technique = 265, pressure = 238, physical = 165, intelligence = 271, agility = 161, freedom = 355 }
+cells = { rogue_rarity = 3 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Victoria Vanguard: Roar of the Stands
+[[edit.embed.add]]
+id = "c06037400_roar_of_the_stands"
+blocks = ["go_clock_last_third", "go_stat_team_kick_2", "go_card_c06037400"]
+icon = "VictoryRoadDeluxe.passive_kick_team_clock"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06037400"
+passive = "c06037400_roar_of_the_stands"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06037400"
+tags = ["captain", "veteran"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c06037400"
+passive = "signature_c06037400"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06037400"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Roar of the Stands[C]\\nIn the last third of each half:\\nkick [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Aliento de grada[C]\\nEn el último tercio de cada parte:\\ntiro [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Souffle des tribunes[C]\\nDans le dernier tiers de chaque mi-temps :\\ntir [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Atem der Tribüne[C]\\nIm letzten Drittel jeder Halbzeit:\\nSchuss [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Fiato degli spalti[C]\\nNell'ultimo terzo di ogni tempo:\\ntiro [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Fôlego da arquibancada[C]\\nNo último terço de cada parte:\\nremate [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]スタンドの声援[C]\\n各ハーフの最後の3分の1：チーム全員のキック[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]看台的助威[C]\\n每个半场的最后三分之一：全队踢力[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]看台的助威[C]\\n每個半場的最後三分之一：全隊踢力[CPASSIVE01]+2%[C]"

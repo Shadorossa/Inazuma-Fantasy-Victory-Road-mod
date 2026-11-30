@@ -1,0 +1,75 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c02023410"  # Crane Kik
+moves = [
+  { move = 0x47657634, level = 1 },                         # Flame Breath
+  { move = 0xBFCC20E7, level = 20 },                        # Wood Chopper
+  { move = 0xA553C5C8, level = 20 },                        # Clone Block
+  { move = 0xF64674CB, level = 55 },                        # Fist of Justice
+]
+
+[[edit.cards]]
+id = 0x6EC181ED  # GK/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 209, control = 188, technique = 173, pressure = 213, physical = 267, intelligence = 198, agility = 282, freedom = 225 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c02023410_cloister_stork"
+blocks = ["ie2_count_cloister_divinity_team_max3", "ie2_techniquepower_self_catch_5", "ie2_card_c02023410"]
+icon = "VictoryRoadDeluxe.passive_catch_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02023410"
+passive = "c02023410_cloister_stork"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02023410"
+tags = ["wall", "acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Count]]
+id = "ie2_count_cloister_divinity_team_max3"
+trait = "ie2_trait_cloister_divinity"
+side = "team"
+max = 3
+others = true
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02023410"
+passive = "signature_c02023410"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02023410"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Cloister Stork[C]\\nPer teammate from [CPASSIVE01]Cloister Divinity[C] on the pitch:\\n[CPASSIVE01]catch[C] power [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Cigüeña del claustro[C]\\nPor cada aliado de [CPASSIVE01]Claustro Sagrado[C] en el campo:\\npoder de [CPASSIVE01]parada[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Cigogne du cloître[C]\\nPar allié de [CPASSIVE01]Cloître sacré[C] sur le terrain :\\npuissance de [CPASSIVE01]arrêt[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Klosterstorch[C]\\nPro Mitspieler von [CPASSIVE01]Cloister Divinity[C] auf dem Platz:\\n[CPASSIVE01]Fang[C]-Stärke [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Cicogna del chiostro[C]\\nPer ogni alleato di [CPASSIVE01]Cloister Divinity[C] in campo:\\npotenza di [CPASSIVE01]parata[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Cegonha do claustro[C]\\nPor cada aliado de [CPASSIVE01]Colégio Manyu[C] em campo:\\npoder de [CPASSIVE01]defesa[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]寺のコウノトリ[C]\\nピッチ上の[CPASSIVE01]漫遊寺中[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]寺院白鹳[C]\\n场上每有1名[CPASSIVE01]漫游寺[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]寺院白鸛[C]\\n場上每有1名[CPASSIVE01]漫遊寺[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]（最多3名）"

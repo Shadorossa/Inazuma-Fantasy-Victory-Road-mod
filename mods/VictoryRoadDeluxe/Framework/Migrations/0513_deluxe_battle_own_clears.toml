@@ -1,0 +1,14 @@
+type = "VRFW.Framework.Migration"
+# The Deluxe battle (difficulty row 10, options.toml HeroicaPlus) has clear records of its own now (OwnClearBit: new clear
+# bits and piece clear marks), so no save starts with it won (owner 2026-11-22). Its old records are not carried over:
+# they also held the retail Batalla heroica+ wins. Its best ranks, kept under the old records, are removed with them.
+schema = 1
+number = 513
+id = "VictoryRoadDeluxe.deluxe_battle_own_clears"
+description = "The Deluxe battle starts unwon in every save: its old ranks are removed"
+phase = "saves"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{saves}/slot*/VRFW.json"
+key = 'data."route_rank.*.10"'

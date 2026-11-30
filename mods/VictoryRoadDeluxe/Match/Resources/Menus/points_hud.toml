@@ -1,0 +1,226 @@
+# The layers of the points HUD bars in the match HUD: each a copy of the retail stamina gauge, anchored at the screen centre
+# so the HUD script places it in layout units under the controlled player's face bubble.
+type = "VRFW.Menu"
+schema = 2
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_points_pe_bar"
+from = "btl06_13_stamina_gauge"
+add_block = [{ block = "MenuAnchorComponent", values = [], after = "CMenuAnimation" }]
+add = [
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointHorizontalV", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointVerticalV", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointHorizontalH", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointVerticalH", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_autoCalcPos", values = [0] },
+]
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_points_pe_shine"
+from = "btl06_13_stamina_gauge"
+priority = 201
+add_block = [{ block = "MenuAnchorComponent", values = [], after = "CMenuAnimation" }]
+add = [
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointHorizontalV", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointVerticalV", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointHorizontalH", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointVerticalH", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_autoCalcPos", values = [0] },
+]
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_points_pe_label"
+from = "btl06_13_stamina_gauge"
+priority = 201
+add_block = [{ block = "MenuAnchorComponent", values = [], after = "CMenuAnimation" }]
+add = [
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointHorizontalV", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointVerticalV", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointHorizontalH", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointVerticalH", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_autoCalcPos", values = [0] },
+]
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_points_pe_sprint"
+from = "btl06_13_stamina_gauge"
+priority = 202
+add_block = [{ block = "MenuAnchorComponent", values = [], after = "CMenuAnimation" }]
+add = [
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointHorizontalV", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointVerticalV", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointHorizontalH", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointVerticalH", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_autoCalcPos", values = [0] },
+]
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_points_spirit_bar"
+from = "btl06_13_stamina_gauge"
+add_block = [{ block = "MenuAnchorComponent", values = [], after = "CMenuAnimation" }]
+add = [
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointHorizontalV", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointVerticalV", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointHorizontalH", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointVerticalH", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_autoCalcPos", values = [0] },
+]
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_points_spirit_shine"
+from = "btl06_13_stamina_gauge"
+priority = 201
+add_block = [{ block = "MenuAnchorComponent", values = [], after = "CMenuAnimation" }]
+add = [
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointHorizontalV", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointVerticalV", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointHorizontalH", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointVerticalH", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_autoCalcPos", values = [0] },
+]
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_points_spirit_label"
+from = "btl06_13_stamina_gauge"
+priority = 201
+add_block = [{ block = "MenuAnchorComponent", values = [], after = "CMenuAnimation" }]
+add = [
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointHorizontalV", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointVerticalV", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointHorizontalH", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointVerticalH", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_autoCalcPos", values = [0] },
+]
+
+# The two facing PEG bars of an aura duel (CMND_VRFW_AURA_DUEL_BARS, Match/AuraDuels/KeshinPoints): the user's side and the rival's.
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_points_duel_user_bar"
+from = "btl06_13_stamina_gauge"
+add_block = [{ block = "MenuAnchorComponent", values = [], after = "CMenuAnimation" }]
+add = [
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointHorizontalV", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointVerticalV", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointHorizontalH", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointVerticalH", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_autoCalcPos", values = [0] },
+]
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_points_duel_user_label"
+from = "btl06_13_stamina_gauge"
+priority = 201
+add_block = [{ block = "MenuAnchorComponent", values = [], after = "CMenuAnimation" }]
+add = [
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointHorizontalV", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointVerticalV", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointHorizontalH", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointVerticalH", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_autoCalcPos", values = [0] },
+]
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_points_duel_rival_bar"
+from = "btl06_13_stamina_gauge"
+add_block = [{ block = "MenuAnchorComponent", values = [], after = "CMenuAnimation" }]
+add = [
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointHorizontalV", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointVerticalV", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointHorizontalH", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointVerticalH", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_autoCalcPos", values = [0] },
+]
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_points_duel_rival_label"
+from = "btl06_13_stamina_gauge"
+priority = 201
+add_block = [{ block = "MenuAnchorComponent", values = [], after = "CMenuAnimation" }]
+add = [
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointHorizontalV", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointVerticalV", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointHorizontalH", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointVerticalH", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_autoCalcPos", values = [0] },
+]
+
+[[VRFW.MenuPatch]]
+menu = "soccer_inplay_menu"
+add_layer = { name = "victoryroaddeluxe_points_pe_bar", object = "victoryroaddeluxe_points_pe_bar", count = 1, after = "soccer08_27_catch_bomb_recast_gauge", groups = [
+    { group = "soccer_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+    { group = "soccer_battle_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+] }
+
+[[VRFW.MenuPatch]]
+menu = "soccer_inplay_menu"
+add_layer = { name = "victoryroaddeluxe_points_pe_shine", object = "victoryroaddeluxe_points_pe_shine", count = 1, after = "victoryroaddeluxe_points_pe_bar", groups = [
+    { group = "soccer_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+    { group = "soccer_battle_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+] }
+
+[[VRFW.MenuPatch]]
+menu = "soccer_inplay_menu"
+add_layer = { name = "victoryroaddeluxe_points_pe_label", object = "victoryroaddeluxe_points_pe_label", count = 1, after = "victoryroaddeluxe_points_pe_shine", groups = [
+    { group = "soccer_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+    { group = "soccer_battle_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+] }
+
+[[VRFW.MenuPatch]]
+menu = "soccer_inplay_menu"
+add_layer = { name = "victoryroaddeluxe_points_pe_sprint", object = "victoryroaddeluxe_points_pe_sprint", count = 1, after = "victoryroaddeluxe_points_pe_label", groups = [
+    { group = "soccer_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+    { group = "soccer_battle_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+] }
+
+[[VRFW.MenuPatch]]
+menu = "soccer_inplay_menu"
+add_layer = { name = "victoryroaddeluxe_points_spirit_bar", object = "victoryroaddeluxe_points_spirit_bar", count = 1, after = "victoryroaddeluxe_points_pe_sprint", groups = [
+    { group = "soccer_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+    { group = "soccer_battle_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+] }
+
+[[VRFW.MenuPatch]]
+menu = "soccer_inplay_menu"
+add_layer = { name = "victoryroaddeluxe_points_spirit_shine", object = "victoryroaddeluxe_points_spirit_shine", count = 1, after = "victoryroaddeluxe_points_spirit_bar", groups = [
+    { group = "soccer_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+    { group = "soccer_battle_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+] }
+
+[[VRFW.MenuPatch]]
+menu = "soccer_inplay_menu"
+add_layer = { name = "victoryroaddeluxe_points_spirit_label", object = "victoryroaddeluxe_points_spirit_label", count = 1, after = "victoryroaddeluxe_points_spirit_shine", groups = [
+    { group = "soccer_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+    { group = "soccer_battle_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+] }
+
+[[VRFW.MenuPatch]]
+menu = "soccer_inplay_menu"
+add_layer = { name = "victoryroaddeluxe_points_duel_user_bar", object = "victoryroaddeluxe_points_duel_user_bar", count = 1, after = "victoryroaddeluxe_points_spirit_label", groups = [
+    { group = "soccer_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+    { group = "soccer_battle_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+] }
+
+[[VRFW.MenuPatch]]
+menu = "soccer_inplay_menu"
+add_layer = { name = "victoryroaddeluxe_points_duel_user_label", object = "victoryroaddeluxe_points_duel_user_label", count = 1, after = "victoryroaddeluxe_points_duel_user_bar", groups = [
+    { group = "soccer_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+    { group = "soccer_battle_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+] }
+
+[[VRFW.MenuPatch]]
+menu = "soccer_inplay_menu"
+add_layer = { name = "victoryroaddeluxe_points_duel_rival_bar", object = "victoryroaddeluxe_points_duel_rival_bar", count = 1, after = "victoryroaddeluxe_points_duel_user_label", groups = [
+    { group = "soccer_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+    { group = "soccer_battle_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+] }
+
+[[VRFW.MenuPatch]]
+menu = "soccer_inplay_menu"
+add_layer = { name = "victoryroaddeluxe_points_duel_rival_label", object = "victoryroaddeluxe_points_duel_rival_label", count = 1, after = "victoryroaddeluxe_points_duel_rival_bar", groups = [
+    { group = "soccer_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+    { group = "soccer_battle_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+] }
+
+[[VRFW.MenuPatch]]
+menu = "soccer_inplay_menu"
+resources = ["#/menu/02_btl/victoryroaddeluxe_points_hud/<LG>/victoryroaddeluxe_points_hud.g4tx"]

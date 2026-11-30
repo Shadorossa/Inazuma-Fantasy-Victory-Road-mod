@@ -1,0 +1,10 @@
+type = "VRFW.Character"
+schema = 2
+# The stats layout of chara_param: the own stats of the cards (growth type, the values at the reference level, freedom) need its 58 columns.
+param_columns = 58
+
+# chara_param col 57: the card's INAROGUE tier (1..5 stars; 0 = not in the draw pool; 11..15 a What-if card of 1..5 stars); every card
+# of the mod sets it in its own record (`cells = { rogue_rarity = n }`), INAROGUE (Modes/InaRogue) reads it.
+[[VRFW.CharacterParamColumn]]
+col = 57
+name = "rogue_rarity"

@@ -1,0 +1,25 @@
+type = "VRFW.Framework.DeclSchema"
+# Schema of the named item sub-kinds: a value of item_config column 6 a mod names once (docs/framework/item-sub-kinds.md).
+# Every declaration key of type sub_kind / sub_kinds takes the number or the name <mod>.<id>.
+schema = 1
+
+[[add]]
+id = "VRFW.Item.SubKind"
+version = 1
+label = "Item sub-kinds"
+label_es = "Subtipos de objetos"
+doc = "A name for one item sub-kind (item_config column 6) that other declarations write instead of the number."
+doc_es = "Un nombre para un subtipo de objeto (columna 6 de item_config) que otras declaraciones escriben en vez del número."
+
+[add.entry.SubKind]
+doc = "one named item sub-kind: the value every sub_kind key that names it stands for"
+value = { type = "int", min = 0, max = 65535, required = true, doc = "the item sub-kind (item_config column 6), e.g. 165" }
+item_category = { type = "int", min = 0, max = 65535, doc = "the item category (item_config column 5) of its items, e.g. 160 the special-move items; needed by shop_slot" }
+shop_slot = { type = "int", min = 1, max = 20, doc = "the shop list slot type (game tab) its items list in, e.g. 16 the special moves; the game lists a sub-kind it does not know in slot 1" }
+shop_card_as = { type = "int", min = 0, max = 65535, doc = "a sub-kind of the same item category the game draws a shop card for (e.g. 161, the special-move card): a shop draws its items' card on the right as the game does for that sub-kind; the game draws no card for a sub-kind it does not know" }
+
+[add.entry.SubKind.id]
+type = "name"
+required = true
+doc = "key <mod>.<name> (a-z 0-9 _)"
+v1_key = "name"

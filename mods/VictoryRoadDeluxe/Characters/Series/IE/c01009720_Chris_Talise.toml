@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01009720"  # Chris Talise
+moves = [
+  { move = 0x19025F83, level = 14 },                        # Quick Draw
+  { move = 0x039DBAAC, level = 25 },                        # Land of Ice
+  { move = 0x4E9A9232, level = 34 },                        # Spinning Cut
+  { move = 0x50880BAF, level = 61 },                        # Frozen Steal
+]
+
+[[edit.cards]]
+id = 0x633FC5EE  # DF/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 131, control = 178, technique = 139, pressure = 259, physical = 227, intelligence = 225, agility = 185, freedom = 393 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Chris Talise: Battle-Hardened Armor
+[[edit.embed.add]]
+id = "c01009720_battle_hardened_armor"
+blocks = ["ie1_when_duel_won_by_self", "ie1_stack_max3_0s_per_half", "ie1_techniquepower_self_shoot_block_4", "ie1_card_c01009720"]
+icon = "VictoryRoadDeluxe.passive_shoot_block_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01009720"
+passive = "c01009720_battle_hardened_armor"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01009720"
+tags = ["wall", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01009720"
+passive = "signature_c01009720"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01009720"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Battle-Hardened Armor[C]\\nOn winning a duel: [CPASSIVE01]shot block[C] power [CPASSIVE01]+4%[C]\\n(stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Coraza aguerrida[C]\\nAl ganar un duelo: poder de [CPASSIVE01]bloqueo de tiro[C] [CPASSIVE01]+4 %[C]\\n(acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Cuirasse aguerrie[C]\\nEn gagnant un duel :\\npuissance de [CPASSIVE01]contre de tir[C] [CPASSIVE01]+4 %[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Kampferprobter Panzer[C]\\nBei gewonnenem Duell: [CPASSIVE01]Schussblock[C]-Stärke [CPASSIVE01]+4 %[C]\\n(bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Corazza agguerrita[C]\\nQuando vince un duello: potenza di [CPASSIVE01]blocco tiro[C] [CPASSIVE01]+4%[C]\\n(cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Couraça aguerrida[C]\\nAo ganhar um duelo:\\npoder de [CPASSIVE01]bloqueio de remate[C] [CPASSIVE01]+4%[C] (acumulável até 3 vezes por parte)"
+description.ja = "[CPASSIVE01]歴戦の鎧[C]\\nデュエル勝利時：[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]百战铠甲[C]\\n赢得对决时：[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]百戰鎧甲[C]\\n贏得對決時：[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"

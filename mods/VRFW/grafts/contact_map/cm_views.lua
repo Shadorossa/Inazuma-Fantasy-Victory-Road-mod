@@ -4,7 +4,7 @@ end
 
 local function DrawGrid()
   if MAP.pitch then
-    CmPages.draw_pitch()
+    VRFW_ContactMapPages.draw_pitch()
     if members[focus.grid] ~= nil then
       PlayerCard(members[focus.grid])
     end
@@ -319,14 +319,14 @@ end
 local function UpdateTitle()
   local title = Kit.text(SET and SET.title or 0)
   if mode ~= "list" and MAP ~= nil then
-    title = CmPages.map_title(MAP)
+    title = VRFW_ContactMapPages.map_title(MAP)
     if mode == "grid" and MAP.zones[zone] ~= nil then
-      title = title .. " · " .. CmPages.zone_title(MAP.zones[zone])
+      title = title .. " · " .. VRFW_ContactMapPages.zone_title(MAP.zones[zone])
     elseif mode == "shop" then
       title = title .. " · " .. Kit.text(T.SHOP_BTN)
     end
   end
-  if VIEW_ALL.on and not CmPages.direct then
+  if VIEW_ALL.on and not VRFW_ContactMapPages.direct then
     title = title .. "  [" .. Kit.text(T.VIEW_MARK) .. "]"
   end
   funcLuaMenuCommand(C.TEXT, L_HEADER, 1220590795 --[[_text_sub_title02]], title, 0)
@@ -338,7 +338,7 @@ local function UpdateButtonGuide()
     funcLuaMenuCommand(C.GUIDE_CMD, MENU, L_BTN_GUIDE, {K_FUNC2, K_ENTER})
   else
     local texts, icons, sizes, keys = {G_ACCEPT}, {I_ENTER}, {18}, {K_ENTER}
-    for _, g in ipairs(CmPages.guide_extra()) do
+    for _, g in ipairs(VRFW_ContactMapPages.guide_extra()) do
       texts[#texts + 1], icons[#icons + 1], sizes[#sizes + 1], keys[#keys + 1] = g[1], g[2], 18, g[3]
     end
     funcLuaMenuCommand(C.GUIDE_SET, MENU, L_BTN_GUIDE, texts, icons, sizes, {}, {})
@@ -347,7 +347,7 @@ local function UpdateButtonGuide()
   funcLuaMenuCommand(C.GUIDE_OPT, MENU, L_BTN_GUIDE, false)
 end
 
-CmPages.guide = UpdateButtonGuide
+VRFW_ContactMapPages.guide = UpdateButtonGuide
 
 local function DrawAll()
   if SET == nil then

@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03036370"  # Bobby Peeler
+moves = [
+  { move = 0x73C5AF40, level = 26 },                        # Dash Accelerator
+  { move = 0x01DB04F5, level = 31 },                        # Defence Scan
+  { move = 0x574008CD, level = 36 },                        # Kung Fu Fighting
+  { move = 0xC7A9BB3A, level = 38 },                        # Whirlwind Cut
+]
+
+[[edit.cards]]
+id = 0x911DE2D8  # MF/FW · fire
+rank = 3
+growth = "normal"
+stats = { kick = 103, control = 274, technique = 278, pressure = 207, physical = 143, intelligence = 246, agility = 196, freedom = 386 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03036370_strategy_of_fire"
+blocks = ["ie3_holder_captain_team", "ie3_stat_self_technique_10", "ie3_card_c03036370"]
+icon = "VictoryRoadDeluxe.passive_technique_self_ball"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03036370"
+passive = "c03036370_strategy_of_fire"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03036370"
+tags = ["brain", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03036370"
+passive = "signature_c03036370"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03036370"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Strategy of Fire[C]\\nWhile a «Captain» teammate has the ball:\\ntechnique [CPASSIVE01]+10%[C]"
+description.es = "[CPASSIVE01]Estrategia del fuego[C]\\nCuando un compañero «Capitán» tiene el balón:\\ntécnica [CPASSIVE01]+10 %[C]"
+description.fr = "[CPASSIVE01]Stratégie du feu[C]\\nQuand un coéquipier «Capitaine» a le ballon :\\ntechnique [CPASSIVE01]+10 %[C]"
+description.de = "[CPASSIVE01]Strategie des Feuers[C]\\nWenn ein «Kapitän»-Mitspieler den Ball hat:\\nTechnik [CPASSIVE01]+10 %[C]"
+description.it = "[CPASSIVE01]Strategia del fuoco[C]\\nQuando un compagno «Capitano» ha palla:\\ntecnica [CPASSIVE01]+10%[C]"
+description.pt = "[CPASSIVE01]Estratégia do fogo[C]\\nQuando um colega «Capitão» tem a bola:\\ntécnica [CPASSIVE01]+10%[C]"
+description.ja = "[CPASSIVE01]炎の戦略[C]\\n「キャプテン」の味方がボール保持中：\\nテクニック[CPASSIVE01]+10％[C]"
+description.zh_hans = "[CPASSIVE01]火焰之战略[C]\\n「队长」的队友持球时：技术[CPASSIVE01]+10%[C]"
+description.zh_hant = "[CPASSIVE01]火焰之戰略[C]\\n「隊長」的隊友持球時：技術[CPASSIVE01]+10%[C]"

@@ -1,0 +1,77 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03038690"  # Reyes Cabedo
+moves = [
+  { move = 0x332CCDC9, level = 17 },                        # Heel Kick
+  { move = 0xB13A6C3D, level = 30 },                        # Zigzag Flame
+  { move = 0x025FD09B, level = 31 },                        # Volcano Cut
+  { move = 0x4031A7F5, level = 38 },                        # Mole Fake
+]
+
+[[edit.cards]]
+id = 0xE98A7A8E  # FW/DF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 319, control = 243, technique = 212, pressure = 201, physical = 140, intelligence = 196, agility = 166, freedom = 321 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03038690_tip_of_the_mountain"
+blocks = ["ie3_techniquepower_team_shoot_2_mountain", "ie3_card_c03038690"]
+icon = "VictoryRoadDeluxe.passive_shoot_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03038690"
+passive = "c03038690_tip_of_the_mountain"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03038690"
+tags = ["striker", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.TechniquePower]]
+id = "ie3_techniquepower_team_shoot_2_mountain"
+value = 2
+kinds = ["shoot"]
+target = "team"
+trait = "ie3_trait_mountain"
+mode = "percent"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03038690"
+passive = "signature_c03038690"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03038690"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Tip of the Mountain[C]\\n[CPASSIVE01]Shot[C] power [CPASSIVE01]+2%[C] for every Mountain teammate"
+description.es = "[CPASSIVE01]Punta de la montaña[C]\\nPoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+2 %[C] para cada compañero de montaña"
+description.fr = "[CPASSIVE01]Pointe de la montagne[C]\\nPuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+2 %[C]\\npour chaque coéquipier Montagne"
+description.de = "[CPASSIVE01]Spitze des Berges[C]\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+2 %[C] für jeden Berg-Mitspieler"
+description.it = "[CPASSIVE01]Punta della montagna[C]\\nPotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+2%[C] per ogni compagno Montagna"
+description.pt = "[CPASSIVE01]Ponta da montanha[C]\\nPoder de [CPASSIVE01]remate[C] [CPASSIVE01]+2%[C] para cada colega de Montanha"
+description.ja = "[CPASSIVE01]山の切っ先[C]\\n山属性の味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]山之锋芒[C]\\n所有山属性的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]山之鋒芒[C]\\n所有山屬性的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]"

@@ -51,6 +51,9 @@ end
 
 function VRFW.route_board.piece_open(piece)
   VRFW.route_board.drop_hand_over(piece)
+  if VRFW.route_walk ~= nil and VRFW.route_walk.enter(piece) then
+    return true -- a node with a walk map: the board closes for the walk (rw_walk.lua)
+  end
   if VRFW.node_menu ~= nil and VRFW.node_menu.open_piece ~= nil then
     return VRFW.node_menu.open_piece(piece) == true
   end
@@ -181,6 +184,154 @@ function VRFW.route_board.locked_links(piece)
   return kept
 end
 
+-- ---- lock pieces ([[VRFW.RouteLock]], route-board.md §15) -----------------------
+-- A lock piece (eventType 7) opens once every key is in. The board script asks a lock's keys one by one with
+-- GetGateOpenInfo(lock, n) (piece info field 11: the key's global bit flag, whether its condition holds), keeps an
+-- inserted key in that flag and draws key n on instance lock * slots + n of the key layer (GetGateKeyIconLayerIdx).
+-- A lock a mod declares answers its keys from the build (any number; the retail table holds three): key n's flag is
+-- a token of this graft (negative: never a game flag hash), its condition the route-open clear of its key piece, and an
+-- inserted key is kept in the save service (owner VRFW, key route_lock.<lock piece id> = the key pieces' ids).
+VRFW.route_board.CMD_LOCK_COUNT = @crc:CMND_VRFW_TEAM_ROUTE_LOCK_COUNT@
+VRFW.route_board.CMD_LOCK_GET = @crc:CMND_VRFW_TEAM_ROUTE_LOCK_GET@
+VRFW.route_board.PIECE_GATE_INFO = 11 -- piece info field: (piece index, 11, key number) -> ok, flag, condition met
+VRFW.route_board.RETAIL_LOCK_KEYS = 2 -- the keys of a lock the board script shows (its loops over keys 0 and 1)
+VRFW.route_board.KEY_LAYER = 907932950 --[[vsroute01_07c_gate_key_icon]]
+VRFW.route_board.KEYHOLE_LAYER = 57708379 --[[vsroute01_07b_gate_keyhole_icon]]
+VRFW.route_board.LOCK_SAVE_OWNER = "VRFW"
+VRFW.route_board.LOCK_SAVE_KEY = "route_lock."
+VRFW.route_board.LOCKS = nil      -- lock piece index -> {piece, keys = {key piece ids}}, read once the board is loaded
+VRFW.route_board.LOCK_TOKENS = {} -- flag token -> {lock, n}
+VRFW.route_board.KEY_SLOTS = nil  -- key instances per keyhole instance (the menu's layer counts)
+
+-- The declared locks by lock piece index; nil while the board's pieces are not loaded (asked again).
+function VRFW.route_board.locks()
+  if VRFW.route_board.LOCKS ~= nil then
+    return VRFW.route_board.LOCKS
+  end
+  local n = VRFW.host.command(VRFW.route_board.CMD_LOCK_COUNT)
+  if type(n) ~= "number" then
+    return nil
+  end
+  local locks, tokens = {}, {}
+  for i = 0, n - 1 do
+    local piece, keys = VRFW.host.command(VRFW.route_board.CMD_LOCK_GET, i)
+    local ok, idx = false, nil
+    if type(piece) == "number" and piece ~= 0 then
+      ok, idx = funcLuaCommand(VRFW.route_board.CMD_PIECE_IDX, piece)
+    end
+    if not ok then
+      return nil
+    end
+    local lock = {piece = piece, idx = idx, keys = {}, tokens = {}}
+    for id in string.gmatch(type(keys) == "string" and keys or "", "[^,]+") do
+      local k = #lock.keys
+      lock.keys[k + 1] = tonumber(id)
+      lock.tokens[k + 1] = -(i * 256 + k + 1)
+      tokens[lock.tokens[k + 1]] = {lock = lock, n = k}
+    end
+    locks[idx] = lock
+    VRFW.route_board.log("lock: piece", idx, string.format("0x%08X", piece), #lock.keys, "key(s)")
+  end
+  VRFW.route_board.LOCKS, VRFW.route_board.LOCK_TOKENS = locks, tokens
+  return locks
+end
+
+-- Key instances per keyhole instance: the key layer's instances over the keyhole layer's (the menu's own counts).
+function VRFW.route_board.key_slots()
+  if VRFW.route_board.KEY_SLOTS == nil then
+    local keys = VRFW.host.menu_command(VRFW.commands.GET_CREATE_LAYER_NUM, VRFW.route_board.KEY_LAYER)
+    local holes = VRFW.host.menu_command(VRFW.commands.GET_CREATE_LAYER_NUM, VRFW.route_board.KEYHOLE_LAYER)
+    if type(keys) ~= "number" or type(holes) ~= "number" or holes < 1 or keys < holes then
+      return VRFW.route_board.RETAIL_LOCK_KEYS
+    end
+    VRFW.route_board.KEY_SLOTS = math.floor(keys / holes)
+  end
+  return VRFW.route_board.KEY_SLOTS
+end
+
+-- The number of keys lock piece `gate` shows: a declared lock's keys (at most the keyhole's key slots), else retail's.
+function VRFW.route_board.lock_keys(gate)
+  local locks = VRFW.route_board.locks()
+  local lock = locks ~= nil and locks[gate] or nil
+  if lock == nil then
+    return VRFW.route_board.RETAIL_LOCK_KEYS
+  end
+  local slots = VRFW.route_board.key_slots()
+  if #lock.keys > slots and not lock.warned then
+    lock.warned = true
+    VRFW.route_board.log("lock: piece", gate, "has", #lock.keys, "keys, the keyhole shows", slots, ": the keys after them are not drawn")
+  end
+  return math.min(#lock.keys, slots)
+end
+
+-- The key instance of key `n` on keyhole instance `hole` (retail GetGateKeyIconLayerIdx with the menu's key slots).
+function VRFW.route_board.key_instance(hole, n)
+  return hole * VRFW.route_board.key_slots() + n
+end
+
+-- The inserted keys of a declared lock (a set of key piece ids) and its save key.
+function VRFW.route_board.lock_inserted(lock)
+  local key = VRFW.route_board.LOCK_SAVE_KEY .. string.format("%08X", lock.piece)
+  local text = VRFW.host.command(VRFW.commands.VRFW_SAVE_GET, VRFW.route_board.LOCK_SAVE_OWNER, key, "")
+  local set = {}
+  for id in string.gmatch(type(text) == "string" and text or "", "[^;]+") do
+    set[tonumber(id, 16)] = true
+  end
+  return set, key
+end
+
+-- Whether key piece `id` has its route-open clear (the key's condition).
+function VRFW.route_board.key_won(id)
+  local ok, idx = funcLuaCommand(VRFW.route_board.CMD_PIECE_IDX, id)
+  if not ok then
+    return false
+  end
+  local okS, slot = funcLuaCommand(VRFW.route_board.CMD_PIECE_INFO, idx, 6)
+  return okS and funcLuaCommand(VRFW.route_board.CMD_GET_CLEAR, slot, VRFW.route_board.ROUTE_OPEN) == true
+end
+
+-- A declared lock's key questions: piece info field 11 of the lock, and the global bit flags of its key tokens.
+function VRFW.route_board.lock_command(nxt, ...)
+  local cmd, a, b, c = ...
+  if cmd == VRFW.route_board.CMD_PIECE_INFO then
+    if b == VRFW.route_board.PIECE_GATE_INFO and type(a) == "number" then
+      local locks = VRFW.route_board.locks()
+      local lock = locks ~= nil and locks[a] or nil
+      if lock ~= nil then
+        local n = type(c) == "number" and c or -1
+        if n < 0 or n >= #lock.keys then
+          return false
+        end
+        return true, lock.tokens[n + 1], VRFW.route_board.key_won(lock.keys[n + 1])
+      end
+    end
+  elseif type(a) == "number" and a < 0 then
+    local t = VRFW.route_board.LOCK_TOKENS[a]
+    if t ~= nil then
+      local set, key = VRFW.route_board.lock_inserted(t.lock)
+      local id = t.lock.keys[t.n + 1]
+      if cmd == VRFW.route_board.CMD_GET_GLOBAL_BIT then
+        return set[id] == true
+      end
+      set[id] = (b == true or b == 1) or nil
+      local ids = {}
+      for _, k in ipairs(t.lock.keys) do
+        if set[k] then
+          ids[#ids + 1] = string.format("%08X", k)
+        end
+      end
+      funcLuaCommand(VRFW.commands.VRFW_SAVE_SET, VRFW.route_board.LOCK_SAVE_OWNER, key, table.concat(ids, ";"), 1)
+      VRFW.route_board.log("lock: piece", t.lock.idx, "key", t.n, string.format("0x%08X", id), "inserted", tostring(set[id] == true))
+      return
+    end
+  end
+  return nxt(...)
+end
+
+if VRFW.host ~= nil then
+  VRFW.host.hook_command({VRFW.route_board.CMD_PIECE_INFO, VRFW.route_board.CMD_GET_GLOBAL_BIT, VRFW.route_board.CMD_SET_GLOBAL_BIT}, VRFW.route_board.lock_command, "VRFW.route_board.locks")
+end
+
 -- Sets the gate keys a piece's route-open clear gives and opens the gate once every key is set (retail OnGateOpen).
 function VRFW.route_board.open_gate(piece)
   local has, gate_id = GetObtainGateKeyInfo(piece)
@@ -196,7 +347,7 @@ function VRFW.route_board.open_gate(piece)
     return 0
   end
   local written, every_key = 0, true
-  for key = 0, 1 do
+  for key = 0, VRFW.route_board.lock_keys(gate) - 1 do
     local bit, met = GetGateOpenInfo(gate, key)
     if type(bit) == "number" and bit ~= 0 then
       local set = funcLuaCommand(VRFW.route_board.CMD_GET_GLOBAL_BIT, bit) == true

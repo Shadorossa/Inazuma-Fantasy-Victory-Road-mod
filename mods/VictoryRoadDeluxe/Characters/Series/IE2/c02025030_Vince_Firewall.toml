@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c02025030"  # Vince Firewall
+moves = [
+  { move = 0x19025F83, level = 12 },                        # Quick Draw
+  { move = 0x74B5C85D, level = 20 },                        # Security Shot
+  { move = 0x7A67325B, level = 32 },                        # Flame Dance
+  { move = 0x0710C61E, level = 32 },                        # Perimeter Zone
+]
+
+[[edit.cards]]
+id = 0x7E95146F  # DF/FW · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 232, control = 193, technique = 189, pressure = 220, physical = 247, intelligence = 257, agility = 184, freedom = 263 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c02025030_oak_grove_stride"
+blocks = ["ie2_when_block_won_by_self", "ie2_stack_max4_0s_per_half", "ie2_tension_1", "ie2_card_c02025030"]
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02025030"
+passive = "c02025030_oak_grove_stride"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02025030"
+tags = ["wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02025030"
+passive = "signature_c02025030"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02025030"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Oak Grove Stride[C]\\nOn winning a block: team tension [CPASSIVE01]+1[C]\\n(stacks up to 4 times per half)"
+description.es = "[CPASSIVE01]Zancada del robledal[C]\\nAl ganar un bloqueo: tensión del equipo [CPASSIVE01]+1[C]\\n(acumulable hasta 4 veces por parte)"
+description.fr = "[CPASSIVE01]Foulée de la chênaie[C]\\nEn remportant un blocage :\\ntension de son équipe [CPASSIVE01]+1[C] (cumulable jusqu'à 4 fois par mi-temps)"
+description.de = "[CPASSIVE01]Eichenhain-Schritt[C]\\nBei gewonnenem Block: Spannung seines Teams [CPASSIVE01]+1[C]\\n(bis zu 4× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Falcata del querceto[C]\\nQuando vince un blocco:\\ntensione della sua squadra [CPASSIVE01]+1[C] (cumulabile fino a 4 volte per tempo)"
+description.pt = "[CPASSIVE01]Passada do carvalhal[C]\\nAo ganhar um bloqueio: tensão da sua equipa [CPASSIVE01]+1[C]\\n(acumulável até 4 vezes por parte)"
+description.ja = "[CPASSIVE01]樫林の一歩[C]\\nブロック成功時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大4回累積）"
+description.zh_hans = "[CPASSIVE01]橡树林大步[C]\\n拦截成功时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加4次）"
+description.zh_hant = "[CPASSIVE01]橡樹林大步[C]\\n攔截成功時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加4次）"

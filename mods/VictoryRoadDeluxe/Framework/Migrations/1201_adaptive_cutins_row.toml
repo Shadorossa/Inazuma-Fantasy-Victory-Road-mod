@@ -1,0 +1,16 @@
+type = "VRFW.Framework.Migration"
+# The part AdaptiveCutins folded into the base (2026-11-26, docs/plans/mod-reorganisation-plan.md phase 1): its switch
+# row, made from its part.toml under the folder name AdaptiveCutins, is the options.toml row adaptive_cutins; the stored
+# choice is kept.
+schema = 1
+number = 1201
+id = "VictoryRoadDeluxe.adaptive_cutins_row"
+description = "The part switch VictoryRoadDeluxe.AdaptiveCutins becomes the row VictoryRoadDeluxe.adaptive_cutins with its stored value"
+phase = "data"
+
+# keep_target: a choice made on the new row wins over an older one left beside it.
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_option_row"
+from = "VictoryRoadDeluxe.AdaptiveCutins"
+to = "VictoryRoadDeluxe.adaptive_cutins"
+if_target = "keep_target"

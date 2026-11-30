@@ -1,0 +1,11 @@
+type = "VRFW.Character"
+schema = 2
+# Every game Diamond card is hidden everywhere (owner 2026-11-20; always since the rarities were removed on 2026-11-28),
+# the same way as the game Idol cards (game_idol_cards_hidden.toml): the game marks them with the rarity `fabled`
+# (chara_param col 41 = 8, «Diamante» in Spanish, «BASARA» in Japanese; mods/VRFW/Framework/Profiles/game_rarities.toml).
+# Reversible: no row is deleted; an owned copy goes to the hidden card box (docs/framework/card-box.md) and
+# VictoryRoadDeluxe off shows it again (migration 1302 turned the owned copies into their first normal card). Their office and Players Universe rows leave the card sources
+# (docs/framework/card-filter.md section 5.2).
+
+[[VRFW.CharacterHideRarity]]
+rarity = "fabled"

@@ -1,0 +1,16 @@
+type = "VRFW.Sound"
+read_order = "CrossSeries"
+schema = 1
+# Special-move call-outs from Inazuma Eleven: Victory Road Cross (Level-5): every <bank>_<cue>.hca of the folder is the
+# call-out of technique <cue> in voice bank <bank>, the bank of the person's first card of the Cross era. The game's
+# voice fill (Characters/Voices/voice_fill.toml, ModLines) gives the line to the other banks of the same person and age group, so
+# every version of the era (IE1, IE2, IE3, Ares, the CrossSeries cards that play those banks) shouts it. A line the
+# person already has in the game is not here. The HCA files are the Cross streams decrypted, not re-encoded; they are
+# frozen built data (tools/VictoryRoadDeluxe/cross_series_frozen_assets.tsv), their generator and the per-line plan
+# are in docs/plans/mods/victoryroaddeluxe-cross-callouts.md.
+
+[[edit]]
+kind = "voice"
+folder = "cross_callouts"
+lang = "ja"
+normalize = "none"

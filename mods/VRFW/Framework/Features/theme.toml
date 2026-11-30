@@ -1,0 +1,33 @@
+type = "VRFW.Game.Code"
+schema = 2
+
+# UI theme: the colour of the game's full-screen white fades (type VRFW.Game.Code, schema 2). The `theme` type fills the table Theme.FadeWhite; the fade detour that reads it is BrightFade.Layer (bright_fade.toml).
+
+# Whether a fade of layer L from alpha SA to alpha TA takes the theme's colour: a fade out to transparent on any layer, and on
+# layers 0-2 a fade into a visible colour, including a cover that stays opaque (a white fade started on a black screen turns it white at once).
+[[VRFW.Formula]]
+name = "Theme.FadeRecoloured"
+parameters = ["SA", "TA", "L"]
+value = "min(1, (SA != TA) * (TA == 0) + (TA >= SA) * (TA > 0) * (L != 3))"
+
+[[VRFW.Formula]]
+name = "Theme.IsFadeColourRead"
+parameters = ["R", "G", "B", "I"]
+value = "min(1, (abs(R - lookup(Theme.FadeWhite, 0)) < 0.002) + (I > 0) * (R == 1)) * min(1, (abs(G - lookup(Theme.FadeWhite, 1)) < 0.002) + (I > 1) * (G == 1)) * (abs(B - lookup(Theme.FadeWhite, 2)) < 0.002)"
+
+# Whether a colour R, G, B is the theme's fade colour (Theme.FadeWhite, written as f32 by the post answers of BrightFade.Layer in bright_fade.toml).
+[[VRFW.Formula]]
+name = "Theme.IsFadeColour"
+parameters = ["R", "G", "B"]
+value = "(abs(R - lookup(Theme.FadeWhite, 0)) < 0.002) * (abs(G - lookup(Theme.FadeWhite, 1)) < 0.002) * (abs(B - lookup(Theme.FadeWhite, 2)) < 0.002)"
+
+[[VRFW.Hook]]
+name = "Theme.FadeReadWhite"
+game = "Render.BrightFadeColor"
+kind = "function"
+
+[[VRFW.Hook.answer]]
+phase = "post"
+each = { count = "3", max = 3 }
+value = "if(Theme.IsFadeColourRead([args[2]]:f32, [args[2] + 4]:f32, [args[2] + 8]:f32, i), 1, [args[2] + i * 4]:f32)"
+write = "[args[2] + i * 4]:f32"

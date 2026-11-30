@@ -1,0 +1,98 @@
+type = "VRFW.Framework.Migration"
+# The Chronicle chains were laid out again on one page with no filler cells (owner rule 2026-11-21): the `path` tiles are
+# gone, so their characters leave each chain's progress string and the tile numbers of its rank marks go down.
+schema = 1
+number = 510
+id = "VictoryRoadDeluxe.chronicle_chains_one_page"
+description = "Each save keeps the progress and ranks of the Chronicle chains whose filler cells were removed"
+phase = "saves"
+
+# ie2_coach_routes: the path tiles at positions 25
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.ie2_coach_routes"
+part = "ranks"
+positions = [25]
+separator = ";"
+if_length = [46, 50]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.ie2_coach_routes"
+positions = [25]
+if_length = [46, 50]
+
+# cs_brawl: the path tiles at positions 11, 12, 13, 14, 19, 21, 22, 24, 25, 27
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.cs_brawl"
+part = "ranks"
+positions = [11, 12, 13, 14, 19, 21, 22, 24, 25, 27]
+separator = ";"
+if_length = [28]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.cs_brawl"
+positions = [11, 12, 13, 14, 19, 21, 22, 24, 25, 27]
+if_length = [28]
+
+# cs_inferno: the path tiles at positions 7, 10, 11, 12, 15, 16, 17, 18
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.cs_inferno"
+part = "ranks"
+positions = [7, 10, 11, 12, 15, 16, 17, 18]
+separator = ";"
+if_length = [19]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.cs_inferno"
+positions = [7, 10, 11, 12, 15, 16, 17, 18]
+if_length = [19]
+
+# go_maddie: the path tiles at positions 7, 8, 9, 10, 13, 14, 17, 19, 22, 23
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.go_maddie"
+part = "ranks"
+positions = [7, 8, 9, 10, 13, 14, 17, 19, 22, 23]
+separator = ";"
+if_length = [21, 23]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.go_maddie"
+positions = [7, 8, 9, 10, 13, 14, 17, 19, 22, 23]
+if_length = [21, 23]
+
+# gx_managers: the path tiles at positions 13, 15, 16, 19, 20, 22, 25
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.gx_managers"
+part = "ranks"
+positions = [13, 15, 16, 19, 20, 22, 25]
+separator = ";"
+if_length = [28]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.gx_managers"
+positions = [13, 15, 16, 19, 20, 22, 25]
+if_length = [28]
+
+# gx_earth_space: the path tiles at positions 21, 24, 25, 26, 27, 28, 30, 31, 32, 33, 36, 37, 39, 40, 42, 45, 47, 49, 50, 52, 58, 60, 61, 63, 64, 65, 70, 71, 72, 74, 75, 78, 79, 81, 82, 83, 85, 87, 90, 92, 93, 95, 96, 97
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.gx_earth_space"
+part = "ranks"
+positions = [21, 24, 25, 26, 27, 28, 30, 31, 32, 33, 36, 37, 39, 40, 42, 45, 47, 49, 50, 52, 58, 60, 61, 63, 64, 65, 70, 71, 72, 74, 75, 78, 79, 81, 82, 83, 85, 87, 90, 92, 93, 95, 96, 97]
+separator = ";"
+if_length = [95, 97]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.gx_earth_space"
+positions = [21, 24, 25, 26, 27, 28, 30, 31, 32, 33, 36, 37, 39, 40, 42, 45, 47, 49, 50, 52, 58, 60, 61, 63, 64, 65, 70, 71, 72, 74, 75, 78, 79, 81, 82, 83, 85, 87, 90, 92, 93, 95, 96, 97]
+if_length = [95, 97]

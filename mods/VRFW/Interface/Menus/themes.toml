@@ -1,0 +1,650 @@
+type = "VRFW.Menu.Theme"
+schema = 1
+# Built-in matte dark theme.
+
+[theme]
+id = "dark"
+name.ja = "ダーク"
+name.en = "Dark"
+name.es = "Oscuro"
+name.fr = "Sombre"
+name.de = "Dunkel"
+name.it = "Scuro"
+name.pt = "Escuro"
+name.zh_hans = "深色"
+name.zh_hant = "深色"
+# The value of «Interface theme» (0 is off) and its text.
+value = 1
+text = "ui_theme_dark"
+# Every menu folder (keys relative to data/); the longer matching prefix wins between include and exclude.
+include = [
+    "dx11/menu",
+    # the framework's save slot cards (a UI atlas inside the excluded art folder)
+    "dx11/menu/220_img/vrfw_slot",
+    "dx11/menu/50_title/title00/title00_10", "dx11/menu/50_title/title00/title00_10_demo01",
+    "dx11/menu/50_title/title00/title00_12",
+    # (mods add the folders of their own atlases in their rules files: content/themes/*.toml, the VRFW.Menu.ThemeRule type, schema 1)
+]
+mod_atlases = ["dx11/menu/220_img"]
+exclude = [
+    "dx11/menu/200_icon", "dx11/menu/220_img", "dx11/menu/210_minimap", "dx11/menu/13_map", "dx11/menu/90_map",
+    "dx11/menu/112_gallery", "dx11/menu/50_title/title00",
+    # the match's TENSIÓN gauge (bar, track, label plate): kept as the game draws it
+    "dx11/menu/00_soccer/soccer08/soccer08_03",
+    # the Kizuna power gauge (plate, % digits, label) and the hyperdimensional power gauge (frame, bar, icon, rings)
+    "dx11/menu/00_soccer/soccer08/soccer08_04", "dx11/menu/00_soccer/soccer08/soccer08_26",
+    # the match minimap (pitch background of the full and half minimap): kept as the game draws it
+    "dx11/menu/00_soccer/soccer00/soccer00_03", "dx11/menu/00_soccer/soccer00/soccer00_03b",
+    # the match HUD gauges under the player portrait (stamina / PE bar, its tag, fill and gloss): kept as the game draws them
+    "dx11/menu/02_btl/btl06/btl06_13",
+    "dx11/menu/220_img/telop_waza", "dx11/menu/220_img/ev_telop", "dx11/menu/220_img/telop_stadium",
+    "dx11/menu/220_img/udon_cut_img",
+    # the showroom screen's own flat palette: it reads the same in every theme (docs/framework/showroom.md §4)
+    "dx11/menu/220_img/vrfw_showroom_flat",
+]
+
+[palette]
+bg = "#141414"
+panel = "#1C1C1C"
+card = "#242424"
+card_sel = "#2A2D31"
+border = "#333333"
+text = "#E6E6E6"
+text2 = "#9A9A9A"
+key = "#2E2E2E"
+
+# accent_hi and accent_dark derive from the player's accent colour (row "Contrast colour", theme_engine.ui_accent) in
+# Oklab, hue kept: the light one goes 41 % of the way to white in lightness with 0.86 of the chroma, the dark one keeps
+# 0.765 of the lightness and 0.74 of the chroma. Fitted on the three former hand-made accents (docs/internal/types/theme.md).
+[accent_ramp]
+light_lightness = 0.41
+light_chroma = 0.86
+dark_lightness = 0.765
+dark_chroma = 0.74
+
+# First match wins; unmatched sprites are classified from their pixels (`auto`).
+# Element textures (owner 2026-11-30): nothing that shows an element (wind, forest, fire, mountain, void / neutral)
+# takes the theme: the element icons, the plates behind them, the element move plates and their element-coloured
+# frames keep the game's colours in every atlas (the icon atlases of 200_icon are excluded above). The sprite sets are
+# the game's element naming: `type0N` / `type_*` = the element (icon_cmd_type01 = wind ... 04 = mountain, 05 void,
+# 00 neutral), the move plates are one per element (cmd_base_<kind>01..05).
+[[VRFW.Menu.ThemeSprite]]
+match = "icon_cmd_type*"
+class = "keep"
+[[VRFW.Menu.ThemeSprite]]
+match = "icon_cmd_on_type*"
+class = "keep"
+[[VRFW.Menu.ThemeSprite]]
+match = "icon_focus_type*"
+class = "keep"
+[[VRFW.Menu.ThemeSprite]]
+match = "icon_type*"
+class = "keep"
+[[VRFW.Menu.ThemeSprite]]
+match = "vs_type_base*"
+class = "keep"
+[[VRFW.Menu.ThemeSprite]]
+match = "kp_type_base*"
+class = "keep"
+[[VRFW.Menu.ThemeSprite]]
+match = "icon_chr_base01_type*"
+class = "keep"
+[[VRFW.Menu.ThemeSprite]]
+match = "icon_chr_color01_type*"
+class = "keep"
+[[VRFW.Menu.ThemeSprite]]
+match = "status_chr_base01_s*_type*"
+class = "keep"
+[[VRFW.Menu.ThemeSprite]]
+match = "cmd_base_sp0*"
+class = "keep"
+[[VRFW.Menu.ThemeSprite]]
+match = "cmd_base_fs0*"
+class = "keep"
+[[VRFW.Menu.ThemeSprite]]
+match = "cmd_base_fsa0*"
+class = "keep"
+[[VRFW.Menu.ThemeSprite]]
+match = "cmd_base_fsp0*"
+class = "keep"
+[[VRFW.Menu.ThemeSprite]]
+match = "cmd_base_kizuna0*"
+class = "keep"
+[[VRFW.Menu.ThemeSprite]]
+match = "cmd_base_mixi0*"
+class = "keep"
+[[VRFW.Menu.ThemeSprite]]
+match = "cmd_base_power0*"
+class = "keep"
+[[VRFW.Menu.ThemeSprite]]
+match = "cmd_base_soul0*"
+class = "keep"
+[[VRFW.Menu.ThemeSprite]]
+match = "cmd_base_mode0*"
+class = "keep"
+# the alert icons (yellow and red warning triangles, orange changed mark) keep their own colours
+[[VRFW.Menu.ThemeSprite]]
+match = "icon_error0*"
+class = "keep"
+file = "cmn01/cmn01_10"
+[[VRFW.Menu.ThemeSprite]]
+match = "icon_new03"
+class = "keep"
+file = "cmn01/cmn01_12"
+[[VRFW.Menu.ThemeSprite]]
+match = "*"
+class = "keep"
+file = "30_vsroute/vsroute01/vsroute01_0"
+# the formation panel's rating stars (the filled star is yellow, the empty one stays dark): the accent text colour
+[[VRFW.Menu.ThemeSprite]]
+match = "icon_star01"
+class = "accent"
+hue = [30.0, 75.0]
+file = "soccer11_14"
+[[VRFW.Menu.ThemeSprite]]
+match = "fs_base0*"
+class = "keep"
+file = "102_team/team00/team00_30"
+[[VRFW.Menu.ThemeSprite]]
+match = "fsa_base0*"
+class = "keep"
+file = "102_team/team00/team00_30"
+[[VRFW.Menu.ThemeSprite]]
+match = "fsp_base0*"
+class = "keep"
+file = "102_team/team00/team00_30"
+[[VRFW.Menu.ThemeSprite]]
+match = "kizuna_base0*"
+class = "keep"
+file = "102_team/team00/team00_30"
+[[VRFW.Menu.ThemeSprite]]
+match = "mixi_base0*"
+class = "keep"
+file = "102_team/team00/team00_30"
+[[VRFW.Menu.ThemeSprite]]
+match = "power_base0*"
+class = "keep"
+file = "102_team/team00/team00_30"
+[[VRFW.Menu.ThemeSprite]]
+match = "soul_base0*"
+class = "keep"
+file = "102_team/team00/team00_30"
+[[VRFW.Menu.ThemeSprite]]
+match = "mode_base0*"
+class = "keep"
+file = "102_team/team00/team00_30"
+# the technique level logos of the cut-in title and the level badges of the skill window keep their own colours
+[[VRFW.Menu.ThemeSprite]]
+match = "wlv*"
+class = "keep"
+# the baked titles of the match telops drawn straight over the pitch (breach, stadium) keep their own colours
+[[VRFW.Menu.ThemeSprite]]
+match = "gtxt_*"
+class = "keep"
+file = "00_soccer/soccer10/soccer10_2"
+[[VRFW.Menu.ThemeSprite]]
+match = "gtxt_*"
+class = "keep"
+file = "00_soccer/soccer10/soccer10_41"
+# the technique plates of the skill window (one per element) and of the formation's skill rows keep their retail art
+[[VRFW.Menu.ThemeSprite]]
+match = "sp_base0*"
+class = "keep"
+file = "102_team/team02/team02_02"
+[[VRFW.Menu.ThemeSprite]]
+match = "sp_base_blank0*"
+class = "keep"
+file = "102_team/team02/team02_02"
+[[VRFW.Menu.ThemeSprite]]
+match = "vs_gtxt_vs01"
+class = "keep"
+file = "soccer24_03"
+[[VRFW.Menu.ThemeSprite]]
+match = "vs_light01"
+class = "keep"
+file = "soccer24_03"
+[[VRFW.Menu.ThemeSprite]]
+match = "vs_gtxt_*"
+class = "keep"
+file = "soccer24_03"
+[[VRFW.Menu.ThemeSprite]]
+match = "gtxt_half*"
+class = "keep"
+file = "soccer00_01"
+[[VRFW.Menu.ThemeSprite]]
+match = "gtxt_timetelop*"
+class = "keep"
+file = "soccer05_02"
+[[VRFW.Menu.ThemeSprite]]
+match = "vs_bg02_*"
+class = "shade"
+file = "soccer24_0"
+[[VRFW.Menu.ThemeSprite]]
+match = "icon_time01"
+class = "tint"
+file = "cmn01_05"
+[[VRFW.Menu.ThemeSprite]]
+match = "gtxt_infinity01"
+class = "tint"
+file = "cmn01_05"
+# the legendary-ball list rows' level circles keep their colours
+[[VRFW.Menu.ThemeSprite]]
+match = "lv_base0*"
+class = "keep"
+file = "vsroute01_21"
+[[VRFW.Menu.ThemeSprite]]
+match = "*"
+class = "keep"
+file = "150_shop/shop01/shop01_21"
+# the soft halos around the focused / selected element (`*_ol`: outline light) glow dark, not white
+[[VRFW.Menu.ThemeSprite]]
+match = "*_ol"
+class = "glow"
+[[VRFW.Menu.ThemeSprite]]
+match = "*_ol0*"
+class = "glow"
+[[VRFW.Menu.ThemeSprite]]
+match = "*_ol_*"
+class = "glow"
+[[VRFW.Menu.ThemeSprite]]
+match = "select_light*"
+class = "glow"
+[[VRFW.Menu.ThemeSprite]]
+match = "inazumapost_base*"
+class = "glow"
+[[VRFW.Menu.ThemeSprite]]
+match = "*_add"
+class = "keep"
+[[VRFW.Menu.ThemeSprite]]
+match = "*_add0*"
+class = "keep"
+[[VRFW.Menu.ThemeSprite]]
+match = "vic_eff*"
+class = "keep"
+[[VRFW.Menu.ThemeSprite]]
+match = "vic_trophy*"
+class = "keep"
+[[VRFW.Menu.ThemeSprite]]
+match = "vs_effect*"
+class = "keep"
+[[VRFW.Menu.ThemeSprite]]
+match = "*flash*"
+class = "keep"
+[[VRFW.Menu.ThemeSprite]]
+match = "vs_telop_light*"
+class = "keep"
+# the white hexagons, splashes and lines of the big «V» event transition glow dark, not white
+[[VRFW.Menu.ThemeSprite]]
+match = "*b_eve_hex*"
+class = "glow"
+[[VRFW.Menu.ThemeSprite]]
+match = "*b_eve_splash*"
+class = "glow"
+[[VRFW.Menu.ThemeSprite]]
+match = "*b_eve_line*"
+class = "glow"
+# decorations printed on a background illustration take its tone
+[[VRFW.Menu.ThemeSprite]]
+match = "bg_icon*"
+class = "shade"
+# drop shadows (black at low alpha) stay black: recoloured they turned into a light haze around the windows
+[[VRFW.Menu.ThemeSprite]]
+match = "*shadow*"
+class = "keep"
+# masks / clipping shapes (grey levels are coverage, not colour)
+[[VRFW.Menu.ThemeSprite]]
+match = "*msk*"
+class = "keep"
+[[VRFW.Menu.ThemeSprite]]
+match = "*mask*"
+class = "keep"
+[[VRFW.Menu.ThemeSprite]]
+match = "chr_change_blank*"
+class = "surface"
+[[VRFW.Menu.ThemeSprite]]
+match = "chr_change*"
+class = "accent"
+[[VRFW.Menu.ThemeSprite]]
+match = "chr_blank*"
+class = "surface"
+[[VRFW.Menu.ThemeSprite]]
+match = "icon_blank*"
+class = "surface"
+[[VRFW.Menu.ThemeSprite]]
+match = "passive_base0*"
+class = "surface"
+file = "soccer11/soccer11_20/"
+[[VRFW.Menu.ThemeSprite]]
+match = "icon_base0*"
+class = "accent"
+file = "mainmenu90/mainmenu90_02_2"
+hue = [160.0, 245.0]
+[[VRFW.Menu.ThemeSprite]]
+match = "icon_header_*"
+class = "accent"
+file = "100_mainmenu/mainmenu90/"
+[[VRFW.Menu.ThemeSprite]]
+match = "list_sub_base01"
+class = "bg"
+file = "10_win/win05/"
+[[VRFW.Menu.ThemeSprite]]
+match = "list_sub_ring0*"
+class = "glow"
+file = "10_win/win05/"
+[[VRFW.Menu.ThemeSprite]]
+match = "list_base_chr_belt01"
+class = "accent"
+file = "10_win/win05/"
+[[VRFW.Menu.ThemeSprite]]
+match = "list_base01_off"
+class = "surface"
+file = "vsroute01_16"
+[[VRFW.Menu.ThemeSprite]]
+match = "plate_list_off01"
+class = "surface"
+file = "100_topmenu/"
+[[VRFW.Menu.ThemeSprite]]
+match = "plate_app_off01"
+class = "surface"
+file = "100_topmenu/"
+[[VRFW.Menu.ThemeSprite]]
+match = "plate_list03"
+class = "surface"
+file = "100_topmenu/"
+[[VRFW.Menu.ThemeSprite]]
+match = "plate_lv02"
+class = "surface"
+file = "member01_06"
+[[VRFW.Menu.ThemeSprite]]
+match = "plate_chr01"
+class = "surface"
+file = "150_list/"
+[[VRFW.Menu.ThemeSprite]]
+match = "room_talk_base01"
+class = "surface"
+file = "121_inacord/"
+[[VRFW.Menu.ThemeSprite]]
+match = "member_base01"
+class = "surface"
+file = "121_inacord/"
+[[VRFW.Menu.ThemeSprite]]
+match = "spirit_list_base01"
+class = "surface"
+file = "team04_02"
+[[VRFW.Menu.ThemeSprite]]
+match = "win_emblem01"
+class = "surface"
+file = "team06_03"
+[[VRFW.Menu.ThemeSprite]]
+match = "item_base01"
+class = "surface"
+file = "act01_11"
+[[VRFW.Menu.ThemeSprite]]
+match = "item_base01"
+class = "surface"
+file = "datafile01_12"
+[[VRFW.Menu.ThemeSprite]]
+match = "item_base01"
+class = "surface"
+file = "info01_23"
+[[VRFW.Menu.ThemeSprite]]
+match = "item_base01"
+class = "surface"
+file = "item01_02"
+[[VRFW.Menu.ThemeSprite]]
+match = "item_base01"
+class = "surface"
+file = "vsroute01_10"
+[[VRFW.Menu.ThemeSprite]]
+match = "item_base01"
+class = "surface"
+file = "win04_27"
+[[VRFW.Menu.ThemeSprite]]
+match = "item_base03"
+class = "surface"
+[[VRFW.Menu.ThemeSprite]]
+match = "town_item_base01"
+class = "surface"
+[[VRFW.Menu.ThemeSprite]]
+match = "prize_item_base01"
+class = "surface"
+[[VRFW.Menu.ThemeSprite]]
+match = "subquest_info_item_base01"
+class = "surface"
+[[VRFW.Menu.ThemeSprite]]
+match = "sdock_chara01_base01"
+class = "surface"
+[[VRFW.Menu.ThemeSprite]]
+match = "body_list01"
+class = "surface"
+file = "161_avatar/"
+[[VRFW.Menu.ThemeSprite]]
+match = "preset_list01"
+class = "surface"
+file = "161_avatar/"
+[[VRFW.Menu.ThemeSprite]]
+match = "gender_list01"
+class = "surface"
+file = "161_avatar/"
+[[VRFW.Menu.ThemeSprite]]
+match = "base_emblem01"
+class = "accent"
+file = "team06_03"
+[[VRFW.Menu.ThemeSprite]]
+match = "plate_list_on01"
+class = "accent"
+file = "100_topmenu/"
+hue = [40.0, 245.0]
+[[VRFW.Menu.ThemeSprite]]
+match = "plate_app_on01"
+class = "accent"
+file = "100_topmenu/"
+hue = [40.0, 245.0]
+[[VRFW.Menu.ThemeSprite]]
+match = "plate_list_on01_ok"
+class = "accent"
+file = "member02_02"
+hue = [40.0, 245.0]
+[[VRFW.Menu.ThemeSprite]]
+match = "plate_list02_ok01"
+class = "accent"
+file = "member02_04"
+hue = [40.0, 245.0]
+[[VRFW.Menu.ThemeSprite]]
+match = "plate_list01_on01_ok"
+class = "accent"
+file = "quest01_01"
+hue = [40.0, 245.0]
+[[VRFW.Menu.ThemeSprite]]
+match = "list01_on01_ok"
+class = "accent"
+file = "163_help/"
+hue = [40.0, 245.0]
+[[VRFW.Menu.ThemeSprite]]
+match = "plate_chr01_on"
+class = "accent"
+file = "150_list/"
+hue = [40.0, 245.0]
+[[VRFW.Menu.ThemeSprite]]
+match = "icon_tab_on01"
+class = "accent"
+file = "150_list/"
+hue = [40.0, 245.0]
+[[VRFW.Menu.ThemeSprite]]
+match = "icon_tab_num_on01"
+class = "accent"
+file = "150_list/"
+hue = [40.0, 245.0]
+[[VRFW.Menu.ThemeSprite]]
+match = "plate_list01_ok01"
+class = "accent"
+file = "125_multi/"
+hue = [40.0, 245.0]
+[[VRFW.Menu.ThemeSprite]]
+match = "plate_list02_ok01"
+class = "accent"
+file = "125_multi/"
+hue = [40.0, 245.0]
+[[VRFW.Menu.ThemeSprite]]
+match = "plate_win_list01_ok01"
+class = "accent"
+file = "125_multi/"
+hue = [40.0, 245.0]
+[[VRFW.Menu.ThemeSprite]]
+match = "plate_win_list02_ok01"
+class = "accent"
+file = "125_multi/"
+hue = [40.0, 245.0]
+[[VRFW.Menu.ThemeSprite]]
+match = "plate_ok01_ok"
+class = "accent"
+file = "125_multi/"
+hue = [40.0, 245.0]
+[[VRFW.Menu.ThemeSprite]]
+match = "choice_base01_ok"
+class = "accent"
+file = "10_win/win01/"
+hue = [40.0, 245.0]
+[[VRFW.Menu.ThemeSprite]]
+match = "choice_base_ok_big01"
+class = "accent"
+file = "10_win/win01/"
+hue = [40.0, 245.0]
+[[VRFW.Menu.ThemeSprite]]
+match = "buy_btn_ok01"
+class = "accent"
+file = "title02_21"
+hue = [40.0, 245.0]
+[[VRFW.Menu.ThemeSprite]]
+match = "name_plate_focus01"
+class = "accent"
+file = "102_team/team09/"
+hue = [40.0, 245.0]
+[[VRFW.Menu.ThemeSprite]]
+match = "passive_focus01"
+class = "accent"
+file = "team00_25"
+hue = [40.0, 245.0]
+[[VRFW.Menu.ThemeSprite]]
+match = "spirit_focus_base01"
+class = "accent"
+file = "team04_04"
+hue = [40.0, 245.0]
+[[VRFW.Menu.ThemeSprite]]
+match = "em_focus01"
+class = "accent"
+file = "win04_31"
+hue = [40.0, 245.0]
+[[VRFW.Menu.ThemeSprite]]
+match = "cel_base01_on"
+class = "accent"
+file = "option01_23"
+hue = [40.0, 245.0]
+# pictures, rarity / spirit cards
+[[VRFW.Menu.ThemeSprite]]
+match = "img_*"
+class = "keep"
+[[VRFW.Menu.ThemeSprite]]
+match = "spirit_*"
+class = "keep"
+[[VRFW.Menu.ThemeSprite]]
+match = "icon_*"
+class = "keep"
+[[VRFW.Menu.ThemeSprite]]
+match = "*_icon*"
+class = "keep"
+[[VRFW.Menu.ThemeSprite]]
+match = "num_*"
+class = "keep"
+[[VRFW.Menu.ThemeSprite]]
+match = "*face*"
+class = "keep"
+[[VRFW.Menu.ThemeSprite]]
+match = "logo*"
+class = "keep"
+[[VRFW.Menu.ThemeSprite]]
+match = "*_img*"
+class = "keep"
+[[VRFW.Menu.ThemeSprite]]
+match = "*emblem*"
+class = "keep"
+[[VRFW.Menu.ThemeSprite]]
+match = "*photo*"
+class = "keep"
+[[VRFW.Menu.ThemeSprite]]
+match = "*portrait*"
+class = "keep"
+[[VRFW.Menu.ThemeSprite]]
+match = "chr_*"
+class = "keep"
+[[VRFW.Menu.ThemeSprite]]
+match = "*_chr_*"
+class = "keep"
+[[VRFW.Menu.ThemeSprite]]
+match = "*element*"
+class = "keep"
+[[VRFW.Menu.ThemeSprite]]
+match = "*attr*"
+class = "keep"
+# the shared menu background illustration and its pattern (win03_01 / win04_01: the light pattern behind most menus)
+[[VRFW.Menu.ThemeSprite]]
+match = "*base_illust*"
+class = "shade"
+# the window backgrounds of 10_win (team select, list screens)
+[[VRFW.Menu.ThemeSprite]]
+match = "*_bg0*"
+class = "bg"
+file = "10_win/"
+[[VRFW.Menu.ThemeSprite]]
+match = "gtxt_*"
+class = "ink"
+
+[rules]
+card_gamma = 0.7
+bg_texture = 0.22
+accent_compress = 0.35
+state_desaturate = 0.38
+state_value = 0.8
+accent_hue = [175.0, 245.0]
+keep_colorful = 0.25
+large_keep = 2048
+panel_area = 160000
+bc7 = "fast"
+# Large pictures (painted / patterned backgrounds, illustrations): one tone for the whole image, detail kept.
+illustration_area = 600000
+shade_value = 0.45
+shade_saturation = 0.7
+shade_tint = 0.3
+
+[fonts]
+enabled = true
+# Colour token of the style name -> palette key (k = grey ink, b = blue ink; w white stays).
+map = { k = "text", b = "accent_hi", g = "accent_hi", balloon01 = "text", fs_30_y_cc_2d0_001_sclw = "accent_hi", fs_32_y_cc_2d1_001 = "accent_hi" }
+# The Mercado list rows (shop01_21 keeps its bright plates, the Diamante one is a rainbow) keep their retail ink.
+keep_styles = ["fs_market_list01", "fs_market_list11"]
+# Text over light art (speech balloons) keeps its retail ink.
+keep_tokens = ["balloon", "talk01", "sentence02"]
+# Every other style stays readable on the dark rows (WCAG contrast against `card`).
+min_contrast = 4.5
+contrast_against = "card"
+accent_text = "accent_hi"
+accent_text_hue = [90.0, 260.0]
+neutral_text = "text"
+# A dark ink this theme turns light loses its light outline: plain light text, not a blurred / embossed halo
+# (owner 2026-11-28, the training stat rows «fs_32_k_lc_2d2_001» and card).
+outline = "none"
+
+[numbers]
+file = "data/common/menu/config/menu_graphic_number_config_"
+[[numbers.rule]]
+match = "num_tech01_*"
+tint = [64, 115, 156]
+color = "accent_hi"
+[[numbers.rule]]
+match = "num_lv_vs01_*"
+tint = [255, 255, 255]
+color = "accent_hi"
+
+[fade]
+# Colour of the game's white fade transitions while the theme is served (palette / accent key).
+white = "bg"

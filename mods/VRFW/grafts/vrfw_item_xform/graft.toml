@@ -1,5 +1,5 @@
 # Item transformations, UI side. Always on: it acts only on the items a mod declares with
-# [[VRFW.ItemTransform]] (the framework answers "not ours" for every other item, and nothing changes).
+# an `equips_transformation` (the framework answers "not ours" for every other item, and nothing changes).
 # * equip_menu_list: a transformation item chosen for a player it cannot transform is refused with the error sound
 #   and the declaring mod's reason text (CMND_VRFW_ITEM_XFORM_CAN: 1 incompatible, 2 locked by its unlock flag; the
 #   text id comes with the answer, {item} = the item's name; no text declared = the sound only). Taking the item off is

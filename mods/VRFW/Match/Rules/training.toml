@@ -1,0 +1,21 @@
+type = "VRFW.Rule"
+schema = 1
+
+[[add]]
+# Base ruleset for training and dribble trials (types 3 and 4): every rule follows the match row ("row").
+id = "training"
+name = "Training (original)"
+version = 1
+
+[add.time]
+half_minutes = "row"
+halves = "row"
+
+[add.teams]
+players = "row"
+
+[add.end]
+extra_time = false
+golden_goal = false
+penalties = false
+extended_vgoal = "row"

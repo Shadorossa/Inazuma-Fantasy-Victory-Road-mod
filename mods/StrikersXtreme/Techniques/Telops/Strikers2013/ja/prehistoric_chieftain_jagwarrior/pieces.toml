@@ -1,0 +1,59 @@
+type = "VRFW.TelopPieces"
+schema = 1
+# VK/vka0071_jaggerwock (scn_sh.bin@0xBD64000): the pane tree and keys of the GO Strikers 2013 telop; frames at `fps`, layout units (y up).
+fps = 60
+length = 100
+canvas = [640.0, 480.0]
+picture = "telop.png"
+
+[[node]]
+name = "RootPane"
+position = [0.0, 0.0]
+size = [640.0, 480.0]
+
+[[node]]
+name = "Master"
+parent = "RootPane"
+position = [0.0, 0.0]
+size = [852.0, 436.0]
+keys.sx = [[0.0, 1.2, -0.0182], [11.0, 1.0, -0.0182]]
+
+[[node]]
+name = "Null_00"
+parent = "Master"
+position = [-75.0, 30.0]
+size = [30.0, 40.0]
+
+[[node]]
+name = "bg"
+parent = "Null_00"
+box = [0, 0, 438, 92]
+position = [91.0, 44.0]
+size = [438.0, 92.0]
+alpha = 0.8
+keys.alpha = [[0.0, 0.0, 0.0727], [11.0, 0.8, 0.0727], [11.0, 0.8, 0.0], [48.0, 0.8, 0.0], [48.0, 0.8, -0.16], [53.0, 0.0, -0.16], [53.0, 0.0, -0.2]]
+keys.sy = [[0.0, 1.2, -0.0182], [11.0, 1.0, -0.0182]]
+
+[[node]]
+name = "btm"
+parent = "bg"
+box = [0, 94, 438, 92]
+position = [-3.0, 3.0]
+size = [438.0, 92.0]
+keys.alpha = [[0.0, 0.0, 0.0909], [11.0, 1.0, 0.0909], [11.0, 1.0, 0.0], [48.0, 1.0, 0.0], [48.0, 1.0, -0.2], [53.0, 0.0, -0.2]]
+
+[[node]]
+name = "top"
+parent = "bg"
+box = [0, 188, 438, 92]
+position = [-5.0, 5.0]
+size = [438.0, 92.0]
+keys.alpha = [[0.0, 0.0, 0.0909], [11.0, 1.0, 0.0909], [11.0, 1.0, 0.0], [48.0, 1.0, 0.0], [48.0, 1.0, -0.2], [53.0, 0.0, -0.2]]
+
+[[node]]
+name = "L"
+parent = "bg"
+box = [0, 282, 232, 40]
+position = [-109.0, 69.0]
+size = [232.0, 40.0]
+keys.alpha = [[0.0, 0.0, 0.0909], [11.0, 1.0, 0.0909], [11.0, 1.0, 0.0], [48.0, 1.0, 0.0], [48.0, 1.0, -0.2], [53.0, 0.0, -0.2]]

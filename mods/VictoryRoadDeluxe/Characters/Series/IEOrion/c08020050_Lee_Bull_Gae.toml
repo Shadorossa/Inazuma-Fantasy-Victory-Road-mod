@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c08020050"  # Lee Bull-gae
+moves = [
+  { move = 0x7CACF0B0, level = 13 },                        # Horn Train
+  { move = 0x3EC287DE, level = 20 },                        # Bubble Gum
+  { move = 0x6B97E265, level = 30 },                        # Bull Rush
+  { move = 0x087999EE, level = 38 },                        # Heel Drop
+]
+
+[[edit.cards]]
+id = 0xBB611C95  # MF/GK · forest
+rank = 3
+growth = "normal"
+stats = { kick = 246, control = 216, technique = 205, pressure = 205, physical = 163, intelligence = 201, agility = 190, freedom = 279 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c08020050_counter_goring"
+blocks = ["orion_other_count_striker_opponents_max3", "orion_other_stat_self_pressure_4", "orion_other_card_c08020050"]
+icon = "VictoryRoadDeluxe.passive_pressure_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c08020050"
+passive = "c08020050_counter_goring"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c08020050"
+tags = ["beast", "rebel"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "orion_other_card_c08020050"
+passive = "signature_c08020050"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c08020050"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Counter Goring[C]\\nPer «Striker» opponent on the pitch: pressure [CPASSIVE01]+4%[C]\\n(max 3)"
+description.es = "[CPASSIVE01]Cornada a la contra[C]\\nPor cada rival «Goleador» en el campo:\\npresión [CPASSIVE01]+4 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Coup de corne en contre[C]\\nPar adversaire «Buteur» sur le terrain :\\npression [CPASSIVE01]+4 %[C] (max 3)"
+description.de = "[CPASSIVE01]Konter-Hornstoß[C]\\nPro «Torjäger»-Gegner auf dem Platz: Druck [CPASSIVE01]+4 %[C]\\n(max. 3)"
+description.it = "[CPASSIVE01]Cornata di rimessa[C]\\nPer ogni avversario «Bomber» in campo:\\npressione [CPASSIVE01]+4%[C] (max 3)"
+description.pt = "[CPASSIVE01]Chifrada no contra-ataque[C]\\nPor cada adversário «Goleador» em campo:\\npressão [CPASSIVE01]+4%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]逆襲の角突き[C]\\nピッチ上の「ストライカー」の相手1人につき：\\nプレッシャー[CPASSIVE01]+4％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]反击顶角[C]\\n场上每有1名「射手」的对手：压迫[CPASSIVE01]+4%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]反擊頂角[C]\\n場上每有1名「射手」的對手：壓迫[CPASSIVE01]+4%[C]（最多3名）"

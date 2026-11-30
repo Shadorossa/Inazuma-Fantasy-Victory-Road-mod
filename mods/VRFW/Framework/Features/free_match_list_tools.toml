@@ -1,0 +1,21 @@
+type = "VRFW.Game.Code"
+schema = 2
+
+# The free-match list tools (docs/framework/free-match-tabs.md §15): the games the menu hides from a tab's list. The
+# rows are taken out after the list builder (hook ContactHub.ListBuild, contact_hub.toml) by scripts\free_match_list_tools.lua.
+
+# (tab index, reset, game…) -> true when the list hook is live
+[[VRFW.Command]]
+name = "CMND_VRFW_FM_LIST_HIDE"
+handler = "VRFW.free_match_list_tools.hide"
+
+# (tab index) -> rows left listed, rows the game built, of that tab's last build (nothing before one is counted)
+[[VRFW.Command]]
+name = "CMND_VRFW_FM_LIST_COUNTS"
+handler = "VRFW.free_match_list_tools.counts"
+
+# Diagnostics (scroll bar of the ten-row list not drawn): (line/knob visibility text) -> true when a list object is
+# known; logs the list's and its scroll bar object's state when it changed (bounded).
+[[VRFW.Command]]
+name = "CMND_VRFW_FM_LIST_SCROLL"
+handler = "VRFW.free_match_list_tools.scroll"

@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11190010"  # Arlo Galbrash
+moves = [
+  { move = 0xEFFC6FA8, level = 13 },                        # Warhead
+  { move = 0xDCF43422, level = 20 },                        # Aurora Dribble
+  { move = 0x4683AADF, level = 30 },                        # Space Penguin
+  { move = 0x18019E0A, level = 38 },                        # Double Grenade
+]
+
+[[edit.cards]]
+id = 0x3AB37E68  # FW/MF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 323, control = 240, technique = 212, pressure = 178, physical = 213, intelligence = 190, agility = 177, freedom = 251 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11190010_first_blood_of_the_pole"
+blocks = ["ievr_a_count_alpine_team_max3", "ievr_a_techniquepower_self_shoot_5", "ievr_a_card_c11190010"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11190010"
+passive = "c11190010_first_blood_of_the_pole"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11190010"
+tags = ["striker", "cannon"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11190010"
+passive = "signature_c11190010"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11190010"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]First Blood of the Pole[C]\\nPer teammate from [CPASSIVE01]Alpine[C] on the pitch:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Primera sangre del polo[C]\\nPor cada aliado de [CPASSIVE01]Alpino[C] en el campo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Premier sang du pôle[C]\\nPar allié d'[CPASSIVE01]Alpin[C] sur le terrain :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Erstes Blut des Pols[C]\\nPro Mitspieler von [CPASSIVE01]Alpine[C] auf dem Platz:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Primo sangue del polo[C]\\nPer ogni alleato di [CPASSIVE01]Alpine[C] in campo:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Primeiro Sangue do Polo[C]\\nPor cada aliado de [CPASSIVE01]Escola Hakuren[C] em campo:\\npoder de [CPASSIVE01]remate[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]極地の初陣[C]\\nピッチ上の[CPASSIVE01]白恋中[C]の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]\\n（最大3人）"
+description.zh_hans = "[CPASSIVE01]极地的第一滴血[C]\\n场上每有1名[CPASSIVE01]白恋[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]極地的第一滴血[C]\\n場上每有1名[CPASSIVE01]白戀[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]（最多3名）"

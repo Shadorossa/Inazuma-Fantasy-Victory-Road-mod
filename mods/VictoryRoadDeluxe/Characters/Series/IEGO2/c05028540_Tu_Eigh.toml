@@ -1,0 +1,73 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c05028540"  # Tu Eigh
+moves = [
+  { move = 0xCB79C825, level = 12 },                        # In-Line Stampede
+  { move = 0x4A17EE80, level = 20 },                        # Hunter's Net
+  { move = 0x530CDFC1, level = 30 },                        # Mystifying Mist
+  { move = 0x14D1ED15, level = 44 },                        # Jumping Jack
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0x7F240509, level = 1 },                         # wko00721
+]
+
+[[edit.cards]]
+id = 0x00D2A610  # MF/DF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 236, control = 252, technique = 205, pressure = 184, physical = 196, intelligence = 225, agility = 204, freedom = 417 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c05028540_leap_on_guard"
+blocks = ["cs_techniquepower_team_catch_2", "cs_card_c05028540"]
+icon = "VictoryRoadDeluxe.passive_catch_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05028540"
+passive = "c05028540_leap_on_guard"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05028540"
+tags = ["brain", "acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05028540"
+passive = "signature_c05028540"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05028540"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Leap on Guard[C]\\n[CPASSIVE01]Catch[C] power [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Salto en la guardia[C]\\nPoder de [CPASSIVE01]parada[C] [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Saut en garde[C]\\nPuissance de [CPASSIVE01]arrêt[C] [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Sprung auf Wache[C]\\n[CPASSIVE01]Fang[C]-Stärke [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Salto di guardia[C]\\nPotenza di [CPASSIVE01]parata[C] [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Salto na guarda[C]\\nPoder de [CPASSIVE01]defesa[C] [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]構えの跳躍[C]\\nチーム全員の[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]戒备一跃[C]\\n全队[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]戒備一躍[C]\\n全隊[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]"

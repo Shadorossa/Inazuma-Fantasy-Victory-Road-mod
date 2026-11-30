@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11713100"  # Montoodle Wixley
+moves = [
+  { move = 0x12E67CC1, level = 13 },                        # Future Eye
+  { move = 0x6BA49049, level = 20 },                        # Mystic Mist
+  { move = 0x21127474, level = 30 },                        # Ultra Moon
+  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
+]
+
+[[edit.cards]]
+id = 0xD6F6222C  # DF/MF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 193, control = 192, technique = 184, pressure = 209, physical = 273, intelligence = 244, agility = 197, freedom = 238 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Montoodle Wixley: Defensive Command Voice
+[[edit.embed.add]]
+id = "c11713100_defensive_command_voice"
+blocks = ["ievr_b_techniquepower_team_block_2", "ievr_b_card_c11713100"]
+icon = "VictoryRoadDeluxe.passive_block_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11713100"
+passive = "c11713100_defensive_command_voice"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11713100"
+tags = ["brain", "mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11713100"
+passive = "signature_c11713100"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11713100"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Defensive Command Voice[C]\\n[CPASSIVE01]Block[C] power [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Voz de mando en defensa[C]\\nPoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Voix de commandement en défense[C]\\nPuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Kommandostimme in der Abwehr[C]\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Voce di comando in difesa[C]\\nPotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Voz de comando na defesa[C]\\nPoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]守備の号令[C]\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]防守号令[C]\\n全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]防守號令[C]\\n全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"

@@ -1,0 +1,77 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04002830"  # Manning Moon
+moves = [
+  { move = 0x25276CB9, level = 4 },                         # Solar Surprise
+  { move = 0x5643C944, level = 39 },                        # Killer Slide
+  { move = 0x039DBAAC, level = 43 },                        # Land of Ice
+  { move = 0xD1E62D0A, level = 51 },                        # Mushroom Hop
+]
+
+[[edit.cards]]
+id = 0xF4411B34  # DF/MF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 190, control = 171, technique = 174, pressure = 217, physical = 259, intelligence = 219, agility = 174, freedom = 263 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Manning Moon: Waning Moon
+[[edit.embed.add]]
+id = "c04002830_waning_moon"
+blocks = ["go_clock_last_third", "go_stat_opponents_kick_minus3", "go_card_c04002830"]
+icon = "VictoryRoadDeluxe.passive_kick_rival_clock"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04002830"
+passive = "c04002830_waning_moon"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04002830"
+tags = ["wall", "mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Stat]]
+id = "go_stat_opponents_kick_minus3"
+value = -3
+mode = "percent"
+stats = ["kick"]
+target = "opponents"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04002830"
+passive = "signature_c04002830"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04002830"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Waning Moon[C]\\nIn the last third of each half:\\nkick [CPASSIVE01]-3%[C] for the whole rival team"
+description.es = "[CPASSIVE01]Luna de cuarto menguante[C]\\nEn el último tercio de cada parte:\\ntiro [CPASSIVE01]-3 %[C] para todo el equipo rival"
+description.fr = "[CPASSIVE01]Lune décroissante[C]\\nDans le dernier tiers de chaque mi-temps :\\ntir [CPASSIVE01]-3 %[C] pour toute l'équipe adverse"
+description.de = "[CPASSIVE01]Abnehmender Mond[C]\\nIm letzten Drittel jeder Halbzeit:\\nSchuss [CPASSIVE01]-3 %[C] für das ganze gegnerische Team"
+description.it = "[CPASSIVE01]Luna calante[C]\\nNell'ultimo terzo di ogni tempo:\\ntiro [CPASSIVE01]-3%[C] per tutta la squadra avversaria"
+description.pt = "[CPASSIVE01]Lua minguante[C]\\nNo último terço de cada parte:\\nremate [CPASSIVE01]-3%[C] para toda a equipa adversária"
+description.ja = "[CPASSIVE01]下弦の月[C]\\n各ハーフの最後の3分の1：\\n相手チーム全員のキック[CPASSIVE01]-3％[C]"
+description.zh_hans = "[CPASSIVE01]下弦月[C]\\n每个半场的最后三分之一：对方全队踢力[CPASSIVE01]-3%[C]"
+description.zh_hant = "[CPASSIVE01]下弦月[C]\\n每個半場的最後三分之一：對方全隊踢力[CPASSIVE01]-3%[C]"

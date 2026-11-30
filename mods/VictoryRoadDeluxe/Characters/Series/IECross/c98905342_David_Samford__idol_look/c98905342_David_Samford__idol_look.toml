@@ -1,0 +1,61 @@
+type = "VRFW.Character"
+read_order = "CrossSeries"
+schema = 2
+language = "en"
+
+# David Samford in his Idol look: the head, hair and face are a community model by astraprod (Models/c98905342), the body
+# is his own; the description is the game's own text of him with the model credit on a last line.
+[[add]]
+id = "david_samford_idol_look"  # David Samford (Idol look)
+base = "c01000310"
+order = 79
+description.ja = "[強力/きょうりょく]なシュート[技/わざ]を[持/も]つストライカー。\n[帝国学園/ていこくがくえん]の[参謀役/さんぼうやく]として[鬼道/きどう]を[支/ささ]える。\n[Model by @astraprod]"
+description.en = "A striker with a deadly shot arsenal and\n<FLC:YUTO>'s ever-reliable right hand.\n[Model by @astraprod]"
+description.es = "Un delantero con un arsenal de disparos letales.\nLa siempre fiable mano derecha de <FLC:YUTO>.\n[Model by @astraprod]"
+description.fr = "Attaquant à la frappe très puissante.\nToujours prêt à épauler son ami <FLC:YUTO>, dont il est le bras droit.\n[Model by @astraprod]"
+description.de = "Ein Stürmer mit einem tödlichen Schussarsenal und\n<FLC:YUTO>s stets verlässliche rechte Hand.\n[Model by @astraprod]"
+description.it = "Bomber letale dai tiri esplosivi,\nnonché fedele braccio destro di <FLC:YUTO>.\n[Model by @astraprod]"
+description.pt = "Um atacante com um arsenal imbatível de chutes.\nEle é a mão direita do <FLC:YUTO>.\n[Model by @astraprod]"
+description.zh_hans = "拥有强力射门必杀技的前锋。\n以帝国学园参谋的身份辅佐着鬼道。\n[Model by @astraprod]"
+description.zh_hant = "擁有強力射門必殺技的前鋒。\n以帝國學園參謀的身分，支持著鬼道。\n[Model by @astraprod]"
+
+[add.base_row]
+id = 0x92981562  # crc32("c98905342")
+name = "c98905342"
+team_1 = 0x654AA7B3  # crc32("cross_belong_team")
+team_2 = 0x699E68EC  # Royal Academy (his team of origin)
+team_3 = 0x6E8EFF55  # the template's team_2
+description_text = 0x1E8ECA63  # crc32("c98905342_description")
+
+[add.new_model]
+id = 0x36F28D33  # crc32("c98905342_model")
+from = 0x02C01948  # model of c01000310
+order = 87
+[add.new_model.cells]
+head_mesh_path = "_face/90_CROSS/c98905342/c98905342.g4md"
+
+[[add.cards]]
+id = 0x7F736A98  # crc32("c98905342_card")
+from = 0x3213717B  # David Samford's first card (c01000310)
+order = 84
+element = "forest"
+position = "fw"
+sub_position = "mf"
+growth_pattern = 1
+offpitch_kit = "victoryroaddeluxe_uni_meina_maiden_outfit"  # the game's maid outfit (Meina Maiden's u11801090), his minifaces only
+
+[add.recruit]
+beside = "c01000310"
+
+# His minifaces wear the maid bust (retail uniform/u11801090_l.g4tx) over his own face icon (Face/); his 3D model keeps
+# his own clothes: the rule reads the card's off-pitch kit on the face icons only.
+[[add.embed]]
+type = "VRFW.Card.Look"
+schema = 1
+
+[[add.embed.add]]
+id = "david_samford_idol_look_maid_face"
+column = "offpitch_kit"
+on = ["face"]
+cards = ["c98905342_card"]
+priority = 20

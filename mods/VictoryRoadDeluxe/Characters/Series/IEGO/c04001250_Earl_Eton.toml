@@ -1,0 +1,75 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04001250"  # Earl Eton
+moves = [
+  { move = 0x05567847, level = 1 },                         # Runaway Train
+  { move = 0x24E5068E, level = 20 },                        # Fractal Repeller
+  { move = 0xB60E3C60, level = 31 },                        # Plasma Cut
+  { move = 0x414BA9BD, level = 52 },                        # Pincer Pinch
+]
+
+[[edit.cards]]
+id = 0xBD39968A  # MF/DF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 203, control = 297, technique = 184, pressure = 189, physical = 171, intelligence = 262, agility = 146, freedom = 221 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c04001250_code_of_honour"
+blocks = ["go_tensioncost_team_minus6_royal_academy", "go_card_c04001250"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04001250"
+passive = "c04001250_code_of_honour"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04001250"
+tags = ["brain", "veteran"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.TensionCost]]
+id = "go_tensioncost_team_minus6_royal_academy"
+percent = -6
+target = "team"
+trait = "go_trait_royal_academy"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04001250"
+passive = "signature_c04001250"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04001250"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Code of Honour[C]\\nTension cost [CPASSIVE01]-6%[C]\\nfor every teammate from [CPASSIVE01]Royal Academy[C]"
+description.es = "[CPASSIVE01]Código de honor[C]\\nCoste de tensión [CPASSIVE01]-6 %[C]\\npara cada aliado de [CPASSIVE01]Royal Academy[C]"
+description.fr = "[CPASSIVE01]Code d'honneur[C]\\nCoût de tension [CPASSIVE01]-6 %[C]\\npour chaque allié de [CPASSIVE01]Royal Academy[C]"
+description.de = "[CPASSIVE01]Ehrenkodex[C]\\nSpannungskosten [CPASSIVE01]-6 %[C]\\nfür jeden Mitspieler von [CPASSIVE01]Royal Academy[C]"
+description.it = "[CPASSIVE01]Codice d'onore[C]\\nCosto tensione [CPASSIVE01]-6%[C]\\nper ogni alleato di [CPASSIVE01]Royal Academy[C]"
+description.pt = "[CPASSIVE01]Código de honra[C]\\nCusto de tensão [CPASSIVE01]-6%[C]\\npara cada aliado de [CPASSIVE01]Instituto Imperial[C]"
+description.ja = "[CPASSIVE01]名誉の掟[C]\\n[CPASSIVE01]帝国学園[C]の味方全員のテンション消費[CPASSIVE01]-6％[C]"
+description.zh_hans = "[CPASSIVE01]荣誉守则[C]\\n所有[CPASSIVE01]帝国[C]的队友的气势消耗[CPASSIVE01]-6%[C]"
+description.zh_hant = "[CPASSIVE01]榮譽守則[C]\\n所有[CPASSIVE01]帝國[C]的隊友的氣勢消耗[CPASSIVE01]-6%[C]"

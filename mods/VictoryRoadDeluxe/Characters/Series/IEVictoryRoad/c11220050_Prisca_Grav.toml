@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11220050"  # Prisca Grav
+moves = [
+  { move = 0x86F5F6E8, level = 13 },                        # Cupid's Arrow
+  { move = 0x0D0B77EA, level = 20 },                        # Floral Fiesta
+  { move = 0xD0A1DBC3, level = 30 },                        # Bungee Ball Burst
+  { move = 0x7748D3F2, level = 30 },                        # Devil Ball
+]
+
+[[edit.cards]]
+id = 0xAF9BF8D3  # MF/DF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 255, control = 246, technique = 254, pressure = 176, physical = 212, intelligence = 216, agility = 188, freedom = 267 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11220050_contagious_aim"
+blocks = ["ievr_a_stat_team_control_2", "ievr_a_card_c11220050"]
+icon = "VictoryRoadDeluxe.passive_control_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11220050"
+passive = "c11220050_contagious_aim"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11220050"
+tags = ["trickster", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11220050"
+passive = "signature_c11220050"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11220050"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Contagious Aim[C]\\nControl [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Puntería que contagia[C]\\nControl [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Précision contagieuse[C]\\nContrôle [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Ansteckende Treffsicherheit[C]\\nKontrolle [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Mira contagiosa[C]\\nControllo [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Pontaria Contagiante[C]\\nControlo [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]伝染する狙い[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]会传染的准星[C]\\n全队控球[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]會傳染的準星[C]\\n全隊控球[CPASSIVE01]+2%[C]"

@@ -1,0 +1,74 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04000860"  # Zaphod Riker
+moves = [
+  { move = 0x0BFD4D80, level = 1 },                         # Grand Slam
+  { move = 0x768AB9C5, level = 43 },                        # Frosticle
+  { move = 0x457EB170, level = 43 },                        # Pyrokinetic
+  { move = 0xB0F8060A, level = 60 },                        # Ozone Flayer
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0x78BA8BCD, level = 20 },                        # wks00120
+]
+
+[[edit.cards]]
+id = 0x233F27FA  # MF/DF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 262, control = 217, technique = 266, pressure = 200, physical = 207, intelligence = 203, agility = 162, freedom = 279 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c04000860_lightspeed_jump"
+blocks = ["go_when_dash_by_self", "go_stack_max3_20s", "go_techniquepower_self_shoot_3", "go_card_c04000860"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04000860"
+passive = "c04000860_lightspeed_jump"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04000860"
+tags = ["speedster", "rookie"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04000860"
+passive = "signature_c04000860"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04000860"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Lightspeed Jump[C]\\nOn sprinting: [CPASSIVE01]shot[C] power [CPASSIVE01]+3%[C] for 20 s\\n(stacks up to 3 times)"
+description.es = "[CPASSIVE01]Salto a la velocidad de la luz[C]\\nAl esprintar: poder de [CPASSIVE01]tiro[C] [CPASSIVE01]+3 %[C] durante 20 s\\n(acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Saut à la vitesse de la lumière[C]\\nEn sprintant : puissance de [CPASSIVE01]tir[C] [CPASSIVE01]+3 %[C] pendant 20 s\\n(cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Sprung auf Lichtgeschwindigkeit[C]\\nBeim Sprinten: [CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+3 %[C] für 20 s\\n(bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Salto alla velocità della luce[C]\\nQuando scatta: potenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+3%[C] per 20 s\\n(cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Salto à velocidade da luz[C]\\nAo fazer um sprint:\\npoder de [CPASSIVE01]remate[C] [CPASSIVE01]+3%[C] durante 20 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]光速ジャンプ[C]\\nダッシュ時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]光速跃迁[C]\\n冲刺时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]（持续20秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]光速躍遷[C]\\n衝刺時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]（持續20秒，最多疊加3次）"

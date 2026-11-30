@@ -2,12 +2,12 @@
 INCLUDE("LUA_PROG_BASE")
 INCLUDE("LUA_SAVEDATA_MANAGEMENT_MENU_INC")   -- header helpers (soccer top inc) + general window inc
 
-local MENU = 2748171433
-local KEY_CHAIN = 75385505        -- crc32("vrfw_chain_board"): parameter in, the chain index
-local KEY_RESULT = 46591264
+local MENU = @crc:vrfw_chain_board_menu@
+local KEY_CHAIN = @crc:vrfw_chain_board@        -- crc32("vrfw_chain_board"): parameter in, the chain index
+local KEY_RESULT = @crc:vrfw_chain_pick@
 -- Keys of a chain hub.
-local KEY_HUB = 659670413
-local KEY_PICK_CHAIN = 3161495482
+local KEY_HUB = @crc:vrfw_chain_hub@
+local KEY_PICK_CHAIN = @crc:vrfw_chain_pick_chain@
 
 -- texts (menu_text rows of the framework, crc32 of the row id)
 local T = {
@@ -24,49 +24,59 @@ local T = {
   -- Keys of a match tile's rewards box.
   REWARD_GOT = 3379297442, PRIZE_EMBLEM = 3984245770, PRIZE_KIT = 2896219202, PRIZE_ITEM = 2488379808,
   DROP_UNKNOWN = 1233052892, RANK_FULL = 1667156185,
+  REWARD_HAD = 1090750069,     -- vrfw_chain_reward_had: «<item> (ya lo tenías)», a one-copy rank reward already held
+  DROP_CHANCE = 1924606888,    -- vrfw_chain_drop_chance: «<item> <chance> %», a revealed chance drop
   -- Keys of a double chest.
   CARD_DCHEST = 160501078, DCHEST_RULE = 979975818, DCHEST_HALF = 2280379239, DCHEST_EMPTY = 4144261363,
   DCHEST_RULE_A = 1178752425, DCHEST_HALF_A = 1932131151, CARD_ACHEST_RULE = 42007469,
   -- Keys of a blocked tile.
   CARD_BLOCKED = 1593703163, BLOCKED_RULE = 1769468095, BLOCKED_OPEN = 2346704855, BLOCKED_MSG = 2829757331,
-  REQ = {win = 2489642486, chain = 3845247950, team_level = 4057630989, player = 2669710775},
+  BLOCKED_RULE_PREVIOUS_RANK = 3456255739,   -- crc32("vrfw_chain_blocked_rule_previous_rank")
+  -- Keys of a path tile.
+  CARD_PATH = 1659274539, PATH_RULE = 2922719517, PATH_OPEN = 1285359221,
+  REQ = {win = 2489642486, chain = 3845247950, team_level = 4057630989, player = 2669710775, item = 4068935912,
+         previous_rank = 2073778595},   -- crc32("vrfw_chain_req_previous_rank")
   -- Keys of the chain hub's list.
   HUB_TITLE = 1818676472, HUB_MATCHES = 2420571302, HUB_OPEN = 1175154506,
 }
 
-local L_ROW = 3455690937        -- save01_02_list_item (1 instance: the input anchor, off screen)
-local L_HEADER = 575058101      -- mainmenu90_01_header
-local L_GUIDE_LINE = 3078308064 -- mainmenu90_05_content_guide_line01
-local L_CURSOR = 2296367164     -- cmn05_01_cursor (hidden: the ring is the cursor)
-local L_BTN_GUIDE = 1138543975  -- mainmenu01_06_base_button_guide
-local L_BTN = 9396745           -- mainmenu01_07_button_guide
-local L_RET = 2005383485        -- mainmenu01_10_return_arrow_button_guide
+local L_ROW = @crc:save01_02_list_item@        -- save01_02_list_item (1 instance: the input anchor, off screen)
+local L_HEADER = @crc:mainmenu90_01_header@      
+local L_GUIDE_LINE = @crc:mainmenu90_05_content_guide_line01@ 
+local L_CURSOR = @crc:cmn05_01_cursor@     -- cmn05_01_cursor (hidden: the ring is the cursor)
+local L_BTN_GUIDE = @crc:mainmenu01_06_base_button_guide@  
+local L_BTN = @crc:mainmenu01_07_button_guide@           
+local L_RET = @crc:mainmenu01_10_return_arrow_button_guide@        
 local L_BG = 1438174967         -- vrfw_chain_bg     x2    (draw priority 451) page panels
 local L_LINE = 1243567693       -- vrfw_chain_line   x120  (453) links
 local L_TILE = 3984870335       -- vrfw_chain_tile   x60   (455) tile plates (mouse hit areas)
 local L_EMB = 2912079495        -- vrfw_chain_emb    x60   (457) crest / icon
 local L_TAG = 1823063107        -- vrfw_chain_tag    x60   (458) rank badge / check
+-- The overlay form's pieces (§11, the Chronicle board's look): road side bands / tops, pad side bands / tops under the
+-- tiles (446-449), the orb pill (456) and the orbs (458) over them.
+local NL = {RSIDE = @crc:vrfw_chain_rside@, RTOP = @crc:vrfw_chain_rtop@, PSIDE = @crc:vrfw_chain_pside@,
+            PTOP = @crc:vrfw_chain_ptop@, PILL = @crc:vrfw_chain_pill@, ORB = @crc:vrfw_chain_orb@}
 local L_UI = 3078842214
 local L_TITLE = 1998461325
-local L_BACK = 4140114828
-local L_RETAIL_BG = 367379312
+local L_BACK = 4140114828      -- vrfw_chain_back   x1    (445) background picture, under every board piece
+local L_RETAIL_BG = @crc:mainmenu90_00_background@
 local L_HELP = 938197549       -- vrfw_chain_helpwin x1    (460) the help window's panel
 local L_CARD = 2367650408
--- Layer of vrfw_chain_cardtxt x9 (save01_02_list_item, 551).
+-- Layer of vrfw_chain_cardtxt x11 (save01_02_list_item, 551).
 local L_CARDTXT = 36395481
 local TXT_REWARD0, TXT_DROP0 = 3, 5
--- Layer of vrfw_chain_icon x21 (461).
+-- Layer of vrfw_chain_icon x29 (461).
 local L_ICON = 4271885152
 local ICON_CREST, ICON_BADGE0, ICON_SEP0, ICON_HELP_END = 0, 1, 7, 12
-local ICON_REWARD0, ICON_RULE, ICON_DROP0 = 12, 16, 17
-local N = {BG = 2, LINE = 120, TILE = 60, UI = 12, TITLE = 8, HELP = 1, CARD = 2, CARDTXT = 9, ICON = 21, ARROW0 = 3,
-           REWARD = 2, DROP = 4}
+local ICON_REWARD0, ICON_RULE, ICON_DROP0, ICON_TICK0 = 12, 16, 17, 23
+local N = {BG = 2, LINE = 120, TILE = 60, UI = 12, TITLE = 8, HELP = 1, CARD = 2, CARDTXT = 11, ICON = 29, ARROW0 = 3,
+           REWARD = 2, DROP = 4, TILE_DROP = 6, DROP_COLUMNS = 3, ROAD = 60, ORB = 120}
 
 local C = {
   TEXT = @crc:CMND_SET_MENU_TEXT_STRING@, MESH_VISIBLE = @crc:CMND_SET_MESH_VISIBLE@, LAYER_VISIBLE = @crc:CMND_SET_LAYER_VISIBLE@,
   ATTACH_TRACE = @crc:CMND_SET_LAYER_ATTACH_LOCATOR_TRACE@,
   OPEN_LAYER = @crc:CMND_OPEN_LAYER@,
-  HIT_ZONE = 855005857,        -- (layer, idx, bool): the instance's engine mouse zone
+  HIT_ZONE = @crc:CMND_SET_MENU_COLLISION_HIT_ALL@,        -- (layer, idx, bool): the instance's engine mouse zone
   HOVER_FOCUS = @crc:CMND_SET_ON_CHANGE_FOCUS_MOUSE@,   -- (layer, idx, bool): CMND_SET_ON_CHANGE_FOCUS_MOUSE
   GUIDE_SET = 2209673388, GUIDE_CMD = 452337289, GUIDE_OPT = 1432240275,
   SE = @crc:CMND_SND_PLAY_SE@, MENU_ACTIVE = 1558704558, CLOSE_MENU = @crc:CMND_CLOSE_MENU_OBJECT@,
@@ -74,15 +84,14 @@ local C = {
   MSG_BUTTON_ACCEPT = 10, MSG_OPEN = 2289627655, MSG_KIND = 2351835063, MSG_RESULT = 1523741473, MSG_DONE = 682363669, MSG_BUSY = 898725220,
   TEXT_VISIBLE = @crc:CMND_SET_MENU_TEXT_VISIBLE@,
   ROTATE = 3476640154,
-  ITEM_ICON = 3508889864,
   TEXT_SIZE = @crc:CMND_GET_MENU_TEXT_RECT_SIZE@,     -- CMND_GET_MENU_TEXT_RECT_SIZE (layer, idx, node) -> width, height
   DROP_PREVIEW = @crc:CMND_VRFW_DROP_PREVIEW@,
   DROP_LIST_OF = @crc:CMND_VRFW_DROP_LIST_OF@,
+  ITEM_PARAM = @crc:CMND_GET_ITEM_PARAM@,          -- (item, 0) -> the item's name
 }
-local MESH_QUAD = 312193881     -- the cmn01_10 quad's mesh
-local NODE_QUAD = 1909474081    -- icon_new01 (the cmn01_10 quad's sprite node)
-local CUR = 3313461902
-local FN = {UP = 3555250086, DOWN = 2280944256, LEFT = 3781952979, RIGHT = 3907130610, HELP = 2475474455}
+local CUR = @crc:cursor@
+local FN = {UP = 3555250086, DOWN = 2280944256, LEFT = 3781952979, RIGHT = 3907130610, HELP = 2475474455,
+            PAGE_NEXT = 107610208 --[[vrfw_chain_page_next]], PAGE_PREV = 3198654473 --[[vrfw_chain_page_prev]]}
 local G_ACCEPT = 1847312674 --[[Accept]]
 local I_ENTER, I_FUNC2 = 2750714971 --[[<CMD_ENTER>]], 2387151820 --[[<CMD_FUNC2>]]
 local K_ENTER, K_FUNC2 = 1981080283, 3170216173
@@ -105,19 +114,27 @@ local FALLBACK = {
   icon_start = {"circle", {0.9, 0.3, 0.3}}, icon_blocked = {"circle", {0.85, 0.15, 0.15}},
   icon_unblocked = {"circle", {0.3, 0.75, 0.4}}, icon_unknown = {"circle", {0.2, 0.22, 0.3}},
   icon_lock = {"circle", {0.6, 0.62, 0.7}}, icon_check = {"circle", {0.3, 0.75, 0.4}},
+  drop_tick = {"circle", {0.3, 0.75, 0.4}},   -- over a revealed one-copy drop the player already holds
+  -- the overlay form's pieces (§11)
+  node_base = {"circle", {0.62, 0.80, 1}}, node_ring = {"ring", {0.3, 1, 0.75}}, node_pill = {"square", {0.04, 0.10, 0.26}},
+  node_orb_1 = {"circle", {0.3, 0.7, 1}}, node_orb_2 = {"circle", {1, 0.6, 0.25}}, node_rank_none = {"circle", {0.33, 0.33, 0.33}},
+  node_start = {"circle", {0.2, 0.55, 0.85}}, node_chest = {"circle", {0.75, 0.78, 0.85}},
+  node_chest_open = {"circle", {0.95, 0.95, 0.95}}, node_chest_locked = {"circle", {0.45, 0.47, 0.52}},
+  node_blocked = {"circle", {0.85, 0.15, 0.15}}, node_unblocked = {"circle", {0.3, 0.55, 0.95}},
+  node_unknown = {"circle", {0.2, 0.22, 0.3}},
 }
-local EMB_DIR = "#/menu/200_icon/01_icon_emblem/"
 -- Geometry from chain_board_art.py GEOM (screen pixels, y down).
 local G = {CX = 960, BOARD_W = 1760, GRID_H = 540, GRID_CY = 680, CELL_MAX = 180, GAP = 0.45, TILE = 0.78,
            ICON = 0.62, CHEST = 0.96, BADGE = 0.3, RING = 1.18, LINE = 12, ARROW = 56,
-           HEX_DX = 0.92}
+           PICTURE_W = 2580 --[[a walk Picture: 1080 px high, as wide as a 3440 x 1440 screen (route-board.md §14)]], HEX_DX = 0.92, SLIDE_KEEP = 0.62, SLIDE_END = 2}
 -- Geometry of the team card (chain_board_art.py CARD).
 local CARD = {CX = 960, BOARD_CX = 540, CY = 236, W = 860, H = 176, CREST = 144, CREST_DX = 88, TEXT_DX = 32,
               NAME_Y = 186, NAME_S = 1.35, LINE_S = 0.8, LINE1_Y = 242, LINE2_Y = 284}
+CARD.HOME_CY = CARD.CY   -- the overlay form moves the card (and the rewards box beside it) by CardAt
 -- Geometry of the rewards box, which has the same height as the card and sits 20 px right of it.
 local BOX = {CX = 1400, W = 820, PAD = 20, ROW_Y = 40, BADGE = 34, ICON = 36, ICON_DX = 42, NAME_DX = 88, GAP = 16,
              NAME_S = 0.68, RULE_Y = 72, RULE = 2, RULE_COLOUR = {0.59, 0.67, 0.82}, DROP_Y = 104, DROP_PITCH = 42,
-             DROP_ICON = 32, DROP_NAME_DX = 42, GLYPH_W = 17, PAID_TINT = {0.5, 0.5, 0.5}}
+             DROP_ICON = 32, DROP_NAME_DX = 42, GLYPH_W = 17, PAID_TINT = {0.5, 0.5, 0.5}, TICK = 20, TICK_DX = 12, TICK_DY = -12}
 -- Offset of the page title's text.
 local TEXT_DX = 226
 -- Link colours of IE3's link pieces.
@@ -126,11 +143,11 @@ local COLOUR = {DONE = {0.38, 0.84, 0.55}, OPEN = {0.32, 0.64, 1}, LOCKED = {0.8
 local B = nil          -- the board (VRFW.chain.board)
 local focus = 1        -- focused tile (1-based)
 local view = 0         -- first page on screen (0-based)
+local slide = 0        -- the page turn's offset (layout units), eased to 0 frame by frame (Step)
 local cell = 100
 local pos = {}         -- tile -> {x, y} for the tiles on screen
 local slot_of = {}     -- tile -> pool instance (tile / emb / tag) while on screen
 local page_arrows = {} -- the page arrows drawn: {x, y, tile beyond it}
-local tex_changed = false
 local ready = false
 -- the input that opened this screen (Accept on the board) must not reach it.
 local open_guard = 20
@@ -159,26 +176,37 @@ local function Shown(p)
   end
   if p == view then
     return 1
-  elseif p == view + 1 then
+  elseif p == view + 1 and B.layout ~= "hex" then
     return 2
   end
   return nil
 end
 
+-- Pages on screen: two square pages side by side; a hex page fills the screen (one at a time)
 local function OnScreen()
-  return Pages() == 1 and 1 or 2
+  return (Pages() == 1 or B.layout == "hex") and 1 or 2
+end
+
+-- A hex page's width in layout units (cells)
+local function HexWidth()
+  return (B.cols - 1) * G.HEX_DX + 1
+end
+
+-- The screen x of a hex page's left / right edge (the page turn's slide included)
+local function HexEdge(right)
+  return G.CX + (right and 1 or -1) * HexWidth() * cell / 2 + slide
 end
 
 -- the left edge of the k-th page on screen (1 / 2)
 local function PageLeft(k)
   local n = OnScreen()
   local w = (n * B.cols + (n - 1) * G.GAP) * cell
-  return G.CX - w / 2 + (k - 1) * (B.cols + G.GAP) * cell
+  return G.CX - w / 2 + (k - 1) * (B.cols + G.GAP) * cell + slide
 end
 
 local function HexLayout()
-  cell = math.min(G.BOARD_W / ((B.cols - 1) * G.HEX_DX + 1), G.GRID_H / (B.rows + 0.5), G.CELL_MAX)
-  local left = G.CX - (B.cols - 1) * G.HEX_DX * cell / 2
+  cell = math.min(G.BOARD_W / HexWidth(), G.GRID_H / (B.rows + 0.5), G.CELL_MAX)
+  local left = G.CX - (B.cols - 1) * G.HEX_DX * cell / 2 + slide
   local n = 0
   for t, tile in ipairs(B.tiles) do
     if Shown(tile.page) ~= nil and n < N.TILE then
@@ -189,10 +217,150 @@ local function HexLayout()
   end
 end
 
+-- A portal mini-map: every tile at its own screen point, one plate size.
+local function MapLayout()
+  cell = B.node_size / G.TILE
+  local n = 0
+  for t, tile in ipairs(B.tiles) do
+    if n < N.TILE then
+      pos[t] = {tile.col, tile.row}
+      slot_of[t] = n
+      n = n + 1
+    end
+  end
+end
+
+-- The overlay form (route-board.md §14, a walk with Board = "overhead"): the board over the walk map seen from above.
+-- Each hex cell is laid on the map round the walk's point in the camera's ground frame (columns along the view's
+-- right, rows toward the camera, `spacing` metres per column) and drawn at its screen point
+-- (CMND_VRFW_FIELD_OVERHEAD_PROJECT); no background picture. Set by OnInit from the param vrfw_chain_overlay.
+local OVERLAY = {P = 2339267890 --[[crc32 vrfw_chain_overlay: the walking node's index + 1]],
+                 P_AUTO = 274178398 --[[crc32 vrfw_chain_autopick: a tile picked in the walk, played at once]],
+                 WALK = @crc:CMND_VRFW_TEAM_ROUTE_NODE_WALK@, PROJECT = @crc:CMND_VRFW_FIELD_OVERHEAD_PROJECT@,
+                 on = nil, auto = nil,
+                 -- [config.chain_overlay] of the chain's mod: the pieces' sizes in board px (the Chronicle board's own,
+                 -- drawn at cell / board_cell); card_y: the team card's centre (the board takes the screen above
+                 -- it); `badge` names the section of the orb pill
+                 -- layout (pill_width, first_socket, rank_centre, rank_size, orb_scale). No section: the plain plates.
+                 KEYS = {"board_cell", "crest", "crest_dy", "crest_box", "base_width", "base_height", "base_dy",
+                         "pill_height", "pill_dy", "orb", "orbs",
+                         "orb_spacing", "ring_width", "ring_height", "card_y"},
+                 BADGE_KEYS = {"pill_width", "first_socket", "rank_centre", "rank_size", "orb_scale"}}
+
+-- The overlay form's piece look of the board's mod ([config.chain_overlay]), or nil (the plain plates).
+local function OverlayLook()
+  local mod = B ~= nil and B.mod or ""
+  local function get(path)
+    return VRFW.host.command(VRFW.commands.VRFW_CONFIG_GET, mod, path)
+  end
+  if mod == "" then
+    return nil
+  end
+  local L = {}
+  for _, k in ipairs(OVERLAY.KEYS) do
+    L[k] = tonumber(get("chain_overlay." .. k))
+    if L[k] == nil then
+      Log("overlay", mod, "chain_overlay." .. k, "missing: the plain plates")
+      return nil
+    end
+  end
+  -- the roads and pads as the board draws them at the walking node (its [route_map] measures, its pad's colours)
+  local r = OVERLAY.on ~= nil and OVERLAY.on.road or {}
+  if #r < 10 then
+    Log("overlay", mod, "the walk gave no road measures: the plain plates")
+    return nil
+  end
+  L.road_width, L.pad_width, L.pad_height, L.side_drop = r[1], r[2] * 2, r[3] * 2, r[4]
+  L.road_top, L.road_side = {r[5] / 255, r[6] / 255, r[7] / 255}, {r[8] / 255, r[9] / 255, r[10] / 255}
+  local badge = get("chain_overlay.badge")
+  if type(badge) == "string" and badge ~= "" then
+    L.badge = {}
+    for _, k in ipairs(OVERLAY.BADGE_KEYS) do
+      L.badge[k] = tonumber(get(badge .. "." .. k))
+      if L.badge[k] == nil then
+        Log("overlay", mod, badge .. "." .. k, "missing: no orb pill")
+        L.badge = nil
+        break
+      end
+    end
+  end
+  return L
+end
+
+-- The team card (and the rewards box beside it) centred at y (CARD.HOME_CY = its own place).
+local function CardAt(y)
+  local dy = y - CARD.CY
+  CARD.CY, CARD.NAME_Y, CARD.LINE1_Y, CARD.LINE2_Y = CARD.CY + dy, CARD.NAME_Y + dy, CARD.LINE1_Y + dy, CARD.LINE2_Y + dy
+end
+
+local function OverlayLayout()
+  local o = OVERLAY.on
+  local yaw = math.rad(o.yaw)
+  local fx, fz = math.sin(yaw), math.cos(yaw)    -- the view's ground forward
+  local rx, rz = -fz, fx                         -- its ground right (the camera basis of the overhead view)
+  local screen
+  if o.picture ~= nil then
+    -- the picture form: the view's own camera in Lua (route-board.md §14: `height` up, `pitch` down onto the point), as
+    -- the picture was rendered; Hor+ (a fixed vertical fov), so the px are the same at 16:9, 16:10 and 21:9
+    local back, t = o.height / math.tan(math.rad(o.pitch)), math.tan(math.rad(o.fov) / 2)
+    local fl = math.sqrt(back * back + o.height * o.height)
+    local f = {fx * back / fl, -o.height / fl, fz * back / fl}
+    local up = {-fx * f[2], back / fl, -fz * f[2]}      -- right x forward, right = (rx, 0, rz)
+    local ex, ez = o.px - fx * back, o.pz - fz * back
+    screen = function(x, z)
+      local vx, vy, vz = x - ex, -o.height, z - ez
+      local d = (vx * f[1] + vy * f[2] + vz * f[3]) * t
+      if d <= 0.001 then
+        return nil
+      end
+      return {G.CX + 540 * (vx * rx + vz * rz) / d, 540 - 540 * (vx * up[1] + vy * up[2] + vz * up[3]) / d}
+    end
+  else
+    screen = function(x, z)
+      -- the camera's real aspect (Hor+: 21:9 sees more of the stadium sideways, the board keeps its size round the centre)
+      local ok, sx, sy, aspect = funcLuaCommand(OVERLAY.PROJECT, x, 0, z)
+      if ok ~= true then
+        return nil
+      end
+      return {G.CX + sx * 540 * (tonumber(aspect) or 16 / 9), 540 - sy * 540}
+    end
+  end
+  o.screen, o.ground = screen, {}
+  -- in cells: a column step (a hex column HEX_DX), a page's width; the pages on screen as on the 2D board (two square
+  -- pages side by side, GAP apart; a hex page alone), the page arrows turning them
+  local hex = B.layout == "hex"
+  local step = hex and G.HEX_DX or 1
+  local page_w = (B.cols - 1) * step + 1
+  local width = OnScreen() * page_w + (OnScreen() - 1) * G.GAP
+  o.mpc = o.spacing / step   -- metres per cell (BoardSpacing = metres per column step)
+  local c0, c1 = screen(o.px, o.pz), screen(o.px + rx * o.mpc, o.pz + rz * o.mpc)
+  -- no cap: the walk's View and BoardSpacing size the board on screen
+  cell = (c0 ~= nil and c1 ~= nil) and math.sqrt((c1[1] - c0[1]) ^ 2 + (c1[2] - c0[2]) ^ 2) or G.CELL_MAX / 2
+  local n = 0
+  for t, tile in ipairs(B.tiles) do
+    local k = Shown(tile.page)
+    if k ~= nil and n < N.TILE then
+      local u = ((k - 1) * (page_w + G.GAP) + tile.col * step + 0.5 - width / 2) * o.mpc
+      -- a row step on the ground longer by 1 / sin(pitch): on screen the plates keep the 2D board's proportions
+      local rv = hex and (tile.row + (tile.col % 2) * 0.5 + 0.25) or (tile.row + 0.5)
+      local v = (rv - B.rows / 2) * o.mpc / o.squash
+      o.ground[t] = {o.px + rx * u - fx * v, o.pz + rz * u - fz * v}
+      pos[t] = screen(o.ground[t][1], o.ground[t][2]) or {G.CX, 540}
+      slot_of[t] = n
+      n = n + 1
+    end
+  end
+end
+
 local function Layout()
   pos, slot_of = {}, {}
+  if OVERLAY.on ~= nil then
+    return OverlayLayout()
+  end
   if B.layout == "hex" then
     return HexLayout()
+  elseif B.layout == "map" then
+    return MapLayout()
   end
   local ns = OnScreen()
   cell = math.min(G.BOARD_W / (ns * B.cols + (ns - 1) * G.GAP), G.GRID_H / B.rows, G.CELL_MAX)
@@ -210,20 +378,47 @@ end
 -- Draws the background.
 local function DrawBackground()
   local a = VRFW.screen_art.role(ART_SCREEN, "background")
-  local tc = a ~= nil and Kit.texture(a.atlas) or nil
+  if B ~= nil and B.layout == "map" and B.image ~= "" then
+    -- a map board brings its own picture ("#/<atlas>.g4tx:<sprite>")
+    local atlas, sprite = string.match(B.image, "^(.-%.g4tx):(.+)$")
+    if atlas ~= nil then
+      a = {atlas = atlas, crc = CRC32(sprite)}
+    end
+  end
+  local w = 1920
+  if OVERLAY.on ~= nil then
+    -- the overlay form: the walk map seen from above, live or its picture (1080 high, as wide as its own aspect, centred:
+    -- a 16:9 screen cuts its sides, a 21:9 one shows it whole)
+    a, w = OVERLAY.on.picture, G.PICTURE_W
+  end
+  -- Kit.texture answers false while the atlas loads, so the and / or idiom (which turns false into nil) is not used.
+  local tc = nil
+  if a ~= nil then
+    tc = Kit.texture(a.atlas)
+  end
+  local pic = OVERLAY.on ~= nil and OVERLAY.on.picture or nil
+  if pic ~= nil and pic.state == nil and tc ~= false then
+    -- The walk's picture is logged once per opening: set when its atlas came in, a warning when it never did.
+    pic.state = tc and "set" or "missing"
+    if tc then
+      Log("board picture set for", B.key, ":", pic.atlas, "sprite crc", pic.crc)
+    else
+      Log.warn("board picture not set for", B.key, ": the atlas", pic.atlas, "did not load (not served by any image declaration?)")
+    end
+  end
   if tc then
-    Kit.textured_quad(L_BACK, 0, tc, a.crc, G.CX, 540, 1920, 1080)
+    Kit.textured_quad(L_BACK, 0, tc, a.crc, G.CX, 540, w, 1080)
   else
     Kit.hide_off_screen(L_BACK, 0)
   end
-  funcLuaMenuCommand(C.LAYER_VISIBLE, L_RETAIL_BG, 0, a == nil or tc == nil)
+  funcLuaMenuCommand(C.LAYER_VISIBLE, L_RETAIL_BG, 0, OVERLAY.on == nil and (a == nil or not tc))
 end
 
 local function Emblem(tile)
   if tile.emblem == "" then
     return nil
   end
-  local tc = Kit.texture(EMB_DIR .. tile.emblem .. "_s.g4tx")
+  local tc = Kit.texture(VRFW.atlases.EMBLEM_FOLDER .. tile.emblem .. "_s.g4tx")
   if not tc then
     return tc                     -- false: still loading; nil: never came in (the "?" icon)
   end
@@ -266,6 +461,8 @@ local function DrawTile(t)
     plate, icon = "tile_start", "icon_start"
   elseif tile.kind == "slot" then
     plate, icon = "tile_hidden", false   -- a placeholder (no team yet): always the "?" plate
+  elseif tile.kind == "path" then
+    plate, icon = st ~= "0" and "tile_done" or "tile_locked", false   -- a plain step: no rival, no icon
   elseif tile.kind == "blocked" then
     -- Uses the 3DS "prohibited" sign on the chests' lavender plate.
     plate = "tile_chest"
@@ -304,6 +501,159 @@ local function DrawTile(t)
   local rid = tile.kind == "match" and VRFW.chain.rank_id(B, t) or nil
   local rdef = rid ~= nil and VRFW.match_rank ~= nil and VRFW.match_rank.by_id(rid) or nil
   RankBadge(L_TAG, s, rdef, x + ts * 0.33, y + ts * 0.33, bd)
+end
+
+-- A plain shape of the screen kit, tinted (the overlay's pads and roads).
+local function Plain(layer, idx, shape, rgb, x, y, w, h)
+  local tc, sc = VRFW.screen_art.plain(shape)
+  Kit.textured_quad(layer, idx, tc, sc, x, y, w, h)
+  Kit.colour(layer, idx, rgb)
+end
+
+-- The board crest of a tile (`<emblem>_t01` of the VS route crest sheet), else its small crest in the same box.
+local function BoardCrest(tile, s, x, y, size, box)
+  local tc = tile.emblem ~= "" and Kit.texture(VRFW.atlases.VS_ROUTE_EMBLEMS) or nil
+  if tc and Kit.textured_quad(L_EMB, s, tc, CRC32(tile.emblem .. "_t01"), x, y, size, size) ~= false then
+    return
+  end
+  local etc, sc = Emblem(tile)
+  if etc == false then
+    Kit.hide_off_screen(L_EMB, s)              -- still loading: Step draws it
+  elseif etc == nil then
+    Kit.art_quad(L_EMB, s, "node_unknown", x, y, size, size)
+  else
+    Kit.textured_quad(L_EMB, s, etc, sc, x, y, box, box)   -- the crest box of a board crest (centred in its sprite)
+  end
+end
+
+-- A tile of the overlay form drawn as a Chronicle board piece: its pad, its base, its crest or icon standing on it and,
+-- under a match, the orb pill (the orbs lit once won, the rank hexagon of its best rank).
+local function DrawNode(t)
+  local L, tile, p, s = OVERLAY.on.look, B.tiles[t], pos[t], slot_of[t]
+  local k = cell / L.board_cell
+  local x, y = p[1], p[2]
+  local st = VRFW.chain.tile_state(B, t)
+  local open = VRFW.chain.open(B, t)
+  Plain(NL.PSIDE, s, "circle", L.road_side, x, y + L.side_drop * k, L.pad_width * k, L.pad_height * k)
+  Plain(NL.PTOP, s, "circle", L.road_top, x, y, L.pad_width * k, L.pad_height * k)
+  Kit.art_quad(L_TILE, s, "node_base", x, y + L.base_dy * k, L.base_width * k, L.base_height * k)
+  Kit.colour(L_TILE, s, COLOUR.WHITE)
+  local icon = nil
+  if tile.kind == "start" then
+    icon = "node_start"
+  elseif tile.kind == "path" then
+    icon = false
+  elseif tile.kind == "slot" then
+    icon = "node_unknown"
+  elseif tile.kind == "blocked" then
+    icon = st ~= "0" and "node_unblocked" or "node_blocked"
+  elseif tile.kind == "chest" or tile.kind == "schest" or tile.kind == "dchest" then
+    icon = st == "o" and "node_chest_open" or (open and "node_chest" or "node_chest_locked")
+  elseif not open then
+    icon = "node_unknown"
+  end
+  local cy, cs = y + L.crest_dy * k, L.crest * k
+  if icon == false then
+    Kit.hide_off_screen(L_EMB, s)
+  elseif icon == nil then
+    BoardCrest(tile, s, x, cy, cs, L.crest_box * k)
+  else
+    Kit.art_quad(L_EMB, s, icon, x, cy, cs, cs)
+  end
+  local bd = L.badge
+  -- a SingleRanked chain: one difficulty per tile, the ranked one, so the rank hexagon alone (no orb pill)
+  local single = B.single_ranked
+  if bd == nil or tile.kind ~= "match" or not open or single then
+    Kit.hide_off_screen(NL.PILL, s)
+    for i = 0, L.orbs - 1 do
+      Kit.hide_off_screen(NL.ORB, s * L.orbs + i)
+    end
+  end
+  if bd == nil or tile.kind ~= "match" or not open then
+    Kit.hide_off_screen(L_TAG, s)
+    return
+  end
+  local py, left = y + L.pill_dy * k, -bd.pill_width / 2
+  local rid = VRFW.chain.rank_id(B, t)
+  local role = rid ~= nil and ("node_rank_" .. string.lower(rid)) or "node_rank_none"
+  if single then
+    Kit.art_quad(L_TAG, s, role, x, py, bd.rank_size * k, bd.rank_size * k)
+    return
+  end
+  Kit.art_quad(NL.PILL, s, "node_pill", x, py, bd.pill_width * k, L.pill_height * k)
+  local won = st ~= "0"
+  for i = 0, L.orbs - 1 do
+    local idx = s * L.orbs + i
+    if won and idx < N.ORB then
+      local os = L.orb * bd.orb_scale * k
+      Kit.art_quad(NL.ORB, idx, "node_orb_" .. (i + 1), x + (left + bd.first_socket + i * L.orb_spacing) * k, py, os, os)
+    elseif idx < N.ORB then
+      Kit.hide_off_screen(NL.ORB, idx)
+    end
+  end
+  Kit.art_quad(L_TAG, s, role, x + (left + bd.rank_centre) * k, py, bd.rank_size * k, bd.rank_size * k)
+end
+
+-- One road of the overlay form: its band (`rgb`) from (ax, ay) to (bx, by), `thick` px across, turned along it.
+local function RoadBand(layer, i, rgb, ax, ay, bx, by, thick)
+  local len = math.sqrt((bx - ax) ^ 2 + (by - ay) ^ 2)
+  Plain(layer, i, "square", rgb, (ax + bx) / 2, (ay + by) / 2, len, thick)
+  funcLuaMenuCommand(C.ROTATE, layer, 0, 0, math.atan2(-(by - ay), bx - ax), i)
+end
+
+-- The links of the overlay form as the Chronicle board's roads: a band of the board's road width laid on the ground
+-- between the two tiles (its screen width the projection of that ground width across the road), its side band pushed
+-- down under it; the pads and the bases cover its ends.
+local function DrawRoads()
+  local o = OVERLAY.on
+  local L = o.look
+  local k = cell / L.board_cell
+  local half = L.road_width * o.mpc / L.board_cell / 2   -- half the road's width on the ground (m)
+  local i, ai = 0, N.ARROW0
+  page_arrows = {}
+  for a, tile in ipairs(B.tiles) do
+    for _, b in ipairs(tile.links) do
+      local ga, gb = o.ground[a], o.ground[b]
+      if a < b and (pos[a] == nil) ~= (pos[b] == nil) and ai < N.UI then
+        -- a link to a page not on screen: the page arrow beside the tile on screen, toward that page
+        local u, v = a, b
+        if pos[u] == nil then
+          u, v = b, a
+        end
+        local right = B.tiles[v].page > B.tiles[u].page
+        local x = pos[u][1] + (right and 1 or -1) * cell * 0.75
+        Kit.art_quad(L_UI, ai, right and "arrow_r" or "arrow_l", x, pos[u][2], G.ARROW, G.ARROW)
+        page_arrows[#page_arrows + 1] = {x, pos[u][2], v}
+        ai = ai + 1
+      end
+      if a < b and pos[a] ~= nil and pos[b] ~= nil and ga ~= nil and gb ~= nil and i < N.ROAD then
+        local ax, ay, bx, by = pos[a][1], pos[a][2], pos[b][1], pos[b][2]
+        local dx, dz = gb[1] - ga[1], gb[2] - ga[2]
+        local gl = math.max(math.sqrt(dx * dx + dz * dz), 0.001)
+        local nx, nz = -dz / gl * half, dx / gl * half
+        local mx, mz = (ga[1] + gb[1]) / 2, (ga[2] + gb[2]) / 2
+        local p1, p2 = o.screen(mx + nx, mz + nz), o.screen(mx - nx, mz - nz)
+        local sl = math.max(math.sqrt((bx - ax) ^ 2 + (by - ay) ^ 2), 0.001)
+        local thick = L.road_width * k
+        if p1 ~= nil and p2 ~= nil then
+          thick = math.abs((p1[1] - p2[1]) * (ay - by) / sl + (p1[2] - p2[2]) * (bx - ax) / sl)
+        end
+        RoadBand(NL.RSIDE, i, L.road_side, ax, ay + L.side_drop * k, bx, by + L.side_drop * k, thick)
+        RoadBand(NL.RTOP, i, L.road_top, ax, ay, bx, by, thick)
+        i = i + 1
+      end
+    end
+  end
+  for j = i, N.ROAD - 1 do
+    Kit.hide_off_screen(NL.RSIDE, j)
+    Kit.hide_off_screen(NL.RTOP, j)
+  end
+  for j = 0, N.LINE - 1 do
+    Kit.hide_off_screen(L_LINE, j)
+  end
+  for j = ai, N.UI - 1 do
+    Kit.hide_off_screen(L_UI, j)
+  end
 end
 
 local function LinkColour(a, b)
@@ -348,7 +698,9 @@ end
 local function DrawLinks()
   local li, ai = 0, N.ARROW0
   page_arrows = {}
-  for a, tile in ipairs(B.tiles) do
+  -- a map board whose roads are painted in its picture draws no bars
+  local tiles = (B.layout == "map" and not B.lines) and {} or B.tiles
+  for a, tile in ipairs(tiles) do
     for _, b in ipairs(tile.links) do
       if a < b and (pos[a] ~= nil or pos[b] ~= nil) then
         local c = LinkColour(a, b)
@@ -362,7 +714,7 @@ local function DrawLinks()
           end
           local right = B.tiles[v].page > B.tiles[u].page
           local k = Shown(B.tiles[u].page)
-          local edge = PageLeft(k) + (right and B.cols * cell or 0)
+          local edge = B.layout == "hex" and HexEdge(right) or PageLeft(k) + (right and B.cols * cell or 0)
           li = Bar(li, pos[u][1], edge, pos[u][2], pos[u][2], c)
           if ai < N.UI then
             Kit.art_quad(L_UI, ai, right and "arrow_r" or "arrow_l", edge + (right and 30 or -30), pos[u][2], G.ARROW, G.ARROW)
@@ -408,7 +760,7 @@ local function DrawHelp()
     end
     return
   end
-  local list = VRFW.match_rank ~= nil and VRFW.match_rank.list() or {}
+  local list = VRFW.match_rank ~= nil and VRFW.match_rank.list_in(VRFW.match_rank.CHAIN) or {}
   local n = math.min(#list, N.TITLE, ICON_SEP0 - ICON_BADGE0)
   local left = HELP.CX - HELP.W / 2
   Kit.art_quad(L_HELP, 0, "help_panel", HELP.CX, HELP.CY, HELP.W, n * HELP.LINE + 2 * HELP.PAD)
@@ -449,6 +801,12 @@ local function DrawCursor()
     Kit.hide_off_screen(L_UI, 0)
     return
   end
+  local look = OVERLAY.on ~= nil and OVERLAY.on.look or nil
+  if look ~= nil then
+    local k = cell / look.board_cell
+    Kit.art_quad(L_UI, 0, "node_ring", p[1], p[2], look.ring_width * k, look.ring_height * k)
+    return
+  end
   local r = cell * G.TILE * G.RING * 1.08
   Kit.art_quad(L_UI, 0, "ring", p[1], p[2], r, r)
 end
@@ -471,13 +829,34 @@ local function CardLine(i, s, x, y, scale)
   Kit.place(L_CARDTXT, i, x - TEXT_DX * scale, y)
 end
 
+-- the shown name of match rank Id `id`
+local function RankLabel(id)
+  return VRFW.match_rank ~= nil and VRFW.match_rank.label(id) or tostring(id)
+end
+
+-- the requirement of tile that is a previous_rank, nil when it has none
+local function PreviousRankReq(tile)
+  for _, r in ipairs(tile.requires or {}) do
+    if r.kind == "previous_rank" then
+      return r
+    end
+  end
+  return nil
+end
+
 local function ReqText(tile)
   local parts = {}
   for _, r in ipairs(tile.requires or {}) do
     local row = T.REQ[r.kind]
     if row ~= nil then
       if r.kind == "team_level" then
-        parts[#parts + 1] = Kit.format(row, tonumber(r.value) or 0, VRFW.chain.req_have(r))
+        parts[#parts + 1] = Kit.format(row, tonumber(r.value) or 0, VRFW.chain.req_have(r, B))
+      elseif r.kind == "previous_rank" then
+        parts[#parts + 1] = Kit.format(row, RankLabel(r.value), VRFW.chain.req_have(r, B), VRFW.chain.req_need(r))
+      elseif r.kind == "item" then
+        -- a pass: a mod's new item has no build-time name, the game names it
+        local nm = r.name ~= "" and r.name or VRFW.chain.reward_name({kind = "item", id = tonumber(r.value) or 0})
+        parts[#parts + 1] = Kit.format(row, nm or tostring(r.value))
       else
         parts[#parts + 1] = Kit.format(row, r.name ~= "" and r.name or tostring(r.value))
       end
@@ -497,7 +876,9 @@ local function RewardName(r)
   elseif what == nil or what == "" then
     what = Kit.text(T.PRIZE_ITEM)
   end
-  if r.paid then
+  if r.had then
+    what = Kit.format(T.REWARD_HAD, what)
+  elseif r.paid then
     what = Kit.format(T.REWARD_GOT, what)
   end
   return what
@@ -558,6 +939,16 @@ local function MatchDrops(tile)
   return out
 end
 
+-- An item's own name (CMND_GET_ITEM_PARAM field 0), read once per item; its id in hex when the game has none.
+local item_names = {}
+local function ItemName(id)
+  if item_names[id] == nil then
+    local ok, name = pcall(funcLuaCommand, C.ITEM_PARAM, id, 0)
+    item_names[id] = ok and type(name) == "string" and name ~= "" and name or VRFW.ids.hex_text(id)
+  end
+  return item_names[id]
+end
+
 -- Returns a box line's width at text scale 1.
 local function LineWidth(i, s)
   Kit.scale(L_CARDTXT, i, 1, 1)
@@ -569,16 +960,22 @@ local function LineWidth(i, s)
   return #chars * BOX.GLYPH_W
 end
 
--- an item's own game icon on a transparent quad (the "?" icon when the game has none)
-local function ItemIcon(idx, item, x, y, size, tint)
-  local tc, sc = VRFW.screen_art.plain("blank")
-  Kit.textured_quad(L_ICON, idx, tc, sc, x, y, size, size)
-  local ok, r = pcall(funcLuaMenuCommand, C.ITEM_ICON, L_ICON, idx, MESH_QUAD, NODE_QUAD, item)
-  if not ok or r == false then
-    Kit.art_quad(L_ICON, idx, "icon_unknown", x, y, size, size)
-    return
+-- an item's own game icon on a transparent quad (the "?" icon when the game has none); the first request of this screen
+-- is logged with its arguments and answer, to compare with the level-up dialog's (general_window/140_pick_overlay.lua)
+-- The screen kit's item_icon asks it once per quad and item, after the quad's instance has loaded; then it is tinted.
+local ItemIcon
+do
+local said = false
+ItemIcon = function(idx, item, x, y, size, tint)
+  Kit.item_icon(L_ICON, idx, item, x, y, size, size)
+  if not said and Log ~= nil then
+    said = true
+    local hex = VRFW.ids.hex_text
+    Log("item icon:", string.format("item %s on layer %s instance %d through the screen kit's item_icon",
+      hex(item), hex(L_ICON), idx))
   end
   Kit.colour(L_ICON, idx, tint)
+end
 end
 
 local function HideRewardsBox()
@@ -594,7 +991,14 @@ end
 -- Draws match tile t's rewards box centred on cx.
 local function DrawRewardsBox(t, cx)
   local tile = B.tiles[t]
-  local rewards, drops = SortedRewards(t), MatchDrops(tile)
+  local tile_drops = VRFW.chain.tile_drops ~= nil and VRFW.chain.tile_drops(B, t) or {}
+  local rewards, drops = SortedRewards(t), tile_drops
+  if #tile_drops == 0 then
+    drops = {}
+    for j, id in ipairs(MatchDrops(tile)) do
+      drops[j] = {id = id}
+    end
+  end
   if #rewards == 0 and #drops == 0 then
     HideRewardsBox()
     return
@@ -642,16 +1046,34 @@ local function DrawRewardsBox(t, cx)
   else
     Kit.hide_off_screen(L_ICON, ICON_RULE)
   end
-  -- Draws the drops.
-  for j = 1, N.DROP do
-    if drops[j] == nil then
-      Kit.hide_off_screen(L_ICON, ICON_DROP0 + j - 1)
-      CardLine(TXT_DROP0 + j - 1, nil)
+  -- Draws the drops: the tile's chance drops in 2 rows of 3 (hidden until the tile is won), else the game's in 2 x 2.
+  local own = #tile_drops > 0
+  local columns = own and N.DROP_COLUMNS or 2
+  for j = 1, N.TILE_DROP do
+    local icon, tick, line = ICON_DROP0 + j - 1, ICON_TICK0 + j - 1, TXT_DROP0 + j - 1
+    local d = drops[j]
+    Kit.hide_off_screen(L_ICON, tick)
+    if d == nil then
+      Kit.hide_off_screen(L_ICON, icon)
+      CardLine(line, nil)
     else
-      local dx = left + ((j - 1) % 2) * row_w / 2
-      local dy = top + BOX.DROP_Y + math.floor((j - 1) / 2) * BOX.DROP_PITCH
-      Kit.art_quad(L_ICON, ICON_DROP0 + j - 1, "icon_unknown", dx + BOX.DROP_ICON / 2, dy, BOX.DROP_ICON, BOX.DROP_ICON)
-      CardLine(TXT_DROP0 + j - 1, Kit.text(T.DROP_UNKNOWN), dx + BOX.DROP_NAME_DX, dy, BOX.NAME_S)
+      local column_w = row_w / columns
+      local dx = left + ((j - 1) % columns) * column_w
+      local dy = top + BOX.DROP_Y + math.floor((j - 1) / columns) * BOX.DROP_PITCH
+      local ix = dx + BOX.DROP_ICON / 2
+      if own and d.revealed then
+        Kit.item_icon(L_ICON, icon, d.id, ix, dy, BOX.DROP_ICON, BOX.DROP_ICON)
+        if d.owned then
+          Kit.art_quad(L_ICON, tick, "drop_tick", ix + BOX.TICK_DX, dy + BOX.TICK_DY, BOX.TICK, BOX.TICK)
+        end
+        local text = Kit.format(T.DROP_CHANCE, ItemName(d.id), d.chance)
+        local room = column_w - BOX.DROP_NAME_DX - BOX.GAP / 2
+        local w = LineWidth(line, text) * BOX.NAME_S
+        CardLine(line, text, dx + BOX.DROP_NAME_DX, dy, w > room and BOX.NAME_S * room / w or BOX.NAME_S)
+      else
+        Kit.art_quad(L_ICON, icon, "icon_unknown", ix, dy, BOX.DROP_ICON, BOX.DROP_ICON)
+        CardLine(line, Kit.text(T.DROP_UNKNOWN), dx + BOX.DROP_NAME_DX, dy, BOX.NAME_S)
+      end
     end
   end
 end
@@ -674,7 +1096,7 @@ local function DrawCard()
   local st = VRFW.chain.tile_state(B, focus)
   local lines, icon = {}, "icon_unknown"
   if tile.kind == "match" and open then
-    lines = {tile.rival, Kit.format(T.CARD_LEVEL, tile.level)}
+    lines = {tile.rival, Kit.format(T.CARD_LEVEL, VRFW.chain.rival_level(B, focus))}
     local r = VRFW.chain.rank_id(B, focus)
     if r ~= nil then
       lines[2] = lines[2] .. "  ·  " .. Kit.format(T.RANK, VRFW.match_rank.label(r))
@@ -682,19 +1104,24 @@ local function DrawCard()
     -- Adds the tile's match challenge ([[VRFW.MatchChallenge]]).
     local mc = VRFW.match_challenge and VRFW.match_challenge.title_of(tile.game, tile.difficulty, VRFW.chain.done(B, focus))
     lines[2] = lines[2] .. "  |  " .. (mc ~= nil and Kit.format(T.CARD_REQ, mc) or Kit.text(T.CARD_REQ_NONE))
-    -- the save's wins against this team (VRFW.stats, at least 1 once the tile is won)
+    -- the save's wins of this tile on this board alone (at least 1 once the tile is won)
     lines[3] = Kit.format(T.CARD_WINS, VRFW.chain.wins_against(B, focus))
     icon = nil
   elseif tile.kind == "match" then
-    lines = {Kit.text(T.CARD_UNKNOWN), Kit.format(T.CARD_LEVEL, tile.level), Kit.text(T.LOCKED)}
+    lines = {Kit.text(T.CARD_UNKNOWN), Kit.format(T.CARD_LEVEL, VRFW.chain.rival_level(B, focus)), Kit.text(T.LOCKED)}
   elseif tile.kind == "slot" then
     lines = {Kit.text(T.SLOT)}
+  elseif tile.kind == "path" then
+    lines = {Kit.text(T.CARD_PATH), Kit.text(st ~= "0" and T.PATH_OPEN or T.PATH_RULE)}
+    icon = "icon_unblocked"
   elseif tile.kind == "blocked" then
     local status
     if st ~= "0" then
       status = Kit.text(T.BLOCKED_OPEN)
     elseif VRFW.chain.unblocked(B, focus) then
       status = Kit.text(T.LOCKED)                      -- met: it opens once a tile joined to it is won
+    elseif PreviousRankReq(tile) ~= nil then
+      status = Kit.format(T.BLOCKED_RULE_PREVIOUS_RANK, RankLabel(PreviousRankReq(tile).value))
     else
       status = Kit.text(T.BLOCKED_RULE)
     end
@@ -840,12 +1267,16 @@ local function DeclareZones()
       Ptr.box(p[1], p[2], LIST.W / 2, LIST.ROW / 2, i)
     end
   elseif B ~= nil then
-    local hw = cell / 2
-    if B.layout == "hex" then
+    local hw, hh = cell / 2, cell / 2
+    if OVERLAY.on ~= nil then
+      hw, hh = cell * 0.4, cell * 0.4          -- the piece (crest and base) round its point
+    elseif B.layout == "hex" then
       hw = cell * G.HEX_DX / 2
+    elseif B.layout == "map" then
+      hw, hh = B.node_size / 2, B.node_size / 2   -- free points: the plate itself (tiles may sit closer than a cell)
     end
     for t, p in pairs(pos) do
-      Ptr.box(p[1], p[2], hw, cell / 2, t)
+      Ptr.box(p[1], p[2], hw, hh, t)
     end
     for _, a in ipairs(page_arrows) do
       Ptr.box(a[1], a[2], G.ARROW / 2, G.ARROW / 2, {arrow = a[3]})
@@ -946,7 +1377,7 @@ local function FirstFocus()
       break
     end
   end
-  view = math.max(0, math.min(B.tiles[focus].page, Pages() - 2))
+  view = math.max(0, math.min(B.tiles[focus].page, Pages() - OnScreen()))
 end
 
 local DrawAll   -- defined below (ShowBoard / ShowList call it)
@@ -992,11 +1423,30 @@ DrawAll = function()
     Kit.hide_off_screen(L_TILE, s)
     Kit.hide_off_screen(L_EMB, s)
     Kit.hide_off_screen(L_TAG, s)
+    for _, l in ipairs({NL.PSIDE, NL.PTOP, NL.PILL}) do
+      Kit.hide_off_screen(l, s)
+    end
   end
+  for i = 0, N.ORB - 1 do
+    Kit.hide_off_screen(NL.ORB, i)
+  end
+  local pieces = OVERLAY.on ~= nil and OVERLAY.on.look ~= nil
   for t in pairs(pos) do
-    DrawTile(t)
+    if pieces then
+      DrawNode(t)
+    else
+      DrawTile(t)
+    end
   end
-  DrawLinks()
+  if pieces then
+    DrawRoads()
+  else
+    for j = 0, N.ROAD - 1 do
+      Kit.hide_off_screen(NL.RSIDE, j)
+      Kit.hide_off_screen(NL.RTOP, j)
+    end
+    DrawLinks()
+  end
   DrawCursor()
   HideGuideLine()
   DrawCard()
@@ -1067,6 +1517,10 @@ local function Decide()
   if tile.kind == "slot" then
     funcLuaCommand(C.SE, SE_NG)
     Message(Kit.text(T.SLOT), C.MSG_BUTTON_ACCEPT)
+    return
+  end
+  if tile.kind == "path" then
+    funcLuaCommand(C.SE, VRFW.chain.done(B, focus) and SE_OK or SE_NG)
     return
   end
   if tile.kind == "blocked" then
@@ -1147,11 +1601,15 @@ local function Decide()
     end
   end
   funcLuaCommand(C.SE, SE_DECIDE)
-  if not Ask(Kit.format(T.ASK, tile.rival, tile.level)) then
+  if not Ask(Kit.format(T.ASK, tile.rival, (VRFW.chain.rival_level(B, focus)))) then
     Log("match declined", tile.id)
     return
   end
   Log("match", B.key, tile.id, "game", tile.game, "difficulty", tile.difficulty, "level", tile.level)
+  if challenge ~= nil then
+    -- the in-match half of the challenge: its aura and move rules (the supplied squad plays the row without them)
+    challenge.arm_auras(tile.game, supplied and challenge.SUPPLY_ROW or tile.difficulty, beaten)
+  end
   VRFW.param.clear(VRFW.chain.P_SUPPLIED)
   if supplied then
     VRFW.param.set(VRFW.chain.P_SUPPLIED, 1)
@@ -1173,7 +1631,7 @@ local function SetFocus(t, sound)
   end
   local p = B.tiles[t].page
   if Shown(p) == nil then
-    view = p < view and p or math.max(0, p - 1)
+    view = p < view and p or math.max(0, p - OnScreen() + 1)
     DrawAll()
     return
   end
@@ -1183,7 +1641,9 @@ end
 
 local function BoardPlace(t)
   local tile = B.tiles[t]
-  if B.layout == "hex" then
+  if B.layout == "map" then
+    return tile.col, tile.row   -- screen points: only the direction between two tiles counts
+  elseif B.layout == "hex" then
     return tile.col * G.HEX_DX, tile.row + (tile.col % 2) * 0.5   -- the honeycomb's half rows
   end
   return tile.page * (B.cols + G.GAP) + tile.col, tile.row
@@ -1218,11 +1678,13 @@ local function PageStep(d)
   if B == nil or Pages() <= OnScreen() then
     return
   end
-  local v = math.max(0, math.min(view + d, Pages() - 2))
+  local v = math.max(0, math.min(view + d, Pages() - OnScreen()))
   if v == view then
     return
   end
   view = v
+  -- the new pages come in from the side they were turned to (Step eases the offset to 0)
+  slide = d * ((B.layout == "hex" and HexWidth() or B.cols) + G.GAP) * cell
   if Shown(B.tiles[focus].page) == nil then
     local into = d > 0 and view + 1 or view
     local row, best, bd = B.tiles[focus].row, nil, nil
@@ -1279,13 +1741,19 @@ local function PollPointer()
   end
 end
 
-local function OnTextureIn()
-  tex_changed = true
+-- A texture the screen waited for came in: the board is drawn again once it is open.
+-- Every texture the last draw skipped is in (the screen kit's `redraw`): one draw for all of them. A draw per texture
+-- that came in drew the whole board again for each of the frame's textures (owner log 2026-11-26: VRFW.paint on
+-- main_frame up to 98 ms, 1100 layer commands a draw).
+local function RedrawWhenIn()
+  if ready then
+    DrawAll()
+  end
 end
 
 function OnInit()
   Log = VRFW.logger.new("chain_board")
-  Kit = VRFW.screen_kit.new({log = Log, on_texture = OnTextureIn, art = VRFW.screen_art.get(ART_SCREEN), fallback = FALLBACK})
+  Kit = VRFW.screen_kit.new({log = Log, redraw = RedrawWhenIn, art = VRFW.screen_art.get(ART_SCREEN), fallback = FALLBACK})
   Ptr = Kit.pointer()
   VRFW.param.clear(KEY_RESULT)
   VRFW.param.clear(KEY_PICK_CHAIN)
@@ -1334,6 +1802,49 @@ function OnInit()
     return
   end
   FirstFocus()
+  OVERLAY.on, OVERLAY.auto = nil, nil
+  CardAt(CARD.HOME_CY)
+  -- the walking node (param), else the node whose overhead walk has a picture of this board's view: the same form
+  local walking = VRFW.param.has(OVERLAY.P)
+  local node = walking and Int(VRFW.param.get(OVERLAY.P)) - 1 or (B.walk_node or -1)
+  VRFW.param.clear(OVERLAY.P)
+  if node >= 0 then
+    local map, _, point, _, _, _, _, _, _, spacing, view, road, picture = funcLuaCommand(OVERLAY.WALK, node)
+    local px, pz = string.match(tostring(point), "^([^,]+),([^,]+),")
+    local pitch, yaw, fov, height = string.match(tostring(view), "^([^,]+),([^,]+),([^,]+),([^,]+)$")
+    local atlas, sprite = string.match(tostring(picture or ""), "^(.-%.g4tx):(.+)$")
+    if type(map) == "number" and map ~= 0 and tonumber(px) and tonumber(yaw) and tonumber(spacing) and (atlas ~= nil or walking) then
+      OVERLAY.on = {px = tonumber(px), pz = tonumber(pz), yaw = tonumber(yaw), spacing = tonumber(spacing),
+                    pitch = tonumber(pitch) or 90, fov = tonumber(fov) or 20, height = tonumber(height) or 60,
+                    squash = math.max(math.sin(math.rad(tonumber(pitch) or 90)), 0.2), road = {},
+                    picture = atlas ~= nil and {atlas = atlas, crc = CRC32(sprite)} or nil}
+      for v in string.gmatch(tostring(road or ""), "[^,]+") do
+        OVERLAY.on.road[#OVERLAY.on.road + 1] = tonumber(v)
+      end
+      OVERLAY.on.look = OverlayLook()
+      if OVERLAY.on.look ~= nil then
+        CardAt(OVERLAY.on.look.card_y)
+      end
+      Log("overlay form over the", atlas ~= nil and "picture of the walk map of node" or "walk map of node", node, "spacing", spacing, "yaw", yaw,
+        OVERLAY.on.look ~= nil and "as board pieces" or "with the plain plates")
+    else
+      -- The board has an overhead walk but its picture cannot be used, so the reason is logged as a warning once per opening.
+      local reason
+      if type(map) ~= "number" or map == 0 then
+        reason = "the walk command answered no walk map for this node"
+      elseif atlas == nil then
+        reason = "the walk's Picture `" .. tostring(picture or "") .. "` is not \"#/<atlas>.g4tx:<sprite>\""
+      else
+        reason = "the walk's point, view or board spacing does not read as numbers"
+      end
+      Log.warn("board picture not set for", B.key, "node", node, ":", reason, "(the default background shows)")
+    end
+  end
+  if VRFW.param.has(OVERLAY.P_AUTO) then
+    OVERLAY.auto = Int(VRFW.param.get(OVERLAY.P_AUTO))
+    VRFW.param.clear(OVERLAY.P_AUTO)
+    Log("auto-pick of tile", OVERLAY.auto, "(picked in the walk)")
+  end
   Log("open", B.key, "tiles", #B.tiles, "pages", Pages(), "state", VRFW.chain.state(B), "focus", B.tiles[focus].id, "rank", VRFW.chain.average(B))
 end
 
@@ -1355,6 +1866,12 @@ local function OpenOwnLayers()
     DropEngineZone(L_TILE, i)
     funcLuaMenuCommand(C.OPEN_LAYER, L_EMB, i)
     funcLuaMenuCommand(C.OPEN_LAYER, L_TAG, i)
+    for _, l in ipairs({NL.RSIDE, NL.RTOP, NL.PSIDE, NL.PTOP, NL.PILL}) do
+      funcLuaMenuCommand(C.OPEN_LAYER, l, i)
+    end
+  end
+  for i = 0, N.ORB - 1 do
+    funcLuaMenuCommand(C.OPEN_LAYER, NL.ORB, i)
   end
   for i = 0, N.UI - 1 do
     funcLuaMenuCommand(C.OPEN_LAYER, L_UI, i)
@@ -1401,7 +1918,8 @@ function OnSetupLayer(a1, a2)
     -- Hides the layer when a mod declares the background (role background, DrawBackground).
     funcLuaMenuCommand(C.LAYER_VISIBLE, a1, a2, VRFW.screen_art.role(ART_SCREEN, "background") == nil)
   elseif a1 == L_BG or a1 == L_LINE or a1 == L_TILE or a1 == L_EMB or a1 == L_TAG or a1 == L_UI or a1 == L_BACK or a1 == L_HELP
-      or a1 == L_CARD or a1 == L_ICON then
+      or a1 == L_CARD or a1 == L_ICON or a1 == NL.RSIDE or a1 == NL.RTOP or a1 == NL.PSIDE or a1 == NL.PTOP
+      or a1 == NL.PILL or a1 == NL.ORB then
     Kit.hide_off_screen(a1, a2)                -- DrawAll draws what is used when the anchor opens
     if a1 == L_TILE then
       DropEngineZone(a1, a2)
@@ -1456,7 +1974,8 @@ function OnFunction(a1, a2)
     return 1
   end
   local id = a1
-  if a1 ~= FN.UP and a1 ~= FN.DOWN and a1 ~= FN.LEFT and a1 ~= FN.RIGHT and a1 ~= FN.HELP then
+  if a1 ~= FN.UP and a1 ~= FN.DOWN and a1 ~= FN.LEFT and a1 ~= FN.RIGHT and a1 ~= FN.HELP and a1 ~= FN.PAGE_NEXT
+      and a1 ~= FN.PAGE_PREV then
     id = a2
   end
   if help_open then
@@ -1492,6 +2011,8 @@ function OnFunction(a1, a2)
     MoveFocus(-1, 0)
   elseif id == FN.RIGHT then
     MoveFocus(1, 0)
+  elseif id == FN.PAGE_NEXT or id == FN.PAGE_PREV then
+    PageStep(id == FN.PAGE_NEXT and 1 or -1)
   elseif id == FN.HELP then
     if open_guard <= 0 then
       funcLuaCommand(C.SE, SE_DECIDE)
@@ -1529,7 +2050,15 @@ function OnBack(a1)
   return 1
 end
 
+-- frame-calls: own screen: polls the pointer each Step (no engine input event yet); draws only while a page slide
+-- eases or after an event, pays pending chests once per board.
 function Step()
+  if OVERLAY.auto ~= nil and B ~= nil then
+    local t = OVERLAY.auto
+    OVERLAY.auto = nil
+    Close(B.tiles[t] ~= nil and t or 0) -- a tile picked in the walk: the opener plays it as if picked here
+    return
+  end
   if vrfw_co ~= nil then
     if coroutine.status(vrfw_co) == "dead" then
       vrfw_co = nil
@@ -1548,14 +2077,6 @@ function Step()
   if ready and open_guard > 0 then
     open_guard = open_guard - 1
   end
-  -- Redraws when a texture came in, or when the last one finished loading.
-  if ready and Kit.waiting then
-    Kit.settle()
-    if tex_changed or not Kit.pending() then
-      tex_changed = false
-      DrawAll()
-    end
-  end
   -- Pays chests that were opened but never paid (VRFW.chain.unpaid).
   if ready and open_guard <= 0 and vrfw_co == nil and mode == "board" and B ~= nil and pay_check ~= B then
     pay_check = B
@@ -1566,5 +2087,13 @@ function Step()
   end
   if ready then
     PollPointer()
+  end
+  -- Eases a page turn's slide.
+  if ready and slide ~= 0 and B ~= nil then
+    slide = slide * G.SLIDE_KEEP
+    if math.abs(slide) < G.SLIDE_END then
+      slide = 0
+    end
+    DrawAll()
   end
 end

@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c07160010"  # Griffit Valiance
+moves = [
+  { move = 0x1D4E888F, level = 13 },                        # Condor Dive
+  { move = 0xC42D6F54, level = 20 },                        # Aikido
+  { move = 0x0D368F6B, level = 30 },                        # Heaven's Time
+  { move = 0x19C3F43D, level = 30 },                        # Eternal Blizzard
+]
+
+[[edit.cards]]
+id = 0x1799DC1D  # FW/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 275, control = 248, technique = 231, pressure = 178, physical = 189, intelligence = 194, agility = 189, freedom = 293 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Griffit Valiance: Second Wind
+[[edit.embed.add]]
+id = "c07160010_second_wind"
+blocks = ["gx_ares_staminarecovery_team_5", "gx_ares_card_c07160010"]
+icon = "VictoryRoadDeluxe.passive_stamina_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c07160010"
+passive = "c07160010_second_wind"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c07160010"
+tags = ["captain", "divine"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c07160010"
+passive = "signature_c07160010"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c07160010"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Second Wind[C]\\nStamina recovery [CPASSIVE01]+5%[C] for the whole team"
+description.es = "[CPASSIVE01]Segundo aire[C]\\nRecuperación de aguante [CPASSIVE01]+5 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Second souffle[C]\\nRécupération d'endurance [CPASSIVE01]+5 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Zweite Luft[C]\\nAusdauererholung [CPASSIVE01]+5 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Secondo fiato[C]\\nRecupero di resistenza [CPASSIVE01]+5%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Segundo fôlego[C]\\nRecuperação de fôlego [CPASSIVE01]+5%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]セカンドウィンド[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+5％[C]"
+description.zh_hans = "[CPASSIVE01]第二口气[C]\\n全队体力恢复[CPASSIVE01]+5%[C]"
+description.zh_hant = "[CPASSIVE01]第二口氣[C]\\n全隊體力恢復[CPASSIVE01]+5%[C]"

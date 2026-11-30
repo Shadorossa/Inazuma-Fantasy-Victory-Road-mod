@@ -1,0 +1,13 @@
+type = "VRFW.Framework.MigrationPolicy"
+# How a migration runner waits for the lock the runners and the save writers share (docs/framework/migrations.md
+# «The runners' lock»). Compiled into the framework: a mod or the player's config.toml cannot change it.
+schema = 1
+
+[migrations]
+# Seconds a runner waits for the lock before it looks at who holds it. A real run of the migrations, a backup set or a
+# ModManager write ends well within it.
+lock_wait_s = 10
+# Seconds a VRFW program that still holds the lock gets to close after it is asked to (its windows get WM_CLOSE); past
+# them it is ended, but only outside its write sections: the runner waits this long again for the write section to end
+# and refuses (naming the program) when it does not.
+close_grace_s = 5

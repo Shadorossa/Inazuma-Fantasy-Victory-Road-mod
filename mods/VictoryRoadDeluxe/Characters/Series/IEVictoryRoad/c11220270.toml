@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11220270"  # Grenadier Deton
+moves = [
+  { move = 0xB9676390, level = 13 },                        # Particle Accelerator
+  { move = 0xB60E3C60, level = 20 },                        # Plasma Cut
+  { move = 0xD32B8500, level = 30 },                        # Atomic Spin
+  { move = 0xE29933EC, level = 38 },                        # Dimensional Deluge
+]
+
+[[edit.cards]]
+id = 0x9E294E3F  # MF/FW · wind
+rank = 3
+growth = "normal"
+stats = { kick = 281, control = 248, technique = 285, pressure = 197, physical = 193, intelligence = 248, agility = 171, freedom = 217 }
+cells = { rogue_rarity = 3 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11220270_coordinated_detonation_calculus"
+blocks = ["ievr_a_stat_team_intelligence_2", "ievr_a_card_c11220270"]
+icon = "VictoryRoadDeluxe.passive_intelligence_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11220270"
+passive = "c11220270_coordinated_detonation_calculus"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11220270"
+tags = ["cannon", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11220270"
+passive = "signature_c11220270"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11220270"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Coordinated Detonation Calculus[C]\\nIntelligence [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Cálculo de detonación coordinada[C]\\nInteligencia [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Calcul de détonation coordonnée[C]\\nIntelligence [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Berechnung der koordinierten Detonation[C]\\nIntelligenz [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Calcolo di detonazione coordinata[C]\\nIntelligenza [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Cálculo de Detonação Coordenada[C]\\nInteligência [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]連携爆破の計算[C]\\nチーム全員のインテリジェンス[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]协同引爆演算[C]\\n全队智力[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]協同引爆演算[C]\\n全隊智力[CPASSIVE01]+2%[C]"

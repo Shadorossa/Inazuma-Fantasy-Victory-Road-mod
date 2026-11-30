@@ -1,0 +1,41 @@
+type = "VRFW.TelopPieces"
+schema = 1
+# SH/wks0024_mortal_smash (scn_sh.bin@0xBAE0000): the pane tree and keys of the GO Strikers 2013 telop; frames at `fps`, layout units (y up).
+fps = 60
+length = 100
+canvas = [640.0, 480.0]
+picture = "telop.png"
+
+[[node]]
+name = "RootPane"
+position = [0.0, 0.0]
+size = [640.0, 480.0]
+
+[[node]]
+name = "Master"
+parent = "RootPane"
+position = [0.0, 0.0]
+size = [852.0, 436.0]
+
+[[node]]
+name = "Null_00"
+parent = "Master"
+position = [-15.0, 15.0]
+size = [30.0, 40.0]
+scale = [0.875, 0.875]
+
+[[node]]
+name = "btm"
+parent = "Null_00"
+box = [0, 166, 574, 160]
+position = [10.0, -119.0]
+size = [574.0, 160.0]
+keys.alpha = [[0.0, 0.0, 0.125], [8.0, 1.0, 0.125]]
+
+[[node]]
+name = "top"
+parent = "Null_00"
+box = [0, 0, 574, 164]
+position = [5.0, -113.0]
+size = [574.0, 164.0]
+keys.alpha = [[0.0, 0.0, 0.125], [8.0, 1.0, 0.125]]

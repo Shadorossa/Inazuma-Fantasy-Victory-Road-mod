@@ -1,0 +1,21 @@
+type = "VRFW.Rule"
+schema = 1
+
+[[add]]
+# Base ruleset: Victory Road mode, every rule left to the match row ("row"); a mod may replace it (same id, later load).
+id = "victory_road"
+name = "Victory Road (original)"
+version = 1
+
+[add.time]
+half_minutes = "row"
+halves = "row"
+
+[add.teams]
+players = "row"
+
+[add.end]
+extra_time = false
+golden_goal = false
+penalties = false
+extended_vgoal = "row"

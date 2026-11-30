@@ -1,0 +1,71 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03039070"  # Asif Ecks
+moves = [
+  { move = 0x21127474, level = 30 },                        # Ultra Moon
+  { move = 0x33ED6677, level = 31 },                        # Doppelganger
+  { move = 0x3D4653B0, level = 48 },                        # Poison Fog
+  { move = 0xAEEA9F97, level = 55 },                        # Sigma Zone
+]
+VRFW.MoveGrades = [
+  { Move = 0x3D4653B0, Grade = 2 },                         # Poison Fog
+]
+
+[[edit.cards]]
+id = 0xCB384CD7  # MF/DF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 216, control = 240, technique = 224, pressure = 158, physical = 203, intelligence = 180, agility = 198, freedom = 293 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03039070_duel_strength_of_the_forest"
+blocks = ["ie3_when_duel_won_by_team", "ie3_by_anyone", "ie3_stack_max3_0s_per_half", "ie3_tension_1", "ie3_card_c03039070"]
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03039070"
+passive = "c03039070_duel_strength_of_the_forest"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03039070"
+tags = ["brain", "mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03039070"
+passive = "signature_c03039070"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03039070"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Duel Strength of the Forest[C]\\nWhen a teammate wins a duel: team tension [CPASSIVE01]+1[C]\\n(stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Fuerza del duelo del bosque[C]\\nCuando un compañero gana un duelo:\\ntensión del equipo [CPASSIVE01]+1[C] (acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Force du duel de la forêt[C]\\nQuand un coéquipier gagne un duel :\\ntension de son équipe [CPASSIVE01]+1[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Duellkraft des Waldes[C]\\nWenn ein Mitspieler ein Duell gewinnt:\\nSpannung seines Teams [CPASSIVE01]+1[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Forza del duello del bosco[C]\\nQuando un compagno vince un duello:\\ntensione della sua squadra [CPASSIVE01]+1[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Força do duelo da floresta[C]\\nQuando um colega ganha um duelo:\\ntensão da sua equipa [CPASSIVE01]+1[C] (acumulável até 3 vezes por parte)"
+description.ja = "[CPASSIVE01]森のデュエルの力[C]\\n味方のデュエル勝利時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]森林之对决之力[C]\\n队友赢得对决时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]森林之對決之力[C]\\n隊友贏得對決時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加3次）"

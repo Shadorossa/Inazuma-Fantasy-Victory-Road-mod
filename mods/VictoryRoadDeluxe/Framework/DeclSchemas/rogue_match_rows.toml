@@ -1,0 +1,21 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema of the VictoryRoadDeluxe.Rogue.MatchRow type: `vrfw check` validates its files with it and the ModManager draws their forms from it.
+schema = 1
+
+[[add]]
+id = "VictoryRoadDeluxe.Rogue.MatchRow"
+label = "Match rows"
+label_es = "Filas de partidos"
+
+[add.entry.Row]
+entry_table = "row"
+id = { type = "int", required = true }
+name = { type = "name", required = true }
+kind = { type = "int", required = true }
+v2_type = "VictoryRoadDeluxe.Rogue.MatchRow"
+v2_kind_folder = "Rogue/MatchRows"
+tier = { type = "int", required = true }
+stadium = { type = "int", required = true }
+rival = { type = "string", required = true }
+emblem = { type = "int", required = true }
+ladder = { type = "lists", required = true }

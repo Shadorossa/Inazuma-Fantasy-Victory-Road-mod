@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03032750"  # Carlos Arroyo
+moves = [
+  { move = 0x0710C61E, level = 12 },                        # Perimeter Zone
+  { move = 0x5FE1545F, level = 32 },                        # Flame Veil
+  { move = 0x087999EE, level = 42 },                        # Heel Drop
+  { move = 0x52CEB5F6, level = 50 },                        # Iron Wall
+]
+
+[[edit.cards]]
+id = 0x2B40BFD1  # MF/DF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 178, control = 250, technique = 254, pressure = 196, physical = 250, intelligence = 230, agility = 216, freedom = 213 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03032750_calm_comeback"
+blocks = ["ie3_score_trailing", "ie3_stat_team_kick_2", "ie3_card_c03032750"]
+icon = "VictoryRoadDeluxe.passive_kick_team_trailing"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03032750"
+passive = "c03032750_calm_comeback"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03032750"
+tags = ["brain", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03032750"
+passive = "signature_c03032750"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03032750"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Calm Comeback[C]\\nWhen losing: kick [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Calma que remonta[C]\\nSi va perdiendo: tiro [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Calme qui remonte[C]\\nSi son équipe est menée :\\ntir [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Ruhe der Aufholjagd[C]\\nBei Rückstand: Schuss [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Calma che rimonta[C]\\nSe è in svantaggio: tiro [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Calma que vira o jogo[C]\\nSe estiver a perder: remate [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]逆転を呼ぶ冷静[C]\\nビハインド中：チーム全員のキック[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]沉着逆转[C]\\n落后时：全队踢力[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]沉著逆轉[C]\\n落後時：全隊踢力[CPASSIVE01]+2%[C]"

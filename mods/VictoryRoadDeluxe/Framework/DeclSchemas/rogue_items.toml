@@ -1,0 +1,42 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema of the VictoryRoadDeluxe.Rogue.Item type: `vrfw check` validates its files with it and the ModManager draws their forms from it.
+schema = 1
+
+[[add]]
+id = "VictoryRoadDeluxe.Rogue.Item"
+label = "Run items"
+label_es = "Objetos de partida"
+doc = "The items a run can give or sell, with their rarity, price, effect and upgrades."
+doc_es = "Los objetos que puede dar o vender una partida, con su rareza, precio, efecto y mejoras."
+
+[add.entry.Inventory]
+entry_table = "inventory"
+single = true
+max_slots = { type = "int" }
+
+[add.entry.Defaults]
+entry_table = "defaults"
+single = true
+icon = { type = "string" }
+
+[add.entry.Rarity]
+entry_table = "rarity"
+key = { type = "string", required = true }
+max_level = { type = "int", required = true }
+price = { type = "int", required = true }
+
+[add.entry.Item]
+entry_table = "item"
+key = { type = "string", required = true }
+rarity = { type = "string", required = true }
+scope = { type = "string", required = true }
+archetypes = { type = "strings" }
+sources = { type = "strings", required = true }
+effect = { type = "records", fields = { kind = { type = "string" }, action = { type = "string" }, mult = { type = "any" }, target = { type = "string" }, side = { type = "string" }, grade = { type = "string" }, duration_matches = { type = "int" }, stat = { type = "string" }, value = { type = "any" }, per_stack = { type = "number" }, count = { type = "table" }, element = { type = "any" }, moves = { type = "strings" }, category = { type = "string" }, resource = { type = "string" }, percent = { type = "int" }, who = { type = "string" }, on = { type = "string" }, when = { type = "records", fields = { kind = { type = "string" }, team = { type = "strings", ref = "team" } } }, players = { type = "table" }, chance = { type = "int" }, reward = { type = "string" }, position = { type = "string" } } }
+price = { type = "int" }
+upgrade_cost = { type = "ints" }
+unlock = { type = "table" }
+kind = { type = "string" }
+v2_type = "VictoryRoadDeluxe.Rogue.Item"
+v2_kind_folder = "Rogue/Items"
+max_level = { type = "int" }

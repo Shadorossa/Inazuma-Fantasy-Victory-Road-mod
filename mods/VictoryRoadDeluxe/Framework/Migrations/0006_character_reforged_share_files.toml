@@ -1,0 +1,42 @@
+type = "VRFW.Framework.Migration"
+# The player set files CharacterReforged exported (modloader_exports, docs/framework/vrmod-files.md) keep the Spirit, the
+# Mix and the role under that mod's key, its id as the origin of the moves and items it made, its keys and its id among
+# the mods a file needs: they become VictoryRoadDeluxe's, as migration 0002 renamed the mod, so an import reads them.
+# Their checksum was made before, so an import asks once whether to take the file anyway.
+schema = 1
+number = 6
+id = "VictoryRoadDeluxe.character_reforged_share_files"
+description = "Player set files exported by CharacterReforged read as VictoryRoadDeluxe's"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+file = "{game}/modloader_exports/**/*.vrmod"
+format = "toml"
+from = "character.set.mods.CharacterReforged"
+to = "character.set.mods.VictoryRoadDeluxe"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "replace_value"
+files = ["{game}/modloader_exports/**/*.vrmod"]
+format = "toml"
+key = "character"
+from = "CharacterReforged"
+to = "VictoryRoadDeluxe"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "replace_value"
+files = ["{game}/modloader_exports/**/*.vrmod"]
+format = "toml"
+key = "character"
+from = "CharacterReforged.*"
+to = "VictoryRoadDeluxe.*"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "replace_value"
+files = ["{game}/modloader_exports/**/*.vrmod"]
+format = "toml"
+key = "vrmod"
+from = "CharacterReforged"
+to = "VictoryRoadDeluxe"

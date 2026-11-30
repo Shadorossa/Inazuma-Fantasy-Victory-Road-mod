@@ -1,0 +1,22 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema of the VictoryRoadDeluxe.Rogue.ProgressUnlock type: `vrfw check` validates its files with it and the ModManager draws their forms from it.
+schema = 1
+
+[[add]]
+id = "VictoryRoadDeluxe.Rogue.ProgressUnlock"
+label = "Progress unlocks"
+label_es = "Desbloqueos de progreso"
+doc = "The story flags, Chronicle steps and help pages that the roguelite save gets on top of a finished story."
+doc_es = "Las banderas de historia, pasos de Crónica y páginas de ayuda que recibe la partida roguelite además de la historia terminada."
+
+[add.entry.ChronicleByteFlags]
+entry_table = "chronicle_byte_flags"
+flag = { type = "int", required = true }
+value = { type = "int", required = true }
+
+[add.entry.File]
+file_root = true
+story_extra_flags = { type = "ints" }
+chronicle_flags = { type = "ints" }
+chronicle_status = { type = "lists" }
+help_pages = { type = "ints" }

@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03030880"  # Paul Appleton
+moves = [
+  { move = 0x21127474, level = 1 },                         # Ultra Moon
+  { move = 0xC66BD10D, level = 11 },                        # Zigzag Spark
+  { move = 0x2B343D01, level = 33 },                        # Cyclone
+  { move = 0x47380F29, level = 59 },                        # Echo Ball
+]
+
+[[edit.cards]]
+id = 0x3FBB4E2A  # MF/DF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 209, control = 258, technique = 273, pressure = 180, physical = 196, intelligence = 231, agility = 180, freedom = 335 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03030880_cutting_across_the_whole_flank"
+blocks = ["ie3_stat_team_agility_2", "ie3_card_c03030880"]
+icon = "VictoryRoadDeluxe.passive_agility_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03030880"
+passive = "c03030880_cutting_across_the_whole_flank"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03030880"
+tags = ["brain", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03030880"
+passive = "signature_c03030880"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03030880"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Cutting Across the Whole Flank[C]\\nAgility [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Paso de corte a toda la banda[C]\\nAgilidad [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Coupure sur toute la ligne[C]\\nAgilité [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Schnitt über die ganze Seite[C]\\nAgilität [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Taglio su tutta la fascia[C]\\nAgilità [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Corte por toda a lateral[C]\\nAgilidade [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]サイドを切り裂く一歩[C]\\nチーム全員のアジリティ[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]横扫整条边路[C]\\n全队敏捷[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]橫掃整條邊路[C]\\n全隊敏捷[CPASSIVE01]+2%[C]"

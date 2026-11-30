@@ -1,0 +1,21 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema of the VictoryRoadDeluxe.Rogue.Coach type: `vrfw check` validates its files with it and the ModManager draws their forms from it.
+schema = 1
+
+[[add]]
+id = "VictoryRoadDeluxe.Rogue.Coach"
+label = "Coaches"
+label_es = "Entrenadores"
+doc = "The coaches a run can start with, their effects and how they are unlocked."
+doc_es = "Los entrenadores con los que se puede empezar una partida, sus efectos y cómo se desbloquean."
+
+[add.entry.Coach]
+entry_table = "coach"
+id = { type = "name", required = true }
+name = { type = "string", required = true }
+face = { type = "string", required = true }
+bust = { type = "string", required = true }
+param = { type = "int", required = true }
+tagline = { type = "string", required = true }
+effects = { type = "any", required = true }
+unlock = { type = "records", fields = { type = { type = "string" }, coach = { type = "string" }, phase = { type = "int" } } }

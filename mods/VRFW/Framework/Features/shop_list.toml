@@ -1,0 +1,24 @@
+type = "VRFW.Game.Code"
+schema = 2
+
+# Shop list refresh.
+
+[[VRFW.Hook]]
+name = "ShopList.Update"
+kind = "vtable"
+anchor = { class = "game::CMenuListViewShop", slot = 9, slots = [79, 79], check = "40 57 48 83 EC 60 48 8B 05 ?? ?? ?? ??" }
+rva = 0x1A28118
+arguments = ["ptr"]
+apply = "script"
+
+# u64 UpdateItem(this, item layer, index, force): pre; force is cleared for an instance that still shows its row.
+[[VRFW.Hook]]
+name = "ShopList.UpdateItem"
+kind = "vtable"
+anchor = { class = "game::CMenuListViewShop", slot = 65, slots = [79, 79], check = "45 8B D0 45 84 C9 75 47" }
+rva = 0x1A282D8
+arguments = ["ptr", "ptr", "u32", "u8"]
+returns = "u64"
+apply = "script"
+# only a forced refill reaches the script (an unforced one is left as the game does it)
+pre_when = { value = "mask(args[4], 0xFF)", not = 0 }

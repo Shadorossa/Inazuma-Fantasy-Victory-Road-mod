@@ -1,0 +1,124 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c06033300"  # Arculus Orbes
+
+[[edit.cards]]
+id = 0x0502906E  # special card, list of card 0xBBBAAB8A
+moves = [
+    { move = 0xE6144F5E, level = 12 },                      # Orbital Drive
+    { move = 0x64485347, level = 25 },                      # Psi Arrow
+    { move = 0x6DAEF91C, level = 48 },                      # Supernova
+    { move = 0xFF0F7E1F, level = 75 },                      # Galactic GigaFall
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0x7A21082E, level = 43 },                      # wss000350
+  ]
+
+[[edit.cards]]
+id = 0x2CCA249C  # special card, list of card 0xBBBAAB8A
+moves = [
+    { move = 0xE6144F5E, level = 12 },                      # Orbital Drive
+    { move = 0x64485347, level = 25 },                      # Psi Arrow
+    { move = 0x6DAEF91C, level = 48 },                      # Supernova
+    { move = 0xFF0F7E1F, level = 75 },                      # Galactic GigaFall
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0x7A21082E, level = 43 },                      # wss000350
+  ]
+
+[[edit.cards]]
+id = 0x372E4F37  # special card, list of card 0xBBBAAB8A
+moves = [
+    { move = 0xE6144F5E, level = 12 },                      # Orbital Drive
+    { move = 0x64485347, level = 25 },                      # Psi Arrow
+    { move = 0x6DAEF91C, level = 48 },                      # Supernova
+    { move = 0xFF0F7E1F, level = 75 },                      # Galactic GigaFall
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0x7A21082E, level = 43 },                      # wss000350
+  ]
+
+[[edit.cards]]
+id = 0xBBBAAB8A  # FW/MF · wind
+moves = [
+    { move = 0xE6144F5E, level = 12 },                      # Orbital Drive
+    { move = 0x64485347, level = 25 },                      # Psi Arrow
+    { move = 0x6DAEF91C, level = 48 },                      # Supernova
+    { move = 0xFF0F7E1F, level = 75 },                      # Galactic GigaFall
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0x7A21082E, level = 20 },                      # wss000350
+  ]
+rank = 3
+growth = "normal"
+stats = { kick = 356, control = 258, technique = 247, pressure = 227, physical = 140, intelligence = 250, agility = 161, freedom = 231 }
+cells = { rogue_rarity = 4 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Arculus Orbes: Supernova
+[[edit.embed.add]]
+id = "c06033300_supernova"
+blocks = ["gx_ares_techniquepower_team_shoot_4_supernova", "gx_ares_card_c06033300"]
+icon = "VictoryRoadDeluxe.passive_shoot_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06033300"
+passive = "c06033300_supernova"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06033300"
+tags = ["captain", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.TechniquePower]]
+id = "gx_ares_techniquepower_team_shoot_4_supernova"
+value = 4
+kinds = ["shoot"]
+target = "team"
+trait = "gx_ares_trait_supernova"
+mode = "percent"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06033300"
+passive = "signature_c06033300"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06033300"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Supernova[C]\\n[CPASSIVE01]Shot[C] power [CPASSIVE01]+4%[C] for every teammate from [CPASSIVE01]Supernova[C]"
+description.es = "[CPASSIVE01]Supernova[C]\\nPoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+4 %[C] para cada aliado de [CPASSIVE01]Supernova[C]"
+description.fr = "[CPASSIVE01]Supernova[C]\\nPuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+4 %[C]\\npour chaque allié de [CPASSIVE01]Supernova[C]"
+description.de = "[CPASSIVE01]Supernova[C]\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+4 %[C]\\nfür jeden Mitspieler von [CPASSIVE01]Supernova[C]"
+description.it = "[CPASSIVE01]Supernova[C]\\nPotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+4%[C] per ogni alleato di [CPASSIVE01]Supernova[C]"
+description.pt = "[CPASSIVE01]Supernova[C]\\nPoder de [CPASSIVE01]remate[C] [CPASSIVE01]+4%[C] para cada aliado de [CPASSIVE01]Supernova[C]"
+description.ja = "[CPASSIVE01]スーパーノヴァ[C]\\n[CPASSIVE01]スーパーノヴァ[C]の味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]"
+description.zh_hans = "[CPASSIVE01]超新星[C]\\n所有[CPASSIVE01]超新星[C]的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]"
+description.zh_hant = "[CPASSIVE01]超新星[C]\\n所有[CPASSIVE01]超新星[C]的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]"

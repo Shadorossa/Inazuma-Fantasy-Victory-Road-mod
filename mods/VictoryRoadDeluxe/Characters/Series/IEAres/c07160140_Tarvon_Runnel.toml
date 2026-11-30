@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c07160140"  # Tarvon Runnel
+moves = [
+  { move = 0x4F58F805, level = 13 },                        # Coil Turn
+  { move = 0x3F00EDE9, level = 20 },                        # Dash Storm
+  { move = 0x0D368F6B, level = 30 },                        # Heaven's Time
+  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
+]
+
+[[edit.cards]]
+id = 0x6B2C426F  # MF/DF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 200, control = 248, technique = 250, pressure = 181, physical = 184, intelligence = 215, agility = 194, freedom = 305 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Tarvon Runnel: Collective Drive
+[[edit.embed.add]]
+id = "c07160140_collective_drive"
+blocks = ["gx_ares_when_duel_won_by_teammate", "gx_ares_stack_max3_0s_per_half", "gx_ares_tension_1", "gx_ares_card_c07160140"]
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c07160140"
+passive = "c07160140_collective_drive"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c07160140"
+tags = ["brain", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c07160140"
+passive = "signature_c07160140"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c07160140"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Collective Drive[C]\\nWhen a teammate wins a duel: team tension [CPASSIVE01]+1[C]\\n(stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Impulso colectivo[C]\\nCuando un compañero gana un duelo:\\ntensión del equipo [CPASSIVE01]+1[C] (acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Élan collectif[C]\\nQuand un coéquipier gagne un duel :\\ntension de son équipe [CPASSIVE01]+1[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Gemeinsamer Schwung[C]\\nWenn ein Mitspieler ein Duell gewinnt:\\nSpannung seines Teams [CPASSIVE01]+1[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Slancio collettivo[C]\\nQuando un compagno vince un duello:\\ntensione della sua squadra [CPASSIVE01]+1[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Impulso coletivo[C]\\nQuando um colega ganha um duelo:\\ntensão da sua equipa [CPASSIVE01]+1[C] (acumulável até 3 vezes por parte)"
+description.ja = "[CPASSIVE01]全員の勢い[C]\\n味方のデュエル勝利時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]集体冲劲[C]\\n队友赢得对决时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]集體衝勁[C]\\n隊友贏得對決時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加3次）"

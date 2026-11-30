@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03033050"  # Cassius Tobler
+moves = [
+  { move = 0x322F0C40, level = 1 },                         # Spider Web
+  { move = 0x7CACF0B0, level = 1 },                         # Horn Train
+  { move = 0x7C6D5B0E, level = 13 },                        # Astro Break
+  { move = 0x0B011EBF, level = 48 },                        # Fireball Screw
+]
+
+[[edit.cards]]
+id = 0x96B3CE31  # DF/FW · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 236, control = 171, technique = 155, pressure = 170, physical = 315, intelligence = 192, agility = 203, freedom = 213 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03033050_savanna_fang"
+blocks = ["ie3_count_beast_team_max4", "ie3_stat_self_physical_4", "ie3_card_c03033050"]
+icon = "VictoryRoadDeluxe.passive_physical_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03033050"
+passive = "c03033050_savanna_fang"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03033050"
+tags = ["beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03033050"
+passive = "signature_c03033050"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03033050"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Savanna Fang[C]\\nPer «Beast» teammate on the pitch: physical [CPASSIVE01]+4%[C]\\n(max 4)"
+description.es = "[CPASSIVE01]Colmillo de la sabana[C]\\nPor cada compañero «Bestia» en el campo:\\nfísico [CPASSIVE01]+4 %[C] (máx. 4)"
+description.fr = "[CPASSIVE01]Croc de la savane[C]\\nPar coéquipier «Bête» sur le terrain :\\nphysique [CPASSIVE01]+4 %[C] (max 4)"
+description.de = "[CPASSIVE01]Savannenzahn[C]\\nPro «Bestie»-Mitspieler auf dem Platz: Physis [CPASSIVE01]+4 %[C]\\n(max. 4)"
+description.it = "[CPASSIVE01]Zanna della savana[C]\\nPer ogni compagno «Bestia» in campo: fisico [CPASSIVE01]+4%[C]\\n(max 4)"
+description.pt = "[CPASSIVE01]Presa da savana[C]\\nPor cada colega «Fera» em campo: físico [CPASSIVE01]+4%[C]\\n(máx. 4)"
+description.ja = "[CPASSIVE01]サバンナの牙[C]\\nピッチ上の「野獣」の味方1人につき：フィジカル[CPASSIVE01]+4％[C]\\n（最大4人）"
+description.zh_hans = "[CPASSIVE01]草原之牙[C]\\n场上每有1名「野兽」的队友：体格[CPASSIVE01]+4%[C]（最多4名）"
+description.zh_hant = "[CPASSIVE01]草原之牙[C]\\n場上每有1名「野獸」的隊友：體格[CPASSIVE01]+4%[C]（最多4名）"

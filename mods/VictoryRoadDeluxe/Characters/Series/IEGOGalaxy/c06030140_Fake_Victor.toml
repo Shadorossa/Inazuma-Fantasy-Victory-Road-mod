@@ -1,0 +1,74 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c06030140"  # Fake Victor
+moves = [
+  { move = 0x8A52C09B, level = 1 },                         # Doomsword Slash
+  { move = 0x0C08B663, level = 1 },                         # Doom Dive Drive
+  { move = 0x1F7F73BA, level = 10 },                        # Bicycle Slash
+  { move = 0x90CD25B4, level = 20 },                        # Supernatural Strike
+]
+
+[[edit.cards]]
+id = 0xCEE7150E  # FW/MF · fire
+growth = "normal"
+stats = { kick = 350, control = 259, technique = 247, pressure = 192, physical = 177, intelligence = 231, agility = 174, freedom = 213 }
+cells = { rogue_rarity = 4 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c06030140_impostor_of_the_sword"
+blocks = ["gx_ares_present_captain_opponents", "gx_ares_techniquepower_self_shoot_6", "gx_ares_card_c06030140"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_present"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06030140"
+passive = "c06030140_impostor_of_the_sword"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06030140"
+tags = ["striker", "rebel"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Present]]
+id = "gx_ares_present_captain_opponents"
+trait = "gx_ares_trait_captain"
+side = "opponents"
+min = 1
+others = true
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06030140"
+passive = "signature_c06030140"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06030140"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Impostor of the Sword[C]\\nWith a «Captain» opponent on the pitch:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+6%[C]"
+description.es = "[CPASSIVE01]Impostor de la espada[C]\\nCon un rival «Capitán» en el campo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+6 %[C]"
+description.fr = "[CPASSIVE01]Imposteur de l'épée[C]\\nAvec un adversaire «Capitaine» sur le terrain :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+6 %[C]"
+description.de = "[CPASSIVE01]Schwert-Hochstapler[C]\\nMit einem «Kapitän»-Gegner auf dem Platz:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+6 %[C]"
+description.it = "[CPASSIVE01]Impostore della spada[C]\\nCon un avversario «Capitano» in campo:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+6%[C]"
+description.pt = "[CPASSIVE01]Impostor da espada[C]\\nCom um adversário «Capitão» em campo:\\npoder de [CPASSIVE01]remate[C] [CPASSIVE01]+6%[C]"
+description.ja = "[CPASSIVE01]剣の偽者[C]\\n「キャプテン」の相手がピッチにいる間：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]"
+description.zh_hans = "[CPASSIVE01]剑之冒牌者[C]\\n场上有「队长」的对手时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]"
+description.zh_hant = "[CPASSIVE01]劍之冒牌者[C]\\n場上有「隊長」的對手時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]"

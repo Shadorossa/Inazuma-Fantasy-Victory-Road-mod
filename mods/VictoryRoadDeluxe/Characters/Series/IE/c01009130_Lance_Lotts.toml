@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01009130"  # Lance Lotts
+moves = [
+  { move = 0x8DFA4265, level = 16 },                        # Toughness Block
+  { move = 0xA7157B91, level = 18 },                        # Power Shield
+  { move = 0xD9E65BBA, level = 27 },                        # Aurora Curtain
+  { move = 0xF14FDC17, level = 41 },                        # Shot Pocket
+]
+
+[[edit.cards]]
+id = 0x7EA9881D  # GK/MF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 227, control = 198, technique = 178, pressure = 200, physical = 224, intelligence = 188, agility = 227, freedom = 247 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c01009130_patient_fence_of_the_forest"
+blocks = ["ie1_present_forest_gk_team", "ie1_techniquepower_self_catch_6", "ie1_card_c01009130"]
+icon = "VictoryRoadDeluxe.passive_catch_self_present"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01009130"
+passive = "c01009130_patient_fence_of_the_forest"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01009130"
+tags = ["wall", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01009130"
+passive = "signature_c01009130"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01009130"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Patient Fence of the Forest[C]\\nWith a Forest GK teammate on the pitch:\\n[CPASSIVE01]catch[C] power [CPASSIVE01]+6%[C]"
+description.es = "[CPASSIVE01]Valla paciente del bosque[C]\\nCon un compañero portero de bosque en el campo:\\npoder de [CPASSIVE01]parada[C] [CPASSIVE01]+6 %[C]"
+description.fr = "[CPASSIVE01]Clôture patiente de la forêt[C]\\nAvec un coéquipier gardien Forêt sur le terrain :\\npuissance de [CPASSIVE01]arrêt[C] [CPASSIVE01]+6 %[C]"
+description.de = "[CPASSIVE01]Geduldiger Zaun des Waldes[C]\\nMit einem Wald-Torhüter-Mitspieler auf dem Platz:\\n[CPASSIVE01]Fang[C]-Stärke [CPASSIVE01]+6 %[C]"
+description.it = "[CPASSIVE01]Recinzione paziente del bosco[C]\\nCon un compagno portiere Foresta in campo:\\npotenza di [CPASSIVE01]parata[C] [CPASSIVE01]+6%[C]"
+description.pt = "[CPASSIVE01]Cerca paciente da floresta[C]\\nCom um colega guarda-redes de Floresta em campo:\\npoder de [CPASSIVE01]defesa[C] [CPASSIVE01]+6%[C]"
+description.ja = "[CPASSIVE01]森の忍耐の柵[C]\\n林属性のGKの味方がピッチにいる間：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+6％[C]"
+description.zh_hans = "[CPASSIVE01]森之耐心栅栏[C]\\n场上有林属性的门将的队友时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+6%[C]"
+description.zh_hant = "[CPASSIVE01]森之耐心柵欄[C]\\n場上有林屬性的門將的隊友時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+6%[C]"

@@ -1,0 +1,16 @@
+type = "VRFW.Framework.Migration"
+# Each save keeps its won friendlies: the old recruitment module's save file held them as won.ClassicRecruitment.<friendly>;
+# the FriendlyZones part keeps them in the Victory Road Deluxe file of the save as won.VictoryRoadDeluxe.<friendly>.
+schema = 1
+number = 903
+id = "VictoryRoadDeluxe.friendly_zone_wins"
+description = "Each save keeps its won friendly zone matches"
+phase = "saves"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "move_key_to_file"
+file = "{saves}/*/ClassicRecruitment.json"
+to_file = "{saves}/*/VictoryRoadDeluxe.json"
+from = '"won.ClassicRecruitment.*"'
+to = '"won.VictoryRoadDeluxe.*"'
+if_target = "keep_target"

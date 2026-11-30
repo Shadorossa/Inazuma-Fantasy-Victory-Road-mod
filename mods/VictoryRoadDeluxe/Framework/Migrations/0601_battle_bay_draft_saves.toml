@@ -1,0 +1,28 @@
+type = "VRFW.Framework.Migration"
+# The Battle Bay Deluxe save documents of a slot join the slot's VictoryRoadDeluxe folder under the Battle Bay part's names:
+# the drafted squad of a running Campaign, the last choices of the Draft's filter panel and the team templates the Personal
+# Teams tiles play in a running Campaign.
+schema = 1
+number = 601
+id = "VictoryRoadDeluxe.battle_bay_draft_saves"
+description = "A slot's Battle Bay Deluxe Draft and Personal Teams documents move into the slot's VictoryRoadDeluxe folder"
+phase = "data"
+
+# A slot whose VictoryRoadDeluxe folder already holds the document keeps both files as they are.
+[[VRFW.Framework.MigrationStep]]
+kind = "move_file"
+from = "{saves}/slot*/BattleBayDeluxe/bb_draft.json"
+to = "{saves}/slot*/VictoryRoadDeluxe/battle_bay_draft.json"
+if_target = "skip"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "move_file"
+from = "{saves}/slot*/BattleBayDeluxe/bb_draft_filters.json"
+to = "{saves}/slot*/VictoryRoadDeluxe/battle_bay_draft_filters.json"
+if_target = "skip"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "move_file"
+from = "{saves}/slot*/BattleBayDeluxe/campaign.personal_run"
+to = "{saves}/slot*/VictoryRoadDeluxe/battle_bay_personal_run"
+if_target = "skip"

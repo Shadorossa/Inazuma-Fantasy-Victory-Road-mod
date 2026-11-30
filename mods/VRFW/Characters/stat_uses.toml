@@ -1,0 +1,191 @@
+type = "VRFW.Character.StatUse"
+# The game's own stat uses, every reader of a player's match stats in nie.exe v7.2.1 whose match action is proven
+# (docs/framework/match-stat-formulas.md has each formula, its proof and the readers left out):
+# * the stat part of a battle's power (StatTerm, docs/framework/match-ai.md «model: stat part»; a point adds 1 power, a
+#   half-weighted one 0.5, then the battle's rates multiply the sum): dribble duel technique + control + kick / 2;
+#   defence duel technique + intelligence + agility / 2; shot kick + control; shot block with a move physical + pressure
+#   (a plain block reads no stat); save with a move intelligence + physical; save without one intelligence + pressure
+#   (both times the keeper's level rate);
+# * the keeper's HP bar, its full size at kick-off: agility, physical and pressure of the keeper, each times its
+#   CSoccerGlobalParam factor (per_point_param, the game's own number; retail 4 / 3 / 2);
+# * the plain line duel (no move): a body crossing takes one point of the attacker's chance per point of the defender's
+#   physical, a crossing past the hand adds one per point of the attacker's pressure (percent rule and amount).
+# Icons: the game's move categories (icon_common icon_sp_area01 shot, 02 dribble, 03 block, 04 keeper) and their
+# colours (shot red, dribble green, block blue, keeper orange). Each line shows «×<figure>» (vrfw_stat_use_rule) and
+# «+<amount>».
+schema = 1
+
+[[add]]
+id = "shot_kick"
+stat = "kick"
+name = "vrfw_stat_use_shot"
+per_point = 1
+icon = "icon_sp_area01"
+colour = "#FF6B5A"
+order = 10
+
+[[add]]
+id = "shot_control"
+stat = "control"
+name = "vrfw_stat_use_shot"
+per_point = 1
+icon = "icon_sp_area01"
+colour = "#FF6B5A"
+order = 10
+
+[[add]]
+id = "dribble_technique"
+stat = "technique"
+name = "vrfw_stat_use_dribble"
+per_point = 1
+icon = "icon_sp_area02"
+colour = "#4CD964"
+order = 20
+
+[[add]]
+id = "dribble_control"
+stat = "control"
+name = "vrfw_stat_use_dribble"
+per_point = 1
+icon = "icon_sp_area02"
+colour = "#4CD964"
+order = 20
+
+[[add]]
+id = "dribble_kick"
+stat = "kick"
+name = "vrfw_stat_use_dribble"
+per_point = 0.5
+icon = "icon_sp_area02"
+colour = "#4CD964"
+order = 20
+
+[[add]]
+id = "defence_technique"
+stat = "technique"
+name = "vrfw_stat_use_defence"
+per_point = 1
+icon = "icon_sp_area03"
+colour = "#4DA6FF"
+order = 30
+
+[[add]]
+id = "defence_intelligence"
+stat = "intelligence"
+name = "vrfw_stat_use_defence"
+per_point = 1
+icon = "icon_sp_area03"
+colour = "#4DA6FF"
+order = 30
+
+[[add]]
+id = "defence_agility"
+stat = "agility"
+name = "vrfw_stat_use_defence"
+per_point = 0.5
+icon = "icon_sp_area03"
+colour = "#4DA6FF"
+order = 30
+
+[[add]]
+id = "shot_block_physical"
+stat = "physical"
+name = "vrfw_stat_use_shot_block"
+per_point = 1
+icon = "icon_sp_area03"
+colour = "#4DA6FF"
+order = 40
+
+[[add]]
+id = "shot_block_pressure"
+stat = "pressure"
+name = "vrfw_stat_use_shot_block"
+per_point = 1
+icon = "icon_sp_area03"
+colour = "#4DA6FF"
+order = 40
+
+[[add]]
+id = "save_move_intelligence"
+stat = "intelligence"
+name = "vrfw_stat_use_save_move"
+per_point = 1
+icon = "icon_sp_area04"
+colour = "#FFB13B"
+order = 50
+
+[[add]]
+id = "save_move_physical"
+stat = "physical"
+name = "vrfw_stat_use_save_move"
+per_point = 1
+icon = "icon_sp_area04"
+colour = "#FFB13B"
+order = 50
+
+[[add]]
+id = "save_intelligence"
+stat = "intelligence"
+name = "vrfw_stat_use_save"
+per_point = 1
+icon = "icon_sp_area04"
+colour = "#FFB13B"
+order = 60
+
+[[add]]
+id = "save_pressure"
+stat = "pressure"
+name = "vrfw_stat_use_save"
+per_point = 1
+icon = "icon_sp_area04"
+colour = "#FFB13B"
+order = 60
+
+[[add]]
+id = "keeper_hp_agility"
+stat = "agility"
+name = "vrfw_stat_use_keeper_hp"
+per_point_param = "CSoccerGlobalParam.calcKP_AGMultiply"
+icon = "icon_sp_area04"
+colour = "#FFB13B"
+order = 70
+
+[[add]]
+id = "keeper_hp_physical"
+stat = "physical"
+name = "vrfw_stat_use_keeper_hp"
+per_point_param = "CSoccerGlobalParam.calcKP_PSMultiply"
+icon = "icon_sp_area04"
+colour = "#FFB13B"
+order = 70
+
+[[add]]
+id = "keeper_hp_pressure"
+stat = "pressure"
+name = "vrfw_stat_use_keeper_hp"
+per_point_param = "CSoccerGlobalParam.calcKP_PRMultiply"
+icon = "icon_sp_area04"
+colour = "#FFB13B"
+order = 70
+
+[[add]]
+id = "line_duel_body_physical"
+stat = "physical"
+name = "vrfw_stat_use_line_body"
+per_point = 1
+rule = "vrfw_stat_use_percent_rule"
+amount = "vrfw_stat_use_percent_amount"
+icon = "icon_sp_area03"
+colour = "#4DA6FF"
+order = 45
+
+[[add]]
+id = "line_duel_break_pressure"
+stat = "pressure"
+name = "vrfw_stat_use_line_break"
+per_point = 1
+rule = "vrfw_stat_use_percent_rule"
+amount = "vrfw_stat_use_percent_amount"
+icon = "icon_sp_area02"
+colour = "#4CD964"
+order = 45

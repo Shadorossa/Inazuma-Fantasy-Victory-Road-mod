@@ -1,0 +1,4417 @@
+# VRFW › game profile v7.2.1 › sites (docs/framework/game-build.md).
+type = "VRFW.GameProfile"
+schema = 1
+
+[[site]]
+name = "Technique.SkillTabsCount"
+kind = "code"
+anchor = { class = "game::AbilityListMenu", slot = 20, slots = [55, 55], call = 13, offset = 0x17, check = "BD 0A 00 00 00 8B D5 E8 ?? ?? ?? ?? 8B D5 49 8B CD E8 ?? ?? ?? ?? 45 33 F6 48 8D 3D ?? ?? ?? ?? 90 48 8B 93 ?? ?? ?? ?? 0F B6 07" }
+offset = 0x1
+rva = 0x100C30F
+expect = "0A 00 00 00"
+
+[[site]]
+name = "Technique.SkillTabsTable"
+kind = "code"
+anchor = { class = "game::AbilityListMenu", slot = 20, slots = [55, 55], call = 13, offset = 0x17, check = "BD 0A 00 00 00 8B D5 E8 ?? ?? ?? ?? 8B D5 49 8B CD E8 ?? ?? ?? ?? 45 33 F6 48 8D 3D ?? ?? ?? ?? 90 48 8B 93 ?? ?? ?? ?? 0F B6 07" }
+offset = 0x19
+rva = 0x100C30F
+expect = "48 8D 3D ?? ?? ?? ??"
+
+[[site]]
+name = "Technique.FilterTensionMatch"
+kind = "code"
+pattern = "45 32 F6 4C 8D 0D ?? ?? ?? ?? 44 88 75 40 45 38 74 24 34 74 ?? 45 8B 04 24 45 85 C0 74 ?? 41 8B D7 0F 1F 84 00 00 00 00 00 8B C2 42 0F B6 4C 20 04 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? FF C2 41 3B D0 72 ?? EB 07 41 B6 01"
+offset = 0x31
+rva = 0xD936C7
+expect = "83 F9 05 77 36 41 8B 8C 89 ?? ?? ?? ?? 49 03 C9 FF E1 80 7F 31 28 EB 1C 80 7F 31 32 EB 16 80 7F 31 3C EB 10 80 7F 31 46 EB 0A 80 7F 31 50 EB 04 80 7F 31 64 0F 94 C0 84 C0 75 09"
+
+[[site]]
+name = "Technique.FilterTensionRows"
+kind = "code"
+pattern = "C7 81 30 9F 01 00 00 00 00 00 45 33 C9 0F 1F 44 00 00 41 8B D1 48 8B CB E8 ?? ?? ?? ?? 41 FF C1 41 83 F9 ?? 72 EC"
+offset = 0x23
+rva = 0x10A54CE
+expect = "06"
+
+[[site]]
+name = "Technique.FilterTensionRowLoop"
+kind = "code"
+pattern = "C7 81 30 9F 01 00 00 00 00 00 45 33 C9 0F 1F 44 00 00 41 8B D1 48 8B CB E8 ?? ?? ?? ?? 41 FF C1 41 83 F9 ?? 72 EC"
+offset = 0xA
+rva = 0x10A54CE
+expect = "45 33 C9 0F 1F 44 00 00 41 8B D1 48 8B CB E8 ?? ?? ?? ?? 41 FF C1 41 83 F9 ?? 72 EC"
+
+[[site]]
+name = "Item.FilterGroupsEquipment"
+kind = "code"
+doc = "The item filter window's group list for the equipment inventories (mov dword [rdx], 1; lea rax, [list]; ret): one tab, the stat group"
+pattern = "48 3D 00 00 01 00 74 16 48 3D 00 00 02 00 75 62 C7 02 01 00 00 00 48 8D 05 ?? ?? ?? ?? C3 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? B9 00 00 00 80"
+offset = 0x1E
+rva = 0x10A4129
+expect = "C7 02 01 00 00 00 48 8D 05 ?? ?? ?? ?? C3"
+
+[[site]]
+name = "Technique.FilterGroupsMoves"
+kind = "code"
+pattern = "48 3B C1 74 03 33 C0 C3 C7 02 02 00 00 00 48 8D 05 ?? ?? ?? ?? C3 C7 02 03 00 00 00 48 8D 05 ?? ?? ?? ?? C3"
+offset = 0x16
+rva = 0x10A4196
+expect = "C7 02 ?? 00 00 00 48 8D 05 ?? ?? ?? ?? C3"
+
+[[site]]
+name = "Technique.FilterTensionStore"
+kind = "code"
+pattern = "8B 41 0C 83 F8 06 73 26 48 8B 14 24 48 C1 EA 20 88 54 08 10 FF 41 0C EB 15 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 49 83 C1 0C"
+offset = 0x19
+rva = 0xD93405
+expect = "8B 01 83 F8 06 73 0E 48 8B 14 24 48 C1 EA 20 88 54 08 04 FF 01"
+
+[[site]]
+name = "Card.RarityCharaTab.Move"
+kind = "code"
+pattern = "44 8B CF 66 0F 1F 84 00 00 00 00 00 45 33 C0 41 8B D1 48 8B CB E8 ?? ?? ?? ?? 41 FF C1 41 83 F9 09 72 E9 48 8B CB E8 ?? ?? ?? ??"
+rva = 0x1034274
+expect = "44 8B"
+
+[[site]]
+name = "Card.RarityCharaTab.First"
+kind = "code"
+pattern = "44 8B CF 66 0F 1F 84 00 00 00 00 00 45 33 C0 41 8B D1 48 8B CB E8 ?? ?? ?? ?? 41 FF C1 41 83 F9 09 72 E9 48 8B CB E8 ?? ?? ?? ??"
+offset = 0x2
+rva = 0x1034274
+expect = "CF 66 0F 1F"
+
+[[site]]
+name = "Card.RarityCharaTab.Prime"
+kind = "code"
+pattern = "44 8B CF 66 0F 1F 84 00 00 00 00 00 45 33 C0 41 8B D1 48 8B CB E8 ?? ?? ?? ?? 41 FF C1 41 83 F9 09 72 E9 48 8B CB E8 ?? ?? ?? ??"
+offset = 0x15
+rva = 0x1034274
+expect = "E8 ?? ?? ?? ??"
+
+[[site]]
+name = "Card.RarityCharaTab.End"
+kind = "code"
+pattern = "44 8B CF 66 0F 1F 84 00 00 00 00 00 45 33 C0 41 8B D1 48 8B CB E8 ?? ?? ?? ?? 41 FF C1 41 83 F9 09 72 E9 48 8B CB E8 ?? ?? ?? ??"
+offset = 0x20
+rva = 0x1034274
+expect = "09"
+
+[[site]]
+name = "Card.RarityCharaTab.Skip"
+kind = "code"
+pattern = "44 8B CF 66 0F 1F 84 00 00 00 00 00 45 33 C0 41 8B D1 48 8B CB E8 ?? ?? ?? ?? 41 FF C1 41 83 F9 09 72 E9 48 8B CB E8 ?? ?? ?? ??"
+offset = 0x6
+rva = 0x1034274
+expect = "84 00 00 00 00 00"
+
+[[site]]
+name = "Card.RarityCharaRebuild.Move"
+kind = "code"
+pattern = "44 8B CE 0F 1F 44 00 00 45 33 C0 41 8B D1 48 8B CB E8 ?? ?? ?? ?? 41 FF C1 41 83 F9 09 72 E9 48 8B CB E8 ?? ?? ?? ?? 48 8D 15 ?? ?? ?? ??"
+rva = 0x1034DB8
+expect = "44 8B"
+
+[[site]]
+name = "Card.RarityCharaRebuild.Prime"
+kind = "code"
+pattern = "44 8B CE 0F 1F 44 00 00 45 33 C0 41 8B D1 48 8B CB E8 ?? ?? ?? ?? 41 FF C1 41 83 F9 09 72 E9 48 8B CB E8 ?? ?? ?? ?? 48 8D 15 ?? ?? ?? ??"
+offset = 0x11
+rva = 0x1034DB8
+expect = "E8 ?? ?? ?? ??"
+
+[[site]]
+name = "Card.RarityCharaRebuild.First"
+kind = "code"
+pattern = "44 8B CE 0F 1F 44 00 00 45 33 C0 41 8B D1 48 8B CB E8 ?? ?? ?? ?? 41 FF C1 41 83 F9 09 72 E9 48 8B CB E8 ?? ?? ?? ?? 48 8D 15 ?? ?? ?? ??"
+offset = 0x2
+rva = 0x1034DB8
+expect = "CE 0F 1F 44"
+
+[[site]]
+name = "Card.RarityCharaRebuild.End"
+kind = "code"
+pattern = "44 8B CE 0F 1F 44 00 00 45 33 C0 41 8B D1 48 8B CB E8 ?? ?? ?? ?? 41 FF C1 41 83 F9 09 72 E9 48 8B CB E8 ?? ?? ?? ?? 48 8D 15 ?? ?? ?? ??"
+offset = 0x1C
+rva = 0x1034DB8
+expect = "09"
+
+[[site]]
+name = "Card.RarityCharaRebuild.Skip"
+kind = "code"
+pattern = "44 8B CE 0F 1F 44 00 00 45 33 C0 41 8B D1 48 8B CB E8 ?? ?? ?? ?? 41 FF C1 41 83 F9 09 72 E9 48 8B CB E8 ?? ?? ?? ?? 48 8D 15 ?? ?? ?? ??"
+offset = 0x6
+rva = 0x1034DB8
+expect = "00 00"
+
+[[site]]
+name = "Image.FaceIconPathRead"
+kind = "code"
+pattern = "48 8B 45 00 48 89 45 80 44 8B 74 24 54 0F B6 44 24 50 88 44 24 ?? 8B 5C 24 ?? 89 5C 24 ?? 48 8D 4D ?? E8 ?? ?? ?? ??"
+rva = 0x1058B46
+steal = 0x12
+doc = "v7.2.1: after the icon path sprintf into [rbp+40h]; the icon slot is [rbp-88h] (offsets Image.FaceIconPathAboveRbp / SlotBelowRbp)"
+
+[[site]]
+name = "Image.FaceIconUniform"
+kind = "code"
+pattern = "44 0F B6 CE 4C 8D 44 24 60 48 8D 8D 40 01 00 00 E8 ?? ?? ?? ?? 84 C0 75 15"
+rva = 0x1058D35
+doc = "v7.2.1: movzx r9d, sil and the path buffer [rbp+140h]; the frame offsets are the Image.FaceIcon* offsets"
+
+[[site]]
+name = "Squad.MemberRow.MenuWalkFirst"
+kind = "code"
+pattern = "66 85 DB 0F 88 ?? ?? ?? ?? 0F BF C3 41 3B 47 70 0F 8D ?? ?? ?? ?? 48 0F BF C3 48 6B C8 54 49 03 4F 68 0F 84 ?? ?? ?? ?? 8B 3F"
+rva = 0x106FC90
+expect = "66 85 DB 0F 88 F2 00 00 00 0F BF C3 41 3B 47 70 0F 8D E5 00 00 00 48 0F BF C3"
+
+[[site]]
+name = "Squad.MemberRow.MenuWalkSecond"
+kind = "code"
+pattern = "66 85 FF 0F 88 ?? ?? ?? ?? 0F BF C7 41 3B 47 70 0F 8D ?? ?? ?? ?? 48 0F BF C7 48 6B C8 54 49 03 4F 68 0F 84 ?? ?? ?? ?? 80 79 47 13"
+rva = 0x106FE34
+expect = "66 85 FF 0F 88 F1 00 00 00 0F BF C7 41 3B 47 70 0F 8D E4 00 00 00 48 0F BF C7"
+
+[[site]]
+name = "Squad.MemberRow.MenuWalkThird"
+kind = "code"
+pattern = "66 85 FF 0F 88 ?? ?? ?? ?? 0F BF C7 41 3B 47 70 0F 8D ?? ?? ?? ?? 48 0F BF C7 48 6B C8 54 49 03 4F 68 0F 84 ?? ?? ?? ?? 80 79 47 00"
+rva = 0x106FFD4
+expect = "66 85 FF 0F 88 F1 00 00 00 0F BF C7 41 3B 47 70 0F 8D E4 00 00 00 48 0F BF C7"
+
+[[site]]
+name = "Squad.MemberRow.MenuWalkFourth"
+kind = "code"
+pattern = "66 85 DB 0F 88 ?? ?? ?? ?? 0F BF C3 41 3B 47 70 0F 8D ?? ?? ?? ?? 48 0F BF C3 48 6B C8 54 49 03 4F 68 0F 84 ?? ?? ?? ?? 80 79 4A 00"
+rva = 0x1070175
+expect = "66 85 DB 0F 88 EF 00 00 00 0F BF C3 41 3B 47 70 0F 8D E2 00 00 00 48 0F BF C3"
+
+[[site]]
+name = "BattleBay.CampaignCodeRead"
+kind = "data"
+anchor = { class = "game::EnjoySelectTeamMenu", slot = 43, slots = [70, 70], call = 50, offset = 0x78, check = "81 F9 D9 80 09 14 0F 85 ?? ?? ?? ?? 4C 8B 2D ?? ?? ?? ?? 4C 89 6C 24 ?? 80 BE ?? ?? ?? ?? 00 0F 84 ?? ?? ?? ?? 4D 85 ED 0F 84 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 8B 80 ?? ?? ?? ??" }
+rva = 0x1073E64
+
+[[site]]
+name = "BattleBay.LockAttachRead"
+kind = "code"
+anchor = { class = "game::EnjoySelectTeamMenu", slot = 30, slots = [70, 70], call = 6, check = "E8 ?? ?? ?? ?? 48 85 C0 74 0C 49 8D 56 FC 48 8B CB E8 ?? ?? ?? ?? 66 41 FF C7 49 83 C6 38" }
+rva = 0x1074774
+
+[[site]]
+name = "BattleBay.CardOpenPanel"
+kind = "code"
+anchor = { class = "game::EnjoySelectTeamMenu", slot = 30, slots = [70, 70], call = 11, offset = 0x11, check = "41 B0 01 0F B7 D7 48 8B CB E8 ?? ?? ?? ?? 66 85 FF 0F 88 ?? ?? ?? ?? 0F BF D7 45 33 C0 48 8B CB E8 ?? ?? ?? ??" }
+rva = 0x107485C
+
+[[site]]
+name = "BattleBay.LockPoolRead"
+kind = "code"
+anchor = { class = "game::EnjoySelectTeamMenu", slot = 29, slots = [70, 70], call = 41, offset = 0x7, check = "81 F9 29 72 2C 35 75 ?? 48 8D 8F ?? ?? ?? ?? 48 8D 55 ?? E8 ?? ?? ?? ?? 48 8B 4D ?? 45 33 C0 BA 38 D9 D6 47 E8 ?? ?? ?? ??" }
+rva = 0x1075381
+
+[[site]]
+name = "BattleBay.EnjoyMenuCtorVtable"
+kind = "vtable"
+anchor = { class = "game::EnjoySelectTeamMenu", slot = 43, slots = [70, 70], check = "48 89 5C 24 10 55 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 70 FF FF FF 48 81 EC 90 01 00 00 0F 29 B4 24 80 01 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 70 45 8B F8 44 89 7C 24 58 4C 8B EA 48 89 54 24 68 48 8B F1 8B 02 89 44 24 40 45 33 C0 48 8D 54 24 40 E8 ?? ?? ?? ??" }
+rva = 0x1A0B7C0
+arguments = ["ptr", "ptr", "u32", "u64"]
+returns = "u64"
+
+[[site]]
+name = "Technique.ListTabKind"
+kind = "code"
+doc = "The ability list view's tab setup (0x100DD10): a tab's category becomes its row kind mask; the last test (cmp dil, 0FAh; jne next category) skips any category it does not know"
+pattern = "40 80 FF C8 75 37 48 B8 00 00 00 00 10 00 00 00 48 89 45 30 48 8B 93 40 67 02 00 48 3B 93 48 67 02 00 0F 84 ?? ?? ?? ?? 48 85 D2 74 C6 48 89 02 48 83 83 40 67 02 00 08 E9 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 48 C7 45 30 00 00 40 00"
+offset = 0x3D
+rva = 0x100E038
+expect = "40 80 FF FA 75 48"
+
+[[site]]
+name = "Technique.ListRowKind"
+kind = "code"
+doc = "The ability list's skill rows (0xD955B0): the row kind mask's bit becomes the skill category the rows must have (bits 31-35: 1-4, 8); the last test (bt rdx, 23h; jae no rows) ends the chain"
+pattern = "48 0F BA E2 21 73 06 C6 45 7F 03 EB 1C 48 0F BA E2 22 73 06 C6 45 7F 04 EB 0F ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? C6 45 7F 08 48"
+offset = 0x1A
+rva = 0xD95606
+expect = "48 0F BA E2 23 0F 83 ?? ?? ?? ??"
+
+[[site]]
+name = "Technique.AuraListSkip"
+kind = "code"
+pattern = "4C 8D 44 24 70 89 6C 24 70 48 8D 54 24 78 48 8B CE E8 ?? ?? ?? ?? 4C 39 64 24 78 0F 84 ?? ?? ?? ?? 41 8B 86 E8 DC 01 00"
+offset = 0x16
+rva = 0x107779D
+expect = "4C 39 64 24 78 0F 84 ?? ?? ?? ??"
+
+[[site]]
+name = "Rules.LevelCap.CharaInfoViewFirst"
+kind = "code"
+pattern = "B8 63 00 00 00 4C 8B 47 08 41 8D 4F 01 44 0F B7 C8 45 8B 40 10 E8 ?? ?? ?? ?? 8B F8"
+rva = 0x10EFA40
+at = 0x0
+expect = "B8 63 00 00 00"
+
+[[site]]
+name = "Rules.LevelCap.CharaInfoViewSecond"
+kind = "code"
+pattern = "B8 63 00 00 00 4C 8B 43 08"
+rva = 0x10FAF6F
+at = 0x0
+expect = "B8 63 00 00 00"
+
+[[site]]
+name = "Rules.LevelCap.CharaInfoViewThird"
+kind = "code"
+pattern = "B8 63 00 00 00 4D 8B 46 08"
+rva = 0x10FB2A0
+at = 0x0
+expect = "B8 63 00 00 00"
+
+[[site]]
+name = "Rules.LevelCap.CharaInfoViewFourth"
+kind = "code"
+pattern = "B9 63 00 00 00 48 8B 45 08"
+rva = 0x10FFFDD
+at = 0x0
+expect = "B9 63 00 00 00"
+doc = "v7.2.1: the shared level / EXP-to-next helper 0x10FFF60 (also the former Rules.LevelCap.LuaHandlerThree / Four)"
+
+[[site]]
+name = "Telop.ShootChainCheck"
+kind = "code"
+pattern = "48 8B 05 ?? ?? ?? ?? 48 85 C0 74 0D 8B 80 6C 32 00 00 C1 E8 0B A8 01 75 38"
+rva = 0x149373B
+doc = "v7.2.1: the telop check takes the controller in a register; this is another shot-chain bit test that reads g_playCtrl"
+
+[[site]]
+name = "Menu.SceneArchiveClearList"
+kind = "code"
+pattern = "33 C0 89 81 18 04 00 00 48 89 81 E0 01 00 00 48 89 81 E8 01 00 00"
+rva = 0x118EB00
+
+[[site]]
+name = "Menu.SceneArchiveBuildGuard"
+kind = "code"
+pattern = "48 8B A8 30 08 00 00 81 7D 58 80 00 00 00 0F 87"
+rva = 0x118ECE4
+
+[[site]]
+name = "Menu.SceneArchiveBuildStore"
+kind = "code"
+pattern = "8B 8B 18 04 00 00 8B 06 89 84 8B E0 01 00 00 FF 83 18 04 00 00"
+rva = 0x118ED90
+
+[[site]]
+name = "Menu.SceneArchiveUpdateListItem"
+kind = "code"
+pattern = "41 8B F0 48 8B EA 48 8B D9 41 81 F8 80 00 00 00 0F 83 ?? ?? ?? ?? 48 85 D2 0F 84 ?? ?? ?? ?? 8B 89 1C 01 00 00 E8 ?? ?? ?? ?? 4C 8B F0 48 85 C0 0F 84 ?? ?? ?? ?? 48 8D 56 78 48 8D 14 93"
+rva = 0x118F04F
+
+[[site]]
+name = "Menu.SceneArchiveSetTab"
+kind = "code"
+anchor = { class = "game::CMenuListViewSceneArchive", slot = 71, slots = [79, 79], check = "40 53 48 83 EC 20 48 8B D9 83 FA 03 7C 08 32 C0 48 83 C4 20 5B C3 83 B9 28 04 00 00 00 88 91 20 04 00 00" }
+rva = 0x118F590
+
+[[site]]
+name = "Menu.SceneArchiveTabCount"
+kind = "code"
+anchor = { class = "game::CMenuListViewSceneArchive", slot = 69, slots = [79, 79], offset = 0x18, check = "0F 95 C0 C3 32 C0 C3 CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC B8 03 00 00 00 C3" }
+rva = 0x118F618
+
+[[site]]
+name = "Menu.SceneArchiveUpdateListItemTail"
+kind = "code"
+anchor = { class = "game::CMenuListViewSceneArchive", slot = 65, slots = [79, 79], offset = 0x73, check = "81 FF 80 00 00 00 72 07 32 C0 E9 ?? ?? ?? ?? 4D 85 F6 74 F4 8B 8B 1C 01 00 00 48 89 AC 24 D0 00 00 00 E8 ?? ?? ?? ?? 48 8B E8 48 85 C0 74 0D 48 8D 4F 78 48 8D 0C 8B" }
+rva = 0x118F6C3
+
+[[site]]
+name = "Option.SettingMenuItemsSlot"
+kind = "vtable"
+anchor = { class = "game::CMenuListViewSetting", slot = 67, slots = [79, 79], check = "48 63 81 D4 73 00 00 8B 84 81 C0 73 00 00 C3" }
+rva = 0x1A27988
+doc = "The settings menu's GetItemCount slot (a class anchor: the address is the vtable slot)."
+
+[[site]]
+name = "Option.SettingMenuTabsSlot"
+kind = "vtable"
+anchor = { class = "game::CMenuListViewSetting", slot = 68, slots = [79, 79], check = "8B 81 A0 73 00 00 C3 CC" }
+rva = 0x1A27990
+doc = "The settings menu's GetTabCount slot."
+
+[[site]]
+name = "Option.SettingMenuSetTabSlot"
+kind = "vtable"
+anchor = { class = "game::CMenuListViewSetting", slot = 71, slots = [79, 79], check = "40 53 48 83 EC 20 8B C2 48 8B D9 8B 94 81 A4 73 00 00 89 91 D4 73 00 00" }
+rva = 0x1A279A8
+doc = "The settings menu's SetTab slot."
+
+[[site]]
+name = "Duel.StateUpdateSlot"
+kind = "vtable"
+anchor = { class = "game::soccerscene::FocusBtlState", slot = 2, slots = [4, 4], check = "40 53 56 48 81 EC 88 01 00 00" }
+rva = 0x1A46F40
+doc = "The focus duel state's Update slot."
+
+[[site]]
+name = "Duel.StateExitSlot"
+kind = "vtable"
+anchor = { class = "game::soccerscene::FocusBtlState", slot = 3, slots = [4, 4], check = "48 89 5C 24 10 48 89 74 24 18" }
+rva = 0x1A46F48
+doc = "The focus duel state's Exit slot."
+
+[[site]]
+name = "Match.InPlayUpdateSlot"
+kind = "vtable"
+anchor = { class = "game::soccerscene::InPlayState", slot = 2, slots = [4, 4], check = "48 89 6C 24 20 56 57 41 56 48 83 EC 60" }
+rva = 0x1A47090
+doc = "The InPlay state's Update slot (Match.InPlayUpdate)."
+
+[[site]]
+name = "Render.RenderTextureFrameSlot"
+kind = "vtable"
+anchor = { class = "game::CRenderTextureProperty", slot = 3, slots = [8, 8], check = "48 83 EC 28 81 3A EE FC 34 F1 4C 8B C1 0F 85 ?? ?? ?? ?? 48 83 79 38 00 C6 41 55 00" }
+rva = 0x1A64598
+doc = "The render texture property's frame message slot (a virtual too short for an inline hook: its slot is swapped)."
+
+[[site]]
+name = "Shop.TabOf"
+kind = "call"
+pattern = "48 85 DB 74 13 44 0F B7 43 3E 0F B7 53 3C E8 ?? ?? ?? ?? 44 3B C8 74 27"
+offset = 0xE
+rva = 0x1197666
+target_rva = 0x1199130
+arguments = ["ptr", "u32", "u32", "u32"]
+returns = "u32"
+
+[[site]]
+name = "Shop.TabListOf"
+kind = "call"
+pattern = "44 0F B7 40 3E 0F B7 50 3C E8 ?? ?? ?? ?? 83 F8 FF 74 DA"
+offset = 9
+rva = 0x11994C7
+target_rva = 0x1199130
+arguments = ["ptr", "u32", "u32", "u32"]
+returns = "u32"
+doc = "the shop list view's tab list (0x118BEF0): the tab of each row's (category, sub-kind), marking which tabs the shop shows"
+
+[[site]]
+name = "Shop.NewMarkTabOf"
+kind = "call"
+pattern = "44 0F B7 43 3E 0F B7 53 3C E8 ?? ?? ?? ?? 4C 8B AC 24 A0 00 00 00"
+offset = 9
+rva = 0x1197BD7
+target_rva = 0x1199130
+arguments = ["ptr", "u32", "u32", "u32"]
+returns = "u32"
+doc = "the shop list view's «new» marks (0x118A330): the tab of a new row's (category, sub-kind), the tab plate that gets the mark"
+
+[[site]]
+name = "Shop.RowFill"
+kind = "call"
+pattern = "48 8D 55 ?? 49 8B CD 88 44 24 ?? E8 ?? ?? ?? ??"
+offset = 0xB
+rva = 0x119893A
+target_rva = 0x10F5F80
+arguments = ["ptr", "ptr", "ptr"]
+returns = "u64"
+
+[[site]]
+name = "Team.FormationCount"
+kind = "code"
+anchor = { class = "game::MenuListViewSoccerFormation", slot = 68, slots = [79, 79], check = "B8 01 00 00 00 C3 CC CC CC CC CC CC CC CC CC CC ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 40 53 56 41 56 48 81 EC A0 00 00 00" }
+offset = 0x10
+rva = 0x119D510
+expect = "8B 81 E0 09 00 00 C3 CC CC CC CC CC CC CC CC CC"
+
+[[site]]
+name = "Card.RaritySpiritTab.Move"
+kind = "code"
+pattern = "45 33 C9 66 66 66 0F 1F 84 00 00 00 00 00 45 33 C0 41 8B D1 48 8B CB E8 ?? ?? ?? ?? 41 FF C1 41 83 F9 09 72 E9 48 8B CB"
+rva = 0x11A6C22
+expect = "45 33"
+
+[[site]]
+name = "Card.RaritySpiritTab.First"
+kind = "code"
+pattern = "45 33 C9 66 66 66 0F 1F 84 00 00 00 00 00 45 33 C0 41 8B D1 48 8B CB E8 ?? ?? ?? ?? 41 FF C1 41 83 F9 09 72 E9 48 8B CB"
+offset = 0x2
+rva = 0x11A6C22
+expect = "C9 66 66 66"
+
+[[site]]
+name = "Card.RaritySpiritTab.Prime"
+kind = "code"
+pattern = "45 33 C9 66 66 66 0F 1F 84 00 00 00 00 00 45 33 C0 41 8B D1 48 8B CB E8 ?? ?? ?? ?? 41 FF C1 41 83 F9 09 72 E9 48 8B CB"
+offset = 0x17
+rva = 0x11A6C22
+expect = "E8 ?? ?? ?? ??"
+
+[[site]]
+name = "Card.RaritySpiritTab.End"
+kind = "code"
+pattern = "45 33 C9 66 66 66 0F 1F 84 00 00 00 00 00 45 33 C0 41 8B D1 48 8B CB E8 ?? ?? ?? ?? 41 FF C1 41 83 F9 09 72 E9 48 8B CB"
+offset = 0x22
+rva = 0x11A6C22
+expect = "09"
+
+[[site]]
+name = "Card.RaritySpiritTab.Skip"
+kind = "code"
+pattern = "45 33 C9 66 66 66 0F 1F 84 00 00 00 00 00 45 33 C0 41 8B D1 48 8B CB E8 ?? ?? ?? ?? 41 FF C1 41 83 F9 09 72 E9 48 8B CB"
+offset = 0x6
+rva = 0x11A6C22
+expect = "0F 1F 84 00 00 00 00 00"
+
+[[site]]
+name = "Card.RaritySpiritRebuild.Move"
+kind = "code"
+pattern = "45 8B CE 0F 1F 84 00 00 00 00 00 45 33 C0 41 8B D1 48 8B CB E8 ?? ?? ?? ?? 41 FF C1 41 83 F9 09 72 E9 48 8B CB E8 ?? ?? ?? ??"
+rva = 0x11A7945
+expect = "45 8B"
+
+[[site]]
+name = "Card.RaritySpiritRebuild.First"
+kind = "code"
+pattern = "45 8B CE 0F 1F 84 00 00 00 00 00 45 33 C0 41 8B D1 48 8B CB E8 ?? ?? ?? ?? 41 FF C1 41 83 F9 09 72 E9 48 8B CB E8 ?? ?? ?? ??"
+offset = 0x2
+rva = 0x11A7945
+expect = "CE 0F 1F 84"
+
+[[site]]
+name = "Card.RaritySpiritRebuild.Prime"
+kind = "code"
+pattern = "45 8B CE 0F 1F 84 00 00 00 00 00 45 33 C0 41 8B D1 48 8B CB E8 ?? ?? ?? ?? 41 FF C1 41 83 F9 09 72 E9 48 8B CB E8 ?? ?? ?? ??"
+offset = 0x14
+rva = 0x11A7945
+expect = "E8 ?? ?? ?? ??"
+
+[[site]]
+name = "Card.RaritySpiritRebuild.End"
+kind = "code"
+pattern = "45 8B CE 0F 1F 84 00 00 00 00 00 45 33 C0 41 8B D1 48 8B CB E8 ?? ?? ?? ?? 41 FF C1 41 83 F9 09 72 E9 48 8B CB E8 ?? ?? ?? ??"
+offset = 0x1F
+rva = 0x11A7945
+expect = "09"
+
+[[site]]
+name = "Card.RaritySpiritRebuild.Skip"
+kind = "code"
+pattern = "45 8B CE 0F 1F 84 00 00 00 00 00 45 33 C0 41 8B D1 48 8B CB E8 ?? ?? ?? ?? 41 FF C1 41 83 F9 09 72 E9 48 8B CB E8 ?? ?? ?? ??"
+offset = 0x6
+rva = 0x11A7945
+expect = "00 00 00 00 00"
+
+[[site]]
+name = "Menu.VsCpuSetTab"
+kind = "vtable"
+anchor = { class = "game::CMenuListViewSoccerVsCpu", slot = 71, slots = [79, 79], check = "48 89 5C 24 08 57 48 83 EC 20 4C 8D 89 10 16 00 00 33 FF 48 8B D9 41 88 51 04 48 81 C1 E0 01 00 00 48 8D 91 1C 08 00 00 89 79 08" }
+rva = 0x1A2DD40
+arguments = ["ptr", "u8"]
+returns = "bool"
+
+[[site]]
+name = "Squad.HeroCardsInSwap"
+kind = "code"
+pattern = "E8 ?? ?? ?? ?? 48 85 C0 74 ?? 48 8B 48 08 8B 51 10 83 EA 05 74 ?? 83 EA 01 74 ?? 83 FA 01 75 ?? 41 FF C4 FF C6"
+offset = 0x20
+rva = 0x11B269E
+expect = "41 FF C4"
+
+[[site]]
+name = "Squad.DiamondCardsInSwap"
+kind = "code"
+pattern = "E8 ?? ?? ?? ?? 48 85 C0 74 ?? 48 8B 40 08 83 78 10 08 75 ?? 41 FF C4 FF C6"
+offset = 0x14
+rva = 0x11B2754
+expect = "41 FF C4"
+
+[[site]]
+name = "Route.MapUpdate"
+kind = "vtable"
+anchor = { class = "game::CVSRouteTownMenu", slot = 3, slots = [69, 69], check = "48 8B C4 55 56 57 41 56 48 8D 68 A1 48 81 EC A8 00 00 00 0F 29 78 B8 48 8B F9 44 0F 29 40 A8 44 0F 29 48 98 E8 ?? ?? ?? ?? 45 33 C0 C7 45 67 32 F5 E7 10" }
+rva = 0x1A3A630
+arguments = ["ptr"]
+
+[[site]]
+name = "Text.LanguageLookup"
+kind = "code"
+pattern = "48 63 15 ?? ?? ?? ?? 48 8D 05 ?? ?? ?? ?? 48 8B 0F 48 8B 14 D0"
+rva = 0x1254B97
+
+[[site]]
+name = "Rules.LevelCap.TownLevel"
+kind = "code"
+pattern = "B9 63 00 00 00 49 8B 44 24 08"
+rva = 0x1381011
+at = 0x0
+expect = "B9 63 00 00 00"
+
+[[site]]
+name = "Scene.RpgUpdateRead"
+kind = "data"
+anchor = { class = "game::CSceneRpg", slot = 8, slots = [19, 19], offset = 0x6, check = "48 8B 3D ?? ?? ?? ?? BA 79 E3 19 EC 0F 29 74 24 40" }
+rva = 0x1412D66
+
+[[site]]
+name = "Menu.TrialReturn"
+kind = "mid"
+anchor = { class = "game::SoccerState", slot = 3, slots = [4, 4], call = 34, offset = 0x8A, check = "41 83 BF B4 22 00 00 FF 0F 84 ?? ?? ?? ?? 48 8B 0D" }
+rva = 0x141E5B8
+steal = 0xE
+relocs = [{ at = 0xA, next = 0xE }]
+continue_at = 0x24F
+
+[[site]]
+name = "Field.EventExitModeTest"
+kind = "code"
+anchor = { class = "game::EventState", slot = 3, slots = [4, 4], call = 8, offset = 0xBA, check = "48 8B 05 ?? ?? ?? ?? 48 8B 88 ?? ?? ?? ?? 0F B6 81 ?? ?? ?? ?? 3C 04 74 ?? 3C 05 75 ?? 48 8D 4C 24 ?? C7 44 24 ?? E8 25 68 19 E8 ?? ?? ?? ?? 84 C0 75 ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ??" }
+rva = 0x1422563
+
+[[site]]
+name = "Field.MenuReserve"
+kind = "code"
+anchor = { class = "game::MoveMainState", slot = 2, slots = [4, 4], call = 198, offset = 0x9, check = "C6 45 D0 01 48 8D 55 B0 49 8B CD E8 ?? ?? ?? ?? E9 ?? ?? ?? ??" }
+rva = 0x142B7F5
+
+[[site]]
+name = "Field.AutosaveMoveMainUpdate"
+kind = "code"
+anchor = { class = "game::MoveMainState", slot = 2, slots = [4, 4], call = 248, offset = 0x10, check = "48 8B 41 28 0F 1F 00 83 38 00 75 1B FF C6 48 83 C0 28 83 FE 05 72 F0 45 33 C0 E8 ?? ?? ?? ?? 41 C6 86 46 24 00 00 00" }
+rva = 0x142BF69
+
+[[site]]
+name = "Field.AutosaveMoveMainEnter"
+kind = "code"
+pattern = "33 D2 48 8B 41 28 83 38 00 75 17 FF C2 48 83 C0 28 83 FA 05 72 F0 45 33 C0 E8 ?? ?? ?? ?? C6 47 33 01 66 C7 83 45 24 00 00"
+rva = 0x142DD0D
+
+[[site]]
+name = "Scene.UpdateCall"
+kind = "data"
+anchor = { class = "game::CSceneSoccer", slot = 8, slots = [19, 19], call = 27, offset = 0x1C, check = "48 8B 0D ?? ?? ?? ?? 48 85 C9 74 09 41 0F 28 C8 E8 ?? ?? ?? ?? 4C 8D 9C 24 A0 00 00 00" }
+rva = 0x14415F5
+
+[[site]]
+name = "Match.SetPieceRead"
+kind = "data"
+pattern = "48 8B 05 ?? ?? ?? ?? 48 85 C0 74 0A 83 78 34 00 74 04 0F 28 40 50"
+rva = 0x1444DE1
+
+[[site]]
+name = "Menu.PrematchEditor"
+kind = "mid"
+anchor = { class = "game::soccerscene::BattleSettingFlow", slot = 2, slots = [4, 4], call = 42, offset = 0x13, check = "80 78 16 02 0F 94 C3 F7 00 00 00 00 02 74 ?? B2 05 48 8D 4C 24 ?? E8 ?? ?? ?? ??" }
+offset = 0x7
+rva = 0x1454D64
+steal = 0x6
+continue_at = 0x73
+
+[[site]]
+name = "Event.PrematchSecondEntrance"
+kind = "mid"
+anchor = { class = "game::soccerscene::BattleSettingFlow", slot = 2, slots = [4, 4], call = 133, offset = 0xD, check = "48 8B 05 ?? ?? ?? ?? 48 8B 88 60 6A 00 00 F6 01 80 0F 84 ?? ?? ?? ?? 48 8B 1D ?? ?? ?? ?? 48 85 DB 0F 84 ?? ?? ?? ??" }
+offset = 0x7
+rva = 0x14559CE
+steal = 0x7
+continue_at = 0xEA
+
+[[site]]
+name = "Duel.StateCtor"
+kind = "code"
+anchor = { class = "game::CSoccerStateMachine", slot = 0, slots = [1, 1], offset = 0x20A, check = "48 8D 0D ?? ?? ?? ?? 44 88 40 08 44 89 40 0C 44 88 40 10 4C 89 40 18 44 89 40 20 C7 40 24 02 00 00 00" }
+rva = 0x1459ACA
+
+[[site]]
+name = "Technique.MatchLoadCall"
+kind = "code"
+pattern = "48 8B 0D ?? ?? ?? ?? 48 85 C9 74 05 E8 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 8B 90 10 6A 00 00 66 89 BA 43 01 00 00"
+rva = 0x145AE08
+doc = "v7.2.1: the same caller (mov rcx, [g_matchMgr]); the match block at root +0x6A10"
+
+[[site]]
+name = "Event.StateViewRead"
+kind = "data"
+anchor = { class = "game::menuvsroute::EventState", slot = 1, slots = [4, 4], call = 1, offset = 0x11, check = "48 8B 05 ?? ?? ?? ?? 48 8D 15 ?? ?? ?? ?? 45 33 C9 48 8D 4C 24 40 41 B8 01 00 00 00" }
+rva = 0x1463693
+
+[[site]]
+name = "Event.StateEnterRead"
+kind = "data"
+anchor = { class = "game::menuvsroute::EventState", slot = 1, slots = [4, 4], call = 2, offset = 0x11, check = "48 8B 05 ?? ?? ?? ?? C7 80 30 01 00 00 02 00 00 00" }
+rva = 0x14636C9
+
+[[site]]
+name = "Ai.ScoreTableRead"
+kind = "code"
+pattern = "4C 8D 15 ?? ?? ?? ?? 49 8B D2 0F 1F 00 48 8D 42 10"
+rva = 0x14AAC43
+
+[[site]]
+name = "Keeper.PunchSpeedClamp"
+kind = "code"
+pattern = "E8 ?? ?? ?? ?? 84 C0 74 2E F3 0F 10 0D ?? ?? ?? ?? B0 01 F3 0F 5D 4C 24 40 0F 28 44 24 30 0F 29 44 24 20 F3 0F 5F 0D ?? ?? ?? ?? 0F C6 C9 00 0F 59 C8 0F 11 0F"
+rva = 0x14C0FD5
+
+[[site]]
+name = "Duel.CastRead"
+kind = "code"
+pattern = "48 8B 55 B0 8B 42 20 89 45 BC 8B 42 14 85 C0 78 06"
+kept_off = "v7.2.1: the cast read after BuildCastBothSides 0x14F6D60 changed (0x14DC573: the record in rdi, the casts at rbp+0x230, a jns 2 bytes in); the combo partner hook needs a port"
+
+[[site]]
+name = "Technique.SummonEndsMetamorph"
+kind = "code"
+pattern = "3B C2 75 ?? B2 D6 48 8B CB E8 ?? ?? ?? ?? 84 C0 74 ?? 48 8D 8B 78 03 00 00 0F B6 41 19 3C 06 73 ?? 8B D0 48 C1 E2 04 48 83 C2 34 48 03 D1 74 ?? 83 3A 00 74 ?? 48 8B 01 48 8D 55 C7 FF 50 30"
+rva = 0x14E7652
+
+[[site]]
+name = "Technique.AuraStartEndsSummon"
+kind = "code"
+pattern = "3B C1 75 ?? B2 29 49 8B CD E8 ?? ?? ?? ?? 84 C0 74 ?? 49 8D 8D 50 03 00 00 48 8B 01 48 8D 55 ?? FF 50 30"
+rva = 0x14E7295
+
+[[site]]
+name = "Technique.AuraStartMetamorph"
+kind = "code"
+pattern = "0F B6 44 24 ?? 48 8D 4C 24 ?? 88 45 ?? 41 0F B6 46 5D 88 45 ?? E8 ?? ?? ?? ?? E9"
+rva = 0x14E75BC
+
+[[site]]
+name = "Technique.AuraStartEndsSummonOnSwap"
+kind = "code"
+pattern = "3B C3 0F 85 ?? ?? ?? ?? B2 29 48 8B CF E8 ?? ?? ?? ?? 84 C0 74 ?? 48 8D 8F 50 03 00 00 48 8B 01 48 8D 54 24 ?? FF 50 30"
+rva = 0x1675B05
+
+[[site]]
+name = "Match.GoalBuilderReserveBlock"
+kind = "code"
+pattern = "48 8B 15 ?? ?? ?? ?? 48 85 D2 74 ?? 0F B6 82 ?? ?? ?? ?? C0 E8 07 A8 01 0F 85 ?? ?? ?? ?? 48 8B 15 ?? ?? ?? ?? 48 85 D2 75 ?? 48 8D 15 ?? ?? ?? ?? EB ?? 48 81 C2 E8 17 00 00 8B 02 48 8D 4A ?? 80 79 ?? 03 48 0F 45 CA 8B 49 ?? 89 44 24 ?? 89 4C 24 ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ??"
+rva = 0x14EA5C7
+
+[[site]]
+name = "Keeper.StageSpans"
+kind = "code"
+pattern = "4C 8B 0D ?? ?? ?? ?? 45 84 ED 4C 63 80 68 05 00 00 4C 0F 45 0D ?? ?? ?? ?? 4D 85 C9 74 1E 48 8B 0D ?? ?? ?? ?? 45 84 ED 41 8B C0 48 0F 44 0D ?? ?? ?? ?? 48 3B C8 76 04 43 8B 1C 81"
+rva = 0x14F1390
+doc = "v7.2.1: the same span read; the picked index moved with the match manager (+0x568, v7.1.2 +0x2048)"
+
+[[site]]
+name = "Keeper.SideRead"
+kind = "code"
+pattern = "0F B6 8E 70 01 00 00 80 F9 FF 74 10 80 F9 02 73 0B 84 C9 0F 94 C1 88 4C 24 30"
+rva = 0x14F1580
+
+[[site]]
+name = "Keeper.SaveCommandRead"
+kind = "code"
+pattern = "8B 8B 98 00 00 00 E8 ?? ?? ?? ?? B9 04 00 00 00 48 85 C0 74 ?? 48 8B B8 E8 00 00 00 48 85 FF 74 ?? 8B D1 65 48 8B 04 25 58 00 00 00 48 8B 08 8B 04 0A 39 05 ?? ?? ?? ?? 0F 8F ?? ?? ?? ?? 8B 05 ?? ?? ?? ?? 39 47 20 74 ?? 48 8B 7F 10 48 85 FF 75 ?? 49 8B FD 48 85 FF 74 ?? 8B BF C0 00 00 00 EB ?? BF 2C F8 80 28"
+rva = 0x14F1681
+doc = "v7.2.1: EntityOf takes the handle by value (mov ecx, [rbx+98h]; call EntityOf; v7.1.2 stored it and passed its address); the same component walk (+0xE8 list, +0x20 hash, +0x10 next) and command read (+0xC0)"
+
+[[site]]
+name = "Keeper.DamageStore"
+kind = "code"
+pattern = "F3 0F 11 8E 64 01 00 00 41 0F B6 CC E8"
+rva = 0x14F1C42
+
+[[site]]
+name = "Keeper.PunchVelocityCall"
+kind = "code"
+pattern = "8B 86 CC 00 00 00 89 45 C7 0F 28 05 ?? ?? ?? ?? 66 0F 7F 45 B7 48 8D 55 C7 48 8D 4D B7 E8"
+rva = 0x14F1CCB
+
+[[site]]
+name = "Keeper.ResultWrite"
+kind = "code"
+pattern = "66 44 89 7E 04 66 44 89 66 06 66 44 89 6E 08 C6 46 0A FF 40 88 7E 0B 44 8B 55 87 44 88 56 0C 88 5E 0D"
+rva = 0x14F1D65
+
+[[site]]
+name = "Keeper.StageCall"
+kind = "code"
+pattern = "44 88 74 24 28 0F B6 44 24 35 88 44 24 20 4C 8D 8E AC 00 00 00 4C 8D 46 40 48 8D 55 ?? 48 8D 4D ?? E8 ?? ?? ?? ??"
+rva = 0x14F1E17
+
+[[site]]
+name = "Technique.ElementMatchRateRead"
+kind = "code"
+pattern = "41 3A CE 75 F3 F3 0F 10 05 ?? ?? ?? ?? F3 0F 59 C7 0F 5A C0"
+rva = 0x14FB9BF
+
+[[site]]
+name = "Duel.StatusManagerRead"
+kind = "code"
+pattern = "48 8B 0D ?? ?? ?? ?? 48 85 C9 74 25 49 8D 96 A8 00 00 00 C6 44 24 28 01"
+rva = 0x150103E
+
+[[site]]
+# 14E2046  48 8B BC 24 D0 01 00 00  mov  rdi, [rsp+1D0h]       ; epilogue restores of the resolver (0x14E1910) ...
+name = "Duel.SkillClashResult"
+kind = "mid"
+pattern = "48 8B BC 24 D0 01 00 00 4C 8B B4 24 90 01 00 00 48 8B B4 24 C8 01 00 00 41 B0 01 48 8D 55 D0 49 8B CD E8"
+offset = 0x18
+rva = 0x1505DCD
+steal = 0xA
+
+[[site]]
+name = "Ball.OwnerMemberLoop"
+kind = "code"
+pattern = "3C FF 74 37 3C 02 73 33 4C 69 C0 B8 00 00 00 41 8B D1 4C 03 C3 83 FA 01 73 21 8B C2 48 8D 04 40 41 8B 84 80 90 07 00 00 85 C0 74 0F 3B C1 0F 84 ?? ?? ?? ?? FF C2 83 FA 01 72 DF"
+rva = 0x1507101
+
+[[site]]
+name = "Duel.AreaScaleRead"
+kind = "code"
+pattern = "F3 0F 10 35 ?? ?? ?? ?? 33 D2 48 8B 76 50 41 B8 C0 00 00 00"
+rva = 0x1512744
+
+[[site]]
+name = "Shot.IsInZoneAreaAny"
+kind = "replace"
+pattern = "48 83 EC 28 4C 8B 0D ?? ?? ?? ?? 0F 28 E0 F3 0F 10 2D ?? ?? ?? ?? 45 33 C0 0F 1F 80 00 00 00 00 41 80 F8 01 77 40"
+rva = 0x1555FA0
+steal = 0xB
+arguments = ["f32"]
+returns = "bool"
+
+[[site]]
+name = "Keeper.SaveReceive"
+kind = "code"
+pattern = "C6 83 5E 01 00 00 01 F3 44 0F 11 83 40 01 00 00 48 8D 4B 70 F3 44 0F 11 8B 44 01 00 00 48 8D 54 24 30 8B 46 04 89 41 50 33 C0 C6 83 C4 00 00 00 01"
+rva = 0x1565E50
+
+[[site]]
+name = "Shot.LongShotZone"
+kind = "code"
+pattern = "45 84 ED 0F 84 ?? ?? ?? ?? F6 46 ?? 04 E9 ?? ?? ?? ??"
+offset = 0x9
+rva = 0x157027E
+expect = "F6 46 08 04"
+
+[[site]]
+name = "Shot.LongShotKeep"
+kind = "code"
+pattern = "3C 02 74 ?? 3C 01 0F 85 ?? ?? ?? ?? 8B 46 ?? C1 E8 02 24 01 E9 ?? ?? ?? ??"
+offset = 0xC
+rva = 0x1570338
+expect = "8B 46 08 C1 E8 02 24 01"
+
+[[site]]
+name = "Input.ControlledCharaRead"
+kind = "data"
+pattern = "48 8B 05 ?? ?? ?? ?? 48 85 C0 0F 84 ?? ?? ?? ?? F6 40 79 01"
+rva = 0x159B819
+
+[[site]]
+name = "Technique.SummonEndsMetamorphOnExit"
+kind = "code"
+pattern = "B2 D6 48 8B CB E8 ?? ?? ?? ?? 84 C0 74 ?? 48 8D 8B 78 03 00 00 0F B6 41 19 3C 06 73 ?? 8B D0 48 C1 E2 04 48 83 C2 34 48 03 D1 74 ?? 83 3A 00 74 ?? 48 8B 01 48 8B D7 FF 50 30"
+rva = 0x15EAF5A
+
+[[site]]
+name = "Squad.MemberRow.MatchUnitsTestFirst"
+kind = "code"
+pattern = "66 85 C9 0F 88 ?? ?? ?? ?? 0F BF C1 3B C2 0F 8D ?? ?? ?? ?? 48 0F BF C1 48 6B C8 54 48 03 4E 68"
+rva = 0x15F2C9D
+expect = "66 85 C9 0F 88 CA 03 00 00 0F BF C1 3B C2 0F 8D BF 03 00 00 48 0F BF C1"
+
+[[site]]
+name = "Squad.MemberRow.MatchUnitsTestSecond"
+kind = "code"
+pattern = "66 45 85 F6 0F 88 ?? ?? ?? ?? 41 0F BF C6 41 3B 47 70 0F 8D ?? ?? ?? ?? 49 0F BF C6"
+rva = 0x15F31B3
+expect = "66 45 85 F6 0F 88 5E 02 00 00 41 0F BF C6 41 3B 47 70 0F 8D 50 02 00 00 49 0F BF C6"
+
+[[site]]
+name = "Squad.MemberRow.MatchUnitsSetup"
+kind = "code"
+pattern = "66 45 85 F6 0F 88 ?? ?? ?? ?? 41 0F BF C6 41 3B 44 24 70 0F 8D ?? ?? ?? ?? 49 0F BF C6"
+rva = 0x15F4060
+expect = "66 45 85 F6 0F 88 F3 01 00 00 41 0F BF C6 41 3B 44 24 70 0F 8D E4 01 00 00 49 0F BF C6"
+
+[[site]]
+name = "Squad.MemberRow.MatchUnitsLookupFirst"
+kind = "code"
+pattern = "66 85 C9 0F 88 ?? ?? ?? ?? 0F BF C1 3B C2 0F 8D ?? ?? ?? ?? 48 0F BF C1 48 6B C8 54 49 03 4C 24 68"
+rva = 0x15F6DF3
+expect = "66 85 C9 0F 88 21 01 00 00 0F BF C1 3B C2 0F 8D 16 01 00 00 48 0F BF C1"
+
+[[site]]
+name = "Squad.MemberRow.MatchUnitsLookupSecond"
+kind = "code"
+pattern = "66 85 C9 0F 88 ?? ?? ?? ?? 0F BF C1 3B C2 0F 8D ?? ?? ?? ?? 48 0F BF C1 48 6B C8 54 49 03 4E 68"
+rva = 0x15F71B8
+expect = "66 85 C9 0F 88 54 02 00 00 0F BF C1 3B C2 0F 8D 49 02 00 00 48 0F BF C1"
+
+[[site]]
+name = "Duel.ParamRead"
+kind = "code"
+pattern = "80 3D ?? ?? ?? ?? 00 0F 57 C9 8B C1 F3 48 0F 2A C8"
+rva = 0x16078B4
+
+[[site]]
+name = "Rules.LevelCap.MatchNpcUnitClamp"
+kind = "code"
+pattern = "76 ?? 66 C7 44 2E 16 01 00"
+rva = 0x16344CA
+at = 0x0
+expect = "76 07"
+
+[[site]]
+name = "Rules.LevelCap.MatchCharaBuild"
+kind = "code"
+pattern = "B8 63 00 00 00 66 44 3B F8"
+rva = 0x1634927
+at = 0x0
+expect = "B8 63 00 00 00"
+
+[[site]]
+name = "Chara.SpeedLevelSwitch"
+kind = "data"
+pattern = "41 0F B7 45 ?? 83 E8 01 74 ?? 83 E8 01 74 ?? 83 E8 01 74 ?? 83 F8 01 74 ?? F3 0F 10 05 ?? ?? ?? ?? EB ?? F3 0F 10 05 ?? ?? ?? ?? EB ?? F3 0F 10 05 ?? ?? ?? ?? EB ?? F3 0F 10 05 ?? ?? ?? ?? EB ?? F3 0F 10 05 ?? ?? ?? ?? F3 0F 59 05 ?? ?? ?? ?? B0 01 F3 41 0F 11 85 ?? ?? ?? ??"
+rva = 0x16350FE
+
+[[site]]
+name = "Technique.SummonEndsMetamorphOnSwap"
+kind = "code"
+pattern = "3B C2 75 ?? B2 D6 48 8B CB E8 ?? ?? ?? ?? 84 C0 74 ?? 48 8D 8B 78 03 00 00 0F B6 41 19 3C 06 73 ?? 8B D0 48 C1 E2 04 48 83 C2 34 48 03 D1 74 ?? 83 3A 00 74 ?? 48 8B 01 48 8D 55 97 FF 50 30"
+rva = 0x1675D9A
+
+[[site]]
+name = "Technique.GaugeRead"
+kind = "code"
+pattern = "44 8B 15 ?? ?? ?? ?? 45 85 D2 74 25 41 0F B6 C9 E8"
+rva = 0x16A61A5
+
+[[site]]
+name = "Technique.MatchAuraLoadCall"
+kind = "code"
+pattern = "E8 ?? ?? ?? ?? 49 8B 3E 48 85 FF 74 ?? 48 81 C7 94 00 00 00 BE 3A 00 00 00"
+rva = 0x16BFA19
+target_rva = 0x16B9BC0
+doc = "v7.2.1: the same site; its call reaches 0x16B9BC0"
+
+[[site]]
+name = "Scene.ManagerScan"
+kind = "data"
+pattern = "48 8B 05 ?? ?? ?? ?? 48 85 C0 74 ?? 48 83 C0 10 32 C9 66 0F 1F 44 00 ?? 48 8B 10 48 85 D2 74 ?? 81 7A ?? A1 71 63 B5"
+rva = 0x16C0A28
+
+[[site]]
+name = "Match.SoccerStateRead"
+kind = "code"
+pattern = "44 0F B6 2D ?? ?? ?? ?? 41 BC 3A 00 00 00 41 83 FD 1A"
+rva = 0x16C0C55
+
+[[site]]
+name = "Shot.LongShotFalloffCall"
+kind = "code"
+pattern = "49 8B 8A 38 01 00 00 48 85 C9 74 0F 0F 28 CE E8 ?? ?? ?? ?? 4C 8B 15"
+rva = 0x16D1407
+doc = "v7.2.1: the shot history at match manager +0x138; the call at +0x0F reaches Shot.LongShotFalloffTick 0x14CD360"
+
+# ---- port721_render: render / image / anim sites (docs/internal/game-update-v7.2.1.md)
+
+[[site]]
+name = "Render.MatchLookUniform"
+kind = "code"
+pattern = "4C 8D 4C 24 30 48 89 74 24 40 44 0F B6 C3 44 89 74 24 30"
+rva = 0x16AD390
+steal = 0xE
+doc = "v7.2.1: the same 14 bytes; the descriptor's uniform is [rbp-40h] (offset Render.MatchLookUniformBelowRbp)"
+
+[[site]]
+name = "Render.TonemapPassRateTest"
+kind = "code"
+pattern = "80 B8 61 01 00 00 00 74 13 E8 ?? ?? ?? ?? 0F 2F B0 90 02 00 00 73 ?? 40 B7 01 EB 03 40 32 FF"
+offset = 0x16
+rva = 0x1347FAA
+expect = "05"
+doc = "the post chain's tonemap choice: displacement of the jae that skips the tonemap pass at a scene tonemap rate of 0 or below"
+
+[[site]]
+name = "Match.BuildCharaLevelCall"
+kind = "call"
+pattern = "00 00 48 8D 55 7F 4C 8B 75 77 49 8B CF C6 45 7F 00 41 0F B6 7E 08 E8 ?? ?? ?? ?? 45 8B 06 44 0F B7 C8 49 8B D5"
+offset = 0x16
+rva = 0x163504C
+target_rva = 0xD8A5C0
+arguments = ["ptr", "ptr"]
+returns = "u16"
+doc = "v7.2.1: the same call (0x1635062), its callee Chara.HumanGetLevel moved to 0xD8A5C0"
+
+[[site]]
+name = "Menu.CharaCardLevelCall"
+kind = "call"
+pattern = "4C 89 74 24 20 C6 44 24 68 00 E8 ?? ?? ?? ?? 48 8B 4D 08 44 0F B7 E0"
+offset = 0xA
+rva = 0x10FFFB4
+target_rva = 0xD8A5C0
+arguments = ["ptr", "ptr"]
+returns = "u16"
+doc = "the character card data of the menus (CMND 0xE4BC89CC, 0x8AD62DA4): the level it shows"
+
+[[site]]
+name = "Menu.CharaInfoLevelCall"
+kind = "call"
+pattern = "48 8D 55 20 44 88 75 20 49 8B CF E8 ?? ?? ?? ?? 0F B7 D0 E9 ?? ?? ?? ??"
+offset = 0xB
+rva = 0xC75140
+target_rva = 0xD8A5C0
+arguments = ["ptr", "ptr"]
+returns = "u16"
+doc = "the Lua character info command (CMND 0x4375DC93), field 0: the level"
+
+[[site]]
+name = "Menu.DetailStatusLevelCall"
+kind = "call"
+pattern = "48 8D 54 24 70 C6 44 24 70 00 48 8B C8 E8 ?? ?? ?? ?? 44 0F B7 F8 45 33 C0"
+offset = 0xD
+rva = 0x10EF99F
+target_rva = 0xD8A5C0
+arguments = ["ptr", "ptr"]
+returns = "u16"
+doc = "CMND_UPDATE_STATUS_DETAILS: the level number of the status panel"
+
+[[site]]
+name = "Menu.MainStatusLevelCall"
+kind = "call"
+pattern = "48 8D 55 67 C6 45 67 00 48 8B C8 E8 ?? ?? ?? ?? 44 0F B7 E0 45 33 C0"
+offset = 0xB
+rva = 0x10EFD93
+target_rva = 0xD8A5C0
+arguments = ["ptr", "ptr"]
+returns = "u16"
+doc = "CMND_UPDATE_MAIN_STATUS: the level number of the player card"
+
+[[site]]
+name = "Menu.TeamInfoLevelCall"
+kind = "call"
+pattern = "48 85 C0 0F 84 ?? ?? ?? ?? 48 8B C8 E8 ?? ?? ?? ?? 8B D8 48 8B 0F"
+offset = 0xC
+rva = 0xC2F458
+target_rva = 0xDC2E20
+arguments = ["ptr"]
+returns = "u32"
+doc = "CMND_GET_SOCCER_TEAM_INFO, field 2: the team level every VS screen and the scoreboard show (average of its members)"
+
+[[site]]
+name = "Menu.UseCharaLevelCall"
+kind = "call"
+pattern = "C6 44 24 78 00 48 8B C8 E8 ?? ?? ?? ?? 0F B7 E8 48 8B 0D ?? ?? ?? ??"
+offset = 0x8
+rva = 0x10FB22A
+target_rva = 0xD8A5C0
+arguments = ["ptr", "ptr"]
+returns = "u16"
+doc = "the selected character panel of the menus (CMND 0x722D7998): the level it shows"
+
+[[site]]
+name = "Match.SubstitutionEvent"
+kind = "call"
+pattern = "48 8D 54 24 58 89 44 24 58 B9 3E 01 00 00 89 44 24 5C E8 ?? ?? ?? ?? 48 83 C3 04"
+offset = 0x12
+rva = 0x16E4A2D
+target_rva = 0x1592790
+arguments = ["u32", "ptr"]
+doc = "v7.2.1: the same call, its callee moved to 0x1592790 (same arguments)"
+
+[[site]]
+name = "Kizuna.SpendOnShot"
+kind = "code"
+pattern = "80 FB 01 ?? 2B 48 8B 05 ?? ?? ?? ?? 4C 69 CF 30 11 00 00 48 8B 88 ?? ?? ?? ?? 48 83 C1 60 4C 03 C9 74 0D 8B 05 ?? ?? ?? ?? 41 89 81 74 10 00 00"
+offset = 0x3
+rva = 0x16E5BD1
+expect = "77"
+doc = "v7.2.1: the side is in bl and the team index in rdi (v7.1.2: dil / rbx)"
+
+[[site]]
+name = "Kizuna.ReturnOnShot"
+kind = "code"
+pattern = "66 0F 6E F2 0F 5B F6 F3 0F 59 35 ?? ?? ?? ?? 85 D2 74 08 F3 0F 58 35 ?? ?? ?? ?? 41 0F 2F F0 ?? ?? ?? ?? ?? ?? F3 0F 11 74 24 38"
+offset = 0x1F
+rva = 0x16E5C01
+expect = "0F 86 EB 00 00 00"
+doc = "v7.2.1: the jbe reaches 2 bytes nearer (rel 0xEB, v7.1.2 0xED)"
+
+[[site]]
+name = "Input.ControlSwitchTimeRead"
+kind = "code"
+pattern = "3B C2 74 53 F3 0F 10 05 ?? ?? ?? ?? F3 0F 11 83 C0 00 00 00 0F B6 43 7A 3C 05"
+rva = 0x16F04F2
+
+[[site]]
+name = "Talk.IndexInsert"
+kind = "code"
+pattern = "89 44 24 20 66 89 74 24 24 48 8D 54 24 20 49 8D 8F 38 22 00 00 E8"
+rva = 0x17C59C5
+
+[[site]]
+name = "Menu.SceneArchiveDeletingDtor"
+kind = "code"
+anchor = { class = "game::CMenuListViewSceneArchive", slot = 0, slots = [79, 79], offset = 0x19, check = "48 81 C1 E8 03 00 00 E8 ?? ?? ?? ?? 48 8D 05 ?? ?? ?? ?? 48 89 07 48 8D 05 ?? ?? ?? ?? FF 0D ?? ?? ?? ?? 48 89 07 48 8D 05 ?? ?? ?? ?? FF 0D ?? ?? ?? ?? 48 89 07 F6 C3 01 74 0D BA 30 04 00 00" }
+rva = 0x328169
+
+[[site]]
+name = "Menu.SceneArchiveCreate"
+kind = "code"
+pattern = "33 DB 48 89 5C 24 58 48 8D 44 24 58 48 89 44 24 20 48 C7 44 24 30 30 04 00 00 48 89 5C 24 38"
+rva = 0x328263
+
+[[site]]
+name = "Event.CommandTableSort"
+kind = "code"
+pattern = "48 8D 15 ?? ?? ?? ?? 41 B9 01 00 00 00 41 BB 53 01 00 00 48 8D 42 10 41 81 F9 54 01 00 00"
+rva = 0x336C0
+
+[[site]]
+name = "Render.CreatePixelShaderCall"
+kind = "code"
+pattern = "48 8B 05 ?? ?? ?? ?? 45 33 C9 45 8B 40 08 48 8B 16 48 89 7C 24 20 48 8B 88 00 02 00 00 48 8B 01 FF 50 78 85 C0 0F 89"
+rva = 0x4B776C
+
+[[site]]
+name = "Input.PadRead"
+kind = "code"
+pattern = "48 8D 3D ?? ?? ?? ?? 48 89 7C 24 30 48 8B CF E8 ?? ?? ?? ?? 90 48 8D 05"
+rva = 0x4EBEAA
+
+[[site]]
+name = "Menu.RegistryPoolCreate"
+kind = "code"
+pattern = "41 8B 96 70 01 00 00 85 D2 74 ?? 0F B6 0D ?? ?? ?? ?? 83 E1 7F 48 8B 05 ?? ?? ?? ?? 4C 8B 04 C8 48 89 74 24 40 4C 89 44 24 48 4C 89 64 24 50 4C 89 05 ?? ?? ?? ?? C6 05 ?? ?? ?? ?? 01 45 33 C9 41 B0 01 48 8D 0D ?? ?? ?? ?? E8"
+rva = 0x5D06BA
+
+[[site]]
+name = "Audio.WasapiSharedEventInit"
+kind = "code"
+pattern = "48 8B 01 48 8D 55 E7 4C 8D 35 ?? ?? ?? ?? BE 00 00 04 00 4C 89 74 24 30 45 33 C9 48 89 54 24 28 44 8B C6 48 83 64 24 20 00 33 D2 FF 50 18"
+rva = 0x6A127D
+
+[[site]]
+name = "Audio.VoiceSelectorCopy"
+kind = "code"
+pattern = "33 DB 44 8B CB 38 98 C4 01 00 00 74 16 38 98 04 02 00 00 74 0E 4C 8D 88 C4 01 00 00 48 8D 98 04 02 00 00 48 8D 8F 48 01 00 00"
+rva = 0xF2ADD5
+expect = "33 DB 44 8B CB 38 98 C4 01 00 00 74 16 38 98 04 02 00 00 74 0E 4C 8D 88 C4 01 00 00 48 8D 98 04 02 00 00"
+doc = "the voice cue's selector copy (0xF2AD30, before Audio.PlayCharaVoice): a speaker with no voice selector (chara +0x1C4 or +0x204 empty) passes NULL to snprintf(\"%s\"), which writes \"(null)\" into both the selector and the label, and CRI then warns W2020120107 / W2013080942 Specified selector '(null)' is not found"
+
+[[site]]
+name = "Ball.GlobalRead"
+kind = "data"
+pattern = "48 8B 05 ?? ?? ?? ?? 48 85 C0 75 0A 44 0F 28 35 ?? ?? ?? ?? EB 08 44 0F 28 B0 F0 15 00 00"
+rva = 0x8ED32
+
+[[site]]
+name = "Render.CreateDeferredContext"
+kind = "code"
+pattern = "4C 8D 05 ?? ?? ?? ?? 4C 89 45 ?? 4C 8D 3D ?? ?? ?? ?? 48 8D 35 ?? ?? ?? ?? 48 89 75 ?? 41 BE 00 08 00 00 41 BC 00 40 00 00 66 90 48 8B 05 ?? ?? ?? ?? 48 8B 88 ?? ?? ?? ?? 8B FA 4D 8D 04 F8 48 8B 01 33 D2 FF 90 ?? ?? ?? ??"
+rva = 0xB4B5A5
+
+[[site]]
+name = "Rules.BeanCap.LuaGetBeansCap"
+kind = "code"
+pattern = "8D 34 45 EE FF FF FF 49 8B 0E"
+rva = 0xBF3A89
+at = 0x0
+expect = "8D 34 45 EE FF FF FF"
+
+[[site]]
+name = "Route.RpgRead"
+kind = "data"
+pattern = "48 83 EC 28 4C 8B C1 83 FA 01 73 07 32 C0 48 83 C4 28 C3 8B 49 08 48 89 5C 24 20 48 8B 1D ?? ?? ?? ?? 8D 51 01 41 03 50 0C 8D 41 01 49 8B 08 41 89 40 08 E8 ?? ?? ?? ?? 85 C0 0F 95 C0 88 83 24 27 00 00"
+rva = 0xBFF9F0
+
+[[site]]
+name = "Ball.OwnerRead"
+kind = "data"
+pattern = "48 8B 05 ?? ?? ?? ?? 33 D2 48 85 C0 74 09 39 88 94 14 00 00 0F 94 C2"
+rva = 0xC2D7AA
+
+[[site]]
+name = "Squad.MemberRow.LuaMemberField"
+kind = "code"
+pattern = "66 85 C9 0F 88 ?? ?? ?? ?? 0F BF C1 45 33 E4 3B C2 7D ?? 48 0F BF C1"
+rva = 0xC3151C
+expect = "66 85 C9 0F 88 5F 08 00 00 0F BF C1 45 33 E4 3B C2 7D 0E 48 0F BF C1"
+
+[[site]]
+name = "Rules.LevelCap.TeamMemberInfoClamp"
+kind = "code"
+pattern = "B9 63 00 00 00 66 44 3B F9"
+rva = 0xC316E5
+at = 0x0
+expect = "B9 63 00 00 00"
+
+[[site]]
+name = "Rules.LevelCap.TeamMemberInfoClampCopies"
+kind = "code"
+pattern = "B9 63 00 00 00 BF 01 00 00 00"
+rva = 0xC31915
+at = 0x0
+count = 0x2
+expect = "B9 63 00 00 00"
+
+[[site]]
+name = "Squad.MemberRow.LuaTeamCaptain"
+kind = "code"
+pattern = "66 03 CA 78 ?? 0F BF C1 41 3B 46 70 7D ?? 48 0F BF C1"
+rva = 0xC32064
+expect = "66 03 CA 78 24 0F BF C1 41 3B 46 70 7D 1B 48 0F BF C1"
+
+[[site]]
+name = "Squad.MemberRow.LuaTeamMember"
+kind = "code"
+pattern = "66 85 DB 0F 88 ?? ?? ?? ?? 0F BF C3 3B C1 0F 8D ?? ?? ?? ?? 48 0F BF C3"
+rva = 0xC3330C
+expect = "66 85 DB 0F 88 2D 01 00 00 0F BF C3 3B C1 0F 8D 22 01 00 00 48 0F BF C3"
+
+[[site]]
+name = "Rules.LevelCap.LuaSetLevelChara"
+kind = "code"
+pattern = "B8 63 00 00 00 66 3B D8 76 ?? 0F B7 D8 41 BF 01 00 00 00 41 3B DF 44 0F 47 FB 45 3B EF"
+rva = 0xC462AD
+at = 0x0
+expect = "B8 63 00 00 00"
+
+[[site]]
+name = "Rules.LevelCap.LuaHandlerOneFirst"
+kind = "code"
+pattern = "41 BF 63 00 00 00 45 0F B7 E7"
+rva = 0xC72CE3
+at = 0x0
+expect = "41 BF 63 00 00 00"
+
+[[site]]
+name = "Rules.LevelCap.LuaHandlerOneSecond"
+kind = "code"
+pattern = "B8 63 00 00 00 66 3B D8 76 ?? 0F B7 D8 41 BF 01 00 00 00 41 3B DF 44 0F 47 FB 45 3B E7"
+rva = 0xC72E09
+at = 0x0
+expect = "B8 63 00 00 00"
+
+[[site]]
+name = "Rules.LevelCap.CharaInfo"
+kind = "code"
+pattern = "BB 63 00 00 00 48 8D 55 20"
+rva = 0xC7542B
+at = 0x0
+expect = "BB 63 00 00 00"
+
+[[site]]
+name = "Rules.LevelCap.CharaInfoLevelField"
+kind = "code"
+pattern = "BB 63 00 00 00 0F B7 D3"
+rva = 0xC75C10
+at = 0x0
+expect = "BB 63 00 00 00"
+
+[[site]]
+name = "Rules.LevelCap.LuaHandlerTwoFirst"
+kind = "code"
+pattern = "41 BD 63 00 00 00 41 0F B7 DD"
+rva = 0xC76BAC
+at = 0x0
+expect = "41 BD 63 00 00 00"
+
+[[site]]
+name = "Rules.LevelCap.LuaHandlerTwoSecond"
+kind = "code"
+pattern = "B8 63 00 00 00 66 3B D8 76 ?? 0F B7 D8 41 BD 01 00 00 00"
+rva = 0xC76CC8
+at = 0x0
+expect = "B8 63 00 00 00"
+
+[[site]]
+name = "Render.BrightFadeRead"
+kind = "data"
+pattern = "48 8B C4 48 89 70 18 41 56 48 83 EC 70 4C 8B F1 83 FA 02 0F 82 30 01 00 00 48 8B 35 ?? ?? ?? ?? 48 85 F6 0F 84"
+rva = 0xC85920
+
+[[site]]
+name = "Anim.SetActionAnchor"
+kind = "code"
+pattern = "0F 57 C0 48 8D 05 ?? ?? ?? ?? 33 DB 48 89 45 87 48 8D 05 ?? ?? ?? ?? 0F 29 44 24 20 48 89 45 A7 8B CE 48 8D 05 ?? ?? ?? ?? 0F 29 44 24 30 48 89 45 C7 0F 29 44 24 40 48 89 5D 8F 66 0F 7F 45 97 48 89 5D AF 66 0F 7F 45 B7 48 89 5D CF 66 0F 7F 45 D7 48 89 5D F3 88 5D FF 88 5D 01 E8 ?? ?? ?? ?? 89 45 FB 48 8D 54 24 20 45 85 F6 F3 0F 11 7C 24 20 B8 10 00 00 00 F3 0F 11 74 24 28 0F 44 D8 89 7D E7 83 E3 DF 44 88 7D 00 45 33 C0 89 5D EB 8B CE 44 88 65 02 C7 45 EF 00 00 00 00 C7 44 24 24 00 00 00 00 C6 44 24 2C 01 E8 ?? ?? ?? ??"
+rva = 0xC8AA23
+
+[[site]]
+name = "Rules.LevelCap.LuaMenuHandlerOne"
+kind = "code"
+pattern = "B8 63 00 00 00 4C 8B 47 08 41 8D 4F 01 44 0F B7 C8 45 8B 40 10 E8 ?? ?? ?? ?? 49 8B 0E"
+rva = 0xCE2A31
+at = 0x0
+expect = "B8 63 00 00 00"
+
+[[site]]
+name = "Rules.LevelCap.LuaMenuHandlerTwo"
+kind = "code"
+pattern = "B8 63 00 00 00 8D 4D 01"
+rva = 0xCE2CE0
+at = 0x0
+expect = "B8 63 00 00 00"
+
+[[site]]
+name = "Menu.DebugListRowCondition"
+kind = "call"
+pattern = "4A 8D 04 82 48 03 C8 74 09 E8 ?? ?? ?? ?? 84 C0 74 37"
+offset = 0x9
+rva = 0xD6D98E
+target_rva = 0xDD0ED0
+arguments = ["ptr"]
+returns = "bool"
+
+[[site]]
+name = "Chronicle.ClearTest"
+kind = "call"
+pattern = "40 0F B6 D6 89 5C 24 20 48 8D 4C 24 20 E8 ?? ?? ?? ?? 84 C0 75 14"
+offset = 0xD
+rva = 0xD6D9C1
+target_rva = 0x16E2000
+arguments = ["ptr", "u8"]
+returns = "bool"
+
+[[site]]
+name = "Rules.LevelCap.AddExp"
+kind = "code"
+pattern = "41 BE 63 00 00 00 45 0F B7 FE"
+rva = 0xD8070E
+at = 0x0
+expect = "41 BE 63 00 00 00"
+
+[[site]]
+name = "Rules.LevelCap.SetLevel"
+kind = "code"
+pattern = "B8 63 00 00 00 0F B7 C0"
+rva = 0xD80CA7
+at = 0x0
+expect = "B8 63 00 00 00"
+
+[[site]]
+name = "Rules.LevelCap.GetCapWrapperFirst"
+kind = "code"
+pattern = "B8 63 00 00 00 48 83 C4 28 C3 CC CC CC CC CC CC CC CC CC"
+rva = 0xD81A5D
+at = 0x0
+expect = "B8 63 00 00 00"
+
+[[site]]
+name = "Rules.LevelCap.ClampLevel"
+kind = "code"
+pattern = "B8 63 00 00 00 48 8B 4B 08"
+rva = 0xD84FE7
+at = 0x0
+expect = "B8 63 00 00 00"
+
+[[site]]
+name = "Rules.LevelCap.IsLevelInRange"
+kind = "code"
+pattern = "B9 63 00 00 00 66 39 48 0C"
+rva = 0xD8505E
+at = 0x0
+expect = "B9 63 00 00 00"
+
+[[site]]
+name = "Rules.LevelCap.ClampLevelRefresh"
+kind = "code"
+pattern = "B8 63 00 00 00 48 8B 4F 08"
+rva = 0xD8557D
+at = 0x0
+expect = "B8 63 00 00 00"
+
+[[site]]
+name = "Rules.BeanCap.ClampBeans"
+kind = "code"
+pattern = "8D 1C 5D EE FF FF FF EB ??"
+rva = 0xD85CEC
+at = 0x0
+expect = "8D 1C 5D EE FF FF FF"
+
+[[site]]
+name = "Rules.LevelCap.LevelPoolClamp"
+kind = "code"
+pattern = "BE 63 00 00 00 3B CE 66 0F 42 F1"
+rva = 0xD8A61C
+at = 0x0
+expect = "BE 63 00 00 00"
+
+[[site]]
+name = "Rules.LevelCap.PreviewLevelAfterExp"
+kind = "code"
+pattern = "41 BE 63 00 00 00 4C 8B 47 08"
+rva = 0xD8ACA3
+at = 0x0
+expect = "41 BE 63 00 00 00"
+
+[[site]]
+name = "Passive.TeamBuildTypeSelector"
+kind = "mid"
+pattern = "41 BE 01 00 00 00 48 85 D2 74 0E 4C 8B CF 45 8B C6 49 8B CD E8 ?? ?? ?? ?? 4C 89 6D D7 48 8D 05 ?? ?? ?? ?? 48 89 45 CF"
+offset = 0xB
+rva = 0xDA3BCF
+steal = 0x6
+
+[[site]]
+name = "Passive.TeamBuildTypeCounts"
+kind = "mid"
+pattern = "33 FF 41 8D 47 01 41 FF C7 44 89 7D DF 41 3B 45 08 48 8B 75 C7 0F 85 ?? ?? ?? ?? 41 BE 01 00 00 00 48 8B 05 ?? ?? ?? ??"
+offset = 0x21
+rva = 0xDA3D01
+steal = 0x7
+relocs = [{ at = 0x3, next = 0x7 }]
+
+[[site]]
+name = "Party.LogicalToPhysical"
+kind = "code"
+pattern = "0F B6 C2 48 8D 0D ?? ?? ?? ?? 0F B6 04 08 C3 CC CC CC CC CC CC CC CC CC CC"
+rva = 0xDACA60
+arguments = ["ptr", "u8"]
+returns = "u8"
+
+[[site]]
+name = "Shop.RowCondition"
+kind = "call"
+pattern = "49 8B 4E 58 E8 ?? ?? ?? ?? 84 C0 74 59 41 8B 16 48 8D 4B 38"
+offset = 0x4
+rva = 0xDBD863
+target_rva = 0xDD0ED0
+arguments = ["ptr"]
+returns = "bool"
+doc = "v7.2.1: the same call, its callee moved to 0xDD0ED0 (same body)"
+
+[[site]]
+name = "BattleBay.EvalCondition"
+kind = "code"
+pattern = "48 8B C1 C3 CC CC CC CC 48 81 EC 48 02 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4"
+offset = 0x8
+rva = 0xDD0EC8
+arguments = ["ptr"]
+returns = "bool"
+
+[[site]]
+name = "Rules.LevelCap.GrowthTableAnchors"
+kind = "code"
+pattern = "0F 87 ?? ?? ?? ?? 44 0F B6 8C 24 A0 00 00 00"
+rva = 0xDF96A1
+at = 0x0
+expect = "0F 87 FD 00 00 00"
+
+[[site]]
+name = "Squad.MemberRow.MemberLevel"
+kind = "code"
+pattern = "66 45 85 C0 78 ?? 41 0F BF C0 41 3B 42 70 7D ?? 49 0F BF C0"
+rva = 0xE25D05
+expect = "66 45 85 C0 78 18 41 0F BF C0 41 3B 42 70 7D 0E 49 0F BF C0"
+
+[[site]]
+name = "Rules.LevelCap.TeamMemberOffsetClamp"
+kind = "code"
+pattern = "B9 63 00 00 00 66 44 3B C9 B8 01 00 00 00 66 41 0F 4C C9 66 3B C8 66 0F 4F C1 C3 CC"
+rva = 0xE25D45
+at = 0x0
+expect = "B9 63 00 00 00"
+
+[[site]]
+name = "Rules.LevelCap.TeamMemberOffsetClampSecond"
+kind = "code"
+pattern = "B9 63 00 00 00 66 44 3B C9 B8 01 00 00 00 66 41 0F 4C C9 66 3B C8 66 0F 4F C1 C3 33 C0"
+rva = 0xE25D8B
+at = 0x0
+expect = "B9 63 00 00 00"
+
+[[site]]
+name = "Squad.MemberRow.MemberRarity"
+kind = "code"
+pattern = "4D 0F BF D0 45 33 C0 66 45 85 D2 78 ?? 44 3B 51 70 7D ??"
+rva = 0xE25DF0
+expect = "4D 0F BF D0 45 33 C0 66 45 85 D2 78 10 44 3B 51 70 7D 0A"
+
+[[site]]
+name = "Squad.MemberRow.SliceLookup"
+kind = "code"
+pattern = "66 85 D2 78 ?? 0F BF C2 41 3B 46 70 7D ?? 48 0F BF C2 48 6B C8 54"
+rva = 0xE4D942
+expect = "66 85 D2 78 29 0F BF C2 41 3B 46 70 7D 20 48 0F BF C2"
+
+[[site]]
+name = "Rules.LevelCap.GetCapWrapperSecond"
+kind = "code"
+pattern = "B8 63 00 00 00 48 83 C4 28 C3 CC CC CC CC CC CC CC CC 44 88 4C 24 20"
+rva = 0xE7A6AE
+at = 0x0
+expect = "B8 63 00 00 00"
+
+[[site]]
+name = "Rules.BeanCap.ForLevel"
+kind = "code"
+pattern = "8D 04 4D EE FF FF FF C3"
+rva = 0xE7BA35
+at = 0x0
+expect = "8D 04 4D EE FF FF FF"
+
+[[site]]
+name = "Board.RouteToggle"
+kind = "code"
+pattern = "48 63 C1 42 88 BC 00 47 01 00 00 85 C9 75 36 41 FF 80 AC 01 00 00 41 83 B8 AC 01 00 00 02 72 25 41 89 88 AC 01 00 00"
+rva = 0xE7BC70
+
+[[site]]
+name = "Board.RouteToggleIncrement"
+kind = "code"
+pattern = "48 63 C1 42 88 BC 00 47 01 00 00 85 C9 75 36 41 ?? ?? AC 01 00 00 41 83 B8 AC 01 00 00 02 72 25 41 89 88 AC 01 00 00"
+offset = 0xF
+rva = 0xE7BC70
+expect = "41 FF 80 AC 01 00 00"
+
+[[site]]
+name = "Chara.IllegalTest"
+kind = "code"
+pattern = "48 85 C0 ?? 12 80 78 6B 00 0F 94 C0 48 8B 5C 24 38"
+rva = 0xE7BF58
+
+[[site]]
+name = "Rules.BeanCap.CapCheckSecond"
+kind = "code"
+pattern = "8D 2C 6D EE FF FF FF 77 ??"
+rva = 0xE830DF
+at = 0x0
+expect = "8D 2C 6D EE FF FF FF"
+
+[[site]]
+name = "Rules.LevelCap.NonStoryMax"
+kind = "code"
+pattern = "B8 63 00 00 00 48 83 C4 40"
+rva = 0xE85CAC
+at = 0x0
+expect = "B8 63 00 00 00"
+
+[[site]]
+name = "Rules.BeanCap.CapCheckThird"
+kind = "code"
+pattern = "8D 04 45 EE FF FF FF 48 83 C4 28"
+rva = 0xE8A8B1
+at = 0x0
+expect = "8D 04 45 EE FF FF FF"
+doc = "v7.2.1: the bean cap getter 0xE8A870 (also used where Rules.BeanCap.CapCheckFirst / RefreshBeansParam / MenuSecond inlined the formula)"
+
+[[site]]
+name = "Rules.BeanCap.SlotsFirst"
+kind = "code"
+pattern = "44 8D 34 45 EE FF FF FF 83 F8 09"
+rva = 0xE8AB46
+at = 0x0
+expect = "44 8D 34 45 EE FF FF FF"
+
+[[site]]
+name = "Rules.BeanCap.SlotsSecond"
+kind = "code"
+pattern = "44 8D 34 45 EE FF FF FF EB 05 33 C0 44 8B F0 48 8D 4D 48 89 5D 48 E8"
+rva = 0xE8AC54
+at = 0x0
+count = 0x2
+expect = "44 8D 34 45 EE FF FF FF"
+doc = "v7.2.1: the second and third bean slot blocks are identical copies (0xE8AC54, 0xE8AD61)"
+
+[[site]]
+name = "Rules.BeanCap.TeamAutoEquipFirst"
+kind = "code"
+pattern = "8D 04 45 EE FF FF FF 89 44 24 74"
+rva = 0xE8BA78
+at = 0x0
+expect = "8D 04 45 EE FF FF FF"
+
+[[site]]
+name = "Rules.BeanCap.TeamAutoEquipSecond"
+kind = "code"
+pattern = "44 8D 14 45 EE FF FF FF"
+rva = 0xE8C4BD
+at = 0x0
+expect = "44 8D 14 45 EE FF FF FF"
+
+[[site]]
+name = "Rules.BeanCap.TeamAutoEquipThird"
+kind = "code"
+pattern = "8D 14 55 EE FF FF FF 77 ??"
+rva = 0xE8C571
+at = 0x0
+expect = "8D 14 55 EE FF FF FF"
+
+[[site]]
+name = "Squad.CountDiamondStaffInSwap"
+kind = "code"
+pattern = "E8 ?? ?? ?? ?? 48 85 C0 74 ?? 48 8B 48 08 83 79 10 08 75 ?? FF C7 48 83 C3 10 48 83 EE 01 75 ?? 48 8B 74 24 60"
+offset = 0x14
+rva = 0xEA3C40
+expect = "FF C7"
+
+[[site]]
+name = "BattleBay.RosterRowsRead"
+kind = "code"
+pattern = "41 0F B7 58 28 49 89 73 E0 33 F6 4D 89 73 D0 45 33 F6 66 89 5C 24 ?? 89 44 24 ?? 39 44 24 ?? 0F 86 ?? ?? ?? ?? 8B 54 24 ?? 41 0F 29 73 B8 66 0F 6F 35 ?? ?? ?? ?? 4D 89 6B D8 4D 89 7B C8 0F 1F 44 00 00 48 0F BF DB 85 DB 0F 88 ?? ?? ?? ?? 41 3B 59 70 0F 8D ?? ?? ?? ?? 4C 6B FB 54 48 8B C3 4D 03 79 68"
+rva = 0xEA44FD
+
+[[site]]
+name = "Squad.MemberRow.SetupRoster"
+kind = "code"
+pattern = "48 0F BF DB 85 DB 0F 88 ?? ?? ?? ?? 41 3B 59 70 0F 8D ?? ?? ?? ?? 4C 6B FB 54 48 8B C3"
+rva = 0xEA4540
+expect = "48 0F BF DB 85 DB 0F 88 2E 05 00 00 41 3B 59 70 0F 8D 24 05 00 00"
+
+[[site]]
+name = "Rules.LevelCap.SetupRosterClamp"
+kind = "code"
+pattern = "B8 63 00 00 00 66 3B C8"
+rva = 0xEA458C
+at = 0x0
+expect = "B8 63 00 00 00"
+
+[[site]]
+name = "Squad.MemberRow.SetupRosterLevel"
+kind = "code"
+pattern = "0F B6 50 08 48 0F BF 44 24 34 66 85 C0 78 ?? 41 3B 59 70 7D ??"
+offset = 4
+rva = 0xEA45E7
+expect = "48 0F BF 44 24 34 66 85 C0 78 3C"
+doc = "v7.2.1: the row is reloaded from the stack (movsx rax, word [rsp+34h]) and tested after the load"
+
+[[site]]
+name = "BattleBay.RosterParamRead"
+kind = "code"
+pattern = "45 8B 47 ?? 66 0F 1F 44 00 ?? 44 3B 40 ?? 74 ?? 48 83 C0 0C"
+rva = 0xEA47A6
+
+[[site]]
+name = "BattleBay.RosterSlotRead"
+kind = "code"
+pattern = "41 0F B6 47 ?? 88 45 ?? 41 0F B6 47 ?? 66 89 45 ?? 41 8B 47 ?? 83 C8 40 4C 89 AD ?? ?? ?? ??"
+rva = 0xEA4803
+
+[[site]]
+name = "Squad.MemberRow.TeamRoster"
+kind = "code"
+missing = true
+why = "v7.2.1: the team roster has one member loop, Squad.MemberRow.FillerRoster"
+
+[[site]]
+name = "Squad.MemberRow.FillerRoster"
+kind = "code"
+pattern = "49 0F BF C8 85 C9 0F 88 ?? ?? ?? ?? 41 3B 4C 24 70 0F 8D ?? ?? ?? ?? 4C 6B F1 54"
+rva = 0xEA6950
+expect = "49 0F BF C8 85 C9 0F 88 05 03 00 00 41 3B 4C 24 70 0F 8D FA 02 00 00"
+doc = "v7.2.1: the team roster's member loop (one loop: the level / rarity of the row inlined)"
+
+[[site]]
+name = "Rules.LevelCap.FillerRosterClamp"
+kind = "code"
+pattern = "B9 63 00 00 00 66 3B C1"
+rva = 0xEA6987
+at = 0x0
+expect = "B9 63 00 00 00"
+
+[[site]]
+name = "Squad.MemberRow.FillerRosterSign"
+kind = "code"
+pattern = "66 45 85 C0 78 ?? 49 0F BF C0 48 6B D0 54"
+rva = 0xEA69AF
+expect = "66 45 85 C0 78 32 49 0F BF C0"
+doc = "v7.2.1: the sign test and the row read of the rarity branch are one block (FillerRosterBranch merged into it)"
+
+[[site]]
+name = "Squad.MemberRow.FillerRosterBranch"
+kind = "code"
+missing = true
+why = "v7.2.1: merged into Squad.MemberRow.FillerRosterSign (one test-and-read block)"
+
+[[site]]
+name = "Squad.DiamondCardsInTeamTest"
+kind = "code"
+pattern = "E8 ?? ?? ?? ?? 48 85 C0 74 ?? 48 8B 40 08 83 78 10 08 75 ?? FF C7 FE C3"
+offset = 0x14
+rva = 0xEA8814
+expect = "FF C7"
+
+[[site]]
+name = "Squad.HeroCardsInTeamTest"
+kind = "code"
+pattern = "E8 ?? ?? ?? ?? 48 85 C0 74 ?? 48 8B 48 08 8B 51 10 83 EA 05 74 ?? 83 EA 01 74 ?? 83 FA 01 75 ?? FF C7 FE C3"
+offset = 0x20
+rva = 0xEA88EF
+expect = "FF C7"
+
+[[site]]
+name = "Squad.MemberRow.PartyCopyFirst"
+kind = "code"
+pattern = "48 0F BF C0 85 C0 0F 88 ?? ?? ?? ?? 48 8D 4F 68 48 89 4D 80 3B 41 08 0F 8D ?? ?? ?? ??"
+rva = 0xEB02A0
+expect = "48 0F BF C0 85 C0 0F 88 B8 0C 00 00 48 8D 4F 68 48 89 4D 80 3B 41 08 0F 8D A7 0C 00 00"
+
+[[site]]
+name = "Squad.MemberRow.PartyCopy"
+kind = "code"
+pattern = "48 0F BF D8 44 8B 5F 08 41 3B DB 7D ??"
+rva = 0xEB0364
+expect = "48 0F BF D8"
+
+[[site]]
+name = "Rules.LevelCap.PartyLevelBonusClamp"
+kind = "code"
+pattern = "B9 63 00 00 00 66 41 03 46 04"
+rva = 0xEB038C
+at = 0x0
+expect = "B9 63 00 00 00"
+
+[[site]]
+name = "Squad.MemberRow.PartyCopySign"
+kind = "code"
+pattern = "66 83 7D 90 00 4C 8B D1 7C ?? 41 3B DB 7D ??"
+rva = 0xEB03CF
+expect = "66 83 7D 90 00 4C 8B D1 7C 68"
+
+[[site]]
+name = "Rules.LevelCap.PartyLevel"
+kind = "code"
+pattern = "B8 63 00 00 00 8B 4C 24 38"
+rva = 0xEB0720
+at = 0x0
+expect = "B8 63 00 00 00"
+
+[[site]]
+name = "Squad.HeroCardsValidate"
+kind = "code"
+pattern = "E8 ?? ?? ?? ?? 48 85 C0 74 ?? 48 8B 48 08 8B 51 10 83 EA 05 74 ?? 83 EA 01 74 ?? 83 FA 01 75 ?? FF C5 FE C3"
+offset = 0x20
+rva = 0xEB1A1E
+expect = "FF C5"
+
+[[site]]
+name = "Squad.DiamondCardsValidate"
+kind = "code"
+pattern = "E8 ?? ?? ?? ?? 48 85 C0 74 ?? 48 8B 40 08 83 78 10 08 75 ?? FF C5 FE C3"
+offset = 0x14
+rva = 0xEB1AE1
+expect = "FF C5"
+
+[[site]]
+name = "Squad.CountHeroCards"
+kind = "code"
+pattern = "E8 ?? ?? ?? ?? 48 85 C0 74 ?? 48 8B 48 08 8B 49 10 83 E9 05 74 ?? 83 E9 01 74 ?? 83 F9 01 75 ?? FF C7 48 83 C3 10"
+offset = 0x20
+rva = 0xEB2450
+expect = "FF C7"
+
+[[site]]
+name = "Squad.CountDiamondCards"
+kind = "code"
+pattern = "E8 ?? ?? ?? ?? 48 85 C0 74 ?? 48 8B 48 08 83 79 10 08 75 ?? FF C7 48 83 C3 10 48 83 EE 01 75 ?? 48 8B 74 24 68"
+offset = 0x14
+rva = 0xEB2550
+expect = "FF C7"
+
+[[site]]
+name = "Squad.CountDiamondStaff"
+kind = "code"
+pattern = "E8 ?? ?? ?? ?? 48 85 C0 74 ?? 48 8B 40 08 83 78 10 08 75 ?? FF C3 48 83 C7 10"
+offset = 0x14
+rva = 0xEB2650
+expect = "FF C3"
+
+[[site]]
+name = "Squad.DiamondCardsInMatchTest"
+kind = "code"
+pattern = "E8 ?? ?? ?? ?? 48 85 C0 74 ?? 48 8B 40 08 83 78 10 08 75 ?? FF C7 48 83 EB 80"
+offset = 0x14
+rva = 0xEB9C61
+expect = "FF C7"
+
+[[site]]
+name = "Squad.HeroCardsInMatchTest"
+kind = "code"
+pattern = "E8 ?? ?? ?? ?? 48 85 C0 74 ?? 48 8B 48 08 8B 41 10 83 E8 05 74 ?? 83 E8 01 74 ?? 83 F8 01 75 ?? FF C7 48 83 EB 80"
+offset = 0x20
+rva = 0xEB9D0F
+expect = "FF C7"
+
+[[site]]
+name = "Squad.HeroCardsInMatchValidate"
+kind = "code"
+pattern = "E8 ?? ?? ?? ?? 48 85 C0 74 ?? 48 8B 48 08 8B 51 10 83 EA 05 74 ?? 83 EA 01 74 ?? 83 FA 01 75 ?? FF C6 48 83 EB 80"
+offset = 0x20
+rva = 0xEBA17F
+expect = "FF C6"
+
+[[site]]
+name = "Squad.DiamondCardsInMatchValidate"
+kind = "code"
+pattern = "E8 ?? ?? ?? ?? 48 85 C0 74 ?? 48 8B 40 08 83 78 10 08 75 ?? FF C6 48 83 EB 80"
+offset = 0x14
+rva = 0xEBA222
+expect = "FF C6"
+
+[[site]]
+name = "Technique.SkillUsed"
+kind = "data"
+pattern = "40 53 41 54 48 83 EC 38 4C 8B 05 ?? ?? ?? ?? 4C 8B E2 8B D9"
+rva = 0xEC0DB0
+steal = 0xF
+relocs = [{ at = 0xB, next = 0xF }]
+arguments = ["u32", "ptr"]
+returns = "u64"
+
+[[site]]
+name = "Squad.MemberRow.EventSliceWalk"
+kind = "code"
+pattern = "66 45 85 F6 0F 88 ?? ?? ?? ?? 41 0F BF C6 3B 46 70 0F 8D ?? ?? ?? ?? 49 0F BF C6"
+rva = 0xF0EF00
+expect = "66 45 85 F6 0F 88 16 01 00 00 41 0F BF C6 3B 46 70 0F 8D 09 01 00 00 49 0F BF C6"
+
+[[site]]
+name = "Talk.IndexFind"
+kind = "code"
+pattern = "41 38 B6 80 22 00 00 0F 84 ?? ?? ?? ?? 49 8D 8E 38 22 00 00 89 44 24 34 48 8D 54 24 34 E8"
+rva = 0xF1817B
+
+[[site]]
+name = "Squad.MemberRow.EventActors"
+kind = "code"
+pattern = "66 85 C9 78 ?? 0F BF C1 41 3B 45 70 7D ?? 48 0F BF C1"
+rva = 0xF252A0
+expect = "66 85 C9 78 28 0F BF C1 41 3B 45 70 7D 1F 48 0F BF C1"
+
+[[site]]
+name = "Squad.MemberRow.EventSliceRead"
+kind = "code"
+pattern = "66 45 85 F6 0F 88 ?? ?? ?? ?? 41 0F BF C6 3B 47 70 0F 8D ?? ?? ?? ?? 49 0F BF C6 4C 6B E8 54"
+rva = 0xF45900
+expect = "66 45 85 F6 0F 88 65 01 00 00 41 0F BF C6 3B 47 70 0F 8D 58 01 00 00 49 0F BF C6"
+
+[[site]]
+name = "Menu.CtrlEventConfigRead"
+kind = "code"
+pattern = "C7 44 24 60 31 D9 BC F5 BA ?? ?? ?? ?? 48 8D 4C 24 60 ?? ?? ?? ?? ?? 8B D8"
+rva = 0xF96B5B
+
+[[site]]
+name = "Menu.RegistryConfigRead"
+kind = "code"
+pattern = "C7 44 24 60 FA 89 83 B4 BA ?? ?? ?? ?? 48 8D 4C 24 60 ?? ?? ?? ?? ?? 89 05 ?? ?? ?? ??"
+rva = 0xF95248
+
+[[site]]
+name = "Rules.BeanCap.MenuFirst"
+kind = "code"
+pattern = "8D 04 45 EE FF FF FF 77 ??"
+rva = 0xFEB5E2
+at = 0x0
+expect = "8D 04 45 EE FF FF FF"
+
+[[site]]
+name = "Board.RoleMedalSlotLight"
+kind = "code"
+anchor = { class = "game::AbilityLearningBoardMenu", slot = 25, slots = [69, 69], call = 16, check = "E8 ?? ?? ?? ?? 81 FB 0C E6 9F C1 74 ?? 80 7D ?? 00 75 ?? 42 80 7C B6 ?? 00 74 ?? 66 83 F8 ?? 72 ?? B0 01" }
+offset = 0x1E
+rva = 0xFFC137
+expect = "0A"
+
+[[site]]
+name = "Board.RoleMedalSlotDecideRole"
+kind = "code"
+anchor = { class = "game::AbilityLearningBoardMenu", slot = 30, slots = [69, 69], call = 20, offset = 0x11, check = "85 C9 B8 0A 00 00 00 BB 1E 00 00 00 48 8D 8E ?? ?? ?? ?? 66 0F 45 D8 E8 ?? ?? ?? ?? 44 0F B7 E0 66 44 3B E3 0F 83 ?? ?? ?? ??" }
+offset = 0x3
+rva = 0xFFCE50
+expect = "0A 00 00 00"
+
+[[site]]
+name = "Board.RoleMedalSlotDecide"
+kind = "code"
+anchor = { class = "game::AbilityLearningBoardMenu", slot = 30, slots = [69, 69], call = 20, offset = 0x11, check = "85 C9 B8 0A 00 00 00 BB 1E 00 00 00 48 8D 8E ?? ?? ?? ?? 66 0F 45 D8 E8 ?? ?? ?? ?? 44 0F B7 E0 66 44 3B E3 0F 83 ?? ?? ?? ??" }
+offset = 0x8
+rva = 0xFFCE50
+expect = "1E 00 00 00"
+
+[[site]]
+name = "Board.RoleMedalSlotStateRole"
+kind = "code"
+anchor = { class = "game::AbilityLearningBoardMenu", slot = 30, slots = [69, 69], call = 30, offset = 0x5, check = "84 DB 75 09 BB ?? ?? ?? ?? 84 C0 74 05 BB ?? ?? ?? ?? 66 44 3B E3 73 22" }
+offset = 0xE
+rva = 0xFFCFA9
+expect = "0A 00 00 00"
+
+[[site]]
+name = "Board.RoleMedalSlotState"
+kind = "code"
+anchor = { class = "game::AbilityLearningBoardMenu", slot = 30, slots = [69, 69], call = 30, offset = 0x5, check = "84 DB 75 09 BB ?? ?? ?? ?? 84 C0 74 05 BB ?? ?? ?? ?? 66 44 3B E3 73 22" }
+offset = 0x5
+rva = 0xFFCFA9
+expect = "1E 00 00 00"
+
+[[site]]
+name = "Board.RoleMedalPieceOpen"
+kind = "code"
+anchor = { class = "game::AbilityLearningBoardMenu", slot = 30, slots = [69, 69], call = 44, offset = 0x5, check = "83 F8 04 77 ?? 48 8D 8E ?? ?? ?? ?? E8 ?? ?? ?? ?? 66 83 F8 1E 72 ?? 41 B0 01" }
+offset = 0x14
+rva = 0xFFD14D
+expect = "1E"
+
+[[site]]
+name = "Board.RoleMedalPieceUpdate"
+kind = "code"
+pattern = "48 8B 40 08 48 85 C0 74 0A 66 83 B8 E8 01 00 00 ?? 73 18 45 85 F6 75 13"
+offset = 0x10
+rva = 0xFFF38B
+expect = "1E"
+
+[[site]]
+name = "Rules.BeanCap.MenuThird"
+kind = "code"
+anchor = { class = "game::AbilityLearningSetBeansMenu", slot = 43, slots = [55, 55], call = 22, offset = 0xB, check = "8D 0C 4D EE FF FF FF 77 ?? 8B CB" }
+rva = 0x10069F0
+at = 0x0
+expect = "8D 0C 4D EE FF FF FF"
+
+[[site]]
+name = "Rules.BeanCap.MenuFourth"
+kind = "code"
+anchor = { class = "game::AbilityLearningSetBeansMenu", slot = 30, slots = [55, 55], call = 46, offset = 0xB, check = "8D 0C 4D EE FF FF FF 77 ?? 8B CF" }
+rva = 0x1007C96
+at = 0x0
+expect = "8D 0C 4D EE FF FF FF"
+
+[[site]]
+name = "Rules.BeanCap.MenuFifth"
+kind = "code"
+anchor = { class = "game::AbilityLearningSetBeansMenu", slot = 20, slots = [55, 55], call = 19, offset = 0xD, check = "44 8D 3C 45 EE FF FF FF" }
+rva = 0x10085AC
+at = 0x0
+expect = "44 8D 3C 45 EE FF FF FF"
+
+[[site]]
+name = "Match.CoachModeInitFirst"
+kind = "call"
+anchor = { class = "game::soccerscene::InitState", slot = 2, slots = [4, 4], call = 41, check = "E8 ?? ?? ?? ?? E8 ?? ?? ?? ?? 0F B6 0D ?? ?? ?? ?? 48 8D 54 24 ?? 33 F6 48 89 74 24 ?? 89 74 24 ?? 40 88 74 24 ?? E8 ?? ?? ?? ??" }
+offset = 0x26
+rva = 0x1457AC5
+target_rva = 0x160EE20
+arguments = ["u8", "ptr"]
+returns = "bool"
+
+[[site]]
+name = "Match.CoachModeInitSecond"
+kind = "call"
+pattern = "E8 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8D 55 ?? 48 89 7D ?? 33 C9 89 7D ?? 40 88 7D ?? E8 ?? ?? ?? ??"
+offset = 0x1B
+rva = 0x145AE3D
+target_rva = 0x160EE20
+arguments = ["u8", "ptr"]
+returns = "bool"
+
+[[site]]
+name = "Board.ArmedSlotDecideItem"
+kind = "call"
+anchor = { class = "game::AbilityLearningBoardMenu", slot = 27, slots = [69, 69], call = 66, offset = 0x1F, check = "41 B1 01 89 44 24 ?? 4C 8D 44 24 ?? 48 8D 54 24 ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 8B 5C 24 ??" }
+offset = 0x16
+rva = 0xFFA66D
+target_rva = 0xE4EDE0
+arguments = ["ptr", "ptr", "ptr", "u8"]
+returns = "ptr"
+
+[[site]]
+name = "Ai.TeamUpdateCall"
+kind = "call"
+pattern = "0F 28 CE 45 0F B6 BE 68 BD 00 00 4D 8B C6 48 8B CD E8 ?? ?? ?? ??"
+offset = 0x11
+rva = 0x146EA43
+target_rva = 0x1475630
+arguments = ["ptr", "f32", "ptr"]
+doc = "v7.2.1: the same call, TeamAIUpdate moved to 0x1475630"
+
+[[site]]
+name = "Ai.ActionExecuteCall"
+kind = "call"
+pattern = "4C 8D 83 50 FE FF FF 49 8B D6 49 8B CF E8 ?? ?? ?? ??"
+offset = 0xD
+rva = 0x1476CA5
+target_rva = 0x1485390
+arguments = ["ptr", "ptr", "ptr"]
+doc = "v7.2.1: the same call, the action executor dispatcher moved to 0x1485390"
+
+[[site]]
+name = "Ai.ActionOutputApplyCall"
+kind = "call"
+pattern = "88 87 70 06 00 00 48 8D 55 60 49 8B CD E8 ?? ?? ?? ??"
+offset = 0xD
+rva = 0x14859ED
+target_rva = 0x14731E0
+arguments = ["ptr", "ptr"]
+
+[[site]]
+name = "Shop.TabRowTest"
+kind = "mid"
+pattern = "45 8B 8D 48 20 00 00 48 8B EE 48 8B 5C 24 68 45 85 C9 74 3F 48 85 DB 74 13"
+offset = 0x7
+rva = 0x1197652
+steal = 0x8
+continue_at = 0xB9
+
+[[site]]
+name = "Shop.RowMoveElement.HideVoid"
+kind = "code"
+pattern = "40 84 FF 74 10 0F B6 48 2C 80 F9 ?? 74 04 84 C9 75 03 40 B6 01 44 0F B6 78 2C"
+offset = 0xB
+rva = 0x10F696B
+expect = "05"
+doc = "shop row fill, a move row: element 5 (or 0) hides the element icon and skips the Lua SetElementIcon call (cmp cl, 5)"
+
+[[site]]
+name = "Shop.RowAuraElement.HideVoid"
+kind = "code"
+pattern = "40 84 FF 74 10 0F B6 48 40 80 F9 ?? 74 04 84 C9 75 03 40 B6 01 44 0F B6 78 40"
+offset = 0xB
+rva = 0x10F69D1
+expect = "05"
+doc = "shop row fill, an aura row: element 5 (or 0) hides the element icon and skips the Lua SetElementIcon call (cmp cl, 5)"
+
+[[site]]
+name = "Scene.CharaFacialCtor"
+kind = "code"
+pattern = "48 8D 05 ?? ?? ?? ?? 48 89 01 48 89 51 60 48 89 51 68 48 89 51 70 48 89 51 78 66 C7"
+rva = 0x57868
+
+[[site]]
+name = "Render.RenderTexturePropertyCtor"
+kind = "data"
+pattern = "48 8D 05 ?? ?? ?? ?? 48 89 51 08 48 89 51 10 48 89 51 18 89 51 20 66 89 51 24 88 51 26 48 89 51 28 48 89 51 30 FF 05 ?? ?? ?? ?? 48 89 01 48 8B C1 48 89 51 38 48 89 51 40 48 89 51 48 C7 41 50"
+rva = 0x177E14C
+doc = "The CRenderTextureProperty constructor's `lea rax,[vtable]` (docs/game/engine/menu-chara-capture.md)"
+
+[[site]]
+name = "Scene.ObjectFromRef"
+kind = "code"
+pattern = "48 8B 15 ?? ?? ?? ?? 4C 8B C9 44 8B 41 04 0F BF 42 2C 44 3B C0 7D 28 45 85 C0 78 23 48 8B 42 10"
+rva = 0xFE4740
+
+[[site]]
+name = "Chronicle.SeasonEndConvert"
+kind = "code"
+pattern = "E8 ?? ?? ?? ?? 84 C0 0F 84 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 8B 88 ?? ?? ?? ?? 8B 41 14 85 C0 8B 59 10"
+offset = 0xD
+rva = 0x145CA2D
+expect = "48 8B 05 ?? ?? ?? ??"
+doc = "SeasonEndCheck::Update 0x145C8B0: the entry of the season-end conversion block (both its paths join here); its skip label is 0x145CB48"
+
+[[site]]
+name = "Chronicle.SeasonRecordCollect"
+kind = "code"
+pattern = "4C 8D 45 ?? B2 01 48 8D 4D ?? E8 ?? ?? ?? ?? 84 C0 75 ?? 4C 8B 45"
+offset = 0xA
+rva = 0x145CE02
+expect = "E8 ?? ?? ?? ??"
+doc = "the season record check 0x145CD50: call SeasonRecordCollect(set, 1, filter) 0xE45790"
+
+[[site]]
+name = "Card.BankFilterSeasonTest"
+kind = "code"
+pattern = "41 80 BE D0 15 00 00 00 74 4E 41 8B 9E 80 0A 00 00 85 DB 0F 84"
+offset = 0x8
+rva = 0xD6CBDC
+expect = "74 4E"
+doc = "CharaBankFilter 0xD6C580: the jump past the season category test (cmp byte [r14+0x15D0], 0; je)"
+
+[[site]]
+name = "Card.BankFilterSeasonCategory"
+kind = "code"
+pattern = "41 80 BE D0 15 00 00 00 ?? 4E 41 8B 9E 80 0A 00 00 85 DB 0F 84"
+offset = 0x0
+rva = 0xD6CBDC
+expect = "41 80 BE D0 15 00 00 00 ?? 4E"
+doc = "CharaBankFilter 0xD6C580: the season category test's head (cmp byte [r14+0x15D0], 0; je +0x58 past it); +0x13 is its je to the 'no pass' exit, [rbp+0x50] the paramId pointer"
+
+[[site]]
+name = "Card.BankFilterSeasonStore"
+kind = "code"
+pattern = "8B 81 80 0A 00 00 83 F8 02 0F 83 ?? ?? ?? ?? 48 8B 14 24 48 C1 EA 20 88 94 08 84 0A 00 00 FF 81 80 0A 00 00"
+offset = 0x0
+rva = 0xD6D343
+expect = "8B 81 80 0A 00 00 83 F8 02 0F 83 ?? ?? ?? ?? 48 8B 14 24 48 C1 EA 20 88 94 08 84 0A 00 00 FF 81 80 0A 00 00"
+doc = "Bank filter param store 0xD6D0D0, list item type 12: up to 2 value bytes at +0xA84, count +0xA80 (rcx = filter, [rsp] = the param's type / value)"
+
+[[site]]
+name = "Card.SeasonFilterRowsTab"
+kind = "code"
+pattern = "33 FF 48 8B D9 89 B9 C0 98 01 00 44 8B CF 66 0F 1F 84 00 00 00 00 00 45 33 C0 41 8B D1 48 8B CB E8 ?? ?? ?? ?? 41 FF C1 41 83 F9 02 72 E9"
+offset = 0x2B
+rva = 0x1033BD9
+expect = "02"
+doc = "CMenuListViewCharaFilter season tab builder 0x1033BC0: the row loop's end (values 0 .. n-1, then the 'all' row)"
+
+[[site]]
+name = "Card.CharaFilterTabCount"
+kind = "code"
+anchor = { class = "game::CMenuListViewCharaFilter", slot = 68, slots = [79, 79], check = "80 B9 E1 98 01 00 00 B8 ?? 00 00 00 BA ?? 00 00 00 0F 45 C2 C3" }
+offset = 0xD
+rva = 0x10364D0
+expect = "05"
+doc = "CMenuListViewCharaFilter tab count 0x10364D0: mov eax, <bank count>; mov edx, <album count> (the album count byte; the bank count is 5 bytes before)"
+
+[[site]]
+name = "Card.CharaFilterTabTypes"
+kind = "code"
+pattern = "48 8B 5C 24 30 48 8D 05 ?? ?? ?? ?? 40 84 FF 48 8D 0D ?? ?? ?? ?? 48 0F 44 C8 0F B6 04 11"
+offset = 0xF
+rva = 0x1036E54
+expect = "48 8D 0D ?? ?? ?? ??"
+doc = "CMenuListViewCharaFilter tab type of a tab 0x1036E20: lea rcx, <album type list>; the bank list's lea is 10 bytes before; cmove at +7"
+
+[[site]]
+name = "Card.SeasonFilterRowsRebuild"
+kind = "code"
+pattern = "89 B3 C0 98 01 00 44 8B CE 0F 1F 84 00 00 00 00 00 45 33 C0 41 8B D1 48 8B CB E8 ?? ?? ?? ?? 41 FF C1 41 83 F9 02 72 E9"
+offset = 0x25
+rva = 0x10350EF
+expect = "02"
+doc = "CMenuListViewCharaFilter full rebuild 0x1034BD0, season case: the row loop's end (the same rows as the tab builder)"
+
+[[site]]
+name = "Chronicle.SeasonRunningFlagRead"
+kind = "code"
+pattern = "48 83 EC 28 48 8B 05 ?? ?? ?? ?? 48 8B 09 48 8B 90 ?? ?? 00 00 0F B6 92 8C 0C 00 00 E8 ?? ?? ?? ?? B0 01 48 83 C4 28 C3"
+offset = 0x15
+rva = 0xBEC1D0
+expect = "0F B6 92 8C 0C 00 00"
+doc = "the Lua command 0x801E7801 (handler 0xBEC1D0, save block + 0x6B00)"
+
+[[site]]
+name = "Party.NewRecordSeasonFlagRead"
+kind = "code"
+pattern = "48 85 C0 74 10 44 0F B6 60 57 0F B6 48 2D 44 0F B6 68 2F"
+offset = 0x5
+rva = 0xD83A54
+expect = "44 0F B6 60 57"
+doc = "new player record 0xD83A10: reads the add context's season flag (+0x57), which sets or clears attribute bit 0x100000"
+
+[[site]]
+name = "Party.NewRecordSeasonBuildTest"
+kind = "code"
+pattern = "41 80 7E 57 00 74 14 49 8B 48 08 8B 49 04"
+offset = 0x5
+rva = 0xD8266C
+expect = "74 14"
+doc = "player setup 0xD822C0: the jump past the seasonal_chara_param build type lookup when the add context's season flag (+0x57) is off"
+
+[[site]]
+name = "Rules.LevelCap.SetupRosterPoolClamp"
+kind = "code"
+pattern = "41 BD 63 00 00 00 41 3B CD"
+rva = 0xEA45D0
+at = 0x0
+expect = "41 BD 63 00 00 00"
+doc = "v7.2.1: the setup roster builder inlines the level pool clamp (min(pool item count, 99)) of Rules.LevelCap.LevelPoolClamp"
+
+[[site]]
+name = "Rules.BeanCap.NewCharaFill"
+kind = "code"
+pattern = "44 8D 2C 4D EE FF FF FF"
+rva = 0xEA24EF
+at = 0x0
+expect = "44 8D 2C 4D EE FF FF FF"
+doc = "v7.2.1: a created character's beans filled per slot type to 2*Lv-18 (0xEA2270)"
+
+[[site]]
+name = "Rules.BeanCap.NewCharaFillSlot"
+kind = "code"
+pattern = "8D 34 45 EE FF FF FF 85 F6"
+rva = 0xEA26B6
+at = 0x0
+expect = "8D 34 45 EE FF FF FF"
+doc = "v7.2.1: the same fill for one slot type (0xEA2660)"
+
+[[site]]
+name = "Squad.MemberRow.MatchCharaMemberSearch"
+kind = "code"
+pattern = "66 45 85 C0 78 ?? 41 0F BF C8 3B 4F 70 7D ?? 49 0F BF C8 48 6B D1 54 48 03 57 68"
+rva = 0x15EA556
+expect = "66 45 85 C0 78 1C 41 0F BF C8 3B 4F 70 7D 13 49 0F BF C8"
+doc = "v7.2.1: 0x15E9D60 searches the chara's team slice of the member table (v7.1.2 read only the metamorphose list there)"
+
+[[site]]
+name = "Squad.MemberRow.SliceFindByChara"
+kind = "code"
+pattern = "66 85 C0 78 ?? 0F BF C8 41 3B 4B 70 7D ?? 48 0F BF C8 48 6B D1 54 49 03 53 68"
+rva = 0xE25A90
+expect = "66 85 C0 78 1F 0F BF C8 41 3B 4B 70 7D 16 48 0F BF C8"
+doc = "v7.2.1: 0xE25A70, a team slice's member row by chara (the member-table twin of the metamorphose search 0xE259F0)"
+
+[[site]]
+name = "Board.IdolRefreshNativesCall"
+kind = "call"
+pattern = "25 00 F0 00 00 3D 00 70 00 00 75 0D 41 B0 01 33 D2 48 8B CE E8 ?? ?? ?? ?? 45 84 ED"
+offset = 0x14
+rva = 0xD8B59D
+target_rva = 0xD86E80
+arguments = ["ptr", "u8", "u8"]
+returns = "void"
+doc = "RefreshChara's (0xD8B450) native move re-grant of an avatar (kind 7) whose record element / position (+0x295/+0x296) differ from its edit status (+0xA41/+0xA42): 0xD86E80(chara, 0, 1) clears each native slot, Item.Add's a new copy of the slot's move and places it (stock, equipped count and get order rise, nothing is given back); CharaStatus and CharaEditStatus Load run it for every avatar refreshed while a save is applied"
+
+[[site]]
+name = "Board.StarterMoveAddCall"
+kind = "call"
+pattern = "C6 45 0F 00 44 88 6D FF E8 ?? ?? ?? ?? 8B 55 7F 85 D2 74 16"
+offset = 0x8
+rva = 0xE82E82
+target_rva = 0xE9B610
+arguments = ["ptr", "u32", "u32", "ptr"]
+returns = "ptr"
+doc = "the starter board grant of a new character (0xE82C10, called by the player setup 0xD822C0 for a record whose +0x20 has bit 0x10 or 0x20): per cell 0..4 it picks a move (0xE19B00), Item.Add's one copy, counts it equipped (0xD92B30, skipped when the add answered 0) and places the move by its item id (0xE7F9E0); GDDCraftResidentsStatus::Load (0xD6AA60 -> 0xD6A450 -> 0xE86380) creates every craft resident's character (list 10, not saved) again at each load, so each load adds a copy per cell"
+
+[[site]]
+name = "Board.StarterBadgeAddCall"
+kind = "call"
+pattern = "0F 44 D8 45 33 C9 8B D3 E8 ?? ?? ?? ?? 83 38 00 74 0F"
+offset = 0x8
+rva = 0xE82F33
+target_rva = 0xE9B610
+arguments = ["ptr", "u32", "u32", "ptr"]
+returns = "ptr"
+doc = "the starter grant's default badge (0x9B6947D9 for a record +0x20 with bit 0x10, else 0xEC6E774F): Item.Add's one copy; a non-zero answer then runs Board.StarterBadgeEquipCall"
+
+[[site]]
+name = "Board.StarterBadgeEquipCall"
+kind = "call"
+pattern = "48 8D 55 67 89 5D 67 49 8B CE E8 ?? ?? ?? ?? 49 8B CE E8"
+offset = 0xA
+rva = 0xE82F45
+target_rva = 0xE7B180
+arguments = ["ptr", "ptr"]
+returns = "void"
+doc = "the starter grant's Board.BadgeEquip(&chara handle, &badge item): finds the badge's stack (Inventory.FindStack, list of its category, play mode 2 flag), counts it equipped (+1) and writes its handle into the record's Badge (+0x1BC)"
+
+[[site]]
+name = "Anim.CelebrationRecordCall"
+kind = "call"
+pattern = "48 8B 0D ?? ?? ?? ?? 48 8B 89 E0 69 00 00 E8 ?? ?? ?? ?? 48 85 C0 74 ?? 48 8B 40 08 48 85 C0 74 ?? 8B 88 F4 01 00 00"
+offset = 0xE
+rva = 0xEBCBBE
+target_rva = 0xD8D0A0
+arguments = ["ptr", "ptr"]
+returns = "ptr"
+doc = "CelebrationEventGet's lookup of the scorer's character entry (tables, &handle); the performance id is [[entry+8]+1F4h] right after"
+
+[[site]]
+name = "Match.DashStatusRecordRead"
+kind = "code"
+pattern = "48 8B 0D ?? ?? ?? ?? 48 85 C9 74 ?? 40 80 FF 04 73 ?? 48 8D 15 ?? ?? ?? ?? 8B 04 BA 85 C0 74 ?? 0F 28 05 ?? ?? ?? ?? 4C 8D 44 24 20"
+rva = 0x15EB0EB
+
+[[site]]
+name = "Input.GoAheadActiveTimeRead"
+kind = "code"
+pattern = "C6 42 10 01 F3 0F 10 05 ?? ?? ?? ?? F3 0F 11 42 04 F3 0F 11 02 41 0F B6 CA E8"
+rva = 0x15AA765
+
+[[site]]
+name = "Technique.IssuePerformanceClearCall"
+kind = "call"
+pattern = "40 53 48 81 EC 40 03 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 30 03 00 00 48 8B D9 48 8D 8C 24 B0 01 00 00 E8 ?? ?? ?? ?? 48 8B D3 48 8D 8C 24 B0 01 00 00 E8"
+offset = 0x26
+rva = 0x14F6EC0
+target_rva = 0xA2C80
+arguments = ["ptr"]
+doc = "v7.2.1: the same call; its callee moved to 0xA2C80 (v7.1.2 0xA2BF0, same body)"
+
+[[site]]
+name = "Technique.IssueAuraPerformanceBuildCall"
+kind = "call"
+pattern = "40 53 48 81 EC 40 03 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 30 03 00 00 48 8B D9 48 8D 8C 24 B0 01 00 00 E8 ?? ?? ?? ?? 48 8B D3 48 8D 8C 24 B0 01 00 00 E8"
+offset = 0x36
+rva = 0x14F6EC0
+target_rva = 0x14E2C50
+arguments = ["ptr", "ptr"]
+returns = "bool"
+doc = "v7.2.1: the same call; its callee moved to 0x14E2C50 (same body)"
+
+[[site]]
+name = "Effect.TriggerRows.CounterInit"
+kind = "code"
+pattern = "49 8B 50 08 48 89 54 24 58 ?? ?? ?? ?? ?? 41 83 78 10 00 0F 86"
+offset = 0x9
+rva = 0xEE3B4D
+expect = "C6 44 24 40 00"
+
+[[site]]
+name = "Effect.TriggerRows.CounterStep"
+kind = "code"
+pattern = "41 83 F8 08 73 0F 43 89 84 85 EC 00 00 00 41 FF 85 0C 01 00 00 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 48 81 44 24 58 F0 00 00 00 49 81 C7 F0 00 00 00 ?? ?? ?? ?? 48 8B 4C 24 50 3B 41 10"
+offset = 0x15
+rva = 0xEE45E3
+expect = "44 0F B6 44 24 40 41 FE C0 44 88 44 24 40 48 81 44 24 58 F0 00 00 00 49 81 C7 F0 00 00 00 41 0F B6 C0"
+
+[[site]]
+name = "OpponentList.Create"
+kind = "code"
+pattern = "0F B6 F9 48 85 D2 74 0D 48 8B CA E8 C2 B0 0F 01 48 8B D8 EB 50 33 DB 48 89 5C 24 58 48 8D 44 24 58 48 89 44 24 20 48 C7 44 24 30 20 16 00 00"
+offset = 0x2B
+rva = 0xB3DAE
+expect = "20 16 00 00"
+doc = "creator: the allocation size (imm32 0x1620)"
+
+[[site]]
+name = "OpponentList.DeletingDtor"
+kind = "code"
+anchor = { class = "game::CMenuListViewSoccerVsCpu", slot = 0, slots = [79, 79], offset = 0x31, check = "48 8D 05 A8 33 74 01 FF 0D F6 39 B6 01 48 89 01 F6 C2 01 74 0A BA 20 16 00 00" }
+offset = 0x16
+rva = 0x32B751
+expect = "20 16 00 00"
+doc = "deleting destructor (vtable slot 0): the sized free (imm32 0x1620)"
+
+[[site]]
+name = "OpponentList.BuildA"
+kind = "code"
+pattern = "33 FF 48 8B D9 48 81 C1 E0 01 00 00 48 8D 91 1C 08 00 00 89 79 08 48 85 D2 74 0C 4C 8D 8B 10 16 00 00 E8 3F EE BB FF"
+offset = 0xF
+rva = 0x11AE94A
+expect = "1C 08 00 00"
+doc = "tab build: lea rdx,[agg+81Ch] = the entries"
+
+[[site]]
+name = "OpponentList.BuildB"
+kind = "code"
+anchor = { class = "game::CMenuListViewSoccerVsCpu", slot = 71, slots = [79, 79], offset = 0x16, check = "41 88 51 04 48 81 C1 E0 01 00 00 48 8D 91 1C 08 00 00" }
+offset = 0xE
+rva = 0x11AEC16
+expect = "1C 08 00 00"
+doc = "tab build (vtable 71): the entries displacement"
+
+[[site]]
+name = "OpponentList.BuildC"
+kind = "code"
+anchor = { class = "game::CMenuListViewSoccerVsCpu", slot = 62, slots = [79, 79], offset = 0x37, check = "48 81 C1 E0 01 00 00 41 89 39 48 8D 91 1C 08 00 00" }
+offset = 0xD
+rva = 0x11AED47
+expect = "1C 08 00 00"
+doc = "tab build (vtable 62): the entries displacement"
+
+[[site]]
+name = "OpponentList.BuildD"
+kind = "code"
+pattern = "48 83 EC 28 48 8D 91 1C 08 00 00 48 85 D2 75 0A 32 C0 0F B6 C0 48 83 C4 28 C3 4D 8B C8 E8 BE FB FF FF"
+offset = 0x7
+rva = 0xD6DBD0
+expect = "1C 08 00 00"
+doc = "the aggregate's unreferenced builder wrapper: the entries displacement"
+
+[[site]]
+name = "OpponentList.BuildE"
+kind = "code"
+pattern = "4C 8B C9 48 81 C1 E0 01 00 00 48 8D 91 1C 08 00 00 C7 41 08 00 00 00 00 48 85 D2 74 0C 49 81 C1 10 16 00 00 E9 B7 EB BB FF"
+offset = 0xD
+rva = 0x11AEBD0
+expect = "1C 08 00 00"
+doc = "tab build (tail jmp to the builder): the entries displacement"
+
+[[site]]
+name = "OpponentList.BuildF"
+kind = "code"
+pattern = "48 8D 91 1C 08 00 00 48 85 D2 75 03 32 C0 C3 4D 8B C8 E9 E9 FB FF FF"
+offset = 0x3
+rva = 0xD6DBB0
+expect = "1C 08 00 00"
+doc = "the aggregate's other unreferenced builder wrapper: the entries displacement"
+
+[[site]]
+name = "OpponentList.UpdateItem"
+kind = "code"
+pattern = "E8 AF 20 F4 FF 89 B3 0C 16 00 00 48 85 FF 0F 84 14 01 00 00 48 8B 8C F3 F0 01 00 00"
+offset = 0x18
+rva = 0x11AEA6C
+expect = "F0 01 00 00"
+doc = "UpdateItem: mov rcx,[rbx+rsi*8+1F0h] = the pointer array"
+
+[[site]]
+name = "OpponentList.CmdRowA"
+kind = "code"
+pattern = "3B AE E8 01 00 00 72 04 32 DB EB 0C 48 8B 8C EE F0 01 00 00 0F B6 59 04"
+offset = 0x10
+rva = 0xCB9B18
+expect = "F0 01 00 00"
+doc = "Lua 0x6353FB47 row read: the pointer array"
+
+[[site]]
+name = "OpponentList.CmdRowB"
+kind = "code"
+pattern = "3B AE E8 01 00 00 72 0B B0 FF 48 0F BE D0 E9 9C 00 00 00 48 8B 94 EE F0 01 00 00"
+offset = 0x17
+rva = 0xCB9B6C
+expect = "F0 01 00 00"
+doc = "Lua 0x6353FB47 row read: the pointer array"
+
+[[site]]
+name = "OpponentList.CmdRowC"
+kind = "code"
+pattern = "3B AE E8 01 00 00 72 04 33 DB EB 0A 48 8B 9C EE F0 01 00 00"
+offset = 0x10
+rva = 0xCB9BDD
+expect = "F0 01 00 00"
+doc = "Lua 0x6353FB47 row read: the pointer array"
+
+[[site]]
+name = "OpponentList.BuildGuard"
+kind = "code"
+pattern = "8B 41 08 49 8B D9 4C 8B C2 48 8B E9 3D 00 01 00 00 0F 83"
+offset = 0xD
+rva = 0xD6D7C1
+expect = "00 01 00 00"
+doc = "builder entry guard cmp eax, 100h: the cap"
+
+[[site]]
+name = "OpponentList.BuildStore"
+kind = "code"
+pattern = "41 B1 01 8B 45 08 44 88 8C 24 80 00 00 00 4C 89 7C C5 10 49 83 C7 0C 8B 45 08 FF C0 89 45 08 3D 00 01 00 00 73 38 EB 14"
+offset = 0xE
+rva = 0xD6DAF0
+expect = "4C 89 7C C5 10 49 83 C7 0C 8B 45 08 FF C0 89 45 08 3D 00 01 00 00 73 38"
+doc = "builder append: the 24 stolen bytes from +14 (mov [rbp+rax*8+10h],r15 … jae full)"
+
+[[site]]
+name = "ClearBits.Read1"
+kind = "code"
+pattern = "66 3B C1 77 0E 41 0F B6 B9 18 8C 01 00 40 80 E7 01 EB 1F"
+offset = 0x5
+rva = 0xC10ADE
+expect = "41 0F B6 B9 18 8C 01 00 40 80 E7 01 EB 1F"
+
+[[site]]
+name = "ClearBits.Read2"
+kind = "code"
+pattern = "66 3B C1 77 0D 45 8B 80 18 8C 01 00 41 83 E0 01 EB 22"
+offset = 0x5
+rva = 0xC5E107
+expect = "45 8B 80 18 8C 01 00 41 83 E0 01 EB 22"
+
+[[site]]
+name = "ClearBits.Read3"
+kind = "code"
+pattern = "66 3B C1 77 0D 45 8B 80 40 90 01 00 41 83 E0 01 EB 22"
+offset = 0x5
+rva = 0xC5DF97
+expect = "45 8B 80 40 90 01 00 41 83 E0 01 EB 22"
+
+[[site]]
+name = "ClearBits.Read4"
+kind = "code"
+pattern = "66 3B C1 77 0C 41 8B 90 18 8C 01 00 83 E2 01 EB 20"
+offset = 0x5
+rva = 0xDD1B73
+expect = "41 8B 90 18 8C 01 00 83 E2 01 EB 20"
+
+[[site]]
+name = "ClearBits.Read5"
+kind = "code"
+pattern = "66 3B FE 77 12 41 0F B6 01 24 01 EB 24 44 0F B7 81 9C 00 00 00"
+offset = 0x5
+rva = 0xE375D9
+expect = "41 0F B6 01 24 01 EB 24"
+
+[[site]]
+name = "ClearBits.Read6"
+kind = "code"
+pattern = "66 44 3B E2 77 A5 41 0F B6 00 24 01 EB B7 B0 01"
+offset = 0x6
+rva = 0xE37848
+expect = "41 0F B6 00 24 01 EB B7"
+
+[[site]]
+name = "ClearBits.Read7"
+kind = "code"
+pattern = "66 44 3B E2 77 B0 41 0F B6 00 24 01 EB C2 41 B6 01"
+offset = 0x6
+rva = 0xE6196D
+expect = "41 0F B6 00 24 01 EB C2"
+
+[[site]]
+name = "ClearBits.Read8"
+kind = "code"
+pattern = "66 44 3B E2 77 B0 41 0F B6 00 24 01 EB C2 48 8D 4C 24 38"
+offset = 0x6
+rva = 0xE61A6D
+expect = "41 0F B6 00 24 01 EB C2"
+
+[[site]]
+name = "ClearBits.Read9"
+kind = "code"
+pattern = "66 44 3B E8 77 0E 45 0F B6 B8 18 8C 01 00 41 80 E7 01 EB 1C"
+offset = 0x6
+rva = 0xEC972D
+expect = "45 0F B6 B8 18 8C 01 00 41 80 E7 01 EB 1C"
+
+[[site]]
+name = "ClearBits.Read10"
+kind = "code"
+pattern = "66 44 3B EA 77 0C 41 0F B6 80 18 8C 01 00 24 01 EB 1B"
+offset = 0x6
+rva = 0xEC9789
+expect = "41 0F B6 80 18 8C 01 00 24 01 EB 1B"
+
+[[site]]
+name = "ClearBits.Read11"
+kind = "code"
+pattern = "66 3B F8 77 0C 41 0F B6 81 18 8C 01 00 24 01 EB 1B"
+offset = 0x5
+rva = 0x11B9E2F
+expect = "41 0F B6 81 18 8C 01 00 24 01 EB 1B"
+
+[[site]]
+name = "ClearBits.Getter"
+kind = "code"
+pattern = "66 3B C1 77 0B 41 0F B6 80 18 8C 01 00 24 01 C3"
+offset = 0x5
+rva = 0xE92E63
+expect = "41 0F B6 80 18 8C 01 00 24 01 C3"
+
+[[site]]
+name = "ClearBits.Write1"
+kind = "code"
+pattern = "C3 0F B7 82 9C 00 00 00 66 44 3B F8 76 CB EB 98"
+offset = 0x8
+rva = 0xE37436
+expect = "66 44 3B F8 76 CB EB 98"
+
+[[site]]
+name = "ClearBits.Write2"
+kind = "code"
+pattern = "0F 84 ?? ?? ?? ?? 66 41 3B F8 76 1E 45 0F B7 C0"
+offset = 0x6
+rva = 0xE3760C
+expect = "66 41 3B F8 76 1E"
+
+[[site]]
+name = "ClearBits.Write3"
+kind = "code"
+pattern = "0F B7 82 9C 00 00 00 66 44 3B E0 76 B1 E9 ?? ?? ?? ??"
+offset = 0x7
+rva = 0xE61BA1
+expect = "66 44 3B E0 76 B1 E9 7B FF FF FF"
+
+[[site]]
+name = "ClearBits.WinCheckA"
+kind = "code"
+pattern = "74 30 66 44 3B DA 76 2A 49 8B 82 ?? ?? ?? ?? 44 8B C2"
+offset = 0x2
+rva = 0x168674A
+expect = "66 44 3B DA 76 2A"
+
+[[site]]
+name = "ClearBits.WinCheckB"
+kind = "code"
+pattern = "41 0F B7 81 9C 00 00 00 66 44 3B D8 76 2A 8B C8"
+offset = 0x8
+rva = 0x1686788
+expect = "66 44 3B D8 76 2A"
+
+[[site]]
+name = "ClearBits.Setter"
+kind = "code"
+pattern = "B8 00 0A 00 00 66 3B C1 76 4C 48 8B 05 ?? ?? ?? ??"
+offset = 0x0
+rva = 0xE92C10
+expect = "B8 00 0A 00 00 66 3B C1 76 4C"
+
+[[site]]
+name = "ShopTable.LuaRowRead.Ids"
+kind = "code"
+pattern = "49 8D 92 18 2D 00 00 44 39 02 74 37"
+rva = 0xC54050
+at = 0x3
+expect = "18 2D 00 00"
+
+[[site]]
+name = "ShopTable.LuaRowRead.Stride1"
+kind = "code"
+pattern = "48 81 C2 08 14 00 00 83 F8 40 72 ED 49"
+rva = 0xC5405E
+at = 0x3
+expect = "08 14 00 00"
+
+[[site]]
+name = "ShopTable.LuaRowRead.Stride2"
+kind = "code"
+pattern = "4C 69 F0 08 14 00 00 49 81 C2 18 19"
+rva = 0xC5409E
+at = 0x3
+expect = "08 14 00 00"
+
+[[site]]
+name = "ShopTable.LuaRowRead.Base"
+kind = "code"
+pattern = "49 81 C2 18 19 00 00 44 89 45 20 4C"
+rva = 0xC540A5
+at = 0x3
+expect = "18 19 00 00"
+
+[[site]]
+name = "ShopTable.LuaRowRead.CountField"
+kind = "code"
+pattern = "41 3B 86 04 14 00 00 73 0D 8B C0 49"
+rva = 0xC54294
+at = 0x3
+expect = "04 14 00 00"
+
+[[site]]
+name = "ShopTable.LuaRowList.Ids"
+kind = "code"
+pattern = "48 8D 8F 18 2D 00 00 66 90 39 19 74"
+rva = 0xCF8257
+at = 0x3
+expect = "18 2D 00 00"
+
+[[site]]
+name = "ShopTable.LuaRowList.Stride1"
+kind = "code"
+pattern = "48 81 C1 08 14 00 00 83 F8 40 72 EE 45"
+rva = 0xCF8266
+at = 0x3
+expect = "08 14 00 00"
+
+[[site]]
+name = "ShopTable.LuaRowList.Stride2"
+kind = "code"
+pattern = "4C 69 E8 08 14 00 00 49 81 C5 18 19"
+rva = 0xCF8277
+at = 0x3
+expect = "08 14 00 00"
+
+[[site]]
+name = "ShopTable.LuaRowList.Base"
+kind = "code"
+pattern = "49 81 C5 18 19 00 00 4C 03 EF 48 8B"
+rva = 0xCF827E
+at = 0x3
+expect = "18 19 00 00"
+
+[[site]]
+name = "ShopTable.LuaRowList.CountField"
+kind = "code"
+pattern = "41 8B 9D 04 14 00 00 45 33 DB 45 33"
+rva = 0xCF836D
+at = 0x3
+expect = "04 14 00 00"
+
+[[site]]
+name = "ShopTable.Find.Ids"
+kind = "code"
+pattern = "48 8D 91 18 2D 00 00 33 C0 90 44 39 02 74 11 FF C0 48 81 C2 08 14 00 00 83 F8 40 72 ED 33 C0 C3 8B C8 48 69 C1 08 14 00 00 48 05 18 19 00 00 49 03 C1 C3 CC CC CC CC CC CC CC 48 89 5C 24 08"
+rva = 0xDBC656
+at = 0x3
+expect = "18 2D 00 00"
+
+[[site]]
+name = "ShopTable.Find.Stride1"
+kind = "code"
+pattern = "48 81 C2 08 14 00 00 83 F8 40 72 ED 33 C0 C3 8B C8 48 69 C1 08 14 00 00 48 05 18 19 00 00 49 03 C1 C3 CC CC CC CC CC CC CC 48 89 5C 24 08 48"
+rva = 0xDBC667
+at = 0x3
+expect = "08 14 00 00"
+
+[[site]]
+name = "ShopTable.Find.Stride2"
+kind = "code"
+pattern = "48 69 C1 08 14 00 00 48 05 18 19 00 00 49 03 C1 C3 CC CC CC CC CC CC CC 48 89 5C 24 08"
+rva = 0xDBC678
+at = 0x3
+expect = "08 14 00 00"
+
+[[site]]
+name = "ShopTable.Find.Base"
+kind = "code"
+pattern = "48 05 18 19 00 00 49 03 C1 C3 CC CC CC CC CC CC CC 48 89 5C 24 08"
+rva = 0xDBC67F
+at = 0x2
+expect = "18 19 00 00"
+
+[[site]]
+name = "ShopTable.RowFlag.Ids"
+kind = "code"
+pattern = "48 8D 8F 18 2D 00 00 90 44 39 01 74"
+rva = 0xDBC728
+at = 0x3
+expect = "18 2D 00 00"
+
+[[site]]
+name = "ShopTable.RowFlag.Stride1"
+kind = "code"
+pattern = "48 81 C1 08 14 00 00 83 F8 40 72 ED EB"
+rva = 0xDBC737
+at = 0x3
+expect = "08 14 00 00"
+
+[[site]]
+name = "ShopTable.RowFlag.Stride2"
+kind = "code"
+pattern = "4C 69 C8 08 14 00 00 49 81 C1 18 19"
+rva = 0xDBC745
+at = 0x3
+expect = "08 14 00 00"
+
+[[site]]
+name = "ShopTable.RowFlag.Base"
+kind = "code"
+pattern = "49 81 C1 18 19 00 00 4C 03 CF 74 8C"
+rva = 0xDBC74C
+at = 0x3
+expect = "18 19 00 00"
+
+[[site]]
+name = "ShopTable.RowFlag.CountField"
+kind = "code"
+pattern = "41 8B 89 04 14 00 00 85 C9 74 81 45"
+rva = 0xDBC758
+at = 0x3
+expect = "04 14 00 00"
+
+[[site]]
+name = "ShopTable.StockTick.Counts"
+kind = "code"
+pattern = "49 8D B6 1C 2D 00 00 48 89 7C 24 68"
+rva = 0xDBC960
+at = 0x3
+expect = "1C 2D 00 00"
+
+[[site]]
+name = "ShopTable.StockTick.RowBase1"
+kind = "code"
+pattern = "49 0F BF 94 CE 1C 19 00 00 66 85 D2 78 61 3B"
+rva = 0xDBC9C6
+at = 0x5
+expect = "1C 19 00 00"
+
+[[site]]
+name = "ShopTable.StockTick.Stride1"
+kind = "code"
+pattern = "44 39 96 08 14 00 00 0F 86 95 00 00"
+rva = 0xDBCA58
+at = 0x3
+expect = "08 14 00 00"
+
+[[site]]
+name = "ShopTable.StockTick.Slots"
+kind = "code"
+pattern = "49 8D AD 81 02 00 00 0F 1F 40 00 41"
+rva = 0xDBCA65
+at = 0x3
+expect = "81 02 00 00"
+
+[[site]]
+name = "ShopTable.StockTick.RowBase2"
+kind = "code"
+pattern = "49 0F BF 94 CE 1C 19 00 00 66 85 D2 78 5B 3B"
+rva = 0xDBCA76
+at = 0x5
+expect = "1C 19 00 00"
+
+[[site]]
+name = "ShopTable.StockTick.Stride2"
+kind = "code"
+pattern = "44 3B 96 08 14 00 00 0F 82 7B FF FF"
+rva = 0xDBCAE8
+at = 0x3
+expect = "08 14 00 00"
+
+[[site]]
+name = "ShopTable.StockTick.SlotsPair"
+kind = "code"
+pattern = "49 81 C5 02 05 00 00 48 81 C6 10 28"
+rva = 0xDBCAFE
+at = 0x3
+expect = "02 05 00 00"
+
+[[site]]
+name = "ShopTable.StockTick.StridePair"
+kind = "code"
+pattern = "48 81 C6 10 28 00 00 41 B8 00 20 00"
+rva = 0xDBCB05
+at = 0x3
+expect = "10 28 00 00"
+
+[[site]]
+name = "ShopTable.StockAdd.Ids"
+kind = "code"
+pattern = "48 8D 8B 18 2D 00 00 0F 1F 80 00 00"
+rva = 0xDBCBD2
+at = 0x3
+expect = "18 2D 00 00"
+
+[[site]]
+name = "ShopTable.StockAdd.Stride1"
+kind = "code"
+pattern = "48 81 C1 08 14 00 00 83 F8 40 72 ED 48"
+rva = 0xDBCBE7
+at = 0x3
+expect = "08 14 00 00"
+
+[[site]]
+name = "ShopTable.StockAdd.Stride2"
+kind = "code"
+pattern = "48 69 C8 08 14 00 00 48 81 C3 18 19"
+rva = 0xDBCC4D
+at = 0x3
+expect = "08 14 00 00"
+
+[[site]]
+name = "ShopTable.StockAdd.Base"
+kind = "code"
+pattern = "48 81 C3 18 19 00 00 48 03 D9 0F 84"
+rva = 0xDBCC54
+at = 0x3
+expect = "18 19 00 00"
+
+[[site]]
+name = "ShopTable.StockAdd.Capacity"
+kind = "code"
+pattern = "81 FF 80 02 00 00 0F 82 78 FF FF FF"
+rva = 0xDBCCFC
+at = 0x2
+expect = "80 02 00 00"
+
+[[site]]
+name = "ShopTable.Clear.Base"
+kind = "code"
+pattern = "48 8D 8B 18 19 00 00 33 D2 41 B8 00 02 05 00 48 83 C4 20 5B E9 0D 2F"
+rva = 0xDBD08A
+at = 0x3
+expect = "18 19 00 00"
+
+[[site]]
+name = "ShopTable.Clear.Bytes"
+kind = "code"
+pattern = "41 B8 00 02 05 00 48 83 C4 20 5B E9 0D 2F"
+rva = 0xDBD093
+at = 0x2
+expect = "00 02 05 00"
+
+[[site]]
+name = "ShopTable.Construct.Base1"
+kind = "code"
+pattern = "4C 8D 87 18 19 00 00 49 FF C9 49 8B"
+rva = 0xDBD10A
+at = 0x3
+expect = "18 19 00 00"
+
+[[site]]
+name = "ShopTable.Construct.Capacity"
+kind = "code"
+pattern = "BA 80 02 00 00 0F 1F 40 00 44 89 18"
+rva = 0xDBD117
+at = 0x1
+expect = "80 02 00 00"
+
+[[site]]
+name = "ShopTable.Construct.IdField"
+kind = "code"
+pattern = "4D 89 98 00 14 00 00 49 81 C0 08 14"
+rva = 0xDBD133
+at = 0x3
+expect = "00 14 00 00"
+
+[[site]]
+name = "ShopTable.Construct.Stride"
+kind = "code"
+pattern = "49 81 C0 08 14 00 00 4D 85 C9 75 CB"
+rva = 0xDBD13A
+at = 0x3
+expect = "08 14 00 00"
+
+[[site]]
+name = "ShopTable.Construct.Bytes"
+kind = "code"
+pattern = "41 B8 00 02 05 00 48 8D 8F 18 19 00"
+rva = 0xDBD157
+at = 0x2
+expect = "00 02 05 00"
+
+[[site]]
+name = "ShopTable.Construct.Base2"
+kind = "code"
+pattern = "48 8D 8F 18 19 00 00 E8 47 2E A9 00"
+rva = 0xDBD15D
+at = 0x3
+expect = "18 19 00 00"
+
+[[site]]
+name = "ShopTable.ClearCopy.Base"
+kind = "code"
+pattern = "48 8D 8B 18 19 00 00 33 D2 41 B8 00 02 05 00 48 83 C4 20 5B E9 DD 2D"
+rva = 0xDBD1BA
+at = 0x3
+expect = "18 19 00 00"
+
+[[site]]
+name = "ShopTable.ClearCopy.Bytes"
+kind = "code"
+pattern = "41 B8 00 02 05 00 48 83 C4 20 5B E9 DD 2D"
+rva = 0xDBD1C3
+at = 0x2
+expect = "00 02 05 00"
+
+[[site]]
+name = "ShopTable.FindCopy.Ids"
+kind = "code"
+pattern = "48 8D 91 18 2D 00 00 33 C0 90 44 39 02 74 11 FF C0 48 81 C2 08 14 00 00 83 F8 40 72 ED 33 C0 C3 8B C8 48 69 C1 08 14 00 00 48 05 18 19 00 00 49 03 C1 C3 CC CC CC CC CC CC CC 48 89 5C 24 10"
+rva = 0xDBD556
+at = 0x3
+expect = "18 2D 00 00"
+
+[[site]]
+name = "ShopTable.FindCopy.Stride1"
+kind = "code"
+pattern = "48 81 C2 08 14 00 00 83 F8 40 72 ED 33 C0 C3 8B C8 48 69 C1 08 14 00 00 48 05 18 19 00 00 49 03 C1 C3 CC CC CC CC CC CC CC 48 89 5C 24 10 57"
+rva = 0xDBD567
+at = 0x3
+expect = "08 14 00 00"
+
+[[site]]
+name = "ShopTable.FindCopy.Stride2"
+kind = "code"
+pattern = "48 69 C1 08 14 00 00 48 05 18 19 00 00 49 03 C1 C3 CC CC CC CC CC CC CC 48 89 5C 24 10"
+rva = 0xDBD578
+at = 0x3
+expect = "08 14 00 00"
+
+[[site]]
+name = "ShopTable.FindCopy.Base"
+kind = "code"
+pattern = "48 05 18 19 00 00 49 03 C1 C3 CC CC CC CC CC CC CC 48 89 5C 24 10"
+rva = 0xDBD57F
+at = 0x2
+expect = "18 19 00 00"
+
+[[site]]
+name = "ShopTable.Build.Base1"
+kind = "code"
+pattern = "48 8D 8E 18 19 00 00 33 D2 4C 89 7C"
+rva = 0xDBD6DD
+at = 0x3
+expect = "18 19 00 00"
+
+[[site]]
+name = "ShopTable.Build.Bytes"
+kind = "code"
+pattern = "41 B8 00 02 05 00 E8 BA 28 A9 00 45"
+rva = 0xDBD6EB
+at = 0x2
+expect = "00 02 05 00"
+
+[[site]]
+name = "ShopTable.Build.Stride"
+kind = "code"
+pattern = "48 69 F8 08 14 00 00 8B 03 48 81 C7"
+rva = 0xDBD74A
+at = 0x3
+expect = "08 14 00 00"
+
+[[site]]
+name = "ShopTable.Build.Base2"
+kind = "code"
+pattern = "48 81 C7 18 19 00 00 48 03 FE 89 87"
+rva = 0xDBD753
+at = 0x3
+expect = "18 19 00 00"
+
+[[site]]
+name = "ShopTable.Build.IdField"
+kind = "code"
+pattern = "89 87 00 14 00 00 44 89 BF 04 14 00"
+rva = 0xDBD75D
+at = 0x2
+expect = "00 14 00 00"
+
+[[site]]
+name = "ShopTable.Build.CountField1"
+kind = "code"
+pattern = "44 89 BF 04 14 00 00 8B 03 0F 1F 40"
+rva = 0xDBD763
+at = 0x3
+expect = "04 14 00 00"
+
+[[site]]
+name = "ShopTable.Build.CountField2"
+kind = "code"
+pattern = "8B 87 04 14 00 00 8B D1 89 0C C7 48"
+rva = 0xDBD7AD
+at = 0x2
+expect = "04 14 00 00"
+
+[[site]]
+name = "ShopTable.Build.CountField3"
+kind = "code"
+pattern = "8B 87 04 14 00 00 66 89 54 C7 04 FF"
+rva = 0xDBD7F1
+at = 0x2
+expect = "04 14 00 00"
+
+[[site]]
+name = "ShopTable.Build.CountField4"
+kind = "code"
+pattern = "FF 87 04 14 00 00 49 83 C6 08 48 83"
+rva = 0xDBD7FC
+at = 0x2
+expect = "04 14 00 00"
+
+[[site]]
+name = "ShopTable.Build.RawRows1"
+kind = "code"
+pattern = "41 81 FF 80 02 00 00 72 08 41 BF 80"
+rva = 0xDBD815
+at = 0x3
+expect = "80 02 00 00"
+
+[[site]]
+name = "ShopTable.Build.RawRows2"
+kind = "code"
+pattern = "41 BF 80 02 00 00 EB 09 45 85 FF 0F"
+rva = 0xDBD81E
+at = 0x2
+expect = "80 02 00 00"
+
+[[site]]
+name = "ShopTable.Build.CountField5"
+kind = "code"
+pattern = "8B 87 04 14 00 00 66 89 54 C7 04 8B"
+rva = 0xDBD8AC
+at = 0x2
+expect = "04 14 00 00"
+
+[[site]]
+name = "ShopTable.Build.CountField6"
+kind = "code"
+pattern = "8B 8F 04 14 00 00 41 8B 06 89 04 CF"
+rva = 0xDBD8B7
+at = 0x2
+expect = "04 14 00 00"
+
+[[site]]
+name = "ShopTable.Build.CountField7"
+kind = "code"
+pattern = "FF 87 04 14 00 00 FF C6 41 3B F7 0F"
+rva = 0xDBD8C3
+at = 0x2
+expect = "04 14 00 00"
+
+[[site]]
+name = "ShopTable.ScanAll.Base"
+kind = "code"
+pattern = "48 81 C6 18 19 00 00 4C 89 74 24 30"
+rva = 0x11958CC
+at = 0x3
+expect = "18 19 00 00"
+
+[[site]]
+name = "ShopTable.ScanAll.IdField1"
+kind = "code"
+pattern = "83 BE 00 14 00 00 00 0F 84 74 01 00"
+rva = 0x11958E9
+at = 0x2
+expect = "00 14 00 00"
+
+[[site]]
+name = "ShopTable.ScanAll.CountField"
+kind = "code"
+pattern = "44 8B B6 04 14 00 00 45 85 F6 0F 84"
+rva = 0x1195927
+at = 0x3
+expect = "04 14 00 00"
+
+[[site]]
+name = "ShopTable.ScanAll.IdField2"
+kind = "code"
+pattern = "8B 86 00 14 00 00 89 44 24 28 41 8B"
+rva = 0x1195A1A
+at = 0x2
+expect = "00 14 00 00"
+
+[[site]]
+name = "ShopTable.ScanAll.Stride"
+kind = "code"
+pattern = "48 81 C6 08 14 00 00 41 83 FC 40 0F"
+rva = 0x1195A6D
+at = 0x3
+expect = "08 14 00 00"
+
+[[site]]
+name = "ShopTable.TabRows.Ids"
+kind = "code"
+pattern = "49 8D 90 18 2D 00 00 39 02 74 13 FF C1 48 81 C2 08 14 00 00 83 F9 40 72 EE 45 33"
+rva = 0x119759B
+at = 0x3
+expect = "18 2D 00 00"
+
+[[site]]
+name = "ShopTable.TabRows.Stride1"
+kind = "code"
+pattern = "48 81 C2 08 14 00 00 83 F9 40 72 EE 45"
+rva = 0x11975A8
+at = 0x3
+expect = "08 14 00 00"
+
+[[site]]
+name = "ShopTable.TabRows.Stride2"
+kind = "code"
+pattern = "4C 69 F8 08 14 00 00 49 81 C7 18 19 00 00 4D 03 F8 48 8B 7C 24"
+rva = 0x11975BB
+at = 0x3
+expect = "08 14 00 00"
+
+[[site]]
+name = "ShopTable.TabRows.Base"
+kind = "code"
+pattern = "49 81 C7 18 19 00 00 4D 03 F8 48 8B 7C"
+rva = 0x11975C2
+at = 0x3
+expect = "18 19 00 00"
+
+[[site]]
+name = "ShopTable.TabRows.CountField1"
+kind = "code"
+pattern = "45 39 B7 04 14 00 00 0F 86 2D 01 00"
+rva = 0x11975EB
+at = 0x3
+expect = "04 14 00 00"
+
+[[site]]
+name = "ShopTable.TabRows.CountField2"
+kind = "code"
+pattern = "45 3B B7 04 14 00 00 0F 82 F5 FE FF"
+rva = 0x119770E
+at = 0x3
+expect = "04 14 00 00"
+
+[[site]]
+name = "ShopTable.NewMarks.Ids"
+kind = "code"
+pattern = "49 8D 88 18 2D 00 00 39 11 74 13 FF"
+rva = 0x119790C
+at = 0x3
+expect = "18 2D 00 00"
+
+[[site]]
+name = "ShopTable.NewMarks.Stride1"
+kind = "code"
+pattern = "48 81 C1 08 14 00 00 83 F8 40 72 EE 4D"
+rva = 0x1197919
+at = 0x3
+expect = "08 14 00 00"
+
+[[site]]
+name = "ShopTable.NewMarks.Stride2"
+kind = "code"
+pattern = "4C 69 F0 08 14 00 00 49 81 C6 18 19"
+rva = 0x119792A
+at = 0x3
+expect = "08 14 00 00"
+
+[[site]]
+name = "ShopTable.NewMarks.Base"
+kind = "code"
+pattern = "49 81 C6 18 19 00 00 4D 03 F0 48 8B"
+rva = 0x1197931
+at = 0x3
+expect = "18 19 00 00"
+
+[[site]]
+name = "ShopTable.NewMarks.CountField1"
+kind = "code"
+pattern = "41 83 BE 04 14 00 00 00 45 8B EC 0F"
+rva = 0x1197A2A
+at = 0x3
+expect = "04 14 00 00"
+
+[[site]]
+name = "ShopTable.NewMarks.CountField2"
+kind = "code"
+pattern = "45 3B AE 04 14 00 00 0F 82 6E FE FF"
+rva = 0x1197BC5
+at = 0x3
+expect = "04 14 00 00"
+
+[[site]]
+name = "ShopTable.TabList.Ids"
+kind = "code"
+pattern = "49 8D 90 18 2D 00 00 39 02 74 13 FF C1 48 81 C2 08 14 00 00 83 F9 40 72 EE 4C 8B"
+rva = 0x11993EC
+at = 0x3
+expect = "18 2D 00 00"
+
+[[site]]
+name = "ShopTable.TabList.Stride1"
+kind = "code"
+pattern = "48 81 C2 08 14 00 00 83 F9 40 72 EE 4C"
+rva = 0x11993F9
+at = 0x3
+expect = "08 14 00 00"
+
+[[site]]
+name = "ShopTable.TabList.Stride2"
+kind = "code"
+pattern = "4C 69 F8 08 14 00 00 49 81 C7 18 19 00 00 4D 03 F8 48 8B 5D C8"
+rva = 0x119940C
+at = 0x3
+expect = "08 14 00 00"
+
+[[site]]
+name = "ShopTable.TabList.Base"
+kind = "code"
+pattern = "49 81 C7 18 19 00 00 4D 03 F8 48 8B 5D"
+rva = 0x1199413
+at = 0x3
+expect = "18 19 00 00"
+
+[[site]]
+name = "ShopTable.TabList.CountField1"
+kind = "code"
+pattern = "41 39 8F 04 14 00 00 0F 86 9E 00 00"
+rva = 0x119945B
+at = 0x3
+expect = "04 14 00 00"
+
+[[site]]
+name = "ShopTable.TabList.CountField2"
+kind = "code"
+pattern = "45 3B B7 04 14 00 00 0F 82 70 FF FF"
+rva = 0x11994F3
+at = 0x3
+expect = "04 14 00 00"
+
+[[site]]
+name = "ShopTable.ScanAllCopy.Base"
+kind = "code"
+pattern = "48 8D AA 18 19 00 00 48 69 C8 08 14"
+rva = 0x15F11B8
+at = 0x3
+expect = "18 19 00 00"
+
+[[site]]
+name = "ShopTable.ScanAllCopy.Stride"
+kind = "code"
+pattern = "48 69 C8 08 14 00 00 48 03 E9 0F 84"
+rva = 0x15F11BF
+at = 0x3
+expect = "08 14 00 00"
+
+[[site]]
+name = "ShopTable.ScanAllCopy.IdField1"
+kind = "code"
+pattern = "83 BD 00 14 00 00 00 0F 84 80 01 00"
+rva = 0x15F11CF
+at = 0x2
+expect = "00 14 00 00"
+
+[[site]]
+name = "ShopTable.ScanAllCopy.CountField"
+kind = "code"
+pattern = "44 8B BD 04 14 00 00 45 85 FF 0F 84"
+rva = 0x15F1210
+at = 0x3
+expect = "04 14 00 00"
+
+[[site]]
+name = "ShopTable.ScanAllCopy.IdField2"
+kind = "code"
+pattern = "8B 85 00 14 00 00 89 44 24 40 41 8B"
+rva = 0x15F12EC
+at = 0x2
+expect = "00 14 00 00"
+
+[[site]]
+name = "ShopTable.At.Stride"
+kind = "code"
+pattern = "48 69 C0 08 14 00 00 48 05 18 19 00"
+rva = 0xDBCD3A
+at = 0x3
+expect = "08 14 00 00"
+
+[[site]]
+name = "ShopTable.At.Base"
+kind = "code"
+pattern = "48 05 18 19 00 00 48 03 C1 C3 CC CC"
+rva = 0xDBCD41
+at = 0x2
+expect = "18 19 00 00"
+
+[[site]]
+name = "ShopTable.Reset.Base"
+kind = "code"
+pattern = "48 8D 8B 18 19 00 00 33 D2 41 B8 00 02 05 00 E8 03"
+rva = 0xD60B99
+at = 0x3
+expect = "18 19 00 00"
+
+[[site]]
+name = "ShopTable.Reset.Bytes"
+kind = "code"
+pattern = "41 B8 00 02 05 00 E8 03 F4 AE 00 48"
+rva = 0xD60BA2
+at = 0x2
+expect = "00 02 05 00"
+
+# Size of the game data object (core patch shop_rows): allocation and clear of 0xD549C0, the only uses of the value.
+[[site]]
+name = "GameData.AllocBytes"
+kind = "code"
+pattern = "B2 08 B9 20 D0 E2 00 E8 ?? ?? ?? ?? 48 8B F8"
+rva = 0xD54A00
+at = 0x3
+expect = "20 D0 E2 00"
+
+[[site]]
+name = "GameData.ClearBytes"
+kind = "code"
+pattern = "33 D2 41 B8 20 D0 E2 00 48 8B C8 E8"
+rva = 0xD54A1E
+at = 0x4
+expect = "20 D0 E2 00"
+
+[[site]]
+name = "Ai.PressCheckKickoffPauseA"
+kind = "code"
+pattern = "4C 8B C3 4D 85 C0 0F 84 ?? ?? ?? ?? F3 0F 10 05 ?? ?? ?? ?? 0F 57 C9 0F 2F C1 76"
+rva = 0x14A0B95
+doc = "press check 0x14A0A90: reads the kick-off press pause countdown (movss xmm0,[rip+X] at +0xC)"
+
+[[site]]
+name = "Ai.PressCheckKickoffPauseB"
+kind = "code"
+pattern = "48 8B C3 48 85 C0 0F 84 ?? ?? ?? ?? F3 0F 10 05 ?? ?? ?? ?? 0F 57 C9 0F 2F C1 76"
+rva = 0x14A0E30
+doc = "press check 0x14A0D30: reads the kick-off press pause countdown (movss xmm0,[rip+X] at +0xC)"
+
+[[site]]
+name = "Ai.PressCheckKickoffPauseC"
+kind = "code"
+pattern = "C0 25 01 00 48 03 C1 48 85 C0 74 ?? F3 0F 10 05 ?? ?? ?? ?? 0F 57 C9 0F 2F C1 76"
+rva = 0x14A0F41
+doc = "press check 0x14A0F00: reads the kick-off press pause countdown (movss xmm0,[rip+X] at +0xC)"
+
+[[site]]
+name = "ShopTab.RowsBuild.RowsMax"
+kind = "code"
+pattern = "81 F9 40 01 00 00 73 23 48 8D 14 49"
+rva = 0x11976E0
+at = 0x2
+expect = "40 01 00 00"
+doc = "tab rows build 0x1197540: cmp ecx, 140h (rows one tab keeps)"
+
+[[site]]
+name = "ShopTab.RowsBuild.RowWrite"
+kind = "code"
+pattern = "48 8D 14 49 49 89 AC D5 E8 01 00 00 49 89 9C D5 F0 01 00 00 45 89 84 D5 F8 01 00 00 41 FF 85 E0"
+rva = 0x11976E8
+at = 0x0
+expect = "48 8D 14 49 49 89 AC D5 E8 01 00 00 49 89 9C D5 F0 01 00 00 45 89 84 D5 F8 01 00 00"
+doc = "tab rows build 0x1197540: the three stores of a row into [view + idx*18h + 1E8h]"
+
+[[site]]
+name = "ShopTab.RowSelect.RowPointer"
+kind = "code"
+pattern = "49 8D B5 E8 01 00 00 48 8D 34 CE 48"
+rva = 0x1197DDA
+at = 0x0
+expect = "49 8D B5 E8 01 00 00"
+doc = "row select 0x1197D60: lea rsi, [r13 + 1E8h] (row array base)"
+
+[[site]]
+name = "ShopTab.RowCell.RowsMax"
+kind = "code"
+pattern = "41 81 F8 40 01 00 00 0F 83 35 09 00"
+rva = 0x11987C4
+at = 0x3
+expect = "40 01 00 00"
+doc = "row cell 0x1198790: cmp r8d, 140h (row index bound)"
+
+[[site]]
+name = "ShopTab.RowCell.RowPointer"
+kind = "code"
+pattern = "4B 8D 0C 76 4C 89 A4 24 40 01 00 00 48 8D 1C CF 48 8B 8B F0 01 00 00 45 33 E4 4C"
+rva = 0x119884B
+at = 0x0
+expect = "4B 8D 0C 76 4C 89 A4 24 40 01 00 00 48 8D 1C CF 48 8B 8B F0 01 00 00"
+doc = "row cell 0x1198790: rbx = view + idx*18h, then [rbx + 1F0h]"
+
+[[site]]
+name = "ShopTab.RowCell.RowAdvance"
+kind = "code"
+pattern = "48 81 C3 E8 01 00 00 88 44 24 61 E8"
+rva = 0x11988EE
+at = 0x0
+expect = "48 81 C3 E8 01 00 00"
+doc = "row cell 0x1198790: add rbx, 1E8h (row pointer)"
+
+[[site]]
+name = "ShopTab.RowHasStock.RowPointer"
+kind = "code"
+pattern = "48 8D 04 40 48 8D 40 3D 48 8D 04 C1 48 85 C0 74"
+rva = 0x1199E1A
+at = 0x0
+expect = "48 8D 04 40 48 8D 40 3D 48 8D 04 C1 48 85 C0"
+doc = "row has a stock limit 0x1199E10: lea [idx*3] / lea [r+3Dh] / lea [view + r*8] / test"
+
+[[site]]
+name = "ShopTab.RowStock.RowPointer"
+kind = "code"
+pattern = "48 8D 1C 45 3D 00 00 00 48 03 D8 48 8D 1C D9 48 85 DB 74"
+rva = 0x1199E60
+at = 0x0
+expect = "48 8D 1C 45 3D 00 00 00 48 03 D8 48 8D 1C D9"
+doc = "row stock 0x1199E50: [view + idx*18h + 1E8h] as lea [idx*2+3Dh] / add / lea [view + r*8]"
+
+[[site]]
+name = "ShopTab.RowCostCount.RowPointer"
+kind = "code"
+pattern = "48 8D 14 45 3D 00 00 00 48 03 D0 48 8D 14 D1 48 85 D2 74"
+rva = 0x1199EEA
+at = 0x0
+expect = "48 8D 14 45 3D 00 00 00 48 03 D0 48 8D 14 D1"
+doc = "row cost count 0x1199EE0: the same row address encoding"
+
+[[site]]
+name = "ShopTab.RowCost.RowPointer"
+kind = "code"
+pattern = "48 8D 3C 45 3D 00 00 00 48 03 F8 48 8D 3C F9 48 85 FF 0F"
+rva = 0x1199F7E
+at = 0x0
+expect = "48 8D 3C 45 3D 00 00 00 48 03 F8 48 8D 3C F9"
+doc = "row cost 0x1199F50: the same row address encoding"
+
+[[site]]
+name = "ShopTab.LuaRow.RowPointer"
+kind = "code"
+pattern = "4C 8D 24 4D 3D 00 00 00 4C 03 E1 4F 8D 24 E6 4D 85 E4 0F"
+rva = 0xCF879C
+at = 0x0
+expect = "4C 8D 24 4D 3D 00 00 00 4C 03 E1 4F 8D 24 E6"
+doc = "Lua shop row command 0xCF8620: the same row address encoding"
+
+[[site]]
+name = "Duel.StartOpensAreaTitleCall"
+kind = "call"
+pattern = "48 89 5C 24 10 48 89 74 24 18 55 57 41 56 48 8D 6C 24 F0 48 81 EC 10 01 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 00 8B 81 78 03 00 00 33 DB"
+offset = 0x2DA
+rva = 0x151A350
+target_rva = 0x1118DD0
+expect = "E8 ?? ?? ?? ??"
+doc = "the focus start sequence's open of soccer_area_title_menu (crc32 0x86CAF84C, the «FOCO» banner) for a duel: 0x1118DD0 (menu manager vtable +0x38, callback 0x1118A30)"
+
+[[site]]
+name = "Render.MaterialStateIdRead"
+kind = "code"
+pattern = "4C 8D 35 ?? ?? ?? ?? 48 03 C5 48 8D 3C 86 45 85 DB 74 ?? 41 8B EB 0F 1F 40 00 66 0F 1F 84 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 85 F6 74 11 49 8B 84 C6 ?? ?? ?? ?? 0F B6 4F 01 FF D0 88 47 01 40 88 37 48 83 C7 02"
+offset = 0x23
+rva = 0x528F6D
+expect = "0F B6 07 41 8B B4 86 20 A9 E7 01"
+doc = "Render.MaterialStatesLoad, render pair loop: reads the pair's file id and its engine id from the table at RVA 0x1E7A920 (18 entries, r14 = image base); byte 0x30 of the match is the je that skips the value converter"
+
+[[site]]
+name = "Match.AdvanceWinFirstHalfGoals"
+kind = "code"
+pattern = "B2 01 E8 ?? ?? ?? ?? 3C ?? 0F B6 DB B9 01 00 00 00 0F 43 D9"
+offset = 0x8
+rva = 0x16DD230
+expect = "04"
+doc = "AdvanceWinCheck 0x16DD1D0: cmp al, imm8 after CountHalfGoals(side, 1) 0xEC7530; the leading side's first-half goals that make the advance win (result flag +0xDF1, half-time telop, NextHalf match over)"
+
+[[site]]
+name = "Match.ViewSide.TeamBuffEffect1"
+kind = "code"
+doc = "Byte read of the local side (movzx/movsx r, byte [m]): team buff effect panel of the user team (0x1109910); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "4C 89 70 C8 4C 89 78 C0 41 0F B6 80 29 2C 00 00"
+offset = 0xC
+rva = 0x110994C
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.TeamBuffEffect2"
+kind = "code"
+doc = "Byte read of the local side (movzx/movsx r, byte [m]): team buff effect panel of the user team (0x1109910); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "81 4C 8B 82 60 6A 00 00 41 0F B6 80 29 2C 00 00"
+offset = 0xC
+rva = 0x1109A2E
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.KeeperHpGauge1"
+kind = "code"
+doc = "Byte read of the local side (movzx/movsx r, byte [m]): keeper HP gauge (0x110B6C0); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "6A 00 00 B8 FF 00 00 00 44 0F B6 A1 29 2C 00 00"
+offset = 0xC
+rva = 0x110B7C9
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.CatchBombGauge1"
+kind = "code"
+doc = "Byte read of the local side (cmp [m], r8): catch bomb recast gauge (0x110C080); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "16 10 01 48 8B 88 60 6A 00 00 38 99 29 2C 00 00"
+offset = 0xC
+rva = 0x110C140
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.CtrlCharaInfo1"
+kind = "code"
+doc = "Byte read of the local side (movzx/movsx r, byte [m]): controlled player info (0x110CA50, 0x110CDF0); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "10 01 48 8B 90 60 6A 00 00 0F B6 82 29 2C 00 00"
+offset = 0xC
+rva = 0x110CAA4
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.CtrlCharaInfo2"
+kind = "code"
+doc = "Byte read of the local side (movzx/movsx r, byte [m]): controlled player info (0x110CA50, 0x110CDF0); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "9C 24 20 01 00 00 48 8B 88 60 6A 00 00 0F B6 81 29 2C 00 00"
+offset = 0x10
+rva = 0x110CEBC
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.CtrlCharaChange1"
+kind = "code"
+doc = "Byte read of the local side (movzx/movsx r, byte [m]): controlled player change animation (0x110D170); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "05 10 01 48 8B D7 48 8B 88 60 6A 00 00 0F B6 89 29 2C 00 00"
+offset = 0x10
+rva = 0x110D1AD
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.ScreenOutIcon1"
+kind = "code"
+doc = "Byte read of the local side (movzx/movsx r, byte [m]): off-screen controlled player icon (0x110D850); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "48 89 55 FF E9 D6 00 00 00 0F B6 80 29 2C 00 00"
+offset = 0xC
+rva = 0x110D8BE
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.PlayerPlate1"
+kind = "code"
+doc = "Byte read of the local side (movzx/movsx r, byte [m]): player plates own / rival (0x110E9D0, 0x110EE00, 0x1110350, 0x11107F0, 0x1110BC0, 0x1110CF0); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "00 00 48 8B 90 60 6A 00 00 0F B6 9A 29 2C 00 00"
+offset = 0xC
+rva = 0x110EAB9
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.PlayerPlate2"
+kind = "code"
+doc = "Byte read of the local side (movzx/movsx r, byte [m]): player plates own / rival (0x110E9D0, 0x110EE00, 0x1110350, 0x11107F0, 0x1110BC0, 0x1110CF0); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "24 20 48 8B 87 60 6A 00 00 0F B6 B0 29 2C 00 00"
+offset = 0xC
+rva = 0x110EE53
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.PlayerPlate3"
+kind = "code"
+doc = "Byte read of the local side (cmp [m], r8): player plates own / rival (0x110E9D0, 0x110EE00, 0x1110350, 0x11107F0, 0x1110BC0, 0x1110CF0); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "0F 01 48 8B 88 60 6A 00 00 41 0F B6 40 10 38 81 29 2C 00 00"
+offset = 0x10
+rva = 0x110F064
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.PlayerPlate4"
+kind = "code"
+doc = "Byte read of the local side (cmp [m], r8): player plates own / rival (0x110E9D0, 0x110EE00, 0x1110350, 0x11107F0, 0x1110BC0, 0x1110CF0); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "00 00 00 48 8B 87 60 6A 00 00 38 88 29 2C 00 00"
+offset = 0xC
+rva = 0x110FB53
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.PlayerPlate5"
+kind = "code"
+doc = "Byte read of the local side (cmp [m], r8): player plates own / rival (0x110E9D0, 0x110EE00, 0x1110350, 0x11107F0, 0x1110BC0, 0x1110CF0); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "C0 75 0F 48 8B 87 60 6A 00 00 38 88 29 2C 00 00"
+offset = 0xC
+rva = 0x110FC2F
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.PlayerPlate6"
+kind = "code"
+doc = "Byte read of the local side (cmp [m], r8): player plates own / rival (0x110E9D0, 0x110EE00, 0x1110350, 0x11107F0, 0x1110BC0, 0x1110CF0); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "5E 5D C3 48 8B 87 60 6A 00 00 38 88 29 2C 00 00"
+offset = 0xC
+rva = 0x110FD72
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.PlayerPlate7"
+kind = "code"
+doc = "Byte read of the local side (movzx/movsx r, byte [m]): player plates own / rival (0x110E9D0, 0x110EE00, 0x1110350, 0x11107F0, 0x1110BC0, 0x1110CF0); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "60 6A 00 00 48 85 FF 74 16 0F B6 80 29 2C 00 00"
+offset = 0xC
+rva = 0x11103E5
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.PlayerPlate8"
+kind = "code"
+doc = "Byte read of the local side (movzx/movsx r, byte [m]): player plates own / rival (0x110E9D0, 0x110EE00, 0x1110350, 0x11107F0, 0x1110BC0, 0x1110CF0); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "8B 05 77 D1 0F 01 48 8B 90 60 6A 00 00 0F B6 92 29 2C 00 00"
+offset = 0x10
+rva = 0x111060B
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.PlayerPlate9"
+kind = "code"
+doc = "Byte read of the local side (movzx/movsx r, byte [m]): player plates own / rival (0x110E9D0, 0x110EE00, 0x1110350, 0x11107F0, 0x1110BC0, 0x1110CF0); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "9C 24 28 01 00 00 48 8B 88 60 6A 00 00 0F B6 81 29 2C 00 00"
+offset = 0x10
+rva = 0x111062D
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.PlayerPlate10"
+kind = "code"
+doc = "Byte read of the local side (movzx/movsx r, byte [m]): player plates own / rival (0x110E9D0, 0x110EE00, 0x1110350, 0x11107F0, 0x1110BC0, 0x1110CF0); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "44 0F B6 EA 4D 89 7B C0 41 0F B6 B8 29 2C 00 00"
+offset = 0xC
+rva = 0x1110825
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.PlayerPlate11"
+kind = "code"
+doc = "Byte read of the local side (movzx/movsx r, byte [m]): player plates own / rival (0x110E9D0, 0x110EE00, 0x1110350, 0x11107F0, 0x1110BC0, 0x1110CF0); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "8B 15 AB D0 0F 01 49 8B 80 60 6A 00 00 0F B6 88 29 2C 00 00"
+offset = 0x10
+rva = 0x1110BFF
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.PlayerPlate12"
+kind = "code"
+doc = "Byte read of the local side (movzx/movsx r, byte [m]): player plates own / rival (0x110E9D0, 0x110EE00, 0x1110350, 0x11107F0, 0x1110BC0, 0x1110CF0); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "8D 44 24 50 48 89 44 24 30 0F B6 92 29 2C 00 00"
+offset = 0xC
+rva = 0x1110C4A
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.PlayerPlate13"
+kind = "code"
+doc = "Byte read of the local side (movzx/movsx r, byte [m]): player plates own / rival (0x110E9D0, 0x110EE00, 0x1110350, 0x11107F0, 0x1110BC0, 0x1110CF0); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "8B 05 22 CB 0F 01 48 8B 88 60 6A 00 00 0F B6 81 29 2C 00 00"
+offset = 0x10
+rva = 0x1110C60
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.PlayerPlate14"
+kind = "code"
+doc = "Byte read of the local side (movzx/movsx r, byte [m]): player plates own / rival (0x110E9D0, 0x110EE00, 0x1110350, 0x11107F0, 0x1110BC0, 0x1110CF0); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "8B 15 26 CF 0F 01 49 8B 80 60 6A 00 00 0F B6 88 29 2C 00 00"
+offset = 0x10
+rva = 0x1110D84
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.PlayerPlate15"
+kind = "code"
+doc = "Byte read of the local side (movzx/movsx r, byte [m]): player plates own / rival (0x110E9D0, 0x110EE00, 0x1110350, 0x11107F0, 0x1110BC0, 0x1110CF0); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "8D 44 24 20 48 89 44 24 48 0F B6 92 29 2C 00 00"
+offset = 0xC
+rva = 0x1110DCF
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.PlayerPlate16"
+kind = "code"
+doc = "Byte read of the local side (movzx/movsx r, byte [m]): player plates own / rival (0x110E9D0, 0x110EE00, 0x1110350, 0x11107F0, 0x1110BC0, 0x1110CF0); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "8B 05 9D C9 0F 01 48 8B 88 60 6A 00 00 0F B6 81 29 2C 00 00"
+offset = 0x10
+rva = 0x1110DE5
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.ZoneAreaTitle1"
+kind = "code"
+doc = "Byte read of the local side (movzx/movsx r, byte [m]): zone area title (0x1118A90); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "0F 01 48 8B 91 60 6A 00 00 0F B6 8A 29 2C 00 00"
+offset = 0xC
+rva = 0x1118AB1
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.SkillTelop1"
+kind = "code"
+doc = "Byte read of the local side (movzx/movsx r, byte [m]): common technique telop own / rival (0x111B960); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "24 20 48 8B 88 60 6A 00 00 0F B6 B1 29 2C 00 00"
+offset = 0xC
+rva = 0x111BA9A
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.GoAheadGauge1"
+kind = "code"
+doc = "Byte read of the local side (movzx/movsx r, byte [m]): go-ahead recast gauge (0x111C1B0); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "8B 15 A4 1A 0F 01 48 8B 88 60 6A 00 00 0F B6 81 29 2C 00 00"
+offset = 0x10
+rva = 0x111C266
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.AuraSlotInfo1"
+kind = "code"
+doc = "Byte read of the local side (movzx/movsx r, byte [m]): aura slot command info (0x111D4C0); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "8B 05 67 00 0F 01 48 8B 90 60 6A 00 00 0F B6 92 29 2C 00 00"
+offset = 0x10
+rva = 0x111D71B
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.SkillCommandInfo1"
+kind = "code"
+doc = "Byte read of the local side (movzx/movsx r, byte [m]): technique command list (0x111DF50); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "0E 01 48 8B 90 60 6A 00 00 0F B6 92 29 2C 00 00"
+offset = 0xC
+rva = 0x111E313
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.TacticsTime1"
+kind = "code"
+doc = "Byte read of the local side (movzx/movsx r, byte [m]): tactics remaining time (0x1120530..0x1120840); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "8B 15 36 D2 0E 01 B8 06 00 00 00 41 B9 01 00 00 00 4C 8B 82 60 6A 00 00 41 0F B6 90 29 2C 00 00"
+offset = 0x1C
+rva = 0x112054C
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.TacticsTime2"
+kind = "code"
+doc = "Byte read of the local side (movzx/movsx r, byte [m]): tactics remaining time (0x1120530..0x1120840); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "8B 15 A6 D1 0E 01 B8 06 00 00 00 41 B9 02 00 00 00 4C 8B 82 60 6A 00 00 41 0F B6 90 29 2C 00 00"
+offset = 0x1C
+rva = 0x11205DC
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.TacticsTime3"
+kind = "code"
+doc = "Byte read of the local side (movzx/movsx r, byte [m]): tactics remaining time (0x1120530..0x1120840); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "8B 15 F6 D0 0E 01 B8 06 00 00 00 41 B9 01 00 00 00 4C 8B 82 60 6A 00 00 41 0F B6 90 29 2C 00 00"
+offset = 0x1C
+rva = 0x112068C
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.TacticsTime4"
+kind = "code"
+doc = "Byte read of the local side (movzx/movsx r, byte [m]): tactics remaining time (0x1120530..0x1120840); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "8B 15 66 D0 0E 01 B8 06 00 00 00 41 B9 01 00 00 00 4C 8B 82 60 6A 00 00 41 0F B6 90 29 2C 00 00"
+offset = 0x1C
+rva = 0x112071C
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.TacticsTime5"
+kind = "code"
+doc = "Byte read of the local side (movzx/movsx r, byte [m]): tactics remaining time (0x1120530..0x1120840); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "8B 15 D6 CF 0E 01 B8 06 00 00 00 41 B9 02 00 00 00 4C 8B 82 60 6A 00 00 41 0F B6 90 29 2C 00 00"
+offset = 0x1C
+rva = 0x11207AC
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.TacticsTime6"
+kind = "code"
+doc = "Byte read of the local side (movzx/movsx r, byte [m]): tactics remaining time (0x1120530..0x1120840); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "CF 0E 01 BA 01 00 00 00 B8 06 00 00 00 4D 8B 88 60 6A 00 00 45 0F B6 81 29 2C 00 00"
+offset = 0x18
+rva = 0x1120866
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.TiredIcon1"
+kind = "code"
+doc = "Byte read of the local side (movzx/movsx r, byte [m]): tired count icon (0x1120900); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "CE 0E 01 BA 01 00 00 00 B8 06 00 00 00 4D 8B 88 60 6A 00 00 45 0F B6 81 29 2C 00 00"
+offset = 0x18
+rva = 0x1120926
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.CameraFrame1"
+kind = "code"
+doc = "Byte read of the local side (movzx r, byte [m]) in 0x155BA60: per-frame match camera (0x155BA60, 0x155CB40); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "00 48 8B 88 60 6A 00 00 44 0F B6 89 29 2C 00 00"
+offset = 0xC
+rva = 0x155BC12
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.CameraFrame2"
+kind = "code"
+doc = "Byte read of the local side (movzx r, byte [m]) in 0x155BA60: per-frame match camera (0x155BA60, 0x155CB40); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "60 6A 00 00 F3 41 0F 5C C4 0F B6 89 29 2C 00 00"
+offset = 0xC
+rva = 0x155C50C
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.CameraFrame3"
+kind = "code"
+doc = "Byte read of the local side (movzx r, byte [m]) in 0x155BA60: per-frame match camera (0x155BA60, 0x155CB40); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "0F 84 94 00 00 00 49 8B 89 60 6A 00 00 0F B6 89 29 2C 00 00"
+offset = 0x10
+rva = 0x155C5EA
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.CameraFrame4"
+kind = "code"
+doc = "Byte read of the local side (cmp [m], r8) in 0x155CB40: per-frame match camera (0x155BA60, 0x155CB40); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "90 60 6A 00 00 41 0F B6 40 01 38 82 29 2C 00 00"
+offset = 0xC
+rva = 0x155CE26
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.CameraShot1"
+kind = "code"
+doc = "Byte read of the local side (movzx r, byte [m]) in 0x1556DD0: match camera shot geometry by the attacking side (0x1556DD0..0x155B920); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "60 6A 00 00 4D 0F 45 D6 44 0F B6 BF 29 2C 00 00"
+offset = 0xC
+rva = 0x1556E17
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.CameraShot2"
+kind = "code"
+doc = "Byte read of the local side (movzx r, byte [m]) in 0x1558670: match camera shot geometry by the attacking side (0x1556DD0..0x155B920); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "00 4C 8B 90 60 6A 00 00 45 0F B6 8A 29 2C 00 00"
+offset = 0xC
+rva = 0x15586C9
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.CameraShot3"
+kind = "code"
+doc = "Byte read of the local side (movzx r, byte [m]) in 0x1558670: match camera shot geometry by the attacking side (0x1556DD0..0x155B920); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "60 6A 00 00 0F 29 74 24 20 0F B6 82 29 2C 00 00"
+offset = 0xC
+rva = 0x155892C
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.CameraShot4"
+kind = "code"
+doc = "Byte read of the local side (cmp [m], r8) in 0x1558DA0: match camera shot geometry by the attacking side (0x1556DD0..0x155B920); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "00 48 8B BC 24 80 00 00 00 40 38 B0 29 2C 00 00"
+offset = 0xC
+rva = 0x1558F23
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.CameraShot5"
+kind = "code"
+doc = "Byte read of the local side (movzx r, byte [m]) in 0x1558FD0: match camera shot geometry by the attacking side (0x1556DD0..0x155B920); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "60 6A 00 00 48 85 FF 74 15 0F B6 80 29 2C 00 00"
+offset = 0xC
+rva = 0x1559072
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.CameraShot6"
+kind = "code"
+doc = "Byte read of the local side (movzx r, byte [m]) in 0x15591C0: match camera shot geometry by the attacking side (0x1556DD0..0x155B920); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "60 6A 00 00 48 85 DB 74 15 0F B6 80 29 2C 00 00"
+offset = 0xC
+rva = 0x155926C
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.CameraShot7"
+kind = "code"
+doc = "Byte read of the local side (movzx r, byte [m]) in 0x1559510: match camera shot geometry by the attacking side (0x1556DD0..0x155B920); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "05 EB 40 CB 00 48 8B 88 60 6A 00 00 44 0F B6 81 29 2C 00 00"
+offset = 0x10
+rva = 0x1559698
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.CameraShot8"
+kind = "code"
+doc = "Byte read of the local side (movzx r, byte [m]) in 0x15599D0: match camera shot geometry by the attacking side (0x1556DD0..0x155B920); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "E0 6A 52 00 0F 10 18 0F 58 5B 10 48 8B 82 60 6A 00 00 0F 2F DC 0F B6 88 29 2C 00 00"
+offset = 0x18
+rva = 0x1559A5C
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.CameraShot9"
+kind = "code"
+doc = "Byte read of the local side (movzx r, byte [m]) in 0x1559B00: match camera shot geometry by the attacking side (0x1556DD0..0x155B920); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "B0 69 52 00 0F 10 18 0F 58 5B 10 48 8B 82 60 6A 00 00 0F 2F DC 0F B6 88 29 2C 00 00"
+offset = 0x18
+rva = 0x1559B8C
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.CameraShot10"
+kind = "code"
+doc = "Byte read of the local side (movzx r, byte [m]) in 0x1559C30: match camera shot geometry by the attacking side (0x1556DD0..0x155B920); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "24 30 48 8B 90 60 6A 00 00 0F B6 82 29 2C 00 00"
+offset = 0xC
+rva = 0x1559C8D
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.CameraShot11"
+kind = "code"
+doc = "Byte read of the local side (movzx r, byte [m]) in 0x155A520: match camera shot geometry by the attacking side (0x1556DD0..0x155B920); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "29 44 24 30 45 0F 57 C0 44 0F B6 A2 29 2C 00 00"
+offset = 0xC
+rva = 0x155A5A9
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.CameraShot12"
+kind = "code"
+doc = "Byte read of the local side (movzx r, byte [m]) in 0x155AAA0: match camera shot geometry by the attacking side (0x1556DD0..0x155B920); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "00 00 48 8B 83 60 6A 00 00 0F B6 90 29 2C 00 00"
+offset = 0xC
+rva = 0x155AC53
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.CameraShot13"
+kind = "code"
+doc = "Byte read of the local side (movzx r, byte [m]) in 0x155AAA0: match camera shot geometry by the attacking side (0x1556DD0..0x155B920); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "44 0F 10 1D C4 22 52 00 44 0F B6 B2 29 2C 00 00"
+offset = 0xC
+rva = 0x155AD78
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.CameraShot14"
+kind = "code"
+doc = "Byte read of the local side (movzx r, byte [m]) in 0x155AAA0: match camera shot geometry by the attacking side (0x1556DD0..0x155B920); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "00 00 48 8B 93 60 6A 00 00 0F B6 8A 29 2C 00 00"
+offset = 0xC
+rva = 0x155AFAC
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.CameraShot15"
+kind = "code"
+doc = "Byte read of the local side (cmp r8, [m]) in 0x155AAA0: match camera shot geometry by the attacking side (0x1556DD0..0x155B920); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "E4 74 2B 48 8B 83 60 6A 00 00 3A 88 29 2C 00 00"
+offset = 0xC
+rva = 0x155B314
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.CameraShot16"
+kind = "code"
+doc = "Byte read of the local side (cmp r8, [m]) in 0x155AAA0: match camera shot geometry by the attacking side (0x1556DD0..0x155B920); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "60 6A 00 00 41 83 FD 14 75 0E 3A 88 29 2C 00 00"
+offset = 0xC
+rva = 0x155B345
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.CameraShot17"
+kind = "code"
+doc = "Byte read of the local side (cmp r8, [m]) in 0x155AAA0: match camera shot geometry by the attacking side (0x1556DD0..0x155B920); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "00 00 75 2D 0F 28 4D A0 EB 2B 3A 88 29 2C 00 00"
+offset = 0xC
+rva = 0x155B353
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.CameraShot18"
+kind = "code"
+doc = "Byte read of the local side (movzx r, byte [m]) in 0x155AAA0: match camera shot geometry by the attacking side (0x1556DD0..0x155B920); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "24 30 48 8B 8B 60 6A 00 00 0F B6 89 29 2C 00 00"
+offset = 0xC
+rva = 0x155B38B
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.CameraShot19"
+kind = "code"
+doc = "Byte read of the local side (movzx r, byte [m]) in 0x155B920: match camera shot geometry by the attacking side (0x1556DD0..0x155B920); pointed at MatchInfo.ViewerSide by the lockstep view"
+pattern = "8B 05 18 1E CB 00 48 8B 88 60 6A 00 00 0F B6 81 29 2C 00 00"
+offset = 0x10
+rva = 0x155B96A
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Match.ViewSide.SetPlayBindings"
+kind = "code"
+doc = "Byte compare of the local side (cmp byte [m], al) in OutOfPlayState 0x1445170 case 0x17: picks the taker / defender binding set of this PC's pad (Input.SelectControllerSet) and the set-play UI; the lockstep record carries the set that decoded each command (PadRec.sets); pointed at MatchInfo.ViewerSide by the lockstep view"
+anchor = { class = "game::soccerscene::OutOfPlayState", slot = 2, slots = [4, 4], call = 106, offset = 0x14, check = "48 8B 88 60 6A 00 00 0F B6 46 34 38 81 29 2C 00 00 EB 02 3C 06" }
+offset = 0xD
+rva = 0x1445F3E
+expect = "29 2C 00 00"
+
+[[site]]
+name = "Item.EquipListCanEquipCall"
+kind = "call"
+pattern = "49 8B 45 00 49 8B CD FF 50 08 8B 10 41 8B 4F 0C E8 ?? ?? ?? ?? 40 0F B6 F6 84 C0"
+offset = 0x10
+rva = 0xD968EE
+target_rva = 0xE846F0
+arguments = ["u32", "u32"]
+returns = "u8"
+doc = "the item list builder (0xD96600): the equip test of each inventory record for the list's player (filter block +0xC), rbx = the item's row; 0 drops the record from the list"
+
+[[site]]
+name = "Match.BattlePower.SumNarrow"
+kind = "code"
+pattern = "48 03 D1 8D 0C 3B 49 8B 5B 38 49 8B 7B 48 4C 63 C2 48 63 D1"
+offset = 0x3
+rva = 0x14FC0B3
+expect = "8D 0C 3B 49 8B 5B 38"
+doc = "lea ecx,[rbx+rdi]; mov rbx,[r11+38h]: the technique power + the stat term added in 32 bits (the power limit saturates the sum)"
+
+[[site]]
+name = "Match.BattlePower.ResultNarrow"
+kind = "code"
+pattern = "48 03 D0 49 8B C4 41 89 14 24 49 8B E3"
+offset = 0x3
+rva = 0x14FC0D9
+expect = "49 8B C4 41 89 14 24"
+doc = "mov rax,r12; mov [r12],edx: the 64-bit power quotient stored as 32 bits (the power limit saturates it at [limits] power_max)"
+
+[[site]]
+name = "Duel.LinePower.Attack"
+kind = "code"
+pattern = "F3 0F 10 05 ?? ?? ?? ?? 66 0F 6E F8 0F 5B FF F3 0F 59 F9"
+offset = 0x8
+rva = 0x1500899
+count = 0x1
+expect = "66 0F 6E F8 0F 5B FF"
+doc = "movd xmm7,eax; cvtdq2ps xmm7,xmm7: Duel.Duel (0x1500370, the plain line duel) turns the offense team power (focus manager +0xD08, x10000) into a float (power tickets: a ticket reads as its exact value)"
+
+[[site]]
+name = "Duel.LinePower.Defense"
+kind = "code"
+pattern = "F3 0F 58 F8 41 8B 85 0C 0D 00 00 66 0F 6E F0 0F 5B F6 F3 0F 59 F1"
+offset = 0xB
+rva = 0x15008B0
+count = 0x1
+expect = "66 0F 6E F0 0F 5B F6"
+doc = "movd xmm6,eax; cvtdq2ps xmm6,xmm6: Duel.Duel, the defense team power (focus manager +0xD0C) (power tickets)"
+
+[[site]]
+name = "Match.PowerRead.FieldShotFirst"
+kind = "code"
+pattern = "F3 44 0F 10 0D ?? ?? ?? ?? 8B 08 85 C9 66 0F 6E C1 0F 5B C0 F3 41 0F 59 C3"
+offset = 0xD
+rva = 0x14F2468
+count = 0x1
+expect = "66 0F 6E C1 0F 5B C0"
+doc = "movd xmm0,ecx; cvtdq2ps xmm0,xmm0: the shot's battle build (0x14F1FE0, types 7 / 8 / 9) turns BattlePower's result into the shot power (power tickets: a ticket reads as its exact value)"
+
+[[site]]
+name = "Match.PowerRead.FieldShotSecond"
+kind = "code"
+pattern = "40 88 7D 9B E8 ?? ?? ?? ?? 8B 08 66 0F 6E C1 0F 5B C0 F3 41 0F 59 C3"
+offset = 0xB
+rva = 0x14F2535
+count = 0x1
+expect = "66 0F 6E C1 0F 5B C0"
+doc = "movd xmm0,ecx; cvtdq2ps xmm0,xmm0: the same build's second BattlePower result (power tickets)"
+
+[[site]]
+name = "Match.PowerRead.ShotPower"
+kind = "code"
+pattern = "C6 45 FE 00 E8 ?? ?? ?? ?? 8B 08 66 0F 6E C1 0F 5B C0 F3 0F 59 05 ?? ?? ?? ??"
+offset = 0xB
+rva = 0x14FC86C
+count = 0x1
+expect = "66 0F 6E C1 0F 5B C0"
+doc = "movd xmm0,ecx; cvtdq2ps xmm0,xmm0: the shot power builder (0x14FC7B0) turns BattlePower's result into the shown shot power (power tickets)"
+
+[[site]]
+name = "Match.PowerRead.AiOptionFirst"
+kind = "code"
+pattern = "F3 0F 10 35 ?? ?? ?? ?? 8B 08 66 0F 6E C1 0F 5B C0 F3 0F 59 C7"
+offset = 0xA
+rva = 0x1528E98
+count = 0x1
+expect = "66 0F 6E C1 0F 5B C0"
+doc = "movd xmm0,ecx; cvtdq2ps xmm0,xmm0: the AI's per-option power arrays (0x1528750), first BattlePower result (power tickets)"
+
+[[site]]
+name = "Match.PowerRead.AiOptionSecond"
+kind = "code"
+pattern = "89 7C 24 34 E8 ?? ?? ?? ?? 8B 08 66 0F 6E C1 0F 5B C0 F3 0F 59 C7"
+offset = 0xB
+rva = 0x1528F39
+count = 0x1
+expect = "66 0F 6E C1 0F 5B C0"
+doc = "movd xmm0,ecx; cvtdq2ps xmm0,xmm0: the AI's per-option power arrays (0x1528750), second result (power tickets)"
+
+[[site]]
+name = "Match.PowerRead.AiOptionThird"
+kind = "code"
+pattern = "89 7C 24 30 89 5C 24 34 44 88 64 24 76 E8 ?? ?? ?? ?? 8B 08 66 0F 6E C1 0F 5B C0 F3 0F 59 C7 85 C9 74 04 F3 0F 58 C6 33 C0 F3 42 0F 11 84 AD E0 01 00 00"
+offset = 0x14
+rva = 0x1528FCD
+count = 0x1
+expect = "66 0F 6E C1 0F 5B C0"
+doc = "movd xmm0,ecx; cvtdq2ps xmm0,xmm0: the AI's per-option power arrays (0x1528750), third result (power tickets)"
+
+[[site]]
+name = "Match.PowerRead.AiOptionFourth"
+kind = "code"
+pattern = "89 7C 24 30 89 5C 24 34 44 88 64 24 76 E8 ?? ?? ?? ?? 8B 08 66 0F 6E C1 0F 5B C0 F3 0F 59 C7 85 C9 74 04 F3 0F 58 C6 41 0F 28 CE"
+offset = 0x14
+rva = 0x152906B
+count = 0x1
+expect = "66 0F 6E C1 0F 5B C0"
+doc = "movd xmm0,ecx; cvtdq2ps xmm0,xmm0: the AI's per-option power arrays (0x1528750), fourth result (power tickets)"
+
+[[site]]
+name = "Match.PowerRead.PowerSum"
+kind = "code"
+pattern = "48 8D 4D 6F E8 ?? ?? ?? ?? 8B 08 66 0F 6E C9 0F 5B C9 F3 0F 59 0D ?? ?? ?? ??"
+offset = 0xB
+rva = 0x152BFC0
+count = 0x1
+expect = "66 0F 6E C9 0F 5B C9"
+doc = "movd xmm1,ecx; cvtdq2ps xmm1,xmm1: 0x152BCD0 adds BattlePower's result to a float sum (power tickets; the function's role is not named yet)"
+
+[[site]]
+name = "Match.PowerRead.KeeperShot"
+kind = "code"
+pattern = "89 45 F0 48 C7 45 C8 FF FF FF FF E8 ?? ?? ?? ?? 8B 08 66 0F 6E C9 0F 5B C9 F3 0F 59 0D ?? ?? ?? ?? 85 C9 74 08"
+offset = 0x12
+rva = 0x1535E40
+count = 0x1
+expect = "66 0F 6E C9 0F 5B C9"
+doc = "movd xmm1,ecx; cvtdq2ps xmm1,xmm1: the shot on its way to the keeper (0x1535DA0) keeps BattlePower's result at +0xB0 (power tickets)"
+
+[[site]]
+name = "Match.PowerRead.ShotBlock"
+kind = "code"
+pattern = "48 8D 4D 5F E8 ?? ?? ?? ?? 8B 08 66 0F 6E C1 0F 5B C0 F3 0F 59 05 ?? ?? ?? ??"
+offset = 0xB
+rva = 0x1536D6A
+count = 0x1
+expect = "66 0F 6E C1 0F 5B C0"
+doc = "movd xmm0,ecx; cvtdq2ps xmm0,xmm0: the shot block builder (0x1536B20) sums BattlePower's result (power tickets)"
+
+[[site]]
+name = "Match.PowerRead.ActionPower"
+kind = "code"
+pattern = "48 8B B4 24 50 01 00 00 66 0F 6E C1 0F 5B C0 F3 0F 59 05 ?? ?? ?? ??"
+offset = 0x8
+rva = 0x1554A44
+count = 0x1
+expect = "66 0F 6E C1 0F 5B C0"
+doc = "movd xmm0,ecx; cvtdq2ps xmm0,xmm0: 0x15546D0 turns BattlePower's result into a float for 0x1536200 (power tickets; the function's role is not named yet)"
+
+[[site]]
+name = "Match.PowerRead.RatioFirst"
+kind = "code"
+pattern = "C6 45 EA 01 E8 ?? ?? ?? ?? 8B 08 66 0F 6E F1 0F 5B F6 F3 0F 59 35 ?? ?? ?? ??"
+offset = 0xB
+rva = 0x169AEE5
+count = 0x1
+expect = "66 0F 6E F1 0F 5B F6"
+doc = "movd xmm6,ecx; cvtdq2ps xmm6,xmm6: 0x169AD00's first BattlePower result of the ratio |a-b| / max(a,b) (power tickets)"
+
+[[site]]
+name = "Match.PowerRead.RatioSecond"
+kind = "code"
+pattern = "C6 45 EA 01 E8 ?? ?? ?? ?? 8B 08 66 0F 6E C9 0F 5B C9 F3 0F 59 0D ?? ?? ?? ??"
+offset = 0xB
+rva = 0x169AFD5
+count = 0x1
+expect = "66 0F 6E C9 0F 5B C9"
+doc = "movd xmm1,ecx; cvtdq2ps xmm1,xmm1: 0x169AD00's second result of the ratio (power tickets)"
+
+[[site]]
+name = "Duel.PowerRead.Own"
+kind = "code"
+pattern = "F3 0F 10 05 ?? ?? ?? ?? 66 44 0F 6E C3 8B 00 45 0F 5B C0 F3 44 0F 59 C1"
+offset = 0x8
+rva = 0x150528B
+count = 0x2
+expect = "66 44 0F 6E C3 8B 00 45 0F 5B C0"
+doc = "movd xmm8,ebx; mov eax,[rax]; cvtdq2ps xmm8,xmm8: Duel.ResolveSkillBattle and Duel.ResolveMoveBattle turn one side's adjusted PowerCalc power into a float for the duel ratio (power tickets)"
+
+[[site]]
+name = "Duel.PowerRead.Other"
+kind = "code"
+pattern = "85 DB 74 05 F3 44 0F 58 C0 66 0F 6E F0 0F 5B F6 F3 0F 59 F1"
+offset = 0x9
+rva = 0x15052A3
+count = 0x2
+expect = "66 0F 6E F0 0F 5B F6"
+doc = "movd xmm6,eax; cvtdq2ps xmm6,xmm6: the same two functions, the other side's power (power tickets)"
+
+[[site]]
+name = "Duel.PowerAdjust.Compare"
+kind = "code"
+pattern = "41 8B F9 8B DA 4C 8B F1 44 3B CE 0F 8C 99 00 00 00 48 8B 15 ?? ?? ?? ??"
+offset = 0x8
+rva = 0x150557E
+count = 0x1
+expect = "44 3B CE 0F 8C 99 00 00 00"
+doc = "cmp r9d,esi; jl: Duel.PowerAdjust compares the two sides' raw powers before its capped-state select (power tickets: both sides compared as exact values)"
+
+[[site]]
+name = "Duel.ClashCompare.First"
+kind = "code"
+pattern = "E8 ?? ?? ?? ?? 8B 7C 24 20 3B FE 0F 8F 9E 00 00 00 48 8B 15 ?? ?? ?? ??"
+offset = 0x9
+rva = 0x15159E9
+count = 0x1
+expect = "3B FE 0F 8F 9E 00 00 00"
+doc = "cmp edi,esi; jg: the clash function 0x1515320 compares the two PowerCalc powers (power tickets)"
+
+[[site]]
+name = "Duel.ClashCompare.Second"
+kind = "code"
+pattern = "48 C1 E8 3F 84 C0 74 02 8B F7 3B FE 0F 8C 93 00 00 00 48 8B 15 ?? ?? ?? ??"
+offset = 0xA
+rva = 0x1515A86
+count = 0x1
+expect = "3B FE 0F 8C 93 00 00 00"
+doc = "cmp edi,esi; jl: the clash function's inlined PowerAdjust compare (power tickets; the function then stores both raw powers in its record +0xC)"
+
+[[site]]
+name = "Shot.BlockPower.Reencode"
+kind = "code"
+pattern = "0F 5A C7 E8 ?? ?? ?? ?? 66 0F 2F 05 ?? ?? ?? ?? 76 07 B8 FF FF FF 7F EB 13 66 0F 2F 05 ?? ?? ?? ??"
+offset = 0x8
+rva = 0x1536D20
+count = 0x1
+expect = "66 0F 2F 05 D0 62 54 00 76 07 B8 FF FF FF 7F EB 13"
+doc = "comisd xmm0,[2147483647.0]; jbe; mov eax,0x7FFFFFFF; jmp: the shot block builder (0x1536B20) re-encodes the ball power x 10000.0 for StatTerm type 4 (req+0x40), saturating at i32::MAX (power tickets: a ticket instead)"
+
+[[site]]
+name = "Match.StatTerm.IncomingLoad"
+kind = "code"
+pattern = "BB 00 00 00 80 72 04 F2 0F 2C D8 48 63 4D 40 48 63 C3 48 0F AF C8"
+offset = 0xB
+rva = 0x14FBB98
+count = 0x1
+expect = "48 63 4D 40 48 63 C3"
+doc = "movsxd rcx,[rbp+0x40]; movsxd rax,ebx: StatTerm type 4 loads the incoming shot's raw power (power tickets: decoded to its exact value)"
+
+[[site]]
+name = "Match.StatTerm.IncomingStore"
+kind = "code"
+pattern = "48 C1 FA 0B 48 8B C2 48 C1 E8 3F 48 03 D0 E9 ?? ?? ?? ?? 80 7D 4F 00"
+offset = 0xB
+rva = 0x14FBBBB
+count = 0x1
+expect = "48 03 D0 E9 8F 02 00 00"
+doc = "add rdx,rax; jmp: StatTerm type 4's product goes to the common exit, which stores it as 32 bits (power tickets: a ticket above the band)"
+
+[[site]]
+name = "Match.BattlePower.SumExact"
+kind = "code"
+pattern = "48 8B CA 48 C1 E9 3F 48 03 D1 8D 0C 3B 49 8B 5B 38 49 8B 7B 48 4C 63 C2 48 63 D1 4C 0F AF C2"
+offset = 0xA
+rva = 0x14FC0AC
+count = 0x1
+expect = "8D 0C 3B 49 8B 5B 38 49 8B 7B 48 4C 63 C2 48 63 D1"
+doc = "lea ecx,[rbx+rdi]; the two reloads; movsxd r8,edx; movsxd rdx,ecx: the technique power + the stat term, then the rate product's operands (power tickets: both terms decoded and added in 64 bits)"
+
+[[site]]
+name = "Battle.PowerClamp.SideA"
+kind = "code"
+pattern = "74 07 80 8B 72 01 00 00 04 F3 0F 5D 3D ?? ?? ?? ?? F3 0F 5D 35 ?? ?? ?? ??"
+offset = 0x9
+rva = 0x14F10BC
+count = 0x1
+expect = "F3 0F 5D 3D 2F C1 58 00"
+doc = "minss xmm7,[99999.0]: the battle builder 0x14F0C70 cuts a shown power at 99,999 (power tickets: cut at power_max)"
+
+[[site]]
+name = "Battle.PowerClamp.SideB"
+kind = "code"
+pattern = "F3 0F 5D 3D ?? ?? ?? ?? F3 0F 5D 35 ?? ?? ?? ?? 4C 8B BC 24 A0 00 00 00"
+offset = 0x8
+rva = 0x14F10C5
+count = 0x1
+expect = "F3 0F 5D 35 27 C1 58 00"
+doc = "minss xmm6,[99999.0]: the same builder's other shown power (power tickets: cut at power_max)"
+
+[[site]]
+name = "Keeper.PowerClamp.Shot"
+kind = "code"
+pattern = "34 01 88 86 71 01 00 00 F3 0F 5D 3D ?? ?? ?? ?? F3 48 0F 2C C7"
+offset = 0x8
+rva = 0x14F1D8B
+count = 0x1
+expect = "F3 0F 5D 3D 61 B4 58 00"
+doc = "minss xmm7,[99999.0]: Keeper.BattleRequestBuild cuts the shot power it shows (out+0x148) at 99,999 (power tickets: cut at power_max)"
+
+[[site]]
+name = "Keeper.PowerClamp.Keeper"
+kind = "code"
+pattern = "F3 48 0F 2C C7 89 86 48 01 00 00 F3 0F 5D 35 ?? ?? ?? ?? F3 4C 0F 2C C6"
+offset = 0xB
+rva = 0x14F1D9B
+count = 0x1
+expect = "F3 0F 5D 35 4E B4 58 00"
+doc = "minss xmm6,[99999.0]: Keeper.BattleRequestBuild cuts the keeper power it shows (out+0x14C) at 99,999 (power tickets: cut at power_max)"
+
+[[site]]
+name = "Battle.PowerClamp.FieldShot"
+kind = "code"
+pattern = "45 0F 45 EC EB 02 33 FF F3 0F 5D 35 ?? ?? ?? ?? F3 48 0F 2C C6"
+offset = 0x8
+rva = 0x14F2587
+count = 0x1
+expect = "F3 0F 5D 35 65 AC 58 00"
+doc = "minss xmm6,[99999.0]: the shot's battle build (0x14F1FE0) cuts the shot power it shows (+0x148) at 99,999 (power tickets: cut at power_max)"
+
+[[site]]
+name = "Battle.PowerClamp.BlockA"
+kind = "code"
+pattern = "39 86 94 00 00 00 0F 85 27 03 00 00 F3 0F 5D 35 ?? ?? ?? ?? F3 0F 5D 3D ?? ?? ?? ??"
+offset = 0xC
+rva = 0x14F2FA6
+count = 0x1
+expect = "F3 0F 5D 35 42 A2 58 00"
+doc = "minss xmm6,[99999.0]: the battle builder 0x14F2EA0 cuts a shown power at 99,999 (power tickets: cut at power_max)"
+
+[[site]]
+name = "Battle.PowerClamp.BlockB"
+kind = "code"
+pattern = "F3 0F 5D 35 ?? ?? ?? ?? F3 0F 5D 3D ?? ?? ?? ?? 48 89 AC 24 A0 00 00 00"
+offset = 0x8
+rva = 0x14F2FB2
+count = 0x1
+expect = "F3 0F 5D 3D 3A A2 58 00"
+doc = "minss xmm7,[99999.0]: the same builder's other shown power (power tickets: cut at power_max)"
+
+[[site]]
+name = "Ball.PowerClamp.Value"
+kind = "code"
+pattern = "CC CC CC CC CC CC CC CC F3 0F 5D 05 ?? ?? ?? ?? F3 48 0F 2C C0"
+offset = 0x8
+rva = 0x14F5BB8
+count = 0x1
+expect = "F3 0F 5D 05 34 76 58 00"
+doc = "minss xmm0,[99999.0]: 0x14F59B0, called by the ball power writers 0x14E7890 / 0x14E8BC0 / 0x14EA8F0, cuts the ball power at 99,999 (power tickets: cut at power_max)"
+
+[[site]]
+name = "Item.SpiritStockAdd.FullFlagged"
+kind = "code"
+pattern = "41 8D 0C 07 66 3B C2 72 19 45 84 C0"
+offset = 0x4
+rva = 0xDC6883
+expect = "66 3B C2 72 19"
+doc = "kinds 1 and 4: cmp ax,dx; jb store (old stock against the game's maximum; ecx = old + count, r15d = count)"
+
+[[site]]
+name = "Item.SpiritStockAdd.FullElement"
+kind = "code"
+pattern = "45 8D 1C 0F 66 3B CA 72 2B"
+offset = 0x4
+rva = 0xDC6923
+expect = "66 3B CA 72 2B"
+doc = "kind 2 (element): cmp cx,dx; jb store (r11d = old + count, r15d = count)"
+
+[[site]]
+name = "Item.SpiritStockAdd.FullToken"
+kind = "code"
+pattern = "41 8D 0C 01 66 3B C2 72 0A 66 41 89 50 0C"
+offset = 0x4
+rva = 0xDC69BC
+expect = "66 3B C2 72 0A"
+doc = "kind 3 (token): cmp ax,dx; jb store (ecx = old + count, r15d = count)"
+
+[[site]]
+name = "Item.SpiritStockAdd.FullNormal"
+kind = "code"
+pattern = "41 8D 0C 07 66 3B C2 72 19 45 84 DB"
+offset = 0x4
+rva = 0xDC6A4A
+expect = "66 3B C2 72 19"
+doc = "kinds 0 and 5 (normal, seasonal): cmp ax,dx; jb store (ecx = old + count, r15d = count)"
+
+[[site]]
+name = "Item.SpiritStockAdd.Exit"
+kind = "code"
+pattern = "48 8B 5C 24 18 41 0F B6 C3 48 8B 6C 24 20 48 8B 74 24 28 48 8B 7C 24 30 41 5F 41 5E C3"
+rva = 0xDC6AC0
+doc = "the common exit of Item.SpiritStockAdd: it returns r11b"
+
+[[site]]
+name = "Card.BankFilter.RarityTest"
+kind = "mid"
+pattern = "48 8B 40 08 41 8B CF 44 8B 40 10 49 8D 96 48 0A 00 00 0F B6 02 44 3B C0 74 ??"
+offset = 0xB
+rva = 0xD6C9A4
+steal = 0x7
+doc = "Card.BankFilter's rarity test 0xD6C9AF: lea rdx, <the filter's rarity set>, right after r8d took the card's rarity (record +0x10; 0 without a record)"
+
+[[site]]
+name = "Card.BankListSort.RarityKey"
+kind = "mid"
+pattern = "48 8B 40 08 8B 40 10 BA 0F 00 00 00 2B D0 89 55 B8"
+offset = 0x7
+rva = 0xD6B691
+steal = 0x5
+doc = "Card.BankListSort's rarity key 0xD6B698: mov edx, 15; sub edx, eax, right after eax took the row's rarity (record +0x10; 0 without a record)"
+
+[[site]]
+name = "Card.RarityCharaTab.Item"
+kind = "mid"
+pattern = "44 8B CF 66 0F 1F 84 00 00 00 00 00 45 33 C0 41 8B D1 48 8B CB E8 ?? ?? ?? ?? 41 FF C1 41 83 F9 09 72 E9 48 8B CB E8 ?? ?? ?? ??"
+offset = 0xC
+rva = 0x1034274
+steal = 0x9
+continue_at = 0x1A
+doc = "the rarity tab builder's loop body 0x1034280: the arguments of AddTempItem(list, r9d = the rarity, 0); continue_at = the loop's inc r9d (no item added)"
+
+[[site]]
+name = "Card.RarityCharaRebuild.Item"
+kind = "mid"
+pattern = "44 8B CE 0F 1F 44 00 00 45 33 C0 41 8B D1 48 8B CB E8 ?? ?? ?? ?? 41 FF C1 41 83 F9 09 72 E9 48 8B CB E8 ?? ?? ?? ?? 48 8D 15 ?? ?? ?? ??"
+offset = 0x8
+rva = 0x1034DB8
+steal = 0x9
+continue_at = 0x16
+doc = "the same loop body in the list's full rebuild 0x1034DC0"
+
+[[site]]
+name = "Param.SoccerBallGlobalParamRead"
+kind = "code"
+pattern = "F3 0F 11 8F 18 19 00 00 F3 0F 10 15 ?? ?? ?? ?? 0F 2F D0 0F 29 74 24 40 76 0C F3 0F 5E CA"
+rva = 0x14B5B0A
+doc = "the ball's state setup 0x14B5AA0 reads ballScaleInplay (+0x0 of the SoccerBallGlobalParam instance): the instance's address"
+
+[[site]]
+name = "Param.SoccerBallGlobalParamClassBuild"
+kind = "code"
+pattern = "45 33 C9 41 B8 4B 00 00 00 48 8D 15 ?? ?? ?? ?? 48 8D 1D ?? ?? ?? ?? 48 8B CB E8"
+rva = 0x384617
+doc = "the class registrar 0x384590 builds the SoccerBallGlobalParam descriptor {count 0x4B, entries} (0x494FC0): the descriptor's address"
+
+[[site]]
+name = "Param.CSoccerGlobalParamRead"
+kind = "code"
+pattern = "C7 44 24 60 00 00 00 00 48 8D 3D ?? ?? ?? ?? 84 C0 74 6F"
+rva = 0x156A5E5
+doc = "0x156A550 takes the CSoccerGlobalParam instance (lea rdi; it reads the array at +0x268): the instance's address"
+
+[[site]]
+name = "Param.CSoccerGlobalParamClassBuild"
+kind = "code"
+pattern = "45 33 C9 41 B8 55 03 00 00 48 8D 15 ?? ?? ?? ?? 48 8D 0D ?? ?? ?? ?? E8"
+rva = 0x43478C
+doc = "the class registrar around 0x434740 builds the CSoccerGlobalParam descriptor {count 0x355, entries} (0x494FC0): the descriptor's address"

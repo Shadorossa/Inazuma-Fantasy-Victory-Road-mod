@@ -1,4 +1,4 @@
--- ===== VRFW item_xform BEGIN ===== (research/grafts/vrfw_item_xform) Equipment list (equip_menu_list)
+-- ===== VRFW item_xform BEGIN ===== (grafts/vrfw_item_xform) Equipment list (equip_menu_list)
 do
   VRFW.item_transform = VRFW.item_transform or {}
   VRFW.item_transform.CAN = @crc:CMND_VRFW_ITEM_XFORM_CAN@
@@ -66,6 +66,7 @@ do
     VRFW.item_transform.inv = 0
     return VRFW.item_transform.prev_set_start_menu(a1, a2)
   end
+  if type(VRFW) == "table" and type(VRFW.host) == "table" then VRFW.host.record_wrapper(SetStartMenu, VRFW.item_transform.prev_set_start_menu) end
 
   -- the focused inventory entry (retail n3 = a1)
   function UpdateItemEquipMenu(a1)
@@ -79,5 +80,6 @@ do
     end
     return VRFW.item_transform.prev_on_function(a1, a2)
   end
+  if type(VRFW) == "table" and type(VRFW.host) == "table" then VRFW.host.record_wrapper(OnFunction, VRFW.item_transform.prev_on_function) end
 end
 -- ===== VRFW item_xform END =====

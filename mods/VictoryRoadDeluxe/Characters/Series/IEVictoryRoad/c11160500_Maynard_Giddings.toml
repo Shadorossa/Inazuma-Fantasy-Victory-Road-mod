@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11160500"  # Maynard Giddings
+moves = [
+  { move = 0x5DA7EA06, level = 13 },                        # Boomerang Bluff
+  { move = 0xA7B451B3, level = 20 },                        # Paladin Strike
+  { move = 0x84385EE2, level = 30 },                        # Black Tide Ride
+  { move = 0x54C4DCA3, level = 38 },                        # Butterfly Trance
+]
+
+[[edit.cards]]
+id = 0xA7331A13  # FW/MF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 265, control = 240, technique = 198, pressure = 173, physical = 228, intelligence = 177, agility = 189, freedom = 225 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Maynard Giddings: Debts Repaid
+[[edit.embed.add]]
+id = "c11160500_debts_repaid"
+blocks = ["ievr_b_zone_opponent_half", "ievr_b_techniquepower_self_shoot_6", "ievr_b_card_c11160500"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_zone"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11160500"
+passive = "c11160500_debts_repaid"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11160500"
+tags = ["striker", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11160500"
+passive = "signature_c11160500"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11160500"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Debts Repaid[C]\\nIn the opponent's half: [CPASSIVE01]shot[C] power [CPASSIVE01]+6%[C]"
+description.es = "[CPASSIVE01]Pago de deudas[C]\\nEn campo rival: poder de [CPASSIVE01]tiro[C] [CPASSIVE01]+6 %[C]"
+description.fr = "[CPASSIVE01]Dettes payées[C]\\nDans le camp adverse : puissance de [CPASSIVE01]tir[C] [CPASSIVE01]+6 %[C]"
+description.de = "[CPASSIVE01]Schulden begleichen[C]\\nIn der gegnerischen Hälfte: [CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+6 %[C]"
+description.it = "[CPASSIVE01]Debiti saldati[C]\\nNella metà campo avversaria: potenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+6%[C]"
+description.pt = "[CPASSIVE01]Dívidas pagas[C]\\nNo meio-campo adversário: poder de [CPASSIVE01]remate[C] [CPASSIVE01]+6%[C]"
+description.ja = "[CPASSIVE01]借りを返す[C]\\n敵陣：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]"
+description.zh_hans = "[CPASSIVE01]清偿债务[C]\\n在对方半场：[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]"
+description.zh_hant = "[CPASSIVE01]清償債務[C]\\n在對方半場：[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]"

@@ -1,0 +1,76 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11070020"  # Kaz Bloomfield
+moves = [
+  { move = 0x7C93E472, level = 13 },                        # Ghoulish Glare
+  { move = 0x1A868BED, level = 20 },                        # Clone Defence
+  { move = 0x18C035B4, level = 30 },                        # Ghost Pull
+  { move = 0x0E0A3F7A, level = 38 },                        # Spatial Portal
+]
+
+[[edit.cards]]
+id = 0x65F2406F  # DF/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 219, control = 192, technique = 204, pressure = 239, physical = 259, intelligence = 281, agility = 196, freedom = 230 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Kaz Bloomfield: Clinging Shadow
+[[edit.embed.add]]
+id = "c11070020_clinging_shadow"
+blocks = ["ievr_b_count_stormridge_team_max4", "ievr_b_stat_opponents_pressure_minus1", "ievr_b_card_c11070020"]
+icon = "VictoryRoadDeluxe.passive_pressure_rival_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11070020"
+passive = "c11070020_clinging_shadow"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11070020"
+tags = ["mystic", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Count]]
+id = "ievr_b_count_stormridge_team_max4"
+trait = "ievr_b_trait_stormridge"
+side = "team"
+max = 4
+others = true
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11070020"
+passive = "signature_c11070020"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11070020"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Clinging Shadow[C]\\nPer teammate from [CPASSIVE01]Stormridge[C] on the pitch:\\npressure [CPASSIVE01]-1%[C] for the whole rival team (max 4)"
+description.es = "[CPASSIVE01]Sombra pegada[C]\\nPor cada aliado de [CPASSIVE01]Stormridge[C] en el campo:\\npresión [CPASSIVE01]-1 %[C] para todo el equipo rival (máx. 4)"
+description.fr = "[CPASSIVE01]Ombre collante[C]\\nPar allié de [CPASSIVE01]Stormridge[C] sur le terrain :\\npression [CPASSIVE01]-1 %[C] pour toute l'équipe adverse (max 4)"
+description.de = "[CPASSIVE01]Klebender Schatten[C]\\nPro Mitspieler von [CPASSIVE01]Stormridge[C] auf dem Platz:\\nDruck [CPASSIVE01]-1 %[C] für das ganze gegnerische Team (max. 4)"
+description.it = "[CPASSIVE01]Ombra appiccicosa[C]\\nPer ogni alleato di [CPASSIVE01]Stormridge[C] in campo:\\npressione [CPASSIVE01]-1%[C] per tutta la squadra avversaria (max 4)"
+description.pt = "[CPASSIVE01]Sombra colada[C]\\nPor cada aliado de [CPASSIVE01]Keizen Arashiyama[C] em campo:\\npressão [CPASSIVE01]-1%[C] para toda a equipa adversária (máx. 4)"
+description.ja = "[CPASSIVE01]張り付く影[C]\\nピッチ上の[CPASSIVE01]京前嵐山中[C]の味方1人につき：\\n相手チーム全員のプレッシャー[CPASSIVE01]-1％[C]（最大4人）"
+description.zh_hans = "[CPASSIVE01]紧贴之影[C]\\n场上每有1名[CPASSIVE01]京前岚山[C]的队友：对方全队压迫[CPASSIVE01]-1%[C]\\n（最多4名）"
+description.zh_hant = "[CPASSIVE01]緊貼之影[C]\\n場上每有1名[CPASSIVE01]京前嵐山中學[C]的隊友：對方全隊壓迫[CPASSIVE01]-1%[C]\\n（最多4名）"

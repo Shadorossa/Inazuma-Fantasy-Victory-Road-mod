@@ -1,0 +1,75 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03034110"  # Sanctus
+moves = [
+  { move = 0x0AC37488, level = 1 },                         # Heavenly Drive
+  { move = 0x21127474, level = 60 },                        # Ultra Moon
+  { move = 0xF72534DE, level = 60 },                        # Shadow Ray
+  { move = 0x3A3634AD, level = 75 },                        # Excalibur
+]
+
+[[edit.cards]]
+id = 0x6ECA59BB  # FW/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 316, control = 234, technique = 246, pressure = 208, physical = 166, intelligence = 212, agility = 184, freedom = 230 }
+cells = { rogue_rarity = 3 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03034110_will_of_heaven"
+blocks = ["ie3_count_ie3_team_max3", "ie3_stat_self_technique_5", "ie3_card_c03034110"]
+icon = "VictoryRoadDeluxe.passive_technique_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03034110"
+passive = "c03034110_will_of_heaven"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03034110"
+tags = ["divine", "captain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Count]]
+id = "ie3_count_ie3_team_max3"
+trait = "ie3_trait_ie3"
+side = "team"
+max = 3
+others = true
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03034110"
+passive = "signature_c03034110"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03034110"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Will of Heaven[C]\\nPer teammate of his saga on the pitch:\\ntechnique [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Voluntad del cielo[C]\\nPor cada compañero de su saga en el campo:\\ntécnica [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Volonté du ciel[C]\\nPar coéquipier de sa saga sur le terrain :\\ntechnique [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Wille des Himmels[C]\\nPro Mitspieler aus seiner Saga auf dem Platz:\\nTechnik [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Volontà del cielo[C]\\nPer ogni compagno della sua saga in campo:\\ntecnica [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Vontade do céu[C]\\nPor cada colega da sua saga em campo: técnica [CPASSIVE01]+5%[C]\\n(máx. 3)"
+description.ja = "[CPASSIVE01]天の意志[C]\\nピッチ上の同じシリーズの味方1人につき：\\nテクニック[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]天之意志[C]\\n场上每有1名同系列的队友：技术[CPASSIVE01]+5%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]天之意志[C]\\n場上每有1名同系列的隊友：技術[CPASSIVE01]+5%[C]（最多3名）"

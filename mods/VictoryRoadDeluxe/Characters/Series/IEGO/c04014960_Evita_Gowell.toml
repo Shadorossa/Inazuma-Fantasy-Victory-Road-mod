@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04014960"  # Evita Gowell
+moves = [
+  { move = 0x5AF33BC7, level = 1 },                         # God Hand
+  { move = 0x4B3099D5, level = 13 },                        # Stomper Stopper
+  { move = 0x9B3048AB, level = 30 },                        # Shadow Catch
+  { move = 0x9AF2229C, level = 38 },                        # Gravity Point
+]
+
+[[edit.cards]]
+id = 0x90FFF32A  # GK/DF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 163, control = 213, technique = 197, pressure = 215, physical = 219, intelligence = 204, agility = 224, freedom = 319 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c04014960_last_line"
+blocks = ["go_clock_last_third", "go_techniquepower_self_block_6", "go_card_c04014960"]
+icon = "VictoryRoadDeluxe.passive_block_self_clock"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04014960"
+passive = "c04014960_last_line"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04014960"
+tags = ["wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04014960"
+passive = "signature_c04014960"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04014960"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Last Line[C]\\nIn the last third of each half: [CPASSIVE01]block[C] power [CPASSIVE01]+6%[C]"
+description.es = "[CPASSIVE01]Última línea[C]\\nEn el último tercio de cada parte:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+6 %[C]"
+description.fr = "[CPASSIVE01]Dernière ligne[C]\\nDans le dernier tiers de chaque mi-temps :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+6 %[C]"
+description.de = "[CPASSIVE01]Letzte Linie[C]\\nIm letzten Drittel jeder Halbzeit:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+6 %[C]"
+description.it = "[CPASSIVE01]Ultima linea[C]\\nNell'ultimo terzo di ogni tempo:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+6%[C]"
+description.pt = "[CPASSIVE01]Última linha[C]\\nNo último terço de cada parte:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+6%[C]"
+description.ja = "[CPASSIVE01]最終ライン[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
+description.zh_hans = "[CPASSIVE01]最后防线[C]\\n每个半场的最后三分之一：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
+description.zh_hant = "[CPASSIVE01]最後防線[C]\\n每個半場的最後三分之一：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"

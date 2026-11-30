@@ -1,0 +1,32 @@
+type = "VRFW.Framework.CachePolicy"
+# How VRFW keeps its generated files small (docs/framework/cache.md). Compiled into the framework: a mod cannot change it.
+schema = 1
+
+[blobs]
+# One copy of every generated file, whatever the number of places that use it: the bytes live once in
+# `cache\VRFW\blobs\<2 hex>\<sha1>` and every output path is an NTFS hard link to them (the game reads a link like any file).
+enabled = true
+# Files smaller than this are written as plain files (stamps, manifests: under one 4 KB disk cluster a link saves
+# nothing). Measured 2026-11-25: the cache held 265 MB of the same bytes in separate files of 4 to 64 KB (event and
+# table files of the technique scene variants, telop layouts), so every file of a cluster or more is stored once.
+min_bytes = 4096
+# Links one blob may have; past it the file is written as a plain copy (NTFS allows 1023).
+max_links = 1000
+# A game start links the files `cache\VRFW` already holds to blobs in the background, every folder: the framework writes
+# the cache only through its one write API, which never writes into a file another path links to.
+migrate = true
+# MB of existing files hashed and linked per game start (the rest goes on at the next start).
+migrate_mb_per_start = 4096
+
+[game_extract]
+# A game file extracted from its CPK (`cache\VRFW\game`) that no start asked for in this many starts is removed; it is
+# extracted again the next time someone asks for it.
+unused_starts = 10
+
+[migration_backups]
+# Backup folders of the migrations (`state\migration_backups`) kept, newest first.
+keep = 10
+
+[variants]
+# Mod sets whose whole technique scene build is kept side by side (a mod toggled off and on finds its build).
+technique_scene = 3

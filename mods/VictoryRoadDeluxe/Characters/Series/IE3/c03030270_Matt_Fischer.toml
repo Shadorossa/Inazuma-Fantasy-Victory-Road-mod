@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03030270"  # Matt Fischer
+moves = [
+  { move = 0xD8794890, level = 1 },                         # Kangaroo Kick
+  { move = 0x322F0C40, level = 36 },                        # Spider Web
+  { move = 0x637C031A, level = 38 },                        # No Escape
+  { move = 0x2BF596BF, level = 42 },                        # Tsunami Boost
+]
+
+[[edit.cards]]
+id = 0xB5B4D733  # MF/DF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 247, control = 248, technique = 262, pressure = 184, physical = 167, intelligence = 230, agility = 188, freedom = 230 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Matt Fischer: Well-Cast Lure
+[[edit.embed.add]]
+id = "c03030270_well_cast_lure"
+blocks = ["ie3_stat_team_technique_2", "ie3_card_c03030270"]
+icon = "VictoryRoadDeluxe.passive_technique_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03030270"
+passive = "c03030270_well_cast_lure"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03030270"
+tags = ["trickster", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03030270"
+passive = "signature_c03030270"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03030270"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Well-Cast Lure[C]\\nTechnique [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Cebo bien lanzado[C]\\nTécnica [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Appât bien lancé[C]\\nTechnique [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Gut ausgeworfener Köder[C]\\nTechnik [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Esca ben lanciata[C]\\nTecnica [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Isca bem lançada[C]\\nTécnica [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]絶妙なルアー[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]抛得漂亮的诱饵[C]\\n全队技术[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]拋得漂亮的誘餌[C]\\n全隊技術[CPASSIVE01]+2%[C]"

@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c02027990"  # Richard Trogg
+moves = [
+  { move = 0x1ECA5CE1, level = 17 },                        # Wrath Shot
+  { move = 0x7B64F3D2, level = 33 },                        # Hawk Shot
+  { move = 0x316A7390, level = 60 },                        # Land Dragon
+  { move = 0x00D8C57C, level = 60 },                        # Fireball Storm
+]
+
+[[edit.cards]]
+id = 0x21A20FE1  # FW/MF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 220, control = 221, technique = 185, pressure = 243, physical = 177, intelligence = 212, agility = 193, freedom = 263 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Richard Trogg: Training Drive
+[[edit.embed.add]]
+id = "c02027990_training_drive"
+blocks = ["ie2_movespeed_team_2", "ie2_card_c02027990"]
+icon = "VictoryRoadDeluxe.passive_speed_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02027990"
+passive = "c02027990_training_drive"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02027990"
+tags = ["striker", "acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02027990"
+passive = "signature_c02027990"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02027990"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Training Drive[C]\\nMove speed [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Impulso de entrenamiento[C]\\nVelocidad de movimiento [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Élan d'entraînement[C]\\nVitesse de déplacement [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Trainings-Antrieb[C]\\nLaufgeschwindigkeit [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Slancio d'allenamento[C]\\nVelocità di movimento [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Impulso de treino[C]\\nVelocidade de movimento [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]練習の勢い[C]\\nチーム全員の移動速度[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]训练的冲劲[C]\\n全队移动速度[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]訓練的衝勁[C]\\n全隊移動速度[CPASSIVE01]+2%[C]"

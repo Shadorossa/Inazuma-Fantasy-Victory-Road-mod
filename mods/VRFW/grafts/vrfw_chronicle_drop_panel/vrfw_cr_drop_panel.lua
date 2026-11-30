@@ -19,7 +19,6 @@ do
   D.ALPHA = @crc:CMND_SET_LAYER_MODEL_ALPHA@                              -- (layer, instance, 1, alpha, mesh)
   D.ANALOG, D.CHECK, D.CTRL = @crc:CMND_GET_ANALOG_VALUE@, @crc:CMND_CHECK_INPUT_CMD@, 1332654303
   D.W_UP, D.W_DOWN = 2649361876 --[[CMD_VRFW_WHEEL_UP]], 1098743808 --[[CMD_VRFW_WHEEL_DOWN]]
-  D.ART_SIZE = {[0] = 8, [1] = 8, [2] = 12, [3] = 14, [4] = 8, [5] = 8, [6] = 12}
   D.BANDS = {
     [0] = {@crc:fs_base01@, @crc:fs_base02@, @crc:fs_base03@, @crc:fs_base04@, @crc:fs_base05@},
     [1] = {@crc:fsa_base01@, @crc:fsa_base02@, @crc:fsa_base03@, @crc:fsa_base04@, @crc:fsa_base05@},
@@ -274,9 +273,11 @@ function OpenCloseInfoWindow(a1, a2, ...)
 end
 
 local vrfw_crd_step = Step
+-- frame-calls: runs only while the drops window is open: reads the wheel keys and the stick (no engine input event yet) and fades a row's art in once
 function Step(...)
   pcall(VRFW.chronicle_drops.step)
   if vrfw_crd_step ~= nil then
     return vrfw_crd_step(...)
   end
 end
+if type(VRFW) == "table" and type(VRFW.host) == "table" then VRFW.host.record_wrapper(Step, vrfw_crd_step) end

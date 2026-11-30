@@ -1,0 +1,104 @@
+type = "VRFW.Menu"
+# The card surfaces, card elements and card grids a mod's [[VRFW.MenuCardLayout]] names (docs/framework/card-layout.md).
+# A surface is a retail menu object that draws one kind of player card, and the menus where it does; the build redirects
+# it to the winning layout's object there. A surface of layers gets that object set on its layers instead. An element is
+# a part of a player card a layout may leave out; the menu Lua (Interface/MenuEngine/_all/89_card_layout.lua) holds the parts
+# of each element. A grid is a list object that lays cards out in rows, and the layers with one instance per card.
+schema = 2
+
+# The 11-a-side pitch cards of the formation screens.
+[[VRFW.MenuCardSurface]]
+name = "formation_card"
+object = "team00_01_chara_card_for_soccer"
+card = true
+menus = ["enjoy_team_select_menu", "kizuna_town_avatar_menu", "players_universe_search_menu", "select_first_team_menu", "select_myteam_formation_menu", "soccer_battle_setting_flow_vs_menu", "soccer_formation_menu", "soccer_team_dock_menu", "soccer_vs_cpu_list_menu", "soccer_vs_mydock_menu", "team_dock_formation_menu_for_search", "team_dock_menu", "vrfw_contact_map_menu", "vs_route_town_class_select_menu", "vs_route_town_list_menu"]
+
+# The empty slot under a formation card.
+[[VRFW.MenuCardSurface]]
+name = "formation_blank"
+object = "team00_01_p1_chara_card_blank"
+menus = ["kizuna_town_avatar_menu", "players_universe_search_menu", "select_first_team_menu", "select_myteam_formation_menu", "soccer_battle_setting_flow_vs_menu", "soccer_formation_menu", "soccer_team_dock_menu", "soccer_vs_cpu_list_menu", "soccer_vs_mydock_menu", "team_dock_formation_menu_for_search", "team_dock_menu", "vrfw_contact_map_menu", "vs_route_town_class_select_menu", "vs_route_town_list_menu", "vs_route_town_vs_team_menu", "vs_route_town_vs_enemy_formation_menu"]
+
+# The pitch frame the formation cards hang on (its bench and support locators place the cards).
+[[VRFW.MenuCardSurface]]
+name = "formation_frame"
+object = "soccer11_02_formation_frame"
+menus = ["opponent_team_menu", "select_first_team_menu", "select_myteam_formation_menu", "soccer_battle_setting_flow_vs_menu", "soccer_formation_menu", "soccer_team_dock_menu", "soccer_vs_cpu_list_menu", "soccer_vs_mydock_menu", "team_dock_menu", "vrfw_contact_map_menu"]
+
+# Every card of the rival squad screen: pitch, bench, coach and managers, the 5 v 5 row.
+[[VRFW.MenuCardSurface]]
+name = "rival_card"
+object = "team00_01_chara_card_for_vsroute"
+card = true
+menus = ["vs_route_town_vs_enemy_formation_menu"]
+
+# The cards of the opponent team screen.
+[[VRFW.MenuCardSurface]]
+name = "opponent_card"
+object = "team00_01_chara_card_for_opponent"
+card = true
+menus = ["opponent_team_menu"]
+
+# The cards of the player bank's list, and of the hidden card box screen (its grid is the bank list's card layer).
+[[VRFW.MenuCardSurface]]
+name = "bank_card"
+object = "team00_01_chara_card_for_list"
+card = true
+menus = ["chara_bank_menu", "chara_bank_menu_for_search", "vrfw_card_box_menu"]
+
+# The empty slot under a card of the player bank's list.
+[[VRFW.MenuCardSurface]]
+name = "bank_blank"
+layers = ["team00_01_chara_card_blank_for_list"]
+menus = ["chara_bank_menu", "chara_bank_menu_for_search"]
+
+# The cards of the player bank's team panel: the captain, the squad and the card being moved.
+[[VRFW.MenuCardSurface]]
+name = "bank_team_card"
+layers = ["team00_01_chara_card_for_leader", "team00_01_chara_card_for_soccer", "team00_01_chara_card_for_move"]
+card = true
+menus = ["chara_bank_menu"]
+
+# The empty slots of the player bank's team panel.
+[[VRFW.MenuCardSurface]]
+name = "bank_team_blank"
+layers = ["team00_01_p1_chara_card_blank_for_leader", "team00_01_p1_chara_card_blank"]
+menus = ["chara_bank_menu"]
+
+# A player card a screen shows on its own (a preview, the player of a panel). Each declaration's layers are the surface
+# in each of its menus, so a screen with its own card layer gets its own declaration (one with both layers and both
+# menus would ask each menu for the other's layer); a mod adds the cards of its own screens the same way. VRFW's
+# showroom shows its reward cards here and the card skin screen its big card, both on the object below.
+[[VRFW.MenuObject]]
+name = "vrfw_view_card"
+from = "team00_01_chara_card_for_soccer"
+# no pointer box of its own: the screen's rows take the pointer
+remove_block = ["MenuCollisionSetting"]
+
+[[VRFW.MenuCardSurface]]
+name = "card_view"
+layers = ["vrfw_showroom_card"]
+card = true
+menus = ["vrfw_showroom_menu"]
+
+# The card skin screen's big card (the look under the cursor).
+[[VRFW.MenuCardSurface]]
+name = "card_view"
+layers = ["vrfw_card_skin_card"]
+card = true
+menus = ["vrfw_card_skin_menu"]
+
+# The player bank's list: each card has its empty slot and its check mark.
+[[VRFW.MenuCardGrid]]
+name = "bank_grid"
+list = "team14_01_chara_bank_list"
+layers = ["team00_01_chara_card_for_list", "team00_01_chara_card_blank_for_list", "team00_01_p4_check_mark"]
+menus = ["chara_bank_menu", "chara_bank_menu_for_search"]
+
+[[VRFW.MenuCardElement]]
+name = "name"
+doc = "the player's name line (text _text_chr01)"
+
+[[VRFW.MenuCardElement]]
+name = "level"
+doc = "the level: its label and anchor meshes (_gtxt_lv_*, _num_chr_dmy_*), its nodes and every number prim variant"

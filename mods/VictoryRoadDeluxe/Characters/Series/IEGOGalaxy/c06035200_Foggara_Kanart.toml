@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c06035200"  # Foggara Kanart
+moves = [
+  { move = 0x81FC5E34, level = 1 },                         # Driving Header
+  { move = 0xBA221C40, level = 23 },                        # Dragon's Tail
+  { move = 0x9FEEC7A9, level = 35 },                        # Gigaton Head
+  { move = 0x1876DB66, level = 54 },                        # Disaster Strike
+]
+
+[[edit.cards]]
+id = 0x9F139E61  # FW/MF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 257, control = 239, technique = 227, pressure = 223, physical = 207, intelligence = 227, agility = 201, freedom = 231 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Foggara Kanart: Against All Odds
+[[edit.embed.add]]
+id = "c06035200_against_all_odds"
+blocks = ["gx_ares_score_trailing", "gx_ares_stat_team_agility_2", "gx_ares_card_c06035200"]
+icon = "VictoryRoadDeluxe.passive_agility_team_trailing"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06035200"
+passive = "c06035200_against_all_odds"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06035200"
+tags = ["striker", "cannon"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06035200"
+passive = "signature_c06035200"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06035200"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Against All Odds[C]\\nWhen losing: agility [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Contra viento y marea[C]\\nSi va perdiendo: agilidad [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Contre vents et marées[C]\\nSi son équipe est menée :\\nagilité [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Allen Widrigkeiten zum Trotz[C]\\nBei Rückstand: Agilität [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Contro vento e marea[C]\\nSe è in svantaggio:\\nagilità [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Contra ventos e marés[C]\\nSe estiver a perder:\\nagilidade [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]逆境に抗え[C]\\nビハインド中：チーム全員のアジリティ[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]逆风破浪[C]\\n落后时：全队敏捷[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]逆風破浪[C]\\n落後時：全隊敏捷[CPASSIVE01]+2%[C]"

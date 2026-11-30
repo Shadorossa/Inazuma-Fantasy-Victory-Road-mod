@@ -1,0 +1,24 @@
+type = "VRFW.Framework.DeclSchema"
+# Schema of the special move level rules: the mode states in which uses count nothing (modes not played with the user's
+# real team) or moves play at their last grade (Techniques/Rules/Scripts/hissatsu_levels/rules.lua).
+schema = 1
+
+[[add]]
+id = "VictoryRoadDeluxe.HissatsuLevelRules"
+version = 1
+label = "Special move level rules"
+label_es = "Reglas de nivel de supertécnicas"
+doc = "The mode states (VRFW.state keys) in which special move uses count nothing, or moves play at their last grade."
+doc_es = "Los estados de modo (claves de VRFW.state) en los que los usos de supertécnicas no cuentan, o las supertécnicas juegan a su último nivel."
+
+[add.entry.HissatsuLevelRules]
+doc = "one set of states; the states of every declaration add up"
+no_rank_up_states = { type = "strings", doc = "while any of these mode states is on (a mode without the user's real team), a use counts nothing" }
+max_grade_states = { type = "strings", doc = "while any of these states is on, the user's moves play at their last grade in a match" }
+when = { type = "when", doc = "conditions on the declaring mod's config: all must hold, else the declaration is left out" }
+
+[add.entry.HissatsuLevelRules.id]
+type = "name"
+required = true
+doc = "key <mod>.<name> (a-z 0-9 _)"
+v1_key = "name"

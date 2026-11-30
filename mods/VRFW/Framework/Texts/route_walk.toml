@@ -1,0 +1,32 @@
+type = "VRFW.Game.Text"
+# The walk of a Chronicle route node ([VRFW.RouteNode.Walk], docs/framework/route-board.md §14): the question on the
+# node's point (rpg_info_window 152_route_walk.lua).
+
+schema = 2
+table = "menu_text"
+
+# the node opens its chain board: %s = the chain's title; crc32("vrfw_route_walk_play")
+[[add]]
+id = "vrfw_route_walk_play"
+text.en = "Play «%s»?"
+text.es = "¿Jugar «%s»?"
+text.fr = "Jouer à « %s » ?"
+text.de = "„%s“ spielen?"
+text.it = "Giocare «%s»?"
+text.pt = "Jogar «%s»?"
+text.ja = "「%s」に挑戦しますか？"
+text.zh_hans = "要挑战「%s」吗？"
+text.zh_hant = "要挑戰「%s」嗎？"
+
+# a node without a chain board: its command menu; crc32("vrfw_route_walk_open_node")
+[[add]]
+id = "vrfw_route_walk_open_node"
+text.en = "Play this match?"
+text.es = "¿Jugar este partido?"
+text.fr = "Jouer ce match ?"
+text.de = "Dieses Spiel spielen?"
+text.it = "Giocare questa partita?"
+text.pt = "Jogar este jogo?"
+text.ja = "この試合に挑戦しますか？"
+text.zh_hans = "要挑战这场比赛吗？"
+text.zh_hant = "要挑戰這場比賽嗎？"

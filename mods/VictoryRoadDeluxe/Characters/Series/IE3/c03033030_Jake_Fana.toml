@@ -1,0 +1,76 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03033030"  # Jake Fana
+moves = [
+  { move = 0x36A270F2, level = 4 },                         # Rolling Slide
+  { move = 0xABA58912, level = 13 },                        # Ignited Steal
+  { move = 0x41F3CDC2, level = 16 },                        # Scorching Tackle
+  { move = 0x0A3F27B7, level = 30 },                        # Foul Offence 3
+]
+
+[[edit.cards]]
+id = 0xC0E969B7  # DF/MF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 279, control = 174, technique = 150, pressure = 142, physical = 312, intelligence = 161, agility = 188, freedom = 221 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03033030_shield_of_the_tribe"
+blocks = ["ie3_techniquepower_team_block_8_cape_crusaders", "ie3_card_c03033030"]
+icon = "VictoryRoadDeluxe.passive_block_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03033030"
+passive = "c03033030_shield_of_the_tribe"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03033030"
+tags = ["wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.TechniquePower]]
+id = "ie3_techniquepower_team_block_8_cape_crusaders"
+value = 8
+kinds = ["block"]
+target = "team"
+trait = "ie3_trait_cape_crusaders"
+mode = "percent"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03033030"
+passive = "signature_c03033030"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03033030"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Shield of the Tribe[C]\\n[CPASSIVE01]Block[C] power [CPASSIVE01]+8%[C]\\nfor every teammate from [CPASSIVE01]The Cape Crusaders[C]"
+description.es = "[CPASSIVE01]Escudo de la tribu[C]\\nPoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+8 %[C]\\npara cada aliado de [CPASSIVE01]Caimanes del Cabo[C]"
+description.fr = "[CPASSIVE01]Bouclier de la tribu[C]\\nPuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+8 %[C]\\npour chaque allié d'[CPASSIVE01]Antilopes[C]"
+description.de = "[CPASSIVE01]Schild des Stammes[C]\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+8 %[C]\\nfür jeden Mitspieler von [CPASSIVE01]Cape Crusaders[C]"
+description.it = "[CPASSIVE01]Scudo della tribù[C]\\nPotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+8%[C]\\nper ogni alleato di [CPASSIVE01]The Great Horn[C]"
+description.pt = "[CPASSIVE01]Escudo da tribo[C]\\nPoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+8%[C]\\npara cada aliado de [CPASSIVE01]O Grande Chifre[C]"
+description.ja = "[CPASSIVE01]部族の盾[C]\\n[CPASSIVE01]ザ・グレイトホーン[C]の味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+8％[C]"
+description.zh_hans = "[CPASSIVE01]部族之盾[C]\\n所有[CPASSIVE01]蛮角巨兽[C]的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+8%[C]"
+description.zh_hant = "[CPASSIVE01]部族之盾[C]\\n所有[CPASSIVE01]雄偉巨角[C]的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+8%[C]"

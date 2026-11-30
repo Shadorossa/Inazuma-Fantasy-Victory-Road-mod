@@ -1,0 +1,36 @@
+type = "VRFW.Menu.ScreenArt"
+schema = 1
+
+# The showroom screen's own look (docs/framework/showroom.md §4): every plate, dot and disc it draws is a flat colour
+# sprite of the framework's atlas vrfw_showroom_flat (Interface/Images/vrfw_showroom_flat, no theme recolours it), so the screen
+# reads alike in every interface theme. A declaration's own art (its `art` screen) is drawn over these roles.
+[[add]]
+Screen = "showroom"
+Atlas = "#/menu/220_img/vrfw_showroom_flat/vrfw_showroom_flat.g4tx"
+
+[add.Sprites]
+background = "vrfw_showroom_flat_background"
+hall_edge = "vrfw_showroom_flat_hall_edge"
+wall = "vrfw_showroom_flat_wall"
+floor = "vrfw_showroom_flat_floor"
+door_lit = "vrfw_showroom_flat_door_lit"
+door_dark = "vrfw_showroom_flat_door_dark"
+plaque_lit = "vrfw_showroom_flat_plaque_lit"
+plaque_dark = "vrfw_showroom_flat_plaque_dark"
+claim_badge = "vrfw_showroom_flat_claim_badge"
+hall_header = "vrfw_showroom_flat_hall_header"
+pill = "vrfw_showroom_flat_pill"
+tab_focus = "vrfw_showroom_flat_tab_focus"
+summary = "vrfw_showroom_flat_summary"
+panel = "vrfw_showroom_flat_panel"
+panel_edge = "vrfw_showroom_flat_panel_edge"
+progress_track = "vrfw_showroom_flat_progress_track"
+progress_fill = "vrfw_showroom_flat_progress_fill"
+button = "vrfw_showroom_flat_button"
+hint_bar = "vrfw_showroom_flat_hint_bar"
+plate = "vrfw_showroom_flat_plate"
+dot_none = "vrfw_showroom_flat_dot_none"
+dot_earned = "vrfw_showroom_flat_dot_earned"
+dot_claim = "vrfw_showroom_flat_dot_claim"
+dot_focus = "vrfw_showroom_flat_dot_focus"
+rank_mark = "vrfw_showroom_flat_rank_mark"

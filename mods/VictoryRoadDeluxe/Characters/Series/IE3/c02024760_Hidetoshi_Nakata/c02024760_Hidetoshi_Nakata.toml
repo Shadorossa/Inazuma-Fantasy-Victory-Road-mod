@@ -1,0 +1,138 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 2
+language = "en"
+
+# Hidetoshi Nakata (IE3, Orfeo): a new character on retail model and face c02024760, moved from InazumaFantasy
+# 2026-11-19 with the same ids, so saves keep him (Framework/Migrations/0505_nakata_from_inazuma_fantasy.toml renames
+# his registry keys). His own passive «True Captain» and archetype tags are below, his Japanese Brave Shot line in
+# Voice/, his Orfeo places in Teams/IE3 (tm_cro_ie3_1100 / 1120, the Battle Bay Orfeo, the Chronicle story Orfeo).
+[[add]]
+id = "nakata_hidetoshi"  # Nakata Hidetoshi
+base = "c03031700"  # template: Paolo Bianchi (Orfeo)
+order = 12
+# His names, as the removed InazumaFantasy Idol card «nakata_hidetoshi_idol» wrote them into the same text ids
+# (name_text 0x64B207D9, short and upper 0x523427CD): the Idol removal 2026-11-19 took them away and left this row nameless.
+name.ja = "中田英寿"
+name.en = "Nakata Hidetoshi"
+name.zh_hans = "中田英寿"
+name.zh_hant = "中田英壽"
+name.es = "Nakata Hidetoshi"
+name.fr = "Nakata Hidetoshi"
+name.de = "Nakata Hidetoshi"
+name.it = "Nakata Hidetoshi"
+name.pt = "Nakata Hidetoshi"
+short.ja = "中田"
+short.en = "Hide Nakata"
+short.zh_hans = "中田"
+short.zh_hant = "中田"
+short.es = "Hide Nakata"
+short.fr = "Hide Nakata"
+short.de = "Hide Nakata"
+short.it = "Hide Nakata"
+short.pt = "Hide Nakata"
+description.ja = "[世界中/せかいじゅう]で[知/し]られる\n[伝説/でんせつ]のプレーヤー。"
+description.en = "This icon of international football is an undisputed legend!"
+description.es = "¡Este ícono del fútbol internacional es una leyenda indiscutible!"
+description.fr = "Cette icône du football international est une légende incontestée !"
+description.de = "Diese Ikone des internationalen Fußballs ist eine unbestrittene Legende!"
+description.it = "Questa icona del calcio internazionale è una leggenda indiscussa!"
+description.pt = "Este ícone do futebol internacional é uma lenda incontestável!"
+description.zh_hans = "享誉世界的传奇球员。"
+description.zh_hant = "享譽世界的傳奇球員。"
+
+[add.base_row]
+id = 0x17E59FB8  # crc32("c02024760")
+name = "c02024760"
+team_3 = 0  # not in the Fantasy tab: series and team_1 stay the template's (Inazuma Eleven 3, Orfeo), so the album lists him with Orfeo
+name_text = 0x64B207D9
+short_name_text = 0x523427CD
+upper_name_text = 0x523427CD
+model = 0x8EC2F9F9
+voice_bank = 0x17E59FB8
+description_text = 0x28EA4CD7
+
+[[add.cards]]
+id = 0xFFF7C4EE  # new card: MF/FW · mountain · normal rarity
+from = 0x4482E47A  # template: Paolo Bianchi's normal card
+order = 12
+element = "mountain"
+position = "mf"
+sub_position = "fw"
+rank = 3
+growth = "normal"
+stats = { kick = 282, control = 227, technique = 274, pressure = 186, physical = 189, intelligence = 244, agility = 190, luck = 212, freedom = 0 }
+moves = [
+    { move = "whs01240", level = 1 },                     # Brave Shot
+    { move = "whd00260", level = 20 },                    # Circus Block
+    { move = "who00270", level = 38 },                    # Gale Dash
+    { move = "who00560", level = 60 },                    # Super Elastico
+  ]
+
+# Hidetoshi Nakata: True Captain (in the 2nd half, focus duel AT and DF +5 % for the Orpheus players of his team)
+[[edit]]
+id = "c02024760"
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c02024760_true_captain"
+blocks = ["nakata_half_2", "nakata_duelpower_team_5_orpheus", "nakata_card_c02024760"]
+icon = "VictoryRoadDeluxe.passive_shoot_block_team_clock"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02024760"
+passive = "c02024760_true_captain"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02024760"
+tags = ["captain", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Half]]
+id = "nakata_half_2"
+halves = [2]
+
+[[edit.embed.VRFW.Trait]]
+id = "nakata_trait_orpheus"
+team_groups = ["VictoryRoadDeluxe.orpheus"]
+
+[[edit.embed.VRFW.DuelPower]]
+id = "nakata_duelpower_team_5_orpheus"
+percent = 5
+target = "team"
+trait = "nakata_trait_orpheus"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "nakata_card_c02024760"
+passive = "own_c02024760"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "own_c02024760"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]True Captain[C]\\nIn the 2nd half:\\n[CPASSIVE01]AT[C] and [CPASSIVE01]DF[C] [CPASSIVE01]+5%[C] for [CPASSIVE01]Orpheus[C] players"
+description.es = "[CPASSIVE01]Verdadero capitán[C]\\nEn la 2.ª parte:\\n[CPASSIVE01]AT[C] y [CPASSIVE01]DF[C] [CPASSIVE01]+5 %[C] a los jugadores de [CPASSIVE01]Orfeo[C]"
+description.fr = "[CPASSIVE01]Vrai capitaine[C]\\nEn 2e mi-temps :\\n[CPASSIVE01]AT[C] et [CPASSIVE01]DF[C] [CPASSIVE01]+5 %[C] pour les joueurs d'[CPASSIVE01]Orphée[C]"
+description.de = "[CPASSIVE01]Wahrer Kapitän[C]\\nIn der 2. Halbzeit:\\n[CPASSIVE01]AT[C] und [CPASSIVE01]DF[C] [CPASSIVE01]+5 %[C] für die Spieler von [CPASSIVE01]Orpheus[C]"
+description.it = "[CPASSIVE01]Vero capitano[C]\\nNel 2º tempo:\\n[CPASSIVE01]AT[C] e [CPASSIVE01]DF[C] [CPASSIVE01]+5%[C] ai giocatori dell'[CPASSIVE01]Orfeo[C]"
+description.pt = "[CPASSIVE01]Verdadeiro capitão[C]\\nNa 2.ª parte:\\n[CPASSIVE01]AT[C] e [CPASSIVE01]DF[C] [CPASSIVE01]+5%[C] para os jogadores do [CPASSIVE01]Orfeu[C]"
+description.ja = "[CPASSIVE01]真のキャプテン[C]\\n後半：\\n[CPASSIVE01]オルフェウス[C]の選手の[CPASSIVE01]AT[C]・[CPASSIVE01]DF[C][CPASSIVE01]+5％[C]"
+description.zh_hans = "[CPASSIVE01]真正的队长[C]\\n下半场：\\n[CPASSIVE01]吟游诗人[C]球员的[CPASSIVE01]AT[C]和[CPASSIVE01]DF[C][CPASSIVE01]+5%[C]"
+description.zh_hant = "[CPASSIVE01]真正的隊長[C]\\n下半場：\\n[CPASSIVE01]吟遊詩人[C]球員的[CPASSIVE01]AT[C]和[CPASSIVE01]DF[C][CPASSIVE01]+5%[C]"

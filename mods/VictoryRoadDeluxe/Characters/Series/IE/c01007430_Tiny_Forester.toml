@@ -1,0 +1,77 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01007430"  # Tiny Forester
+moves = [
+  { move = 0x7D6E9A87, level = 25 },                        # The Wall
+  { move = 0x3069B219, level = 31 },                        # Super Sumo Stomp
+  { move = 0x1E0BF75F, level = 55 },                        # Mega Wall
+  { move = 0xB37CD264, level = 60 },                        # Am-Bush
+]
+
+[[edit.cards]]
+id = 0x98BD3DC5  # DF/MF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 184, control = 219, technique = 230, pressure = 169, physical = 250, intelligence = 255, agility = 178, freedom = 247 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Tiny Forester: Hard Stride
+[[edit.embed.add]]
+id = "c01007430_hard_stride"
+blocks = ["ie1_count_own_saga_team_max3", "ie1_stat_self_physical_2", "ie1_card_c01007430"]
+icon = "VictoryRoadDeluxe.passive_physical_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01007430"
+passive = "c01007430_hard_stride"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01007430"
+tags = ["beast", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Stat]]
+id = "ie1_stat_self_physical_2"
+value = 2
+mode = "percent"
+stats = ["physical"]
+target = "self"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01007430"
+passive = "signature_c01007430"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01007430"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Hard Stride[C]\\nPer teammate of his saga on the pitch:\\nphysical [CPASSIVE01]+2%[C] (max 3)"
+description.es = "[CPASSIVE01]Pisada dura[C]\\nPor cada compañero de su saga en el campo:\\nfísico [CPASSIVE01]+2 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Foulée dure[C]\\nPar coéquipier de sa saga sur le terrain :\\nphysique [CPASSIVE01]+2 %[C] (max 3)"
+description.de = "[CPASSIVE01]Harter Tritt[C]\\nPro Mitspieler aus seiner Saga auf dem Platz:\\nPhysis [CPASSIVE01]+2 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Calpestio duro[C]\\nPer ogni compagno della sua saga in campo:\\nfisico [CPASSIVE01]+2%[C] (max 3)"
+description.pt = "[CPASSIVE01]Pisada dura[C]\\nPor cada colega da sua saga em campo: físico [CPASSIVE01]+2%[C]\\n(máx. 3)"
+description.ja = "[CPASSIVE01]硬い踏み込み[C]\\nピッチ上の同じシリーズの味方1人につき：\\nフィジカル[CPASSIVE01]+2％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]坚硬踏步[C]\\n场上每有1名同系列的队友：体格[CPASSIVE01]+2%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]堅硬踏步[C]\\n場上每有1名同系列的隊友：體格[CPASSIVE01]+2%[C]（最多3名）"

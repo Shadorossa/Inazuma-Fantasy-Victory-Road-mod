@@ -1,0 +1,16 @@
+type = "VRFW.Game.Code"
+schema = 1
+
+# Card hand-over (docs/framework/card-handover.md): the script side of the menu flow.
+
+[[VRFW.Command]]
+name = "CMND_VRFW_CARD_HANDOVER_PENDING"  # () -> { {handle, identity, substitute, level, owner, note, blocked}... }: the owned cards to hand over
+handler = "VRFW.card_handover.pending"
+
+[[VRFW.Command]]
+name = "CMND_VRFW_CARD_HANDOVER_PROTECT"  # () -> true once the slot's save is in the backup store, else why not
+handler = "VRFW.card_handover.protect"
+
+[[VRFW.Command]]
+name = "CMND_VRFW_CARD_HANDOVER_CARRY"  # (source handle, successor handle or 0) -> true when the record fields were carried, else why not
+handler = "VRFW.card_handover.carry"

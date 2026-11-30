@@ -1,0 +1,13 @@
+type = "VRFW.Framework.Migration"
+# CharacterReforged became part of VictoryRoadDeluxe: its mod lists, options, save folders and ids keep their values.
+schema = 1
+number = 2
+id = "VictoryRoadDeluxe.character_reforged_rename"
+description = "CharacterReforged becomes VictoryRoadDeluxe: mod lists, options, save folders and ids keep their values"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_mod_id"
+from = "CharacterReforged"
+to = "VictoryRoadDeluxe"
+if_target = "keep_target"

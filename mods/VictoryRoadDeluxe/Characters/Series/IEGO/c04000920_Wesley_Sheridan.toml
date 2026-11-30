@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04000920"  # Wesley Sheridan
+moves = [
+  { move = 0x58B5859E, level = 1 },                         # Whip Crack
+  { move = 0xEBD03938, level = 1 },                         # Utter Gutsiness Catch
+  { move = 0xFD9FAF08, level = 11 },                        # Twist 'n' Clout
+  { move = 0xE546F47E, level = 20 },                        # Dust Devil
+]
+
+[[edit.cards]]
+id = 0x469188C9  # GK/MF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 123, control = 243, technique = 205, pressure = 149, physical = 269, intelligence = 173, agility = 219, freedom = 213 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Wesley Sheridan: Young Cadet
+[[edit.embed.add]]
+id = "c04000920_young_cadet"
+blocks = ["go_count_milky_way_charter_team_max3", "go_techniquepower_self_catch_5", "go_card_c04000920"]
+icon = "VictoryRoadDeluxe.passive_catch_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04000920"
+passive = "c04000920_young_cadet"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04000920"
+tags = ["wall", "rookie"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04000920"
+passive = "signature_c04000920"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04000920"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Young Cadet[C]\\nPer teammate from [CPASSIVE01]Milky Way Charter[C] on the pitch:\\n[CPASSIVE01]catch[C] power [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Joven cadete[C]\\nPor cada aliado de [CPASSIVE01]Vía Láctea[C] en el campo:\\npoder de [CPASSIVE01]parada[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Jeune cadet[C]\\nPar allié de [CPASSIVE01]Voie lactée[C] sur le terrain :\\npuissance de [CPASSIVE01]arrêt[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Junger Kadett[C]\\nPro Mitspieler von [CPASSIVE01]Milky Way Charter[C] auf dem Platz:\\n[CPASSIVE01]Fang[C]-Stärke [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Giovane cadetto[C]\\nPer ogni alleato di [CPASSIVE01]Collegio Via Lattea[C] in campo:\\npotenza di [CPASSIVE01]parata[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Jovem cadete[C]\\nPor cada aliado de [CPASSIVE01]Tengawara[C] em campo:\\npoder de [CPASSIVE01]defesa[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]若き訓練生[C]\\nピッチ上の[CPASSIVE01]天河原中[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]年轻学员[C]\\n场上每有1名[CPASSIVE01]天河原[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]年輕學員[C]\\n場上每有1名[CPASSIVE01]天河原[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]（最多3名）"

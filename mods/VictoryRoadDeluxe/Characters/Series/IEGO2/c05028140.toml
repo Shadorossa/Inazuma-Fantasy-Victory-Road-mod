@@ -1,0 +1,72 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c05028140"  # Bailong
+moves = [
+  { move = 0x89D614F5, level = 12 },                        # White Hurricane
+  { move = 0x3297683F, level = 26 },                        # Warp Step
+  { move = 0x1C097E46, level = 45 },                        # Dragon Drive
+  { move = 0x0E4E083A, level = 67 },                        # Zero Magnum
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0x9908EC5F, level = 20 },                        # wks00290
+]
+
+[[edit.cards]]
+id = 0x07DB0ECC  # FW/MF · wind
+growth = "normal"
+stats = { kick = 370, control = 284, technique = 259, pressure = 143, physical = 165, intelligence = 213, agility = 144, freedom = 209 }
+cells = { rogue_rarity = 5 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c05028140_white_hurricane"
+blocks = ["cs_count_eternal_light_team_max3", "cs_techniquepower_self_shoot_5", "cs_card_c05028140"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05028140"
+passive = "c05028140_white_hurricane"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05028140"
+tags = ["beast", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05028140"
+passive = "signature_c05028140"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05028140"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]White Hurricane[C]\\nPer teammate from [CPASSIVE01]Eternal Light[C] on the pitch:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Huracán blanco[C]\\nPor cada aliado de [CPASSIVE01]Luz Eterna[C] en el campo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Ouragan blanc[C]\\nPar allié de [CPASSIVE01]Lumière éternelle[C] sur le terrain :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Weißer Hurrikan[C]\\nPro Mitspieler von [CPASSIVE01]Ewiges Licht[C] auf dem Platz:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Uragano bianco[C]\\nPer ogni alleato di [CPASSIVE01]Luce Sfavillante[C] in campo:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Furacão branco[C]\\nPor cada aliado de [CPASSIVE01]Luz Eterna[C] em campo:\\npoder de [CPASSIVE01]remate[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]白き暴風[C]\\nピッチ上の[CPASSIVE01]アンリミテッドシャイニング[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]白色飓风[C]\\n场上每有1名[CPASSIVE01]究极闪光[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]白色颶風[C]\\n場上每有1名[CPASSIVE01]究極閃光[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"

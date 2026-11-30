@@ -1,0 +1,24 @@
+type = "VRFW.Framework.DeclSchema"
+schema = 1
+
+[[add]]
+# v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
+id = "VRFW.Menu.CharaFilterTab"
+version = 1
+label = "Player filter tabs"
+label_es = "Pestañas del filtro de jugadores"
+doc = "A tab of its own in the player filter window (bank and players' album), in the place of the season tab the framework leaves out."
+doc_es = "Una pestaña propia en la ventana de filtro de jugadores (banco y álbum), en el lugar de la pestaña de temporada que el framework quita."
+
+[add.entry.CharaFilterTab]
+doc = "a group of rows in the player filter window's own tab: every declaration (one per rows kind) adds its rows to the one tab, in load order (the first gives the icon and the symbol; with several the tab is named «More filters»); a player passes the tab when, in every group with a ticked row, he holds one of the ticked rows; built when the game starts"
+rows = { type = "string", required = true, doc = "the rows kind (VRFW.chara_facts): \"passive_tags\" = one row per archetype tag ([[VRFW.Tag]] of any active mod), held when his character's [[VRFW.CharacterTags]] list that tag; \"body_build\" = the six body builds of the game's album filter, held by his model's body; \"mods\" = the base game and each mod that adds characters, held by the mod his character comes from" }
+text = { type = "string", required = true, doc = "text key of the tab's name (shown under the tab icons)" }
+icon = { type = "string", default = "icon_list_tab_filter08", doc = "tab icon: a sprite of the window's tab icon atlas (icon_list_tab_filter.g4tx); <icon>_off is its unfocused look" }
+symbol = { type = "string", default = "filter_symbol08", doc = "the window's background symbol while the tab is shown (a sprite of win07_01.g4tx)" }
+
+[add.entry.CharaFilterTab.id]
+type = "name"
+required = true
+doc = "the tab's name in its mod (a-z 0-9 _)"
+v1_key = "name"

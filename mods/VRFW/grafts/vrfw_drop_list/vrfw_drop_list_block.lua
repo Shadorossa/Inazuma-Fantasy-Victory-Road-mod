@@ -36,7 +36,6 @@ do
   D.RESET_FACE = 4176779611                          -- ResetFaceIcon (layer, instance, texture slot)
   D.HIDE_TABS = @crc:CMND_VRFW_DROP_HIDE_TABS@        -- () -> the tab types never shown ([VRFW.DropList] HideTabs)
   D.TAB_ITEM = 4044286600 --[[cmn06_20_list_tab_item]]
-  D.ART_SIZE = {[0] = 8, [1] = 8, [2] = 12, [3] = 14, [4] = 8, [5] = 8, [6] = 12}
   D.PLATE = 837199438 --[[_item_base01]]
   D.CHR = 2336812131 --[[_pos_chr01]]
   D.SLOT_BAND = 94010567 --[[list_drop_chr_rarity01]]
@@ -198,6 +197,7 @@ function OnInit(...)
   VRFW.drop_list.styled = {}
   return table.unpack(r)
 end
+if type(VRFW) == "table" and type(VRFW.host) == "table" then VRFW.host.record_wrapper(OnInit, vrfw_dl_init) end
 
 local vrfw_dl_tab = OnTabChanged
 function OnTabChanged(a1, ...)
@@ -309,3 +309,4 @@ function FinalizeMenu(...)
     return vrfw_dl_final(...)
   end
 end
+if type(VRFW) == "table" and type(VRFW.host) == "table" then VRFW.host.record_wrapper(FinalizeMenu, vrfw_dl_final) end

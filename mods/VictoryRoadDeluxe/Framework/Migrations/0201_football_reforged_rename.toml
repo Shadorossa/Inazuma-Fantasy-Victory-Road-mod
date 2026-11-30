@@ -1,0 +1,145 @@
+type = "VRFW.Framework.Migration"
+# FootballReforged became the football parts of VictoryRoadDeluxe (docs/plans/mods/victoryroaddeluxe-football-port.md).
+# A 0.3.1 player keeps his option values (the LegendaryAI rows go to its module VictoryRoadDeluxeAI), his config.toml overrides (the LegendaryAI
+# sections now named legendary_*, the StoppageTime telop now stoppage_telop) and the slot files of the 5 v 5 templates
+# (pachanga.json). The old module ids leave the mod lists: every part starts on (owner 2026-11-16).
+# The trial formation and teams lose their evt_ prefix (same numbers).
+schema = 1
+number = 201
+id = "VictoryRoadDeluxe.football_reforged_rename"
+description = "FootballReforged and its modules become VictoryRoadDeluxe: option rows, config overrides and slot files keep their values"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_option_row"
+from = "FootballReforged.move_cooldown"
+to = "VictoryRoadDeluxe.move_cooldown"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_option_row"
+from = "FootballReforged.duel_auras"
+to = "VictoryRoadDeluxe.duel_auras"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_option_row"
+from = "FootballReforged.technical_combo"
+to = "VictoryRoadDeluxe.technical_combo"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_option_row"
+from = "LegendaryAI.difficulty"
+to = "VictoryRoadDeluxeAI.rival_difficulty"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_option_row"
+from = "LegendaryAI.user_shot_zone_box"
+to = "VictoryRoadDeluxeAI.user_shot_zone_box"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_option_row"
+from = "LegendaryAI.canon_chronicle_battles"
+to = "VictoryRoadDeluxeAI.canon_chronicle_battles"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+file = "{data}/config.toml"
+from = "mods.LegendaryAI.*"
+to = "mods.VictoryRoadDeluxeAI.legendary_*"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+file = "{data}/config.toml"
+from = "mods.StoppageTime.telop"
+to = "mods.VictoryRoadDeluxe.stoppage_telop"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+file = "{data}/config.toml"
+from = "mods.Furor.*"
+to = "mods.VictoryRoadDeluxe.*"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+file = "{data}/config.toml"
+from = "mods.GoalkeeperBarrier.*"
+to = "mods.VictoryRoadDeluxe.*"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+file = "{data}/config.toml"
+from = "mods.Pressing.*"
+to = "mods.VictoryRoadDeluxe.*"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+file = "{data}/config.toml"
+from = "mods.StoppageTime.*"
+to = "mods.VictoryRoadDeluxe.*"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+file = "{data}/config.toml"
+from = "mods.FootballReforged.*"
+to = "mods.VictoryRoadDeluxe.*"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "move_file"
+from = "{saves}/*/FootballReforged/*.json"
+to = "{saves}/*/VictoryRoadDeluxe/*.json"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_from_mod_lists"
+id = "Furor"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_from_mod_lists"
+id = "GoalkeeperBarrier"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_from_mod_lists"
+id = "HomeStadium"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_from_mod_lists"
+id = "Pressing"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_from_mod_lists"
+id = "StoppageTime"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_from_mod_lists"
+id = "LegendaryAI"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_mod_id"
+from = "FootballReforged"
+to = "VictoryRoadDeluxe"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_mod_id"
+from = "LegendaryAI"
+to = "VictoryRoadDeluxeAI"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_id_keep_number"
+space = "all"
+from = "VictoryRoadDeluxe.evt_trial_*"
+to = "VictoryRoadDeluxe.trial_*"
+if_target = "keep_target"

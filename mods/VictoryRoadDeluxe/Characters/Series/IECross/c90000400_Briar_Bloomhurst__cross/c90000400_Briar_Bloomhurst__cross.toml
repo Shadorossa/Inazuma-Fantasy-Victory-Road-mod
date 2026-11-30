@@ -1,0 +1,34 @@
+type = "VRFW.Character"
+read_order = "CrossSeries"
+schema = 2
+language = "en"
+
+[[add]]
+id = "briar_bloomhurst_cross"  # Briar Bloomhurst (Cross)
+base = "c11010020"
+order = 84
+
+[add.base_row]
+id = 0x3E8B4852  # crc32("c90000400")
+name = "c90000400"
+team_1 = 0x654AA7B3  # crc32("cross_belong_team")
+team_2 = 0xC05A9FA9  # the team_1 of c11010020 (the team of origin)
+
+[add.new_model]
+id = 0x60C5DD91  # crc32("c90000400_model")
+from = 0xDA61DDFC  # model of c11010020
+order = 92
+[add.new_model.cells]
+head_mesh_path = "_face/90_CROSS/c90000400/c90000400.g4md"
+
+[[add.cards]]
+id = 0xFBE7EBAD  # crc32("c90000400_card")
+from = 0xEAB2B5CF  # Briar Bloomhurst's first card (c11010020)
+order = 89
+element = "mountain"
+position = "fw"
+sub_position = "df"
+growth_pattern = 1
+
+[add.recruit]
+beside = "c11010020"

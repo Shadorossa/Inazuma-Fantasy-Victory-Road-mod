@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c06036530"  # Senna Regan
+moves = [
+  { move = 0x822B79EA, level = 1 },                         # Somersault Stamp
+  { move = 0xC13F00CC, level = 16 },                        # Flower Power
+  { move = 0x62DEE8B1, level = 30 },                        # Jumping Whack
+  { move = 0xF5C2A0A5, level = 43 },                        # Capoeira Grab
+]
+
+[[edit.cards]]
+id = 0xA3C474C9  # GK/MF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 220, control = 198, technique = 193, pressure = 217, physical = 265, intelligence = 205, agility = 220, freedom = 225 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c06036530_mountain_guardian"
+blocks = ["gx_ares_count_mountain_team_max3", "gx_ares_techniquepower_self_catch_4", "gx_ares_card_c06036530"]
+icon = "VictoryRoadDeluxe.passive_catch_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06036530"
+passive = "c06036530_mountain_guardian"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06036530"
+tags = ["wall", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06036530"
+passive = "signature_c06036530"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06036530"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Mountain Guardian[C]\\nPer Mountain teammate on the pitch:\\n[CPASSIVE01]catch[C] power [CPASSIVE01]+4%[C] (max 3)"
+description.es = "[CPASSIVE01]Guardián de la montaña[C]\\nPor cada compañero de montaña en el campo:\\npoder de [CPASSIVE01]parada[C] [CPASSIVE01]+4 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Gardien de la montagne[C]\\nPar coéquipier Montagne sur le terrain :\\npuissance de [CPASSIVE01]arrêt[C] [CPASSIVE01]+4 %[C] (max 3)"
+description.de = "[CPASSIVE01]Wächter des Berges[C]\\nPro Berg-Mitspieler auf dem Platz:\\n[CPASSIVE01]Fang[C]-Stärke [CPASSIVE01]+4 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Guardiano della montagna[C]\\nPer ogni compagno Montagna in campo:\\npotenza di [CPASSIVE01]parata[C] [CPASSIVE01]+4%[C] (max 3)"
+description.pt = "[CPASSIVE01]Guardião da montanha[C]\\nPor cada colega de Montanha em campo:\\npoder de [CPASSIVE01]defesa[C] [CPASSIVE01]+4%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]山の守護者[C]\\nピッチ上の山属性の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
+description.zh_hans = "[CPASSIVE01]山之守护者[C]\\n场上每有1名山属性的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]山之守護者[C]\\n場上每有1名山屬性的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]（最多3名）"

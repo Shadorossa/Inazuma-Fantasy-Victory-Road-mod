@@ -1,0 +1,77 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c02023050"  # Ian Smith
+moves = [
+  { move = 0x485150D9, level = 1 },                         # Body Shield
+  { move = 0x74B5C85D, level = 30 },                        # Security Shot
+  { move = 0x01DB04F5, level = 33 },                        # Defence Scan
+  { move = 0xB4757AB8, level = 39 },                        # Divine Stamp
+]
+
+[[edit.cards]]
+id = 0x0DA4EC35  # DF/GK · forest
+rank = 3
+growth = "normal"
+stats = { kick = 269, control = 180, technique = 176, pressure = 217, physical = 261, intelligence = 247, agility = 205, freedom = 225 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Ian Smith: Bodyguard
+[[edit.embed.add]]
+id = "c02023050_bodyguard"
+blocks = ["ie2_techniquepower_team_shoot_block_8_df_secret_service", "ie2_card_c02023050"]
+icon = "VictoryRoadDeluxe.passive_shoot_block_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02023050"
+passive = "c02023050_bodyguard"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02023050"
+tags = ["wall", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.TechniquePower]]
+id = "ie2_techniquepower_team_shoot_block_8_df_secret_service"
+value = 8
+kinds = ["shoot_block"]
+target = "team"
+trait = "ie2_trait_df_secret_service"
+mode = "percent"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02023050"
+passive = "signature_c02023050"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02023050"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Bodyguard[C]\\n[CPASSIVE01]Shot block[C] power [CPASSIVE01]+8%[C]\\nfor every DF teammate from [CPASSIVE01]Secret Service[C]"
+description.es = "[CPASSIVE01]Guardaespaldas[C]\\nPoder de [CPASSIVE01]bloqueo de tiro[C] [CPASSIVE01]+8 %[C]\\npara cada aliado defensa de [CPASSIVE01]Servicio Secreto[C]"
+description.fr = "[CPASSIVE01]Garde du corps[C]\\nPuissance de [CPASSIVE01]contre de tir[C] [CPASSIVE01]+8 %[C]\\npour chaque allié défenseur de [CPASSIVE01]Services secrets[C]"
+description.de = "[CPASSIVE01]Leibwächter[C]\\n[CPASSIVE01]Schussblock[C]-Stärke [CPASSIVE01]+8 %[C]\\nfür jeden Verteidiger-Mitspieler von [CPASSIVE01]Secret Service[C]"
+description.it = "[CPASSIVE01]Guardia del corpo[C]\\nPotenza di [CPASSIVE01]blocco tiro[C] [CPASSIVE01]+8%[C]\\nper ogni alleato difensore di [CPASSIVE01]Secret Service[C]"
+description.pt = "[CPASSIVE01]Guarda-costas[C]\\nPoder de [CPASSIVE01]bloqueio de remate[C] [CPASSIVE01]+8%[C]\\npara cada aliado defesa de [CPASSIVE01]Esquadrão SP[C]"
+description.ja = "[CPASSIVE01]ボディガード[C]\\nDFの[CPASSIVE01]ＳＰフィクサーズ[C]の味方全員の[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+8％[C]"
+description.zh_hans = "[CPASSIVE01]保镖[C]\\n所有后卫的[CPASSIVE01]SP护卫队[C]的队友的[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+8%[C]"
+description.zh_hant = "[CPASSIVE01]保鑣[C]\\n所有後衛的[CPASSIVE01]SP護衛隊[C]的隊友的[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+8%[C]"

@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c02028490"  # Cary Fearless
+moves = [
+  { move = 0x332CCDC9, level = 17 },                        # Heel Kick
+  { move = 0x41F3CDC2, level = 29 },                        # Scorching Tackle
+  { move = 0x18019E0A, level = 38 },                        # Double Grenade
+  { move = 0xB4B4D106, level = 47 },                        # Dragon Cannon
+]
+
+[[edit.cards]]
+id = 0x71198CE4  # FW/MF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 274, control = 246, technique = 228, pressure = 185, physical = 198, intelligence = 200, agility = 177, freedom = 234 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c02028490_attunement_as_one"
+blocks = ["ie2_recasttime_team_minus3", "ie2_card_c02028490"]
+icon = "VictoryRoadDeluxe.passive_recast_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02028490"
+passive = "c02028490_attunement_as_one"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02028490"
+tags = ["striker", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02028490"
+passive = "signature_c02028490"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02028490"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Attunement as One[C]\\nRecast time [CPASSIVE01]-3%[C] for the whole team"
+description.es = "[CPASSIVE01]Sintonía en bloque[C]\\nTiempo de recarga [CPASSIVE01]-3 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Harmonie en bloc[C]\\nTemps de recharge [CPASSIVE01]-3 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Gemeinsamer Einklang[C]\\nAbklingzeit [CPASSIVE01]-3 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Sintonia in blocco[C]\\nTempo di ricarica [CPASSIVE01]-3%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Sintonia em bloco[C]\\nTempo de recarga [CPASSIVE01]-3%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]一丸の同調[C]\\nチーム全員のリキャスト時間[CPASSIVE01]-3％[C]"
+description.zh_hans = "[CPASSIVE01]全队的共鸣[C]\\n全队冷却时间[CPASSIVE01]-3%[C]"
+description.zh_hant = "[CPASSIVE01]全隊的共鳴[C]\\n全隊冷卻時間[CPASSIVE01]-3%[C]"

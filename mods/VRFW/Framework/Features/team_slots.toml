@@ -1,0 +1,9 @@
+type = "VRFW.Game.Code"
+schema = 2
+
+# The roster slots of a team (VRFW.teams.config): the menus read them through this command (VRFW.team_slots()).
+
+# () -> starter count, last bench slot, first manager slot, last manager slot, coach slot
+[[VRFW.Command]]
+name = "CMND_VRFW_TEAM_SLOTS"
+handler = "VRFW.teams.config.slot_numbers"

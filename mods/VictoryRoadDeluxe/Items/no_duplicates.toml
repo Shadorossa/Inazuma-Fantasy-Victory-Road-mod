@@ -1,0 +1,12 @@
+type = "VRFW.Item"
+schema = 2
+
+# «Jugadores duplicados» off (options.toml row duplicate_players, off by default): the save keeps one card per player.
+# The loose duplicate copies leave the save at the slot's next read and pay Passion and Friendship Points (VRFW's card
+# box release rule, Items/DuplicatePoints, docs/mods/victoryroaddeluxe-duplicate-points.md); a copy a team, a dock, a
+# template or a lock holds stays. The album signing refuses a player the club owns and the Chronicle universe pool
+# leaves the held cards out. No spirit is ever given, whatever this row says: Items/NoSpirits/spirits.toml. The order of
+# the rules: docs/framework/spirit-grant-filter.md.
+[VRFW.DropList.Spirits]
+OneCardPerPlayer = true
+When = { option = "duplicate_players", equals = 0, default = 0 }

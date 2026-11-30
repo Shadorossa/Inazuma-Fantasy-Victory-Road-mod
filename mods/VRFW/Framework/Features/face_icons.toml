@@ -1,0 +1,38 @@
+type = "VRFW.Game.Code"
+schema = 2
+
+# Face icon rules (type VRFW.Game.Code, schema 2). Nothing is installed unless a mod declares a face_icon rule (`apply = "script"`).
+[[VRFW.Hook]]
+name = "FaceIcons.Composite"
+game = "Image.BuildFaceIconComposite"
+apply = "script"
+
+# Handle whose record rarity is declared
+[[VRFW.Hook.answer]]
+phase = "pre"
+table = "VRFW.FaceIcon.Rarity"
+key = ["[record([args[2] + 0x28]:u32) + 0x10]:u32"]
+when = { value = "[args[2] + 0x5B]:u8", equals = 9 }
+write = "[args[2] + 0x5B]:u8"
+
+# Declared character key (icons requested without a handle)
+[[VRFW.Hook.answer]]
+phase = "pre"
+table = "VRFW.FaceIcon.Key"
+key = ["[args[2] + 0x30]:u32"]
+when = { value = "[args[2] + 0x5B]:u8", equals = 9 }
+write = "[args[2] + 0x5B]:u8"
+
+# ------------------------------------------------------------------------------------------------ commands
+
+[[VRFW.Command]]
+name = "CMND_VRFW_FACE_ICON"
+handler = "FaceIcons.Cmd"
+needs = ["FaceIcons.GetCharaRarity"]
+
+# u32 GetCharaRarity(u32 charaHdl): rarity of a character handle (0 for an unknown handle).
+[[VRFW.Function]]
+name = "FaceIcons.GetCharaRarity"
+game = "Card.GetCharaRarity"
+arguments = ["u32"]
+returns = "u32"

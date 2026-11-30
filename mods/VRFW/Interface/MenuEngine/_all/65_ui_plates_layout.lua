@@ -1,0 +1,40 @@
+-- lua_patch.scope: lazy
+
+--- Advanced: Table: layout numbers and resource paths of the header and row plates.
+VRFW.ui_plates_layout = {
+  header_row = {
+    res = {VRFW.atlases.POSITION_ICONS},
+    pos_badge = {68, 46},
+    role_glyph = 40,
+    row_origin = {957, 163},
+    row_size = {952, 64},
+    band = {
+      dx = 46,
+      y0 = 164,
+      sx = 1.0,
+      sy = 0.3333333333333333,
+      namebox = {-951, 78, 56, 144},
+    },
+    arch_box = {
+      box = {1042, 175, 81, 40},
+      box_dual = {1036, 175, 127, 40},
+      gauge = {94, 816, 476, 44},
+    },
+    variants = {
+      contact_map = {
+        s = 0.69,
+        x = 1250,
+        y = 867,
+      },
+    },
+  },
+  move_plate = {
+    res = {},
+    quad_res = {"#/menu/200_icon/15_icon_common/icon_common.g4tx"},
+    plate = {600, 82},
+    category = {-269, 0, 56},
+    name_x = -220,
+    label = {170, 2, 108, 24},
+    power_right = 286,
+  },
+}

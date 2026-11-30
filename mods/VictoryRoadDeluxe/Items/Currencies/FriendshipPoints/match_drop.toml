@@ -1,0 +1,31 @@
+type = "VRFW.Match.Drop"
+# Every match pays Friendship Points at its end, as Passion Points (../PassionPoints/match_drop.toml); these values are
+# their one source.
+schema = 1
+
+[[add]]
+id = "friendship_points"
+item = "tk_hr000008"
+win = 12
+draw = 6
+loss = 0
+per_goal = 2
+per_goal_margin = 2  # a win by 3 goals: +6
+margin_max = 5  # no more than +10 (no farming of weak rivals)
+# a won Deluxe battle (a Ranked row): times its rank's Multiplier ([defaults.match_rank] of options.toml)
+rank_multiplier = true
+# the multiplier of a match whose difficulty [add.difficulty] does not name (story, Competicion, Battle Bay, Karma Tower,
+# Draft, any mode): every match pays the base
+difficulty_default = 1.0
+# the multiplier by the played difficulty (the VRFW match difficulty ids)
+[add.difficulty]
+Cronica = 1.0
+GateBattle = 1.25  # difficulty 2: the gate battle (the route-unlock battle RouteOpen is disabled, options.toml)
+RareItems = 1.5
+Heroica = 1.75
+HeroicaPlus = 2.0  # the Deluxe battle (Lv 100, the Chronicle folders (`<kind>/Chronicle/`))
+Legendaria = 2.5
+Class1 = 1.0  # free match Lv 50
+Class2 = 1.5  # Lv 99
+Class3 = 2.0
+Class4 = 2.5  # Lv 200

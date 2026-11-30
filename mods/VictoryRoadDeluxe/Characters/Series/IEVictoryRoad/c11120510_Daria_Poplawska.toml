@@ -1,0 +1,75 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11120510"  # Daria Poplawska
+moves = [
+  { move = 0x78E027BC, level = 13 },                        # Shine Drive
+  { move = 0x21127474, level = 20 },                        # Ultra Moon
+  { move = 0xAC6D8A70, level = 30 },                        # Rainbow Arc
+  { move = 0xB7474004, level = 38 },                        # Dough Ray Me
+]
+
+[[edit.cards]]
+id = 0x4BA88D92  # DF/MF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 309, control = 236, technique = 209, pressure = 176, physical = 227, intelligence = 184, agility = 182, freedom = 230 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11120510_changing_of_the_guard"
+blocks = ["ievr_b_holder_nagumohara_shopkeepers_team", "ievr_b_tensioncost_self_minus8", "ievr_b_card_c11120510"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_self_ball"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11120510"
+passive = "c11120510_changing_of_the_guard"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11120510"
+tags = ["rookie", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Holder]]
+id = "ievr_b_holder_nagumohara_shopkeepers_team"
+trait = "ievr_b_trait_nagumohara_shopkeepers"
+side = "team"
+others = false
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11120510"
+passive = "signature_c11120510"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11120510"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Changing of the Guard[C]\\nWhile a teammate from [CPASSIVE01]Nagumohara Shopkeepers[C] has the ball:\\ntension cost [CPASSIVE01]-8%[C]"
+description.es = "[CPASSIVE01]Relevo generacional[C]\\nCuando un aliado de [CPASSIVE01]Comerciantes de Nagumohara[C] tiene el balón:\\ncoste de tensión [CPASSIVE01]-8 %[C]"
+description.fr = "[CPASSIVE01]Relève des générations[C]\\nQuand un allié de [CPASSIVE01]Commerçants de Nagumohara[C] a le ballon :\\ncoût de tension [CPASSIVE01]-8 %[C]"
+description.de = "[CPASSIVE01]Generationswechsel[C]\\nWenn ein Mitspieler von [CPASSIVE01]Nagumohara-Händler[C] den Ball hat:\\nSpannungskosten [CPASSIVE01]-8 %[C]"
+description.it = "[CPASSIVE01]Ricambio generazionale[C]\\nQuando un alleato di [CPASSIVE01]Negozianti di Nagumohara[C] ha palla:\\ncosto tensione [CPASSIVE01]-8%[C]"
+description.pt = "[CPASSIVE01]Mudança de geração[C]\\nQuando um aliado de [CPASSIVE01]Comerciantes de Nagumohara[C] tem a bola:\\ncusto de tensão [CPASSIVE01]-8%[C]"
+description.ja = "[CPASSIVE01]世代交代[C]\\n[CPASSIVE01]南雲原ショップキーパーズ[C]の味方がボール保持中：\\nテンション消費[CPASSIVE01]-8％[C]"
+description.zh_hans = "[CPASSIVE01]世代交替[C]\\n[CPASSIVE01]南云原看店人[C]的队友持球时：气势消耗[CPASSIVE01]-8%[C]"
+description.zh_hant = "[CPASSIVE01]世代交替[C]\\n[CPASSIVE01]南雲原商家隊[C]的隊友持球時：氣勢消耗[CPASSIVE01]-8%[C]"

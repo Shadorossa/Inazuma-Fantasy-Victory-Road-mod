@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03036330"  # Matt Skerade
+moves = [
+  { move = 0xB8C5883B, level = 20 },                        # God Hand X
+  { move = 0xEA12530F, level = 30 },                        # Double Rocket
+  { move = 0xA6D711A6, level = 38 },                        # Full Power Shield
+  { move = 0x8E7E960B, level = 48 },                        # Drill Smasher
+]
+
+[[edit.cards]]
+id = 0xF57127DC  # GK/DF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 81, control = 223, technique = 224, pressure = 215, physical = 274, intelligence = 232, agility = 274, freedom = 217 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03036330_fire_s_second_wind"
+blocks = ["ie3_staminarecovery_team_5", "ie3_card_c03036330"]
+icon = "VictoryRoadDeluxe.passive_stamina_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03036330"
+passive = "c03036330_fire_s_second_wind"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03036330"
+tags = ["wall", "mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03036330"
+passive = "signature_c03036330"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03036330"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Fire's Second Wind[C]\\nStamina recovery [CPASSIVE01]+5%[C] for the whole team"
+description.es = "[CPASSIVE01]Segundo aire del fuego[C]\\nRecuperación de aguante [CPASSIVE01]+5 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Second souffle du feu[C]\\nRécupération d'endurance [CPASSIVE01]+5 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Zweiter Atem des Feuers[C]\\nAusdauererholung [CPASSIVE01]+5 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Secondo fiato del fuoco[C]\\nRecupero di resistenza [CPASSIVE01]+5%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Segundo fôlego do fogo[C]\\nRecuperação de fôlego [CPASSIVE01]+5%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]炎の二度目の息吹[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+5％[C]"
+description.zh_hans = "[CPASSIVE01]火焰的第二口气[C]\\n全队体力恢复[CPASSIVE01]+5%[C]"
+description.zh_hant = "[CPASSIVE01]火焰的第二口氣[C]\\n全隊體力恢復[CPASSIVE01]+5%[C]"

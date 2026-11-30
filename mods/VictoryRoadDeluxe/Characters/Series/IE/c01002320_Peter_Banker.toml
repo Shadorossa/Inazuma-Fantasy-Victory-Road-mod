@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01002320"  # Peter Banker
+moves = [
+  { move = 0x94E17324, level = 1 },                         # Tornado Catch
+  { move = 0xF14FDC17, level = 21 },                        # Shot Pocket
+  { move = 0xAB6422AC, level = 39 },                        # Phantom Shot
+  { move = 0xC5B27C7E, level = 44 },                        # Storm Rider
+]
+
+[[edit.cards]]
+id = 0xB337EA33  # GK/FW · wind
+rank = 3
+growth = "normal"
+stats = { kick = 154, control = 193, technique = 170, pressure = 274, physical = 144, intelligence = 228, agility = 230, freedom = 271 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Peter Banker: Scoring Keeper
+[[edit.embed.add]]
+id = "c01002320_scoring_keeper"
+blocks = ["ie1_count_umbrella_team_max3", "ie1_techniquepower_self_shoot_5", "ie1_card_c01002320"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01002320"
+passive = "c01002320_scoring_keeper"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01002320"
+tags = ["striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01002320"
+passive = "signature_c01002320"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01002320"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Scoring Keeper[C]\\nPer teammate from [CPASSIVE01]Umbrella MS[C] on the pitch:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Portero goleador[C]\\nPor cada aliado de [CPASSIVE01]Umbrella MS[C] en el campo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Gardien buteur[C]\\nPar allié d'[CPASSIVE01]Umbrella[C] sur le terrain :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Torschützen-Keeper[C]\\nPro Mitspieler von [CPASSIVE01]Umbrella MS[C] auf dem Platz:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Portiere goleador[C]\\nPer ogni alleato di [CPASSIVE01]Umbrella MS[C] in campo:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Goleiro artilheiro[C]\\nPor cada aliado de [CPASSIVE01]Colégio Kasamino[C] em campo:\\npoder de [CPASSIVE01]remate[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]得点するGK[C]\\nピッチ上の[CPASSIVE01]傘美野中[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]进球门将[C]\\n场上每有1名[CPASSIVE01]伞美野中学[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]進球門將[C]\\n場上每有1名[CPASSIVE01]傘美野中學[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"

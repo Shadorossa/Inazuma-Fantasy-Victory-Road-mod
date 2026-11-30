@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01000740"  # Rocky Rackham
+moves = [
+  { move = 0x166B0073, level = 1 },                         # Super Armadillo
+  { move = 0x35E70F22, level = 18 },                        # Grenade Shot
+  { move = 0x68982058, level = 37 },                        # Armadillo Circus
+  { move = 0x55C71D2A, level = 40 },                        # About Face
+]
+
+[[edit.cards]]
+id = 0x486D2DE2  # DF/MF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 207, control = 213, technique = 207, pressure = 155, physical = 298, intelligence = 216, agility = 166, freedom = 313 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Rocky Rackham: Bear Hug
+[[edit.embed.add]]
+id = "c01000740_bear_hug"
+blocks = ["ie1_techniquepower_team_block_2", "ie1_card_c01000740"]
+icon = "VictoryRoadDeluxe.passive_block_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01000740"
+passive = "c01000740_bear_hug"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01000740"
+tags = ["beast", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01000740"
+passive = "signature_c01000740"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01000740"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Bear Hug[C]\\n[CPASSIVE01]Block[C] power [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Abrazo de oso[C]\\nPoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Étreinte d'ours[C]\\nPuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Bärenumarmung[C]\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Abbraccio dell'orso[C]\\nPotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Abraço de urso[C]\\nPoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]熊の抱擁[C]\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]熊抱[C]\\n全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]熊抱[C]\\n全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"

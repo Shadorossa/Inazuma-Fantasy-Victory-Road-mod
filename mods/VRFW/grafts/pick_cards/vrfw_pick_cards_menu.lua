@@ -2,19 +2,19 @@
 INCLUDE("LUA_PROG_BASE")
 INCLUDE("LUA_SAVEDATA_MANAGEMENT_MENU_INC")   -- header helpers (soccer top inc)
 
-local MENU = 234125520
+local MENU = @crc:vrfw_pick_cards_menu@
 local KEY_RESULT = 3913043416
 local CMD_CARDS = @crc:CMND_VRFW_PICK_CARDS@
 local CMD_CHARA_INFO = @crc:CMND_GET_CHARA_INFO@ -- (chara_param, 0) -> ok, name
 
-local L_ROW = 3455690937        -- save01_02_list_item (1 instance: the input anchor, off screen)
-local L_HEADER = 575058101      -- mainmenu90_01_header (off)
-local L_GUIDE_LINE = 3078308064 -- mainmenu90_05_content_guide_line01 (off)
-local L_CURSOR = 2296367164     -- cmn05_01_cursor (off)
-local L_BTN_GUIDE = 1138543975  -- mainmenu01_06_base_button_guide
-local L_BTN = 9396745           -- mainmenu01_07_button_guide
-local L_RET = 2005383485        -- mainmenu01_10_return_arrow_button_guide
-local L_RETAIL_BG = 367379312
+local L_ROW = @crc:save01_02_list_item@        -- save01_02_list_item (1 instance: the input anchor, off screen)
+local L_HEADER = @crc:mainmenu90_01_header@      -- mainmenu90_01_header (off)
+local L_GUIDE_LINE = @crc:mainmenu90_05_content_guide_line01@ -- mainmenu90_05_content_guide_line01 (off)
+local L_CURSOR = @crc:cmn05_01_cursor@     -- cmn05_01_cursor (off)
+local L_BTN_GUIDE = @crc:mainmenu01_06_base_button_guide@  
+local L_BTN = @crc:mainmenu01_07_button_guide@           
+local L_RET = @crc:mainmenu01_10_return_arrow_button_guide@        
+local L_RETAIL_BG = @crc:mainmenu90_00_background@
 local L_PLATE = 2153900801
 local L_FACE = 785015734        -- vrfw_pc_face  x3: the players' portraits (VRFW.face_icon.card)
 local L_TEXT = 274054934        -- vrfw_pc_text  x64 (save01_02_list_item): every text line
@@ -29,7 +29,7 @@ local C = {
   TEXT_VISIBLE = @crc:CMND_SET_MENU_TEXT_VISIBLE@,
   MSG_BUSY = 898725220, FREE_CURSOR = @crc:CMND_SET_ENABLE_FREE_CURSOR_FOR_VIRTUAL_MOUSE@,
 }
-local CUR = 3313461902
+local CUR = @crc:cursor@
 local FN = {LEFT = 1371144121, RIGHT = 1161120078, UP = 2985797217, DOWN = 924944618}
 local T_CHOOSE, T_SKIP = 2572112352 --[[VRFW.PickCards.Choose]], 2232040966 --[[VRFW.PickCards.Skip]]
 local I_ENTER, K_ENTER = 2750714971 --[[<CMD_ENTER>]], 1981080283
@@ -582,6 +582,7 @@ function OnBack(a1)
   return 1
 end
 
+-- frame-calls: own screen: polls the pointer and the keys each frame (no engine input event yet); loop left: CMND_MSG_BUSY is asked each frame for the key gate (a message window opens with no event to this screen)
 function Step()
   if closing ~= nil then
     CloseNow()

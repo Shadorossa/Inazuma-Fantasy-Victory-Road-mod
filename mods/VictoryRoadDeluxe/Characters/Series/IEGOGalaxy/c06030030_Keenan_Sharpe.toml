@@ -1,0 +1,74 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c06030030"  # Keenan Sharpe
+moves = [
+  { move = 0x5DA7EA06, level = 13 },                        # Boomerang Bluff
+  { move = 0xA23AEC88, level = 13 },                        # Copy Cut
+  { move = 0x0F4DC9B3, level = 30 },                        # Logicstical Sync
+  { move = 0xB4488239, level = 38 },                        # Look! UFO
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0xEF21DE69, level = 20 },                        # wsd000470
+]
+
+[[edit.cards]]
+id = 0x8064E9FE  # DF/MF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 84, control = 235, technique = 165, pressure = 279, physical = 255, intelligence = 363, agility = 194, freedom = 225 }
+cells = { rogue_rarity = 3 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Keenan Sharpe: Trusted Pass
+[[edit.embed.add]]
+id = "c06030030_trusted_pass"
+blocks = ["gx_ares_stat_team_control_3", "gx_ares_card_c06030030"]
+icon = "VictoryRoadDeluxe.passive_control_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06030030"
+passive = "c06030030_trusted_pass"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06030030"
+tags = ["brain", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06030030"
+passive = "signature_c06030030"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06030030"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Trusted Pass[C]\\nControl [CPASSIVE01]+3%[C] for the whole team"
+description.es = "[CPASSIVE01]Pase de confianza[C]\\nControl [CPASSIVE01]+3 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Passe de confiance[C]\\nContrôle [CPASSIVE01]+3 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Vertrauenspass[C]\\nKontrolle [CPASSIVE01]+3 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Passaggio di fiducia[C]\\nControllo [CPASSIVE01]+3%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Passe de confiança[C]\\nControlo [CPASSIVE01]+3%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]信頼のパス[C]\\nチーム全員のコントロール[CPASSIVE01]+3％[C]"
+description.zh_hans = "[CPASSIVE01]信赖传球[C]\\n全队控球[CPASSIVE01]+3%[C]"
+description.zh_hant = "[CPASSIVE01]信賴傳球[C]\\n全隊控球[CPASSIVE01]+3%[C]"

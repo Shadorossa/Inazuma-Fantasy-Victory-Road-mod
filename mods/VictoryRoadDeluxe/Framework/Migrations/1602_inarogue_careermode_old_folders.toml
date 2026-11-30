@@ -1,0 +1,15 @@
+type = "VRFW.Framework.Migration"
+# The installer removes the folders of the two mods ExtraModes replaces; each is backed up first.
+schema = 1
+number = 1602
+id = "VictoryRoadDeluxe.inarogue_careermode_old_folders"
+description = "The InaRogue and CareerMode folders are removed from the game, with a backup"
+phase = "installer"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_folder"
+path = "{game}/mods/InaRogue"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_folder"
+path = "{game}/mods/CareerMode"

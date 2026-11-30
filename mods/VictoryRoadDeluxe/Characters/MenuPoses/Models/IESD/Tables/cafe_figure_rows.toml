@@ -1,0 +1,22 @@
+type = "VRFW.Game.TableEdit"
+read_order = "SDSeries"
+schema = 1
+game_path = "common/gamedata/character/chara_model"
+table = "character/chara_model"
+# The model rows of the café figures' bodies (cafe_figure_bodies.toml): the mdl_a000010 row with each figure's own
+# objbin as its skeleton, like the other figures (sd_model_rows.toml).
+
+[[add]]
+id = 0x6B977C8B  # crc32("mdl_sd490188700")
+from = 0xA2C48F56  # mdl_a000010
+cells = { skeleton_path = { text = "_waza/sd490188700/sd490188700.objbin" } }
+
+[[add]]
+id = 0x6813A8E5  # crc32("mdl_sd490188500")
+from = 0xA2C48F56  # mdl_a000010
+cells = { skeleton_path = { text = "_waza/sd490188500/sd490188500.objbin" } }
+
+[[add]]
+id = 0x69D1C2D2  # crc32("mdl_sd490188400")
+from = 0xA2C48F56  # mdl_a000010
+cells = { skeleton_path = { text = "_waza/sd490188400/sd490188400.objbin" } }

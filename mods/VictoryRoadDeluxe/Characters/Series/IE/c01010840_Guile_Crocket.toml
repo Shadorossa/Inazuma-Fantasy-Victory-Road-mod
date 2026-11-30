@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01010840"  # Guile Crocket
+moves = [
+  { move = 0x259F08C6, level = 8 },                         # Whirlwind Twister
+  { move = 0x4D1E465C, level = 18 },                        # Fake Bomber
+  { move = 0x7A67325B, level = 29 },                        # Flame Dance
+  { move = 0x025FD09B, level = 49 },                        # Volcano Cut
+]
+
+[[edit.cards]]
+id = 0x7E51436F  # DF/MF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 224, control = 171, technique = 149, pressure = 231, physical = 240, intelligence = 225, agility = 178, freedom = 271 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Guile Crocket: Steady Rock of Fire
+[[edit.embed.add]]
+id = "c01010840_steady_rock_of_fire"
+blocks = ["ie1_present_fire_df_team", "ie1_techniquepower_self_block_6", "ie1_card_c01010840"]
+icon = "VictoryRoadDeluxe.passive_block_self_present"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01010840"
+passive = "c01010840_steady_rock_of_fire"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01010840"
+tags = ["wall", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01010840"
+passive = "signature_c01010840"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01010840"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Steady Rock of Fire[C]\\nWith a Fire DF teammate on the pitch:\\n[CPASSIVE01]block[C] power [CPASSIVE01]+6%[C]"
+description.es = "[CPASSIVE01]Roca constante de fuego[C]\\nCon un compañero defensa de fuego en el campo:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+6 %[C]"
+description.fr = "[CPASSIVE01]Roc constant de feu[C]\\nAvec un coéquipier défenseur Feu sur le terrain :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+6 %[C]"
+description.de = "[CPASSIVE01]Beständiger Fels des Feuers[C]\\nMit einem Feuer-Verteidiger-Mitspieler auf dem Platz:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+6 %[C]"
+description.it = "[CPASSIVE01]Roccia costante di fuoco[C]\\nCon un compagno difensore Fuoco in campo:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+6%[C]"
+description.pt = "[CPASSIVE01]Rocha constante de fogo[C]\\nCom um colega defesa de Fogo em campo:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+6%[C]"
+description.ja = "[CPASSIVE01]炎の不変の岩[C]\\n火属性のDFの味方がピッチにいる間：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
+description.zh_hans = "[CPASSIVE01]火之不变岩石[C]\\n场上有火属性的后卫的队友时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
+description.zh_hant = "[CPASSIVE01]火之不變岩石[C]\\n場上有火屬性的後衛的隊友時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"

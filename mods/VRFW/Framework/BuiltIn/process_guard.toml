@@ -1,0 +1,45 @@
+type = "VRFW.Framework.ProcessGuardPolicy"
+# Who may open the running game process, and with which rights (docs/framework/process-guard.md). Compiled into the
+# framework: a mod or the player's config.toml cannot change it. The loader writes this list as the game process's own
+# access list (DACL) when it starts. A right that no grant names is denied to every program that opens the game, so an
+# outside memory editor of the player's account can no longer read or write the game's memory.
+schema = 1
+
+# The trustee "system" is the LocalSystem account, which Windows services and antivirus programs use.
+# The trustee "user" is the player's account, so it covers every program the player runs: Steam, Discord, Task Manager,
+# the VRFW launcher and any cheat tool.
+# The trustee "owner_rights" sets what the owner of the process gets without a grant; without it the owner could always
+# rewrite this list.
+# Rights: Windows process access rights by name without the PROCESS_ prefix, or "ALL".
+
+[[grant]]
+trustee = "system"
+rights = ["ALL"]
+
+[[grant]]
+# Steam, Task Manager and the VRFW launcher can see that the game runs and its exe path, wait for its end and end it.
+trustee = "user"
+rights = ["SYNCHRONIZE", "QUERY_LIMITED_INFORMATION", "TERMINATE", "READ_CONTROL"]
+
+[[grant]]
+trustee = "owner_rights"
+rights = ["READ_CONTROL"]
+
+[protected]
+# Rights no trustee other than "system" may be granted: the policy does not load if a grant above names one.
+# Memory read / write / allocate, remote threads, handle copies, process settings, suspend, and rewriting this list.
+rights = [
+    "VM_READ",
+    "VM_WRITE",
+    "VM_OPERATION",
+    "CREATE_THREAD",
+    "DUP_HANDLE",
+    "SET_INFORMATION",
+    "SET_LIMITED_INFORMATION",
+    "SET_QUOTA",
+    "SUSPEND_RESUME",
+    "CREATE_PROCESS",
+    "QUERY_INFORMATION",
+    "WRITE_DAC",
+    "WRITE_OWNER",
+]

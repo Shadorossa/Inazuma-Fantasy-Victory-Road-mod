@@ -1,0 +1,71 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c07050140"  # Jodi Green
+birthday = { month = 10, day = 17 }
+moves = [
+  { move = 0x5781A373, level = 13 },                        # Hurricane Arrows
+  { move = 0x4CDC2C6B, level = 20 },                        # Shooting Star
+  { move = 0x7207C577, level = 30 },                        # Boost Glider
+  { move = 0xD1E62D0A, level = 38 },                        # Mushroom Hop
+]
+
+[[edit.cards]]
+id = 0xE7D0EB1A  # DF/FW · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 194, control = 188, technique = 174, pressure = 240, physical = 238, intelligence = 267, agility = 213, freedom = 269 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Jodi Green: Shooting Star
+[[edit.embed.add]]
+id = "c07050140_shooting_star"
+blocks = ["gx_ares_when_dash_by_teammate", "gx_ares_stack_max3_20s", "gx_ares_techniquepower_self_shoot_3", "gx_ares_card_c07050140"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c07050140"
+passive = "c07050140_shooting_star"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c07050140"
+tags = ["speedster", "acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c07050140"
+passive = "signature_c07050140"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c07050140"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Shooting Star[C]\\nWhen a teammate sprints: [CPASSIVE01]shot[C] power [CPASSIVE01]+3%[C] for 20 s\\n(stacks up to 3 times)"
+description.es = "[CPASSIVE01]Estrella fugaz[C]\\nCuando un compañero esprinta:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+3 %[C] durante 20 s (acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Étoile filante[C]\\nQuand un coéquipier sprinte :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+3 %[C] pendant 20 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Sternschnuppe[C]\\nWenn ein Mitspieler sprintet:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+3 %[C] für 20 s (bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Stella cadente[C]\\nQuando un compagno scatta:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+3%[C] per 20 s (cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Estrela cadente[C]\\nQuando um colega faz um sprint:\\npoder de [CPASSIVE01]remate[C] [CPASSIVE01]+3%[C] durante 20 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]流れ星[C]\\n味方のダッシュ時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]流星[C]\\n队友冲刺时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（持续20秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]流星[C]\\n隊友衝刺時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]\\n（持續20秒，最多疊加3次）"

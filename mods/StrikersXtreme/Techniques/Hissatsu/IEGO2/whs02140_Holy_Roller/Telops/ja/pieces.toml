@@ -1,0 +1,33 @@
+type = "VRFW.TelopPieces"
+schema = 1
+# SH/whs0067_god_wind (scn_sh.bin@0xB6C0000): the pane tree and keys of the GO Strikers 2013 telop; frames at `fps`, layout units (y up).
+fps = 60
+length = 100
+canvas = [640.0, 480.0]
+picture = "telop.png"
+
+[[node]]
+name = "RootPane"
+position = [0.0, 0.0]
+size = [640.0, 480.0]
+
+[[node]]
+name = "Master"
+parent = "RootPane"
+position = [0.0, 0.0]
+size = [852.0, 436.0]
+
+[[node]]
+name = "Null_00"
+parent = "Master"
+position = [0.0, 0.0]
+size = [30.0, 40.0]
+scale = [0.875, 0.875]
+
+[[node]]
+name = "all"
+parent = "Null_00"
+box = [0, 0, 526, 178]
+position = [-16.0, -114.0]
+size = [526.0, 178.0]
+keys.alpha = [[0.0, 0.0, 0.125], [8.0, 1.0, 0.125]]

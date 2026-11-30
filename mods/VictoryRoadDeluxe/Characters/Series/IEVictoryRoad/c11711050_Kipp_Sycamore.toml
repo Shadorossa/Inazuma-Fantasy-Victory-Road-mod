@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11711050"  # Kipp Sycamore
+moves = [
+  { move = 0x6ADE9E01, level = 13 },                        # Illusory Ball
+  { move = 0x6BA49049, level = 20 },                        # Mystic Mist
+  { move = 0x0E0A3F7A, level = 30 },                        # Spatial Portal
+  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
+]
+
+[[edit.cards]]
+id = 0x004A74D5  # DF/MF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 193, control = 192, technique = 184, pressure = 209, physical = 273, intelligence = 244, agility = 197, freedom = 234 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Kipp Sycamore: Enchanted Mirror
+[[edit.embed.add]]
+id = "c11711050_enchanted_mirror"
+blocks = ["ievr_a_when_duel_won_by_teammate", "ievr_a_by_own_team", "ievr_a_stack_max4_60s", "ievr_a_techniquepower_self_block_3", "ievr_a_card_c11711050"]
+icon = "VictoryRoadDeluxe.passive_block_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11711050"
+passive = "c11711050_enchanted_mirror"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11711050"
+tags = ["wall", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11711050"
+passive = "signature_c11711050"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11711050"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Enchanted Mirror[C]\\nWhen a teammate from his own team wins a duel:\\n[CPASSIVE01]block[C] power [CPASSIVE01]+3%[C] for 60 s (stacks up to 4 times)"
+description.es = "[CPASSIVE01]Espejo encantado[C]\\nCuando un compañero de su mismo equipo gana un duelo:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+3 %[C] durante 60 s (acumulable hasta 4 veces)"
+description.fr = "[CPASSIVE01]Miroir enchanté[C]\\nQuand un coéquipier de sa propre équipe gagne un duel :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+3 %[C] pendant 60 s (cumulable jusqu'à 4 fois)"
+description.de = "[CPASSIVE01]Verzauberter Spiegel[C]\\nWenn ein Mitspieler aus seinem eigenen Team ein Duell gewinnt:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+3 %[C] für 60 s (bis zu 4× stapelbar)"
+description.it = "[CPASSIVE01]Specchio incantato[C]\\nQuando un compagno della sua squadra vince un duello:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+3%[C] per 60 s (cumulabile fino a 4 volte)"
+description.pt = "[CPASSIVE01]Espelho Encantado[C]\\nQuando um colega da sua própria equipa ganha um duelo:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+3%[C] durante 60 s (acumulável até 4 vezes)"
+description.ja = "[CPASSIVE01]魔法の鏡[C]\\n同じチームの味方のデュエル勝利時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]\\n（60秒間、最大4回累積）"
+description.zh_hans = "[CPASSIVE01]魔法之镜[C]\\n同队的队友赢得对决时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加4次）"
+description.zh_hant = "[CPASSIVE01]魔法之鏡[C]\\n同隊的隊友贏得對決時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加4次）"

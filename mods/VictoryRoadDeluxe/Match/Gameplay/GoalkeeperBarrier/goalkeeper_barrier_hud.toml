@@ -1,0 +1,30 @@
+type = "VRFW.Menu"
+read_order = "GoalkeeperBarrier"
+if_option = "goalkeeper_barrier"
+# Goalkeeper Barrier: the barrier on the match HUD.
+schema = 2
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_barrier"
+from = "btl06_13_stamina_gauge"
+priority = 302
+
+# 0x89429195 = crc32("_pos_hp01"), 0x25C96AC9 = soccer00_02_kp2_kp_empty_self; 0x104BC02F = _pos_hp02, 0xCDC2920C = _enemy
+[[VRFW.MenuObjectSet]]
+object = "soccer00_01_kp_scoreboard_kp"
+copy = [
+    { parameter = "NullLayerName", match = { 2 = 0x89429195, 3 = 0x25C96AC9 }, values = { 3 = 0x46D4A92B, 4 = 0 } },
+    { parameter = "NullLayerName", match = { 2 = 0x104BC02F, 3 = 0xCDC2920C }, values = { 3 = 0x46D4A92B, 4 = 1 } },
+]
+
+[[VRFW.MenuPatch]]
+menu = "soccer_constant_menu"
+add_layer = { name = "victoryroaddeluxe_barrier", object = "victoryroaddeluxe_barrier", count = 2, after = "soccer00_02_kp2_kp_empty_enemy", groups = [
+    { group = "soccer_constant_menu", flags = [0, 0, 0, 0, 1, 0] },
+    { group = "soccer_battle_constant_menu", flags = [0, 0, 0, 0, 1, 0] },
+] }
+
+# the mod's own atlas goalkeeper_barrier_hud (the barrier sprites)
+[[VRFW.MenuPatch]]
+menu = "soccer_constant_menu"
+resources = ["#/menu/02_btl/goalkeeper_barrier_hud/goalkeeper_barrier_hud.g4tx"]

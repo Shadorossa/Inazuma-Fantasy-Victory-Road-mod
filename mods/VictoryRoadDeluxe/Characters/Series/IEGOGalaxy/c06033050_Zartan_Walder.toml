@@ -1,0 +1,74 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c06033050"  # Zartan Walder
+moves = [
+  { move = 0x91CEE43D, level = 11 },                        # Phalanx
+  { move = 0x457EB170, level = 26 },                        # Pyrokinetic
+  { move = 0xD0A1DBC3, level = 44 },                        # Bungee Ball Burst
+  { move = 0xA3F886BF, level = 56 },                        # Rock Hammer
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0x8E020DE8, level = 20 },                        # wsd000330
+]
+
+[[edit.cards]]
+id = 0xC48BE196  # DF/MF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 252, control = 209, technique = 231, pressure = 250, physical = 228, intelligence = 324, agility = 181, freedom = 271 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c06033050_cosmic_pyrokinesis"
+blocks = ["gx_ares_techniquepower_team_block_3_fire_df", "gx_ares_card_c06033050"]
+icon = "VictoryRoadDeluxe.passive_block_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06033050"
+passive = "c06033050_cosmic_pyrokinesis"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06033050"
+tags = ["wall", "mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06033050"
+passive = "signature_c06033050"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06033050"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Cosmic Pyrokinesis[C]\\n[CPASSIVE01]Block[C] power [CPASSIVE01]+3%[C] for every Fire DF teammate"
+description.es = "[CPASSIVE01]Piroquinesis cósmica[C]\\nPoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+3 %[C]\\npara cada compañero defensa de fuego"
+description.fr = "[CPASSIVE01]Pyrokinésie cosmique[C]\\nPuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+3 %[C]\\npour chaque coéquipier défenseur Feu"
+description.de = "[CPASSIVE01]Kosmische Pyrokinese[C]\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+3 %[C]\\nfür jeden Feuer-Verteidiger-Mitspieler"
+description.it = "[CPASSIVE01]Pirocinesi cosmica[C]\\nPotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+3%[C]\\nper ogni compagno difensore Fuoco"
+description.pt = "[CPASSIVE01]Piroquinese cósmica[C]\\nPoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+3%[C]\\npara cada colega defesa de Fogo"
+description.ja = "[CPASSIVE01]宇宙のパイロキネシス[C]\\n火属性のDFの味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]"
+description.zh_hans = "[CPASSIVE01]宇宙念力火[C]\\n所有火属性的后卫的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]"
+description.zh_hant = "[CPASSIVE01]宇宙念力火[C]\\n所有火屬性的後衛的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]"

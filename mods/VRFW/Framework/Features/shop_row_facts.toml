@@ -1,0 +1,20 @@
+type = "VRFW.Game.Code"
+schema = 2
+
+# The facts of a shop row the filters read (library VRFW.shop, Framework/Scripts/lib/shop.lua `row_facts`): how many the player
+# bought, and the items its price slots charge (docs/framework/item-filter-sections.md, «Shop row facts»).
+
+# u8 RowBought(shop manager, &shop id, &row id): the row's purchase count.
+[[VRFW.Function]]
+name = "Shop.RowBought"
+game = "Shop.RowBought"
+
+# ShopRecord** Find(shop data, out, &shop id).
+[[VRFW.Function]]
+name = "Shop.Find"
+game = "Shop.Find"
+
+# ShopTokenGroup** TokenGroupFind(shop data, out, &group id).
+[[VRFW.Function]]
+name = "Shop.TokenGroupFind"
+game = "Shop.TokenGroupFind"

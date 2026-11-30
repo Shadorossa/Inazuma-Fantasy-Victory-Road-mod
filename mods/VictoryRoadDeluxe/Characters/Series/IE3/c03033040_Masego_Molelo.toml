@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03033040"  # Masego Molelo
+moves = [
+  { move = 0x28B0E96F, level = 1 },                         # Heavy Mettle
+  { move = 0x70417B2E, level = 13 },                        # Deceptor Dribble
+  { move = 0x427719AC, level = 21 },                        # Gale Dash
+  { move = 0xC0A013E6, level = 46 },                        # Liar Shot
+]
+
+[[edit.cards]]
+id = 0x8FA8FF70  # DF/MF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 266, control = 165, technique = 149, pressure = 213, physical = 271, intelligence = 217, agility = 209, freedom = 217 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Masego Molelo: Nerves of Steel
+[[edit.embed.add]]
+id = "c03033040_nerves_of_steel"
+blocks = ["ie3_score_trailing", "ie3_techniquepower_self_block_8", "ie3_card_c03033040"]
+icon = "VictoryRoadDeluxe.passive_block_self_trailing"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03033040"
+passive = "c03033040_nerves_of_steel"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03033040"
+tags = ["rebel", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03033040"
+passive = "signature_c03033040"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03033040"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Nerves of Steel[C]\\nWhen losing: [CPASSIVE01]block[C] power [CPASSIVE01]+8%[C]"
+description.es = "[CPASSIVE01]Temple de acero[C]\\nSi va perdiendo: poder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+8 %[C]"
+description.fr = "[CPASSIVE01]Nerfs d'acier[C]\\nSi son équipe est menée :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+8 %[C]"
+description.de = "[CPASSIVE01]Nerven aus Stahl[C]\\nBei Rückstand: [CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+8 %[C]"
+description.it = "[CPASSIVE01]Nervi d'acciaio[C]\\nSe è in svantaggio: potenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+8%[C]"
+description.pt = "[CPASSIVE01]Nervos de aço[C]\\nSe estiver a perder: poder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+8%[C]"
+description.ja = "[CPASSIVE01]鋼の精神[C]\\nビハインド中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+8％[C]"
+description.zh_hans = "[CPASSIVE01]钢铁意志[C]\\n落后时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+8%[C]"
+description.zh_hant = "[CPASSIVE01]鋼鐵意志[C]\\n落後時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+8%[C]"

@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c07040150"  # Dane Upchurch
+moves = [
+  { move = 0x5506B694, level = 13 },                        # Utter Gutsiness Club
+  { move = 0x31ABD82E, level = 20 },                        # Circus Block
+  { move = 0x52CEB5F6, level = 30 },                        # Iron Wall
+  { move = 0xC6978232, level = 30 },                        # Dinosaur Roar
+]
+
+[[edit.cards]]
+id = 0xC3ABF3EB  # FW/DF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 239, control = 244, technique = 228, pressure = 193, physical = 197, intelligence = 201, agility = 197, freedom = 225 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Dane Upchurch: Dinosaur Hunter
+[[edit.embed.add]]
+id = "c07040150_dinosaur_hunter"
+blocks = ["gx_ares_when_duel_won_by_self", "gx_ares_stack_max3_0s_per_half", "gx_ares_techniquepower_self_shoot_4", "gx_ares_card_c07040150"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c07040150"
+passive = "c07040150_dinosaur_hunter"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c07040150"
+tags = ["wall", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c07040150"
+passive = "signature_c07040150"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c07040150"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Dinosaur Hunter[C]\\nOn winning a duel: [CPASSIVE01]shot[C] power [CPASSIVE01]+4%[C]\\n(stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Cazador de dinosaurios[C]\\nAl ganar un duelo: poder de [CPASSIVE01]tiro[C] [CPASSIVE01]+4 %[C]\\n(acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Chasseur de dinosaures[C]\\nEn gagnant un duel : puissance de [CPASSIVE01]tir[C] [CPASSIVE01]+4 %[C]\\n(cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Dinosaurierjäger[C]\\nBei gewonnenem Duell: [CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+4 %[C]\\n(bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Cacciatore di dinosauri[C]\\nQuando vince un duello: potenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+4%[C]\\n(cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Caçador de dinossauros[C]\\nAo ganhar um duelo: poder de [CPASSIVE01]remate[C] [CPASSIVE01]+4%[C]\\n(acumulável até 3 vezes por parte)"
+description.ja = "[CPASSIVE01]恐竜ハンター[C]\\nデュエル勝利時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]恐龙猎人[C]\\n赢得对决时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]恐龍獵人[C]\\n贏得對決時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"

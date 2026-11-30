@@ -1,8 +1,8 @@
 VRFW.battle_bay_pages_online = {
   RETAIL = @crc:CMND_VRFW_BB_PAGE_RETAIL@,
   SLOT = @crc:CMND_VRFW_BB_PAGE_SLOT@,
-  GRID = 106197494 --[[vs01_43_enjoy_team_select_emblem_icon]],
-  LOCK = 892105257 --[[mainmenu90_30_lock_icon]],
+  GRID = @crc:vs01_43_enjoy_team_select_emblem_icon@ --[[vs01_43_enjoy_team_select_emblem_icon]],
+  LOCK = @crc:mainmenu90_30_lock_icon@ --[[mainmenu90_30_lock_icon]],
 }
 
 function VRFW.battle_bay_pages_online.log(...)
@@ -46,4 +46,5 @@ do
     end
     return table.unpack(r, 1, r.n)
   end
+  if type(VRFW) == "table" and type(VRFW.host) == "table" then VRFW.host.record_wrapper(OnInit, init) end
 end

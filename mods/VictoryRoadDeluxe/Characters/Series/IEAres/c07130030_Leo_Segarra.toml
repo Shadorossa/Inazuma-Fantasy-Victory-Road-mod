@@ -1,0 +1,76 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c07130030"  # Leo Segarra
+moves = [
+  { move = 0x3F8BFBBA, level = 13 },                        # Double-Trouble
+  { move = 0x65766A4F, level = 20 },                        # Meteor Blade
+  { move = 0x245D62F1, level = 30 },                        # Attack Scan
+  { move = 0xB7300568, level = 38 },                        # Double Tornado
+]
+
+[[edit.cards]]
+id = 0xED4F31EF  # FW/GK · fire
+rank = 3
+growth = "normal"
+stats = { kick = 332, control = 244, technique = 243, pressure = 201, physical = 182, intelligence = 224, agility = 182, freedom = 251 }
+cells = { rogue_rarity = 3 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Leo Segarra: Double Trouble
+[[edit.embed.add]]
+id = "c07130030_double_trouble"
+blocks = ["gx_ares_present_who00130_whd00140_team", "gx_ares_techniquepower_self_shoot_8", "gx_ares_card_c07130030"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_present"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c07130030"
+passive = "c07130030_double_trouble"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c07130030"
+tags = ["striker", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Present]]
+id = "gx_ares_present_who00130_whd00140_team"
+trait = "gx_ares_trait_who00130_whd00140"
+side = "team"
+min = 1
+others = true
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c07130030"
+passive = "signature_c07130030"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c07130030"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Double Trouble[C]\\nWith a teammate carrying [CR]Attack Scan[C] and [CR]Defence Scan[C] on the pitch:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+8%[C]"
+description.es = "[CPASSIVE01]Dobles problemas[C]\\nCon un compañero con [CR]Escáner ataque[C] y [CR]Escáner defensa[C] en el campo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+8 %[C]"
+description.fr = "[CPASSIVE01]Double problème[C]\\nAvec un coéquipier avec [CR]Scanner attaque[C] et [CR]Scanner défense[C] sur le terrain :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+8 %[C]"
+description.de = "[CPASSIVE01]Doppelter Ärger[C]\\nMit einem Mitspieler mit [CR]Superscan[C] und [CR]Superscan[C] auf dem Platz:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+8 %[C]"
+description.it = "[CPASSIVE01]Doppi guai[C]\\nCon un compagno con [CR]Scan Offensivo[C] e [CR]Scan Difensivo[C] in campo:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+8%[C]"
+description.pt = "[CPASSIVE01]Problemas a dobrar[C]\\nCom um colega com [CR]Escâner Ofensivo[C] e [CR]Escâner Defensivo[C] em campo:\\npoder de [CPASSIVE01]remate[C] [CPASSIVE01]+8%[C]"
+description.ja = "[CPASSIVE01]ダブルトラブル[C]\\n[CR]スーパースキャン[C]と[CR]スーパースキャン[C]を持つの味方がピッチにいる間：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+8％[C]"
+description.zh_hans = "[CPASSIVE01]双重麻烦[C]\\n场上有持有[CR]超级扫描[C]和[CR]超级扫描[C]的队友时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+8%[C]"
+description.zh_hant = "[CPASSIVE01]雙重麻煩[C]\\n場上有持有[CR]超級掃描[C]和[CR]超級掃描[C]的隊友時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+8%[C]"

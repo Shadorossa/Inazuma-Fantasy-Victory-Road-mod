@@ -1,0 +1,126 @@
+# VRFW › game profile v7.2.1 › constants (docs/framework/game-build.md).
+type = "VRFW.GameProfile"
+schema = 1
+
+[[constant]]
+name = "Rules.RoleMedalSlotLight"
+sites = ["Board.RoleMedalSlotLight"]
+width = "u8"
+retail = 10
+
+[[constant]]
+name = "Card.RarityTabFirst"
+sites = ["Card.RarityCharaTab.First", "Card.RarityCharaRebuild.First", "Card.RaritySpiritTab.First", "Card.RaritySpiritRebuild.First"]
+width = "u32"
+retail = 521103055
+
+[[constant]]
+name = "Rules.RoleMedalMatchesRequired"
+sites = ["Board.RoleMedalSlotDecide", "Board.RoleMedalSlotState", "Board.RoleMedalPieceOpen", "Board.RoleMedalPieceUpdate"]
+width = "u32"
+retail = 30
+
+[[constant]]
+name = "Rules.RoleMedalCreatedRoleMatches"
+sites = ["Board.RoleMedalSlotDecideRole", "Board.RoleMedalSlotStateRole"]
+width = "u32"
+retail = 10
+
+# Shop row tables (core patch shop_rows): one constant per layout value; vrfw-game rewrites all of them together.
+[[constant]]
+name = "ShopTable.Ids"
+sites = ["ShopTable.LuaRowRead.Ids", "ShopTable.LuaRowList.Ids", "ShopTable.Find.Ids", "ShopTable.RowFlag.Ids", "ShopTable.StockAdd.Ids", "ShopTable.FindCopy.Ids", "ShopTable.TabRows.Ids", "ShopTable.NewMarks.Ids", "ShopTable.TabList.Ids"]
+width = "u32"
+retail = 11544
+
+[[constant]]
+name = "ShopTable.Stride"
+sites = ["ShopTable.LuaRowRead.Stride1", "ShopTable.LuaRowRead.Stride2", "ShopTable.LuaRowList.Stride1", "ShopTable.LuaRowList.Stride2", "ShopTable.Find.Stride1", "ShopTable.Find.Stride2", "ShopTable.RowFlag.Stride1", "ShopTable.RowFlag.Stride2", "ShopTable.StockTick.Stride1", "ShopTable.StockTick.Stride2", "ShopTable.StockAdd.Stride1", "ShopTable.StockAdd.Stride2", "ShopTable.Construct.Stride", "ShopTable.FindCopy.Stride1", "ShopTable.FindCopy.Stride2", "ShopTable.Build.Stride", "ShopTable.ScanAll.Stride", "ShopTable.TabRows.Stride1", "ShopTable.TabRows.Stride2", "ShopTable.NewMarks.Stride1", "ShopTable.NewMarks.Stride2", "ShopTable.TabList.Stride1", "ShopTable.TabList.Stride2", "ShopTable.ScanAllCopy.Stride", "ShopTable.At.Stride"]
+width = "u32"
+retail = 5128
+
+[[constant]]
+name = "ShopTable.Base"
+sites = ["ShopTable.LuaRowRead.Base", "ShopTable.LuaRowList.Base", "ShopTable.Find.Base", "ShopTable.RowFlag.Base", "ShopTable.StockAdd.Base", "ShopTable.Clear.Base", "ShopTable.Construct.Base1", "ShopTable.Construct.Base2", "ShopTable.ClearCopy.Base", "ShopTable.FindCopy.Base", "ShopTable.Build.Base1", "ShopTable.Build.Base2", "ShopTable.ScanAll.Base", "ShopTable.TabRows.Base", "ShopTable.NewMarks.Base", "ShopTable.TabList.Base", "ShopTable.ScanAllCopy.Base", "ShopTable.At.Base", "ShopTable.Reset.Base"]
+width = "u32"
+retail = 6424
+
+[[constant]]
+name = "ShopTable.CountField"
+sites = ["ShopTable.LuaRowRead.CountField", "ShopTable.LuaRowList.CountField", "ShopTable.RowFlag.CountField", "ShopTable.Build.CountField1", "ShopTable.Build.CountField2", "ShopTable.Build.CountField3", "ShopTable.Build.CountField4", "ShopTable.Build.CountField5", "ShopTable.Build.CountField6", "ShopTable.Build.CountField7", "ShopTable.ScanAll.CountField", "ShopTable.TabRows.CountField1", "ShopTable.TabRows.CountField2", "ShopTable.NewMarks.CountField1", "ShopTable.NewMarks.CountField2", "ShopTable.TabList.CountField1", "ShopTable.TabList.CountField2", "ShopTable.ScanAllCopy.CountField"]
+width = "u32"
+retail = 5124
+
+[[constant]]
+name = "ShopTable.Counts"
+sites = ["ShopTable.StockTick.Counts"]
+width = "u32"
+retail = 11548
+
+[[constant]]
+name = "ShopTable.RowBase"
+sites = ["ShopTable.StockTick.RowBase1", "ShopTable.StockTick.RowBase2"]
+width = "u32"
+retail = 6428
+
+[[constant]]
+name = "ShopTable.Slots"
+sites = ["ShopTable.StockTick.Slots"]
+width = "u32"
+retail = 641
+
+[[constant]]
+name = "ShopTable.SlotsPair"
+sites = ["ShopTable.StockTick.SlotsPair"]
+width = "u32"
+retail = 1282
+
+[[constant]]
+name = "ShopTable.StridePair"
+sites = ["ShopTable.StockTick.StridePair"]
+width = "u32"
+retail = 10256
+
+[[constant]]
+name = "ShopTable.Capacity"
+sites = ["ShopTable.StockAdd.Capacity", "ShopTable.Construct.Capacity"]
+width = "u32"
+retail = 640
+
+[[constant]]
+name = "GameData.Bytes"
+sites = ["GameData.AllocBytes", "GameData.ClearBytes"]
+width = "u32"
+retail = 14864416
+
+[[constant]]
+name = "ShopTable.Bytes"
+sites = ["ShopTable.Clear.Bytes", "ShopTable.Construct.Bytes", "ShopTable.ClearCopy.Bytes", "ShopTable.Build.Bytes", "ShopTable.Reset.Bytes"]
+width = "u32"
+retail = 328192
+
+[[constant]]
+name = "ShopTable.IdField"
+sites = ["ShopTable.Construct.IdField", "ShopTable.Build.IdField", "ShopTable.ScanAll.IdField1", "ShopTable.ScanAll.IdField2", "ShopTable.ScanAllCopy.IdField1", "ShopTable.ScanAllCopy.IdField2"]
+width = "u32"
+retail = 5120
+
+[[constant]]
+name = "ShopTable.RawRows"
+sites = ["ShopTable.Build.RawRows1", "ShopTable.Build.RawRows2"]
+width = "u32"
+retail = 640
+
+# Shop tab rows (core patch shop_tab_rows): rows one shop list tab holds.
+[[constant]]
+name = "ShopTab.RowsMax"
+sites = ["ShopTab.RowsBuild.RowsMax", "ShopTab.RowCell.RowsMax"]
+width = "u32"
+retail = 320
+
+# Advance win (docs/research/advance-win.md): first-half goals of the leading side that end the match at half time.
+[[constant]]
+name = "Rules.AdvanceWinFirstHalfGoals"
+sites = ["Match.AdvanceWinFirstHalfGoals"]
+width = "u8"
+retail = 4

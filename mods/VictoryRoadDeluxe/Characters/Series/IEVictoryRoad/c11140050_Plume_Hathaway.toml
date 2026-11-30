@@ -1,0 +1,76 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11140050"  # Plume Hathaway
+moves = [
+  { move = 0x3C843987, level = 13 },                        # Flurry Dash
+  { move = 0x1C4D4906, level = 20 },                        # Whirlpool
+  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
+  { move = 0x2354CA2D, level = 38 },                        # Wind God's Dance
+]
+
+[[edit.cards]]
+id = 0xA64F7FDD  # MF/DF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 220, control = 246, technique = 234, pressure = 185, physical = 209, intelligence = 215, agility = 182, freedom = 251 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Plume Hathaway: Skimming Flight
+[[edit.embed.add]]
+id = "c11140050_skimming_flight"
+blocks = ["ievr_b_movespeed_team_6_seagull_fc", "ievr_b_card_c11140050"]
+icon = "VictoryRoadDeluxe.passive_speed_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11140050"
+passive = "c11140050_skimming_flight"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11140050"
+tags = ["speedster", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.MoveSpeed]]
+id = "ievr_b_movespeed_team_6_seagull_fc"
+percent = 6
+target = "team"
+trait = "ievr_b_trait_seagull_fc"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11140050"
+passive = "signature_c11140050"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11140050"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Skimming Flight[C]\\nMove speed [CPASSIVE01]+6%[C] for every teammate from [CPASSIVE01]Seagull FC[C]"
+description.es = "[CPASSIVE01]Vuelo rasante[C]\\nVelocidad de movimiento [CPASSIVE01]+6 %[C]\\npara cada aliado de [CPASSIVE01]Gaviotas FC[C]"
+description.fr = "[CPASSIVE01]Vol rasant[C]\\nVitesse de déplacement [CPASSIVE01]+6 %[C]\\npour chaque allié de [CPASSIVE01]FC Mouettes[C]"
+description.de = "[CPASSIVE01]Tiefflug[C]\\nLaufgeschwindigkeit [CPASSIVE01]+6 %[C]\\nfür jeden Mitspieler von [CPASSIVE01]Seagull FC[C]"
+description.it = "[CPASSIVE01]Volo radente[C]\\nVelocità di movimento [CPASSIVE01]+6%[C]\\nper ogni alleato di [CPASSIVE01]Seagull FC[C]"
+description.pt = "[CPASSIVE01]Voo rasante[C]\\nVelocidade de movimento [CPASSIVE01]+6%[C]\\npara cada aliado de [CPASSIVE01]Gaivota FC[C]"
+description.ja = "[CPASSIVE01]低空飛行[C]\\n[CPASSIVE01]海カモメサッカークラブ[C]の味方全員の移動速度[CPASSIVE01]+6％[C]"
+description.zh_hans = "[CPASSIVE01]掠低飞行[C]\\n所有[CPASSIVE01]海鸥足球俱乐部[C]的队友的移动速度[CPASSIVE01]+6%[C]"
+description.zh_hant = "[CPASSIVE01]掠低飛行[C]\\n所有[CPASSIVE01]海鷗足球俱樂部[C]的隊友的移動速度[CPASSIVE01]+6%[C]"

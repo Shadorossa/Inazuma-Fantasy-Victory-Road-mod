@@ -1,0 +1,397 @@
+type = "VRFW.Game.Text"
+schema = 2
+table = "menu_text"
+
+# The showroom screen (docs/framework/showroom.md §4, Interface/Menus/showroom/vrfw_showroom_menu.lua): the hall's labels, the
+# doorways' plaques, the filter and sort panel, the detail panel's claim lines, the collector summary, the badge, the
+# hint bar and its legend. The pad glyphs are the game's text markup (<CMD_...>).
+
+# The plaque over the left doorway ({n} = the previous room).
+[[add]]
+id = "vrfw_showroom_door_prev"
+text.en = "‹ Room {n}"
+text.es = "‹ Sala {n}"
+text.fr = "‹ Salle {n}"
+text.de = "‹ Saal {n}"
+text.it = "‹ Sala {n}"
+text.pt = "‹ Sala {n}"
+text.ja = "‹ ルーム {n}"
+text.zh_hans = "‹ 展厅 {n}"
+text.zh_hant = "‹ 展廳 {n}"
+
+# The plaque over the right doorway ({n} = the next room).
+[[add]]
+id = "vrfw_showroom_door_next"
+text.en = "Room {n} ›"
+text.es = "Sala {n} ›"
+text.fr = "Salle {n} ›"
+text.de = "Saal {n} ›"
+text.it = "Sala {n} ›"
+text.pt = "Sala {n} ›"
+text.ja = "ルーム {n} ›"
+text.zh_hans = "展厅 {n} ›"
+text.zh_hant = "展廳 {n} ›"
+
+# The plaque over the left doorway of the first room.
+[[add]]
+id = "vrfw_showroom_door_start"
+text.en = "‹ Entrance"
+text.es = "‹ Inicio"
+text.fr = "‹ Entrée"
+text.de = "‹ Eingang"
+text.it = "‹ Ingresso"
+text.pt = "‹ Entrada"
+text.ja = "‹ 入口"
+text.zh_hans = "‹ 入口"
+text.zh_hant = "‹ 入口"
+
+# The plaque over the right doorway of the last room.
+[[add]]
+id = "vrfw_showroom_door_end"
+text.en = "End ›"
+text.es = "Fin ›"
+text.fr = "Fin ›"
+text.de = "Ende ›"
+text.it = "Fine ›"
+text.pt = "Fim ›"
+text.ja = "終わり ›"
+text.zh_hans = "尽头 ›"
+text.zh_hant = "盡頭 ›"
+
+# The hall's filter pill ({filter} and {sort} = the current filter and sort).
+[[add]]
+id = "vrfw_showroom_pill"
+text.en = "<CMD_FUNC3> {filter} · {sort}"
+text.es = "<CMD_FUNC3> {filter} · {sort}"
+text.fr = "<CMD_FUNC3> {filter} · {sort}"
+text.de = "<CMD_FUNC3> {filter} · {sort}"
+text.it = "<CMD_FUNC3> {filter} · {sort}"
+text.pt = "<CMD_FUNC3> {filter} · {sort}"
+text.ja = "<CMD_FUNC3> {filter} · {sort}"
+text.zh_hans = "<CMD_FUNC3> {filter} · {sort}"
+text.zh_hant = "<CMD_FUNC3> {filter} · {sort}"
+
+# The filter group's title in the filter and sort panel.
+[[add]]
+id = "vrfw_showroom_show"
+text.en = "Show"
+text.es = "Mostrar"
+text.fr = "Afficher"
+text.de = "Anzeigen"
+text.it = "Mostra"
+text.pt = "Mostrar"
+text.ja = "表示"
+text.zh_hans = "显示"
+text.zh_hant = "顯示"
+
+# Filter: every entry.
+[[add]]
+id = "vrfw_showroom_filter_all"
+text.en = "All"
+text.es = "Todos"
+text.fr = "Tous"
+text.de = "Alle"
+text.it = "Tutti"
+text.pt = "Todos"
+text.ja = "すべて"
+text.zh_hans = "全部"
+text.zh_hant = "全部"
+
+# Filter: the earned entries.
+[[add]]
+id = "vrfw_showroom_filter_earned"
+text.en = "Earned"
+text.es = "Conseguidos"
+text.fr = "Obtenus"
+text.de = "Erhalten"
+text.it = "Ottenuti"
+text.pt = "Conseguidos"
+text.ja = "獲得済み"
+text.zh_hans = "已获得"
+text.zh_hant = "已獲得"
+
+# Filter: the entries whose reward waits for a claim.
+[[add]]
+id = "vrfw_showroom_filter_claimable"
+text.en = "To claim"
+text.es = "Por reclamar"
+text.fr = "À réclamer"
+text.de = "Abzuholen"
+text.it = "Da riscuotere"
+text.pt = "Por reclamar"
+text.ja = "受け取り待ち"
+text.zh_hans = "待领取"
+text.zh_hant = "待領取"
+
+# Filter: the entries not earned yet.
+[[add]]
+id = "vrfw_showroom_filter_locked"
+text.en = "Locked"
+text.es = "Bloqueados"
+text.fr = "Verrouillés"
+text.de = "Gesperrt"
+text.it = "Bloccati"
+text.pt = "Bloqueados"
+text.ja = "未獲得"
+text.zh_hans = "未获得"
+text.zh_hant = "未獲得"
+
+# The sort group's title in the filter and sort panel.
+[[add]]
+id = "vrfw_showroom_sort_by"
+text.en = "Sort by"
+text.es = "Ordenar por"
+text.fr = "Trier par"
+text.de = "Sortieren nach"
+text.it = "Ordina per"
+text.pt = "Ordenar por"
+text.ja = "並び替え"
+text.zh_hans = "排序方式"
+text.zh_hant = "排序方式"
+
+# Sort: the highest grade first.
+[[add]]
+id = "vrfw_showroom_sort_rank"
+text.en = "Rank"
+text.es = "Rango"
+text.fr = "Rang"
+text.de = "Rang"
+text.it = "Rango"
+text.pt = "Classe"
+text.ja = "ランク"
+text.zh_hans = "等级"
+text.zh_hant = "等級"
+
+# Sort: the closest to done first, the earned ones last.
+[[add]]
+id = "vrfw_showroom_sort_progress"
+text.en = "Progress"
+text.es = "Progreso"
+text.fr = "Progression"
+text.de = "Fortschritt"
+text.it = "Progresso"
+text.pt = "Progresso"
+text.ja = "進行度"
+text.zh_hans = "进度"
+text.zh_hant = "進度"
+
+# A room with nothing under the filter.
+[[add]]
+id = "vrfw_showroom_empty"
+text.en = "Nothing to show"
+text.es = "Nada que mostrar"
+text.fr = "Rien à afficher"
+text.de = "Nichts anzuzeigen"
+text.it = "Niente da mostrare"
+text.pt = "Nada para mostrar"
+text.ja = "表示するものがありません"
+text.zh_hans = "没有可显示的内容"
+text.zh_hant = "沒有可顯示的內容"
+
+# The detail panel's claim button.
+[[add]]
+id = "vrfw_showroom_claim"
+text.en = "Claim"
+text.es = "Reclamar"
+text.fr = "Réclamer"
+text.de = "Abholen"
+text.it = "Riscuoti"
+text.pt = "Resgatar"
+text.ja = "受け取る"
+text.zh_hans = "领取"
+text.zh_hant = "領取"
+
+# Claim every waiting reward ({n} = how many wait): the panel's line and the first row of the filter and sort panel.
+[[add]]
+id = "vrfw_showroom_claim_all"
+text.en = "Claim all ({n})"
+text.es = "Reclamar todo ({n})"
+text.fr = "Tout réclamer ({n})"
+text.de = "Alle abholen ({n})"
+text.it = "Riscuoti tutto ({n})"
+text.pt = "Resgatar tudo ({n})"
+text.ja = "すべて受け取る（{n}）"
+text.zh_hans = "全部领取（{n}）"
+text.zh_hant = "全部領取（{n}）"
+
+# After the earned date: the reward waits for a claim.
+[[add]]
+id = "vrfw_showroom_unclaimed"
+text.en = "reward not claimed"
+text.es = "recompensa sin reclamar"
+text.fr = "récompense non réclamée"
+text.de = "Belohnung nicht abgeholt"
+text.it = "ricompensa non riscossa"
+text.pt = "recompensa por resgatar"
+text.ja = "報酬未受け取り"
+text.zh_hans = "奖励未领取"
+text.zh_hant = "獎勵未領取"
+
+# After the earned date: the reward was claimed and is paid on a later menu.
+[[add]]
+id = "vrfw_showroom_on_way"
+text.en = "reward on its way"
+text.es = "recompensa en camino"
+text.fr = "récompense en route"
+text.de = "Belohnung unterwegs"
+text.it = "ricompensa in arrivo"
+text.pt = "recompensa a caminho"
+text.ja = "報酬はまもなく届きます"
+text.zh_hans = "奖励即将送达"
+text.zh_hant = "獎勵即將送達"
+
+# The word before a grade letter (the collector summary, the detail panel).
+[[add]]
+id = "vrfw_showroom_rank"
+text.en = "Rank"
+text.es = "Rango"
+text.fr = "Rang"
+text.de = "Rang"
+text.it = "Rango"
+text.pt = "Classe"
+text.ja = "ランク"
+text.zh_hans = "等级"
+text.zh_hant = "等級"
+
+# The collector summary's share earned ({n} = percent).
+[[add]]
+id = "vrfw_showroom_percent"
+text.en = "{n}%"
+text.es = "{n}%"
+text.fr = "{n} %"
+text.de = "{n} %"
+text.it = "{n}%"
+text.pt = "{n}%"
+text.ja = "{n}%"
+text.zh_hans = "{n}%"
+text.zh_hant = "{n}%"
+
+# The collector summary's next rank ({rank} = its letter, {n} = the entries still needed).
+[[add]]
+id = "vrfw_showroom_next"
+text.en = "Next: {rank} · {n} more"
+text.es = "Sig.: {rank} · {n} trofeos"
+text.fr = "Suiv. : {rank} · {n} de plus"
+text.de = "Nächster: {rank} · noch {n}"
+text.it = "Pross.: {rank} · altri {n}"
+text.pt = "Próx.: {rank} · mais {n}"
+text.ja = "次: {rank} · あと{n}"
+text.zh_hans = "下一级: {rank} · 还差{n}"
+text.zh_hant = "下一級: {rank} · 還差{n}"
+
+# The badge over a place whose reward waits for a claim.
+[[add]]
+id = "vrfw_showroom_badge"
+text.en = "Claim!"
+text.es = "¡Reclamar!"
+text.fr = "À réclamer !"
+text.de = "Abholen!"
+text.it = "Riscuoti!"
+text.pt = "Resgatar!"
+text.ja = "受け取り！"
+text.zh_hans = "可领取！"
+text.zh_hant = "可領取！"
+
+# Hint bar: leave the screen.
+[[add]]
+id = "vrfw_showroom_hint_back"
+text.en = "<CMD_BACK> Back"
+text.es = "<CMD_BACK> Volver"
+text.fr = "<CMD_BACK> Retour"
+text.de = "<CMD_BACK> Zurück"
+text.it = "<CMD_BACK> Indietro"
+text.pt = "<CMD_BACK> Voltar"
+text.ja = "<CMD_BACK> 戻る"
+text.zh_hans = "<CMD_BACK> 返回"
+text.zh_hant = "<CMD_BACK> 返回"
+
+# Hint bar: the previous or next room.
+[[add]]
+id = "vrfw_showroom_hint_room"
+text.en = "<CMD_FUNCL1><CMD_FUNCR1> Change room"
+text.es = "<CMD_FUNCL1><CMD_FUNCR1> Cambiar sala"
+text.fr = "<CMD_FUNCL1><CMD_FUNCR1> Changer de salle"
+text.de = "<CMD_FUNCL1><CMD_FUNCR1> Saal wechseln"
+text.it = "<CMD_FUNCL1><CMD_FUNCR1> Cambia sala"
+text.pt = "<CMD_FUNCL1><CMD_FUNCR1> Mudar de sala"
+text.ja = "<CMD_FUNCL1><CMD_FUNCR1> ルーム切替"
+text.zh_hans = "<CMD_FUNCL1><CMD_FUNCR1> 切换展厅"
+text.zh_hant = "<CMD_FUNCL1><CMD_FUNCR1> 切換展廳"
+
+# Hint bar: the filter and sort panel.
+[[add]]
+id = "vrfw_showroom_hint_filter"
+text.en = "<CMD_FUNC3> Filter and sort"
+text.es = "<CMD_FUNC3> Filtrar y ordenar"
+text.fr = "<CMD_FUNC3> Filtrer et trier"
+text.de = "<CMD_FUNC3> Filtern und sortieren"
+text.it = "<CMD_FUNC3> Filtra e ordina"
+text.pt = "<CMD_FUNC3> Filtrar e ordenar"
+text.ja = "<CMD_FUNC3> 絞り込み・並び替え"
+text.zh_hans = "<CMD_FUNC3> 筛选与排序"
+text.zh_hant = "<CMD_FUNC3> 篩選與排序"
+
+# Hint bar: the next place whose reward waits.
+[[add]]
+id = "vrfw_showroom_hint_next"
+text.en = "<CMD_FUNC2> Next to claim"
+text.es = "<CMD_FUNC2> Siguiente por reclamar"
+text.fr = "<CMD_FUNC2> Suivant à réclamer"
+text.de = "<CMD_FUNC2> Nächste zum Abholen"
+text.it = "<CMD_FUNC2> Prossimo da riscuotere"
+text.pt = "<CMD_FUNC2> Próximo por resgatar"
+text.ja = "<CMD_FUNC2> 次の受け取り待ち"
+text.zh_hans = "<CMD_FUNC2> 下一个待领取"
+text.zh_hant = "<CMD_FUNC2> 下一個待領取"
+
+# Hint bar: claim the focused place's reward.
+[[add]]
+id = "vrfw_showroom_hint_claim"
+text.en = "<CMD_ENTER> Claim"
+text.es = "<CMD_ENTER> Reclamar"
+text.fr = "<CMD_ENTER> Réclamer"
+text.de = "<CMD_ENTER> Abholen"
+text.it = "<CMD_ENTER> Riscuoti"
+text.pt = "<CMD_ENTER> Resgatar"
+text.ja = "<CMD_ENTER> 受け取る"
+text.zh_hans = "<CMD_ENTER> 领取"
+text.zh_hant = "<CMD_ENTER> 領取"
+
+# Legend: an earned place.
+[[add]]
+id = "vrfw_showroom_legend_earned"
+text.en = "Earned"
+text.es = "Conseguido"
+text.fr = "Obtenu"
+text.de = "Erhalten"
+text.it = "Ottenuto"
+text.pt = "Conseguido"
+text.ja = "獲得済み"
+text.zh_hans = "已获得"
+text.zh_hant = "已獲得"
+
+# Legend: a place whose reward waits.
+[[add]]
+id = "vrfw_showroom_legend_claim"
+text.en = "To claim"
+text.es = "Por reclamar"
+text.fr = "À réclamer"
+text.de = "Abzuholen"
+text.it = "Da riscuotere"
+text.pt = "Por reclamar"
+text.ja = "受け取り待ち"
+text.zh_hans = "待领取"
+text.zh_hant = "待領取"
+
+# Legend: a place not earned yet.
+[[add]]
+id = "vrfw_showroom_legend_locked"
+text.en = "Locked"
+text.es = "Bloqueado"
+text.fr = "Verrouillé"
+text.de = "Gesperrt"
+text.it = "Bloccato"
+text.pt = "Bloqueado"
+text.ja = "未獲得"
+text.zh_hans = "未获得"
+text.zh_hant = "未獲得"

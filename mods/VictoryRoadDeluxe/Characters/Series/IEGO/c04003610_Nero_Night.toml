@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04003610"  # Nero Night
+moves = [
+  { move = 0x4AF2F3E2, level = 6 },                         # Bridge to Nowhere
+  { move = 0xDF2D9951, level = 52 },                        # Close Counter
+  { move = 0x536C5E5D, level = 53 },                        # Volcano Head
+  { move = 0x06B22DB5, level = 54 },                        # Gyro-Blocker
+]
+
+[[edit.cards]]
+id = 0x745533D9  # GK/MF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 220, control = 198, technique = 223, pressure = 274, physical = 220, intelligence = 250, agility = 263, freedom = 325 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c04003610_voice_on_the_pitch"
+blocks = ["go_stat_team_control_2", "go_card_c04003610"]
+icon = "VictoryRoadDeluxe.passive_control_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04003610"
+passive = "c04003610_voice_on_the_pitch"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04003610"
+tags = ["wall", "rookie"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04003610"
+passive = "signature_c04003610"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04003610"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Voice on the Pitch[C]\\nControl [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Voz en el campo[C]\\nControl [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Voix sur le terrain[C]\\nContrôle [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Stimme auf dem Platz[C]\\nKontrolle [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Voce in campo[C]\\nControllo [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Voz em campo[C]\\nControlo [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]フィールドの声[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]场上之声[C]\\n全队控球[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]場上之聲[C]\\n全隊控球[CPASSIVE01]+2%[C]"

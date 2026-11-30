@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03037290"  # Aaron Gossamer
+moves = [
+  { move = 0x58B5859E, level = 3 },                         # Whip Crack
+  { move = 0xF400CA92, level = 21 },                        # Anchors Aweigh
+  { move = 0x41AEB4DF, level = 32 },                        # Crystal Barrier
+  { move = 0xDCA94D3F, level = 38 },                        # Flash Upper
+]
+
+[[edit.cards]]
+id = 0xB6E0C204  # GK/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 170, control = 219, technique = 173, pressure = 196, physical = 267, intelligence = 198, agility = 262, freedom = 409 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03037290_honor_of_the_wind"
+blocks = ["ie3_count_brain_team_max4", "ie3_stat_self_control_4", "ie3_card_c03037290"]
+icon = "VictoryRoadDeluxe.passive_control_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03037290"
+passive = "c03037290_honor_of_the_wind"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03037290"
+tags = ["wall", "noble"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03037290"
+passive = "signature_c03037290"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03037290"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Honor of the Wind[C]\\nPer «Brain» teammate on the pitch: control [CPASSIVE01]+4%[C]\\n(max 4)"
+description.es = "[CPASSIVE01]Honor del viento[C]\\nPor cada compañero «Cerebro» en el campo:\\ncontrol [CPASSIVE01]+4 %[C] (máx. 4)"
+description.fr = "[CPASSIVE01]Honneur du vent[C]\\nPar coéquipier «Cerveau» sur le terrain :\\ncontrôle [CPASSIVE01]+4 %[C] (max 4)"
+description.de = "[CPASSIVE01]Ehre des Windes[C]\\nPro «Stratege»-Mitspieler auf dem Platz:\\nKontrolle [CPASSIVE01]+4 %[C] (max. 4)"
+description.it = "[CPASSIVE01]Onore del vento[C]\\nPer ogni compagno «Cervello» in campo:\\ncontrollo [CPASSIVE01]+4%[C] (max 4)"
+description.pt = "[CPASSIVE01]Honra do vento[C]\\nPor cada colega «Cérebro» em campo: controlo [CPASSIVE01]+4%[C]\\n(máx. 4)"
+description.ja = "[CPASSIVE01]風の名誉[C]\\nピッチ上の「頭脳派」の味方1人につき：\\nコントロール[CPASSIVE01]+4％[C]（最大4人）"
+description.zh_hans = "[CPASSIVE01]风之荣誉[C]\\n场上每有1名「智将」的队友：控球[CPASSIVE01]+4%[C]（最多4名）"
+description.zh_hant = "[CPASSIVE01]風之榮譽[C]\\n場上每有1名「智將」的隊友：控球[CPASSIVE01]+4%[C]（最多4名）"

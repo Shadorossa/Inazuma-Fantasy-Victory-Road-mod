@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c08120110"  # Procyon
+moves = [
+  { move = 0x291202C4, level = 13 },                        # Shadow Shield
+  { move = 0x49F3BB72, level = 20 },                        # Psychlone
+  { move = 0x06B22DB5, level = 30 },                        # Gyro-Blocker
+  { move = 0x1FA91CF4, level = 38 },                        # Negative Feedback
+]
+
+[[edit.cards]]
+id = 0x15936003  # GK/FW · forest
+rank = 3
+growth = "normal"
+stats = { kick = 244, control = 194, technique = 174, pressure = 234, physical = 196, intelligence = 217, agility = 252, freedom = 244 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c08120110_shadow_shield"
+blocks = ["orion_other_count_marked_by_orion_team_max3", "orion_other_techniquepower_self_catch_5", "orion_other_card_c08120110"]
+icon = "VictoryRoadDeluxe.passive_catch_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c08120110"
+passive = "c08120110_shadow_shield"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c08120110"
+tags = ["wall", "mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "orion_other_card_c08120110"
+passive = "signature_c08120110"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c08120110"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Shadow Shield[C]\\nPer teammate from [CPASSIVE01]Marked by Orion[C] on the pitch:\\n[CPASSIVE01]catch[C] power [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Escudo de sombra[C]\\nPor cada aliado de [CPASSIVE01]Marcados por Orion[C] en el campo:\\npoder de [CPASSIVE01]parada[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Bouclier d'ombre[C]\\nPar allié de [CPASSIVE01]Marqués par Orion[C] sur le terrain :\\npuissance de [CPASSIVE01]arrêt[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Schattenschild[C]\\nPro Mitspieler von [CPASSIVE01]Von Orion Gezeichnete[C] auf dem Platz:\\n[CPASSIVE01]Fang[C]-Stärke [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Scudo d'ombra[C]\\nPer ogni alleato di [CPASSIVE01]Marchiati da Orion[C] in campo:\\npotenza di [CPASSIVE01]parata[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Escudo de sombra[C]\\nPor cada aliado de [CPASSIVE01]Marcados por Orion[C] em campo:\\npoder de [CPASSIVE01]defesa[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]影の盾[C]\\nピッチ上の[CPASSIVE01]オリオンの刻印[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]暗影之盾[C]\\n场上每有1名[CPASSIVE01]猎户座的刻印[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]暗影之盾[C]\\n場上每有1名[CPASSIVE01]獵戶座的刻印[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"

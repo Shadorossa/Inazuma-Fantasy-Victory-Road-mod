@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c02026910"  # Juan Word
+moves = [
+  { move = 0xBE0E4AD0, level = 13 },                        # Fireball Knuckle
+  { move = 0x94E17324, level = 26 },                        # Tornado Catch
+  { move = 0xB8C5883B, level = 30 },                        # God Hand X
+  { move = 0xF08DB620, level = 49 },                        # Whirlwind
+]
+
+[[edit.cards]]
+id = 0x51C7E28C  # GK/DF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 234, control = 201, technique = 171, pressure = 182, physical = 217, intelligence = 167, agility = 227, freedom = 385 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Juan Word: Fiery Glove
+[[edit.embed.add]]
+id = "c02026910_fiery_glove"
+blocks = ["ie2_count_fire_team_max4", "ie2_techniquepower_self_catch_2", "ie2_card_c02026910"]
+icon = "VictoryRoadDeluxe.passive_catch_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02026910"
+passive = "c02026910_fiery_glove"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02026910"
+tags = ["wall", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02026910"
+passive = "signature_c02026910"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02026910"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Fiery Glove[C]\\nPer Fire teammate on the pitch: [CPASSIVE01]catch[C] power [CPASSIVE01]+2%[C]\\n(max 4)"
+description.es = "[CPASSIVE01]Guante ardiente[C]\\nPor cada compañero de fuego en el campo:\\npoder de [CPASSIVE01]parada[C] [CPASSIVE01]+2 %[C] (máx. 4)"
+description.fr = "[CPASSIVE01]Gant ardent[C]\\nPar coéquipier Feu sur le terrain :\\npuissance de [CPASSIVE01]arrêt[C] [CPASSIVE01]+2 %[C] (max 4)"
+description.de = "[CPASSIVE01]Feuriger Handschuh[C]\\nPro Feuer-Mitspieler auf dem Platz:\\n[CPASSIVE01]Fang[C]-Stärke [CPASSIVE01]+2 %[C] (max. 4)"
+description.it = "[CPASSIVE01]Guanto ardente[C]\\nPer ogni compagno Fuoco in campo:\\npotenza di [CPASSIVE01]parata[C] [CPASSIVE01]+2%[C] (max 4)"
+description.pt = "[CPASSIVE01]Luva ardente[C]\\nPor cada colega de Fogo em campo:\\npoder de [CPASSIVE01]defesa[C] [CPASSIVE01]+2%[C] (máx. 4)"
+description.ja = "[CPASSIVE01]燃えるグローブ[C]\\nピッチ上の火属性の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]\\n（最大4人）"
+description.zh_hans = "[CPASSIVE01]炽热手套[C]\\n场上每有1名火属性的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]（最多4名）"
+description.zh_hant = "[CPASSIVE01]熾熱手套[C]\\n場上每有1名火屬性的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]（最多4名）"

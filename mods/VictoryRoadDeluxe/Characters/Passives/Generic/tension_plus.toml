@@ -1,0 +1,12 @@
+type = "VRFW.Passive"
+schema = 1
+# «PT+», a generic passive (Characters/Passives/Generic/tension_plus_move.toml): a player carrying its game passive in a passive slot raises his
+# team's full tension gauge by the % its game row holds, of the maximum the team started the match with (game_value:
+# the row's value, the number its text shows, is the one source). Carriers add: team maximum = starting maximum
+# × (1 + the sum of their values). The gauge's base is the game's maxTensionPower; VRFW sets no upper limit.
+
+[[add]]
+id = "tension_plus"
+blocks = ["tension_plus_at_half_start", "tension_plus_once_per_match", "tension_plus_team_max"]
+carried_by = ["victoryroaddeluxe_tension_plus"]
+game_value = true

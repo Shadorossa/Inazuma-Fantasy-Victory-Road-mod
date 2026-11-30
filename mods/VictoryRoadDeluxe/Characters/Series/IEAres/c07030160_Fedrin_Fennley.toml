@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c07030160"  # Fedrin Fennley
+moves = [
+  { move = 0x70417B2E, level = 13 },                        # Deceptor Dribble
+  { move = 0x18C035B4, level = 20 },                        # Ghost Pull
+  { move = 0x0E0A3F7A, level = 30 },                        # Spatial Portal
+  { move = 0xAEEA9F97, level = 38 },                        # Sigma Zone
+]
+
+[[edit.cards]]
+id = 0x5AA67C38  # DF/MF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 186, control = 200, technique = 203, pressure = 230, physical = 228, intelligence = 277, agility = 201, freedom = 313 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Fedrin Fennley: Phantom Portal
+[[edit.embed.add]]
+id = "c07030160_phantom_portal"
+blocks = ["gx_ares_when_possession_change_by_self", "gx_ares_stack_max3_0s_per_half", "gx_ares_tension_minus1", "gx_ares_card_c07030160"]
+icon = "VictoryRoadDeluxe.passive_tension_rival_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c07030160"
+passive = "c07030160_phantom_portal"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c07030160"
+tags = ["mystic", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c07030160"
+passive = "signature_c07030160"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c07030160"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Phantom Portal[C]\\nOn stealing the ball: rival team tension [CPASSIVE01]-1[C]\\n(stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Portal fantasma[C]\\nAl robar el balón: tensión del rival [CPASSIVE01]-1[C]\\n(acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Portail fantôme[C]\\nEn récupérant le ballon :\\ntension de l'équipe adverse [CPASSIVE01]-1[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Phantomportal[C]\\nBei Balleroberung:\\nSpannung des gegnerischen Teams [CPASSIVE01]-1[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Portale fantasma[C]\\nQuando recupera palla:\\ntensione della squadra avversaria [CPASSIVE01]-1[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Portal fantasma[C]\\nAo recuperar a bola:\\ntensão da equipa adversária [CPASSIVE01]-1[C] (acumulável até 3 vezes por parte)"
+description.ja = "[CPASSIVE01]幻のポータル[C]\\nボール奪取時：相手チームのテンション[CPASSIVE01]-1[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]幻影之门[C]\\n抢断成功时：对方的气势[CPASSIVE01]-1[C]（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]幻影之門[C]\\n搶斷成功時：對方的氣勢[CPASSIVE01]-1[C]（每半場最多疊加3次）"

@@ -1,0 +1,9 @@
+# The game's card sources besides the office rows of shop_config (those the character engine edits itself): RDBN lists
+# whose cell gives the player a chara_param card. The character engine gives a card's substitute
+# (`replaces_template`) in place of the card, and drops the rows of every other hidden card
+# (docs/framework/card-filter.md §5.2). Found by scanning the v7.2.1 gamedata for chara_param ids.
+
+[[source]]
+file = "data/common/gamedata/players_universe/players_universe_config_"  # Players Universe pulls
+list = "m_starSignCharaInfoList"
+column = "charaParamId"

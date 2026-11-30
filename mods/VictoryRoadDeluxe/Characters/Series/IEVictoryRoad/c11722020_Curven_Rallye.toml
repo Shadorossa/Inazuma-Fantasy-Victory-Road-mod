@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11722020"  # Curven Rallye
+moves = [
+  { move = 0xA2FB4736, level = 1 },                         # Flying Fish
+  { move = 0x5781A373, level = 20 },                        # Hurricane Arrows
+  { move = 0x2B343D01, level = 30 },                        # Cyclone
+  { move = 0x613ABD43, level = 38 },                        # Dawnrise
+]
+
+[[edit.cards]]
+id = 0x1A1E372C  # DF/GK · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 204, control = 181, technique = 171, pressure = 228, physical = 277, intelligence = 246, agility = 201, freedom = 230 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Curven Rallye: String Net
+[[edit.embed.add]]
+id = "c11722020_string_net"
+blocks = ["ievr_b_when_block_won_by_self", "ievr_b_tension_1", "ievr_b_card_c11722020"]
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11722020"
+passive = "c11722020_string_net"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11722020"
+tags = ["wall", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11722020"
+passive = "signature_c11722020"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11722020"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]String Net[C]\\nOn winning a block: team tension [CPASSIVE01]+1[C]"
+description.es = "[CPASSIVE01]Red de cuerda[C]\\nAl ganar un bloqueo: tensión del equipo [CPASSIVE01]+1[C]"
+description.fr = "[CPASSIVE01]Filet de corde[C]\\nEn remportant un blocage :\\ntension de son équipe [CPASSIVE01]+1[C]"
+description.de = "[CPASSIVE01]Schnurnetz[C]\\nBei gewonnenem Block: Spannung seines Teams [CPASSIVE01]+1[C]"
+description.it = "[CPASSIVE01]Rete di corda[C]\\nQuando vince un blocco:\\ntensione della sua squadra [CPASSIVE01]+1[C]"
+description.pt = "[CPASSIVE01]Rede de corda[C]\\nAo ganhar um bloqueio: tensão da sua equipa [CPASSIVE01]+1[C]"
+description.ja = "[CPASSIVE01]ロープの網[C]\\nブロック成功時：自チームのテンション[CPASSIVE01]+1[C]"
+description.zh_hans = "[CPASSIVE01]绳网[C]\\n拦截成功时：己方的气势[CPASSIVE01]+1[C]"
+description.zh_hant = "[CPASSIVE01]繩網[C]\\n攔截成功時：己方的氣勢[CPASSIVE01]+1[C]"

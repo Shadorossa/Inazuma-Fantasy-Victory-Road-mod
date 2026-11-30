@@ -1,0 +1,14 @@
+type = "VRFW.Framework.Migration"
+# The «Hiper» slot of CharacterReforged is the Spirit and Mix slots of VictoryRoadDeluxe: its per-slot file keeps the stored Mix moves.
+schema = 1
+number = 301
+id = "VictoryRoadDeluxe.spirit_slots"
+description = "The Hiper slot file becomes the Spirit slot file: every stored Mix slot move is kept"
+phase = "data"
+
+# after migration 1 (CharacterReforged -> VictoryRoadDeluxe) the file sits in the VictoryRoadDeluxe folder of each slot
+[[VRFW.Framework.MigrationStep]]
+kind = "move_file"
+from = "{saves}/*/VictoryRoadDeluxe/hiper_slots.json"
+to = "{saves}/*/VictoryRoadDeluxe/spirit_slots.json"
+if_target = "keep_target"

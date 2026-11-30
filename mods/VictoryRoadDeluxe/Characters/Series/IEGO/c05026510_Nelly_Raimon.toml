@@ -1,0 +1,71 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c05026510"  # Nelly Evans
+moves = [
+  { move = 0x518BCA26, level = 1 },                         # Fire Tornado
+  { move = 0x2A4E3349, level = 39 },                        # Heart Beat
+  { move = 0x900C8E0A, level = 43 },                        # Maestro's Call
+  { move = 0x87379CDF, level = 65 },                        # Fire Tornado TC
+]
+celebrations = ["VictoryRoadDeluxe.cross_raimon"]
+celebration_auto = "VictoryRoadDeluxe.cross_raimon"
+
+[[edit.cards]]
+id = 0x9D7A2566  # FW/MF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 255, control = 251, technique = 232, pressure = 186, physical = 190, intelligence = 197, agility = 165, freedom = 251 }
+cells = { rogue_rarity = 4 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Nelly Evans: Calm Relay
+[[edit.embed.add]]
+id = "c05026510_calm_relay"
+blocks = ["go_recasttime_team_minus3", "go_card_c05026510"]
+icon = "VictoryRoadDeluxe.passive_recast_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05026510"
+passive = "c05026510_calm_relay"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05026510"
+tags = ["veteran", "captain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c05026510"
+passive = "signature_c05026510"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05026510"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Calm Relay[C]\\nRecast time [CPASSIVE01]-3%[C] for the whole team"
+description.es = "[CPASSIVE01]Relevo sereno[C]\\nTiempo de recarga [CPASSIVE01]-3 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Relais serein[C]\\nTemps de recharge [CPASSIVE01]-3 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Ruhiger Wechsel[C]\\nAbklingzeit [CPASSIVE01]-3 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Staffetta serena[C]\\nTempo di ricarica [CPASSIVE01]-3%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Revezamento sereno[C]\\nTempo de recarga [CPASSIVE01]-3%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]落ち着いた中継[C]\\nチーム全員のリキャスト時間[CPASSIVE01]-3％[C]"
+description.zh_hans = "[CPASSIVE01]沉着接力[C]\\n全队冷却时间[CPASSIVE01]-3%[C]"
+description.zh_hant = "[CPASSIVE01]沉著接力[C]\\n全隊冷卻時間[CPASSIVE01]-3%[C]"

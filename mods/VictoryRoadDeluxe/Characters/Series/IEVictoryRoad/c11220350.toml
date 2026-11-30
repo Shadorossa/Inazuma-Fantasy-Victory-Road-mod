@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11220350"  # Crysis Murdok
+moves = [
+  { move = 0x07704782, level = 13 },                        # Rejection
+  { move = 0x49F3BB72, level = 20 },                        # Psychlone
+  { move = 0x1FA91CF4, level = 30 },                        # Negative Feedback
+  { move = 0xAF150D21, level = 30 },                        # Swallow Counter
+]
+
+[[edit.cards]]
+id = 0xADDD468A  # GK/FW · fire
+rank = 3
+growth = "normal"
+stats = { kick = 270, control = 205, technique = 213, pressure = 203, physical = 257, intelligence = 216, agility = 238, freedom = 221 }
+cells = { rogue_rarity = 3 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11220350_wall_that_repels"
+blocks = ["ievr_a_count_destroyers_team_max3", "ievr_a_techniquepower_self_block_5", "ievr_a_card_c11220350"]
+icon = "VictoryRoadDeluxe.passive_block_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11220350"
+passive = "c11220350_wall_that_repels"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11220350"
+tags = ["rebel", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11220350"
+passive = "signature_c11220350"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11220350"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Wall That Repels[C]\\nPer teammate from [CPASSIVE01]Destroyers[C] on the pitch:\\n[CPASSIVE01]block[C] power [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Muro que rechaza[C]\\nPor cada aliado de [CPASSIVE01]Destructores[C] en el campo:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Mur qui repousse[C]\\nPar allié de [CPASSIVE01]Destructeurs[C] sur le terrain :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Mauer, die abwehrt[C]\\nPro Mitspieler von [CPASSIVE01]Zerstörer[C] auf dem Platz:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Muro che respinge[C]\\nPer ogni alleato di [CPASSIVE01]Orda Devastatrice[C] in campo:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Muro que Repele[C]\\nPor cada aliado de [CPASSIVE01]Demolidores[C] em campo:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]跳ね返す壁[C]\\nピッチ上の[CPASSIVE01]デストロイヤーズ[C]の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]拒敌之墙[C]\\n场上每有1名[CPASSIVE01]毁灭者[C]的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]拒敵之牆[C]\\n場上每有1名[CPASSIVE01]毀滅者[C]的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]（最多3名）"

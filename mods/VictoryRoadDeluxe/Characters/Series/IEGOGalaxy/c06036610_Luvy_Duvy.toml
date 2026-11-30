@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c06036610"  # Luvy & Duvy
+moves = [
+  { move = 0xF14FDC17, level = 18 },                        # Shot Pocket
+  { move = 0xCD6AEF2D, level = 32 },                        # All-Star
+  { move = 0x9AF2229C, level = 38 },                        # Gravity Point
+  { move = 0x78410D9E, level = 47 },                        # Venus Balltrap
+]
+
+[[edit.cards]]
+id = 0x93B4A812  # GK/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 209, control = 209, technique = 198, pressure = 215, physical = 216, intelligence = 216, agility = 257, freedom = 254 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Luvy & Duvy: Collective Art
+[[edit.embed.add]]
+id = "c06036610_collective_art"
+blocks = ["gx_ares_stat_team_technique_2", "gx_ares_card_c06036610"]
+icon = "VictoryRoadDeluxe.passive_technique_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06036610"
+passive = "c06036610_collective_art"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06036610"
+tags = ["wall", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06036610"
+passive = "signature_c06036610"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06036610"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Collective Art[C]\\nTechnique [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Arte colectivo[C]\\nTécnica [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Art collectif[C]\\nTechnique [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Gemeinsame Kunst[C]\\nTechnik [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Arte collettiva[C]\\nTecnica [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Arte coletiva[C]\\nTécnica [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]全員の技[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]集体技艺[C]\\n全队技术[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]集體技藝[C]\\n全隊技術[CPASSIVE01]+2%[C]"

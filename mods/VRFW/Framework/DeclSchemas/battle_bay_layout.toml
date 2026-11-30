@@ -1,0 +1,44 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema of the VRFW.BattleBay.Layout type, schema 1 (docs/framework/bb-pages.md): the sections and pages of the Estadio BB grid any mod declares. `vrfw check` validates the files with it and the ModManager draws their forms from it.
+schema = 1
+
+[[add]]
+id = "VRFW.BattleBay.Layout"
+version = 1
+label = "Battle Bay grid layout"
+label_es = "Distribución de la cuadrícula de Bahía Batalla"
+doc = "The sections and pages of the Estadio BB grid: which team sits on which page and slot."
+doc_es = "Las secciones y páginas de la cuadrícula del Estadio BB: qué equipo va en qué página y casilla."
+
+[add.entry.Section]
+entry_table = "VRFW.BattleBay.Section"
+doc = "a tab of the grid (the same keys as a team category)"
+Id = { type = "name", required = true, doc = "the section id, a-z 0-9 _" }
+Text = { type = "string", doc = "text key of the tab's name (a menu_text row the mod declares in 9 languages)" }
+Icon = { type = "string", doc = "the tab's glyph: \"<atlas path>:<sprite>\" or an icon \"<mod>.<name>\"" }
+Order = { type = "int", doc = "tab order, smaller first (the framework's: 10, 20, 30; default 100)" }
+Rule = { type = "string", doc = "the rows it takes when their declaration names no category: game or chain" }
+Aliases = { type = "strings", doc = "other ids that name this section" }
+Sort = { type = "strings", doc = "sort keys of its rows; left out, the rows keep the table order" }
+
+[add.entry.Page]
+entry_table = "VRFW.BattleBay.Page"
+doc = "one whole page of a section, its teams in slot order"
+Section = { type = "string", required = true, doc = "the section id" }
+Index = { type = "int", required = true, doc = "1-based page inside the section" }
+Teams = { type = "strings", doc = "team references in slot order; \"\" is an empty slot" }
+
+[add.entry.Entry]
+entry_table = "VRFW.BattleBay.Entry"
+doc = "one team placed in a section: on a page and slot, after or before another team, or at its own place"
+Team = { type = "string", ref = "team", required = true, doc = "the team reference" }
+Section = { type = "string", required = true, doc = "the section id" }
+Page = { type = "int", doc = "1-based page (with Slot)" }
+Slot = { type = "int", doc = "0-based slot in grid order (with Page)" }
+After = { type = "string", ref = "team", doc = "the team it follows" }
+Before = { type = "string", ref = "team", doc = "the team it precedes" }
+
+[add.entry.Remove]
+entry_table = "VRFW.BattleBay.Remove"
+doc = "a team taken off the grid"
+Team = { type = "string", ref = "team", required = true, doc = "the team reference" }

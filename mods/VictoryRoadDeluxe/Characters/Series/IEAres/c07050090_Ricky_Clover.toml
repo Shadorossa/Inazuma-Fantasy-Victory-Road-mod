@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c07050090"  # Ricky Clover
+birthday = { month = 9, day = 18 }
+moves = [
+  { move = 0x4F58F805, level = 13 },                        # Coil Turn
+  { move = 0x5781A373, level = 20 },                        # Hurricane Arrows
+  { move = 0x627FC293, level = 30 },                        # Meteor Attack
+  { move = 0x4AD6453E, level = 38 },                        # Back Tornado
+]
+
+[[edit.cards]]
+id = 0x53BCFF60  # DF/FW · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 193, control = 212, technique = 211, pressure = 205, physical = 186, intelligence = 262, agility = 178, freedom = 335 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c07050090_spin_against_the_wind"
+blocks = ["gx_ares_when_block_won_by_teammate", "gx_ares_stack_max1_15s", "gx_ares_movespeed_self_4", "gx_ares_card_c07050090"]
+icon = "VictoryRoadDeluxe.passive_speed_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c07050090"
+passive = "c07050090_spin_against_the_wind"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c07050090"
+tags = ["wall", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c07050090"
+passive = "signature_c07050090"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c07050090"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Spin Against the Wind[C]\\nWhen a teammate wins a block:\\nmove speed [CPASSIVE01]+4%[C] for 15 s"
+description.es = "[CPASSIVE01]Giro contra el viento[C]\\nCuando un compañero gana un bloqueo:\\nvelocidad de movimiento [CPASSIVE01]+4 %[C] durante 15 s"
+description.fr = "[CPASSIVE01]Vrille contre le vent[C]\\nQuand un coéquipier remporte un blocage :\\nvitesse de déplacement [CPASSIVE01]+4 %[C] pendant 15 s"
+description.de = "[CPASSIVE01]Drehung gegen den Wind[C]\\nWenn ein Mitspieler einen Block gewinnt:\\nLaufgeschwindigkeit [CPASSIVE01]+4 %[C] für 15 s"
+description.it = "[CPASSIVE01]Giro controvento[C]\\nQuando un compagno vince un blocco:\\nvelocità di movimento [CPASSIVE01]+4%[C] per 15 s"
+description.pt = "[CPASSIVE01]Giro contra o vento[C]\\nQuando um colega ganha um bloqueio:\\nvelocidade de movimento [CPASSIVE01]+4%[C] durante 15 s"
+description.ja = "[CPASSIVE01]向かい風の旋回[C]\\n味方のブロック成功時：移動速度[CPASSIVE01]+4％[C]（15秒間）"
+description.zh_hans = "[CPASSIVE01]逆风回旋[C]\\n队友拦截成功时：移动速度[CPASSIVE01]+4%[C]（持续15秒）"
+description.zh_hant = "[CPASSIVE01]逆風迴旋[C]\\n隊友攔截成功時：移動速度[CPASSIVE01]+4%[C]（持續15秒）"

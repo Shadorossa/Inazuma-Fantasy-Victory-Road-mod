@@ -1,0 +1,21 @@
+type = "VRFW.Framework.ScriptJobPolicy"
+# How the scripts' deferred work (`VRFW.job`, docs/internal/scripts.md §3.11) shares the game's frames. Compiled into
+# the framework: a mod cannot change it.
+schema = 1
+
+[slice]
+# A job's slice yields at its next `VRFW.job.step()` once it ran this many milliseconds.
+ms = 4.0
+# A job's slice also yields at its next step once it used this share of the script's call budget.
+budget_share = 0.5
+
+[frame]
+# The job slices of all scripts together take at most this many milliseconds of one game frame; the scripts whose turn
+# did not come wait for the next frame, which starts with them. Six scripts with jobs used to take up to 4 ms each.
+ms = 6.0
+
+[later]
+# The queued notifications that need not run in the frame they came (a held move list's `chara:moves:post`
+# handlers) take at most this many milliseconds of one game frame, in order; the rest run in the next frames. A slot
+# load's 3608 held lists ran in one 292 ms call before (owner log 2026-11-26).
+ms = 6.0

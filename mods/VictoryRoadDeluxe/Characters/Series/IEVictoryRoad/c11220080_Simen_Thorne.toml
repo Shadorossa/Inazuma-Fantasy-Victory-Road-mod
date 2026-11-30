@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11220080"  # Simen Thorne
+moves = [
+  { move = 0xF626F557, level = 13 },                        # Electric Impedance
+  { move = 0xB8A509A7, level = 20 },                        # Asterocks
+  { move = 0xB60E3C60, level = 30 },                        # Plasma Cut
+  { move = 0xC41097D5, level = 38 },                        # Acrobotics
+]
+
+[[edit.cards]]
+id = 0x1A35869E  # DF/FW · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 234, control = 185, technique = 184, pressure = 225, physical = 286, intelligence = 261, agility = 208, freedom = 230 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Simen Thorne: Foundation of Rock
+[[edit.embed.add]]
+id = "c11220080_foundation_of_rock"
+blocks = ["ievr_a_when_block_won_by_teammate", "ievr_a_by_mountain", "ievr_a_stack_max3_0s_per_half", "ievr_a_stat_self_pressure_4", "ievr_a_card_c11220080"]
+icon = "VictoryRoadDeluxe.passive_pressure_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11220080"
+passive = "c11220080_foundation_of_rock"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11220080"
+tags = ["wall", "acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11220080"
+passive = "signature_c11220080"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11220080"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Foundation of Rock[C]\\nWhen a Mountain teammate wins a block:\\npressure [CPASSIVE01]+4%[C] (stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Cimiento de roca[C]\\nCuando un compañero de montaña gana un bloqueo:\\npresión [CPASSIVE01]+4 %[C] (acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Fondation de roche[C]\\nQuand un coéquipier Montagne remporte un blocage :\\npression [CPASSIVE01]+4 %[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Fundament aus Fels[C]\\nWenn ein Berg-Mitspieler einen Block gewinnt:\\nDruck [CPASSIVE01]+4 %[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Fondamenta di roccia[C]\\nQuando un compagno Montagna vince un blocco:\\npressione [CPASSIVE01]+4%[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Alicerce de Rocha[C]\\nQuando um colega de Montanha ganha um bloqueio:\\npressão [CPASSIVE01]+4%[C] (acumulável até 3 vezes por parte)"
+description.ja = "[CPASSIVE01]岩の礎[C]\\n山属性の味方のブロック成功時：プレッシャー[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]岩石根基[C]\\n山属性的队友拦截成功时：压迫[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]岩石根基[C]\\n山屬性的隊友攔截成功時：壓迫[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"

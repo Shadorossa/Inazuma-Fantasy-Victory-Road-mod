@@ -1,0 +1,25 @@
+type = "VRFW.Framework.DeclSchema"
+# Schema of the special move evolutions: from a grade on, a move plays the cut-in of another move (docs/framework/hissatsu-evolution.md).
+# Unknown keys, wrong types or out-of-range values leave the declaration out with a warning.
+schema = 1
+
+[[add]]
+id = "VRFW.Hissatsu.Evolution"
+version = 1
+label = "Special move evolutions"
+label_es = "Evoluciones de supertécnicas"
+doc = "From grade `rank` on, the move `technique` plays the cut-in of the move `plays`; the move keeps its own name, power and title."
+doc_es = "Desde el grado `rank`, la técnica `technique` reproduce la animación de la técnica `plays`; conserva su nombre, potencia y título."
+
+[add.entry.HissatsuEvolution]
+doc = "one evolution of one move: from grade `rank` on, `technique` plays the cut-in of `plays`"
+technique = { type = "string", required = true, doc = "the move that evolves: a retail key (whk00010) or a mod move (<Mod>.<name>)" }
+rank = { type = "int", required = true, doc = "the grade from which the evolution plays: 1 to the game's last grade (Skill.RankMax), the +N the game shows" }
+plays = { type = "string", required = true, doc = "the move whose cut-in plays from that grade on: a retail key or a mod move" }
+when = { type = "when", doc = "conditions on the declaring mod's config: all must hold, else the declaration is left out" }
+
+[add.entry.HissatsuEvolution.id]
+type = "name"
+required = true
+doc = "key <mod>.<name> (a-z 0-9 _)"
+v1_key = "name"

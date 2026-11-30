@@ -1,0 +1,30 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema of the VRFW.Character.StatCurve type, schema 1 (docs/framework/character-stats.md): how the own stats of the cards grow with the level.
+schema = 1
+
+[[add]]
+id = "VRFW.Character.StatCurve"
+version = 1
+label = "Stat curve"
+label_es = "Curva de estadísticas"
+doc = "How the own stats of the cards (the `stats` of a VRFW.Character, values at the reference level) grow from level 1 to the level cap; the last declaration of the active mods is used."
+doc_es = "Cómo crecen con el nivel las estadísticas propias de las cartas (los `stats` de un VRFW.Character, valores del nivel de referencia), del nivel 1 al nivel máximo; se usa la última declaración de los mods activos."
+
+[add.entry.StatCurve]
+reference_level = { type = "int", min = 2, max = 999, required = true, doc = "the level the declared `stats` values belong to" }
+highest_value = { type = "int", min = 1, max = 99999, required = true, doc = "the highest value a stat reaches (the game draws 4 digits)" }
+start_ratio = { type = "number", min = 0, max = 1, required = true, doc = "the level 1 value as a share of the value at the game's level cap" }
+growth = { type = "records", required = true, fields = { type = { type = "string", values = ["slow", "normal", "fast"], doc = "the growth type (its position in this list is the card's growth_type value)" }, exponent = { type = "number", min = 0.05, max = 20, doc = "the exponent of the curve from level 1 to the game's level cap (above 1: late growth)" }, reference_factor = { type = "number", min = 1, max = 10, doc = "the reference level value divided by the value at the game's level cap" } }, doc = "one record per growth type: slow, normal and fast" }
+past_cap_exponent = { type = "number", min = 0.05, max = 20, required = true, doc = "the exponent of the curve above the game's level cap (below 1: most of the growth soon after it)" }
+cap_scale = { type = "number", min = 0, max = 4, required = true, doc = "how the top value follows a level cap below the reference level: ((cap - game cap) / (reference - game cap)) ^ cap_scale of the growth above the game cap (0: the declared value at any cap)" }
+plain_card_gain = { type = "number", min = 0, max = 10, required = true, doc = "the cards without own stats: their gain at the level cap over their value at the game's level cap" }
+plain_card_shape = { type = "number", min = 0.1, max = 10, required = true, doc = "the cards without own stats: the shape of their growth above the game's level cap (above 1: most of it soon after it)" }
+rarity_multipliers = { type = "records", fields = { rarity = { type = "int", min = 0, max = 255, doc = "the card rarity (chara_param rarity)" }, multiplier = { type = "number", min = 0.1, max = 10, doc = "the factor on every stat of the cards of that rarity" } }, doc = "a stat factor per card rarity; a rarity not listed keeps factor 1" }
+run_speed_band = { type = "number", min = 0, max = 0.2, default = 0, doc = "the run speed spread from a card's agility rank inside his position: the slowest runs at 1 - band, the fastest at 1 + band (0: off)" }
+run_speed_npc = { type = "bool", default = false, doc = "the run speed spread also applies to the characters nobody owns (opponents)" }
+
+[add.entry.StatCurve.id]
+type = "name"
+required = true
+doc = "key <mod>.<name> (a-z 0-9 _)"
+v1_key = "name"

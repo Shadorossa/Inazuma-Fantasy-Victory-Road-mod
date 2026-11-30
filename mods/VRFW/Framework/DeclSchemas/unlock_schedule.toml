@@ -1,0 +1,33 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema of an unlock schedule (type VRFW.Framework.UnlockSchedule, Framework/UnlockSchedules/*.toml;
+# docs/framework/unlock-schedule.md): entries that open one week at a time, offline. The schedules of the repository's
+# mods are built into VRFW: editing the files of an installed mod opens nothing.
+schema = 1
+
+[[add]]
+id = "VRFW.Framework.UnlockSchedule"
+version = 1
+label = "Unlock schedules"
+label_es = "Calendarios de desbloqueo"
+doc = "Entries (chapters, towers, events) that open one week at a time from a start date, offline and hard to move with the PC clock."
+doc_es = "Entradas (capítulos, torres, eventos) que se abren una semana tras otra desde una fecha de inicio, sin conexión y difíciles de adelantar con el reloj del PC."
+
+[add.entry.UnlockSchedule]
+doc = "one schedule: its start and the dwell rule a week needs before it opens"
+unique = "id"
+id = { type = "name", required = true, doc = "key <mod>.<name> (a-z 0-9 _): what the scripts ask (VRFW.schedule.unlocked(schedule, id))" }
+week_1_starts = { type = "string", required = true, doc = "the UTC day week 1 starts, YYYY-MM-DD; week N starts 7 * (N - 1) days later" }
+dwell_hours = { type = "int", min = 1, required = true, doc = "real hours the PC clock must stay past a week's start (two sightings of the game this far apart) before the week opens" }
+dwell_days = { type = "int", min = 1, required = true, doc = "those two sightings lie on UTC days this many days apart, minus one (2: two different days)" }
+weeks_per_proof = { type = "int", min = 1, required = true, doc = "most weeks one dwell proof opens: how fast a player who comes back late catches up" }
+clock_tolerance_minutes = { type = "int", min = 0, max = 1440, required = true, doc = "minutes the PC clock may drift from the uptime counter between two sightings of one Windows start before they count as a moved clock" }
+pre_start_counts = { type = "bool", default = true, doc = "a sighting from before a week's start, paired with one after it (another Windows start, or agreeing clocks), opens that week on its start day without the dwell; one week per such pair" }
+first_launch_opens_past_weeks = { type = "bool", default = false, doc = "while no week of the schedule is opened yet (a late install), every week before the calendar week opens at once, by date; the calendar week still asks its proof" }
+former = { type = "array", doc = "optional: the ids this schedule had before (a renamed mod or schedule); the weeks a player opened under them become this schedule's, in the signed state, on the next start" }
+
+[add.entry.Entry]
+entry_table = "VRFW.Framework.UnlockSchedule.Entry"
+doc = "one entry of a schedule and the week it opens on; an entry no schedule lists is never held back"
+schedule = { type = "string", required = true, ref = "entry:UnlockSchedule", doc = "the schedule's id" }
+id = { type = "string", required = true, doc = "the entry's id, as the mod's script asks it (a tower id, a chapter id)" }
+unlock_week = { type = "int", min = 0, max = 10000, required = true, doc = "the week it opens on; 0: open from the start, no clock is asked" }

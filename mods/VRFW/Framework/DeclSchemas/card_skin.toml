@@ -1,0 +1,36 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema of the VRFW.Card.Skin type, schema 1 (Items/Cards/Skins; docs/framework/card-skins.md): a look an owned
+# card can wear, unlocked per card (stable card id) by a token, a grant by saved rarity or a prize. Read by
+# Framework/Scripts/card_skin.lua; drawn by the card style composer Interface/MenuEngine/_all/88_card_style.lua.
+schema = 1
+
+[[add]]
+id = "VRFW.Card.Skin"
+version = 1
+label = "Card skins"
+label_es = "Aspectos de carta"
+doc = "A look an owned card can wear (frame, plates, rarity title of a game rarity): only a look, never a stat."
+doc_es = "Un aspecto que una carta propia puede llevar (marco, placas y título de una rareza del juego): solo aspecto, nunca estadísticas."
+
+[add.entry.CardSkinFile]
+file_root = true
+doc = "the file's own keys"
+token_item = { type = "string", doc = "the item a player spends to unlock a skin of this file with `token = true` on one card: a VRFW.Item \"<mod>.<id>\", or an item key (item_config column 11: a game item such as ex0010, or a mod item with key_id = true, whose icon the panel can draw)" }
+token_cost = { type = "int", min = 1, default = 1, doc = "how many of `token_item` one unlock takes" }
+
+[add.entry.CardSkin]
+doc = "one skin: key <mod>.<id>"
+label = { type = "string", required = true, doc = "text key of the skin's name (a one-word string is a literal text)" }
+look_rarity = { type = "string", required = true, doc = "the game rarity (key of VRFW.Card.Rarity: hero, fabled, <mod>.<id>) whose retail look the skin draws: its frame group, plates, rarity title and spirit set" }
+look_frame = { type = "int", min = 1, doc = "one of the card frame groups of `look_rarity` (its `frame` or one of its `also_frames`): the skin draws the look of that frame, the rarity value at the same place (the game's Hero rarity draws frames 6, 7 and 8); omitted = the rarity's own frame" }
+token = { type = "bool", default = false, doc = "a token of the file's `token_item` unlocks it; false = prize only (a grant, a rule or an achievement gives it)" }
+grant_from_rarities = { type = "strings", doc = "game rarities (keys of VRFW.Card.Rarity) whose owned cards unlock the skin once, on the card's visible copy, while the file is read" }
+auto_for_rarities = { type = "strings", doc = "game rarities (keys of VRFW.Card.Rarity) whose cards wear the skin with no unlock while they wear no other skin" }
+order = { type = "int", default = 0, doc = "the place among the skins of every mod in the skin page, and the rank among two skins granted at once: the higher one is worn" }
+when = { type = "when", doc = "conditions on the declaring mod's config: all must hold, else the declaration is left out" }
+
+[add.entry.CardSkin.id]
+type = "name"
+required = true
+doc = "key <mod>.<name> (a-z 0-9 _)"
+v1_key = "name"

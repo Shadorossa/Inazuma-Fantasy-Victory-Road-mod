@@ -1,0 +1,14 @@
+type = "VRFW.Passive.Block"
+schema = 1
+# The blocks of «Ataque duro y bloqueo duro: tensión» (Characters/Passives/Generic/tension_on_hard_play.toml).
+
+# the tension he earns for his team from a focus duel he wins with a hard attack or a hard block (the winner gain
+# Match/Gameplay/FocusTension/focus_tension_rules.toml sends; the plays hard_attack_won / hard_block_won of VRFW's passive_block schema
+# need its duel to be power_charge / power_block): + 1 % per point of
+# the game passive's value (the passive is game_value: the number lives only in its game row,
+# Characters/Passives/Generic/tension_on_hard_play_move.toml)
+[[VRFW.TensionGain]]
+id = "self_tension_gain_hard_play_won"
+percent = 1
+target = "self"
+plays = ["hard_attack_won", "hard_block_won"]

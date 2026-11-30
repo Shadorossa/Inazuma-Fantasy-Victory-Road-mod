@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01003520"  # Sly O'Hands
+moves = [
+  { move = 0x4523C86D, level = 8 },                         # Killer Blade
+  { move = 0x5C38F92C, level = 12 },                        # Mistral
+  { move = 0xF08DB620, level = 30 },                        # Whirlwind
+  { move = 0xF2CB0879, level = 61 },                        # Mugen the Hand
+]
+
+[[edit.cards]]
+id = 0x0F06F1E4  # GK/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 163, control = 228, technique = 242, pressure = 223, physical = 225, intelligence = 258, agility = 258, freedom = 263 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c01003520_secure_bastion"
+blocks = ["ie1_score_trailing", "ie1_recasttime_self_catch_minus5", "ie1_card_c01003520"]
+icon = "VictoryRoadDeluxe.passive_recast_self_trailing"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01003520"
+passive = "c01003520_secure_bastion"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01003520"
+tags = ["wall", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01003520"
+passive = "signature_c01003520"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01003520"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Secure Bastion[C]\\nWhen losing: recast time of [CPASSIVE01]catch[C] moves [CPASSIVE01]-5%[C]"
+description.es = "[CPASSIVE01]Bastión seguro[C]\\nSi va perdiendo: tiempo de recarga de [CPASSIVE01]parada[C] [CPASSIVE01]-5 %[C]"
+description.fr = "[CPASSIVE01]Bastion sûr[C]\\nSi son équipe est menée :\\ntemps de recharge de [CPASSIVE01]arrêt[C] [CPASSIVE01]-5 %[C]"
+description.de = "[CPASSIVE01]Sichere Bastion[C]\\nBei Rückstand: Abklingzeit von [CPASSIVE01]Fang[C] [CPASSIVE01]-5 %[C]"
+description.it = "[CPASSIVE01]Bastione sicuro[C]\\nSe è in svantaggio:\\ntempo di ricarica di [CPASSIVE01]parata[C] [CPASSIVE01]-5%[C]"
+description.pt = "[CPASSIVE01]Bastião seguro[C]\\nSe estiver a perder:\\ntempo de recarga de [CPASSIVE01]defesa[C] [CPASSIVE01]-5%[C]"
+description.ja = "[CPASSIVE01]確実な要塞[C]\\nビハインド中：[CPASSIVE01]キャッチ[C]のリキャスト時間[CPASSIVE01]-5％[C]"
+description.zh_hans = "[CPASSIVE01]稳妥堡垒[C]\\n落后时：[CPASSIVE01]扑救[C]的冷却时间[CPASSIVE01]-5%[C]"
+description.zh_hant = "[CPASSIVE01]穩妥堡壘[C]\\n落後時：[CPASSIVE01]撲救[C]的冷卻時間[CPASSIVE01]-5%[C]"

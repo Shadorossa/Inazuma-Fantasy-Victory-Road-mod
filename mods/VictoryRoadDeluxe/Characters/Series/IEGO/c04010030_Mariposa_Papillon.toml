@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04010030"  # Mariposa Papillon
+moves = [
+  { move = 0xD3A09353, level = 3 },                         # Hoopsie-Daisy
+  { move = 0xC2E6ADBF, level = 15 },                        # Log Roll
+  { move = 0xA9E3374B, level = 15 },                        # Cyclone Sprint
+  { move = 0x87BC8A8C, level = 36 },                        # Hydro Flow
+]
+
+[[edit.cards]]
+id = 0x6D3BABB7  # DF/MF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 184, control = 207, technique = 296, pressure = 153, physical = 211, intelligence = 207, agility = 176, freedom = 230 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c04010030_final_pirouette"
+blocks = ["go_when_technique_result_won_by_teammate", "go_by_acrobat", "go_move_kind_dribble", "go_outcome_succeeds", "go_stack_max3_60s", "go_stat_self_agility_4", "go_card_c04010030"]
+icon = "VictoryRoadDeluxe.passive_agility_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04010030"
+passive = "c04010030_final_pirouette"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04010030"
+tags = ["acrobat", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04010030"
+passive = "signature_c04010030"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04010030"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Final Pirouette[C]\\nWhen a «Acrobat» teammate wins with a [CPASSIVE01]dribble[C] technique:\\nagility [CPASSIVE01]+4%[C] for 60 s (stacks up to 3 times)"
+description.es = "[CPASSIVE01]Pirueta final[C]\\nCuando un compañero «Acróbata» gana con una supertécnica de [CPASSIVE01]regate[C]:\\nagilidad [CPASSIVE01]+4 %[C] durante 60 s (acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Pirouette finale[C]\\nQuand un coéquipier «Acrobate» gagne avec une supertechnique de [CPASSIVE01]dribble[C] :\\nagilité [CPASSIVE01]+4 %[C] pendant 60 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Schlusspirouette[C]\\nWenn ein «Akrobat»-Mitspieler mit einer [CPASSIVE01]Dribbling[C]-Technik gewinnt:\\nAgilität [CPASSIVE01]+4 %[C] für 60 s (bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Piroetta finale[C]\\nQuando un compagno «Acrobata» vince con una supertecnica di [CPASSIVE01]dribbling[C]:\\nagilità [CPASSIVE01]+4%[C] per 60 s (cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Pirueta final[C]\\nQuando um colega «Acrobata» ganha com uma supertécnica de [CPASSIVE01]drible[C]:\\nagilidade [CPASSIVE01]+4%[C] durante 60 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]最後のピルエット[C]\\n「アクロバット」の味方の[CPASSIVE01]ドリブル[C]技の成功時：\\nアジリティ[CPASSIVE01]+4％[C]（60秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]最终旋转[C]\\n「杂技型」的队友的[CPASSIVE01]盘带[C]技成功时：敏捷[CPASSIVE01]+4%[C]\\n（持续60秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]最終旋轉[C]\\n「雜技型」的隊友的[CPASSIVE01]盤帶[C]技成功時：敏捷[CPASSIVE01]+4%[C]\\n（持續60秒，最多疊加3次）"

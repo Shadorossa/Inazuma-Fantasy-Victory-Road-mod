@@ -1,0 +1,42 @@
+type = "VRFW.Game.Code"
+schema = 1
+
+# Commands read by the contact map screen from mods' content\contact_maps\*.toml (type VRFW.ContactMap, schema 1).
+
+[[VRFW.Command]]
+name = "CMND_VRFW_CONTACT_SETS"  # () -> { {key, crc, title, maps}, ... }
+handler = "ContactMap.Sets"
+
+[[VRFW.Command]]
+name = "CMND_VRFW_CONTACT_MAPS"
+handler = "ContactMap.Maps"
+
+[[VRFW.Command]]
+name = "CMND_VRFW_CONTACT_HUB"
+handler = "ContactMap.Hub"
+
+[[VRFW.Command]]
+name = "CMND_VRFW_CONTACT_FIND"
+handler = "ContactMap.Find"
+
+[[VRFW.Command]]
+name = "CMND_VRFW_CONTACT_MAP"
+handler = "ContactMap.Map"
+
+[[VRFW.Command]]
+name = "CMND_VRFW_CONTACT_KIT"
+handler = "ContactMap.Kit"
+
+[[VRFW.Command]]
+name = "CMND_VRFW_MODEL_POSE_BODIES"  # (menu model pose id) -> { body types the pose has }
+handler = "ContactMap.PoseBodies"
+
+[[VRFW.Command]]
+name = "CMND_VRFW_CONTACT_HUB_FILTER"
+handler = "ContactMap.HubFilter"
+
+# 1 when config.toml [debug] reveal_all is on (view-only debug mode; writes nothing to the save).
+[[VRFW.State]]
+key = "VRFW.debug.reveal_all"
+value = { config = "debug.reveal_all", default = 0, min = 0, max = 1 }
+fallback = 0

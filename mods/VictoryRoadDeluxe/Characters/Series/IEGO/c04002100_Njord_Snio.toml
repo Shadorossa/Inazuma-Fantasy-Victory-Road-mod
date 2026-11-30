@@ -1,0 +1,74 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04002100"  # Njord Snio
+moves = [
+  { move = 0xDE4ED944, level = 1 },                         # Snowstorm Leopard
+  { move = 0x768AB9C5, level = 15 },                        # Frosticle
+  { move = 0x3297683F, level = 50 },                        # Warp Step
+  { move = 0x9B63BB1B, level = 61 },                        # Black Dawn
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0x83970970, level = 20 },                        # wks00080
+]
+
+[[edit.cards]]
+id = 0xD0BD7378  # FW/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 309, control = 235, technique = 247, pressure = 181, physical = 184, intelligence = 194, agility = 192, freedom = 225 }
+cells = { rogue_rarity = 3 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Njord Snio: Order and Harmony
+[[edit.embed.add]]
+id = "c04002100_order_and_harmony"
+blocks = ["go_stat_team_control_2", "go_card_c04002100"]
+icon = "VictoryRoadDeluxe.passive_control_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04002100"
+passive = "c04002100_order_and_harmony"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04002100"
+tags = ["captain", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04002100"
+passive = "signature_c04002100"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04002100"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Order and Harmony[C]\\nControl [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Orden y concierto[C]\\nControl [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Ordre et harmonie[C]\\nContrôle [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Ordnung und Einklang[C]\\nKontrolle [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Ordine e armonia[C]\\nControllo [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Ordem e harmonia[C]\\nControlo [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]秩序と調和[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]秩序与和谐[C]\\n全队控球[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]秩序與和諧[C]\\n全隊控球[CPASSIVE01]+2%[C]"

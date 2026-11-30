@@ -1,0 +1,75 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03030360"  # Bruce Marlin
+moves = [
+  { move = 0x4E9A9232, level = 1 },                         # Spinning Cut
+  { move = 0x1F0836D6, level = 5 },                         # Comet Shot
+  { move = 0xD8794890, level = 22 },                        # Kangaroo Kick
+  { move = 0x121A2FFE, level = 59 },                        # Mirage Shot
+]
+
+[[edit.cards]]
+id = 0xAD6D8C45  # FW/MF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 360, control = 230, technique = 196, pressure = 154, physical = 181, intelligence = 158, agility = 167, freedom = 234 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03030360_long_range_harpoon"
+blocks = ["ie3_holder_big_waves_team", "ie3_techniquepower_self_long_shoot_10", "ie3_card_c03030360"]
+icon = "VictoryRoadDeluxe.passive_long_shoot_self_ball"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03030360"
+passive = "c03030360_long_range_harpoon"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03030360"
+tags = ["cannon", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Holder]]
+id = "ie3_holder_big_waves_team"
+trait = "ie3_trait_big_waves"
+side = "team"
+others = false
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03030360"
+passive = "signature_c03030360"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03030360"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Long-Range Harpoon[C]\\nWhile a teammate from [CPASSIVE01]Big Waves[C] has the ball:\\n[CPASSIVE01]long shot[C] power [CPASSIVE01]+10%[C]"
+description.es = "[CPASSIVE01]Arpón de largo alcance[C]\\nCuando un aliado de [CPASSIVE01]Big Waves[C] tiene el balón:\\npoder de [CPASSIVE01]tiro lejano[C] [CPASSIVE01]+10 %[C]"
+description.fr = "[CPASSIVE01]Harpon longue portée[C]\\nQuand un allié de [CPASSIVE01]Big Waves[C] a le ballon :\\npuissance de [CPASSIVE01]tir lointain[C] [CPASSIVE01]+10 %[C]"
+description.de = "[CPASSIVE01]Harpune mit großer Reichweite[C]\\nWenn ein Mitspieler von [CPASSIVE01]Big Waves[C] den Ball hat:\\n[CPASSIVE01]Fernschuss[C]-Stärke [CPASSIVE01]+10 %[C]"
+description.it = "[CPASSIVE01]Arpione a lunga gittata[C]\\nQuando un alleato di [CPASSIVE01]Big Waves[C] ha palla:\\npotenza di [CPASSIVE01]tiro da lontano[C] [CPASSIVE01]+10%[C]"
+description.pt = "[CPASSIVE01]Arpão de longo alcance[C]\\nQuando um aliado de [CPASSIVE01]Grandes Ondas[C] tem a bola:\\npoder de [CPASSIVE01]remate de longe[C] [CPASSIVE01]+10%[C]"
+description.ja = "[CPASSIVE01]ロングレンジハープーン[C]\\n[CPASSIVE01]ビッグウェイブス[C]の味方がボール保持中：\\n[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+10％[C]"
+description.zh_hans = "[CPASSIVE01]远程鱼叉[C]\\n[CPASSIVE01]蔚蓝巨浪[C]的队友持球时：[CPASSIVE01]远射[C]威力[CPASSIVE01]+10%[C]"
+description.zh_hant = "[CPASSIVE01]遠程魚叉[C]\\n[CPASSIVE01]蔚藍巨浪[C]的隊友持球時：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+10%[C]"

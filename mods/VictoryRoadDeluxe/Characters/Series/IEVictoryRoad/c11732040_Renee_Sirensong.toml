@@ -1,0 +1,82 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11732040"  # Renee Sirensong
+moves = [
+  { move = 0x7D6E9A87, level = 13 },                        # The Wall
+  { move = 0xC41097D5, level = 30 },                        # Acrobotics
+  { move = 0xA7B451B3, level = 30 },                        # Paladin Strike
+  { move = 0x72BFA108, level = 38 },                        # Wall of Atlantis
+]
+
+[[edit.cards]]
+id = 0x7124B91A  # FW/DF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 305, control = 238, technique = 209, pressure = 163, physical = 238, intelligence = 176, agility = 185, freedom = 251 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Renee Sirensong: Wall of Sopranos
+[[edit.embed.add]]
+id = "c11732040_wall_of_sopranos"
+blocks = ["ievr_a_present_female_team", "ievr_a_move_whd00010_whd00910", "ievr_a_techniquepower_self_12", "ievr_a_card_c11732040"]
+icon = "VictoryRoadDeluxe.passive_mountain_self_present"
+element = "mountain"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11732040"
+passive = "c11732040_wall_of_sopranos"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11732040"
+tags = ["wall", "acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Present]]
+id = "ievr_a_present_female_team"
+trait = "ievr_a_trait_female"
+side = "team"
+min = 1
+others = true
+
+[[edit.embed.VRFW.Move]]
+id = "ievr_a_move_whd00010_whd00910"
+moves = ["whd00010", "whd00910"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11732040"
+passive = "signature_c11732040"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11732040"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Wall of Sopranos[C]\\nWith a female teammate on the pitch:\\npower of [CR]The Wall[C] and [CR]Wall of Atlantis[C] [CPASSIVE01]+12%[C]"
+description.es = "[CPASSIVE01]Muro de sopranos[C]\\nCon una compañera en el campo:\\npoder de [CR]El muro[C] y [CR]Muralla de Atlantis[C] [CPASSIVE01]+12 %[C]"
+description.fr = "[CPASSIVE01]Mur de Sopranos[C]\\nAvec une coéquipière sur le terrain :\\npuissance de [CR]Le Mur[C] et [CR]Mur de l'Atlantide[C] [CPASSIVE01]+12 %[C]"
+description.de = "[CPASSIVE01]Sopranmauer[C]\\nMit einem Mitspielerin auf dem Platz:\\nStärke von [CR]Die Mauer[C] und [CR]Atlantisdamm[C] [CPASSIVE01]+12 %[C]"
+description.it = "[CPASSIVE01]Muro di Soprani[C]\\nCon una compagna in campo:\\npotenza di [CR]Muro di Roccia[C] e [CR]Muraglia di Atlantide[C] [CPASSIVE01]+12%[C]"
+description.pt = "[CPASSIVE01]Muro de Sopranos[C]\\nCom uma colega feminina em campo:\\npoder de [CR]O Muro[C] e [CR]Muralha de Atlântida[C] [CPASSIVE01]+12%[C]"
+description.ja = "[CPASSIVE01]ソプラノの壁[C]\\n女性の味方がピッチにいる間：\\n[CR]ザ・ウォール[C]と[CR]アトランティスウォール[C]の威力[CPASSIVE01]+12％[C]"
+description.zh_hans = "[CPASSIVE01]女高音之墙[C]\\n场上有女性队友时：\\n[CR]大岩壁[C]和[CR]亚特兰蒂斯之壁[C]的威力[CPASSIVE01]+12%[C]"
+description.zh_hant = "[CPASSIVE01]女高音之牆[C]\\n場上有女性隊友時：\\n[CR]大岩壁[C]和[CR]亞特蘭提斯之壁[C]的威力[CPASSIVE01]+12%[C]"

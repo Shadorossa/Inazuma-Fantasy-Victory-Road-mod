@@ -1,0 +1,77 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c07050020"  # Marvin Murdock
+birthday = { month = 6, day = 3 }
+moves = [
+  { move = 0x4AD6453E, level = 13 },                        # Back Tornado
+  { move = 0x2F78EA0D, level = 20 },                        # Triangle Z
+  { move = 0x7207C577, level = 38 },                        # Boost Glider
+  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
+]
+
+[[edit.cards]]
+id = 0xB04826AB  # FW/MF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 282, control = 238, technique = 258, pressure = 205, physical = 155, intelligence = 211, agility = 173, freedom = 231 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Marvin Murdock: Big Brother
+[[edit.embed.add]]
+id = "c07050020_big_brother"
+blocks = ["gx_ares_count_kirkwood_team_max3", "gx_ares_techniquepower_self_shoot_5", "gx_ares_card_c07050020"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c07050020"
+passive = "c07050020_big_brother"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c07050020"
+tags = ["striker", "cannon"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Count]]
+id = "gx_ares_count_kirkwood_team_max3"
+trait = "gx_ares_trait_kirkwood"
+side = "team"
+max = 3
+others = true
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c07050020"
+passive = "signature_c07050020"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c07050020"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Big Brother[C]\\nPer teammate from [CPASSIVE01]Kirkwood[C] on the pitch:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Hermano mayor[C]\\nPor cada aliado de [CPASSIVE01]Kirkwood[C] en el campo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Grand frère[C]\\nPar allié de [CPASSIVE01]Kirkwood[C] sur le terrain :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Großer Bruder[C]\\nPro Mitspieler von [CPASSIVE01]Kirkwood[C] auf dem Platz:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Fratello maggiore[C]\\nPer ogni alleato di [CPASSIVE01]Kirkwood[C] in campo:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Irmão mais velho[C]\\nPor cada aliado de [CPASSIVE01]Colégio Kidokawa Seishu[C] em campo:\\npoder de [CPASSIVE01]remate[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]兄貴分[C]\\nピッチ上の[CPASSIVE01]木戸川清修中[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]大哥[C]\\n场上每有1名[CPASSIVE01]木户川清修[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]大哥[C]\\n場上每有1名[CPASSIVE01]木戶川清修[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"

@@ -1,0 +1,2663 @@
+# VRFW › game profile v7.2.1 › globals (docs/framework/game-build.md).
+type = "VRFW.GameProfile"
+schema = 1
+
+[[global]]
+name = "BattleBay.AttachLockIcon"
+site = "BattleBay.LockAttachRead"
+site_rva = 0x1074774
+disp_off = 0x12
+next_ip_off = 0x16
+rva = 0x106F060
+
+[[global]]
+name = "BattleBay.UpdateSlotMarks"
+site = "BattleBay.CardOpenPanel"
+site_rva = 0x107485C
+disp_off = 0x21
+next_ip_off = 0x25
+rva = 0x10703F0
+
+[[global]]
+name = "BattleBay.UpdateTeamPanel"
+site = "BattleBay.CardOpenPanel"
+site_rva = 0x107485C
+disp_off = 0xA
+next_ip_off = 0xE
+rva = 0x1070AD0
+
+[[global]]
+name = "Anim.CharaActionSerial"
+site = "Anim.SetActionAnchor"
+site_rva = 0xC8AA23
+disp_off = 0x5D
+next_ip_off = 0x61
+rva = 0x1468C60
+
+[[global]]
+name = "Keeper.GaugeLeft"
+site = "Keeper.DamageStore"
+site_rva = 0x14F1C42
+disp_off = 0xD
+next_ip_off = 0x11
+rva = 0x16A0800
+
+[[global]]
+name = "Keeper.MinDamageRate"
+site = "Keeper.BattleRequestBuild"
+site_rva = 0x14F1480
+disp_off = 0x773
+next_ip_off = 0x777
+rva = 0x1E79014
+doc = "f32: the keeper battle's minimum gauge damage = the request's base (+0x14C) x this, mulss xmm3,[rip+X] at Keeper.BattleRequestBuild+0x76F"
+
+[[global]]
+name = "Match.EntityOf"
+site = "Keeper.SaveCommandRead"
+site_rva = 0x14F1681
+disp_off = 0x7
+next_ip_off = 0xB
+rva = 0x1819F30
+doc = "v7.2.1: Entity* EntityOf(u32 handle) takes the handle by value (v7.1.2: const u32*)"
+
+[[global]]
+name = "Save.AnyJobRunning"
+site = "Game.MainFrame"
+site_rva = 0xB49F80
+disp_off = 0x1F
+next_ip_off = 0x23
+rva = 0x178B010
+
+[[global]]
+name = "Text.LanguageTable"
+site = "Text.LanguageLookup"
+site_rva = 0x1254B97
+disp_off = 0xA
+next_ip_off = 0xE
+rva = 0x19940C0
+
+[[global]]
+name = "BattleBay.EnjoyMenuVtable"
+anchor = { class = "game::EnjoySelectTeamMenu" }
+rva = 0x1A0B668
+
+[[global]]
+name = "Duel.StateVtable"
+anchor = { class = "game::soccerscene::FocusBtlState" }
+rva = 0x1A46F30
+
+[[global]]
+name = "Duel.AreaScale"
+site = "Duel.AreaScaleRead"
+site_rva = 0x1512744
+disp_off = 0x4
+next_ip_off = 0x8
+rva = 0x1A7CB28
+
+[[global]]
+name = "Event.SlowTarget"
+site = "Event.PlaySlow"
+site_rva = 0xF9A530
+disp_off = 0xB
+next_ip_off = 0xF
+rva = 0x1CDE50C
+
+[[global]]
+name = "Chara.MoveSpeedBase"
+site = "Chara.SpeedLevelSwitch"
+site_rva = 0x16350FE
+disp_off = 0x4D
+next_ip_off = 0x51
+rva = 0x1E74128
+
+[[global]]
+name = "Ball.Global.ViaLongShotFalloffTick"
+site = "Shot.LongShotFalloffTick"
+site_rva = 0x14CD360
+disp_off = 0x33
+next_ip_off = 0x37
+rva = 0x1E78C50
+
+[[global]]
+name = "Ball.Global.ViaGlobalRead"
+site = "Ball.GlobalRead"
+site_rva = 0x8ED32
+disp_off = 0x3
+next_ip_off = 0x7
+rva = 0x1E78C50
+
+[[global]]
+name = "Ball.Global"
+site = "Ball.OwnerRead"
+site_rva = 0xC2D7AA
+disp_off = 0x3
+next_ip_off = 0x7
+rva = 0x1E78C50
+
+[[global]]
+name = "Keeper.PunchingMaxMoveSpeed"
+site = "Keeper.PunchSpeedClamp"
+site_rva = 0x14C0FD5
+disp_off = 0xD
+next_ip_off = 0x11
+rva = 0x1E78D64
+
+[[global]]
+name = "Technique.ElementMatchPowerRate"
+site = "Technique.ElementMatchRateRead"
+site_rva = 0x14FB9BF
+disp_off = 0x9
+next_ip_off = 0xD
+rva = 0x1E79108
+
+[[global]]
+name = "Match.GoalJointTable"
+site = "Match.GoalNetPlace"
+site_rva = 0x161B6F0
+disp_off = 0x164
+next_ip_off = 0x168
+rva = 0x1E79348
+
+[[global]]
+name = "Match.FieldInstance"
+site = "Match.FieldBuild"
+site_rva = 0x1643E60
+disp_off = 0xF
+next_ip_off = 0x13
+rva = 0x1E79590
+
+# game_param sink (docs/framework/rules.md §5.1): a property class's instance and its member descriptor
+[[global]]
+name = "Param.SoccerBallGlobalParam"
+site = "Param.SoccerBallGlobalParamRead"
+site_rva = 0x14B5B0A
+disp_off = 0xC
+next_ip_off = 0x10
+rva = 0x1E78C90
+
+[[global]]
+name = "Param.SoccerBallGlobalParam.Class"
+site = "Param.SoccerBallGlobalParamClassBuild"
+site_rva = 0x384617
+disp_off = 0x13
+next_ip_off = 0x17
+rva = 0x2381060
+
+[[global]]
+name = "Param.CSoccerGlobalParam"
+site = "Param.CSoccerGlobalParamRead"
+site_rva = 0x156A5E5
+disp_off = 0xB
+next_ip_off = 0xF
+rva = 0x22C5910
+doc = "the CSoccerGlobalParam instance (maxKizunaPower +0x9B4, goAheadActiveTime +0x688 = Match.GoAheadActiveTime)"
+
+[[global]]
+name = "Param.CSoccerGlobalParam.Class"
+site = "Param.CSoccerGlobalParamClassBuild"
+site_rva = 0x43478C
+disp_off = 0x13
+next_ip_off = 0x17
+rva = 0x23970E0
+doc = "the CSoccerGlobalParam member descriptor {count 0x355, entries 0x2397100}"
+
+[[global]]
+name = "Menu.RegistryPool"
+site = "Menu.RegistryPoolCreate"
+site_rva = 0x5D06BA
+disp_off = 0x46
+next_ip_off = 0x4A
+rva = 0x1E7BE80
+
+[[global]]
+name = "Ai.ScoreTable"
+site = "Ai.ScoreTableRead"
+site_rva = 0x14AAC43
+disp_off = 0x3
+next_ip_off = 0x7
+rva = 0x1E81270
+
+[[global]]
+name = "Keeper.SceneCount"
+site = "Keeper.ScenePick"
+site_rva = 0x16B9100
+disp_off = 0xC
+next_ip_off = 0x10
+rva = 0x1E82288
+
+[[global]]
+name = "Camera.ChaseSub"
+site = "Camera.BuildChase"
+site_rva = 0x155AAA0
+disp_off = 0x18
+next_ip_off = 0x1C
+rva = 0x1E8C0F0
+
+[[global]]
+name = "Camera.ChaseKind"
+site = "Camera.BuildChase"
+site_rva = 0x155AAA0
+disp_off = 0x49
+next_ip_off = 0x4D
+rva = 0x1E98638
+
+[[global]]
+name = "Keeper.SaveSpan"
+site = "Keeper.StageSpans"
+site_rva = 0x14F1390
+disp_off = 0x15
+next_ip_off = 0x19
+rva = 0x1E991B0
+
+[[global]]
+name = "Keeper.SaveCount"
+site = "Keeper.StageSpans"
+site_rva = 0x14F1390
+disp_off = 0x21
+next_ip_off = 0x25
+rva = 0x1E991B8
+
+[[global]]
+name = "Keeper.PickSaveCount"
+site = "Keeper.ScenePick"
+site_rva = 0x16B9100
+disp_off = 0x1F
+next_ip_off = 0x23
+rva = 0x1E991B8
+
+[[global]]
+name = "Keeper.GoalSpan"
+site = "Keeper.StageSpans"
+site_rva = 0x14F1390
+disp_off = 0x3
+next_ip_off = 0x7
+rva = 0x1E991C0
+
+[[global]]
+name = "Keeper.GoalCount"
+site = "Keeper.StageSpans"
+site_rva = 0x14F1390
+disp_off = 0x2F
+next_ip_off = 0x33
+rva = 0x1E991C8
+
+[[global]]
+name = "Keeper.PickGoalCount"
+site = "Keeper.ScenePick"
+site_rva = 0x16B9100
+disp_off = 0x19
+next_ip_off = 0x1D
+rva = 0x1E991C8
+
+[[global]]
+name = "Camera.Manager"
+site = "Camera.BuildChase"
+site_rva = 0x155AAA0
+disp_off = 0x22
+next_ip_off = 0x26
+rva = 0x220D580
+
+[[global]]
+name = "Camera.Manager.ViaSetCurrent"
+site = "Camera.SetCurrent"
+site_rva = 0xB801B0
+disp_off = 0xD
+next_ip_off = 0x11
+rva = 0x220D580
+
+[[global]]
+name = "Duel.StatusManager"
+site = "Duel.StatusManagerRead"
+site_rva = 0x150103E
+disp_off = 0x3
+next_ip_off = 0x7
+rva = 0x220D590
+
+[[global]]
+name = "Scene.GameState"
+site = "Scene.RpgUpdateRead"
+site_rva = 0x1412D66
+disp_off = 0x3
+next_ip_off = 0x7
+rva = 0x220D730
+
+[[global]]
+name = "Match.SoccerSystem"
+site = "Transform.PrepareMetamorphVariant"
+site_rva = 0x15E9D60
+disp_off = 0x62
+next_ip_off = 0x66
+rva = 0x220D730
+
+[[global]]
+name = "Match.SoccerSystem.ViaEntityPos"
+site = "Match.EntityPos"
+site_rva = 0x1819920
+disp_off = 0x3
+next_ip_off = 0x7
+rva = 0x220D730
+
+[[global]]
+name = "Route.Rpg"
+site = "Route.RpgRead"
+site_rva = 0xBFF9F0
+disp_off = 0x1E
+next_ip_off = 0x22
+rva = 0x220D730
+
+[[global]]
+name = "Event.Manager"
+site = "Event.SkipCommand"
+site_rva = 0xCE9B60
+disp_off = 0xE
+next_ip_off = 0x12
+rva = 0x220D760
+doc = "the event manager's layout is unchanged (slot index +0x9154, 0x7E0-byte slots)"
+
+[[global]]
+name = "Event.PreloadCache"
+site = "Event.SoccerEventPlay"
+site_rva = 0x14F6520
+disp_off = 0x196
+next_ip_off = 0x19A
+rva = 0x220E258
+
+[[global]]
+name = "Event.View"
+site = "Event.StateViewRead"
+site_rva = 0x1463693
+disp_off = 0x3
+next_ip_off = 0x7
+rva = 0x220D780
+
+[[global]]
+name = "BattleBay.CampaignCode"
+site = "BattleBay.CampaignCodeRead"
+site_rva = 0x1073E64
+disp_off = 0x31
+next_ip_off = 0x35
+rva = 0x220D788
+
+[[global]]
+name = "Game.Root.ViaNextHalf"
+site = "Match.NextHalf"
+site_rva = 0x16E0080
+disp_off = 0x1D
+next_ip_off = 0x21
+rva = 0x220D788
+
+[[global]]
+name = "Game.Root"
+site = "Board.PlaceByHandle"
+site_rva = 0xE85840
+disp_off = 0x31
+next_ip_off = 0x35
+rva = 0x220D788
+
+[[global]]
+name = "Game.Root.AnyBuild"
+pattern = "48 89 5C 24 ?? 48 89 74 24 ?? 57 48 83 EC 30 8B 01 41 8B D8 41 0F B6 F9 8B F2 4C 8B C1 85 C0 74 ?? C1 E8 0C 83 E0 0F 83 F8 0D 73 ?? 8B D0 48 8B 05 ?? ?? ?? ?? 48 8B 88 ?? ?? ?? ??"
+site_rva = 0xE85840
+disp_off = 0x31
+next_ip_off = 0x35
+rva = 0x220D788
+doc = "Board.PlaceByHandle with its root field wildcarded (the same pattern as v7.1.2)"
+
+[[global]]
+name = "Game.FrameClock"
+pattern = "40 53 48 83 EC 20 F2 0F 10 05 ?? ?? ?? ?? 48 8D 99 F0 31 00 00 66 0F 14 C0 0F 11 81 F8 AB 2C 00"
+site_rva = 0xDB2140
+disp_off = 0xA
+next_ip_off = 0xE
+rva = 0x22D1E90
+doc = "The game's running clock in seconds (f64, advanced by Game.Tick). The play data keeps its value at the last load (+0x2CABF8) and the play time then (+0x2CAC08): the play time now = that time + (clock - that value). Read by the play data's clock restart (the pattern's function)."
+
+[[global]]
+name = "Game.Root.ViaGoalEventLookup"
+site = "Match.GoalEventLookup"
+site_rva = 0xEB94A0
+disp_off = 0x4A
+next_ip_off = 0x4E
+rva = 0x220D788
+
+[[global]]
+name = "Battle.Event"
+site = "Event.IsPlaying"
+site_rva = 0xF5C420
+disp_off = 0x4A
+next_ip_off = 0x4E
+rva = 0x220D5B0
+
+[[global]]
+name = "Render.BrightFade"
+site = "Render.BrightFadeRead"
+site_rva = 0xC85920
+disp_off = 0x1C
+next_ip_off = 0x20
+rva = 0x220D5E8
+
+[[global]]
+name = "Chronicle.ReserveManager"
+site = "Field.ReserveCurrentVsRoute"
+site_rva = 0x1126280
+disp_off = 0x1F
+next_ip_off = 0x23
+rva = 0x220D5D8
+
+[[global]]
+name = "Event.System"
+site = "Event.StateEnterRead"
+site_rva = 0x14636C9
+disp_off = 0x3
+next_ip_off = 0x7
+rva = 0x220D5D8
+
+[[global]]
+name = "Match.SoccerUnits"
+site = "Match.ActorUnit"
+site_rva = 0x15DD690
+disp_off = 0xD
+next_ip_off = 0x11
+rva = 0x220D5F0
+
+[[global]]
+name = "Save.GameDataBackup"
+site = "Save.LoadGameDataCommand"
+site_rva = 0xC9EB80
+disp_off = 0x4F
+next_ip_off = 0x53
+rva = 0x220D608
+
+[[global]]
+name = "Net.Session"
+site = "BattleBay.SessionRead"
+site_rva = 0x124B410
+disp_off = 0x3
+next_ip_off = 0x7
+rva = 0x220D650
+
+[[global]]
+name = "Match.SceneSoccer"
+site = "Scene.UpdateCall"
+site_rva = 0x14415F5
+disp_off = 0x3
+next_ip_off = 0x7
+rva = 0x220D768
+
+[[global]]
+name = "Match.Manager"
+site = "Technique.MatchLoadCall"
+site_rva = 0x145AE08
+disp_off = 0x3
+next_ip_off = 0x7
+rva = 0x220D768
+
+[[global]]
+name = "Match.Manager.ViaGoalBuilderReserveBlock"
+site = "Match.GoalBuilderReserveBlock"
+site_rva = 0x14EA5C7
+disp_off = 0x3
+next_ip_off = 0x7
+rva = 0x220D768
+
+[[global]]
+name = "Match.SoccerState"
+site = "Match.SoccerStateRead"
+site_rva = 0x16C0C55
+disp_off = 0x4
+next_ip_off = 0x8
+rva = 0x220D91E
+
+[[global]]
+name = "Scene.Manager"
+site = "Scene.ManagerScan"
+site_rva = 0x16C0A28
+disp_off = 0x3
+next_ip_off = 0x7
+rva = 0x220DC68
+
+[[global]]
+name = "Ai.Manager"
+site = "Ai.ManagerRead"
+site_rva = 0x1489DA0
+disp_off = 0x3
+next_ip_off = 0x7
+rva = 0x220DC70
+
+[[global]]
+name = "Duel.Manager.ViaPerformanceDispatch"
+site = "Technique.PerformanceDispatch"
+site_rva = 0x14F7A90
+disp_off = 0xA6
+next_ip_off = 0xAA
+rva = 0x220DC78
+
+[[global]]
+name = "Duel.Manager"
+site = "Duel.GetInfo"
+site_rva = 0x1517BF0
+disp_off = 0x7
+next_ip_off = 0xB
+rva = 0x220DC78
+
+[[global]]
+name = "Match.PlayControl"
+site = "Telop.ShootChainCheck"
+site_rva = 0x149373B
+disp_off = 0x3
+next_ip_off = 0x7
+rva = 0x220DC90
+
+[[global]]
+name = "Camera.SoccerManager"
+site = "Camera.ChangeSoccerType"
+site_rva = 0x1561340
+disp_off = 0x16
+next_ip_off = 0x1A
+rva = 0x220DC98
+
+[[global]]
+name = "Camera.SoccerManager.ViaApplySoccerType"
+site = "Camera.ApplySoccerType"
+site_rva = 0x1562170
+disp_off = 0x7
+next_ip_off = 0xB
+rva = 0x220DC98
+
+[[global]]
+name = "Input.ControllerSets"
+site = "Input.SelectControllerSet"
+site_rva = 0x16BF300
+disp_off = 0x22
+next_ip_off = 0x26
+rva = 0x220E1B0
+
+[[global]]
+name = "Input.AimCursor"
+site = "Input.AimCursorOff"
+site_rva = 0x15CECC0
+disp_off = 0x3
+next_ip_off = 0x7
+rva = 0x220DCB8
+
+[[global]]
+name = "Input.ControlledChara"
+site = "Input.ControlledCharaRead"
+site_rva = 0x159B819
+disp_off = 0x3
+next_ip_off = 0x7
+rva = 0x220DCB0
+
+[[global]]
+name = "Effect.DefenseLineManager"
+site = "Effect.UpdateDefenseLine"
+site_rva = 0x15FBCA0
+disp_off = 0x28
+next_ip_off = 0x2C
+rva = 0x220DCC8
+
+[[global]]
+name = "Effect.View"
+site = "Effect.BallGrounding"
+site_rva = 0x14B16C0
+disp_off = 0xA0
+next_ip_off = 0xA4
+rva = 0x220DD30
+
+[[global]]
+name = "Match.SoccerActors"
+site = "Match.CalcUnitMoveSpeed"
+site_rva = 0x1578540
+disp_off = 0xF
+next_ip_off = 0x13
+rva = 0x220DD10
+
+[[global]]
+name = "Match.SoccerActors.ViaSkillUsed"
+site = "Technique.SkillUsed"
+site_rva = 0xEC0DB0
+disp_off = 0xB
+next_ip_off = 0xF
+rva = 0x220DD10
+
+[[global]]
+name = "Match.Field"
+site = "Match.FieldDepthRate"
+site_rva = 0x164AEE0
+disp_off = 0x3
+next_ip_off = 0x7
+rva = 0x220DD08
+
+[[global]]
+name = "Match.Field.ViaFieldSetup"
+site = "Match.FieldSetup"
+site_rva = 0x16CCA30
+disp_off = 0x9
+next_ip_off = 0xD
+rva = 0x220DD08
+
+[[global]]
+name = "Match.SetPiece"
+site = "Match.SetPieceRead"
+site_rva = 0x1444DE1
+disp_off = 0x3
+next_ip_off = 0x7
+rva = 0x220DD00
+
+[[global]]
+name = "Match.SoccerGame"
+site = "Match.CommitRestart"
+site_rva = 0x16E0150
+disp_off = 0x7
+next_ip_off = 0xB
+rva = 0x220DD00
+
+[[global]]
+name = "Save.Manager"
+site = "Game.MainFrame"
+site_rva = 0xB49F80
+disp_off = 0x1A
+next_ip_off = 0x1E
+rva = 0x220DE58
+
+[[global]]
+name = "File.RequestPending"
+site = "Game.MainFrame"
+site_rva = 0xB49F80
+disp_off = 0x10
+next_ip_off = 0x15
+rva = 0x220E16A
+
+[[global]]
+name = "File.RequestCapacity"
+site = "File.RequestAdd"
+site_rva = 0x4BF260
+disp_off = 0x28
+next_ip_off = 0x2C
+rva = 0x220E16C
+
+[[global]]
+name = "File.RequestArray"
+site = "File.RequestAdd"
+site_rva = 0x4BF260
+disp_off = 0x5E
+next_ip_off = 0x62
+rva = 0x220E170
+
+[[global]]
+name = "Effect.Manager"
+site = "Effect.BallGrounding"
+site_rva = 0x14B16C0
+disp_off = 0x1CF
+next_ip_off = 0x1D3
+rva = 0x220E200
+
+# the game's return menu: the screen soccer_top_menu opens straight at its open (its background's OnOpenLayer reads it
+# with the menu command 3163201916, handler 0xCC3840): written at a match's end (the VS root, 0x1430140) and by the
+# field state's request into the Free Match list (0x142B4C3, `mov [rip+X], soccer_vs_cpu_list_menu`, this pattern),
+# cleared by the menu command 2705572092 (0xCC3820) and by network_menu once its layer group of that name is up
+# (0x114AEA0). docs/framework/modes-hub.md §49.
+[[global]]
+name = "Menu.ReturnMenu"
+pattern = "C7 05 ?? ?? ?? ?? 52 A7 74 75 C7 44 24 50 CF 72 5E 30"
+site_rva = 0x142B4C3
+disp_off = 0x2
+next_ip_off = 0xA
+rva = 0x22AB9B0
+doc = "u32: the crc32 of the menu soccer_top_menu opens straight at its open (0 = its own page)"
+
+[[global]]
+name = "Menu.Controller"
+site = "Menu.Find"
+site_rva = 0x4FAAF0
+disp_off = 0x9
+next_ip_off = 0xD
+rva = 0x220E220
+
+# the menu controller's pool find (menu objects keyed by +0x110 = the name hash): `Menu.Find` and `Menu.Close` call it
+# with `controller + 8`; the same code is in the exe 51 times (one per pool), so it is reached through Menu.Find's call.
+# Prologue mov [rsp+18h],rbx; mov [rsp+20h],rdi; push r14; push r15; mov ebx,[rcx+20h] = 17 bytes, no RIP operand.
+[[global]]
+name = "Menu.NameFind"
+site = "Menu.Find"
+site_rva = 0x4FAAF0
+disp_off = 0x14
+next_ip_off = 0x18
+rva = 0x550550
+
+[[global]]
+name = "Game.QuitRequest"
+site = "Game.MainFrame"
+site_rva = 0xB49F80
+disp_off = 0x6
+next_ip_off = 0xB
+rva = 0x220EB09
+
+[[global]]
+name = "Input.Pad"
+site = "Input.PadRead"
+site_rva = 0x4EBEAA
+disp_off = 0x3
+next_ip_off = 0x7
+rva = 0x220E300
+
+[[global]]
+name = "Game.Quit"
+site = "Game.MainFrame"
+site_rva = 0xB49F80
+disp_off = 0x29
+next_ip_off = 0x2E
+rva = 0x22280BB
+
+[[global]]
+name = "Duel.GameScale"
+site = "Duel.Duel"
+site_rva = 0x1500370
+disp_off = 0x93
+next_ip_off = 0x97
+rva = 0x22C7120
+doc = "GameScaleGlobalParam.globalParamScale (f32, 1.2): movss xmm0,[rip+X] at Duel.Duel+0x8F, the line's metres scale"
+
+[[global]]
+name = "Duel.LineArmLength"
+site = "Duel.Duel"
+site_rva = 0x1500370
+disp_off = 0xBC
+next_ip_off = 0xC0
+rva = 0x22C72F8
+doc = "GameScaleGlobalParam.focusDefenseLineArmLength (f32, 2.2): mulss xmm0,[rip+X] at Duel.Duel+0xB8"
+
+[[global]]
+name = "Duel.LineHandLength"
+site = "Duel.Duel"
+site_rva = 0x1500370
+disp_off = 0xB0
+next_ip_off = 0xB4
+rva = 0x22C72FC
+doc = "GameScaleGlobalParam.focusDefenseLineHandLength (f32, 1.5): movss xmm1,[rip+X] at Duel.Duel+0xAC"
+
+[[global]]
+name = "Duel.LineNearChance"
+site = "Duel.Duel"
+site_rva = 0x1500370
+disp_off = 0x570
+next_ip_off = 0x574
+rva = 0x22C3AE8
+doc = "the plain line duel's near band base (f32, 30): the attacker's chance before the level and power gaps, movss xmm9,[rip+X] at Duel.Duel+0x56B"
+
+[[global]]
+name = "Duel.LineFarChance"
+site = "Duel.Duel"
+site_rva = 0x1500370
+disp_off = 0x57C
+next_ip_off = 0x580
+rva = 0x22C3AEC
+doc = "the plain line duel's far band base (f32, 50), movss xmm10,[rip+X] at Duel.Duel+0x577"
+
+[[global]]
+name = "Duel.LineArmBandOff"
+site = "Duel.Duel"
+site_rva = 0x1500370
+disp_off = 0x7CA
+next_ip_off = 0x7CF
+rva = 0x22C3961
+doc = "u8: set = the plain line duel draws nothing for an arm / hand crossing (the defender wins), cmp byte [rip+X], 0 at Duel.Duel+0x7C8"
+
+[[global]]
+name = "Duel.GlobalParam"
+site = "Duel.ParamRead"
+site_rva = 0x16078B4
+disp_off = 0x2
+next_ip_off = 0x7
+rva = 0x22C3981
+
+[[global]]
+name = "Shot.CriticalCatchPercent"
+site = "Shot.KickRolls"
+site_rva = 0x1532110
+disp_off = 0x821
+next_ip_off = 0x825
+rva = 0x1E78FB8
+doc = "criticalCatchPercentage (i32), as the roll of Shot.KickRolls reads it"
+
+[[global]]
+name = "Shot.ZoneLineFieldRate"
+site = "Shot.IsInZoneArea"
+site_rva = 0x1556030
+disp_off = 0x35
+next_ip_off = 0x39
+rva = 0x22C3D98
+
+[[global]]
+name = "Camera.ApplyAsIs"
+site = "Camera.ApplySoccerType"
+site_rva = 0x1562170
+disp_off = 0x12
+next_ip_off = 0x17
+rva = 0x22C4E90
+
+[[global]]
+name = "Input.ControlSwitchTime"
+site = "Input.ControlSwitchTimeRead"
+site_rva = 0x16F04F2
+disp_off = 0x8
+next_ip_off = 0xC
+rva = 0x22C5D5C
+
+[[global]]
+name = "Camera.OptionOffenceVertical"
+site = "Camera.ApplySoccerType"
+site_rva = 0x1562170
+disp_off = 0x2D
+next_ip_off = 0x32
+rva = 0x22C6036
+
+[[global]]
+name = "Technique.GaugeUnit"
+site = "Technique.GaugeRead"
+site_rva = 0x16A61A5
+disp_off = 0x3
+next_ip_off = 0x7
+rva = 0x22C6278
+
+[[global]]
+name = "Text.LanguageCode"
+site = "Text.LanguageLookup"
+site_rva = 0x1254B97
+disp_off = 0x3
+next_ip_off = 0x7
+rva = 0x22C6DE8
+
+[[global]]
+name = "Camera.OptionBodyVertical"
+site = "Camera.ApplySoccerType"
+site_rva = 0x1562170
+disp_off = 0x1B
+next_ip_off = 0x20
+rva = 0x22C6EA4
+
+[[global]]
+name = "Scene.GamePause"
+site = "Scene.SetGamePause"
+site_rva = 0x1408E60
+disp_off = 0x12
+next_ip_off = 0x16
+rva = 0x22C78B5
+
+[[global]]
+name = "Render.Renderer"
+site = "Render.CreatePixelShaderCall"
+site_rva = 0x4B776C
+disp_off = 0x3
+next_ip_off = 0x7
+rva = 0x22D5978
+
+[[global]]
+name = "Keeper.SaveComponentHash"
+site = "Keeper.SaveCommandRead"
+site_rva = 0x14F1681
+disp_off = 0x40
+next_ip_off = 0x44
+rva = 0x23835DC
+
+[[global]]
+name = "Render.DeferredContext"
+site = "Render.CreateDeferredContext"
+site_rva = 0xB4B5A5
+disp_off = 0x3
+next_ip_off = 0x7
+rva = 0x23C3DB8
+
+[[global]]
+name = "Menu.RegistryConfig"
+site = "Menu.RegistryConfigRead"
+site_rva = 0xF95248
+disp_off = 0x19
+next_ip_off = 0x1D
+rva = 0x23CEB10
+
+[[global]]
+name = "BattleBay.LockDequePushBack"
+site = "BattleBay.LockPoolRead"
+site_rva = 0x1075381
+disp_off = 0x14
+next_ip_off = 0x18
+rva = 0x2F15C0
+
+[[global]]
+name = "Talk.IndexInsertCallee"
+site = "Talk.IndexInsert"
+site_rva = 0x17C59C5
+disp_off = 0x16
+next_ip_off = 0x1A
+rva = 0x46FAF0
+
+[[global]]
+name = "Anim.ActionRequestCallbackSecond"
+site = "Anim.SetActionAnchor"
+site_rva = 0xC8AA23
+disp_off = 0x13
+next_ip_off = 0x17
+rva = 0x4D8F0
+
+[[global]]
+name = "Anim.ActionRequestCallback"
+site = "Anim.SetActionAnchor"
+site_rva = 0xC8AA23
+disp_off = 0x6
+next_ip_off = 0xA
+rva = 0x4D910
+
+[[global]]
+name = "BattleBay.FindChildByHashCallee"
+site = "BattleBay.EnjoyMenuDecide"
+site_rva = 0x1073620
+disp_off = 0x57
+next_ip_off = 0x5B
+rva = 0x5354A0
+
+[[global]]
+name = "BattleBay.SetNodeVisible"
+site = "BattleBay.LockPoolRead"
+site_rva = 0x1075381
+disp_off = 0x25
+next_ip_off = 0x29
+rva = 0x55AFD0
+
+[[global]]
+name = "Talk.IndexFindCallee"
+site = "Talk.IndexFind"
+site_rva = 0xF1817B
+disp_off = 0x1E
+next_ip_off = 0x22
+rva = 0xA4D60
+
+[[global]]
+name = "Anim.SetCharaAction"
+site = "Anim.SetActionAnchor"
+site_rva = 0xC8AA23
+disp_off = 0xAB
+next_ip_off = 0xAF
+rva = 0xB8A2B0
+
+[[offset]]
+name = "Battle.FieldBlockTypeFirst"
+value = 0xF
+doc = "Battle.EventBuild's battle types of a shot against a field player's block: 0xF..0x14 (+1 when the blocker uses a move), built by 0x14F0C70 and committed by Shot.FieldBlockCommit; types 7 / 8 / 9 are the shot itself (0x14F1FE0)"
+
+[[offset]]
+name = "Battle.FieldBlockTypeLast"
+value = 0x14
+doc = "the last field-block battle type (Battle.FieldBlockTypeFirst)"
+
+[[offset]]
+name = "Passive.UpdateModifiersOn"
+value = 0xFEED0
+doc = "the effect manager's byte whose bit 0 lets Passive.UpdateModifiers rebuild the modifier blocks this frame (its own `test byte [rcx+0xFEED0], 1` at +0x2D; v7.1.2: 0xFE788)"
+
+[[offset]]
+name = "Battle.MoveCommandTypes"
+value = 0x350908
+doc = "the command types Battle.CommandEventBuild builds a special move's scene for, one bit per type (3, 8, 11, 16, 18, 20, 21): its own test before it reads the move and its grade (the aura commands 0x16 / 0x17 are not in it)"
+
+[[offset]]
+name = "Battle.SecondSideTypeFirst"
+value = 0xA
+doc = "the command types whose scene shows the second side (slot +0xAC: the keeper or the blocker), 0xA..0x14: the keeper battles and the field blocks (the slot reader 0x14D7200 of Battle.CommandEventBuild); the other types show the first side unless +0x171 is 0"
+
+[[offset]]
+name = "Battle.SecondSideTypeLast"
+value = 0x14
+doc = "the last second-side command type (Battle.SecondSideTypeFirst)"
+
+[[offset]]
+name = "Battle.ShotTypeFirst"
+value = 7
+doc = "the command types of the shot itself, 7..9, built by 0x14F1FE0 (Battle.EventBuild)"
+
+[[offset]]
+name = "Battle.ShotTypeLast"
+value = 9
+doc = "the last shot command type (Battle.ShotTypeFirst)"
+
+[[offset]]
+name = "Match.TeamMemberSlots"
+value = 0x1D
+doc = "member records of a match team ([struct.MatchTeam] Members, each [struct.MatchTeamMember])"
+
+[[offset]]
+name = "Match.GoalListMax"
+value = 0x3C
+doc = "entries of a team's goal list ([struct.MatchGoalList] Goals, each [struct.MatchGoal]); later goals reuse the last"
+
+[[offset]]
+name = "Ball.OwnerTeam"
+value = 0x1498
+doc = "u8 of the ball-owner block: the team of the owner actor (Ball.Owner)"
+
+[[offset]]
+name = "Match.StartRequestInfo"
+value = 0x68
+doc = "the match info block inside a match request (Match.StartRequest 0x17C9400 reads its game id at request + 0x6C = +0x68 + MatchInfo.Game)"
+
+[[offset]]
+name = "Game.PlayMode"
+value = 0x2CAC6F
+doc = "u8 of the play data block ([g_gameRoot] + Game.RootPlayData): the play mode"
+
+[[offset]]
+name = "Party.MatchTeams"
+value = 0x1E0
+doc = "ptr of the party block ([g_gameRoot] + Game.RootParty): the two match teams, each [struct.PartyMatchTeam]"
+
+[[offset]]
+name = "Card.BankListCapacity"
+value = 0x1772
+doc = "rows a character bank list holds ([struct.CardBankList] Rows / Store)"
+
+[[offset]]
+name = "Party.MatchTeamMemberCount"
+value = 0x1D
+doc = "member records of a party match team ([struct.PartyMatchTeam] Members, each [struct.PartyMatchMember])"
+
+[[offset]]
+name = "Party.TeamSets"
+value = 0x17B8
+doc = "ptr of the party block ([g_gameRoot] + Game.RootParty): the physical team sets, each [struct.TeamSet]; read by scripts\\lib\\party_squads.lua"
+
+[[offset]]
+name = "Party.TeamSetCount"
+value = 0x10
+doc = "physical team sets of the party block (Party.TeamSets); Party.LogicalToPhysical answers 0 .. count - 1"
+
+[[offset]]
+name = "Party.ActiveTeamSet"
+value = 0x9F10
+doc = "u8 of the party block: vsUseTeamSet, the logical team set the match uses (CMND_GET_VS_USE_TEAM_SET)"
+
+[[offset]]
+name = "Party.StoryTeamSet"
+value = 0x9F13
+doc = "u8 of the party block: the VS team set the match uses in the story play mode (Game.PlayModeStory)"
+
+[[offset]]
+name = "Party.FirstUserTeamSet"
+value = 0x2
+doc = "logical team set of the first user dock (GetTeamDockNum's first dock outside the story play mode); the user docks are the transport slots of VRFW's team docks"
+
+[[offset]]
+name = "Party.UserTeamSets"
+value = 0xB
+doc = "user docks the game keeps (GetTeamDockNum 0xC50230: mov eax, 11): logical sets Party.FirstUserTeamSet .. + this - 1"
+
+[[offset]]
+name = "Party.ActiveTeamSets"
+value = 0x3
+doc = "u8 active-set bytes from Party.ActiveTeamSet: vs, esports, tournament (logical team sets the modes play)"
+
+[[offset]]
+name = "Party.OrganizedTeams"
+value = 0x2
+doc = "teams of a team set whose members carry the set's organized bit (team 0 and the 5v5 team 1; Party.SetOrganizedFlagBit)"
+
+[[offset]]
+name = "TeamInfo.NameBytes"
+value = 0x80
+doc = "bytes of a team's name at the start of [struct.TeamInfo] (teamName, up to TeamInfo.Members)"
+
+[[offset]]
+name = "Game.PlayModeStory"
+value = 0x2
+doc = "Game.PlayMode of the story: the game shows only the 2 story team sets as docks"
+
+[[offset]]
+name = "Party.TeamSetMemberCount"
+value = 0x1D
+doc = "member records of a team of a team set ([struct.TeamInfo] Members, each [struct.TeamSetMember])"
+
+[[offset]]
+name = "Match.ActorCount"
+value = 0x3A
+doc = "records of the match's actor table (Match.SoccerActors), each [struct.Actor] (its size is the stride); read by scripts\\lib\\actors.lua"
+
+[[offset]]
+name = "Game.RootPlayData"
+value = 0x69D0
+aliases = ["ROOT_PLAY_DATA"]
+
+[[offset]]
+name = "Game.RootShopTables"
+value = 0x6A38
+doc = "the shop manager: 64 shop slots of 0x64 bytes at +8, the per-shop visible-row tables at +0x1918 (core patch shop_rows)"
+
+[[offset]]
+name = "Game.RootShopData"
+value = 0x7C0
+doc = "the shop data (shop_config as loaded): shop records by id (Shop.Find), token groups by id (Shop.TokenGroupFind), each shop's raw rows (ShopRow); read by the shop list's cost cell 0x1199F50"
+
+[[offset]]
+name = "Game.DataBytes"
+value = 0xE2D020
+doc = "retail size of the game data object (allocation and clear in 0xD549C0; core patch shop_rows puts the raised tables right after it)"
+
+[[offset]]
+name = "Game.DataShopManager"
+value = 0xC0E000
+doc = "the shop manager inside the game data object (allocated by 0xD549C0, constructor 0xDBD0B0; core patch shop_rows)"
+
+[[offset]]
+name = "Game.RootCharaContainers"
+value = 0x69E0
+aliases = ["ROOT_CHARA_CONTAINERS"]
+
+[[offset]]
+name = "Game.RootItems"
+value = 0x69D8
+aliases = ["ROOT_ITEMS"]
+
+[[offset]]
+name = "Game.RootMatch"
+value = 0x6A60
+aliases = ["ROOT_MATCH"]
+
+[[offset]]
+name = "Game.RootParty"
+value = 0x69B0
+aliases = ["ROOT_PARTY"]
+
+[[offset]]
+name = "Game.RootEnjoyTeams"
+value = 0x8F0
+doc = "docs/internal/game-update-v7.2.1.md: [g_gameRoot] + this = the enjoy-mode team table (rows +0x108, count +0x110)"
+
+[[offset]]
+name = "Game.RootSkillTable"
+value = 0x950
+doc = "docs/internal/game-update-v7.2.1.md: [g_gameRoot] + this = the skill table SkillInfoFind takes"
+
+[[offset]]
+name = "Game.RootPhaseStatus"
+value = 0x69C8
+doc = "docs/internal/game-update-v7.2.1.md: [g_gameRoot] + this = the story phase status (CGDDPhaseStatus, save block 3)"
+
+[[offset]]
+name = "Game.RootSettings"
+value = 0x6A58
+doc = "docs/internal/game-update-v7.2.1.md: [g_gameRoot] + this = the game settings object (match speed +0x72, original names +0x7D)"
+
+[[offset]]
+name = "Game.RootKizunaTown"
+value = 0x6AE0
+doc = "docs/internal/game-update-v7.2.1.md: [g_gameRoot] + this = the avatar editor's store (CGDDCharaEditStatus, save block 0x13: struct Kizuna; its saved entries and the save's avatar +0x15610)"
+
+[[offset]]
+name = "Game.RootRoutePieces"
+value = 0xAF8
+doc = "the Chronicle board's piece manager: rows +0x70 (0x70 bytes each: +0x4 piece id, +0xA statusFlagIndex), count +0x78, vtable +0x10 = loaded (read by the piece info and piece index commands, 0xC03440 / 0xC02800)"
+
+[[offset]]
+name = "Game.RootFlags"
+value = 0x69C0
+doc = "the save's flag block"
+
+[[offset]]
+name = "Game.RootMatchResult"
+value = 0x6A00
+doc = "the match's obtained list and result block"
+
+[[global]]
+name = "Match.RngStreams"
+site = "Match.RngReseed"
+site_rva = 0x1660840
+disp_off = 0x17
+next_ip_off = 0x1B
+rva = 0x220E1A8
+doc = "docs/game/modes/bb-p2p-lockstep.md"
+
+[[global]]
+name = "Ai.ConditionContext"
+site = "Ai.ConditionZoneOwnDribbleTime"
+site_rva = 0x18477F0
+disp_off = 0x9
+next_ip_off = 0xD
+rva = 0x220DFE0
+
+[[global]]
+name = "Render.CapturePool"
+site = "Render.SetCaptureGrid"
+site_rva = 0x1786620
+disp_off = 0x3
+next_ip_off = 0x7
+rva = 0x220D6C0
+doc = "The menu capture render-texture pool (ptr): cells at +0x8 (0x38 bytes: handle +0x8, key +0x1C, live +0x31, shown +0x32), cell count +0xC0 (u16)"
+
+[[global]]
+name = "Render.TargetManager"
+site = "Render.GetTarget"
+site_rva = 0x1726B20
+disp_off = 0x3
+next_ip_off = 0x7
+rva = 0x220D648
+doc = "The render target slots (ptr): 12 x 0x70 bytes, +0x58 texture, +0x68 users"
+
+[[global]]
+name = "Camera.ExternalConfig"
+site = "Camera.GetConfig"
+site_rva = 0x590890
+disp_off = 0x23
+next_ip_off = 0x27
+rva = 0x1E9EDD0
+doc = "The external camera config object ([struct.CameraConfig]): the `lea rax` of its static getter"
+
+[[global]]
+name = "Render.System"
+site = "Render.GetSystem"
+site_rva = 0x134B820
+disp_off = 0x23
+next_ip_off = 0x27
+rva = 0x23D6D50
+doc = "The render system static ([struct.RenderSystem]): the `lea rax` of its static getter"
+
+[[global]]
+name = "Render.Settings"
+site = "Render.GetSettings"
+site_rva = 0x97D80
+disp_off = 0x23
+next_ip_off = 0x27
+rva = 0x22E2F00
+doc = "The render settings static ([struct.RenderSettings]): the `lea rax` of its static getter"
+
+[[global]]
+name = "Render.RenderTexturePropertyVtable"
+anchor = { class = "game::CRenderTextureProperty" }
+rva = 0x1A64580
+doc = "The CRenderTextureProperty vtable: slot 2 the draw message (0x176B6C0), slot 3 the frame message (0x176BBF0)"
+
+[[global]]
+name = "Scene.ObjectRoot"
+site = "Scene.NpcDeleteAll"
+site_rva = 0x17E7F70
+disp_off = 0xF
+next_ip_off = 0x13
+rva = 0x220D5D0
+doc = "docs/framework/menu-scene.md"
+
+[[offset]]
+name = "Scene.ObjectRootNpcManager"
+value = 0x58
+
+[[offset]]
+name = "Scene.RootNpcConfig"
+value = 0x438
+
+[[offset]]
+name = "Scene.RootNpcTable"
+value = 0x69B8
+doc = "[g_gameRoot] + this = the NPC table the map's NPC manager reads (Scene.RootNpcConfig 0x438)"
+
+[[offset]]
+name = "Scene.GameDataAllocator"
+value = 0x14
+
+[[offset]]
+name = "Scene.GameDataParseCallback"
+value = 0x20
+
+[[offset]]
+name = "Scene.GameDataReleaseCallback"
+value = 0x28
+
+[[offset]]
+name = "Scene.NpcManagerUpdatingSlot"
+value = 0x48
+
+[[offset]]
+name = "Scene.NpcManagerDeleteAllSlot"
+value = 0x60
+
+[[offset]]
+name = "Scene.NpcSpawnRadius"
+value = 0x8C0
+
+[[offset]]
+name = "Scene.NpcDespawnRadius"
+value = 0x8C8
+
+[[offset]]
+name = "Scene.NpcSpawnHeight"
+value = 0x8C4
+
+[[offset]]
+name = "Scene.NpcDespawnHeight"
+value = 0x8CC
+
+[[offset]]
+name = "Scene.NpcEntries"
+value = 0x348
+
+[[offset]]
+name = "Scene.NpcEntryFirst"
+value = 0x350
+
+[[offset]]
+name = "Scene.NpcEntryLinks"
+value = 0x35C
+
+[[offset]]
+name = "Scene.NpcEntryEnd"
+value = 0x364
+
+[[offset]]
+name = "Scene.NpcEntrySize"
+value = 0x430
+
+[[offset]]
+name = "Scene.NpcEntryCharaSlot"
+value = 0x20
+
+[[offset]]
+name = "Scene.NpcEntryPosition"
+value = 0x70
+
+[[offset]]
+name = "Scene.NpcCharaTable"
+value = 0x60
+
+[[offset]]
+name = "Scene.NpcCharaSize"
+value = 0x180
+
+[[offset]]
+name = "Scene.NpcCharaActive"
+value = 0x128
+
+[[offset]]
+name = "Scene.NpcCharaModel"
+value = 0x28
+
+[[global]]
+name = "Scene.CharaObjectRoot"
+site = "Scene.NpcUpdateObjects"
+site_rva = 0x17EB6F0
+disp_off = 0x11
+next_ip_off = 0x15
+rva = 0x220D730
+doc = "docs/framework/menu-scene.md"
+
+[[offset]]
+name = "Scene.CharaObjects"
+value = 0x50
+
+[[offset]]
+name = "Scene.CharaObjectSize"
+value = 0x1460
+
+[[offset]]
+name = "Scene.CharaObjectBase"
+value = 0x10
+
+[[offset]]
+name = "Scene.CharaObjectHandle"
+value = 0x70
+
+[[offset]]
+name = "Scene.CharaObjectCount"
+value = 0x280
+
+[[offset]]
+name = "Scene.CharaObjectFlags"
+value = 0x60
+doc = "a character object (Scene.CharaObjects + index x Scene.CharaObjectSize + Scene.CharaObjectBase) + this: its flags (u8)"
+
+[[offset]]
+name = "Scene.CharaObjectChara"
+value = 0x98
+doc = "a character object + this: its chara id (u32), what LOAD_ACTOR_CHARA kind 0 (0xF41930) matches crc32(model) with"
+
+[[offset]]
+name = "Scene.CharaObjectPosition"
+value = 0x30
+doc = "a character object + this: its world position (3 x f32), saved into the event actor record by the event setup 0xF12490"
+
+[[offset]]
+name = "Scene.CharaObjectYaw"
+value = 0x44
+doc = "a character object + this: its rotation (f32), saved by the event setup 0xF12490 (record +0x268) and put back by the event end 0xF138A0 through Scene.CharaObjectPlace + 0xC"
+
+[[offset]]
+name = "Scene.CharaObjectScale"
+value = 0x50
+doc = "a character object + this: its scale (3 x f32), saved by the event setup 0xF12490 (record +0x26C) and written back here by the event end 0xF138A0 (with Scene.CharaObjectScaleSet = 1)"
+
+[[offset]]
+name = "Scene.CharaObjectPlace"
+value = 0x2B0
+doc = "a character object + this: the place its next update moves it to (3 x f32 position, then f32 rotation at +0xC), applied when Scene.CharaObjectPlaceSet is 1 (the write-back of the event end 0xF138A0)"
+
+[[offset]]
+name = "Scene.CharaObjectPlaceSet"
+value = 0x2C8
+doc = "a character object + this: u8, 1 = apply Scene.CharaObjectPlace on its next update"
+
+[[offset]]
+name = "Scene.CharaObjectScaleSet"
+value = 0x2C4
+doc = "a character object + this: u8, 1 = its scale (Scene.CharaObjectScale) was written and is applied on its next update"
+
+[[offset]]
+name = "Event.ActorId"
+value = 0x4
+doc = "an event actor record (Event slot actors, stride 0x2F0) + this: its actor id (u32, crc32 of its name; 0xF12490 passes it on)"
+
+[[offset]]
+name = "Scene.CharaObjectRenderProperty"
+value = 0x7C0
+doc = "a character object + this: its CharaRenderProperty (ptr, [struct.CharaRenderProperty])"
+
+[[offset]]
+name = "Scene.CharaObjectUniform"
+value = 0x708
+doc = "a character object + this: the uniform its match model was built with (u32, a uniform name id; 0 = the team's)"
+
+[[offset]]
+name = "Scene.CharaObjectLookFlags"
+value = 0x716
+doc = "a character object + this: its match look flags (u8, Render.CreateMatchCharaModel): 1 = the alternate kit, 2 = the keeper kit"
+
+[[offset]]
+name = "Scene.CharaRecordTypeFlags"
+value = 0x1B0
+doc = "docs/game/engine/scene-chara-faces.md: u32: the create request's type flags (CMND_CREATE_SCN_CHARA argument 2: 1 = 0x400, 2 = 4 as an NPC)"
+
+[[offset]]
+name = "Scene.CharaRecordBuildFlags"
+value = 0x1F0
+doc = "docs/game/engine/scene-chara-faces.md: u16: the build's component flags (bit 15 / 0x1F1 bit 0 = the facial component)"
+
+[[offset]]
+name = "Scene.CharaRecordFaceId"
+value = 0x5B8
+doc = "docs/game/engine/scene-chara-faces.md: u32: the chara_model face id the build sends to the facial component (message 0xB52EC67F)"
+
+[[offset]]
+name = "Scene.CharaRecordFacial"
+value = 0x778
+doc = "docs/game/engine/scene-chara-faces.md: ptr: the character's CCharaFacial component"
+
+[[offset]]
+name = "Facial.Owner"
+value = 0x8
+doc = "docs/game/engine/scene-chara-faces.md: ptr: the component's object"
+
+[[offset]]
+name = "Facial.TextureSlot"
+value = 0xB8
+doc = "docs/game/engine/scene-chara-faces.md: u32: the face texture slot of the material set"
+
+[[offset]]
+name = "Facial.TextureVariant"
+value = 0xBC
+doc = "docs/game/engine/scene-chara-faces.md: u8: the face texture variant in use (0xFF = the model's own)"
+
+[[offset]]
+name = "Facial.PlayingLip"
+value = 0x11C
+doc = "docs/game/engine/scene-chara-faces.md: u32: the lip motion playing"
+
+[[offset]]
+name = "Facial.EmotionDefault"
+value = 0x1A4
+doc = "docs/game/engine/scene-chara-faces.md: u32: m_emotionDefaultAnimeName"
+
+[[offset]]
+name = "Facial.EmotionWeight"
+value = 0x1A8
+doc = "docs/game/engine/scene-chara-faces.md: f32: m_emotionDefaultWeight"
+
+[[offset]]
+name = "Facial.LipCurrent"
+value = 0x1AC
+doc = "docs/game/engine/scene-chara-faces.md: u32: m_lipsyncTalkAnimeName (CMND_SET_MOTION_FACIAL sets it)"
+
+[[offset]]
+name = "Facial.LipDefault"
+value = 0x1B0
+doc = "docs/game/engine/scene-chara-faces.md: u32: m_lipsyncDefaultAnimeName"
+
+[[offset]]
+name = "Facial.LipBlend"
+value = 0x1B4
+doc = "docs/game/engine/scene-chara-faces.md: f32: m_autoLipTime, the blend time CMND_SET_MOTION_FACIAL sets (0.3)"
+
+[[offset]]
+name = "Facial.Override"
+value = 0x22C
+doc = "docs/game/engine/scene-chara-faces.md: u32: an override motion in play (0 = none)"
+
+[[offset]]
+name = "Facial.LayerNo"
+value = 0x234
+doc = "docs/game/engine/scene-chara-faces.md: u8: m_facialLayerNo, then the flag bytes 0x235-0x23B"
+
+[[offset]]
+name = "Facial.MaterialSet"
+value = 0x23C
+doc = "docs/game/engine/scene-chara-faces.md: u8: the material set the face texture slot is in"
+
+[[offset]]
+name = "Object.ModelLink"
+value = 0xF0
+doc = "docs/game/engine/scene-chara-faces.md: ptr: the object's model link (model = link - Object.ModelLinkBack)"
+
+[[offset]]
+name = "Object.ModelLinkBack"
+value = 0x60
+doc = "docs/game/engine/scene-chara-faces.md: the model's offset before its link"
+
+[[offset]]
+name = "Model.LodDistances"
+value = 0x1A8
+doc = "docs/game/engine/scene-chara-faces.md: ptr: f32 squared LOD distances (gmdCObjModelLodInfo)"
+
+[[offset]]
+name = "Model.CameraDistance"
+value = 0x2EC
+doc = "docs/game/engine/scene-chara-faces.md: f32: the camera distance the dynamic anime fades by [hyp]"
+
+[[offset]]
+name = "Model.MaterialSetCount"
+value = 0x2FA
+doc = "docs/game/engine/scene-chara-faces.md: u8: material sets"
+
+[[offset]]
+name = "Model.LodMax"
+value = 0x301
+doc = "docs/game/engine/scene-chara-faces.md: u8: the highest LOD level"
+
+[[offset]]
+name = "Model.LodCount"
+value = 0x302
+doc = "docs/game/engine/scene-chara-faces.md: u8: LOD distances"
+
+[[offset]]
+name = "Model.LodLevel"
+value = 0x303
+doc = "docs/game/engine/scene-chara-faces.md: u8: the LOD level the selection starts from [hyp]"
+
+[[offset]]
+name = "Model.MaterialSets"
+value = 0x1E0
+doc = "docs/game/engine/scene-chara-faces.md: ptr: the material sets"
+
+[[offset]]
+name = "Model.MaterialSetSize"
+value = 0x1D0
+doc = "docs/game/engine/scene-chara-faces.md: bytes per material set"
+
+[[offset]]
+name = "Model.MaterialSetMeshVisible"
+value = 0x108
+doc = "a material set + this: ptr to its mesh visibility bits (bit i = mesh i drawn; writers Model.SetMeshVisible 0x5126F0 / 0x563850, tested by the draw passes 0xFA4C10 and 0xFB1060)"
+
+[[offset]]
+name = "Model.MaterialSetMeshCount"
+value = 0x16C
+doc = "a material set + this: u16 meshes (bits of Model.MaterialSetMeshVisible)"
+
+[[offset]]
+name = "Model.MaterialSetMeshAlpha"
+value = 0x118
+doc = "a material set + this: ptr to one f32 alpha per mesh (Model.MaterialSetMeshCount of them; the draw pass 0xFA4C10 writes 1.0 into it)"
+
+[[offset]]
+name = "Model.SkeletonFlags"
+value = 0x25E
+doc = "u8: bit 0 = the model has a skeleton the animation evaluates (Anim.PoseEvaluate 0x4FEB90 evaluates channel 0 and writes the local pose only with it)"
+
+[[offset]]
+name = "Model.SkeletonFrozen"
+value = 0x30D
+doc = "u8: set and Model.SkeletonFrozenOverride clear = Anim.PoseEvaluate 0x4FEB90 skips the skeleton channel (the local pose keeps its last value)"
+
+[[offset]]
+name = "Model.SkeletonFrozenOverride"
+value = 0x30E
+doc = "u8: set = the skeleton channel is evaluated although Model.SkeletonFrozen is set (0x500C10 sets it when a clip changes)"
+
+[[offset]]
+name = "Anim.ComponentChannelClips"
+value = 0x16C
+doc = "an animation component (gmdCAnimation) + this: u32 x 5, the clip handle of each channel (0 skeleton, 1 material, 2 uv, 3, 4); Anim.PoseEvaluate 0x4FEB90 skips a channel whose handle is 0"
+
+[[offset]]
+name = "Anim.ComponentLayers"
+value = 0x18E
+doc = "an animation component + this: u8, its layer count; 0 = Anim.PoseEvaluate 0x4FEB90 evaluates nothing"
+
+[[offset]]
+name = "Anim.ComponentChannelMask"
+value = 0x190
+doc = "an animation component + this: u32, bit k = channel k (Anim.ComponentChannelClips) is evaluated by Anim.PoseEvaluate 0x4FEB90"
+
+[[offset]]
+name = "Anim.ComponentActive"
+value = 0x198
+doc = "an animation component + this: u8, 0 = Anim.PoseEvaluate 0x4FEB90 returns at once"
+
+[[offset]]
+name = "Object.DrawFlags"
+value = 0x7C
+doc = "a scene object + this: u16 draw flags; drawn while every object up its parent chain (Object.Parent, up to one with bit 7 or the root) has bit 0 set and bit 3 clear (the object update 0x1813910)"
+
+[[offset]]
+name = "Object.Parent"
+value = 0xC0
+doc = "a scene object + this: ptr to its parent scene object (0 = root); its first child is at +0xC8, the next sibling at +0xD8"
+
+[[offset]]
+name = "Ball.CharaObjectHandle"
+value = 0x1910
+doc = "the match ball + this: u32 handle of its Soccer_Ball character object (Scene.CharaObjects); the record's Scene.CharaRecordObjectRef names the scene object that draws the ball model"
+
+[[global]]
+name = "Scene.CharaFacialVtable"
+anchor = { class = "game::CCharaFacial" }
+rva = 0x19B8BE0
+doc = "docs/game/engine/scene-chara-faces.md"
+
+[[global]]
+name = "Scene.ObjectTable"
+site = "Scene.ObjectFromRef"
+site_rva = 0xFE4740
+disp_off = 0x3
+next_ip_off = 0x7
+rva = 0x220D5E0
+doc = "the scene object table: an object reference (id, index) names the entry at +0x10 + index x 0x18 ({ id, index, object }) while the entry's id and index are equal; count +0x2C (i16)"
+
+[[offset]]
+name = "Scene.CharaRecordObjectRef"
+value = 0x74
+doc = "a character record's scene object reference (u32 id, u32 index): FUN 0xFDA1B0 resolves it through Scene.ObjectTable"
+
+[[offset]]
+name = "Scene.ObjectTableEntries"
+value = 0x10
+
+[[offset]]
+name = "Scene.ObjectTableCount"
+value = 0x2C
+
+[[offset]]
+name = "Scene.ObjectTableStride"
+value = 0x18
+
+[[offset]]
+name = "Scene.ObjectProperties"
+value = 0xE8
+doc = "a scene object's property list: nodes linked by +0x10, the type (crc32 of the class name) at +0x20 (the getter 0x4425E0 for CCharaEdgeProperty)"
+
+[[offset]]
+name = "Property.Next"
+value = 0x10
+
+[[offset]]
+name = "Property.Type"
+value = 0x20
+
+[[offset]]
+name = "CharaEdge.Color"
+value = 0xB0
+doc = "CCharaEdgeProperty's CharaEdgeParam.EdgeColor (4 x f32, RGBA)"
+
+[[offset]]
+name = "CharaEdge.Pixel"
+value = 0xC8
+doc = "CCharaEdgeProperty's CharaEdgeParam.EdgePixel (f32: the edge's width in pixels)"
+
+[[offset]]
+name = "CharaEdge.Enable"
+value = 0xD4
+doc = "CCharaEdgeProperty's m_isEnableEdge (u8)"
+
+[[offset]]
+name = "CharaEdge.UseParam"
+value = 0xD5
+doc = "CCharaEdgeProperty's m_isUseCharaEdgeParam (u8: the property's own CharaEdgeParam instead of the scene's)"
+
+[[offset]]
+name = "CharaEdit.SkinColor"
+value = 0x1C0
+doc = "CCharaEditParam's m_skin_color (4 x f32 RGBA = record byte / 255; reflection 0x7C580): the chara colour pass 0x1810D20 writes it (colour slot 0) from the model record's skin word +0x04 (docs/framework/transform-runtime.md §6)"
+
+[[offset]]
+name = "CharaEdit.SkinColorCopy"
+value = 0x3A0
+doc = "CCharaEditParam: the second skin colour (4 x f32) that 0x1810D20 and 0x1731140 always write together with m_skin_color, same value (not reflected)"
+
+[[offset]]
+name = "Facial.ClipTextureChannel"
+value = 0x191
+doc = "docs/game/engine/scene-chara-faces.md: u8: CCharaFacial's late update (0xBD2930) reads the body clip's face texture channel and swaps the expression texture only while this is set"
+
+[[offset]]
+name = "Game.RootHeader"
+value = 0x6A40
+doc = "[g_gameRoot] + this = the CGDDHeaderData object (HEADERSAVE, the load-menu summary)"
+
+[[offset]]
+name = "Game.RootSpiritStock"
+value = 0x6AE8
+doc = "[g_gameRoot] + this = the spirit stock (containers at +8 + kind * 8)"
+
+[[offset]]
+name = "Game.RootAuraTable"
+value = 0x990
+doc = "[g_gameRoot] + this = the aura skill table GetAuraSkillInfo searches"
+
+[[offset]]
+name = "Game.RootSkillReplaceConfig"
+value = 0x958
+doc = "[g_gameRoot] + this = skill_info_replace_config (goal event replace rows +0xB0, count +0xB8)"
+
+[[offset]]
+name = "Game.RootSoccerGameTable"
+value = 0x918
+doc = "[g_gameRoot] + this = the soccer game table (game infos +0x48, difficulty rows +0x68)"
+
+[[offset]]
+name = "Game.RootUniformTable"
+value = 0xA18
+doc = "[g_gameRoot] + this = the uniform table"
+
+[[offset]]
+name = "Game.RootCameraConfig"
+value = 0xA10
+doc = "[g_gameRoot] + this = the soccer camera config (rows +0x70, count +0x78)"
+
+[[offset]]
+name = "Match.SceneMode"
+value = 0x751
+doc = "[g_sceneSoccer] + this = u8 soccer mode (what CMND_IS_SOCCER_MODE reads)"
+
+[[offset]]
+name = "Match.SceneClock"
+value = 0x728
+doc = "[g_sceneSoccer] + this = f32 game seconds of the current half"
+
+[[offset]]
+name = "Match.SceneShotHistory"
+value = 0x138
+doc = "[g_sceneSoccer] + this = the shot history (chain records)"
+
+[[offset]]
+name = "Match.SceneFlags"
+value = 0x544
+doc = "[g_sceneSoccer] + this = the match flags (bit 0x80 = special goal reserved)"
+
+[[offset]]
+name = "Match.SceneCameraFlags"
+value = 0x54C
+doc = "[g_sceneSoccer] + this = the flags the match camera reads"
+
+[[offset]]
+name = "Match.SceneReservedEvent"
+value = 0x734
+doc = "[g_sceneSoccer] + this = the reserved goal event id"
+
+[[offset]]
+name = "Match.SceneCommandQueue"
+value = 0xC0
+doc = "[g_sceneSoccer] + this = the scene command queue"
+
+[[offset]]
+name = "Match.SceneSeedTable"
+value = 0xF0
+doc = "[g_sceneSoccer] + this = the match random seed table"
+
+[[offset]]
+name = "Match.SceneInputControls"
+value = 0xC8
+doc = "[g_sceneSoccer] + this = the input controllers"
+
+[[offset]]
+name = "Match.PlayControlFlags"
+value = 0x326C
+doc = "play control object + this = its flags"
+
+[[offset]]
+name = "Net.ManagerInitBytes"
+value = 0x15E6C
+doc = "net manager + this = its init bytes"
+
+[[offset]]
+name = "Net.ManagerInitFailed"
+value = 0x15E67
+doc = "net manager + this = u8 init failed"
+
+[[offset]]
+name = "Net.ManagerRefused"
+value = 0x15E65
+doc = "net manager + this = u8 refused"
+
+[[offset]]
+name = "BattleBay.GridMenuChoosingOne"
+value = 0x899
+doc = "Battle Bay grid menu + this = u8 choosing (one player)"
+
+[[offset]]
+name = "BattleBay.GridMenuCampaign"
+value = 0x8A5
+doc = "Battle Bay grid menu + this = u8 campaign"
+
+[[offset]]
+name = "BattleBay.GridMenuCpuDone"
+value = 0x8B5
+doc = "Battle Bay grid menu + this = u8 CPU done"
+
+[[offset]]
+name = "BattleBay.GridMenuLockPool"
+value = 0x248
+doc = "Battle Bay grid menu + this = the free padlock deque"
+
+[[offset]]
+name = "BattleBay.GridMenuLockPoolSize"
+value = 0x270
+doc = "Battle Bay grid menu + this = the free padlock deque's size"
+
+[[offset]]
+name = "BattleBay.GridMenuSlots"
+value = 0x278
+doc = "Battle Bay grid menu + this = the 28 slot records (0x38 bytes each)"
+
+[[offset]]
+name = "BattleBay.GridMenuP1Slot"
+value = 0x8A0
+doc = "Battle Bay grid menu + this = i16 slot of the 1P team"
+
+[[offset]]
+name = "BattleBay.GridMenuP1Done"
+value = 0x8B4
+doc = "Battle Bay grid menu + this = u8 1P decided"
+
+[[offset]]
+name = "BattleBay.GridMenuSize"
+value = 0x8C0
+doc = "Battle Bay grid menu: the object's size (its constructor's allocation)"
+
+[[offset]]
+name = "Save.CharaStatusSize"
+value = 0x85C9A8
+doc = "CGDDCharaStatus (save block 0x05): the object's size (the game data constructor 0x1D2A60 places the next member this far after it; its Load 0xD8C6B0 refreshes the characters of containers +0x08 +0x10 +0x40 +0x48)"
+
+[[global]]
+name = "Save.HeaderDataVtableRva"
+anchor = { class = "game::CGDDHeaderData" }
+rva = 0x19E7990
+doc = "The CGDDHeaderData vtable (RTTI .?AVCGDDHeaderData@game@@)"
+
+[[global]]
+name = "Match.InPlayVtableRva"
+anchor = { class = "game::soccerscene::InPlayState" }
+rva = 0x1A47080
+doc = "The InPlay state vtable (its slot 2 holds Match.InPlayUpdate 0x14504B0)"
+
+[[global]]
+name = "Scene.SoccerVtableRva"
+anchor = { class = "game::CSceneSoccer" }
+rva = 0x1A46CB0
+doc = "The CSceneSoccer vtable (its slots map to v7.1.2's)"
+
+[[offset]]
+name = "Match.PlayControlZoneElapsed"
+value = 0x9E4
+doc = "play control object + this = the zone's elapsed time (Ai.ConditionZoneElapsedTime 0x18476E0)"
+
+[[offset]]
+name = "Match.PlayControlDirectShot"
+value = 0xDA
+doc = "play control object + this = the «direct shot needed» byte (Ai.ConditionNeedDirectShot 0x1848CD0)"
+
+[[offset]]
+name = "Match.PlayControlWallSlots"
+value = 0x570
+doc = "play control object + this = the zone's defence-wall slots (CreateDefenseWall 0x15546D0)"
+
+[[offset]]
+name = "Render.MatchLookUniformBelowRbp"
+value = 0x40
+doc = "the model descriptor's uniform at Render.MatchLookUniform"
+
+[[offset]]
+name = "Image.FaceIconModelBelowRbp"
+value = 0x80
+doc = "BuildFaceIconComposite at Image.FaceIconUniform: the character's CHARA_MODEL_INFO record pointer [rbp-80h] (its +0x9F read at 0x1058D16)"
+
+[[offset]]
+name = "Image.FaceIconSlotBelowRbp"
+value = 0x88
+doc = "BuildFaceIconComposite's icon slot pointer [rbp-88h] = [rsp+78h]"
+
+[[offset]]
+name = "Image.FaceIconPathAboveRbp"
+value = 0x40
+doc = "BuildFaceIconComposite's face icon path buffer"
+
+[[offset]]
+name = "Image.FaceIconUniformFrame"
+value = 0x44
+doc = "BuildFaceIconComposite's uniform id at Image.FaceIconUniform"
+
+[[offset]]
+name = "Image.FaceIconVariantFrame"
+value = 0x70
+doc = "BuildFaceIconComposite at Image.FaceIconUniform: the uniform variant (u32) is [rsp + this]"
+
+[[offset]]
+name = "Image.FaceIconRowArgFrame"
+value = 0x4D
+doc = "BuildFaceIconComposite's Team.UniformModelRow fifth argument at Image.FaceIconUniform"
+
+[[offset]]
+name = "Image.FaceIconKeeperFrame"
+value = 0x40
+doc = "BuildFaceIconComposite at Image.FaceIconUniform: the keeper flag (u8) is [rsp + this]"
+
+[[offset]]
+name = "Effect.BallAuraCallbackTableRva"
+value = 0x1E742A8
+doc = "RVA of the ball aura callback table {fn, crc32(name), 0} x 6 of eff_chr_trigger"
+
+[[offset]]
+name = "Effect.AnimTrackStride"
+value = 0xB8
+doc = "bytes per track of an effect object's gmdCAnimation track manager ([anim+0xA0]+8, tracks [mgr+8]); TrackUpdate 0x515B20"
+
+[[offset]]
+name = "Effect.AnimTrackClip"
+value = 0x08
+doc = "a gmdCAnimation track's clip id (0 = a free track); TrackUpdate 0x515B20"
+
+[[offset]]
+name = "Effect.AnimTrackFrame"
+value = 0x30
+doc = "a gmdCAnimation track's current frame (f32): frame += dt x fps x speed; TrackUpdate 0x515B20"
+
+[[offset]]
+name = "Effect.AnimTrackFps"
+value = 0x50
+doc = "a gmdCAnimation track's frames per second (f32); TrackUpdate 0x515B20"
+
+[[offset]]
+name = "Effect.AnimTrackSpeed"
+value = 0x54
+doc = "a gmdCAnimation track's playback speed (f32, 1 = native, 0 = held); TrackUpdate 0x515B20"
+
+[[offset]]
+name = "Effect.AnimTrackStartFrame"
+value = 0x4C
+doc = "a gmdCAnimation track's clip start frame (u16): the frame stays in [start, end]; TrackUpdate 0x515B20"
+
+[[offset]]
+name = "Effect.AnimTrackEndFrame"
+value = 0x4E
+doc = "a gmdCAnimation track's clip end frame (u16); TrackUpdate 0x515B20"
+
+[[offset]]
+name = "Effect.AnimTrackFlags"
+value = 0x2C
+doc = "a gmdCAnimation track's play flags (u32: 0x10 holds at the end instead of wrapping, 0x100 skips one advance); TrackUpdate 0x515B20"
+
+[[offset]]
+name = "Effect.AnimTrackLeader"
+value = 0x20
+doc = "a gmdCAnimation track's leader track handle (u32, 0 = none): a follower copies the leader's progress instead of its own speed; TrackUpdate 0x515B20"
+
+[[offset]]
+name = "Effect.AnimTrackDurationSync"
+value = 0xA4
+doc = "a gmdCAnimation track's duration sync flag (u8): the game rewrites the track's speed every update to match its blend group; TrackUpdate 0x515B20"
+
+[[offset]]
+name = "Effect.ComponentClipIndex"
+value = 0xC5
+doc = "CEffectObjComponent's current clip number (u8: 0 in, 1 loop, 2 out); its update 0x5239C0 moves on when every track of the clip ended, Effect.ClipStart 0x523F80 starts it"
+
+[[offset]]
+name = "Ball.SceneObject"
+value = 0x8
+doc = "the match ball's scene object (pointer): its position (Scene.ObjectPosition) is what the ball model and the effects parented to it are drawn at; the ball's mover step 0x1495740 writes it from the ball position +0x15F0 with Effect.ObjectSetVec4"
+
+[[offset]]
+name = "Scene.ObjectPosition"
+value = 0x30
+doc = "a scene object's position (vec4; scale +0x10, rotation +0x20), written through Effect.ObjectSetVec4"
+
+[[offset]]
+name = "Effect.ComponentClipTable"
+value = 0x7C
+doc = "CEffectObjComponent's clips in / loop / out (0xC bytes each: clip crc u32, mode u8 at +4, play flags u32 at +8); Effect.ClipStart 0x523F80"
+
+[[offset]]
+name = "Match.InPlayZoneRequestRva"
+value = 0x14507F4
+doc = "InPlayState::Update 0x14504B0's zone request (the same 7 bytes, jmp to 0x14511AF)"
+
+[[offset]]
+name = "Match.GoalStateMatchEndRva"
+value = 0x144B94B
+doc = "GoalState::Update 0x144B4F0's «match ends after this goal» store (the same 7 bytes)"
+
+[[offset]]
+name = "Match.CommitRestartRva"
+value = 0x16E0150
+doc = "CommitRestart (the same head and body +0x14; restart record +0x168 unchanged)"
+
+[[global]]
+name = "Anim.CharaActionImplSoccerVtableRva"
+anchor = { class = "game::CharaActionImplSoccer" }
+rva = 0x19BFCB8
+doc = "The game::CharaActionImplSoccer vtable (RTTI checked; state +0x130, motion object +0x748 / +0x2810 / +0x120 / +0x1850 unchanged)"
+
+[[global]]
+name = "Anim.CharaActionImplNormalVtableRva"
+anchor = { class = "game::CharaActionImplNormal" }
+rva = 0x19BFE28
+doc = "The game::CharaActionImplNormal vtable (RTTI checked; state +0x200 unchanged)"
+
+[[offset]]
+name = "Match.PlayControlPhase"
+value = 0x84E
+doc = "play control object + this = the zone's phase byte (6 = the keeper's save choice; zone press handler 0x15BA2D0)"
+
+[[offset]]
+name = "Camera.ChaseLookupCall"
+value = 0x4D
+doc = "Camera.BuildChase + this = the call of the chase controller lookup (callee 0xB7D4D0)"
+
+[[global]]
+name = "Match.DashStatusTable"
+site = "Match.DashStatusRecordRead"
+site_rva = 0x15EB0EB
+disp_off = 0x15
+next_ip_off = 0x19
+rva = 0x1A53700
+doc = "u32[4] status hashes by dash type (1 dash, 2 dash attack, 3 the dasher's teammates); TeamDashStart / TeamDashEnd"
+
+[[global]]
+name = "Match.NoPosition"
+site = "Match.DashStatusRecordRead"
+site_rva = 0x15EB0EB
+disp_off = 0x23
+next_ip_off = 0x27
+rva = 0x23AFEB0
+doc = "the engine's «no position» f32x4 (AI action records, status records)"
+
+[[global]]
+name = "Match.GoAheadActiveTime"
+site = "Input.GoAheadActiveTimeRead"
+site_rva = 0x15AA765
+disp_off = 0x8
+next_ip_off = 0xC
+rva = 0x22C5F98
+doc = "f32 CSoccerGlobalParam goAheadActiveTime (s, retail 4.0): how long one go-ahead order and its arrows last"
+
+[[global]]
+name = "Match.ActorPosFallback"
+site = "Match.GetActorPos"
+site_rva = 0x157B5C0
+disp_off = 0x9B
+next_ip_off = 0x9F
+rva = 0x23AFEB0
+doc = "v7.2.1: the same `lea rax, [rip+X]` at +0x98 of GetActorPos"
+
+[[global]]
+name = "Anim.CameraAnimeCtrlVtableRva"
+anchor = { class = "game::CGameCameraAnimeCtrl" }
+rva = 0x19BE9B8
+doc = "The game::CGameCameraAnimeCtrl vtable (RTTI name checked)"
+
+[[offset]]
+name = "Ai.DribbleScoreRva"
+value = 0x14A11D0
+doc = "RVA of DribbleScore: record 8 (action 0xC) of the AI score table 0x1E81270; the same 545-byte function"
+
+[[offset]]
+name = "Scene.SoccerAiMode"
+value = 0x552
+doc = "[g_sceneSoccer] + this: the user's team AI mode (u8, 0 = manual); v7.2.1 reads it as the block +0x548, byte +0xA (FocusBattle command check 0x1503DD0)"
+
+[[offset]]
+name = "Effect.RootTriggerTables"
+value = 0x2B8
+doc = "[g_gameRoot] + this: the character-effect trigger tables (FUN_140ed8ce0); +0x48 the trigger groups (entries of 0x30: +0 id, +8 rows of 0xF0, +0x10 row count)"
+
+[[offset]]
+name = "Effect.TriggerGroups"
+value = 0x48
+doc = "trigger tables + this: the trigger groups (entries pointer; FUN_14022d6a0 binary-searches them by id)"
+
+[[offset]]
+name = "Effect.TriggerGroupCount"
+value = 0x50
+doc = "trigger tables + this: the trigger group count (u32)"
+
+[[offset]]
+name = "Effect.TriggerGroupStride"
+value = 0x30
+doc = "size of one trigger group entry"
+
+[[offset]]
+name = "Effect.TriggerGroupId"
+value = 0x0
+doc = "trigger group entry + this: the group id (u32, the key of the sorted entries)"
+
+[[offset]]
+name = "Effect.TriggerGroupRows"
+value = 0x8
+doc = "trigger group entry + this: the rows pointer"
+
+[[offset]]
+name = "Effect.TriggerGroupRowCount"
+value = 0x10
+doc = "trigger group entry + this: the row count (u32)"
+
+[[offset]]
+name = "Effect.TriggerRowSize"
+value = 0xF0
+doc = "size of one trigger row (FUN_140ee3710 steps its rows by 0xF0)"
+
+[[offset]]
+name = "Effect.TriggerListsPerController"
+value = 0x8
+doc = "most trigger lists one controller build reads (FUN_140ee3710 stops at 8); their rows share one u16-sized list"
+
+[[offset]]
+name = "Effect.TriggerRowCounterLimit"
+value = 0xFF
+doc = "most rows of one list the retail build reads: its row counter is one byte (a list of 256+ rows wraps it and reads past the rows); the edits Effect.TriggerRows.* widen it to 32 bits"
+
+[[offset]]
+name = "Input.SoccerCtrlTeam"
+value = 0x10
+doc = "CSoccerCtrl + this: the user entry's team (u32), written by the controller setup 0x16BE100 next to the flags +0x14"
+
+[[offset]]
+name = "Match.UnitStride"
+value = 0x380
+doc = "size of one match unit of [Match.SoccerUnits] (ActorUnit 0x15DD690: units + (handle & 0xFFFF) * this)"
+
+[[offset]]
+name = "Match.UnitHandle"
+value = 0x368
+doc = "match unit + this: its own handle (u32; the entry is live when it equals the index's handle, ActorUnit 0x15DD690)"
+
+[[offset]]
+name = "Match.UnitPoolSize"
+value = 0x60
+doc = "entries of the match unit pool (ActorUnit 0x15DD690 refuses an index of 0x60 or more); the players of both teams and the preloaded form variants (armour / Mix-Max units)"
+
+[[offset]]
+name = "Resource.ListFreeCount"
+value = 0x1A
+doc = "lives::CListData + this: free entries (u16; the add FUN_1402d1f10 returns 0 when it is 0)"
+
+[[offset]]
+name = "Resource.ListCapacity"
+value = 0x24
+doc = "lives::CListData + this: entries (u16, set by the list init FUN_140493b10)"
+
+[[offset]]
+name = "Resource.PackListRva"
+value = 0x1E7B7E0
+doc = "RVA of the registry of loaded packs (CListData sized by app_config RES_PACK_NUM, built-in 0x400; engine init FUN_1405cf210 field +0x140)"
+
+[[offset]]
+name = "Resource.TextureListRva"
+value = 0x1E7C7A0
+doc = "RVA of the registry of loaded textures (CListData sized by app_config RES_TEXTURE_NUM = 1536, built-in 0x400; FUN_1405cf210 field +0x144)"
+
+[[offset]]
+name = "Resource.SkeletonListRva"
+value = 0x1E7BFA0
+doc = "RVA of the registry of loaded skeletons (CListData sized by app_config RES_SKELETON_NUM, built-in 0x400; FUN_1405cf210 field +0x148)"
+
+[[offset]]
+name = "Resource.MeshListRva"
+value = 0x1E7C650
+doc = "RVA of the registry of loaded meshes (CListData sized by app_config RES_MESH_NUM, built-in 0x400; FUN_1405cf210 field +0x14C)"
+
+[[offset]]
+name = "Resource.ObjectListRva"
+value = 0x1E7B740
+doc = "RVA of the registry of loaded objects (CListData sized by app_config RES_OBJECT_NUM, built-in 0x800; FUN_1405cf210 field +0x164)"
+
+[[offset]]
+name = "Resource.EffectListRva"
+value = 0x1E7BD90
+doc = "RVA of the registry of loaded effects (CListData sized by app_config RES_EFFECT_NUM, built-in 0x400; FUN_1405cf210 field +0x188; the effect manager's load list +0xD0 has the same size)"
+
+[[offset]]
+name = "Resource.ParticleListRva"
+value = 0x1E7BAB0
+doc = "RVA of the registry of loaded particle libraries (CListData sized by app_config RES_PARTICLE_NUM, built-in 0x200; FUN_1405cf210 field +0x18C)"
+
+[[global]]
+name = "Ai.KickoffPressPauseA"
+site = "Ai.PressCheckKickoffPauseA"
+site_rva = 0x14A0B95
+disp_off = 0x10
+next_ip_off = 0x14
+rva = 0x22C3308
+doc = "the kick-off press pause countdown (f32 s, from noPressKickoffAfterTime), as press check 0x14A0A90 reads it"
+
+[[global]]
+name = "Ai.KickoffPressPauseB"
+site = "Ai.PressCheckKickoffPauseB"
+site_rva = 0x14A0E30
+disp_off = 0x10
+next_ip_off = 0x14
+rva = 0x22C3308
+doc = "the kick-off press pause countdown (f32 s, from noPressKickoffAfterTime), as press check 0x14A0D30 reads it"
+
+[[global]]
+name = "Ai.KickoffPressPauseC"
+site = "Ai.PressCheckKickoffPauseC"
+site_rva = 0x14A0F41
+disp_off = 0x10
+next_ip_off = 0x14
+rva = 0x22C3308
+doc = "the kick-off press pause countdown (f32 s, from noPressKickoffAfterTime), as press check 0x14A0F00 reads it"
+
+[[global]]
+name = "ShopTab.ViewVtable"
+anchor = { class = "game::CMenuListViewShop" }
+rva = 0x1A280D0
+
+[[offset]]
+name = "Inventory.Containers"
+value = 0x8
+
+[[offset]]
+name = "Inventory.ListShoes"
+value = 1
+doc = "the container index of invShoes (boots, item category 30; ListOfCategory 0xA0120)"
+
+[[offset]]
+name = "Inventory.ListMisanga"
+value = 2
+doc = "the container index of invMisanga (bracelets and gloves, item category 40; ListOfCategory 0xA0120)"
+
+[[offset]]
+name = "Inventory.ListAccessory"
+value = 3
+doc = "the container index of invAccessory (pendants, item category 50; ListOfCategory 0xA0120)"
+
+[[offset]]
+name = "Inventory.ListSpecial"
+value = 4
+doc = "the container index of invSpecial (special gear, item category 60; ListOfCategory 0xA0120)"
+
+[[offset]]
+name = "Inventory.ListFashion"
+value = 5
+doc = "the container index of invFashion (team kits, item category 80)"
+
+[[offset]]
+name = "Inventory.ListTeamItem"
+value = 6
+doc = "the container index of invTeamItem (emblems, formations, tactics, synergies: item categories 90, 100, 110, 230)"
+
+[[offset]]
+name = "Inventory.ListCostume"
+value = 7
+doc = "the container index of invCostume (outfits, item category 140)"
+
+[[offset]]
+name = "Inventory.ListTitle"
+value = 10
+doc = "the container index of invTitle (item category 120)"
+
+[[offset]]
+name = "Inventory.ContainerList"
+value = 0x8
+doc = "u32 of a container: its own index"
+
+[[offset]]
+name = "Inventory.ContainerCount"
+value = 0x10
+doc = "u32 of a container: the records in use"
+
+[[offset]]
+name = "Inventory.ContainerSlots"
+value = 0x18
+doc = "the container's slots, one per record: Inventory.SlotSize bytes each (vtable, record pointer)"
+
+[[offset]]
+name = "Inventory.SlotSize"
+value = 0x10
+
+[[offset]]
+name = "Inventory.VtSlots"
+value = 12
+doc = "the functions of a container's vtable"
+
+[[offset]]
+name = "Inventory.VtRecount"
+value = 0x40
+doc = "Recount(container): counts the records in use again through Capacity and At"
+
+[[offset]]
+name = "Inventory.VtCountItem"
+value = 0x48
+doc = "i32 CountItem(container, u32 item, u8 unusedOnly, u8 modeBits): the stock of an item; walks the container's own number of slots in place"
+
+[[offset]]
+name = "Inventory.VtAddRecord"
+value = 0x58
+doc = "u32* AddRecord(container, u32* outHandle, item, i32 count, u8 alwaysNew, u8 modeBits, u8 optionBits): stacks on the item's record or takes the first free slot of the container's own number of slots (handle 0 = none free)"
+
+[[offset]]
+name = "Inventory.RecordVtReset"
+value = 0xE0
+doc = "Reset(slot): zeroes the slot's record (its handle too: the slot is free)"
+
+[[offset]]
+name = "Inventory.RecordItem"
+value = 0x4
+doc = "u32 of a record: the item id"
+
+[[offset]]
+name = "Inventory.RecordOptionBits"
+value = 0xD
+doc = "u8 of a record: bit 3 = the add's option flag (a stack apart)"
+
+[[offset]]
+name = "Inventory.HandleIndexBits"
+value = 13
+doc = "an inventory handle: bits 0-12 = the record's index in its list"
+
+[[offset]]
+name = "Inventory.HandleListBits"
+value = 5
+doc = "an inventory handle: bits 13-17 = the list (container index); the bits above = the record's index + 1"
+
+[[offset]]
+name = "Inventory.ListCount"
+value = 31
+doc = "the container indices: an inventory handle names its list in 5 bits and 31 is no list"
+
+[[offset]]
+name = "Inventory.FirstEquipType"
+value = 1
+doc = "the item type of equip slot 0 (boots); slots 1-3 follow"
+
+[[offset]]
+name = "Inventory.VtCapacity"
+value = 0x30
+doc = "u32 Capacity(container): the record indices"
+
+[[offset]]
+name = "Inventory.VtCount"
+value = 0x38
+doc = "u32 Count(container): the records in use"
+
+[[offset]]
+name = "Inventory.VtAt"
+value = 0x50
+doc = "Record* At(container, u32 index)"
+
+[[offset]]
+name = "Inventory.RecordVtHandle"
+value = 0x08
+doc = "u32* Handle(record): [0] = the inventory handle, 0 = unused"
+
+[[offset]]
+name = "Inventory.RecordVtItem"
+value = 0x38
+doc = "u32* Item(record): the item record ([0] = handle) the filler's checks take"
+
+[[offset]]
+name = "Inventory.ItemModeBits"
+value = 0xC
+doc = "u8 of the item record: bits 0-1 = 1 for an item of play mode 2 only"
+
+[[offset]]
+name = "Inventory.AllModes"
+value = 0x3002A
+doc = "u8 of the inventory: non-zero = every item fits every play mode"
+
+[[offset]]
+name = "Inventory.ModeItemPlayMode"
+value = 2
+doc = "the play mode (Game.PlayMode) whose items carry Inventory.ItemModeBits = 1; in any other mode the filler skips them"
+
+[[offset]]
+name = "Game.RootGalleryTable"
+value = 0x818
+doc = "[g_gameRoot] + this = the gallery table (gallery_config m_GalleryInfoList: rows +0x50 of 0x14 bytes, row count +0x58; row: u32 galleryId +0, u16 flgNo +0xE)"
+
+[[offset]]
+name = "Save.GalleryOpenBits"
+value = 0x15368
+doc = "[[g_gameRoot] + Game.RootFlags] + this = the 512 gallery open bits (8 u64, bit = flgNo)"
+
+[[offset]]
+name = "Skill.RankMax"
+value = 5
+doc = "the last grade byte of a special move (+5): CMND_SET_SKILL_RANK 0xC24980 clamps to it and SkillPower 0xE47140 adds at most this many addRate steps"
+
+[[offset]]
+name = "Match.UnitSkillSlots"
+value = 6
+doc = "move slots of one match unit, the first at MatchUnit.S0 (MatchSkillInstall 0x1606470 fills them from the six-entry skill_list)"
+
+[[offset]]
+name = "Chara.SkillListSlots"
+value = 6
+doc = "entries of a saved character's skill_list at CharaData.TechniqueList (BuildSkillListFromBoard 0xD83370 fills at most this many)"
+
+[[offset]]
+name = "Chara.BoardSlots"
+value = 9
+doc = "slots of a character's skill board: CharaData.PlacedSkills and CharaData.NativeSkills hold one inventory handle (u32) per slot"
+
+[[offset]]
+name = "Chara.BoardRowFirst"
+value = 3
+doc = "first board slot of the two alternative rows: from it, each Chara.BoardRowSlots slots are one row up to Chara.BoardSlots"
+
+[[offset]]
+name = "Chara.BoardRowSlots"
+value = 3
+doc = "slots of one alternative board row (the rows from Chara.BoardRowFirst: slots 3..5 and 6..8)"
+
+[[offset]]
+name = "Chara.CustomPassiveSlot"
+value = 9
+doc = "board equip slot of the custom passive (the six sense item) in CharaData.PlacedSkills: Board.EquipSlot takes slots 0..12"
+
+[[global]]
+name = "AvatarCode.FieldWidths"
+site = "AvatarCode.Pack"
+site_rva = 0x98030
+disp_off = 0x24
+next_ip_off = 0x28
+rva = 0x22C6918
+doc = "u8[86]: the width in bits of each avatar code recipe field, copied from m_CharaEditRecipeInfoList bitNum at start; Pack and Unpack read it"
+
+[[offset]]
+name = "AvatarCode.RecipeFields"
+value = 0x56
+doc = "fields of an avatar recipe (m_CharaEditRecipeInfoList rows); the recipe's version byte is at +0x56 and its key at +0x57"
+
+[[offset]]
+name = "CharaEdit.Entries"
+value = 32
+doc = "saved avatar editor entries (CharaEditEntry) from Kizuna.Entries (charaEditStatus[32], save block 0x13)"
+
+[[offset]]
+name = "CharaEdit.NameBytes"
+value = 0x30
+doc = "bytes of each name text of an avatar (chrName, chrNickName, uniformName: CharaEditEntry.Name / EditCharaData.Name ...), zero-terminated"
+
+[[offset]]
+name = "CharaEdit.Parts"
+value = 13
+doc = "model parts (CharaEditPart) of a saved avatar editor entry from CharaEditEntry.Parts"
+
+[[offset]]
+name = "CharaEdit.Layers"
+value = 9
+doc = "face layers (CharaEditLayer) of a saved avatar editor entry from CharaEditEntry.Layers"
+
+[[offset]]
+name = "CharaEdit.LayerColours"
+value = 6
+doc = "colours (and unused flags) of one face layer (CharaEditLayer.Colours / Unused)"
+
+[[offset]]
+name = "CharaEdit.Settings"
+value = 2
+doc = "settings (CharaEditSetting) of a saved avatar editor entry from CharaEditEntry.Settings"
+
+[[global]]
+name = "Match.PowerUnit"
+site = "Match.BattlePower"
+site_rva = 0x14FBEA0
+disp_off = 0x27
+next_ip_off = 0x2B
+rva = 0x1E92B50
+doc = "u32: the fixed-point unit of every match power and rate (10000 in retail: a shown power of 1 is 10000)"
+
+[[offset]]
+name = "Shop.MenuCursorRow"
+value = 0x198
+doc = "shop menu: i32, the list cursor's row inside the visible page, -1 when the list has no cursor (Shop.PurchaseRow)"
+
+[[offset]]
+name = "Shop.MenuScrollTop"
+value = 0x12C
+doc = "shop menu: i32, the first visible row"
+
+[[offset]]
+name = "Shop.MenuCursorLine"
+value = 0x134
+doc = "shop menu: i32, the grid cursor's line (read when there is no list cursor)"
+
+[[offset]]
+name = "Shop.MenuColumns"
+value = 0xD4
+doc = "shop menu: i32, the grid's columns"
+
+[[offset]]
+name = "Shop.MenuCursorColumn"
+value = 0x138
+doc = "shop menu: i32, the grid cursor's column"
+
+[[offset]]
+name = "Shop.MenuRowCount"
+value = 0x1E0
+doc = "shop menu: u32, the rows of the menu"
+
+[[offset]]
+name = "Shop.MenuRows"
+value = 0x1E8
+doc = "shop menu: the first row slot (Shop.MenuRowSize bytes each; +0 = the row data pointer)"
+
+[[offset]]
+name = "Shop.MenuRowSize"
+value = 0x18
+doc = "shop menu: the size of one row slot"
+
+[[offset]]
+name = "Shop.MenuRowGoods"
+value = 0x8
+doc = "shop menu row slot: the pointer to the row's goods record (null on a plain row; its first u32 is the goods kind)"
+
+[[offset]]
+name = "Shop.RowChara"
+value = 0x64
+doc = "shop row data: u32, the chara_param id the row gives (0 = the row gives an item)"
+
+[[offset]]
+name = "Item.MatchListRows"
+value = 0x4FC
+doc = "match obtained lists object: the first row of the item list (Item.MatchListAppend)"
+
+[[offset]]
+name = "Item.MatchListCapacity"
+value = 0xDD0
+doc = "match obtained lists object: u32, the rows the item list has"
+
+[[offset]]
+name = "Item.MatchSpiritListRows"
+value = 0x7FC
+doc = "match obtained lists object: the first row of the spirit list (Item.MatchSpiritListAppend)"
+
+[[offset]]
+name = "Item.MatchSpiritListCapacity"
+value = 0x40
+doc = "the rows the spirit list has (the constant Item.MatchSpiritListAppend compares with)"
+
+[[offset]]
+name = "Item.MatchListRowSize"
+value = 0xC
+doc = "a row of either obtained list: its size (+0 = u32 id)"
+
+[[offset]]
+name = "Item.MatchListRowKind"
+value = 0x4
+doc = "a row of either obtained list: u32 kind"
+
+[[offset]]
+name = "Item.MatchListRowFlags"
+value = 0xA
+doc = "a row of either obtained list: u8 flags"
+
+[[offset]]
+name = "Item.MatchListRowCount"
+value = 0xB
+doc = "a row of either obtained list: u8 count (the game adds to it with no check)"
+
+[[offset]]
+name = "Item.MatchListRowSplitFlag"
+value = 0x4
+doc = "the bit of a row's flags that keeps it apart from the other rows of its id and kind"
+
+[[offset]]
+name = "Match.ResultExpEntries"
+value = 0xAFC
+doc = "match obtained lists object: the first of the players' EXP entries Match.EndPrizes writes, each [struct.MatchResultExpEntry]"
+
+[[offset]]
+name = "Match.ResultExpEntryCount"
+value = 0x1E
+doc = "the EXP entries of the match obtained lists object (the loop count of Match.EndPrizes)"
+
+[[offset]]
+name = "Match.ResultExpTotal"
+value = 0xDC8
+doc = "match obtained lists object: u32, the total EXP of the result (Match.EndPrizes writes the sum of the entries, halved when +0xDED is set)"
+
+[[offset]]
+name = "Match.ResultExpMax"
+value = 99999999
+doc = "the most EXP Match.EndPrizes writes in an entry or in the total (its own cap)"
+
+[[global]]
+name = "Field.StadiumModel"
+site = "Field.VisualSetup"
+site_rva = 0x161BFF0
+disp_off = 0x1F
+next_ip_off = 0x23
+rva = 0x220D600
+doc = "the field map's model whose nodes line1 / line2 and the goal joints Field.VisualSetup shows (0 = none: the setup does nothing)"
+
+[[global]]
+name = "Field.VisualState"
+site = "Field.VisualSetup"
+site_rva = 0x161BFF0
+disp_off = 0x2A
+next_ip_off = 0x2E
+rva = 0x220DCD0
+doc = "the match field's state: +0x579 u8 = a small match (line2), written by Field.VisualSetup"

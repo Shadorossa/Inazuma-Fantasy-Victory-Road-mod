@@ -1,0 +1,18 @@
+type = "VRFW.Menu"
+schema = 2
+
+[[VRFW.MenuObjectSet]]
+object = "soccer11_06_p1_formation_status_graph_param_num"
+set = [
+    { parameter = "DispMaxValue", values = { 2 = { limit = "stat_max" } } },
+]
+
+# The retail training gauge (team13_16, also any mod's training rows built on it): its value, raised value and maximum
+# (retail DispMaxValue 999 each) show up to stat_max.
+[[VRFW.MenuObjectSet]]
+object = "team13_16_beans_gauge"
+set = [
+    { parameter = "DispMaxValue", match = { 1 = 0xCFB259EB }, values = { 2 = { limit = "stat_max" } } },  # the value
+    { parameter = "DispMaxValue", match = { 1 = 0x56BB0851 }, values = { 2 = { limit = "stat_max" } } },  # the raised value
+    { parameter = "DispMaxValue", match = { 1 = 0x5B618B3A }, values = { 2 = { limit = "stat_max" } } },  # the maximum
+]

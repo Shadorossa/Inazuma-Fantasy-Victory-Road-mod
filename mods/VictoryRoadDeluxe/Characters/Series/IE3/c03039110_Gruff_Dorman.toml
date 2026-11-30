@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03039110"  # Gruff Dorman
+moves = [
+  { move = 0x2EBA803A, level = 12 },                        # Dirt Ball
+  { move = 0x74B5C85D, level = 33 },                        # Security Shot
+  { move = 0x695A4A6F, level = 44 },                        # Magic
+  { move = 0x332CCDC9, level = 51 },                        # Heel Kick
+]
+
+[[edit.cards]]
+id = 0x9CA08166  # FW/MF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 311, control = 219, technique = 185, pressure = 246, physical = 161, intelligence = 215, agility = 235, freedom = 329 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03039110_mask_of_the_ember"
+blocks = ["ie3_count_fw_team_max3", "ie3_techniquepower_self_dribble_2", "ie3_card_c03039110"]
+icon = "VictoryRoadDeluxe.passive_dribble_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03039110"
+passive = "c03039110_mask_of_the_ember"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03039110"
+tags = ["striker", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03039110"
+passive = "signature_c03039110"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03039110"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Mask of the Ember[C]\\nPer FW teammate on the pitch: [CPASSIVE01]dribble[C] power [CPASSIVE01]+2%[C]\\n(max 3)"
+description.es = "[CPASSIVE01]Máscara de la brasa[C]\\nPor cada compañero delantero en el campo:\\npoder de [CPASSIVE01]regate[C] [CPASSIVE01]+2 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Masque de la braise[C]\\nPar coéquipier attaquant sur le terrain :\\npuissance de [CPASSIVE01]dribble[C] [CPASSIVE01]+2 %[C] (max 3)"
+description.de = "[CPASSIVE01]Maske der Glut[C]\\nPro Stürmer-Mitspieler auf dem Platz:\\n[CPASSIVE01]Dribbling[C]-Stärke [CPASSIVE01]+2 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Maschera della brace[C]\\nPer ogni compagno attaccante in campo:\\npotenza di [CPASSIVE01]dribbling[C] [CPASSIVE01]+2%[C] (max 3)"
+description.pt = "[CPASSIVE01]Máscara da brasa[C]\\nPor cada colega avançado em campo:\\npoder de [CPASSIVE01]drible[C] [CPASSIVE01]+2%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]熾火の仮面[C]\\nピッチ上のFWの味方1人につき：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
+description.zh_hans = "[CPASSIVE01]余烬之面具[C]\\n场上每有1名前锋的队友：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]餘燼之面具[C]\\n場上每有1名前鋒的隊友：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+2%[C]（最多3名）"

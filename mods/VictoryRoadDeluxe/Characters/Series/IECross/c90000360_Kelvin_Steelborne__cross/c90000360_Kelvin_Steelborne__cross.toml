@@ -1,0 +1,36 @@
+type = "VRFW.Character"
+read_order = "CrossSeries"
+schema = 2
+language = "en"
+
+# Twelve Victory Road players in their Inazuma Eleven Cross look (heads c90000360 to c90000470 of the Cross game, matched to
+# their retail faces by the expression atlas): the Cross head on his own body, a new card copied from his first card.
+# A version sits on the office page of his own character; the five whose character the game sells on no office page
+# (Kelvin Steelborne, Destin Billows, Starla Thorn, Ivan Mercer, Lemmy Stretchen) get no office row.
+# Each has a face icon of his Cross head, GameFiles/face/<row name>_l.g4tx.
+[[add]]
+id = "kelvin_steelborne_cross"  # Kelvin Steelborne (Cross)
+base = "c11010200"
+order = 80
+
+[add.base_row]
+id = 0x6D9EF951  # crc32("c90000360")
+name = "c90000360"
+team_1 = 0x654AA7B3  # crc32("cross_belong_team")
+team_2 = 0xC05A9FA9  # the team_1 of c11010200 (the team of origin)
+
+[add.new_model]
+id = 0xC2CBB9DF  # crc32("c90000360_model")
+from = 0xEBD36B10  # model of c11010200
+order = 88
+[add.new_model.cells]
+head_mesh_path = "_face/90_CROSS/c90000360/c90000360.g4md"
+
+[[add.cards]]
+id = 0x92F2D78E  # crc32("c90000360_card")
+from = 0xDB000323  # Kelvin Steelborne's first card (c11010200)
+order = 85
+element = "mountain"
+position = "df"
+sub_position = "gk"
+growth_pattern = 0

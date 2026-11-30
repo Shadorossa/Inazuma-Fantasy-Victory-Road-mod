@@ -1,0 +1,1361 @@
+type = "VRFW.Passive.Block"
+read_order = "OwnPassives"
+if_option = "own_passives"
+schema = 1
+# The effect blocks that several own passives of ie1 share; a block of one passive sits in its character's block (Characters/Roster).
+
+[[VRFW.Score]]
+id = "ie1_score_trailing"
+states = ["trailing"]
+
+[[VRFW.Score]]
+id = "ie1_score_leading"
+states = ["leading"]
+
+[[VRFW.Stat]]
+id = "ie1_stat_team_technique_2"
+value = 2
+mode = "percent"
+stats = ["technique"]
+target = "team"
+
+[[VRFW.Stat]]
+id = "ie1_stat_self_technique_4"
+value = 4
+mode = "percent"
+stats = ["technique"]
+target = "self"
+
+[[VRFW.Stat]]
+id = "ie1_stat_team_control_3"
+value = 3
+mode = "percent"
+stats = ["control"]
+target = "team"
+
+[[VRFW.Stat]]
+id = "ie1_stat_self_agility_4"
+value = 4
+mode = "percent"
+stats = ["agility"]
+target = "self"
+
+[[VRFW.Stat]]
+id = "ie1_stat_self_physical_5"
+value = 5
+mode = "percent"
+stats = ["physical"]
+target = "self"
+
+[[VRFW.Stat]]
+id = "ie1_stat_self_pressure_5"
+value = 5
+mode = "percent"
+stats = ["pressure"]
+target = "self"
+
+[[VRFW.Stat]]
+id = "ie1_stat_self_kick_4"
+value = 4
+mode = "percent"
+stats = ["kick"]
+target = "self"
+
+[[VRFW.Stat]]
+id = "ie1_stat_self_technique_6"
+value = 6
+mode = "percent"
+stats = ["technique"]
+target = "self"
+
+[[VRFW.Stat]]
+id = "ie1_stat_self_control_5"
+value = 5
+mode = "percent"
+stats = ["control"]
+target = "self"
+
+[[VRFW.Stat]]
+id = "ie1_stat_self_technique_5"
+value = 5
+mode = "percent"
+stats = ["technique"]
+target = "self"
+
+[[VRFW.Stat]]
+id = "ie1_stat_self_kick_6"
+value = 6
+mode = "percent"
+stats = ["kick"]
+target = "self"
+
+[[VRFW.Stat]]
+id = "ie1_stat_self_physical_4"
+value = 4
+mode = "percent"
+stats = ["physical"]
+target = "self"
+
+[[VRFW.Stat]]
+id = "ie1_stat_self_physical_6"
+value = 6
+mode = "percent"
+stats = ["physical"]
+target = "self"
+
+[[VRFW.Trait]]
+id = "ie1_trait_speedster"
+tags = ["speedster"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_trickster"
+tags = ["trickster"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_ie1"
+series = ["ie1"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_raimon_rosters"
+team_groups = ["VictoryRoadDeluxe.raimon_rosters"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_who00130_whd00140"
+moves = ["who00130", "whd00140"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_rebel"
+tags = ["rebel"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_royal_academy"
+team_groups = ["VictoryRoadDeluxe.royal_academy"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_whs00080"
+moves = ["whs00080"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_acrobat"
+tags = ["acrobat"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_dark_lineage"
+team_groups = ["VictoryRoadDeluxe.dark_lineage"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_occult"
+team_groups = ["VictoryRoadDeluxe.occult"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_mystic"
+tags = ["mystic"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_captain_own_team"
+same_team_as_holder = true
+tags = ["captain"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_beast"
+tags = ["beast"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_mystic_fw"
+tags = ["mystic"]
+positions = ["fw"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_inazuma_kids_fc"
+team_groups = ["VictoryRoadDeluxe.inazuma_kids_fc"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_own_team"
+same_team_as_holder = true
+
+[[VRFW.Trait]]
+id = "ie1_trait_captain"
+tags = ["captain"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_mountain"
+elements = ["mountain"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_umbrella"
+team_groups = ["VictoryRoadDeluxe.umbrella"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_wind_mf"
+elements = ["wind"]
+positions = ["mf"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_cannon"
+tags = ["cannon"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_whs00120"
+moves = ["whs00120"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_striker"
+tags = ["striker"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_wild"
+team_groups = ["VictoryRoadDeluxe.wild"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_brain"
+tags = ["brain"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_forest_mf_own_team"
+same_team_as_holder = true
+elements = ["forest"]
+positions = ["mf"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_striker_fire"
+tags = ["striker"]
+elements = ["fire"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_whs00030"
+moves = ["whs00030"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_whs00180"
+moves = ["whs00180"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_female"
+gender = "female"
+
+[[VRFW.Trait]]
+id = "ie1_trait_captain_female"
+tags = ["captain"]
+gender = "female"
+
+[[VRFW.Trait]]
+id = "ie1_trait_sallys"
+team_groups = ["VictoryRoadDeluxe.sallys"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_rookie"
+tags = ["rookie"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_whs00360"
+moves = ["whs00360"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_otaku"
+team_groups = ["VictoryRoadDeluxe.otaku"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_who00140"
+moves = ["who00140"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_striker_own_team"
+same_team_as_holder = true
+tags = ["striker"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_wind"
+elements = ["wind"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_whs00010"
+moves = ["whs00010"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_inazuma_veterans"
+team_groups = ["VictoryRoadDeluxe.inazuma_veterans"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_speedster_wind_raimon_rosters"
+tags = ["speedster"]
+elements = ["wind"]
+team_groups = ["VictoryRoadDeluxe.raimon_rosters"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_shuriken"
+team_groups = ["VictoryRoadDeluxe.shuriken"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_whk00230"
+moves = ["whk00230"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_farm"
+team_groups = ["VictoryRoadDeluxe.farm"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_who00170"
+moves = ["who00170"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_wall"
+tags = ["wall"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_whs00260"
+moves = ["whs00260"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_kirkwood"
+team_groups = ["VictoryRoadDeluxe.kirkwood"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_zeus"
+team_groups = ["VictoryRoadDeluxe.zeus"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_divine_who00200"
+tags = ["divine"]
+moves = ["who00200"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_divine"
+tags = ["divine"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_fire_fw"
+elements = ["fire"]
+positions = ["fw"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_own_group"
+same_team_group_as_holder = true
+
+[[VRFW.Trait]]
+id = "ie1_trait_own_saga"
+same_saga_as_holder = true
+
+[[VRFW.Trait]]
+id = "ie1_trait_forest_gk"
+elements = ["forest"]
+positions = ["gk"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_own_team_own_element"
+same_team_as_holder = true
+same_element_as_holder = true
+
+[[VRFW.Trait]]
+id = "ie1_trait_mountain_gk"
+elements = ["mountain"]
+positions = ["gk"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_forest_df"
+elements = ["forest"]
+positions = ["df"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_fire_gk"
+elements = ["fire"]
+positions = ["gk"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_wind_df"
+elements = ["wind"]
+positions = ["df"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_wind_gk"
+elements = ["wind"]
+positions = ["gk"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_mountain_df"
+elements = ["mountain"]
+positions = ["df"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_fire_mf"
+elements = ["fire"]
+positions = ["mf"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_mountain_fw"
+elements = ["mountain"]
+positions = ["fw"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_fire_df"
+elements = ["fire"]
+positions = ["df"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_forest_mf"
+elements = ["forest"]
+positions = ["mf"]
+
+[[VRFW.Trait]]
+id = "ie1_trait_forest_fw"
+elements = ["forest"]
+positions = ["fw"]
+
+[[VRFW.Count]]
+id = "ie1_count_ie1_team_max3"
+trait = "ie1_trait_ie1"
+side = "team"
+max = 3
+others = true
+
+[[VRFW.Count]]
+id = "ie1_count_royal_academy_team_max3"
+trait = "ie1_trait_royal_academy"
+side = "team"
+max = 3
+others = true
+
+[[VRFW.Count]]
+id = "ie1_count_occult_team_max3"
+trait = "ie1_trait_occult"
+side = "team"
+max = 3
+others = true
+
+[[VRFW.Count]]
+id = "ie1_count_inazuma_kids_fc_team_max3"
+trait = "ie1_trait_inazuma_kids_fc"
+side = "team"
+max = 3
+others = true
+
+[[VRFW.Count]]
+id = "ie1_count_who00130_whd00140_team_max4"
+trait = "ie1_trait_who00130_whd00140"
+side = "team"
+max = 4
+others = true
+
+[[VRFW.Count]]
+id = "ie1_count_speedster_opponents_max3"
+trait = "ie1_trait_speedster"
+side = "opponents"
+max = 3
+others = true
+
+[[VRFW.Count]]
+id = "ie1_count_umbrella_team_max3"
+trait = "ie1_trait_umbrella"
+side = "team"
+max = 3
+others = true
+
+[[VRFW.Count]]
+id = "ie1_count_who00130_whd00140_team_max3"
+trait = "ie1_trait_who00130_whd00140"
+side = "team"
+max = 3
+others = true
+
+[[VRFW.Count]]
+id = "ie1_count_cannon_team_max3"
+trait = "ie1_trait_cannon"
+side = "team"
+max = 3
+others = true
+
+[[VRFW.Count]]
+id = "ie1_count_striker_team_max3"
+trait = "ie1_trait_striker"
+side = "team"
+max = 3
+others = true
+
+[[VRFW.Count]]
+id = "ie1_count_wild_team_max3"
+trait = "ie1_trait_wild"
+side = "team"
+max = 3
+others = true
+
+[[VRFW.Count]]
+id = "ie1_count_sallys_team_max3"
+trait = "ie1_trait_sallys"
+side = "team"
+max = 3
+others = true
+
+[[VRFW.Count]]
+id = "ie1_count_inazuma_veterans_team_max3"
+trait = "ie1_trait_inazuma_veterans"
+side = "team"
+max = 3
+others = true
+
+[[VRFW.Count]]
+id = "ie1_count_trickster_team_max3"
+trait = "ie1_trait_trickster"
+side = "team"
+max = 3
+others = true
+
+[[VRFW.Count]]
+id = "ie1_count_wall_team_max3"
+trait = "ie1_trait_wall"
+side = "team"
+max = 3
+others = true
+
+[[VRFW.Count]]
+id = "ie1_count_kirkwood_team_max3"
+trait = "ie1_trait_kirkwood"
+side = "team"
+max = 3
+others = true
+
+[[VRFW.Count]]
+id = "ie1_count_zeus_team_max3"
+trait = "ie1_trait_zeus"
+side = "team"
+max = 3
+others = true
+
+[[VRFW.Count]]
+id = "ie1_count_own_group_team_max4"
+trait = "ie1_trait_own_group"
+side = "team"
+max = 4
+others = true
+
+[[VRFW.Count]]
+id = "ie1_count_beast_team_max3"
+trait = "ie1_trait_beast"
+side = "team"
+max = 3
+others = true
+
+[[VRFW.Count]]
+id = "ie1_count_own_saga_team_max3"
+trait = "ie1_trait_own_saga"
+side = "team"
+max = 3
+others = true
+
+[[VRFW.Count]]
+id = "ie1_count_speedster_team_max3"
+trait = "ie1_trait_speedster"
+side = "team"
+max = 3
+others = true
+
+[[VRFW.Count]]
+id = "ie1_count_brain_team_max3"
+trait = "ie1_trait_brain"
+side = "team"
+max = 3
+others = true
+
+[[VRFW.MoveSpeed]]
+id = "ie1_movespeed_self_5"
+percent = 5
+target = "self"
+
+[[VRFW.MoveSpeed]]
+id = "ie1_movespeed_self_4"
+percent = 4
+target = "self"
+
+[[VRFW.MoveSpeed]]
+id = "ie1_movespeed_self_3"
+percent = 3
+target = "self"
+
+[[VRFW.MoveSpeed]]
+id = "ie1_movespeed_team_2"
+percent = 2
+target = "team"
+
+[[VRFW.MoveSpeed]]
+id = "ie1_movespeed_self_2"
+percent = 2
+target = "self"
+
+[[VRFW.MoveSpeed]]
+id = "ie1_movespeed_self_6"
+percent = 6
+target = "self"
+
+[[VRFW.TechniquePower]]
+id = "ie1_techniquepower_team_catch_block_2"
+value = 2
+kinds = ["catch", "block"]
+target = "team"
+mode = "percent"
+
+[[VRFW.TechniquePower]]
+id = "ie1_techniquepower_self_shoot_block_4"
+value = 4
+kinds = ["shoot_block"]
+target = "self"
+mode = "percent"
+
+[[VRFW.TechniquePower]]
+id = "ie1_techniquepower_self_chain_shoot_6"
+value = 6
+kinds = ["chain_shoot"]
+target = "self"
+mode = "percent"
+
+[[VRFW.TechniquePower]]
+id = "ie1_techniquepower_self_dribble_4"
+value = 4
+kinds = ["dribble"]
+target = "self"
+mode = "percent"
+
+[[VRFW.TechniquePower]]
+id = "ie1_techniquepower_self_15"
+value = 15
+target = "self"
+mode = "percent"
+
+[[VRFW.TechniquePower]]
+id = "ie1_techniquepower_self_block_6"
+value = 6
+kinds = ["block"]
+target = "self"
+mode = "percent"
+
+[[VRFW.TechniquePower]]
+id = "ie1_techniquepower_team_shoot_block_2"
+value = 2
+kinds = ["shoot_block"]
+target = "team"
+mode = "percent"
+
+[[VRFW.TechniquePower]]
+id = "ie1_techniquepower_team_block_2"
+value = 2
+kinds = ["block"]
+target = "team"
+mode = "percent"
+
+[[VRFW.TechniquePower]]
+id = "ie1_techniquepower_self_shoot_5"
+value = 5
+kinds = ["shoot"]
+target = "self"
+mode = "percent"
+
+[[VRFW.TechniquePower]]
+id = "ie1_techniquepower_self_shoot_4"
+value = 4
+kinds = ["shoot"]
+target = "self"
+mode = "percent"
+
+[[VRFW.TechniquePower]]
+id = "ie1_techniquepower_self_dribble_5"
+value = 5
+kinds = ["dribble"]
+target = "self"
+mode = "percent"
+
+[[VRFW.TechniquePower]]
+id = "ie1_techniquepower_self_catch_5"
+value = 5
+kinds = ["catch"]
+target = "self"
+mode = "percent"
+
+[[VRFW.TechniquePower]]
+id = "ie1_techniquepower_team_8"
+value = 8
+target = "team"
+mode = "percent"
+
+[[VRFW.TechniquePower]]
+id = "ie1_techniquepower_opponents_shoot_block_minus4"
+value = -4
+kinds = ["shoot_block"]
+target = "opponents"
+mode = "percent"
+
+[[VRFW.TechniquePower]]
+id = "ie1_techniquepower_self_block_5"
+value = 5
+kinds = ["block"]
+target = "self"
+mode = "percent"
+
+[[VRFW.TechniquePower]]
+id = "ie1_techniquepower_team_10"
+value = 10
+target = "team"
+mode = "percent"
+
+[[VRFW.TechniquePower]]
+id = "ie1_techniquepower_self_shoot_8"
+value = 8
+kinds = ["shoot"]
+target = "self"
+mode = "percent"
+
+[[VRFW.TechniquePower]]
+id = "ie1_techniquepower_self_shoot_block_6"
+value = 6
+kinds = ["shoot_block"]
+target = "self"
+mode = "percent"
+
+[[VRFW.TechniquePower]]
+id = "ie1_techniquepower_self_chain_shoot_4"
+value = 4
+kinds = ["chain_shoot"]
+target = "self"
+mode = "percent"
+
+[[VRFW.TechniquePower]]
+id = "ie1_techniquepower_self_block_4"
+value = 4
+kinds = ["block"]
+target = "self"
+mode = "percent"
+
+[[VRFW.TechniquePower]]
+id = "ie1_techniquepower_self_dribble_3"
+value = 3
+kinds = ["dribble"]
+target = "self"
+mode = "percent"
+
+[[VRFW.TechniquePower]]
+id = "ie1_techniquepower_self_catch_2"
+value = 2
+kinds = ["catch"]
+target = "self"
+mode = "percent"
+
+[[VRFW.TechniquePower]]
+id = "ie1_techniquepower_self_12"
+value = 12
+target = "self"
+mode = "percent"
+
+[[VRFW.TechniquePower]]
+id = "ie1_techniquepower_self_dribble_8"
+value = 8
+kinds = ["dribble"]
+target = "self"
+mode = "percent"
+
+[[VRFW.TechniquePower]]
+id = "ie1_techniquepower_self_shoot_10"
+value = 10
+kinds = ["shoot"]
+target = "self"
+mode = "percent"
+
+[[VRFW.TechniquePower]]
+id = "ie1_techniquepower_self_shoot_6"
+value = 6
+kinds = ["shoot"]
+target = "self"
+mode = "percent"
+
+[[VRFW.TechniquePower]]
+id = "ie1_techniquepower_self_shoot_block_5"
+value = 5
+kinds = ["shoot_block"]
+target = "self"
+mode = "percent"
+
+[[VRFW.TechniquePower]]
+id = "ie1_techniquepower_self_shoot_2"
+value = 2
+kinds = ["shoot"]
+target = "self"
+mode = "percent"
+
+[[VRFW.TechniquePower]]
+id = "ie1_techniquepower_self_shoot_3"
+value = 3
+kinds = ["shoot"]
+target = "self"
+mode = "percent"
+
+[[VRFW.TechniquePower]]
+id = "ie1_techniquepower_self_block_2"
+value = 2
+kinds = ["block"]
+target = "self"
+mode = "percent"
+
+[[VRFW.TechniquePower]]
+id = "ie1_techniquepower_self_catch_6"
+value = 6
+kinds = ["catch"]
+target = "self"
+mode = "percent"
+
+[[VRFW.TechniquePower]]
+id = "ie1_techniquepower_self_chain_shoot_5"
+value = 5
+kinds = ["chain_shoot"]
+target = "self"
+mode = "percent"
+
+[[VRFW.TechniquePower]]
+id = "ie1_techniquepower_team_dribble_2"
+value = 2
+kinds = ["dribble"]
+target = "team"
+mode = "percent"
+
+[[VRFW.TechniquePower]]
+id = "ie1_techniquepower_self_catch_3"
+value = 3
+kinds = ["catch"]
+target = "self"
+mode = "percent"
+
+[[VRFW.TechniquePower]]
+id = "ie1_techniquepower_self_block_3"
+value = 3
+kinds = ["block"]
+target = "self"
+mode = "percent"
+
+[[VRFW.TechniquePower]]
+id = "ie1_techniquepower_team_block_4_wall"
+value = 4
+kinds = ["block"]
+target = "team"
+trait = "ie1_trait_wall"
+mode = "percent"
+
+[[VRFW.TechniquePower]]
+id = "ie1_techniquepower_self_shoot_block_3"
+value = 3
+kinds = ["shoot_block"]
+target = "self"
+mode = "percent"
+
+[[VRFW.TechniquePower]]
+id = "ie1_techniquepower_team_catch_2_wall"
+value = 2
+kinds = ["catch"]
+target = "team"
+trait = "ie1_trait_wall"
+mode = "percent"
+
+[[VRFW.TechniquePower]]
+id = "ie1_techniquepower_self_chain_shoot_2"
+value = 2
+kinds = ["chain_shoot"]
+target = "self"
+mode = "percent"
+
+[[VRFW.TechniquePower]]
+id = "ie1_techniquepower_self_catch_4"
+value = 4
+kinds = ["catch"]
+target = "self"
+mode = "percent"
+
+[[VRFW.TechniquePower]]
+id = "ie1_techniquepower_self_dribble_2"
+value = 2
+kinds = ["dribble"]
+target = "self"
+mode = "percent"
+
+[[VRFW.TechniquePower]]
+id = "ie1_techniquepower_team_shoot_2"
+value = 2
+kinds = ["shoot"]
+target = "team"
+mode = "percent"
+
+[[VRFW.TechniquePower]]
+id = "ie1_techniquepower_team_shoot_3_striker"
+value = 3
+kinds = ["shoot"]
+target = "team"
+trait = "ie1_trait_striker"
+mode = "percent"
+
+[[VRFW.TechniquePower]]
+id = "ie1_techniquepower_team_shoot_4_striker"
+value = 4
+kinds = ["shoot"]
+target = "team"
+trait = "ie1_trait_striker"
+mode = "percent"
+
+[[VRFW.TechniquePower]]
+id = "ie1_techniquepower_self_chain_shoot_3"
+value = 3
+kinds = ["chain_shoot"]
+target = "self"
+mode = "percent"
+
+[[VRFW.TechniquePower]]
+id = "ie1_techniquepower_team_catch_3_wall"
+value = 3
+kinds = ["catch"]
+target = "team"
+trait = "ie1_trait_wall"
+mode = "percent"
+
+[[VRFW.TechniquePower]]
+id = "ie1_techniquepower_self_dribble_6"
+value = 6
+kinds = ["dribble"]
+target = "self"
+mode = "percent"
+
+[[VRFW.TechniquePower]]
+id = "ie1_techniquepower_team_dribble_4_trickster"
+value = 4
+kinds = ["dribble"]
+target = "team"
+trait = "ie1_trait_trickster"
+mode = "percent"
+
+[[VRFW.TechniquePower]]
+id = "ie1_techniquepower_team_chain_shoot_3_striker"
+value = 3
+kinds = ["chain_shoot"]
+target = "team"
+trait = "ie1_trait_striker"
+mode = "percent"
+
+[[VRFW.TechniquePower]]
+id = "ie1_techniquepower_team_chain_shoot_4_striker"
+value = 4
+kinds = ["chain_shoot"]
+target = "team"
+trait = "ie1_trait_striker"
+mode = "percent"
+
+[[VRFW.TechniquePower]]
+id = "ie1_techniquepower_team_catch_4_wall"
+value = 4
+kinds = ["catch"]
+target = "team"
+trait = "ie1_trait_wall"
+mode = "percent"
+
+[[VRFW.TechniquePower]]
+id = "ie1_techniquepower_self_shoot_block_2"
+value = 2
+kinds = ["shoot_block"]
+target = "self"
+mode = "percent"
+
+[[VRFW.TechniquePower]]
+id = "ie1_techniquepower_team_dribble_3_trickster"
+value = 3
+kinds = ["dribble"]
+target = "team"
+trait = "ie1_trait_trickster"
+mode = "percent"
+
+[[VRFW.TechniquePower]]
+id = "ie1_techniquepower_team_block_3_wall"
+value = 3
+kinds = ["block"]
+target = "team"
+trait = "ie1_trait_wall"
+mode = "percent"
+
+[[VRFW.TechniquePower]]
+id = "ie1_techniquepower_team_block_2_wall"
+value = 2
+kinds = ["block"]
+target = "team"
+trait = "ie1_trait_wall"
+mode = "percent"
+
+[[VRFW.Trigger]]
+id = "ie1_when_half_start_by_self"
+on = "half_start"
+by = "self"
+
+[[VRFW.Trigger]]
+id = "ie1_when_technique_result_won_by_teammate"
+on = "match:hissatsu_result"
+arg = "won"
+by = "teammate"
+
+[[VRFW.Trigger]]
+id = "ie1_when_duel_won_by_self"
+on = "match:duel_won"
+by = "self"
+
+[[VRFW.Trigger]]
+id = "ie1_when_duel_won_by_teammate"
+on = "match:duel_won"
+by = "teammate"
+
+[[VRFW.Trigger]]
+id = "ie1_when_goal_by_teammate"
+on = "match:goal"
+by = "teammate"
+
+[[VRFW.Trigger]]
+id = "ie1_when_goal_by_team"
+on = "match:goal"
+by = "team"
+
+[[VRFW.Trigger]]
+id = "ie1_when_interval_60_by_self"
+on = "interval"
+arg = "60"
+by = "self"
+
+[[VRFW.By]]
+id = "ie1_by_trickster"
+trait = "ie1_trait_trickster"
+
+[[VRFW.Tension]]
+id = "ie1_tension_1"
+units = 1
+team = "carrier"
+
+[[VRFW.Tension]]
+id = "ie1_tension_3"
+units = 3
+team = "carrier"
+
+[[VRFW.Tension]]
+id = "ie1_tension_5"
+units = 5
+team = "carrier"
+
+[[VRFW.Tension]]
+id = "ie1_tension_minus2"
+units = -2
+team = "carrier_opponent"
+
+[[VRFW.Tension]]
+id = "ie1_tension_2"
+units = 2
+team = "carrier"
+
+[[VRFW.Present]]
+id = "ie1_present_raimon_rosters_team"
+trait = "ie1_trait_raimon_rosters"
+side = "team"
+min = 1
+others = true
+
+[[VRFW.Present]]
+id = "ie1_present_captain_own_team_team"
+trait = "ie1_trait_captain_own_team"
+side = "team"
+min = 1
+others = true
+
+[[VRFW.Present]]
+id = "ie1_present_wind_mf_team"
+trait = "ie1_trait_wind_mf"
+side = "team"
+min = 1
+others = true
+
+[[VRFW.Present]]
+id = "ie1_present_otaku_team"
+trait = "ie1_trait_otaku"
+side = "team"
+min = 1
+others = true
+
+[[VRFW.Present]]
+id = "ie1_present_farm_team"
+trait = "ie1_trait_farm"
+side = "team"
+min = 1
+others = true
+
+[[VRFW.Present]]
+id = "ie1_present_fire_fw_team"
+trait = "ie1_trait_fire_fw"
+side = "team"
+min = 1
+others = true
+
+[[VRFW.Present]]
+id = "ie1_present_forest_gk_team"
+trait = "ie1_trait_forest_gk"
+side = "team"
+min = 1
+others = true
+
+[[VRFW.Present]]
+id = "ie1_present_own_team_own_element_team"
+trait = "ie1_trait_own_team_own_element"
+side = "team"
+min = 1
+others = true
+
+[[VRFW.Present]]
+id = "ie1_present_mountain_gk_team"
+trait = "ie1_trait_mountain_gk"
+side = "team"
+min = 1
+others = true
+
+[[VRFW.Present]]
+id = "ie1_present_forest_df_team"
+trait = "ie1_trait_forest_df"
+side = "team"
+min = 1
+others = true
+
+[[VRFW.Present]]
+id = "ie1_present_fire_gk_team"
+trait = "ie1_trait_fire_gk"
+side = "team"
+min = 1
+others = true
+
+[[VRFW.Present]]
+id = "ie1_present_wind_df_team"
+trait = "ie1_trait_wind_df"
+side = "team"
+min = 1
+others = true
+
+[[VRFW.Present]]
+id = "ie1_present_wind_gk_team"
+trait = "ie1_trait_wind_gk"
+side = "team"
+min = 1
+others = true
+
+[[VRFW.Present]]
+id = "ie1_present_fire_mf_team"
+trait = "ie1_trait_fire_mf"
+side = "team"
+min = 1
+others = true
+
+[[VRFW.Present]]
+id = "ie1_present_mountain_fw_team"
+trait = "ie1_trait_mountain_fw"
+side = "team"
+min = 1
+others = true
+
+[[VRFW.Present]]
+id = "ie1_present_fire_df_team"
+trait = "ie1_trait_fire_df"
+side = "team"
+min = 1
+others = true
+
+[[VRFW.Present]]
+id = "ie1_present_forest_mf_team"
+trait = "ie1_trait_forest_mf"
+side = "team"
+min = 1
+others = true
+
+[[VRFW.Present]]
+id = "ie1_present_forest_fw_team"
+trait = "ie1_trait_forest_fw"
+side = "team"
+min = 1
+others = true
+
+[[VRFW.Move]]
+id = "ie1_move_whd00160"
+moves = ["whd00160"]
+
+[[VRFW.Move]]
+id = "ie1_move_who00170"
+moves = ["who00170"]
+
+[[VRFW.TensionCost]]
+id = "ie1_tensioncost_team_minus3"
+percent = -3
+target = "team"
+
+[[VRFW.TensionCost]]
+id = "ie1_tensioncost_team_minus2"
+percent = -2
+target = "team"
+
+[[VRFW.TensionCost]]
+id = "ie1_tensioncost_self_minus2"
+percent = -2
+target = "self"
+
+[[VRFW.TensionCost]]
+id = "ie1_tensioncost_self_shoot_minus3"
+percent = -3
+kinds = ["shoot"]
+target = "self"
+
+[[VRFW.TensionCost]]
+id = "ie1_tensioncost_self_shoot_minus4"
+percent = -4
+kinds = ["shoot"]
+target = "self"
+
+[[VRFW.TensionCost]]
+id = "ie1_tensioncost_self_shoot_minus5"
+percent = -5
+kinds = ["shoot"]
+target = "self"
+
+[[VRFW.TensionCost]]
+id = "ie1_tensioncost_self_shoot_minus2"
+percent = -2
+kinds = ["shoot"]
+target = "self"
+
+[[VRFW.Clock]]
+id = "ie1_clock_last_third"
+half_fraction_from = "2/3"
+
+[[VRFW.RecastTime]]
+id = "ie1_recasttime_self_minus5"
+percent = -5
+target = "self"
+
+[[VRFW.RecastTime]]
+id = "ie1_recasttime_self_dribble_minus4"
+percent = -4
+kinds = ["dribble"]
+target = "self"
+
+[[VRFW.RecastTime]]
+id = "ie1_recasttime_self_catch_minus2"
+percent = -2
+kinds = ["catch"]
+target = "self"
+
+[[VRFW.RecastTime]]
+id = "ie1_recasttime_self_catch_minus4"
+percent = -4
+kinds = ["catch"]
+target = "self"
+
+[[VRFW.RecastTime]]
+id = "ie1_recasttime_self_catch_minus5"
+percent = -5
+kinds = ["catch"]
+target = "self"
+
+[[VRFW.RecastTime]]
+id = "ie1_recasttime_self_catch_minus3"
+percent = -3
+kinds = ["catch"]
+target = "self"
+
+[[VRFW.RecastTime]]
+id = "ie1_recasttime_self_dribble_minus3"
+percent = -3
+kinds = ["dribble"]
+target = "self"
+
+[[VRFW.RecastTime]]
+id = "ie1_recasttime_self_minus3"
+percent = -3
+target = "self"
+
+[[VRFW.RecastTime]]
+id = "ie1_recasttime_self_dribble_minus5"
+percent = -5
+kinds = ["dribble"]
+target = "self"
+
+[[VRFW.RecastTime]]
+id = "ie1_recasttime_self_minus2"
+percent = -2
+target = "self"
+
+[[VRFW.RecastTime]]
+id = "ie1_recasttime_self_dribble_minus2"
+percent = -2
+kinds = ["dribble"]
+target = "self"
+
+[[VRFW.MoveKind]]
+id = "ie1_move_kind_dribble"
+kinds = ["dribble"]
+
+[[VRFW.Outcome]]
+id = "ie1_outcome_succeeds"
+result = "succeeds"
+
+[[VRFW.Stack]]
+id = "ie1_stack_max3_60s"
+max = 3
+duration_s = 60
+
+[[VRFW.Stack]]
+id = "ie1_stack_max3_0s_per_half"
+max = 3
+per_half = true
+
+[[VRFW.Stack]]
+id = "ie1_stack_max1_15s"
+max = 1
+duration_s = 15
+
+[[VRFW.StaminaRecovery]]
+id = "ie1_staminarecovery_team_5"
+percent = 5
+target = "team"
+
+[[VRFW.Half]]
+id = "ie1_half_2"
+halves = [2]
+
+[[VRFW.TensionGain]]
+id = "ie1_tensiongain_self_4"
+percent = 4
+target = "self"
+
+[[VRFW.TensionGain]]
+id = "ie1_tensiongain_self_6"
+percent = 6
+target = "self"
+
+[[VRFW.TensionGain]]
+id = "ie1_tensiongain_self_5"
+percent = 5
+target = "self"
+
+[[VRFW.TensionGain]]
+id = "ie1_tensiongain_self_3"
+percent = 3
+target = "self"
+
+[[VRFW.TensionGain]]
+id = "ie1_tensiongain_self_2"
+percent = 2
+target = "self"
+
+[[VRFW.HasBall]]
+id = "ie1_holds_ball"
+holds = true
+
+[[VRFW.Zone]]
+id = "ie1_zone_opponent_half"
+z = [0.0, 200.0]
+frame = "team"
+
+[[VRFW.Reset]]
+id = "ie1_reset_goal_by_opponent"
+on = "match:goal"
+by = "opponent"
+
+# Maxwell Carson (all his cards): Bonding Pass
+[[VRFW.KizunaGain]]
+id = "ie1_kizunagain_self_3"
+points = 3
+target = "self"

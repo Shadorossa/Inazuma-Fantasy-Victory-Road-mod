@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04002030"  # Guy l'Acier
+moves = [
+  { move = 0x039DBAAC, level = 5 },                         # Land of Ice
+  { move = 0x2354CA2D, level = 35 },                        # Wind God's Dance
+  { move = 0x016DEA27, level = 35 },                        # Accelerator Gears
+  { move = 0xD9BB22A7, level = 51 },                        # Air Ride
+]
+
+[[edit.cards]]
+id = 0xFA524A8C  # DF/MF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 217, control = 235, technique = 197, pressure = 147, physical = 244, intelligence = 246, agility = 182, freedom = 217 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Guy l'Acier: Steel Gear
+[[edit.embed.add]]
+id = "c04002030_steel_gear"
+blocks = ["go_count_alpine_team_max3", "go_techniquepower_self_block_5", "go_card_c04002030"]
+icon = "VictoryRoadDeluxe.passive_block_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04002030"
+passive = "c04002030_steel_gear"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04002030"
+tags = ["wall", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04002030"
+passive = "signature_c04002030"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04002030"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Steel Gear[C]\\nPer teammate from [CPASSIVE01]Alpine[C] on the pitch:\\n[CPASSIVE01]block[C] power [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Engranaje de acero[C]\\nPor cada aliado de [CPASSIVE01]Alpino[C] en el campo:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Engrenage d'acier[C]\\nPar allié d'[CPASSIVE01]Alpin[C] sur le terrain :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Stahlzahnrad[C]\\nPro Mitspieler von [CPASSIVE01]Alpine[C] auf dem Platz:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Ingranaggio d'acciaio[C]\\nPer ogni alleato di [CPASSIVE01]Alpine[C] in campo:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Engrenagem de aço[C]\\nPor cada aliado de [CPASSIVE01]Escola Hakuren[C] em campo:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]鋼の歯車[C]\\nピッチ上の[CPASSIVE01]白恋中[C]の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]\\n（最大3人）"
+description.zh_hans = "[CPASSIVE01]钢铁齿轮[C]\\n场上每有1名[CPASSIVE01]白恋[C]的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]鋼鐵齒輪[C]\\n場上每有1名[CPASSIVE01]白戀[C]的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]（最多3名）"

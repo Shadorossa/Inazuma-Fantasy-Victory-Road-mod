@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04001240"  # Cameron Cambridge
+moves = [
+  { move = 0x1C4D4906, level = 1 },                         # Whirlpool
+  { move = 0xD6649385, level = 21 },                        # Tusk Force
+  { move = 0x0DCADC54, level = 26 },                        # Emperor Penguin 7
+  { move = 0x5739C70C, level = 31 },                        # Guided Collide
+]
+
+[[edit.cards]]
+id = 0xA422A7CB  # DF/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 203, control = 219, technique = 243, pressure = 150, physical = 228, intelligence = 232, agility = 161, freedom = 259 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Cameron Cambridge: Academy Defence
+[[edit.embed.add]]
+id = "c04001240_academy_defence"
+blocks = ["go_when_block_won_by_self", "go_stack_max3_0s_per_half", "go_stat_self_pressure_4", "go_card_c04001240"]
+icon = "VictoryRoadDeluxe.passive_pressure_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04001240"
+passive = "c04001240_academy_defence"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04001240"
+tags = ["wall", "rookie"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04001240"
+passive = "signature_c04001240"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04001240"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Academy Defence[C]\\nOn winning a block: pressure [CPASSIVE01]+4%[C]\\n(stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Defensa colegial[C]\\nAl ganar un bloqueo: presión [CPASSIVE01]+4 %[C]\\n(acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Défense du collège[C]\\nEn remportant un blocage : pression [CPASSIVE01]+4 %[C]\\n(cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Schulverteidigung[C]\\nBei gewonnenem Block: Druck [CPASSIVE01]+4 %[C]\\n(bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Difesa d'accademia[C]\\nQuando vince un blocco: pressione [CPASSIVE01]+4%[C]\\n(cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Defesa colegial[C]\\nAo ganhar um bloqueio: pressão [CPASSIVE01]+4%[C]\\n(acumulável até 3 vezes por parte)"
+description.ja = "[CPASSIVE01]学園の守り[C]\\nブロック成功時：プレッシャー[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]学园防线[C]\\n拦截成功时：压迫[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]學園防線[C]\\n攔截成功時：壓迫[CPASSIVE01]+4%[C]（每半場最多疊加3次）"

@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01001100"  # Mark Gambling
+moves = [
+  { move = 0x3663DB4C, level = 1 },                         # Utter Gutsiness Bat
+  { move = 0x6B1CF436, level = 1 },                         # Bewildered
+  { move = 0x5506B694, level = 1 },                         # Utter Gutsiness Club
+  { move = 0x33ED6677, level = 21 },                        # Doppelganger
+]
+
+[[edit.cards]]
+id = 0x9030F331  # FW/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 257, control = 262, technique = 193, pressure = 170, physical = 126, intelligence = 188, agility = 186, freedom = 251 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c01001100_duo_panel"
+blocks = ["ie1_count_ie1_team_max3", "ie1_stat_self_technique_4", "ie1_card_c01001100"]
+icon = "VictoryRoadDeluxe.passive_technique_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01001100"
+passive = "c01001100_duo_panel"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01001100"
+tags = ["trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01001100"
+passive = "signature_c01001100"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01001100"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Duo Panel[C]\\nPer teammate of his saga on the pitch:\\ntechnique [CPASSIVE01]+4%[C] (max 3)"
+description.es = "[CPASSIVE01]Viñeta a dúo[C]\\nPor cada compañero de su saga en el campo:\\ntécnica [CPASSIVE01]+4 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Vignette en duo[C]\\nPar coéquipier de sa saga sur le terrain :\\ntechnique [CPASSIVE01]+4 %[C] (max 3)"
+description.de = "[CPASSIVE01]Panel im Duo[C]\\nPro Mitspieler aus seiner Saga auf dem Platz:\\nTechnik [CPASSIVE01]+4 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Vignetta a due[C]\\nPer ogni compagno della sua saga in campo:\\ntecnica [CPASSIVE01]+4%[C] (max 3)"
+description.pt = "[CPASSIVE01]Quadrinho em dupla[C]\\nPor cada colega da sua saga em campo: técnica [CPASSIVE01]+4%[C]\\n(máx. 3)"
+description.ja = "[CPASSIVE01]二人のコマ[C]\\nピッチ上の同じシリーズの味方1人につき：\\nテクニック[CPASSIVE01]+4％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]双人分格[C]\\n场上每有1名同系列的队友：技术[CPASSIVE01]+4%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]雙人分格[C]\\n場上每有1名同系列的隊友：技術[CPASSIVE01]+4%[C]（最多3名）"

@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04014090"  # Cynthia Electra
+moves = [
+  { move = 0xA3392D01, level = 24 },                        # Rainbow Bubble Burst
+  { move = 0xA2FB4736, level = 30 },                        # Flying Fish
+  { move = 0x900C8E0A, level = 35 },                        # Maestro's Call
+  { move = 0x0AC37488, level = 48 },                        # Heavenly Drive
+]
+
+[[edit.cards]]
+id = 0x18B6D46A  # FW/DF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 274, control = 254, technique = 244, pressure = 188, physical = 190, intelligence = 205, agility = 166, freedom = 225 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Cynthia Electra: Hunger for Goals
+[[edit.embed.add]]
+id = "c04014090_hunger_for_goals"
+blocks = ["go_score_trailing", "go_techniquepower_self_shoot_5", "go_card_c04014090"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_trailing"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04014090"
+passive = "c04014090_hunger_for_goals"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04014090"
+tags = ["striker", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04014090"
+passive = "signature_c04014090"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04014090"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Hunger for Goals[C]\\nWhen losing: [CPASSIVE01]shot[C] power [CPASSIVE01]+5%[C]"
+description.es = "[CPASSIVE01]Hambre de gol[C]\\nSi va perdiendo: poder de [CPASSIVE01]tiro[C] [CPASSIVE01]+5 %[C]"
+description.fr = "[CPASSIVE01]Faim de but[C]\\nSi son équipe est menée : puissance de [CPASSIVE01]tir[C] [CPASSIVE01]+5 %[C]"
+description.de = "[CPASSIVE01]Torhunger[C]\\nBei Rückstand: [CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+5 %[C]"
+description.it = "[CPASSIVE01]Fame di gol[C]\\nSe è in svantaggio: potenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+5%[C]"
+description.pt = "[CPASSIVE01]Fome de gol[C]\\nSe estiver a perder: poder de [CPASSIVE01]remate[C] [CPASSIVE01]+5%[C]"
+description.ja = "[CPASSIVE01]ゴールへの飢え[C]\\nビハインド中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
+description.zh_hans = "[CPASSIVE01]进球饥渴[C]\\n落后时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
+description.zh_hant = "[CPASSIVE01]進球飢渴[C]\\n落後時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"

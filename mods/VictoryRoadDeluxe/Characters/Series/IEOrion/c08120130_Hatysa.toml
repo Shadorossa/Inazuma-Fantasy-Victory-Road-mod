@@ -1,0 +1,75 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c08120130"  # Hatysa
+moves = [
+  { move = 0x29728358, level = 13 },                        # Planet Shield
+  { move = 0xDA3FF6C9, level = 20 },                        # Criss-Cross
+  { move = 0x24E5068E, level = 30 },                        # Fractal Repeller
+  { move = 0x2296A01A, level = 38 },                        # Southern Cross
+]
+
+[[edit.cards]]
+id = 0x27A50281  # MF/GK · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 266, control = 215, technique = 185, pressure = 184, physical = 169, intelligence = 178, agility = 192, freedom = 285 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c08120130_asteroid_belt"
+blocks = ["orion_other_tensioncost_team_minus8_orion_eclipse", "orion_other_card_c08120130"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c08120130"
+passive = "c08120130_asteroid_belt"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c08120130"
+tags = ["astral", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.TensionCost]]
+id = "orion_other_tensioncost_team_minus8_orion_eclipse"
+percent = -8
+target = "team"
+trait = "orion_other_trait_orion_eclipse"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "orion_other_card_c08120130"
+passive = "signature_c08120130"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c08120130"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Asteroid Belt[C]\\nTension cost [CPASSIVE01]-8%[C]\\nfor every teammate from [CPASSIVE01]Orion Eclipse[C]"
+description.es = "[CPASSIVE01]Cinturón de asteroides[C]\\nCoste de tensión [CPASSIVE01]-8 %[C]\\npara cada aliado de [CPASSIVE01]Eclipse de Orión[C]"
+description.fr = "[CPASSIVE01]Ceinture d'astéroïdes[C]\\nCoût de tension [CPASSIVE01]-8 %[C]\\npour chaque allié de [CPASSIVE01]L'Ombre d'Orion[C]"
+description.de = "[CPASSIVE01]Asteroidengürtel[C]\\nSpannungskosten [CPASSIVE01]-8 %[C]\\nfür jeden Mitspieler von [CPASSIVE01]Orions Schattenelf[C]"
+description.it = "[CPASSIVE01]Fascia di asteroidi[C]\\nCosto tensione [CPASSIVE01]-8%[C]\\nper ogni alleato di [CPASSIVE01]Ombre di Orione[C]"
+description.pt = "[CPASSIVE01]Cinturão de asteroides[C]\\nCusto de tensão [CPASSIVE01]-8%[C]\\npara cada aliado de [CPASSIVE01]Sombra de Órion[C]"
+description.ja = "[CPASSIVE01]小惑星帯[C]\\n[CPASSIVE01]シャドウ・オブ・オリオン[C]の味方全員のテンション消費[CPASSIVE01]-8％[C]"
+description.zh_hans = "[CPASSIVE01]小行星带[C]\\n所有[CPASSIVE01]俄里翁之影[C]的队友的气势消耗[CPASSIVE01]-8%[C]"
+description.zh_hant = "[CPASSIVE01]小行星帶[C]\\n所有[CPASSIVE01]獵戶座之影[C]的隊友的氣勢消耗[CPASSIVE01]-8%[C]"

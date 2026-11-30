@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04002310"  # Escott Aspen
+moves = [
+  { move = 0xB9A6C82E, level = 1 },                         # Triangle ZZ
+  { move = 0xEFFC6FA8, level = 17 },                        # Warhead
+  { move = 0x00A10ABD, level = 60 },                        # Ball Lightning
+  { move = 0xB60E3C60, level = 62 },                        # Plasma Cut
+]
+
+[[edit.cards]]
+id = 0xCA229657  # FW/MF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 134, control = 293, technique = 258, pressure = 215, physical = 182, intelligence = 254, agility = 147, freedom = 255 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c04002310_aspen_triangle"
+blocks = ["go_count_own_team_team_max3", "go_techniquepower_self_shoot_3", "go_card_c04002310"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04002310"
+passive = "c04002310_aspen_triangle"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04002310"
+tags = ["striker", "rookie"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04002310"
+passive = "signature_c04002310"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04002310"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Aspen Triangle[C]\\nPer teammate from his own team on the pitch:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+3%[C] (max 3)"
+description.es = "[CPASSIVE01]Triángulo de aspen[C]\\nPor cada compañero de su mismo equipo en el campo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+3 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Triangle de tremble[C]\\nPar coéquipier de sa propre équipe sur le terrain :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+3 %[C] (max 3)"
+description.de = "[CPASSIVE01]Espen-Dreieck[C]\\nPro Mitspieler aus seinem eigenen Team auf dem Platz:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+3 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Triangolo di pioppo tremulo[C]\\nPer ogni compagno della sua squadra in campo:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+3%[C] (max 3)"
+description.pt = "[CPASSIVE01]Triângulo de álamo-tremedor[C]\\nPor cada colega da sua própria equipa em campo:\\npoder de [CPASSIVE01]remate[C] [CPASSIVE01]+3%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]アスペンのトライアングル[C]\\nピッチ上の同じチームの味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]白杨三角[C]\\n场上每有1名同队的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]白楊三角[C]\\n場上每有1名同隊的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]（最多3名）"

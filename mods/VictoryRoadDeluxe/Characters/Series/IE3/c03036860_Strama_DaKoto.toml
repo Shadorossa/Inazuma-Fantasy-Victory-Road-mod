@@ -1,0 +1,73 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03036860"  # Strama daKoto
+moves = [
+  { move = 0xDF70E04C, level = 14 },                        # Rodeo Clown
+  { move = 0x332CCDC9, level = 22 },                        # Heel Kick
+  { move = 0x011AAF4B, level = 24 },                        # Gyro Head
+  { move = 0xB4B4D106, level = 44 },                        # Dragon Cannon
+]
+
+[[edit.cards]]
+id = 0x84533C78  # FW/MF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 301, control = 238, technique = 198, pressure = 174, physical = 170, intelligence = 170, agility = 169, freedom = 313 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03036860_fang_of_the_ember"
+blocks = ["ie3_move_whs00580", "ie3_techniquepower_self_10", "ie3_card_c03036860"]
+icon = "VictoryRoadDeluxe.passive_forest_self"
+element = "forest"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03036860"
+passive = "c03036860_fang_of_the_ember"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03036860"
+tags = ["striker", "cannon"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Move]]
+id = "ie3_move_whs00580"
+moves = ["whs00580"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03036860"
+passive = "signature_c03036860"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03036860"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Fang of the Ember[C]\\nPower of [CR]Dragon Cannon[C] [CPASSIVE01]+10%[C]"
+description.es = "[CPASSIVE01]Colmillo de la brasa[C]\\nPoder de [CR]Cañón dragón[C] [CPASSIVE01]+10 %[C]"
+description.fr = "[CPASSIVE01]Croc de la braise[C]\\nPuissance de [CR]Canon du dragon[C] [CPASSIVE01]+10 %[C]"
+description.de = "[CPASSIVE01]Reißzahn der Glut[C]\\nStärke von [CR]Feuerdrache[C] [CPASSIVE01]+10 %[C]"
+description.it = "[CPASSIVE01]Zanna della brace[C]\\nPotenza di [CR]Furia del Drago[C] [CPASSIVE01]+10%[C]"
+description.pt = "[CPASSIVE01]Presa da brasa[C]\\nPoder de [CR]Canhão do Dragão[C] [CPASSIVE01]+10%[C]"
+description.ja = "[CPASSIVE01]熾火の牙[C]\\n[CR]ドラゴンキャノン[C]の威力[CPASSIVE01]+10％[C]"
+description.zh_hans = "[CPASSIVE01]余烬之獠牙[C]\\n[CR]神龙加农炮[C]的威力[CPASSIVE01]+10%[C]"
+description.zh_hant = "[CPASSIVE01]餘燼之獠牙[C]\\n[CR]神龍加農砲[C]的威力[CPASSIVE01]+10%[C]"

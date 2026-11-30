@@ -1,0 +1,11 @@
+type = "VRFW.Game.Code"
+schema = 2
+
+# Technique looks (scripts/technique_look.lua, library scripts/lib/technique_looks.lua; declarations
+# TechniqueLooks/*.toml, the VRFW.TechniqueLook type, schema 1; docs/framework/technique-look.md).
+
+# (move) -> has a look, card plate, row plate, icon (crc32 of the sprite names, 0 = the game's), power shown, tension
+# shown, levelable
+[[VRFW.Command]]
+name = "CMND_VRFW_TECHNIQUE_LOOK"
+handler = "VRFW.technique_look.of_move"

@@ -1,0 +1,20 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema of the VictoryRoadDeluxe.Rogue.Talent type: `vrfw check` validates its files with it and the ModManager draws their forms from it.
+schema = 1
+
+[[add]]
+id = "VictoryRoadDeluxe.Rogue.Talent"
+label = "Own talents"
+label_es = "Talentos propios"
+doc = "The single passive (own talent) each character keeps in the roguelite save."
+doc_es = "La única pasiva (talento propio) que conserva cada personaje en la partida roguelite."
+
+[add.entry.Talent]
+entry_table = "talent"
+character = { type = "string", required = true, ref = "character" }
+passive = { type = "string", ref = "passive", required = true }
+
+[add.entry.Talent.id]
+type = "name"
+required = true
+v1_key = "name"

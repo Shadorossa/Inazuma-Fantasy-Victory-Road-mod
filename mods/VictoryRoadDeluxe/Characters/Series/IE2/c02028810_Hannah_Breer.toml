@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c02028810"  # Hannah Breer
+moves = [
+  { move = 0x520F1E48, level = 20 },                        # Psycho Shot
+  { move = 0x6ADE9E01, level = 32 },                        # Illusory Ball
+  { move = 0xAC6D8A70, level = 41 },                        # Rainbow Arc
+  { move = 0x54C4DCA3, level = 45 },                        # Butterfly Trance
+]
+
+[[edit.cards]]
+id = 0xB0DAFF88  # FW/MF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 171, control = 278, technique = 238, pressure = 193, physical = 158, intelligence = 196, agility = 170, freedom = 417 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c02028810_current_beacon"
+blocks = ["ie2_when_goal_by_teammate", "ie2_by_cannon", "ie2_stack_max3_0s_per_half", "ie2_stat_self_kick_4", "ie2_card_c02028810"]
+icon = "VictoryRoadDeluxe.passive_kick_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02028810"
+passive = "c02028810_current_beacon"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02028810"
+tags = ["striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02028810"
+passive = "signature_c02028810"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02028810"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Current Beacon[C]\\nWhen a «Cannon» teammate scores: kick [CPASSIVE01]+4%[C]\\n(stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Faro de corriente[C]\\nCuando un compañero «Cañonero» marca: tiro [CPASSIVE01]+4 %[C]\\n(acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Phare du courant[C]\\nQuand un coéquipier «Canonnier» marque : tir [CPASSIVE01]+4 %[C]\\n(cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Strömungs-Leuchtfeuer[C]\\nWenn ein «Kanonier»-Mitspieler ein Tor schießt:\\nSchuss [CPASSIVE01]+4 %[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Faro della corrente[C]\\nQuando un compagno «Cannoniere» segna: tiro [CPASSIVE01]+4%[C]\\n(cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Farol da corrente[C]\\nQuando um colega «Canhoneiro» marca: remate [CPASSIVE01]+4%[C]\\n(acumulável até 3 vezes por parte)"
+description.ja = "[CPASSIVE01]流れの灯台[C]\\n「キャノン」の味方のゴール時：キック[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]激流灯塔[C]\\n「重炮手」的队友进球时：踢力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]激流燈塔[C]\\n「重砲手」的隊友進球時：踢力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"

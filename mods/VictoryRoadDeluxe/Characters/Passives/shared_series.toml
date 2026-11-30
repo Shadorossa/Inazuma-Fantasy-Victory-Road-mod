@@ -1,0 +1,18 @@
+type = "VRFW.Passive.Block"
+read_order = "OwnPassives"
+if_option = "own_passives"
+schema = 1
+# The effect blocks that own passives of several series share (a block of one series sits in its shared_<series> file).
+
+# the carrier (a player on the pitch: bench players carry no passive) and his team are in the team's Furor phase (the Furor folders (`<kind>/Furor/`), the team momentum VictoryRoadDeluxe.furor_gauge)
+[[VRFW.MomentumPhase]]
+id = "vrd_momentumphase_furor_team"
+momentum = "VictoryRoadDeluxe.furor_gauge"
+side = "team"
+
+# tunable: War Cry's tension cost of the team's special moves (every special move kind of [move_kinds]: shots, dribbles, blocks, catches and punches)
+[[VRFW.TensionCost]]
+id = "vrd_tensioncost_team_minus20_special_moves"
+percent = -20
+kinds = ["shoot", "dribble", "block", "catch", "punch"]
+target = "team"

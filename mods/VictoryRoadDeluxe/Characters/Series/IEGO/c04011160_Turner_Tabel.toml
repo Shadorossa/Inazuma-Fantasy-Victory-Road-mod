@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04011160"  # Turner Tabel
+moves = [
+  { move = 0xDF8CB373, level = 5 },                         # Sonic Shot
+  { move = 0xF6E75EE9, level = 15 },                        # Headbanger
+  { move = 0x332CCDC9, level = 21 },                        # Heel Kick
+  { move = 0xDDCA0D2A, level = 32 },                        # Bouncing Bomb
+]
+
+[[edit.cards]]
+id = 0xA93252A0  # FW/MF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 189, control = 302, technique = 182, pressure = 182, physical = 196, intelligence = 235, agility = 215, freedom = 209 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c04011160_shooting_start"
+blocks = ["go_when_shot_start_by_teammate", "go_by_own_group", "go_stack_max3_60s", "go_techniquepower_self_shoot_3", "go_card_c04011160"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04011160"
+passive = "c04011160_shooting_start"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04011160"
+tags = ["striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04011160"
+passive = "signature_c04011160"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04011160"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Shooting Start[C]\\nWhen a teammate from [CPASSIVE01]Unaffiliated[C] shoots:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+3%[C] for 60 s (stacks up to 3 times)"
+description.es = "[CPASSIVE01]Arranque de remate[C]\\nCuando un compañero del equipo [CPASSIVE01]No afiliados[C] tira a puerta:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+3 %[C] durante 60 s (acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Élan de frappe[C]\\nQuand un coéquipier de [CPASSIVE01]Non-affilié[C] tire au but :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+3 %[C] pendant 60 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Schussansatz[C]\\nWenn ein Mitspieler aus [CPASSIVE01]Unbeteiligt[C] aufs Tor schießt:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+3 %[C] für 60 s (bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Slancio al tiro[C]\\nQuando un compagno di [CPASSIVE01]Non affiliati[C] tira in porta:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+3%[C] per 60 s (cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Arranque de chute[C]\\nQuando um colega de [CPASSIVE01]Sem Afiliação[C] remata à baliza:\\npoder de [CPASSIVE01]remate[C] [CPASSIVE01]+3%[C] durante 60 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]シュートへの踏み込み[C]\\n[CPASSIVE01]無所属[C]の味方のシュート時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]射门启动[C]\\n[CPASSIVE01]无所属[C]的队友射门时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]射門啟動[C]\\n[CPASSIVE01]無所屬[C]的隊友射門時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"

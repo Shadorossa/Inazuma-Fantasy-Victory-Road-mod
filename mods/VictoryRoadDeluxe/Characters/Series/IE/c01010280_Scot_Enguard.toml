@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01010280"  # Scot Enguard
+moves = [
+  { move = 0x55C71D2A, level = 14 },                        # About Face
+  { move = 0x7EEA4EE9, level = 15 },                        # Blade Attack
+  { move = 0x0CF4E55C, level = 19 },                        # Double Touch
+  { move = 0x79E3E635, level = 29 },                        # Racing Flame
+]
+
+[[edit.cards]]
+id = 0xDF7389B5  # DF/MF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 217, control = 200, technique = 204, pressure = 212, physical = 234, intelligence = 266, agility = 188, freedom = 247 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Scot Enguard: Hard Fence
+[[edit.embed.add]]
+id = "c01010280_hard_fence"
+blocks = ["ie1_score_trailing", "ie1_techniquepower_team_block_4_wall", "ie1_card_c01010280"]
+icon = "VictoryRoadDeluxe.passive_block_team_trailing"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01010280"
+passive = "c01010280_hard_fence"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01010280"
+tags = ["wall", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01010280"
+passive = "signature_c01010280"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01010280"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Hard Fence[C]\\nWhen losing:\\n[CPASSIVE01]block[C] power [CPASSIVE01]+4%[C] for every «Wall» teammate"
+description.es = "[CPASSIVE01]Valla dura[C]\\nSi va perdiendo:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+4 %[C] para cada compañero «Muro»"
+description.fr = "[CPASSIVE01]Clôture dure[C]\\nSi son équipe est menée :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+4 %[C] pour chaque coéquipier «Mur»"
+description.de = "[CPASSIVE01]Harter Zaun[C]\\nBei Rückstand:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+4 %[C] für jeden «Mauer»-Mitspieler"
+description.it = "[CPASSIVE01]Recinzione dura[C]\\nSe è in svantaggio:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+4%[C] per ogni compagno «Muro»"
+description.pt = "[CPASSIVE01]Cerca dura[C]\\nSe estiver a perder:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+4%[C] para cada colega «Muralha»"
+description.ja = "[CPASSIVE01]硬い柵[C]\\nビハインド中：「壁」の味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]"
+description.zh_hans = "[CPASSIVE01]坚硬栅栏[C]\\n落后时：所有「铁壁」的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]"
+description.zh_hant = "[CPASSIVE01]堅硬柵欄[C]\\n落後時：所有「鐵壁」的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]"

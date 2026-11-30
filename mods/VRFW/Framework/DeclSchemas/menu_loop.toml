@@ -1,0 +1,27 @@
+type = "VRFW.Framework.DeclSchema"
+# Schema of the menu loop: the clip a keshin or soul model plays in a loop while a menu shows it (docs/framework/menu-loop.md).
+# Unknown keys, wrong types or out-of-range values leave the declaration out with a warning.
+schema = 1
+
+[[add]]
+id = "VRFW.Menu.Loop"
+version = 1
+label = "Menu loops"
+label_es = "Bucles de menú"
+doc = "While a menu shows the 3D model of a keshin or soul (an aura move), the model plays `clip` of the motion pack `pack` in a loop instead of its retail stand clip."
+doc_es = "Mientras un menú muestra el modelo 3D de un keshin o un alma (una supertécnica de aura), el modelo reproduce en bucle `clip` del paquete de movimientos `pack` en lugar de su clip de pie del juego."
+
+[add.entry.MenuLoop]
+doc = "the loop a keshin or soul model plays in the menus; matched by aura move first, then by the model's character"
+model = { type = "string", doc = "the model's character: its internal name (e.g. a000010) or its id; every aura move that shows this model plays the loop" }
+auras = { type = "strings", doc = "aura moves (internal names or ids) that play this loop whatever model they show" }
+clip = { type = "string", doc = "the clip played in a loop, by its name in the motion pack (default: `clip` of the declaring mod's [defaults.menu_loop])" }
+pack = { type = "string", doc = "the game path of the motion pack that holds the clip; `{model}` is replaced by `model` (default: `pack` of the declaring mod's [defaults.menu_loop])" }
+priority = { type = "int", doc = "when two declarations name the same aura move or model, the higher priority wins (default 0; equal: the later declaration)" }
+when = { type = "when", doc = "conditions on the declaring mod's config: all must hold, else the declaration is left out" }
+
+[add.entry.MenuLoop.id]
+type = "name"
+required = true
+doc = "key <mod>.<name> (a-z 0-9 _)"
+v1_key = "name"

@@ -1,0 +1,19 @@
+type = "VRFW.Game.Code"
+if_option = "home_stadium"
+schema = 2
+
+# Home Stadium: the commands the game Lua asks (assets\lua).
+
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_HOME_STADIUM_LIST"
+handler = "VictoryRoadDeluxe.HomeStadium.List"
+
+# (team set) -> the map crc of that team dock's home stadium, 0 = none
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_HOME_STADIUM_GET"
+handler = "VictoryRoadDeluxe.HomeStadium.Get"
+
+# (team set, map crc) -> ok: the team dock's home stadium (0 clears it), saved in the slot's mod data
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_HOME_STADIUM_SET"
+handler = "VictoryRoadDeluxe.HomeStadium.Set"

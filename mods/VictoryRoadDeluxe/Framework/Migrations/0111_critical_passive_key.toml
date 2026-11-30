@@ -1,0 +1,21 @@
+type = "VRFW.Framework.Migration"
+schema = 1
+# The «Crítico» break-through passive takes a VictoryRoadDeluxe key (docs/plans/mods/victoryroaddeluxe-hissatsu-rest-port.md):
+# a passive's id is the CRC-32 of its key, and the game save holds it where a player carries or unlocks it.
+number = 111
+id = "VictoryRoadDeluxe.critical_passive_key"
+description = "The critical break-through passive's id in the game saves follows its new key"
+phase = "game_save"
+
+# Every save slot: a player's five team passives (teamPassiveInfo idCrc) and his board's passive draws and overwrites
+# (abilityLearningBoardInfo lotPassiveSkillID, overWritePassiveSkillID).
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["idCrc", "lotPassiveSkillID", "overWritePassiveSkillID"]
+from = "hissatsu_reforged_critical_break_through"
+to = "victoryroaddeluxe_critical_break_through"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"

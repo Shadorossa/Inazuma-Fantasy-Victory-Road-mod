@@ -1,0 +1,75 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c06030050"  # Frank Foreman
+moves = [
+  { move = 0xF4604B0E, level = 12 },                        # Fancy-Footwork
+  { move = 0x82788A5A, level = 25 },                        # Straight Counter
+  { move = 0xBDAE2862, level = 30 },                        # Hellfire
+  { move = 0xEFFC6FA8, level = 38 },                        # Warhead
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0xBFB0BB04, level = 20 },                        # wsd000110
+]
+
+[[edit.cards]]
+id = 0xD63E4E78  # DF/FW · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 143, control = 162, technique = 169, pressure = 301, physical = 320, intelligence = 271, agility = 182, freedom = 375 }
+cells = { rogue_rarity = 3 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Frank Foreman: From Steal to Goal
+[[edit.embed.add]]
+id = "c06030050_from_steal_to_goal"
+blocks = ["gx_ares_when_block_won_by_self", "gx_ares_stack_max3_0s_per_half", "gx_ares_techniquepower_self_shoot_5", "gx_ares_card_c06030050"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06030050"
+passive = "c06030050_from_steal_to_goal"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06030050"
+tags = ["rebel", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06030050"
+passive = "signature_c06030050"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06030050"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]From Steal to Goal[C]\\nOn winning a block: [CPASSIVE01]shot[C] power [CPASSIVE01]+5%[C]\\n(stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Del corte al gol[C]\\nAl ganar un bloqueo: poder de [CPASSIVE01]tiro[C] [CPASSIVE01]+5 %[C]\\n(acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]De l'interception au but[C]\\nEn remportant un blocage : puissance de [CPASSIVE01]tir[C] [CPASSIVE01]+5 %[C]\\n(cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Vom Ballgewinn zum Tor[C]\\nBei gewonnenem Block: [CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+5 %[C]\\n(bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Dal recupero al gol[C]\\nQuando vince un blocco: potenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+5%[C]\\n(cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Do corte ao golo[C]\\nAo ganhar um bloqueio: poder de [CPASSIVE01]remate[C] [CPASSIVE01]+5%[C]\\n(acumulável até 3 vezes por parte)"
+description.ja = "[CPASSIVE01]奪ってゴールへ[C]\\nブロック成功時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]断球到进球[C]\\n拦截成功时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]斷球到進球[C]\\n攔截成功時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]（每半場最多疊加3次）"

@@ -1,7 +1,7 @@
 # Boot skip: the logos and the warning screens of title_main are skipped (LogoStart).
-# A VRFW base service: built into mod VRFW (`menu_assemble.py build --mod
-# VRFW`, packed by framework_pack.py under save/lua/title_main/), behind the framework option
-# "Boot screens" off (row mods_menu.boot_screens, research/mods/VRFW/content/options/mods_screen.toml; default off).
+# A VRFW base service: built into mod VRFW (`vrfw build --mod
+# VRFW`, packed by vrfw pack under save/lua/title_main/), behind the framework option
+# "Boot screens" (row mods_menu.boot_screens, mods/VRFW/options.toml; off by default, and off skips them).
 # boot_skip.lua: a LogoStart WRAPPER only (no retail function redefined, no retail local, no movie id): while LogoStart
 # runs, PlayTitleMovie plays only the id GetPlayOpeningEventId() answered (the logos before it are skipped, whatever
 # their ids) and the warning functions are replaced; the definitions found at that moment are put back before
@@ -13,7 +13,7 @@ mod = "VRFW"
 requires = []
 conflicts = []
 wraps = ["LogoStart"]
-description = "Boot: skip logos and warnings (framework option «Avisos de inicio» off)"
+description = "Boot: skip logos and warnings (framework option «Avisos de inicio», while it is off)"
 
 [[files]]
 stem = "title_main"

@@ -1,0 +1,17 @@
+type = "VRFW.Framework.Migration"
+# The naming conventions (docs/framework/naming.md): the framework's published ids and keys start with `VRFW.`.
+# The one such name a 0.3.1 player keeps on disk is the number space of the free-match clear bits in each save's id map
+# (`slot<N>\VRFW\save_ids.json`, `spaces`); its numbers stay the same.
+schema = 1
+number = 12
+id = "VRFW.naming_conventions"
+description = "The save id maps name the clear-bit number space VRFW.clear_bit"
+phase = "saves"
+
+# The old space keeps its numbers: they are the ones the save holds, so they win over a space the new code made first.
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+file = "{saves}/slot*/VRFW/save_ids.json"
+from = 'spaces."vrfw.clear_bit"'
+to = 'spaces."VRFW.clear_bit"'
+if_target = "keep_source"

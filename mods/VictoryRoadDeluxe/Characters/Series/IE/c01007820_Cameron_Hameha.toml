@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01007820"  # Cameron Hameha
+moves = [
+  { move = 0xAAA6489B, level = 14 },                        # Spiral Shot
+  { move = 0x34256515, level = 30 },                        # Dynamite Shot
+  { move = 0x7A67325B, level = 36 },                        # Flame Dance
+  { move = 0xC7A9BB3A, level = 44 },                        # Whirlwind Cut
+]
+
+[[edit.cards]]
+id = 0x88BCF5E0  # MF/FW · forest
+rank = 3
+growth = "normal"
+stats = { kick = 157, control = 285, technique = 284, pressure = 158, physical = 174, intelligence = 209, agility = 153, freedom = 393 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c01007820_tireless_mirage"
+blocks = ["ie1_when_goal_by_team", "ie1_reset_goal_by_opponent", "ie1_techniquepower_team_dribble_3_trickster", "ie1_card_c01007820"]
+icon = "VictoryRoadDeluxe.passive_dribble_team_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01007820"
+passive = "c01007820_tireless_mirage"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01007820"
+tags = ["trickster", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01007820"
+passive = "signature_c01007820"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01007820"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Tireless Mirage[C]\\nWhen his team scores:\\n[CPASSIVE01]dribble[C] power [CPASSIVE01]+3%[C] for every «Trickster» teammate until the opponents score"
+description.es = "[CPASSIVE01]Espejismo incansable[C]\\nCuando su equipo marca:\\npoder de [CPASSIVE01]regate[C] [CPASSIVE01]+3 %[C] para cada compañero «Ilusionista» hasta que marque el rival"
+description.fr = "[CPASSIVE01]Mirage infatigable[C]\\nQuand son équipe marque :\\npuissance de [CPASSIVE01]dribble[C] [CPASSIVE01]+3 %[C] pour chaque coéquipier «Illusionniste» jusqu'au prochain but adverse"
+description.de = "[CPASSIVE01]Unermüdliches Trugbild[C]\\nWenn sein Team ein Tor schießt:\\n[CPASSIVE01]Dribbling[C]-Stärke [CPASSIVE01]+3 %[C] für jeden «Trickser»-Mitspieler bis zum nächsten Gegentor"
+description.it = "[CPASSIVE01]Miraggio instancabile[C]\\nQuando la sua squadra segna:\\npotenza di [CPASSIVE01]dribbling[C] [CPASSIVE01]+3%[C] per ogni compagno «Illusionista» finché non segnano gli avversari"
+description.pt = "[CPASSIVE01]Miragem incansável[C]\\nQuando a sua equipa marca:\\npoder de [CPASSIVE01]drible[C] [CPASSIVE01]+3%[C] para cada colega «Ilusionista» até o adversário marcar"
+description.ja = "[CPASSIVE01]疲れ知らずの蜃気楼[C]\\n自チームのゴール時：\\n「トリックスター」の味方全員の[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+3％[C]（相手の得点まで）"
+description.zh_hans = "[CPASSIVE01]不倦海市蜃楼[C]\\n己方进球时：所有「幻术师」的队友的[CPASSIVE01]盘带[C]威力[CPASSIVE01]+3%[C]\\n（直到对方进球）"
+description.zh_hant = "[CPASSIVE01]不倦海市蜃樓[C]\\n己方進球時：所有「幻術師」的隊友的[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+3%[C]\\n（直到對方進球）"

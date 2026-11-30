@@ -1,0 +1,15 @@
+type = "VRFW.Framework.Migration"
+# The boot screens row is positive (on = the logos and notices play): `skip_boot_screens` became `boot_screens`, off by
+# default. A stored choice moves with its value inverted, so the player starts the game as before.
+schema = 1
+number = 19
+id = "VRFW.positive_boot_screens_row"
+description = "The row skip_boot_screens becomes boot_screens with its stored value inverted"
+phase = "data"
+
+# keep_target: a choice made on the new row wins over an older one left beside it.
+[[VRFW.Framework.MigrationStep]]
+kind = "invert_option_row"
+from = "mods_menu.skip_boot_screens"
+to = "mods_menu.boot_screens"
+if_target = "keep_target"

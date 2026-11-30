@@ -1,0 +1,76 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c02024010"  # Rocky Black
+moves = [
+  { move = 0x5E7E4775, level = 1 },                         # Table-Turner
+  { move = 0x96A7CD7D, level = 1 },                         # Tsunami Wall
+  { move = 0xC2BBD4A2, level = 46 },                        # Wild Claw
+  { move = 0x422A60B1, level = 46 },                        # Barrier Reef
+]
+
+[[edit.cards]]
+id = 0xF41F1188  # GK/MF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 205, control = 180, technique = 163, pressure = 252, physical = 259, intelligence = 217, agility = 290, freedom = 217 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Rocky Black: Breakwater
+[[edit.embed.add]]
+id = "c02024010_breakwater"
+blocks = ["ie2_count_mary_times_team_max3", "ie2_techniquepower_self_catch_5", "ie2_card_c02024010"]
+icon = "VictoryRoadDeluxe.passive_catch_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02024010"
+passive = "c02024010_breakwater"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02024010"
+tags = ["wall", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Count]]
+id = "ie2_count_mary_times_team_max3"
+trait = "ie2_trait_mary_times"
+side = "team"
+max = 3
+others = true
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02024010"
+passive = "signature_c02024010"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02024010"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Breakwater[C]\\nPer teammate from [CPASSIVE01]Mary Times[C] on the pitch:\\n[CPASSIVE01]catch[C] power [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Rompeolas[C]\\nPor cada aliado de [CPASSIVE01]Mary Times[C] en el campo:\\npoder de [CPASSIVE01]parada[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Brise-lames[C]\\nPar allié de [CPASSIVE01]Mary Times[C] sur le terrain :\\npuissance de [CPASSIVE01]arrêt[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Wellenbrecher[C]\\nPro Mitspieler von [CPASSIVE01]Mary Times[C] auf dem Platz:\\n[CPASSIVE01]Fang[C]-Stärke [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Frangiflutti[C]\\nPer ogni alleato di [CPASSIVE01]Mary Times[C] in campo:\\npotenza di [CPASSIVE01]parata[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Quebra-mar[C]\\nPor cada aliado de [CPASSIVE01]Colégio Oumihara[C] em campo:\\npoder de [CPASSIVE01]defesa[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]防波堤[C]\\nピッチ上の[CPASSIVE01]大海原中[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]防波堤[C]\\n场上每有1名[CPASSIVE01]大海原[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]防波堤[C]\\n場上每有1名[CPASSIVE01]大海原[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]（最多3名）"

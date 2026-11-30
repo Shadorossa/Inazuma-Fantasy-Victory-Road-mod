@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c02029030"  # Gary Primo
+moves = [
+  { move = 0xAAA6489B, level = 1 },                         # Spiral Shot
+  { move = 0xAC6D8A70, level = 21 },                        # Rainbow Arc
+  { move = 0x78E027BC, level = 30 },                        # Shine Drive
+  { move = 0xAE2B3429, level = 53 },                        # Atomic Flare
+]
+
+[[edit.cards]]
+id = 0x3443ABD7  # FW/MF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 261, control = 248, technique = 224, pressure = 190, physical = 180, intelligence = 203, agility = 182, freedom = 284 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Gary Primo: Embers Finish
+[[edit.embed.add]]
+id = "c02029030_embers_finish"
+blocks = ["ie2_clock_last_third", "ie2_techniquepower_self_shoot_4", "ie2_card_c02029030"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_clock"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02029030"
+passive = "c02029030_embers_finish"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02029030"
+tags = ["striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02029030"
+passive = "signature_c02029030"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02029030"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Embers Finish[C]\\nIn the last third of each half: [CPASSIVE01]shot[C] power [CPASSIVE01]+4%[C]"
+description.es = "[CPASSIVE01]Remate de brasa[C]\\nEn el último tercio de cada parte:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+4 %[C]"
+description.fr = "[CPASSIVE01]Frappe de braises[C]\\nDans le dernier tiers de chaque mi-temps :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+4 %[C]"
+description.de = "[CPASSIVE01]Glut-Abschluss[C]\\nIm letzten Drittel jeder Halbzeit:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+4 %[C]"
+description.it = "[CPASSIVE01]Conclusione di brace[C]\\nNell'ultimo terzo di ogni tempo:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+4%[C]"
+description.pt = "[CPASSIVE01]Remate de brasa[C]\\nNo último terço de cada parte: poder de [CPASSIVE01]remate[C] [CPASSIVE01]+4%[C]"
+description.ja = "[CPASSIVE01]熾火のフィニッシュ[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]"
+description.zh_hans = "[CPASSIVE01]炭火终结[C]\\n每个半场的最后三分之一：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]"
+description.zh_hant = "[CPASSIVE01]炭火終結[C]\\n每個半場的最後三分之一：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]"

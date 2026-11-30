@@ -1,0 +1,74 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11130120"  # Chancer Cosgrave
+moves = [
+  { move = 0x05567847, level = 13 },                        # Runaway Train
+  { move = 0x3069B219, level = 20 },                        # Super Sumo Stomp
+  { move = 0x585098FC, level = 30 },                        # Slice and Dice
+  { move = 0x17110E3B, level = 38 },                        # Jumbo Sandwich
+]
+
+[[edit.cards]]
+id = 0x5AEC5F3D  # DF/FW · fire
+rank = 3
+growth = "normal"
+stats = { kick = 213, control = 194, technique = 177, pressure = 203, physical = 266, intelligence = 242, agility = 197, freedom = 217 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Chancer Cosgrave: Giant's Stomp
+[[edit.embed.add]]
+id = "c11130120_giant_s_stomp"
+blocks = ["ievr_a_family_firetornado", "ievr_a_techniquepower_team_8", "ievr_a_card_c11130120"]
+icon = "VictoryRoadDeluxe.passive_fire_team"
+element = "forest"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11130120"
+passive = "c11130120_giant_s_stomp"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11130120"
+tags = ["striker", "rebel"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.MoveFamily]]
+id = "ievr_a_family_firetornado"
+families = ["VictoryRoadDeluxe.FireTornado"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11130120"
+passive = "signature_c11130120"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11130120"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Giant's Stomp[C]\\n[CPASSIVE01]Fire Tornado[C] technique power [CPASSIVE01]+8%[C]\\nfor the whole team"
+description.es = "[CPASSIVE01]Pisada de gigante[C]\\nPoder de supertécnica [CPASSIVE01]Tornado de fuego[C] [CPASSIVE01]+8 %[C]\\npara todo el equipo"
+description.fr = "[CPASSIVE01]Pas de géant[C]\\nPuissance des supertechniques [CPASSIVE01]Tornade de feu[C] [CPASSIVE01]+8 %[C]\\npour toute l'équipe"
+description.de = "[CPASSIVE01]Riesentritt[C]\\nStärke der [CPASSIVE01]Feuertornado[C]-Supertechniken [CPASSIVE01]+8 %[C]\\nfür das ganze Team"
+description.it = "[CPASSIVE01]Passo da gigante[C]\\nPotenza delle supertecniche [CPASSIVE01]Tornado di Fuoco[C] [CPASSIVE01]+8%[C]\\nper tutta la squadra"
+description.pt = "[CPASSIVE01]Pisada de Gigante[C]\\nPoder das supertécnicas [CPASSIVE01]Furacão de Fogo[C] [CPASSIVE01]+8%[C]\\npara toda a equipa"
+description.ja = "[CPASSIVE01]巨人の足音[C]\\nチーム全員の[CPASSIVE01]ファイアトルネード[C]系の必殺技の威力[CPASSIVE01]+8％[C]"
+description.zh_hans = "[CPASSIVE01]巨人之步[C]\\n全队[CPASSIVE01]烈焰龙卷风[C]系必杀技威力[CPASSIVE01]+8%[C]"
+description.zh_hant = "[CPASSIVE01]巨人之步[C]\\n全隊[CPASSIVE01]烈焰龍捲風[C]系必殺技威力[CPASSIVE01]+8%[C]"

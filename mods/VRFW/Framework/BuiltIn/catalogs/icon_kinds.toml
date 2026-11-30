@@ -1,0 +1,41 @@
+type = "VRFW.Framework.Catalog"
+schema = 1
+# Icon kinds for [[VRFW.Icon]] (docs/internal/types/image.md §Icons).
+
+[kind.item_icon]
+description = "Item icon (bag, shop rows, rewards): a whole texture of the sheet of its key prefix"
+placement = "texture"
+atlas = "#/menu/200_icon/02_icon_item/icon_item10.g4tx"
+name_prefix = "tk_"
+size_of = "tk_bb000001"
+default = "tk_bb000001"
+
+[kind.passive_icon]
+description = "Passive buff icon (passive lists, plates)"
+placement = "sprite"
+atlas = "#/menu/200_icon/08_icon_teambuff/<LG>/icon_teambuff.g4tx"
+size_of = "icon_teambuff01"
+default = "icon_teambuff01"
+
+[kind.tab_icon]
+description = "List tab icon (free-match tabs, shop tabs, filters)"
+placement = "sprite"
+atlas = "#/menu/200_icon/16_icon_list_tab/<LG>/icon_list_tab.g4tx"
+size_of = "icon_list_tab_series01"
+default = "icon_list_tab_series01"
+
+[kind.season_icon]
+description = "Season icon: one picture per atlas, like the game's season files"
+placement = "own_atlas"
+per_atlas = 1
+size_of = "#/menu/200_icon/26_icon_nm_season/nm05501_season00.g4tx:nm05501_season00"
+default = "#/menu/200_icon/26_icon_nm_season/nm05501_season00.g4tx:nm05501_season00"
+
+[kind.menu_sprite]
+description = "Free-size picture for a mod's own screens"
+placement = "own_atlas"
+
+[kind.emblem]
+description = "Team emblem (crest): declared with the team type"
+placement = "delegated"
+delegated_to = "team"

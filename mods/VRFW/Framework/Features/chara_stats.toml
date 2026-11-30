@@ -1,0 +1,150 @@
+type = "VRFW.Game.Code"
+schema = 2
+
+# Character stats: the providers report and the own stats of the cards on the stat curve (runtime: scripts/chara_stats.lua; docs/framework/character-stats.md).
+# The script fills the tables: VRFW.CharaStats.Card (card: growth, multiplier, agility_rank), VRFW.CharaStats.Value (card, stat),
+# VRFW.CharaStats.Factor (level: one field per growth type), VRFW.CharaStats.Plain (level) and VRFW.CharaStats.Curve
+# (1: top, highest, run_speed_band, plain and the growth fields at the top level).
+
+# ------------------------------------------------------------------------------------------------ globals and states
+
+[[VRFW.Global]]
+name = "chara_stats_move_speed_base"
+game = "Chara.MoveSpeedBase"
+
+[[VRFW.State]]
+key = "VRFW.chara_stats.providers"
+
+# 1 = a stat curve is declared and the tables are filled.
+[[VRFW.State]]
+key = "VRFW.chara_stats.ready"
+
+# 1 = the level cap is above the game's: the cards without own stats grow past it on the curve's plain card factor.
+[[VRFW.State]]
+key = "VRFW.chara_stats.past_cap"
+
+# 1 = the agility rank changes the run speed of the owned players.
+[[VRFW.State]]
+key = "VRFW.chara_stats.run_speed"
+
+# 1 = it also changes the run speed of the characters nobody owns.
+[[VRFW.State]]
+key = "VRFW.chara_stats.run_speed_npc"
+
+# The address of the game's base run speed (f32).
+[[VRFW.State]]
+key = "VRFW.chara_stats.speed_base"
+needs = ["chara_stats_move_speed_base"]
+
+# ------------------------------------------------------------------------------------------------ formulas
+# A lookup key is a plain value (args, memory, mask), so L is a level as the game passes it; a level above the tables uses the top's factor.
+
+# The factor of card P at level L: the field of his growth type (growth_type 0 slow, 1 normal, 2 fast).
+[[VRFW.Formula]]
+name = "VRFW.CharaStats.FactorOf"
+parameters = ["P", "L"]
+value = "if(lookup(VRFW.CharaStats.Card:growth, P) == 0, lookup_or(VRFW.CharaStats.Factor:slow, lookup(VRFW.CharaStats.Curve:slow, 1), L), if(lookup(VRFW.CharaStats.Card:growth, P) == 1, lookup_or(VRFW.CharaStats.Factor:normal, lookup(VRFW.CharaStats.Curve:normal, 1), L), lookup_or(VRFW.CharaStats.Factor:fast, lookup(VRFW.CharaStats.Curve:fast, 1), L)))"
+
+# A card's stat at a level is its reference-level value times its growth factor at that level and its rarity multiplier.
+[[VRFW.Formula]]
+name = "VRFW.CharaStats.At"
+parameters = ["P", "I", "L"]
+value = "clamp(round(lookup(VRFW.CharaStats.Value, P, I) * VRFW.CharaStats.FactorOf(P, L) * lookup(VRFW.CharaStats.Card:multiplier, P)), 0, lookup(VRFW.CharaStats.Curve:highest, 1))"
+
+# A game value V of a card without own stats at level L above the game's cap.
+[[VRFW.Formula]]
+name = "VRFW.CharaStats.PastCap"
+parameters = ["V", "L"]
+value = "if(V <= 0, V, clamp(round(V * lookup_or(VRFW.CharaStats.Plain, lookup(VRFW.CharaStats.Curve:plain, 1), L)), 0, lookup(VRFW.CharaStats.Curve:highest, 1)))"
+
+# The game's specialty type scores (Chara.GetSpecialtyType) on the own stats of card P at level L.
+[[VRFW.Formula]]
+name = "VRFW.CharaStats.Specialty"
+parameters = ["P", "L"]
+value = """
+let(kc, VRFW.CharaStats.At(P, 0, L), let(cr, VRFW.CharaStats.At(P, 1, L), let(tc, VRFW.CharaStats.At(P, 2, L), let(pr, VRFW.CharaStats.At(P, 3, L),
+let(ps, VRFW.CharaStats.At(P, 4, L), let(it, VRFW.CharaStats.At(P, 5, L), let(ag, VRFW.CharaStats.At(P, 6, L),
+let(third, f32(0.3333333432674408),
+let(a, f32((it + tc + cr) * third), let(b, f32((it + ps + pr) * third), let(c, f32((cr + kc) * 0.5), let(d, f32((ag + ps) * 0.5),
+let(b1, max(a, 0), let(i1, if(b > b1, 1, 0), let(b2, max(b, b1), let(i2, if(c > b2, 2, i1), let(b3, max(c, b2),
+let(i3, if(d > b3, 3, i2),
+    if(i3 == 0, 3, if(i3 == 1, 4, if(i3 == 2, 2, 1)))))))))))))))))))))
+"""
+
+# The base run speed of card P scaled by his agility rank: 1 - band for the slowest of his position, 1 + band for the fastest.
+[[VRFW.Formula]]
+name = "VRFW.CharaStats.SpeedOf"
+parameters = ["P"]
+value = "f32([state(VRFW.chara_stats.speed_base)]:f32 * f32(1 + f32(lookup(VRFW.CharaStats.Curve:run_speed_band, 1) * f32(2 * lookup(VRFW.CharaStats.Card:agility_rank, P) - 1))))"
+
+# ------------------------------------------------------------------------------------------------ hooks
+
+[[VRFW.Hook]]
+name = "VRFW.CharaStats.ParamStatus"
+game = "Chara.GetParamStatus"
+kind = "function"
+
+# A card without own stats above the game's cap: the game computes its cap value (grown past it after the call).
+[[VRFW.Hook.answer]]
+phase = "pre"
+when = [{ state = "VRFW.chara_stats.past_cap", equals = 1 }, { value = ["xform_param([args[4] + 0x24]:u32, [args[3]]:u32)"], not_in_table = "VRFW.CharaStats.Card" }]
+value = "min(args[2], state(VRFW.level.retail))"
+write = "args[2]"
+
+# A card with own stats: out[i] = floor(f32(curve value x opts->mult[i])).
+[[VRFW.Hook.answer]]
+each = { count = "8", max = 8 }
+when = { value = ["xform_param([args[4] + 0x24]:u32, [args[3]]:u32)"], in_table = "VRFW.CharaStats.Card" }
+value = "floor(f32(VRFW.CharaStats.At(xform_param([args[4] + 0x24]:u32, [args[3]]:u32), i, args[2]) * [args[4] + i * 4]:f32))"
+write = "[args[1] + i * 4]:i32"
+
+# A card without own stats above the game's cap: its cap value grown to the asked level (rdx keeps the level the caller asked).
+[[VRFW.Hook.answer]]
+each = { count = "7", max = 7 }
+when = [{ state = "VRFW.chara_stats.past_cap", equals = 1 }, { value = ["xform_param([args[4] + 0x24]:u32, [args[3]]:u32)"], not_in_table = "VRFW.CharaStats.Card" }]
+value = "if(mask(regs.rdx, 0xFFFF) > state(VRFW.level.retail), VRFW.CharaStats.PastCap([args[1] + i * 4]:i32, mask(regs.rdx, 0xFFFF)), [args[1] + i * 4]:i32)"
+write = "[args[1] + i * 4]:i32"
+
+# u8 GetSpecialtyType(const u32* paramId, u16 level).
+[[VRFW.Hook]]
+name = "VRFW.CharaStats.SpecialtyType"
+game = "Chara.GetSpecialtyType"
+kind = "function"
+
+# A card with own stats: the game's scores on the curve values (the game's code does not run).
+[[VRFW.Hook.answer]]
+phase = "pre"
+when = { value = ["[args[1]]:u32"], in_table = "VRFW.CharaStats.Card" }
+value = "VRFW.CharaStats.Specialty([args[1]]:u32, args[2])"
+write = "ret"
+
+# A card without own stats above the game's cap: the type is a ratio of the stats, so its cap answer holds.
+[[VRFW.Hook.answer]]
+phase = "pre"
+when = [{ state = "VRFW.chara_stats.past_cap", equals = 1 }, { value = ["[args[1]]:u32"], not_in_table = "VRFW.CharaStats.Card" }]
+value = "min(args[2], state(VRFW.level.retail))"
+write = "args[2]"
+
+# ------------------------------------------------------------------------------------------------ the match copy
+
+# The run speed from the agility rank, after the other modifiers (trained points, coaches: orders below 100).
+[[VRFW.MatchStat]]
+name = "VRFW.CharaStats.RunSpeed"
+order = 100
+when = [{ state = "VRFW.chara_stats.run_speed", equals = 1 }, { value = ["args[3]"], in_table = "VRFW.CharaStats.Card" }]
+speed = "VRFW.CharaStats.SpeedOf(args[3])"
+
+[[VRFW.MatchStat]]
+name = "VRFW.CharaStats.RunSpeedNpc"
+order = 100
+owned = false
+npc = true
+when = [{ state = "VRFW.chara_stats.run_speed", equals = 1 }, { state = "VRFW.chara_stats.run_speed_npc", equals = 1 }, { value = ["args[3]"], in_table = "VRFW.CharaStats.Card" }]
+speed = "VRFW.CharaStats.SpeedOf(args[3])"
+
+# ------------------------------------------------------------------------------------------------ commands
+
+# (entry) -> n, provider 1..n: declared providers of a stats entry in run order, as "<mod>.<hook name>".
+[[VRFW.Command]]
+name = "CMND_VRFW_CHARA_STATS_PROVIDERS"
+handler = "CharaStats.Providers"

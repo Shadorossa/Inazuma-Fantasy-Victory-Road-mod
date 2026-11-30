@@ -1,0 +1,74 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01002270"  # Leroy Rhymes
+moves = [
+  { move = 0xDF70E04C, level = 1 },                         # Rodeo Clown
+  { move = 0x0455B9CE, level = 37 },                        # Run Ball Run
+  { move = 0x58E8FC83, level = 44 },                        # Rolling Hell
+  { move = 0xD9BB22A7, level = 66 },                        # Air Ride
+]
+
+[[edit.cards]]
+id = 0xCF827441  # MF/FW · wind
+rank = 3
+growth = "normal"
+stats = { kick = 211, control = 284, technique = 320, pressure = 167, physical = 147, intelligence = 251, agility = 170, freedom = 230 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c01002270_aerial_balance"
+blocks = ["ie1_recasttime_team_minus8_acrobat", "ie1_card_c01002270"]
+icon = "VictoryRoadDeluxe.passive_recast_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01002270"
+passive = "c01002270_aerial_balance"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01002270"
+tags = ["acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.RecastTime]]
+id = "ie1_recasttime_team_minus8_acrobat"
+percent = -8
+target = "team"
+trait = "ie1_trait_acrobat"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01002270"
+passive = "signature_c01002270"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01002270"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Aerial Balance[C]\\nRecast time [CPASSIVE01]-8%[C] for every «Acrobat» teammate"
+description.es = "[CPASSIVE01]Equilibrio aéreo[C]\\nTiempo de recarga [CPASSIVE01]-8 %[C]\\npara cada compañero «Acróbata»"
+description.fr = "[CPASSIVE01]Équilibre aérien[C]\\nTemps de recharge [CPASSIVE01]-8 %[C]\\npour chaque coéquipier «Acrobate»"
+description.de = "[CPASSIVE01]Luftgleichgewicht[C]\\nAbklingzeit [CPASSIVE01]-8 %[C] für jeden «Akrobat»-Mitspieler"
+description.it = "[CPASSIVE01]Equilibrio aereo[C]\\nTempo di ricarica [CPASSIVE01]-8%[C] per ogni compagno «Acrobata»"
+description.pt = "[CPASSIVE01]Equilíbrio aéreo[C]\\nTempo de recarga [CPASSIVE01]-8%[C] para cada colega «Acrobata»"
+description.ja = "[CPASSIVE01]空中バランス[C]\\n「アクロバット」の味方全員のリキャスト時間[CPASSIVE01]-8％[C]"
+description.zh_hans = "[CPASSIVE01]空中平衡[C]\\n所有「杂技型」的队友的冷却时间[CPASSIVE01]-8%[C]"
+description.zh_hant = "[CPASSIVE01]空中平衡[C]\\n所有「雜技型」的隊友的冷卻時間[CPASSIVE01]-8%[C]"

@@ -1,0 +1,14 @@
+type = "VRFW.Framework.Migration"
+# The row of the old module MiximaxFromKickoff is a row of VictoryRoadDeluxe: the stored choice is kept.
+schema = 1
+number = 302
+id = "VictoryRoadDeluxe.start_in_form_row"
+description = "The row MiximaxFromKickoff.start_in_form becomes VictoryRoadDeluxe.start_in_form with its stored value"
+phase = "data"
+
+# keep_target: a choice made on the new row wins over an older one left beside it.
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_option_row"
+from = "MiximaxFromKickoff.start_in_form"
+to = "VictoryRoadDeluxe.start_in_form"
+if_target = "keep_target"

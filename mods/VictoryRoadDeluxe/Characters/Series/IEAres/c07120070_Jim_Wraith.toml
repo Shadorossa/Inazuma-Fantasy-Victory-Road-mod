@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c07120070"  # Jim Wraith
+moves = [
+  { move = 0x4F58F805, level = 13 },                        # Coil Turn
+  { move = 0x55C71D2A, level = 20 },                        # About Face
+  { move = 0x592A96B4, level = 30 },                        # Afterimage
+  { move = 0xB5B7108F, level = 38 },                        # Shadow Stitch
+]
+
+[[edit.cards]]
+id = 0xB443DD5B  # DF/GK · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 196, control = 215, technique = 236, pressure = 231, physical = 220, intelligence = 317, agility = 180, freedom = 238 }
+cells = { rogue_rarity = 4 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c07120070_squad_s_shadow"
+blocks = ["gx_ares_when_block_won_by_teammate", "gx_ares_by_raimon_rosters", "gx_ares_stack_max3_0s_per_half", "gx_ares_tension_minus1", "gx_ares_card_c07120070"]
+icon = "VictoryRoadDeluxe.passive_tension_rival_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c07120070"
+passive = "c07120070_squad_s_shadow"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c07120070"
+tags = ["trickster", "mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c07120070"
+passive = "signature_c07120070"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c07120070"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Squad's Shadow[C]\\nWhen a teammate from [CPASSIVE01]Raimon[C] wins a block:\\nrival team tension [CPASSIVE01]-1[C] (stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Sombra de la plantilla[C]\\nCuando un aliado de [CPASSIVE01]Raimon[C] gana un bloqueo:\\ntensión del rival [CPASSIVE01]-1[C] (acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Ombre de l'effectif[C]\\nQuand un allié de [CPASSIVE01]Raimon[C] remporte un blocage :\\ntension de l'équipe adverse [CPASSIVE01]-1[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Schatten des Kaders[C]\\nWenn ein Mitspieler von [CPASSIVE01]Raimon[C] einen Block gewinnt:\\nSpannung des gegnerischen Teams [CPASSIVE01]-1[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Ombra della rosa[C]\\nQuando un alleato di [CPASSIVE01]Raimon[C] vince un blocco:\\ntensione della squadra avversaria [CPASSIVE01]-1[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Sombra do plantel[C]\\nQuando um aliado de [CPASSIVE01]Raimon[C] ganha um bloqueio:\\ntensão da equipa adversária [CPASSIVE01]-1[C] (acumulável até 3 vezes por parte)"
+description.ja = "[CPASSIVE01]チームの影[C]\\n[CPASSIVE01]雷門中[C]の味方のブロック成功時：\\n相手チームのテンション[CPASSIVE01]-1[C]（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]阵中之影[C]\\n[CPASSIVE01]雷门中学[C]的队友拦截成功时：对方的气势[CPASSIVE01]-1[C]\\n（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]陣中之影[C]\\n[CPASSIVE01]雷門中學[C]的隊友攔截成功時：對方的氣勢[CPASSIVE01]-1[C]\\n（每半場最多疊加3次）"

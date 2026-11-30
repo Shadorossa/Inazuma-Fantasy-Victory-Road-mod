@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03037910"  # Buff Bagenal
+moves = [
+  { move = 0x695A4A6F, level = 15 },                        # Magic
+  { move = 0x5405771D, level = 17 },                        # Supreme Spin
+  { move = 0x6B1CF436, level = 30 },                        # Bewildered
+  { move = 0x1D8F2331, level = 50 },                        # Yo-Yo Ball
+]
+
+[[edit.cards]]
+id = 0x726CA7ED  # DF/MF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 159, control = 217, technique = 232, pressure = 258, physical = 193, intelligence = 325, agility = 197, freedom = 301 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03037910_ball_control_of_fire"
+blocks = ["ie3_stat_team_control_2", "ie3_card_c03037910"]
+icon = "VictoryRoadDeluxe.passive_control_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03037910"
+passive = "c03037910_ball_control_of_fire"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03037910"
+tags = ["trickster", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03037910"
+passive = "signature_c03037910"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03037910"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Ball Control of Fire[C]\\nControl [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Balón dominado del fuego[C]\\nControl [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Balle maîtrisée du feu[C]\\nContrôle [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Ballbeherrschung des Feuers[C]\\nKontrolle [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Palla controllata del fuoco[C]\\nControllo [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Bola dominada do fogo[C]\\nControlo [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]炎のボール支配[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]火焰之掌控球权[C]\\n全队控球[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]火焰之掌控球權[C]\\n全隊控球[CPASSIVE01]+2%[C]"

@@ -1,0 +1,10 @@
+type = "VRFW.Game.Code"
+schema = 2
+
+# PC pacing (docs/framework/pc-pacing.md): the command the menus' wait wrapper and title save ask; the fade side is the pre answer of hook BrightFade.Layer (bright_fade.toml).
+
+# () -> wait scale, minimum display scale and background title save (1 or 0) of the preset in force; nothing (the game's timings and order) for the Retail preset or a network session.
+[[VRFW.Command]]
+name = "CMND_VRFW_PC_PACING"
+handler = "VRFW.pc_pacing.command"
+needs = ["Flow.IsNetworkSession"]

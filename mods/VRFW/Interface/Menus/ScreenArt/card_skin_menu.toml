@@ -1,0 +1,12 @@
+type = "VRFW.Menu.ScreenArt"
+schema = 1
+
+# The card skin screen's marks (docs/framework/card-skins.md «The skin screen»): the game's own check mark on the worn
+# look's row and the game's card lock on a look the card lacks. Game sprites only: they read the same in every theme.
+[[add]]
+Screen = "card_skin_menu"
+Atlas = "#/menu/10_win/win07/win07_04/win07_04.g4tx"
+
+[add.Sprites]
+check = "icon_check01"
+lock = { Atlas = "#/menu/102_team/team00/team00_01/team00_01.g4tx", Sprite = "icon_lock01" }

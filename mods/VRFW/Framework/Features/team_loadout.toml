@@ -1,0 +1,152 @@
+type = "VRFW.Game.Code"
+# Team loadouts: the store of what each player carries in each team (scripts\team_loadout.lua, docs/framework/team-loadout.md).
+schema = 2
+
+[[VRFW.Global]]
+name = "vrfw_team_loadout_party"
+base = "game_root"
+chain = ["ROOT_PARTY"]
+
+# () -> usable, seeded, worn team key ("" = none), its team set (-1 = none), its members "h,h,...", the active team key
+# whose other players still wear its builds while the worn team is shown ("" = none), those players "h,h,..."
+[[VRFW.Command]]
+name = "CMND_VRFW_TEAM_LOADOUT_STATE"
+handler = "TeamLoadout.State"
+
+# (team set[, team]) -> the member handles of that team (the playing team when nil) as "h,h,..."; nil when unreadable
+[[VRFW.Command]]
+name = "CMND_VRFW_TEAM_LOADOUT_MEMBERS"
+handler = "TeamLoadout.Members"
+needs = ["Party.LogicalToPhysical", "vrfw_team_loadout_party"]
+
+# (team key, team set, members "h,h,...", seeded[, base key, base members "h,h,..."]) -> true when kept: the worn team, and
+# the active team whose other players still wear its builds meanwhile
+[[VRFW.Command]]
+name = "CMND_VRFW_TEAM_LOADOUT_ACTIVATE"
+handler = "TeamLoadout.Activate"
+
+# (team set, -1 = none) -> true when kept: the team set a lineup screen shows, whose builds the players wear meanwhile
+[[VRFW.Command]]
+name = "CMND_VRFW_TEAM_LOADOUT_SHOW"
+handler = "TeamLoadout.Show"
+
+# () -> the team set a lineup screen shows (the players wear its builds), -1 when none
+[[VRFW.Command]]
+name = "CMND_VRFW_TEAM_LOADOUT_SHOWN"
+handler = "TeamLoadout.Shown"
+
+# () -> true when kept: no team is active (the active team set holds no team: its players left it)
+[[VRFW.Command]]
+name = "CMND_VRFW_TEAM_LOADOUT_RELEASE"
+handler = "TeamLoadout.Release"
+
+# A team slot is (card, appearance): appearance k = the k-th time the card stands in the team (1 when not given).
+
+# (team key, charaStHdl[, appearance]) -> the record that team slot plays (the extra build it names in the build field);
+# nil when it has none
+[[VRFW.Command]]
+name = "CMND_VRFW_TEAM_LOADOUT_GET"
+handler = "TeamLoadout.Get"
+
+# (team keys "k,k,...", charaStHdl, record[, appearance]) -> how many teams keep the record now (a team slot that plays
+# an extra build keeps the build field's line in that build)
+[[VRFW.Command]]
+name = "CMND_VRFW_TEAM_LOADOUT_PUT"
+handler = "TeamLoadout.Put"
+
+# (team key[, charaStHdl[, appearance]]) -> how many records were dropped; no handle drops the whole team, no appearance
+# every appearance of the card (the later appearances move down one)
+[[VRFW.Command]]
+name = "CMND_VRFW_TEAM_LOADOUT_DROP"
+handler = "TeamLoadout.Drop"
+
+# (live team keys "k,k,...", key prefix, field key[, a value that is no build]) -> kept, gone: every kept team whose key
+# starts with the prefix and is not listed (a deleted or replaced dock) leaves each team slot's dock build and its saved
+# sets in the cards' saved builds (once per text), then its records go; a team whose builds find no free saved slot stays
+[[VRFW.Command]]
+name = "CMND_VRFW_TEAM_LOADOUT_KEEP_GONE"
+handler = "TeamLoadout.KeepGone"
+
+# (charaStHdl, slot) -> the text and match of that saved set in the active team; nil when the slot is empty
+[[VRFW.Command]]
+name = "CMND_VRFW_TEAM_LOADOUT_SET_GET"
+handler = "TeamLoadout.SetGet"
+
+# (charaStHdl, slot, text, match) -> true when kept in the active team; an empty text empties the slot
+[[VRFW.Command]]
+name = "CMND_VRFW_TEAM_LOADOUT_SET_PUT"
+handler = "TeamLoadout.SetPut"
+
+# (charaStHdl, matches one per line) -> the first slot of the active team whose match is listed; -1 when none
+[[VRFW.Command]]
+name = "CMND_VRFW_TEAM_LOADOUT_SET_FIND"
+handler = "TeamLoadout.SetFind"
+
+# (lines "handle hex<TAB>slot<TAB>text<TAB>match") -> written, kept, saved: each set goes to every team of the player
+[[VRFW.Command]]
+name = "CMND_VRFW_TEAM_LOADOUT_SET_IMPORT"
+handler = "TeamLoadout.SetImport"
+
+# Builds of each card (docs/framework/build-store.md): saved builds (kind dock) below [config.limits] extra_build_first,
+# extra builds (kinds miximax, change) from it up; a team slot plays its dock build or names an extra build.
+
+# (charaStHdl, slot) -> the text and match of that build of the card (saved or extra); nil when the slot is empty
+[[VRFW.Command]]
+name = "CMND_VRFW_PLAYER_BUILD_GET"
+handler = "TeamLoadout.BuildGet"
+
+# (charaStHdl, slot, text, match) -> true when kept; a saved slot takes the text (empty = emptied), an extra build its
+# text (empty = deleted); an empty extra slot is refused
+[[VRFW.Command]]
+name = "CMND_VRFW_PLAYER_BUILD_PUT"
+handler = "TeamLoadout.BuildPut"
+
+# (charaStHdl, matches one per line) -> the first saved build slot of the card whose match is listed; -1 when none
+[[VRFW.Command]]
+name = "CMND_VRFW_PLAYER_BUILD_FIND"
+handler = "TeamLoadout.BuildFind"
+
+# (charaStHdl) -> the card's saved build slots "n,n,..." from the lowest, and how many
+[[VRFW.Command]]
+name = "CMND_VRFW_PLAYER_BUILD_LIST"
+handler = "TeamLoadout.BuildList"
+
+# (lines "handle hex<TAB>slot<TAB>text<TAB>match") -> written, kept, saved: each set goes into its card's saved builds
+[[VRFW.Command]]
+name = "CMND_VRFW_PLAYER_BUILD_IMPORT"
+handler = "TeamLoadout.BuildImport"
+
+# (charaStHdl, kind, partner charaStHdl or 0, text, match) -> slot (-1 = refused), "made" / "exists" / why
+[[VRFW.Command]]
+name = "CMND_VRFW_PLAYER_BUILD_EXTRA_CREATE"
+handler = "TeamLoadout.ExtraCreate"
+
+# (charaStHdl, slot) -> deleted, how many team slots went back to their dock build
+[[VRFW.Command]]
+name = "CMND_VRFW_PLAYER_BUILD_EXTRA_DELETE"
+handler = "TeamLoadout.ExtraDelete"
+
+# (charaStHdl, kind, partner charaStHdl or 0) -> the slot of that extra build; -1 when none
+[[VRFW.Command]]
+name = "CMND_VRFW_PLAYER_BUILD_EXTRA_FIND"
+handler = "TeamLoadout.ExtraFind"
+
+# (charaStHdl) -> lines "slot<TAB>kind<TAB>partner card id<TAB>partner handle hex<TAB>name", how many
+[[VRFW.Command]]
+name = "CMND_VRFW_PLAYER_BUILD_EXTRA_LIST"
+handler = "TeamLoadout.ExtraList"
+
+# (charaStHdl, slot, name | "" = the automatic name) -> true when kept
+[[VRFW.Command]]
+name = "CMND_VRFW_PLAYER_BUILD_RENAME"
+handler = "TeamLoadout.BuildRename"
+
+# (team key | "" = the active team, charaStHdl[, appearance]) -> the extra build slot that team slot plays; -1 = its dock build
+[[VRFW.Command]]
+name = "CMND_VRFW_PLAYER_BUILD_REF_GET"
+handler = "TeamLoadout.BuildRefGet"
+
+# (team key | "", charaStHdl, appearance, slot | -1 = its dock build) -> true when kept
+[[VRFW.Command]]
+name = "CMND_VRFW_PLAYER_BUILD_REF_PUT"
+handler = "TeamLoadout.BuildRefPut"

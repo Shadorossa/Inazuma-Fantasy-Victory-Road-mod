@@ -1,0 +1,24 @@
+type = "VRFW.Framework.DeclSchema"
+read_order = "Chronicle"
+# Declaration schema of VictoryRoadDeluxe.UniversePrize (the UniversePrizes folder): the items a Players Universe pull can add on top of its cards. `vrfw check` validates the files with it and the ModManager draws their forms from it.
+schema = 1
+
+[[add]]
+label = "Universe prizes"
+label_es = "Premios del Universo"
+doc = "Items a Players Universe pull can add on top of its cards. The odds are in the Chronicle part's options.toml [config.universe_prizes]; the weights share them out."
+doc_es = "Objetos que un sobre del Universo puede añadir a sus cartas. La probabilidad está en options.toml [config.universe_prizes] de la parte Chronicle; los pesos la reparten."
+id = "VictoryRoadDeluxe.UniversePrize"
+version = 1
+
+[add.entry.UniversePrize]
+doc = "one item, or a category of the item table, a pull can add"
+kind = { type = "string", doc = "item (default) or category" }
+pool = { type = "string", doc = "the pool that rolls it: config.toml [universe_prizes.<pool>]; default items" }
+weight = { type = "number", required = true, doc = "its share inside the pool, above 0" }
+item = { type = "string", ref = "item", doc = "kind item: the item's key string (its crc32 is the item id)" }
+list = { type = "string", doc = "kind category: the item_config list, e.g. ITEM_SPECIAL_SKILL_INFO" }
+sub_categories = { type = "sub_kinds", doc = "kind category: the list's rows with these sub-categories (column 6: numbers or <mod>.<name> of VRFW.Item.SubKind)" }
+sold_in_shop = { type = "bool", doc = "kind category: only items a shop sells; a row a mod hid does not count" }
+shop_row_locked = { type = "bool", doc = "kind category: only items a shop row lock covers ([[VRFW.Shop.RowLock]], VRFW.shop_row_locks.lockable()), earned or not" }
+weight_by_skill_power = { type = "bool", doc = "kind category: rows are moves' manuals; stronger moves are rarer (power_exponent of the pool)" }

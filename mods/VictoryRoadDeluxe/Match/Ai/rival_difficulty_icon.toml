@@ -1,0 +1,31 @@
+type = "VRFW.Menu"
+switch = "legendary_ai"  # acts while the row «Legendary AI» acts in the match (options.toml)
+# Legendary AI: the rival difficulty icon above the scoreboard (graft victoryroaddeluxe_rival_difficulty_icon). A copy of the
+# retail stamina gauge anchored at the screen centre, so the graft places it in layout units; only its frame quad shows,
+# with the level's sprite of the mod atlas (Images/image.toml).
+schema = 2
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_rival_difficulty_icon"
+from = "btl06_13_stamina_gauge"
+priority = 302
+add_block = [{ block = "MenuAnchorComponent", values = [], after = "CMenuAnimation" }]
+add = [
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointHorizontalV", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointVerticalV", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointHorizontalH", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointVerticalH", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_autoCalcPos", values = [0] },
+]
+
+[[VRFW.MenuPatch]]
+menu = "soccer_constant_menu"
+add_layer = { name = "victoryroaddeluxe_rival_difficulty_icon", object = "victoryroaddeluxe_rival_difficulty_icon", count = 1, after = "soccer00_02_kp2_kp_empty_enemy", groups = [
+    { group = "soccer_constant_menu", flags = [0, 0, 0, 0, 1, 0] },
+    { group = "soccer_battle_constant_menu", flags = [0, 0, 0, 0, 1, 0] },
+] }
+
+# the atlas of the level sprites
+[[VRFW.MenuPatch]]
+menu = "soccer_constant_menu"
+resources = ["#/menu/02_btl/victoryroaddeluxe_rival_difficulty_icon/victoryroaddeluxe_rival_difficulty_icon.g4tx"]

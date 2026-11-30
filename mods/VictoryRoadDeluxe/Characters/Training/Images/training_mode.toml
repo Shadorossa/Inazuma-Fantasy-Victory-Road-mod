@@ -1,0 +1,222 @@
+type = "VRFW.Image"
+# The skill board's training mode (graft victoryroaddeluxe_skill_board, parts/training_mode.lua), as CharacterReforged's
+# training drew it: the translucent navy backing behind the column of values and gauges (one rounded panel the mode
+# stretches over the eight stat rows, so it carries a nine-slice), and a dark copy of each retail stat icon
+# icon_parameter01-07 (the white glyph filled with the rows' navy, made from the player's own game files) that the stat
+# rows show on their white plates, the stat card's purple header, its bar colours and the line between its use columns (owner design 2026-11-28). The
+# board menu loads the atlas with its resources (Techniques/SkillBoard/Menus/training_mode.toml).
+schema = 1
+
+[[VRFW.ImageRecipe]]
+id = "training_column_backing"
+canvas = [256, 256]
+ops = [
+    { op = "opaque" },
+    { op = "fill", rgb = [20, 48, 96] },
+    { op = "round_corners", radius = 16 },
+    { op = "alpha_scale", mul = 102, div = 255 },
+]
+
+[[VRFW.ImageRecipe]]
+id = "training_icon_parameter01"
+game = "#/menu/200_icon/15_icon_common/icon_common.g4tx"
+sprite = "icon_parameter01"
+ops = [{ op = "fill", rgb = [20, 48, 96] }]
+
+[[VRFW.ImageRecipe]]
+id = "training_icon_parameter02"
+game = "#/menu/200_icon/15_icon_common/icon_common.g4tx"
+sprite = "icon_parameter02"
+ops = [{ op = "fill", rgb = [20, 48, 96] }]
+
+[[VRFW.ImageRecipe]]
+id = "training_icon_parameter03"
+game = "#/menu/200_icon/15_icon_common/icon_common.g4tx"
+sprite = "icon_parameter03"
+ops = [{ op = "fill", rgb = [20, 48, 96] }]
+
+[[VRFW.ImageRecipe]]
+id = "training_icon_parameter04"
+game = "#/menu/200_icon/15_icon_common/icon_common.g4tx"
+sprite = "icon_parameter04"
+ops = [{ op = "fill", rgb = [20, 48, 96] }]
+
+[[VRFW.ImageRecipe]]
+id = "training_icon_parameter05"
+game = "#/menu/200_icon/15_icon_common/icon_common.g4tx"
+sprite = "icon_parameter05"
+ops = [{ op = "fill", rgb = [20, 48, 96] }]
+
+[[VRFW.ImageRecipe]]
+id = "training_icon_parameter06"
+game = "#/menu/200_icon/15_icon_common/icon_common.g4tx"
+sprite = "icon_parameter06"
+ops = [{ op = "fill", rgb = [20, 48, 96] }]
+
+[[VRFW.ImageRecipe]]
+id = "training_icon_parameter07"
+game = "#/menu/200_icon/15_icon_common/icon_common.g4tx"
+sprite = "icon_parameter07"
+ops = [{ op = "fill", rgb = [20, 48, 96] }]
+
+[[VRFW.ImageTexture]]
+atlas = "#/menu/102_team/victoryroaddeluxe_training/victoryroaddeluxe_training.g4tx"
+id = "victoryroaddeluxe_training"
+size = [844, 416]
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/102_team/victoryroaddeluxe_training/victoryroaddeluxe_training.g4tx"
+id = "victoryroaddeluxe_training_column_backing"
+texture = "victoryroaddeluxe_training"
+x = 0
+y = 0
+recipe = "training_column_backing"
+nine_slice = [20, 20, 20, 20]
+design_size = [256, 256]
+
+# The dark stat icons: sprite victoryroaddeluxe_training_<retail sprite name> (training_mode_layout.toml [icons]).
+[[VRFW.ImageSprite]]
+atlas = "#/menu/102_team/victoryroaddeluxe_training/victoryroaddeluxe_training.g4tx"
+id = "victoryroaddeluxe_training_icon_parameter01"
+texture = "victoryroaddeluxe_training"
+x = 256
+y = 0
+recipe = "training_icon_parameter01"
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/102_team/victoryroaddeluxe_training/victoryroaddeluxe_training.g4tx"
+id = "victoryroaddeluxe_training_icon_parameter02"
+texture = "victoryroaddeluxe_training"
+x = 340
+y = 0
+recipe = "training_icon_parameter02"
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/102_team/victoryroaddeluxe_training/victoryroaddeluxe_training.g4tx"
+id = "victoryroaddeluxe_training_icon_parameter03"
+texture = "victoryroaddeluxe_training"
+x = 424
+y = 0
+recipe = "training_icon_parameter03"
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/102_team/victoryroaddeluxe_training/victoryroaddeluxe_training.g4tx"
+id = "victoryroaddeluxe_training_icon_parameter04"
+texture = "victoryroaddeluxe_training"
+x = 508
+y = 0
+recipe = "training_icon_parameter04"
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/102_team/victoryroaddeluxe_training/victoryroaddeluxe_training.g4tx"
+id = "victoryroaddeluxe_training_icon_parameter05"
+texture = "victoryroaddeluxe_training"
+x = 592
+y = 0
+recipe = "training_icon_parameter05"
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/102_team/victoryroaddeluxe_training/victoryroaddeluxe_training.g4tx"
+id = "victoryroaddeluxe_training_icon_parameter06"
+texture = "victoryroaddeluxe_training"
+x = 676
+y = 0
+recipe = "training_icon_parameter06"
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/102_team/victoryroaddeluxe_training/victoryroaddeluxe_training.g4tx"
+id = "victoryroaddeluxe_training_icon_parameter07"
+texture = "victoryroaddeluxe_training"
+x = 760
+y = 0
+recipe = "training_icon_parameter07"
+
+# The stat card's bar (owner design 2026-11-28, training_mode_layout.toml [head]): its base part blue, its trained part
+# green (its talent part is the player page's talent sprite, Characters/PlayerPage/Images/image.toml). A colour is a 40 x 40 opaque block; the part's sprite is the 32 x 32 inside it (no bilinear bleed).
+[[VRFW.ImageRecipe]]
+id = "training_bar_base"
+canvas = [40, 40]
+ops = [{ op = "opaque" }, { op = "fill", rgb = [64, 132, 255] }]
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/102_team/victoryroaddeluxe_training/victoryroaddeluxe_training.g4tx"
+id = "victoryroaddeluxe_training_bar_base_block"
+texture = "victoryroaddeluxe_training"
+x = 660
+y = 260
+size = [40, 40]
+recipe = "training_bar_base"
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/102_team/victoryroaddeluxe_training/victoryroaddeluxe_training.g4tx"
+id = "victoryroaddeluxe_training_bar_base"
+texture = "victoryroaddeluxe_training"
+x = 664
+y = 264
+size = [32, 32]
+
+[[VRFW.ImageRecipe]]
+id = "training_bar_trained"
+canvas = [40, 40]
+ops = [{ op = "opaque" }, { op = "fill", rgb = [76, 217, 100] }]
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/102_team/victoryroaddeluxe_training/victoryroaddeluxe_training.g4tx"
+id = "victoryroaddeluxe_training_bar_trained_block"
+texture = "victoryroaddeluxe_training"
+x = 704
+y = 260
+size = [40, 40]
+recipe = "training_bar_trained"
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/102_team/victoryroaddeluxe_training/victoryroaddeluxe_training.g4tx"
+id = "victoryroaddeluxe_training_bar_trained"
+texture = "victoryroaddeluxe_training"
+x = 708
+y = 264
+size = [32, 32]
+
+# The stat card's header (owner design 2026-11-28, training_mode_layout.toml [card]): the purple top of the black page,
+# its top corners rounded, its bottom 32 rows square (stretched by its nine-slice over the page's width).
+[[VRFW.ImageRecipe]]
+id = "training_header"
+canvas = [64, 64]
+ops = [
+    { op = "opaque" },
+    { op = "fill", rgb = [106, 62, 196] },
+    { op = "round_corners", radius = 14, square_bottom = 32 },
+]
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/102_team/victoryroaddeluxe_training/victoryroaddeluxe_training.g4tx"
+id = "victoryroaddeluxe_training_header"
+texture = "victoryroaddeluxe_training"
+x = 0
+y = 256
+recipe = "training_header"
+nine_slice = [16, 16, 16, 16]
+design_size = [64, 64]
+
+# The thin line between the use columns ([uses]): a 40 x 40 block, the sprite the 32 x 32 inside it.
+[[VRFW.ImageRecipe]]
+id = "training_use_line"
+canvas = [40, 40]
+ops = [{ op = "opaque" }, { op = "fill", rgb = [70, 82, 120] }]
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/102_team/victoryroaddeluxe_training/victoryroaddeluxe_training.g4tx"
+id = "victoryroaddeluxe_training_use_line_block"
+texture = "victoryroaddeluxe_training"
+x = 68
+y = 256
+size = [40, 40]
+recipe = "training_use_line"
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/102_team/victoryroaddeluxe_training/victoryroaddeluxe_training.g4tx"
+id = "victoryroaddeluxe_training_use_line"
+texture = "victoryroaddeluxe_training"
+x = 72
+y = 260
+size = [32, 32]

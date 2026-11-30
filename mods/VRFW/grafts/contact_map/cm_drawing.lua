@@ -20,8 +20,8 @@ local function HideAll()
   for i = 0, N.TITLE - 1 do
     Kit.hide_off_screen(L_TITLE, i)
   end
-  if mode ~= "grid" and CmPages.hide_lineup ~= nil then
-    CmPages.hide_lineup()
+  if mode ~= "grid" and VRFW_ContactMapPages.hide_lineup ~= nil then
+    VRFW_ContactMapPages.hide_lineup()
   end
 end
 
@@ -108,7 +108,7 @@ local function ReqsUnmet(node)
   return #VRFW.recruit.missing(node.reqs) > 0
 end
 
-function CmClip(s, n)
+function VRFW_ContactMapClip(s, n)
   if type(s) ~= "string" then
     return s
   end
@@ -222,7 +222,7 @@ local function StatusPlate(card, level)
 end
 
 -- Draws the panel.
-function ReqRow(r)
+function VRFW_ContactMapRequirementRow(r)
   if r == nil then
     return INFO.BLANK, nil
   end
@@ -235,14 +235,14 @@ function ReqRow(r)
     local name = (r.name or "") ~= "" and r.name or Kit.text(T.UNKNOWN)
     local ic = {bust = r.ids and r.ids[1], ok = ok, have = have, need = need}
     if (r.level or 0) > 1 then
-      local l = Kit.format(T.REQ_PLAYER_LEVEL, CmClip(name, INFO.CLIP - 16), r.level)
+      local l = Kit.format(T.REQ_PLAYER_LEVEL, VRFW_ContactMapClip(name, INFO.CLIP - 16), r.level)
       return l, ic, l
     end
-    local l = Kit.format(T.REQ_SIGN, CmClip(name, INFO.CLIP - 10))
+    local l = Kit.format(T.REQ_SIGN, VRFW_ContactMapClip(name, INFO.CLIP - 10))
     return l, ic, l
   elseif r.kind == "item" then
     local title = (r.title ~= nil and r.title ~= 0) and Kit.text(r.title) or ItemTitle(r.id)
-    local l = Kit.format(T.REQ_GET, CmClip(title, INFO.CLIP - 14))
+    local l = Kit.format(T.REQ_GET, VRFW_ContactMapClip(title, INFO.CLIP - 14))
     return l .. "  " .. tostring(math.min(have, need)) .. "/" .. tostring(need),
       {item = r.id, role = "requirement_item", ok = ok, have = have, need = need}, l
   end
@@ -262,11 +262,11 @@ function ReqRow(r)
   elseif r.kind == "goals" then
     text = Kit.format(T.REQ_GOALS, need, have)
   elseif r.kind == "cleared" then
-    text = Kit.format(T.REQ_BEAT, CmClip((r.name or "") ~= "" and r.name or Kit.text(T.UNKNOWN), INFO.CLIP - 10))
+    text = Kit.format(T.REQ_BEAT, VRFW_ContactMapClip((r.name or "") ~= "" and r.name or Kit.text(T.UNKNOWN), INFO.CLIP - 10))
   elseif r.kind == "unlock" then
-    text = Kit.format(T.REQ_BEAT_MORE, CmClip((r.name or "") ~= "" and r.name or Kit.text(T.UNKNOWN), INFO.CLIP - 16))
+    text = Kit.format(T.REQ_BEAT_MORE, VRFW_ContactMapClip((r.name or "") ~= "" and r.name or Kit.text(T.UNKNOWN), INFO.CLIP - 16))
   elseif r.kind == "trial" then
-    text = CmPages.trial_text(r)
+    text = VRFW_ContactMapPages.trial_text(r)
   end
   local short = text
   local sid = T.REQ_SHORT[r.kind]
@@ -298,7 +298,7 @@ local function RowIcon(k, ic, y, x, sz)
     end
     local position_icon = ic.position_card ~= nil and VRFW.chara_icons.position(ic.position_card) or nil
     local position_tc = position_icon ~= nil and Kit.texture(position_icon.tex) or nil
-    local tc = ic.elem ~= nil and ELEM_ICON[ic.elem] ~= nil and Kit.texture(COMMON_TEX) or nil
+    local tc = ic.elem ~= nil and ELEM_ICON[ic.elem] ~= nil and Kit.texture(VRFW.atlases.ICON_COMMON) or nil
     if position_tc then             -- the game's position icon (a price in position spirits)
       Kit.textured_quad(L_REQ, k, position_tc, position_icon.sprite, x, y, sz, sz)
     elseif tc then                  -- the game's element icon (a price in element spirits)
@@ -323,7 +323,7 @@ local function RowIcon(k, ic, y, x, sz)
 end
 
 -- Draws the requirement card's header and its 4 plates.
-function CmPages.req_plates(rows)
+function VRFW_ContactMapPages.req_plates(rows)
   local P = INFO.PLATES
   local met, all = 0, 0
   for k = 1, 4 do
@@ -350,11 +350,11 @@ function CmPages.req_plates(rows)
       end
       RowIcon(i, ic, y, P.ICON_X, P.ICON)
       local x = ic ~= nil and P.TEXT_X or P.ICON_X - P.ICON / 2
-      Line(L_CARDTXT, i, CmClip(r[1], counted and P.CLIP or P.NOTE_CLIP), x, y, P.TEXT_S)
+      Line(L_CARDTXT, i, VRFW_ContactMapClip(r[1], counted and P.CLIP or P.NOTE_CLIP), x, y, P.TEXT_S)
       if counted then
         -- "have / need" right-aligned (have green when met, red when not), the bar left of it
         local plain = Kit.format(T.REQ_COUNT, tostring(ic.have), ic.need)
-        local w = CmPages.text_width(L_CARDTXT, P.TXT_COUNT + i, plain) * P.TEXT_S
+        local w = VRFW_ContactMapPages.text_width(L_CARDTXT, P.TXT_COUNT + i, plain) * P.TEXT_S
         Line(L_CARDTXT, P.TXT_COUNT + i, Kit.format(T.REQ_COUNT, (ok and P.MET or P.UNMET) .. tostring(ic.have) .. P.RESET,
           ic.need), P.COUNT_R - w, y, P.TEXT_S)
         local bx = P.COUNT_R - w - P.BAR_GAP - P.BAR_W / 2
@@ -376,12 +376,12 @@ function CmPages.req_plates(rows)
   end
   -- Draws the header.
   local title = Kit.text(T.REQ_TITLE)
-  Line(L_CARDTXT, P.TXT_HEAD, title, INFO.CX - CmPages.text_width(L_CARDTXT, P.TXT_HEAD, title) * P.HEAD_S / 2,
+  Line(L_CARDTXT, P.TXT_HEAD, title, INFO.CX - VRFW_ContactMapPages.text_width(L_CARDTXT, P.TXT_HEAD, title) * P.HEAD_S / 2,
     P.HEAD_Y, P.HEAD_S)
   if all > 0 then
     Kit.art_quad(P.L_PLATE, P.CHIP_IX, "requirement_counter", P.CHIP_X, P.HEAD_Y, P.CHIP_W, P.CHIP_H)
     local plain = Kit.format(T.REQ_COUNT, tostring(met), all)
-    local w = CmPages.text_width(L_CARDTXT, P.TXT_TALLY, plain) * P.TEXT_S
+    local w = VRFW_ContactMapPages.text_width(L_CARDTXT, P.TXT_TALLY, plain) * P.TEXT_S
     Line(L_CARDTXT, P.TXT_TALLY, Kit.format(T.REQ_COUNT, (met == all and P.MET or P.UNMET) .. tostring(met) .. P.RESET, all),
       P.CHIP_X - w / 2, P.HEAD_Y, P.TEXT_S)
   else
@@ -391,12 +391,12 @@ function CmPages.req_plates(rows)
 end
 
 -- Returns a player's price as the requirement card's first plate (nil without a price).
-function CmPages.price_plate(n)
+function VRFW_ContactMapPages.price_plate(n)
   local need = Price(n)
   if need <= 0 then
     return nil
   end
-  local have = VRFW.recruit.wallet(CmPages.price_of(n)) or 0
+  local have = VRFW.recruit.wallet(VRFW_ContactMapPages.price_of(n)) or 0
   local ic = {role = "requirement_item", ok = have >= need, have = have, need = need}
   if (n.pay_position or 0) ~= 0 then
     ic.position_card = n.card
@@ -405,13 +405,13 @@ function CmPages.price_plate(n)
   elseif (n.spirit or 0) == 0 and SET ~= nil and (SET.rc or 0) ~= 0 then
     ic.item = SET.rc
   end
-  return {CmPages.pay_unit(n), ic}
+  return {VRFW_ContactMapPages.pay_unit(n), ic}
 end
 
 -- Returns the requirement plates of a player.
-function CmPages.plate_rows(n, reqs)
+function VRFW_ContactMapPages.plate_rows(n, reqs)
   local rows = {}
-  local price = CmPages.price_plate(n)
+  local price = VRFW_ContactMapPages.price_plate(n)
   if price ~= nil then
     rows[1] = price
   end
@@ -421,7 +421,7 @@ function CmPages.plate_rows(n, reqs)
   end
   for _, r in ipairs(reqs) do
     if #rows < 4 then
-      local _, ic, l = ReqRow(r)
+      local _, ic, l = VRFW_ContactMapRequirementRow(r)
       rows[#rows + 1] = {l, ic}
     else
       left = left + 1
@@ -465,7 +465,7 @@ local function Card(lines, face, icon, icons, plates)
   icons = icons or {}
   local first = 0
   if plates ~= nil then
-    CmPages.req_plates(plates)
+    VRFW_ContactMapPages.req_plates(plates)
     first = 4
   end
   for i = first, 5 do
@@ -475,7 +475,7 @@ local function Card(lines, face, icon, icons, plates)
       RowIcon(i, ic, y)
     end
     local x = ic ~= nil and INFO.TEXT_X or INFO.ICON_X - INFO.ICON / 2
-    Line(L_CARDTXT, i, CmClip(lines[i + 1], INFO.CLIP), x, y,
+    Line(L_CARDTXT, i, VRFW_ContactMapClip(lines[i + 1], INFO.CLIP), x, y,
       (i == 0 and icons[1] == nil and lines[2] ~= nil and icon == nil and not model) and INFO.NAME_S or INFO.LINE_S)
   end
 end
@@ -506,7 +506,7 @@ local function PlayerCard(i)
       rows[#rows + 1] = {t, nil}
     end
     for _, r in ipairs(n.reqs or {}) do
-      local _, ic, l = ReqRow(r)
+      local _, ic, l = VRFW_ContactMapRequirementRow(r)
       rows[#rows + 1] = {l, ic}
     end
     lines[5] = Kit.text(T.STORY_ONLY)
@@ -520,17 +520,17 @@ local function PlayerCard(i)
     for _, r in ipairs(n.reqs or {}) do
       rows[#rows + 1] = r
     end
-    local tr = #rows < (Price(n) > 0 and 3 or 4) and CmPages.open_trial(n) or nil
+    local tr = #rows < (Price(n) > 0 and 3 or 4) and VRFW_ContactMapPages.open_trial(n) or nil
     if tr ~= nil and tr ~= rows[1] then
       rows[#rows + 1] = tr
     end
     lines[5], lines[6] = "", ""
-    Card(lines, n, nil, icons, CmPages.plate_rows(n, rows))
+    Card(lines, n, nil, icons, VRFW_ContactMapPages.plate_rows(n, rows))
     return
   end
   -- the price is the first plate, the state under the plates
   lines[5], lines[6] = state, ""
-  Card(lines, n, nil, icons, CmPages.plate_rows(n, n.reqs or {}))
+  Card(lines, n, nil, icons, VRFW_ContactMapPages.plate_rows(n, n.reqs or {}))
 end
 
 local function TileCard(i)
@@ -569,7 +569,7 @@ end
 
 local function DrawCursor()
   local p = pos[focus[mode]]
-  if p == nil or p.layer ~= nil then  -- a lineup card: the card's own selection (CmPages.focus_card)
+  if p == nil or p.layer ~= nil then  -- a lineup card: the card's own selection (VRFW_ContactMapPages.focus_card)
     Kit.hide_off_screen(L_UI, 0)
     return
   end
@@ -591,7 +591,7 @@ local function DrawList()
       local y = LIST.TOP + k * LIST.ROW
       local on = i == focus.list
       -- Draws the map's name on the left.
-      local s = CmPages.map_title(m)
+      local s = VRFW_ContactMapPages.map_title(m)
       local c = tostring(m.signed or 0) .. " / " .. tostring(m.players)
       Line(L_TITLE, k, s, left + 40, y, 1)
       local kc = k + LIST.ROWS
@@ -613,7 +613,7 @@ local function DrawList()
     end
   end
   local m = SET.maps[focus.list]
-  Card({Kit.text(SET.title), CmPages.map_title(m), Kit.format(T.COUNT, m.signed or 0, m.players)}, nil, nil)
+  Card({Kit.text(SET.title), VRFW_ContactMapPages.map_title(m), Kit.format(T.COUNT, m.signed or 0, m.players)}, nil, nil)
   Kit.hide_off_screen(L_UI, 0)
 end
 
@@ -658,13 +658,13 @@ local function DrawZones()
       Kit.art_quad(L_TILE, k, "list_row", LIST.CX, y, LIST.W, LIST.H)
       Kit.tint(L_TILE, k, z == focus.zones and COLOUR.ROW_FOCUS or COLOUR.ROW)
       DrawFace(L_FACE, k, ZoneFace(z), left + 44, y, LIST.H - 6)
-      Line(L_TITLE, k, CmPages.zone_title(zz) .. "   " .. Kit.format(T.COUNT, done, zz.count), left + 90, y, 1)
+      Line(L_TITLE, k, VRFW_ContactMapPages.zone_title(zz) .. "   " .. Kit.format(T.COUNT, done, zz.count), left + 90, y, 1)
       pos[z] = {x = LIST.CX, y = y, hw = LIST.W / 2, hh = LIST.H / 2}
     end
   end
   local zz = MAP.zones[focus.zones]
   if zz ~= nil then
-    Card({CmPages.zone_title(zz), Kit.format(T.COUNT, ZoneSigned(focus.zones), zz.count), Kit.text(T.ZONE_HINT)}, ZoneFace(focus.zones))
+    Card({VRFW_ContactMapPages.zone_title(zz), Kit.format(T.COUNT, ZoneSigned(focus.zones), zz.count), Kit.text(T.ZONE_HINT)}, ZoneFace(focus.zones))
   end
   Kit.hide_off_screen(L_UI, 0)
 end

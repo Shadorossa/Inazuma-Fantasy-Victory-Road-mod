@@ -1,0 +1,76 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01002110"  # Millie Moonlight
+moves = [
+  { move = 0x1F0836D6, level = 1 },                         # Comet Shot
+  { move = 0xDF70E04C, level = 7 },                         # Rodeo Clown
+  { move = 0x2296A01A, level = 21 },                        # Southern Cross
+  { move = 0x4683AADF, level = 60 },                        # Space Penguin
+]
+
+[[edit.cards]]
+id = 0x9B9E6D9E  # FW/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 180, control = 356, technique = 343, pressure = 154, physical = 151, intelligence = 228, agility = 155, freedom = 225 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Maddie Moonlight (C): Captain Mako
+[[edit.embed.add]]
+id = "c01002110_captain_mako"
+blocks = ["ie1_stat_team_kick_control_technique_pressure_physical_agility_i", "ie1_card_c01002110"]
+icon = "VictoryRoadDeluxe.passive_all_stats_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01002110"
+passive = "c01002110_captain_mako"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01002110"
+tags = ["captain", "rookie"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Stat]]
+id = "ie1_stat_team_kick_control_technique_pressure_physical_agility_i"
+value = 2
+mode = "percent"
+stats = ["kick", "control", "technique", "pressure", "physical", "agility", "intelligence"]
+target = "team"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01002110"
+passive = "signature_c01002110"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01002110"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Captain Mako[C]\\nAll parameters [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Capitana Mako[C]\\nTodos los parámetros [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Capitaine Mako[C]\\nTous les paramètres [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Kapitänin Mako[C]\\nAlle Werte [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Capitana Mako[C]\\nTutti i parametri [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Capitã Mako[C]\\nTodos os parâmetros [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]キャプテン・マコ[C]\\nチーム全員の全パラメータ[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]队长Mako[C]\\n全队全部参数[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]隊長Mako[C]\\n全隊全部參數[CPASSIVE01]+2%[C]"

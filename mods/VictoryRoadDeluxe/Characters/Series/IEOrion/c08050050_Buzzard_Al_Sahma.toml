@@ -1,0 +1,73 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c08050050"  # Buzzard Al-Sahma
+moves = [
+  { move = 0x00A10ABD, level = 13 },                        # Ball Lightning
+  { move = 0x12DB8440, level = 20 },                        # Red Hot Shower
+  { move = 0x10A0C298, level = 30 },                        # Warp Drive
+  { move = 0xABA58912, level = 38 },                        # Ignited Steal
+]
+
+[[edit.cards]]
+id = 0x0941C085  # MF/DF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 259, control = 228, technique = 201, pressure = 169, physical = 171, intelligence = 182, agility = 188, freedom = 271 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Buzzard Al-Sahma: Blinding Ray
+[[edit.embed.add]]
+id = "c08050050_blinding_ray"
+blocks = ["orion_other_when_dash_by_teammate", "orion_other_by_arabian_firebirds", "orion_other_stack_max3_20s", "orion_other_movespeed_self_4", "orion_other_card_c08050050"]
+icon = "VictoryRoadDeluxe.passive_speed_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c08050050"
+passive = "c08050050_blinding_ray"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c08050050"
+tags = ["speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.By]]
+id = "orion_other_by_arabian_firebirds"
+trait = "orion_other_trait_arabian_firebirds"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "orion_other_card_c08050050"
+passive = "signature_c08050050"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c08050050"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Blinding Ray[C]\\nWhen a teammate from [CPASSIVE01]Arabian Firebirds[C] sprints:\\nmove speed [CPASSIVE01]+4%[C] for 20 s (stacks up to 3 times)"
+description.es = "[CPASSIVE01]Rayo cegador[C]\\nCuando un aliado de [CPASSIVE01]Ejército del Fénix Árabe[C] esprinta:\\nvelocidad de movimiento [CPASSIVE01]+4 %[C] durante 20 s (acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Rayon aveuglant[C]\\nQuand un allié de [CPASSIVE01]Phénix d'Arabie[C] sprinte :\\nvitesse de déplacement [CPASSIVE01]+4 %[C] pendant 20 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Blendender Strahl[C]\\nWenn ein Mitspieler von [CPASSIVE01]Arabische Feuervögel[C] sprintet:\\nLaufgeschwindigkeit [CPASSIVE01]+4 %[C] für 20 s (bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Raggio accecante[C]\\nQuando un alleato di [CPASSIVE01]Arabe Fenici[C] scatta:\\nvelocità di movimento [CPASSIVE01]+4%[C] per 20 s (cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Raio ofuscante[C]\\nQuando um aliado de [CPASSIVE01]Legião Fênix da Arábia[C] faz um sprint:\\nvelocidade de movimento [CPASSIVE01]+4%[C] durante 20 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]目くらましの光線[C]\\n[CPASSIVE01]アラブの火の鳥軍団[C]の味方のダッシュ時：移動速度[CPASSIVE01]+4％[C]\\n（20秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]炫目射线[C]\\n[CPASSIVE01]阿拉伯火鸟军团[C]的队友冲刺时：移动速度[CPASSIVE01]+4%[C]\\n（持续20秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]炫目射線[C]\\n[CPASSIVE01]阿拉伯火鳥軍團[C]的隊友衝刺時：移動速度[CPASSIVE01]+4%[C]\\n（持續20秒，最多疊加3次）"

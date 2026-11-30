@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c07120080"  # Sam Kincaid
+moves = [
+  { move = 0x6B1CF436, level = 13 },                        # Bewildered
+  { move = 0x35E70F22, level = 20 },                        # Grenade Shot
+  { move = 0x2B343D01, level = 30 },                        # Cyclone
+  { move = 0x4890FB67, level = 38 },                        # Twin Boost
+]
+
+[[edit.cards]]
+id = 0x33DBC194  # MF/DF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 236, control = 269, technique = 257, pressure = 165, physical = 153, intelligence = 212, agility = 157, freedom = 339 }
+cells = { rogue_rarity = 3 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Sam Kincaid: Iron Legs
+[[edit.embed.add]]
+id = "c07120080_iron_legs"
+blocks = ["gx_ares_stat_team_physical_2", "gx_ares_card_c07120080"]
+icon = "VictoryRoadDeluxe.passive_physical_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c07120080"
+passive = "c07120080_iron_legs"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c07120080"
+tags = ["veteran", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c07120080"
+passive = "signature_c07120080"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c07120080"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Iron Legs[C]\\nPhysical [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Piernas de hierro[C]\\nFísico [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Jambes de fer[C]\\nPhysique [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Eiserne Beine[C]\\nPhysis [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Gambe di ferro[C]\\nFisico [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Pernas de ferro[C]\\nFísico [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]鉄の脚[C]\\nチーム全員のフィジカル[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]铁腿[C]\\n全队体格[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]鐵腿[C]\\n全隊體格[CPASSIVE01]+2%[C]"

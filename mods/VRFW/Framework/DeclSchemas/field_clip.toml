@@ -1,0 +1,43 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema of the VRFW.Match.FieldClip type, schema 1 (Match/FieldClips): fields read from the records the mods ship. `vrfw check` validates the files with it and the ModManager draws their forms from it.
+schema = 1
+
+[[add]]
+# v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
+id = "VRFW.Match.FieldClip"
+version = 1
+label = "Field clips"
+label_es = "Animaciones de campo"
+
+[add.entry.Locomotion]
+entry_table = "locomotion"
+actions = { type = "table", required = true }
+
+[add.entry.Locomotion.id]
+type = "name"
+required = true
+v1_key = "name"
+
+[add.entry.Alias]
+entry_table = "alias"
+old = { type = "string" }
+new = { type = "string" }
+
+[add.entry.FieldClip]
+entry_table = "field_clip"
+glb = { type = "string" }
+armature = { type = "string" }
+loop = { type = "string" }
+retail = { type = "string" }
+
+[add.entry.FieldClip.id]
+type = "name"
+required = true
+v1_key = "name"
+
+[add.entry.OnAuraEnd]
+entry_table = "on_aura_end"
+aura = { type = "any", required = true }
+reason = { type = "any", required = true }
+clip = { type = "string", required = true }
+skip_controlled = { type = "bool", required = true }

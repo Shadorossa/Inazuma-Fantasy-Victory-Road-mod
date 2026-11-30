@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01005420"  # Viv Grey
+moves = [
+  { move = 0xB633C4E1, level = 10 },                        # Photon Crash
+  { move = 0x6633159F, level = 21 },                        # Gravitation
+  { move = 0xC66BD10D, level = 30 },                        # Zigzag Spark
+  { move = 0x514A6198, level = 43 },                        # Asteroid Belt
+]
+
+[[edit.cards]]
+id = 0x2BAFC40F  # DF/MF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 212, control = 188, technique = 161, pressure = 182, physical = 265, intelligence = 192, agility = 186, freedom = 389 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Viv Grey: Rocky Strength
+[[edit.embed.add]]
+id = "c01005420_rocky_strength"
+blocks = ["ie1_when_duel_won_by_teammate", "ie1_stack_max3_60s", "ie1_techniquepower_self_shoot_3", "ie1_card_c01005420"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01005420"
+passive = "c01005420_rocky_strength"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01005420"
+tags = ["beast", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01005420"
+passive = "signature_c01005420"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01005420"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Rocky Strength[C]\\nWhen a teammate wins a duel:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+3%[C] for 60 s (stacks up to 3 times)"
+description.es = "[CPASSIVE01]Fuerza rocosa[C]\\nCuando un compañero gana un duelo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+3 %[C] durante 60 s (acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Force rocheuse[C]\\nQuand un coéquipier gagne un duel :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+3 %[C] pendant 60 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Felsige Kraft[C]\\nWenn ein Mitspieler ein Duell gewinnt:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+3 %[C] für 60 s (bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Forza rocciosa[C]\\nQuando un compagno vince un duello:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+3%[C] per 60 s (cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Força rochosa[C]\\nQuando um colega ganha um duelo:\\npoder de [CPASSIVE01]remate[C] [CPASSIVE01]+3%[C] durante 60 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]岩の剛力[C]\\n味方のデュエル勝利時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]岩石力量[C]\\n队友赢得对决时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]岩石力量[C]\\n隊友贏得對決時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"

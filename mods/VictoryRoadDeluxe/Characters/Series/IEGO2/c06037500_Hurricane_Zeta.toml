@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c06037500"  # Hurricane Zeta
+moves = [
+  { move = 0xB6852A33, level = 5 },                         # «I Am the Almighty»
+  { move = 0xF3A8486C, level = 38 },                        # Jet Stream
+  { move = 0xA4B51923, level = 40 },                        # The Typhoon
+  { move = 0x7C1494CF, level = 60 },                        # Tornado Tunnel
+]
+
+[[edit.cards]]
+id = 0x3055406F  # FW/GK · wind
+rank = 3
+growth = "normal"
+stats = { kick = 366, control = 185, technique = 227, pressure = 251, physical = 230, intelligence = 213, agility = 151, freedom = 305 }
+cells = { rogue_rarity = 3 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c06037500_eye_of_the_hurricane"
+blocks = ["cs_movespeed_team_3_speedster", "cs_card_c06037500"]
+icon = "VictoryRoadDeluxe.passive_speed_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06037500"
+passive = "c06037500_eye_of_the_hurricane"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06037500"
+tags = ["speedster", "divine"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c06037500"
+passive = "signature_c06037500"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06037500"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Eye of the Hurricane[C]\\nMove speed [CPASSIVE01]+3%[C] for every «Speedster» teammate"
+description.es = "[CPASSIVE01]Ojo del huracán[C]\\nVelocidad de movimiento [CPASSIVE01]+3 %[C]\\npara cada compañero «Velocista»"
+description.fr = "[CPASSIVE01]Œil de l'ouragan[C]\\nVitesse de déplacement [CPASSIVE01]+3 %[C]\\npour chaque coéquipier «Sprinteur»"
+description.de = "[CPASSIVE01]Auge des Hurrikans[C]\\nLaufgeschwindigkeit [CPASSIVE01]+3 %[C]\\nfür jeden «Sprinter»-Mitspieler"
+description.it = "[CPASSIVE01]Occhio dell'uragano[C]\\nVelocità di movimento [CPASSIVE01]+3%[C]\\nper ogni compagno «Velocista»"
+description.pt = "[CPASSIVE01]Olho do furacão[C]\\nVelocidade de movimento [CPASSIVE01]+3%[C]\\npara cada colega «Velocista»"
+description.ja = "[CPASSIVE01]台風の目[C]\\n「スピードスター」の味方全員の移動速度[CPASSIVE01]+3％[C]"
+description.zh_hans = "[CPASSIVE01]飓风之眼[C]\\n所有「速度型」的队友的移动速度[CPASSIVE01]+3%[C]"
+description.zh_hant = "[CPASSIVE01]颶風之眼[C]\\n所有「速度型」的隊友的移動速度[CPASSIVE01]+3%[C]"

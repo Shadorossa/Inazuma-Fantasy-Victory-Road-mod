@@ -1,0 +1,18 @@
+type = "VRFW.Effect"
+# Full Moon Fever: in-flight shot aura; its objects are frozen built files beside this file.
+schema = 1
+
+[[add]]
+id = "full_moon_fever"
+base = "ega0075d"
+object = "ev6240fm00/ev6240fm00.objbin"
+
+[[VRFW.EffectShotAura]]
+id = "full_moon_fever"
+when = { techniques = ["whs02400"] }
+aura = "full_moon_fever"
+like = "ega0075d"
+
+[[VRFW.Game.File]]
+folder = "ev6240fm00"
+game_path = "effect/event/ev60/ev6240fm00"

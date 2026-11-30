@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c02025900"  # Isla Pullens
+moves = [
+  { move = 0xE854ED56, level = 11 },                        # Warp Space
+  { move = 0xBC48F489, level = 37 },                        # Claw Slash
+  { move = 0x5E7E4775, level = 50 },                        # Table-Turner
+  { move = 0xEE9F2FBD, level = 70 },                        # God Catch
+]
+
+[[edit.cards]]
+id = 0x5A697C23  # GK/MF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 197, control = 203, technique = 149, pressure = 228, physical = 271, intelligence = 230, agility = 282, freedom = 335 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c02025900_crag_fence"
+blocks = ["ie2_count_mountain_team_max4", "ie2_techniquepower_self_catch_2", "ie2_card_c02025900"]
+icon = "VictoryRoadDeluxe.passive_catch_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02025900"
+passive = "c02025900_crag_fence"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02025900"
+tags = ["wall", "divine"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02025900"
+passive = "signature_c02025900"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02025900"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Crag Fence[C]\\nPer Mountain teammate on the pitch:\\n[CPASSIVE01]catch[C] power [CPASSIVE01]+2%[C] (max 4)"
+description.es = "[CPASSIVE01]Valla de peña[C]\\nPor cada compañero de montaña en el campo:\\npoder de [CPASSIVE01]parada[C] [CPASSIVE01]+2 %[C] (máx. 4)"
+description.fr = "[CPASSIVE01]Clôture du rocher[C]\\nPar coéquipier Montagne sur le terrain :\\npuissance de [CPASSIVE01]arrêt[C] [CPASSIVE01]+2 %[C] (max 4)"
+description.de = "[CPASSIVE01]Felsenzaun[C]\\nPro Berg-Mitspieler auf dem Platz:\\n[CPASSIVE01]Fang[C]-Stärke [CPASSIVE01]+2 %[C] (max. 4)"
+description.it = "[CPASSIVE01]Recinto della rupe[C]\\nPer ogni compagno Montagna in campo:\\npotenza di [CPASSIVE01]parata[C] [CPASSIVE01]+2%[C] (max 4)"
+description.pt = "[CPASSIVE01]Vedação do penhasco[C]\\nPor cada colega de Montanha em campo:\\npoder de [CPASSIVE01]defesa[C] [CPASSIVE01]+2%[C] (máx. 4)"
+description.ja = "[CPASSIVE01]岩山の柵[C]\\nピッチ上の山属性の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]\\n（最大4人）"
+description.zh_hans = "[CPASSIVE01]岩峰围栏[C]\\n场上每有1名山属性的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]（最多4名）"
+description.zh_hant = "[CPASSIVE01]岩峰圍欄[C]\\n場上每有1名山屬性的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]（最多4名）"

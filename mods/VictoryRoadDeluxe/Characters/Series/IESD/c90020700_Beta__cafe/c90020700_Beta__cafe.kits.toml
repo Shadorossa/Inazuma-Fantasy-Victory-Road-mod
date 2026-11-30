@@ -1,0 +1,56 @@
+type = "VRFW.Kit"
+schema = 1
+
+[[add]]
+id = "cafe_waitress_beta"
+game_id = "victoryroaddeluxe_uni_cafe_waitress_beta"
+[[add.model]]
+type = 0
+fielder = "victoryroaddeluxe_ucafe_waitress_beta"
+keeper = "victoryroaddeluxe_ucafe_waitress_beta"
+shoes = "victoryroaddeluxe_scafe_waitress_beta"
+[[add.model]]
+type = 1
+fielder = "victoryroaddeluxe_ucafe_waitress_beta"
+keeper = "victoryroaddeluxe_ucafe_waitress_beta"
+shoes = "victoryroaddeluxe_scafe_waitress_beta"
+
+# Beta's café-waitress look of SD figure 490188500 (white sailor blouse with purple collar, bow and
+# double-breasted buttons, brown skirt, over-knee purple socks): the group-1 row of the retail sailor uniform u115601_10
+# (mesh u115602) with its painted texture and the six buttons added to the model, and its own skin part (the beret /
+# hat goes with the card's own head, Models/<row>, owner 2026-11-20).
+[[add.clothes]]
+id = "victoryroaddeluxe_ucafe_waitress_beta"
+from = "u115601_10"
+rows = [
+    [
+    "_uniform/u90020700/u90020700.g4md",
+    "_uniform/u90020700/u90020700.g4tx",
+    1,
+    0,
+    0,
+    0,
+    "_uniform/sk000301/sk000302.g4md",
+    "_uniform/sk000301/sk000301_10.g4tx",
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    2,
+    0,
+    0,
+],
+]
+
+# The retail loafers of the group-1 body (shoe model e000901_10, mesh e000902) in the skirt's brown (Beta's figure).
+[[add.shoes]]
+id = "victoryroaddeluxe_scafe_waitress_beta"
+from = "e000901_10"
+rows = [{ texture = "_uniform/u90020700/u90020700_shoes.g4tx", body_variant = 0 }]

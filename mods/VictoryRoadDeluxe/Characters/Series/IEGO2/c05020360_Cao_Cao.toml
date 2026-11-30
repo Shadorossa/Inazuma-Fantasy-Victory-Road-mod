@@ -1,0 +1,74 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c05020360"  # Cao Cao
+moves = [
+  { move = 0x0E0A3F7A, level = 2 },                         # Spatial Portal
+  { move = 0x06D2AC29, level = 30 },                        # Diabolical Cut
+  { move = 0xC6978232, level = 62 },                        # Dinosaur Roar
+  { move = 0xB8A509A7, level = 86 },                        # Asterocks
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0x1E515B2E, level = 20 },                        # wkd00670
+]
+
+[[edit.cards]]
+id = 0xF3DD90CF  # DF/FW · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 246, control = 201, technique = 200, pressure = 267, physical = 270, intelligence = 316, agility = 180, freedom = 230 }
+cells = { rogue_rarity = 4 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c05020360_ambition_of_the_king_of_wei"
+blocks = ["cs_zone_opponent_half", "cs_stat_team_kick_2", "cs_card_c05020360"]
+icon = "VictoryRoadDeluxe.passive_kick_team_zone"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05020360"
+passive = "c05020360_ambition_of_the_king_of_wei"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05020360"
+tags = ["noble", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05020360"
+passive = "signature_c05020360"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05020360"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Ambition of the King of Wei[C]\\nIn the opponent's half:\\nkick [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Ambición del rey de Wei[C]\\nEn campo rival: tiro [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Ambition du roi de Wei[C]\\nDans le camp adverse :\\ntir [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Ehrgeiz des Königs von Wei[C]\\nIn der gegnerischen Hälfte:\\nSchuss [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Ambizione del re di Wei[C]\\nNella metà campo avversaria:\\ntiro [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Ambição do rei de Wei[C]\\nNo meio-campo adversário:\\nremate [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]魏王の野望[C]\\n敵陣：チーム全員のキック[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]魏王之野心[C]\\n在对方半场：全队踢力[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]魏王之野心[C]\\n在對方半場：全隊踢力[CPASSIVE01]+2%[C]"

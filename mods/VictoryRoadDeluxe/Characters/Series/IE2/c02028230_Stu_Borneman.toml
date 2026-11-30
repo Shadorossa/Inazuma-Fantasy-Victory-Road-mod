@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c02028230"  # Stu Borneman
+moves = [
+  { move = 0x18C035B4, level = 12 },                        # Ghost Pull
+  { move = 0xACAC21CE, level = 21 },                        # Fake Ball
+  { move = 0x142DBE2A, level = 39 },                        # Foul Offence
+  { move = 0xB37CD264, level = 55 },                        # Am-Bush
+]
+
+[[edit.cards]]
+id = 0x8F7B18DC  # DF/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 190, control = 189, technique = 182, pressure = 208, physical = 236, intelligence = 242, agility = 194, freedom = 271 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c02028230_foliage_cut"
+blocks = ["ie2_count_forest_team_max3", "ie2_techniquepower_self_block_2", "ie2_card_c02028230"]
+icon = "VictoryRoadDeluxe.passive_block_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02028230"
+passive = "c02028230_foliage_cut"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02028230"
+tags = ["wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02028230"
+passive = "signature_c02028230"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02028230"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Foliage Cut[C]\\nPer Forest teammate on the pitch: [CPASSIVE01]block[C] power [CPASSIVE01]+2%[C]\\n(max 3)"
+description.es = "[CPASSIVE01]Corte del follaje[C]\\nPor cada compañero de bosque en el campo:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+2 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Coupe du feuillage[C]\\nPar coéquipier Forêt sur le terrain :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+2 %[C] (max 3)"
+description.de = "[CPASSIVE01]Laubschnitt[C]\\nPro Wald-Mitspieler auf dem Platz:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+2 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Taglio del fogliame[C]\\nPer ogni compagno Foresta in campo:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+2%[C] (max 3)"
+description.pt = "[CPASSIVE01]Corte da folhagem[C]\\nPor cada colega de Floresta em campo:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+2%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]茂みの切り込み[C]\\nピッチ上の林属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
+description.zh_hans = "[CPASSIVE01]枝叶切入[C]\\n场上每有1名林属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]枝葉切入[C]\\n場上每有1名林屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]（最多3名）"

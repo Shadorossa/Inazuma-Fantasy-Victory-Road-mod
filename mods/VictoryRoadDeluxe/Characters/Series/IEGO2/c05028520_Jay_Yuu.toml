@@ -1,0 +1,74 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c05028520"  # Jay Yuu
+moves = [
+  { move = 0x8B31808E, level = 1 },                         # Wormhole
+  { move = 0xFD9FAF08, level = 3 },                         # Twist 'n' Clout
+  { move = 0xC636A810, level = 32 },                        # Combustion Catch
+  { move = 0x35462500, level = 55 },                        # Crescent Cross
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0x7F240509, level = 43 },                        # wko00721
+]
+
+[[edit.cards]]
+id = 0x56880196  # GK/MF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 154, control = 224, technique = 176, pressure = 238, physical = 190, intelligence = 236, agility = 227, freedom = 417 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Jay Yuu: Night of Relays
+[[edit.embed.add]]
+id = "c05028520_night_of_relays"
+blocks = ["cs_movespeed_team_2", "cs_card_c05028520"]
+icon = "VictoryRoadDeluxe.passive_speed_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05028520"
+passive = "c05028520_night_of_relays"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05028520"
+tags = ["wall", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05028520"
+passive = "signature_c05028520"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05028520"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Night of Relays[C]\\nMove speed [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Noche de relevos[C]\\nVelocidad de movimiento [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Nuit des relais[C]\\nVitesse de déplacement [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Nacht der Staffeln[C]\\nLaufgeschwindigkeit [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Notte di staffette[C]\\nVelocità di movimento [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Noite de revezamentos[C]\\nVelocidade de movimento [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]リレーの夜[C]\\nチーム全員の移動速度[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]接力之夜[C]\\n全队移动速度[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]接力之夜[C]\\n全隊移動速度[CPASSIVE01]+2%[C]"

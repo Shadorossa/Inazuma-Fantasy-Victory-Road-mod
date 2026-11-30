@@ -1,0 +1,74 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01001560"  # Ben Nevis
+moves = [
+  { move = 0x49529150, level = 1 },                         # Snake Shot
+  { move = 0x322F0C40, level = 39 },                        # Spider Web
+  { move = 0x53CD747F, level = 48 },                        # Tarzan Kick
+  { move = 0xC7A9BB3A, level = 56 },                        # Whirlwind Cut
+]
+
+[[edit.cards]]
+id = 0xC163FC6B  # DF/FW · wind
+rank = 3
+growth = "normal"
+stats = { kick = 169, control = 176, technique = 165, pressure = 282, physical = 261, intelligence = 281, agility = 219, freedom = 234 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Ben Nevis: Sacred Summit
+[[edit.embed.add]]
+id = "c01001560_sacred_summit"
+blocks = ["ie1_move_whs00220", "ie1_techniquepower_team_8", "ie1_card_c01001560"]
+icon = "VictoryRoadDeluxe.passive_mountain_team"
+element = "mountain"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01001560"
+passive = "c01001560_sacred_summit"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01001560"
+tags = ["mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Move]]
+id = "ie1_move_whs00220"
+moves = ["whs00220"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01001560"
+passive = "signature_c01001560"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01001560"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Sacred Summit[C]\\nPower of [CR]Teleport Shot[C] [CPASSIVE01]+8%[C] for the whole team"
+description.es = "[CPASSIVE01]Cumbre sagrada[C]\\nPoder de [CR]Rapto divino[C] [CPASSIVE01]+8 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Sommet sacré[C]\\nPuissance de [CR]Portique mystère[C] [CPASSIVE01]+8 %[C]\\npour toute l'équipe"
+description.de = "[CPASSIVE01]Heiliger Gipfel[C]\\nStärke von [CR]Tor der Götter[C] [CPASSIVE01]+8 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Vetta sacra[C]\\nPotenza di [CR]Tiro Dimensionale[C] [CPASSIVE01]+8%[C]\\nper tutta la squadra"
+description.pt = "[CPASSIVE01]Cume sagrado[C]\\nPoder de [CR]Chute Teleportado[C] [CPASSIVE01]+8%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]聖なる頂[C]\\nチーム全員の[CR]神隠し[C]の威力[CPASSIVE01]+8％[C]"
+description.zh_hans = "[CPASSIVE01]神圣山巅[C]\\n全队[CR]神隐[C]的威力[CPASSIVE01]+8%[C]"
+description.zh_hant = "[CPASSIVE01]神聖山巔[C]\\n全隊[CR]神隱無蹤[C]的威力[CPASSIVE01]+8%[C]"

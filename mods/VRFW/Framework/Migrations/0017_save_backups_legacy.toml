@@ -1,0 +1,21 @@
+type = "VRFW.Framework.Migration"
+# The backup store (docs/framework/save-backups.md) keeps every copy under {data}/backups; the per-slot copies and the
+# snapshots made before it move into its legacy folder, whole, so no copy is lost and the new rings start empty.
+schema = 1
+number = 17
+id = "VRFW.save_backups_legacy"
+description = "The old per-slot save copies and snapshots move into the backup store's legacy folder"
+phase = "saves"
+
+# skip: a folder already there (a copy moved by hand) stays as it is, with the old one beside it.
+[[VRFW.Framework.MigrationStep]]
+kind = "move_folder"
+from = "{state}/slots/backups"
+to = "{data}/backups/legacy/per_save"
+if_target = "skip"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "move_folder"
+from = "{saves}/global/VRFW/snapshots"
+to = "{data}/backups/legacy/snapshots"
+if_target = "skip"

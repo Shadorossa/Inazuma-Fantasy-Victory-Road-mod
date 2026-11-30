@@ -1,0 +1,20 @@
+type = "VRFW.Framework.Migration"
+# The recruitment module of CharacterReforged became parts of VictoryRoadDeluxe (docs/plans/mods/victoryroaddeluxe-classic-recruitment-port.md).
+# A 0.3.1 player keeps his signing level choice. His gacha row is dropped: the gacha has no row of its own any more, it is
+# open exactly while the row duplicate_players is on. The module's other two rows are not moved: its switch has no row
+# here (the parts are always read) and its spirit row changed meaning (the row duplicate_players starts at its default).
+schema = 1
+number = 901
+id = "VictoryRoadDeluxe.recruitment_option_rows"
+description = "The signing level row of the old recruitment module keeps its value in VictoryRoadDeluxe; its gacha row is dropped"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_option_row"
+id = "ClassicRecruitment.players_universe"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_option_row"
+from = "ClassicRecruitment.team_average_level"
+to = "VictoryRoadDeluxe.team_average_level"
+if_target = "keep_target"

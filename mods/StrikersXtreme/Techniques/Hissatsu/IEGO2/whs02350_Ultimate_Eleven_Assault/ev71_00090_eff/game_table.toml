@@ -1,0 +1,49 @@
+type = "VRFW.Game.Table"
+schema = 1
+file = "data/common/event_cfg/eff/ev71_00090_eff.cfg.bin"
+from = "data/common/event_cfg/eff/ev71_00070_eff.cfg.bin"
+
+[[VRFW.Game.TableEntry]]
+command = "LOAD_ACTOR_RESOURCE"
+at = 0
+args = ["ev71000900", "common/effect/event/ev71/ev71000900/ev71000900.objbin", 1, 0]
+
+[[VRFW.Game.TableEntry]]
+command = "ACTOR_DECLARE"
+at = 3
+args = ["ev71000900"]
+
+[[VRFW.Game.TableEntry]]
+command = "ACTOR_ATTACH_POINT"
+at = 5
+args = ["ev71000900", "point_eff", "evp_eff01", 0.0, 0.0, 0.0, 1]
+
+[[VRFW.Game.TableEntry]]
+command = "ACTOR_ATTACH_ROTATION"
+at = 6
+args = ["ev71000900", 0.0, 0.0, 0.0]
+
+[[VRFW.Game.TableEntry]]
+command = "ACTOR_OPTION_A"
+at = 7
+args = ["ev71000900", 0]
+
+[[VRFW.Game.TableEntry]]
+command = "ACTOR_PLAY_ANIM"
+at = 8
+args = ["ev71000900", "c0010", 272, 0, 0, "NONE", 0]
+
+[[VRFW.Game.TableEntry]]
+command = "ACTOR_VISIBLE"
+at = 9
+args = ["ev71000900", 1]
+
+[[VRFW.Game.TableEntry]]
+command = "ACTOR_VISIBLE"
+at = 11
+frame = 187
+args = ["ev71000900", 0]
+
+[[VRFW.Game.File]]
+folder = "ev71000900"
+game_path = "effect/event/ev71/ev71000900"

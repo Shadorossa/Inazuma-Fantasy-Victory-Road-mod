@@ -1,0 +1,76 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c02028510"  # Ted Autumn
+moves = [
+  { move = 0xC2BBD4A2, level = 1 },                         # Wild Claw
+  { move = 0x8FBCFC3C, level = 1 },                         # Blazing Knuckle
+  { move = 0xC379BE95, level = 46 },                        # Counter Strike
+  { move = 0xF7841EFC, level = 65 },                        # Fiend Hand
+]
+
+[[edit.cards]]
+id = 0xB8026CDB  # GK/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 223, control = 213, technique = 190, pressure = 232, physical = 216, intelligence = 242, agility = 266, freedom = 293 }
+cells = { rogue_rarity = 3 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Ted Autumn: Magnificent Autumn
+[[edit.embed.add]]
+id = "c02028510_magnificent_autumn"
+blocks = ["ie2_count_magnificent_four_team_max3", "ie2_stat_self_agility_5", "ie2_card_c02028510"]
+icon = "VictoryRoadDeluxe.passive_agility_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02028510"
+passive = "c02028510_magnificent_autumn"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02028510"
+tags = ["wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Stat]]
+id = "ie2_stat_self_agility_5"
+value = 5
+mode = "percent"
+stats = ["agility"]
+target = "self"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02028510"
+passive = "signature_c02028510"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02028510"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Magnificent Autumn[C]\\nPer teammate from [CPASSIVE01]The Magnificent Four[C] on the pitch:\\nagility [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Otoño magnífico[C]\\nPor cada aliado de [CPASSIVE01]Los cuatro magníficos[C] en el campo:\\nagilidad [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Automne magnifique[C]\\nPar allié des [CPASSIVE01]Quatre magnifiques[C] sur le terrain :\\nagilité [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Prächtiger Herbst[C]\\nPro Mitspieler von [CPASSIVE01]Die vier Großartigen[C] auf dem Platz:\\nAgilität [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Autunno magnifico[C]\\nPer ogni alleato de [CPASSIVE01]I quattro magnifici[C] in campo:\\nagilità [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Outono magnífico[C]\\nPor cada aliado de [CPASSIVE01]Os quatro magníficos[C] em campo:\\nagilidade [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]華麗なる秋[C]\\nピッチ上の[CPASSIVE01]華麗なる四人[C]の味方1人につき：\\nアジリティ[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]华丽之秋[C]\\n场上每有1名[CPASSIVE01]华丽四人组[C]的队友：敏捷[CPASSIVE01]+5%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]華麗之秋[C]\\n場上每有1名[CPASSIVE01]華麗四人組[C]的隊友：敏捷[CPASSIVE01]+5%[C]\\n（最多3名）"

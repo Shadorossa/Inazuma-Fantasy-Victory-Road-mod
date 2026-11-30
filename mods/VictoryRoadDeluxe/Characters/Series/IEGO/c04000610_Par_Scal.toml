@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04000610"  # Par Scal
+moves = [
+  { move = 0x822B79EA, level = 1 },                         # Somersault Stamp
+  { move = 0xDF2D9951, level = 52 },                        # Close Counter
+  { move = 0x06B22DB5, level = 52 },                        # Gyro-Blocker
+  { move = 0xB8C5883B, level = 52 },                        # God Hand X
+]
+
+[[edit.cards]]
+id = 0x66E09C37  # GK/MF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 223, control = 180, technique = 151, pressure = 298, physical = 230, intelligence = 221, agility = 166, freedom = 221 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Par Scal: Zero Gravity
+[[edit.embed.add]]
+id = "c04000610_zero_gravity"
+blocks = ["go_count_prodigy_grammar_team_max3", "go_techniquepower_self_catch_5", "go_card_c04000610"]
+icon = "VictoryRoadDeluxe.passive_catch_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04000610"
+passive = "c04000610_zero_gravity"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04000610"
+tags = ["wall", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04000610"
+passive = "signature_c04000610"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04000610"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Zero Gravity[C]\\nPer teammate from [CPASSIVE01]Prodigy Grammar[C] on the pitch:\\n[CPASSIVE01]catch[C] power [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Gravedad cero[C]\\nPor cada aliado de [CPASSIVE01]Empollones[C] en el campo:\\npoder de [CPASSIVE01]parada[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Gravité zéro[C]\\nPar allié de [CPASSIVE01]Surdoués[C] sur le terrain :\\npuissance de [CPASSIVE01]arrêt[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Schwerelosigkeit[C]\\nPro Mitspieler von [CPASSIVE01]Prodigy Grammar[C] auf dem Platz:\\n[CPASSIVE01]Fang[C]-Stärke [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Gravità zero[C]\\nPer ogni alleato di [CPASSIVE01]Istituto Superiore per Prodigi[C] in campo:\\npotenza di [CPASSIVE01]parata[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Gravidade zero[C]\\nPor cada aliado de [CPASSIVE01]Instituto Eito[C] em campo:\\npoder de [CPASSIVE01]defesa[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]無重力[C]\\nピッチ上の[CPASSIVE01]栄都学園[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]零重力[C]\\n场上每有1名[CPASSIVE01]荣都[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]零重力[C]\\n場上每有1名[CPASSIVE01]榮都[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]（最多3名）"

@@ -1,0 +1,87 @@
+type = "VRFW.Passive"
+if_option = "keshin_points"
+schema = 1
+# The «Reciclaje» archetype passives and rank effects (docs/plans/vrd-archetype-recycling.md). The four game passives
+# (Hissatsu/recycling_*.toml of the mod root) carry them; passives 1, 2 and 4 take their strength from the game row's
+# value (game_value: the number the text shows). The rank effects are carried by any of the four, once per team
+# (unique_group), while the team is «Reciclaje» at that rank (Characters/Archetypes/recycling.toml), CPU teams alike.
+
+[[VRFW.PassiveCap]]
+id = "recycling_power"
+max_percent = 40
+
+[[VRFW.PassiveCap]]
+id = "recycling_double_prize"
+max_percent = 15
+
+# passive 1: his team's focus duel AT / DF + 1 % per 30 PEG / SP the team spent (at most 40 %)
+[[add]]
+id = "recycling_power"
+blocks = ["team_spent_per_30", "team_duel_power_per_point"]
+carried_by = ["victoryroaddeluxe_recycling_power"]
+game_value = true
+caps = ["recycling_power"]
+
+# passive 2: 20 % of the tension he paid back on a dribble he wins with a special move
+[[add]]
+id = "recycling_tension_dribble"
+blocks = ["own_dribble_won_by_move", "paid_tension_back_per_point"]
+carried_by = ["victoryroaddeluxe_recycling_tension"]
+game_value = true
+
+# passive 2: the same on a block he wins with a special move
+[[add]]
+id = "recycling_tension_block"
+blocks = ["own_block_won_by_move", "paid_tension_back_per_point"]
+carried_by = ["victoryroaddeluxe_recycling_tension"]
+game_value = true
+
+# passive 3: in his keshin clashes his keshin takes half the damage and deals 20 % more
+[[add]]
+id = "recycling_keshin_clash"
+blocks = ["keshin_clash_resistance_50", "keshin_clash_rival_weakness_20"]
+carried_by = ["victoryroaddeluxe_recycling_keshin_clash"]
+
+# passive 4: his team's totem roulettes pay double + 1 % per 100 PEG / SP the team spent (at most 15 %)
+[[add]]
+id = "recycling_double_prize"
+blocks = ["team_spent_per_100", "team_double_prize_per_point"]
+carried_by = ["victoryroaddeluxe_recycling_double_prize"]
+game_value = true
+caps = ["recycling_double_prize"]
+
+# the rank effects, each once per team
+[[add]]
+id = "recycling_rank_1_totem"
+blocks = ["recycling_rank_1", "team_totem_miss_minus_33"]
+carried_by = ["victoryroaddeluxe_recycling_power", "victoryroaddeluxe_recycling_tension",
+  "victoryroaddeluxe_recycling_keshin_clash", "victoryroaddeluxe_recycling_double_prize"]
+unique_group = "recycling_rank_1_totem"
+
+[[add]]
+id = "recycling_rank_2_totem"
+blocks = ["recycling_rank_2_to_3", "team_totem_miss_minus_66"]
+carried_by = ["victoryroaddeluxe_recycling_power", "victoryroaddeluxe_recycling_tension",
+  "victoryroaddeluxe_recycling_keshin_clash", "victoryroaddeluxe_recycling_double_prize"]
+unique_group = "recycling_rank_2_totem"
+
+[[add]]
+id = "recycling_rank_3_refund"
+blocks = ["recycling_rank_3_up", "team_keshin_refund_25"]
+carried_by = ["victoryroaddeluxe_recycling_power", "victoryroaddeluxe_recycling_tension",
+  "victoryroaddeluxe_recycling_keshin_clash", "victoryroaddeluxe_recycling_double_prize"]
+unique_group = "recycling_rank_3_refund"
+
+[[add]]
+id = "recycling_rank_4_totem"
+blocks = ["recycling_rank_4_up", "team_totem_miss_minus_100"]
+carried_by = ["victoryroaddeluxe_recycling_power", "victoryroaddeluxe_recycling_tension",
+  "victoryroaddeluxe_recycling_keshin_clash", "victoryroaddeluxe_recycling_double_prize"]
+unique_group = "recycling_rank_4_totem"
+
+[[add]]
+id = "recycling_rank_5_resummon"
+blocks = ["recycling_rank_5", "team_keshin_resummon_10_parts"]
+carried_by = ["victoryroaddeluxe_recycling_power", "victoryroaddeluxe_recycling_tension",
+  "victoryroaddeluxe_recycling_keshin_clash", "victoryroaddeluxe_recycling_double_prize"]
+unique_group = "recycling_rank_5_resummon"

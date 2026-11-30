@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11160160"  # Barney Snellman
+moves = [
+  { move = 0x3069B219, level = 13 },                        # Super Sumo Stomp
+  { move = 0xB8C5883B, level = 20 },                        # God Hand X
+  { move = 0x8FBCFC3C, level = 30 },                        # Blazing Knuckle
+  { move = 0x9765A74A, level = 38 },                        # Beast Fang
+]
+
+[[edit.cards]]
+id = 0xF6601549  # GK/DF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 217, control = 209, technique = 196, pressure = 174, physical = 269, intelligence = 184, agility = 234, freedom = 217 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Barney Snellman: Deep Breath
+[[edit.embed.add]]
+id = "c11160160_deep_breath"
+blocks = ["ievr_b_tensioncost_team_minus3", "ievr_b_card_c11160160"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11160160"
+passive = "c11160160_deep_breath"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11160160"
+tags = ["wall", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11160160"
+passive = "signature_c11160160"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11160160"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Deep Breath[C]\\nTension cost [CPASSIVE01]-3%[C] for the whole team"
+description.es = "[CPASSIVE01]Respirar hondo[C]\\nCoste de tensión [CPASSIVE01]-3 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Respirer profondément[C]\\nCoût de tension [CPASSIVE01]-3 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Tief durchatmen[C]\\nSpannungskosten [CPASSIVE01]-3 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Respiro profondo[C]\\nCosto tensione [CPASSIVE01]-3%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Respirar fundo[C]\\nCusto de tensão [CPASSIVE01]-3%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]深呼吸[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
+description.zh_hans = "[CPASSIVE01]深呼吸[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
+description.zh_hant = "[CPASSIVE01]深呼吸[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"

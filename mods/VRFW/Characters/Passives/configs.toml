@@ -1,0 +1,59 @@
+type = "VRFW.Passive.Config"
+# The game's own facts the passive configuration service reads (docs/framework/passive-config.md): no policy, so it stays off until a mod declares one.
+schema = 1
+
+# The two basic effect functions of the «Recompensas» passives (ps10050 / ps10051): their passives get their own list category.
+[[VRFW.Passive.ConfigRewardHandler]]
+function = 0x2B2D1BB3
+
+[[VRFW.Passive.ConfigRewardHandler]]
+function = 0x59726FA4
+
+# The basic effect ids of those handlers (column 0 of ps10050 / ps10051), used when soccer_basic_effect_config is unreadable.
+[[VRFW.Passive.ConfigRewardEffect]]
+effect = 0xA98249C2
+
+[[VRFW.Passive.ConfigRewardEffect]]
+effect = 0xC945C027
+
+# Staff cards: a coach or a manager badge; their passives are the passives of the role's items.
+[[VRFW.Passive.ConfigStaffRole]]
+name = "coach"
+badge = "abl_000002"
+item_kind = 122
+
+[[VRFW.Passive.ConfigStaffRole]]
+name = "manager"
+badge = "abl_000003"
+item_kind = 123
+
+# The general passive a freed general slot falls back to, by main position (categories: 1 shot, 2 focus, 3 duel, 4 wall, 5 team).
+[[VRFW.Passive.ConfigPositionDefault]]
+position = 1
+categories = [4, 2, 3, 5]
+
+[[VRFW.Passive.ConfigPositionDefault]]
+position = 3
+categories = [2, 1, 3, 5]
+
+[[VRFW.Passive.ConfigPositionDefault]]
+position = 4
+categories = [3, 4, 2, 5]
+
+# Any position not declared above
+[[VRFW.Passive.ConfigPositionDefault]]
+position = 0
+categories = [1, 2, 3, 5]
+
+# The card kinds of the game's rarities: Hero (5-7), Diamond (8) and Prime (10); every other rarity is a full card.
+[[VRFW.Passive.ConfigCard]]
+kind = "hero"
+rarities = [5, 6, 7]
+
+[[VRFW.Passive.ConfigCard]]
+kind = "diamond"
+rarities = [8]
+
+[[VRFW.Passive.ConfigCard]]
+kind = "prime"
+rarities = [10]

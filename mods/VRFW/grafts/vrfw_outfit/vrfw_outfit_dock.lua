@@ -1,4 +1,4 @@
--- ===== VRFW outfit_dock BEGIN ===== (research/grafts/vrfw_outfit) Team dock (team_dock_formation_menu)
+-- ===== VRFW outfit_dock BEGIN ===== (grafts/vrfw_outfit) Team dock (team_dock_formation_menu)
 do
   VRFW.outfit = VRFW.outfit or {}
   VRFW.outfit.OF = @crc:CMND_VRFW_OUTFIT_OF@

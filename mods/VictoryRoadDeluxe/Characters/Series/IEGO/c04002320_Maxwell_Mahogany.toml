@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04002320"  # Maxwell Mahogany
+moves = [
+  { move = 0xC636A810, level = 8 },                         # Combustion Catch
+  { move = 0xF14FDC17, level = 20 },                        # Shot Pocket
+  { move = 0x37009B59, level = 35 },                        # Burnout Burst
+  { move = 0xDF2D9951, level = 53 },                        # Close Counter
+]
+
+[[edit.cards]]
+id = 0xE10FC594  # GK/MF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 197, control = 212, technique = 174, pressure = 244, physical = 285, intelligence = 228, agility = 174, freedom = 230 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Maxwell Mahogany: Roar of the Stands
+[[edit.embed.add]]
+id = "c04002320_roar_of_the_stands"
+blocks = ["go_clock_last_third", "go_stat_team_kick_2", "go_card_c04002320"]
+icon = "VictoryRoadDeluxe.passive_kick_team_clock"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04002320"
+passive = "c04002320_roar_of_the_stands"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04002320"
+tags = ["wall", "veteran"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04002320"
+passive = "signature_c04002320"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04002320"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Roar of the Stands[C]\\nIn the last third of each half:\\nkick [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Aliento de grada[C]\\nEn el último tercio de cada parte:\\ntiro [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Souffle des tribunes[C]\\nDans le dernier tiers de chaque mi-temps :\\ntir [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Atem der Tribüne[C]\\nIm letzten Drittel jeder Halbzeit:\\nSchuss [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Fiato degli spalti[C]\\nNell'ultimo terzo di ogni tempo:\\ntiro [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Fôlego da arquibancada[C]\\nNo último terço de cada parte:\\nremate [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]スタンドの声援[C]\\n各ハーフの最後の3分の1：チーム全員のキック[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]看台的助威[C]\\n每个半场的最后三分之一：全队踢力[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]看台的助威[C]\\n每個半場的最後三分之一：全隊踢力[CPASSIVE01]+2%[C]"

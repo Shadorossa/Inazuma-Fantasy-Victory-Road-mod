@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c05020780"  # Sierra
+moves = [
+  { move = 0x5739C70C, level = 2 },                         # Guided Collide
+  { move = 0x828A53C8, level = 14 },                        # Plasma Ball
+  { move = 0x4E22F64D, level = 40 },                        # Transporter Device
+  { move = 0x90CD25B4, level = 66 },                        # Supernatural Strike
+]
+
+[[edit.cards]]
+id = 0x6A57159D  # MF/FW · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 238, control = 239, technique = 279, pressure = 219, physical = 180, intelligence = 251, agility = 177, freedom = 217 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Sierra: Pre-Match Jump
+[[edit.embed.add]]
+id = "c05020780_pre_match_jump"
+blocks = ["cs_when_half_start_by_self", "cs_tension_5", "cs_card_c05020780"]
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05020780"
+passive = "c05020780_pre_match_jump"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05020780"
+tags = ["brain", "mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05020780"
+passive = "signature_c05020780"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05020780"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Pre-Match Jump[C]\\nAt the start of each half: team tension [CPASSIVE01]+5[C]"
+description.es = "[CPASSIVE01]Salto previo al partido[C]\\nAl empezar cada parte: tensión del equipo [CPASSIVE01]+5[C]"
+description.fr = "[CPASSIVE01]Saut d'avant-match[C]\\nAu début de chaque mi-temps :\\ntension de son équipe [CPASSIVE01]+5[C]"
+description.de = "[CPASSIVE01]Sprung vor dem Anpfiff[C]\\nZu Beginn jeder Halbzeit: Spannung seines Teams [CPASSIVE01]+5[C]"
+description.it = "[CPASSIVE01]Salto pre-partita[C]\\nAll'inizio di ogni tempo:\\ntensione della sua squadra [CPASSIVE01]+5[C]"
+description.pt = "[CPASSIVE01]Salto pré-jogo[C]\\nNo início de cada parte: tensão da sua equipa [CPASSIVE01]+5[C]"
+description.ja = "[CPASSIVE01]試合前のジャンプ[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+5[C]"
+description.zh_hans = "[CPASSIVE01]赛前跃迁[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+5[C]"
+description.zh_hant = "[CPASSIVE01]賽前躍遷[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+5[C]"

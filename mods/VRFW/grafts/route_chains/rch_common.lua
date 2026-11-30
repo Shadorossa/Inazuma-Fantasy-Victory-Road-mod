@@ -168,7 +168,9 @@ function VRFW.route_chains.picked(idx)
     VRFW.param.clear(VRFW.chain.P_SUPPLIED)
     difficulty = VRFW.match_challenge.supply_row(tile.game, tile.difficulty) or difficulty
   end
-  VRFW.route_chains.log("launch", b.key, tile.id, "game", tile.game, "difficulty", difficulty, "level", tile.level, "supplied", difficulty ~= tile.difficulty)
+  -- the rival level floor (chain-board.md §2e): the rival may play above the tile's Level
+  local level = VRFW.chain.raise_rival(b, t, difficulty)
+  VRFW.route_chains.log("launch", b.key, tile.id, "game", tile.game, "difficulty", difficulty, "level", level, "tile level", tile.level, "supplied", difficulty ~= tile.difficulty)
   return tile.game, difficulty
 end
 
@@ -197,6 +199,8 @@ function VRFW.route_chains.after_match()
     VRFW.route_chains.log("pending dropped", key, t, slot, "back", back)
     return
   end
+  -- back on the board after a chain match (won or lost): the chain board opens again once the board is idle
+  VRFW.route_chains.reopen_arm(slot)
   if not won then
     VRFW.route_chains.log("result", key, b.tiles[t].id, "not won: retry it")
     return
@@ -223,14 +227,73 @@ function VRFW.route_chains.after_match()
   end
 end
 
--- Returns the rank of the "C" crest's badge.
-function VRFW.route_chains.rank_of(sfi)
+-- Reopening the chain board after a chain match (chain-board.md §5b): armed by after_match, run from Step once the
+-- Chronicle board is idle (state 0, no fade, no move / effect coroutine, the cursor and the character on the chain
+-- node) for REOPEN_SETTLE frames in a row, as Accept on the node would (ScrollToPiece + OpenCommandSelect).
+VRFW.route_chains.REOPEN = nil
+VRFW.route_chains.REOPEN_SETTLE = 20     -- idle frames before the board opens again
+VRFW.route_chains.REOPEN_TIMEOUT = 900   -- frames after which a reopen that never found the board idle is dropped
+
+function VRFW.route_chains.reopen_arm(slot)
+  VRFW.route_chains.REOPEN = {slot = slot, frames = 0, idle = 0}
+  VRFW.route_chains.log("reopen armed: node slot", slot)
+end
+
+-- True while the Chronicle board waits for input on the chain node of `slot`.
+function VRFW.route_chains.board_idle(slot)
+  if n21 ~= 0 or not flag2 or flag6 or l2 ~= nil or l3 ~= nil or l4 ~= nil or l5 ~= nil or l6 ~= nil or l7 ~= nil then
+    return false
+  end
+  if BrightIsFade() or MenuIsFade() or n11 == nil or n11 < 0 or n11 ~= n14 then
+    return false
+  end
+  if VRFW.chain ~= nil and funcLuaMenuCommand(2231168902 --[[CMND_IS_EXIST_MENU_OBJECT?]], VRFW.chain.MENU) then
+    return false
+  end
+  local n = VRFW.route_chains.of(n11)
+  return n ~= nil and n.slot == slot
+end
+
+function VRFW.route_chains.reopen_step()
+  local R = VRFW.route_chains.REOPEN
+  if R == nil then
+    return
+  end
+  if R.co ~= nil then
+    local ok, err = coroutine.resume(R.co)
+    if not ok then
+      VRFW.route_chains.log("reopen error", err)
+      VRFW.route_chains.REOPEN = nil
+    elseif coroutine.status(R.co) == "dead" then
+      VRFW.route_chains.REOPEN = nil
+    end
+    return
+  end
+  R.frames = R.frames + 1
+  if R.frames > VRFW.route_chains.REOPEN_TIMEOUT then
+    VRFW.route_chains.log("reopen dropped: the board never became idle on node slot", R.slot)
+    VRFW.route_chains.REOPEN = nil
+    return
+  end
+  R.idle = VRFW.route_chains.board_idle(R.slot) and R.idle + 1 or 0
+  if R.idle >= VRFW.route_chains.REOPEN_SETTLE then
+    local piece = n11
+    VRFW.route_chains.log("reopen: node slot", R.slot, "piece", piece, "after", R.frames, "frames")
+    R.co = coroutine.create(function()
+      ScrollToPiece(piece)
+      OpenCommandSelect(piece)
+    end)
+  end
+end
+
+-- Returns the rank of the "C" crest's badge (`rounding` as VRFW.match_rank.for_order).
+function VRFW.route_chains.rank_of(sfi, rounding)
   if VRFW.chain ~= nil and sfi ~= nil then
     local n = VRFW.route_chains.load()[sfi]
     if n ~= nil and n.hub ~= nil then
-      return VRFW.chain.hub_average(n.hub)
+      return VRFW.chain.hub_average(n.hub, rounding)
     elseif n ~= nil then
-      return VRFW.chain.average(n.board)
+      return VRFW.chain.average(n.board, rounding)
     end
   end
   return nil

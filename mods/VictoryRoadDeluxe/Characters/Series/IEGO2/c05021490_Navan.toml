@@ -1,0 +1,79 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c05021490"  # Navan
+moves = [
+  { move = 0xC8760A18, level = 13 },                        # Falling Planet
+  { move = 0x04941270, level = 20 },                        # Vac Attack
+  { move = 0x2CFC3E63, level = 48 },                        # Dragon Crash
+  { move = 0x89D614F5, level = 62 },                        # White Hurricane
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0x555C1AE5, level = 43 },                        # wks00410
+]
+
+[[edit.cards]]
+id = 0xC9B6FDE0  # FW/DF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 255, control = 270, technique = 239, pressure = 176, physical = 196, intelligence = 212, agility = 192, freedom = 355 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Navan: Nine Dragons
+[[edit.embed.add]]
+id = "c05021490_nine_dragons"
+blocks = ["cs_family_dragon", "cs_techniquepower_self_10", "cs_card_c05021490"]
+icon = "VictoryRoadDeluxe.passive_forest_self"
+element = "forest"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05021490"
+passive = "c05021490_nine_dragons"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05021490"
+tags = ["striker", "divine"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.MoveFamily]]
+id = "cs_family_dragon"
+families = ["VictoryRoadDeluxe.Dragon"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05021490"
+passive = "signature_c05021490"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05021490"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Nine Dragons[C]\\n[CPASSIVE01]Dragon Crash[C] technique power [CPASSIVE01]+10%[C]"
+description.es = "[CPASSIVE01]Nueve dragones[C]\\nPoder de supertécnica [CPASSIVE01]Remate dragón[C] [CPASSIVE01]+10 %[C]"
+description.fr = "[CPASSIVE01]Neuf dragons[C]\\nPuissance des supertechniques [CPASSIVE01]Choc du dragon[C] [CPASSIVE01]+10 %[C]"
+description.de = "[CPASSIVE01]Neun Drachen[C]\\nStärke der [CPASSIVE01]Dragonball[C]-Supertechniken [CPASSIVE01]+10 %[C]"
+description.it = "[CPASSIVE01]Nove draghi[C]\\nPotenza delle supertecniche [CPASSIVE01]Dragon Crash[C] [CPASSIVE01]+10%[C]"
+description.pt = "[CPASSIVE01]Nove dragões[C]\\nPoder das supertécnicas [CPASSIVE01]Impacto Dragão[C] [CPASSIVE01]+10%[C]"
+description.ja = "[CPASSIVE01]九頭の竜[C]\\n[CPASSIVE01]ドラゴンクラッシュ[C]系の必殺技の威力[CPASSIVE01]+10％[C]"
+description.zh_hans = "[CPASSIVE01]九龙[C]\\n[CPASSIVE01]猛龙冲击[C]系必杀技威力[CPASSIVE01]+10%[C]"
+description.zh_hant = "[CPASSIVE01]九龍[C]\\n[CPASSIVE01]青龍咆哮[C]系必殺技威力[CPASSIVE01]+10%[C]"

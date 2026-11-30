@@ -1,0 +1,27 @@
+type = "VRFW.Framework.Migration"
+# Three Chronicle routes leave the chains they were fused into and get their own board again (owner 2026-11-25): Rika's
+# (out of ie2_coach_routes), David Evans's (out of ie3_ultimate) and Lucia's (out of ie3_ultimate_2). The win flags of
+# their tiles move to the new chain's key (the tile ids stay, the bit stays).
+schema = 1
+number = 514
+id = "VictoryRoadDeluxe.chronicle_chains_split_back_flags"
+description = "The win flags of the Chronicle routes split back out of the fused chains keep their bits"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_flag"
+from = "VictoryRoadDeluxe.ChainWin.ie2_coach_routes.rk_*"
+to = "VictoryRoadDeluxe.ChainWin.ie2_rika.rk_*"
+if_target = "keep_source"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_flag"
+from = "VictoryRoadDeluxe.ChainWin.ie3_ultimate.dv_*"
+to = "VictoryRoadDeluxe.ChainWin.ie3_david.dv_*"
+if_target = "keep_source"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_flag"
+from = "VictoryRoadDeluxe.ChainWin.ie3_ultimate_2.lz_*"
+to = "VictoryRoadDeluxe.ChainWin.ie3_lizzy.lz_*"
+if_target = "keep_source"

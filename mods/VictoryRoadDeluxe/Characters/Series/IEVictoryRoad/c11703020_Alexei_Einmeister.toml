@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11703020"  # Alexei Einmeister
+moves = [
+  { move = 0x039DBAAC, level = 13 },                        # Land of Ice
+  { move = 0x3F00EDE9, level = 20 },                        # Dash Storm
+  { move = 0x0D368F6B, level = 30 },                        # Heaven's Time
+  { move = 0x2354CA2D, level = 38 },                        # Wind God's Dance
+]
+
+[[edit.cards]]
+id = 0xD8620329  # MF/DF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 221, control = 244, technique = 231, pressure = 170, physical = 217, intelligence = 198, agility = 186, freedom = 236 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11703020_silk_hands_for_the_team"
+blocks = ["ievr_a_stat_team_control_2", "ievr_a_card_c11703020"]
+icon = "VictoryRoadDeluxe.passive_control_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11703020"
+passive = "c11703020_silk_hands_for_the_team"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11703020"
+tags = ["brain", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11703020"
+passive = "signature_c11703020"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11703020"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Silk Hands for the Team[C]\\nControl [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Manos de seda en el equipo[C]\\nControl [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Mains de Soie pour l'Équipe[C]\\nContrôle [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Seidenhände fürs Team[C]\\nKontrolle [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Mani di Seta per la Squadra[C]\\nControllo [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Mãos de Seda para o Time[C]\\nControlo [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]チームに絹の手を[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]全队的丝绸之手[C]\\n全队控球[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]全隊的絲綢之手[C]\\n全隊控球[CPASSIVE01]+2%[C]"

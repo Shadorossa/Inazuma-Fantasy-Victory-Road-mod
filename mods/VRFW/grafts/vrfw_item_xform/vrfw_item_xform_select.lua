@@ -1,4 +1,4 @@
--- ===== VRFW item_xform_select BEGIN ===== (research/grafts/vrfw_item_xform) Equipment screen
+-- ===== VRFW item_xform_select BEGIN ===== (grafts/vrfw_item_xform) Equipment screen
 do
   VRFW.item_transform = VRFW.item_transform or {}
   VRFW.item_transform.STATE = @crc:CMND_VRFW_ITEM_XFORM_STATE@
@@ -64,6 +64,7 @@ do
     VRFW.item_transform.card_h, VRFW.item_transform.card_t = n, VRFW.item_transform.target(n) or -1
     return r
   end
+  if type(VRFW) == "table" and type(VRFW.host) == "table" then VRFW.host.record_wrapper(UpdateCharaCard, VRFW.item_transform.prev_update_chara_card) end
 
   -- back from the item list (equip / remove / swap there)
   function OnChangeLayerGroup(a1)

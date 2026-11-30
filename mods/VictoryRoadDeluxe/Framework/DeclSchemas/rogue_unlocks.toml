@@ -1,0 +1,30 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema of the VictoryRoadDeluxe.Rogue.Unlock type: `vrfw check` validates its files with it and the ModManager draws their forms from it.
+schema = 1
+
+[[add]]
+id = "VictoryRoadDeluxe.Rogue.Unlock"
+label = "Unlocks"
+label_es = "Desbloqueos"
+doc = "The cards a run unlocks for the transfer office, with their price and unlock conditions."
+doc_es = "Las cartas que desbloquea una partida para la oficina de fichajes, con su precio y condiciones."
+
+[add.entry.Office]
+entry_table = "office"
+single = true
+shop = { type = "string" }
+slot = { type = "int" }
+game = { type = "string" }
+title = { type = "string" }
+show_locked = { type = "bool" }
+
+[add.entry.Card]
+entry_table = "card"
+id = { type = "name", required = true }
+param = { type = "int", required = true }
+name = { type = "string", required = true }
+hint = { type = "string", required = true }
+price = { type = "int", required = true }
+level = { type = "int", required = true }
+enabled = { type = "bool" }
+when = { type = "records", fields = { type = { type = "string" }, rival = { type = "string" }, node = { type = "string" }, label = { type = "string" }, params = { type = "ints" }, era = { type = "string" } } }

@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04014000"  # Shiv Allrie
+moves = [
+  { move = 0x6F918884, level = 20 },                        # Easy Breezy
+  { move = 0x39CB2F02, level = 30 },                        # Dragster
+  { move = 0x56FBAD3B, level = 49 },                        # Seal Matrix
+  { move = 0x3C843987, level = 58 },                        # Flurry Dash
+]
+
+[[edit.cards]]
+id = 0xC9746F23  # MF/DF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 216, control = 261, technique = 252, pressure = 155, physical = 193, intelligence = 204, agility = 182, freedom = 267 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c04014000_pursuit"
+blocks = ["go_holder_speedster_opponents", "go_movespeed_self_4", "go_card_c04014000"]
+icon = "VictoryRoadDeluxe.passive_speed_self_ball"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04014000"
+passive = "c04014000_pursuit"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04014000"
+tags = ["speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04014000"
+passive = "signature_c04014000"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04014000"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Pursuit[C]\\nWhile a «Speedster» opponent has the ball:\\nmove speed [CPASSIVE01]+4%[C]"
+description.es = "[CPASSIVE01]Persecución[C]\\nCuando un rival «Velocista» tiene el balón:\\nvelocidad de movimiento [CPASSIVE01]+4 %[C]"
+description.fr = "[CPASSIVE01]Poursuite[C]\\nQuand un adversaire «Sprinteur» a le ballon :\\nvitesse de déplacement [CPASSIVE01]+4 %[C]"
+description.de = "[CPASSIVE01]Verfolgung[C]\\nWenn ein «Sprinter»-Gegner den Ball hat:\\nLaufgeschwindigkeit [CPASSIVE01]+4 %[C]"
+description.it = "[CPASSIVE01]Inseguimento[C]\\nQuando un avversario «Velocista» ha palla:\\nvelocità di movimento [CPASSIVE01]+4%[C]"
+description.pt = "[CPASSIVE01]Perseguição[C]\\nQuando um adversário «Velocista» tem a bola:\\nvelocidade de movimento [CPASSIVE01]+4%[C]"
+description.ja = "[CPASSIVE01]追跡[C]\\n「スピードスター」の相手がボール保持中：\\n移動速度[CPASSIVE01]+4％[C]"
+description.zh_hans = "[CPASSIVE01]追击[C]\\n「速度型」的对手持球时：移动速度[CPASSIVE01]+4%[C]"
+description.zh_hant = "[CPASSIVE01]追擊[C]\\n「速度型」的對手持球時：移動速度[CPASSIVE01]+4%[C]"

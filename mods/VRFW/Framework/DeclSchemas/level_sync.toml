@@ -1,0 +1,32 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema for [[VRFW.LevelSync]] (content\level_sync\*.toml); an unknown key, wrong type or out-of-range value drops that declaration with a warning.
+schema = 1
+
+[[add]]
+# v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
+id = "VRFW.Framework.LevelSync"
+version = 1
+label = "Level sync"
+label_es = "Nivel sincronizado"
+doc = "The user's team (or both teams) plays the matches of the given games, difficulties or modes at one level; saved players keep their own level."
+doc_es = "El equipo del usuario juega los partidos de los juegos o dificultades indicados a un único nivel; los jugadores guardados conservan el suyo."
+
+[add.entry.LevelSync]
+doc = "the user's team plays the matches of the given games and / or difficulty rows at one level: each player's match card has the stats of that level and, by `moves`, the moves and board of that level or of his saved card (the saved players keep their level, EXP, boards and moves); with teams = both every other player is a card of that level too; the first declaration of a game / row pair is used, a later one of the same pair is left out"
+games = { type = "ids", doc = "game names (SOCCER_GAME_INFO col 1, e.g. fbtl_bb_stadium_00 = every Battle Bay match) or ids (0x…); empty = every game (then difficulties or modes is required)" }
+difficulties = { type = "ints", min = 1, max = 255, doc = "difficulty rows (SOCCER_GAME_DIFFICULTY col 0, e.g. 6 = the free match's first class); empty = every row of the games" }
+difficulty_level = { type = "int", min = 1, max = 999, doc = "adds every difficulty row whose declared class level (options.toml [defaults.match_difficulty] Level, every mod's, merged by Id) is this value; no such row = the declaration is left out" }
+level = { type = "int", min = 1, max = 999, doc = "the level the players play at (required unless level_config gives it)" }
+level_config = { type = "string", default = "", doc = "a dotted path of the declaring mod's config that gives level (a whole number 1-999; missing = level)" }
+modes = { type = "strings", doc = "game modes or contexts (VRFW.Framework.GameMode keys, e.g. battle_bay): the rule holds only for a match requested while one of them runs and no network session is up; empty = every match of its games / rows" }
+teams = { type = "string", values = ["user", "both"], default = "user", doc = "user: the user's players; both: also every other player of the match (the rival, a preset team), made by the game as a real card of the level (needs raise = true)" }
+raise = { type = "bool", default = true, doc = "a player below the level plays at it too (false: only the players above it are brought down, as the game's own level sync)" }
+moves = { type = "string", values = ["level", "saved"], default = "level", doc = "level: the match card is a real card of the level (moves learned above it are locked); saved: stats of the level, moves and board of the saved card (every move he has stays usable)" }
+stats = { type = "string", values = ["saved", "base"], default = "saved", doc = "saved: the user's players keep what their save and bonuses add to the stats of the level (training, equipment, skill board, birthdays); base: only the base stats of the level" }
+when = { type = "when", doc = "conditions on the declaring mod's config: all must hold, else the declaration is left out" }
+
+[add.entry.LevelSync.id]
+type = "name"
+required = true
+doc = "key <mod>.<name> (a-z 0-9 _)"
+v1_key = "name"

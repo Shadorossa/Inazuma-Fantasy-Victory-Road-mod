@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04010060"  # Cole Optera
+moves = [
+  { move = 0xE196F1D1, level = 8 },                         # Burning Bomb
+  { move = 0xCF7FA2C4, level = 19 },                        # Gold Rush
+  { move = 0xD8794890, level = 34 },                        # Kangaroo Kick
+  { move = 0x6A66FA7E, level = 40 },                        # Killer Whale
+]
+
+[[edit.cards]]
+id = 0x104C5FF2  # FW/MF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 232, control = 246, technique = 216, pressure = 181, physical = 201, intelligence = 178, agility = 169, freedom = 279 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Cole Optera: Substitute Relief
+[[edit.embed.add]]
+id = "c04010060_substitute_relief"
+blocks = ["go_staminarecovery_team_3", "go_card_c04010060"]
+icon = "VictoryRoadDeluxe.passive_stamina_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04010060"
+passive = "c04010060_substitute_relief"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04010060"
+tags = ["beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04010060"
+passive = "signature_c04010060"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04010060"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Substitute Relief[C]\\nStamina recovery [CPASSIVE01]+3%[C] for the whole team"
+description.es = "[CPASSIVE01]Relevo de suplente[C]\\nRecuperación de aguante [CPASSIVE01]+3 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Relève du remplaçant[C]\\nRécupération d'endurance [CPASSIVE01]+3 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Einwechsel-Ablösung[C]\\nAusdauererholung [CPASSIVE01]+3 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Cambio della riserva[C]\\nRecupero di resistenza [CPASSIVE01]+3%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Revezamento do reserva[C]\\nRecuperação de fôlego [CPASSIVE01]+3%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]控えの交代[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+3％[C]"
+description.zh_hans = "[CPASSIVE01]替补接力[C]\\n全队体力恢复[CPASSIVE01]+3%[C]"
+description.zh_hant = "[CPASSIVE01]替補接力[C]\\n全隊體力恢復[CPASSIVE01]+3%[C]"

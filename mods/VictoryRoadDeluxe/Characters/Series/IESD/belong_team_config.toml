@@ -1,0 +1,17 @@
+type = "VRFW.Game.Table"
+read_order = "SDSeries"
+schema = 1
+game_path = "gamedata/character/belong_team_config"
+# The «Inazuma Eleven SD» belong team: the team_3 of the SD tab's characters (Cards/Filters/sd.toml). Its name is the
+# text sd_belong_team_name (Texts/team_text.toml). Cells are crc32 numbers: the table takes no names.
+
+[[VRFW.Game.TableList]]
+id = "m_belongTeamInfoList"
+columns = ["belongTeamId", "binderTeamOrderType", "teamNameTextId", "teamEmblemId_IE", "teamEmblemId_GO", "teamEmblemId_AREORI", "teamEmblemId_V", "teamNumber_IE1", "teamNumber_IE2", "teamNumber_IE3", "teamNumber_GO1", "teamNumber_GO2", "teamNumber_GO3", "teamNumber_ARES", "teamNumber_ORION", "teamNumber_V", "teamKit_IE", "teamKit_GO", "teamKit_AREORI", "teamKit_V"]
+sort = false
+splice = [
+  { at = 208, remove = 0, rows = [
+    # crc32("sd_belong_team"), name crc32("sd_belong_team_name")
+    [0xDA6593C5, 220, 0xB8CD03A2, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 999, 999, 999, 999, 999, 999, 999, 999, 999, 0x00000000, 0x00000000, 0x00000000, 0x00000000],
+  ] },
+]

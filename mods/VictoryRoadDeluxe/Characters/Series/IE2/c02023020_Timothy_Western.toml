@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c02023020"  # Timothy Western
+moves = [
+  { move = 0x01DB04F5, level = 8 },                         # Defence Scan
+  { move = 0x0710C61E, level = 29 },                        # Perimeter Zone
+  { move = 0xB4757AB8, level = 43 },                        # Divine Stamp
+  { move = 0xAEEA9F97, level = 43 },                        # Sigma Zone
+]
+
+[[edit.cards]]
+id = 0x42E57AF2  # DF/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 157, control = 217, technique = 240, pressure = 225, physical = 216, intelligence = 312, agility = 198, freedom = 230 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c02023020_agent_s_cool_head"
+blocks = ["ie2_stat_team_technique_2", "ie2_card_c02023020"]
+icon = "VictoryRoadDeluxe.passive_technique_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02023020"
+passive = "c02023020_agent_s_cool_head"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02023020"
+tags = ["brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02023020"
+passive = "signature_c02023020"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02023020"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Agent's Cool Head[C]\\nTechnique [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Sangre fría de agente[C]\\nTécnica [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Sang-froid d'agent[C]\\nTechnique [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Kaltblütiger Agent[C]\\nTechnik [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Sangue freddo da agente[C]\\nTecnica [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Sangue-frio de agente[C]\\nTécnica [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]エージェントの冷静さ[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]特工的冷静[C]\\n全队技术[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]特工的冷靜[C]\\n全隊技術[CPASSIVE01]+2%[C]"

@@ -1,0 +1,217 @@
+type = "VRFW.Game.Text"
+# Texts of the save adjust (Options screen), menu_text rows in 9 languages; %s / %d are filled by the menu script.
+
+schema = 2
+table = "menu_text"
+
+# Options row and its help line.
+[[add]]
+id = "vrfw_save_tools_row"
+text.en = "Adjust save"
+text.es = "Ajustar save"
+text.fr = "Ajuster la sauvegarde"
+text.de = "Spielstand anpassen"
+text.it = "Sistema salvataggio"
+text.pt = "Ajustar gravação"
+text.ja = "セーブデータ調整"
+text.zh_hans = "调整存档"
+text.zh_hant = "調整存檔"
+
+[[add]]
+id = "vrfw_save_tools_row_help"
+text.en = "Fix the current save with your mods' adjustments."
+text.es = "Arregla la partida actual con los ajustes de tus mods."
+text.fr = "Corrige la partie actuelle avec les ajustements de tes mods."
+text.de = "Repariert den aktuellen Spielstand mit den Anpassungen deiner Mods."
+text.it = "Sistema la partita attuale con le regolazioni delle tue mod."
+text.pt = "Corrige o jogo atual com os ajustes dos teus mods."
+text.ja = "MODの調整で今のセーブデータを修正します。"
+text.zh_hans = "用模组的调整修正当前存档。"
+text.zh_hant = "用模組的調整修正目前存檔。"
+
+# Line above the labels of the actions in the confirmation.
+[[add]]
+id = "vrfw_save_tools_confirm_all"
+text.en = "This will be applied to your current save:"
+text.es = "Se aplicará a tu partida actual:"
+text.fr = "Ceci sera appliqué à ta partie actuelle :"
+text.de = "Das wird auf deinen aktuellen Spielstand angewendet:"
+text.it = "Verrà applicato alla partita attuale:"
+text.pt = "Isto será aplicado ao teu jogo atual:"
+text.ja = "今のセーブデータに次の調整を行います："
+text.zh_hans = "将对当前存档进行以下调整："
+text.zh_hant = "將對目前存檔進行以下調整："
+
+# Confirmation question: %s = the line above and the labels of the actions; one line, drawn above the buttons.
+[[add]]
+id = "vrfw_save_tools_confirm"
+text.en = "%s\nA backup is made first, then you return to the title. Apply?"
+text.es = "%s\nSe hará una copia de seguridad y volverás al título. ¿Aplicar?"
+text.fr = "%s\nUne sauvegarde est faite, puis tu reviens au titre. Appliquer ?"
+text.de = "%s\nErst wird gesichert, dann geht es zum Titel. Anwenden?"
+text.it = "%s\nSi fa prima un backup, poi torni al titolo. Applicare?"
+text.pt = "%s\nFaz-se uma cópia de segurança e voltas ao título. Aplicar?"
+text.ja = "%s\n先にバックアップを作成し、タイトル画面に戻ります。実行しますか？"
+text.zh_hans = "%s\n会先备份，然后返回标题画面。要执行吗？"
+text.zh_hant = "%s\n會先備份，然後返回標題畫面。要執行嗎？"
+
+# Result text for an action without its own: %d = what it changed.
+[[add]]
+id = "vrfw_save_tools_done"
+text.en = "Done: %d change(s)."
+text.es = "Hecho: %d cambio(s)."
+text.fr = "Terminé : %d modification(s)."
+text.de = "Fertig: %d Änderung(en)."
+text.it = "Fatto: %d modifica/he."
+text.pt = "Feito: %d alteração(ões)."
+text.ja = "完了：%d件変更しました。"
+text.zh_hans = "完成：%d处更改。"
+text.zh_hant = "完成：%d處變更。"
+
+# Shown after an action that changed the save.
+[[add]]
+id = "vrfw_save_tools_to_title"
+text.en = "The game goes back to the title screen to load the adjusted save."
+text.es = "El juego vuelve a la pantalla de título para cargar la partida ajustada."
+text.fr = "Le jeu revient à l'écran titre pour charger la partie ajustée."
+text.de = "Das Spiel kehrt zum Titelbildschirm zurück, um den angepassten Spielstand zu laden."
+text.it = "Il gioco torna alla schermata del titolo per caricare la partita sistemata."
+text.pt = "O jogo volta ao ecrã de título para carregar o jogo ajustado."
+text.ja = "調整したセーブデータを読み込むため、タイトル画面に戻ります。"
+text.zh_hans = "游戏将返回标题画面以读取调整后的存档。"
+text.zh_hant = "遊戲將返回標題畫面以讀取調整後的存檔。"
+
+[[add]]
+id = "vrfw_save_tools_nothing"
+text.en = "There was nothing to change: the save stays as it was."
+text.es = "No había nada que cambiar: la partida queda como estaba."
+text.fr = "Il n'y avait rien à modifier : la partie reste telle quelle."
+text.de = "Es gab nichts zu ändern: Der Spielstand bleibt, wie er war."
+text.it = "Non c'era niente da cambiare: la partita resta com'era."
+text.pt = "Não havia nada para mudar: o jogo fica como estava."
+text.ja = "変更する箇所はありませんでした。セーブデータはそのままです。"
+text.zh_hans = "没有需要更改的内容，存档保持原样。"
+text.zh_hant = "沒有需要變更的內容，存檔保持原樣。"
+
+# %s = reason.
+[[add]]
+id = "vrfw_save_tools_failed"
+text.en = "The save could not be adjusted (%s). The save stays as it was."
+text.es = "No se ha podido ajustar la partida (%s). La partida queda como estaba."
+text.fr = "La partie n'a pas pu être ajustée (%s). Elle reste telle quelle."
+text.de = "Der Spielstand konnte nicht angepasst werden (%s). Er bleibt, wie er war."
+text.it = "Non è stato possibile sistemare la partita (%s). Resta com'era."
+text.pt = "Não foi possível ajustar o jogo (%s). Fica como estava."
+text.ja = "セーブデータを調整できませんでした（%s）。セーブデータはそのままです。"
+text.zh_hans = "无法调整存档（%s），存档保持原样。"
+text.zh_hant = "無法調整存檔（%s），存檔保持原樣。"
+
+[[add]]
+id = "vrfw_save_tools_none"
+text.en = "None of your mods has adjustments for this save."
+text.es = "Ninguno de tus mods tiene ajustes para esta partida."
+text.fr = "Aucun de tes mods n'a d'ajustement pour cette partie."
+text.de = "Keiner deiner Mods hat Anpassungen für diesen Spielstand."
+text.it = "Nessuna delle tue mod ha regolazioni per questa partita."
+text.pt = "Nenhum dos teus mods tem ajustes para este jogo."
+text.ja = "このセーブデータに使える調整はありません。"
+text.zh_hans = "你的模组没有可用于此存档的调整。"
+text.zh_hant = "你的模組沒有可用於此存檔的調整。"
+
+[[add]]
+id = "vrfw_save_tools_unavailable"
+text.en = "This adjustment has nothing to do with your current mods."
+text.es = "Este ajuste no tiene nada que hacer con tus mods actuales."
+text.fr = "Cet ajustement n'a rien à faire avec tes mods actuels."
+text.de = "Diese Anpassung hat mit deinen aktuellen Mods nichts zu tun."
+text.it = "Questa regolazione non ha nulla da fare con le tue mod attuali."
+text.pt = "Este ajuste não tem nada a fazer com os teus mods atuais."
+text.ja = "今のMODではこの調整は使えません。"
+text.zh_hans = "以你当前的模组，此调整无事可做。"
+text.zh_hant = "以你目前的模組，此調整無事可做。"
+
+[[add]]
+id = "vrfw_save_tools_locked"
+text.en = "The original save is protected: duplicate it into another slot and adjust the copy."
+text.es = "La partida original está protegida: duplícala en otra ranura y ajusta la copia."
+text.fr = "La partie d'origine est protégée : duplique-la dans un autre emplacement et ajuste la copie."
+text.de = "Der Original-Spielstand ist geschützt: Kopiere ihn in einen anderen Slot und passe die Kopie an."
+text.it = "La partita originale è protetta: duplicala in un altro slot e sistema la copia."
+text.pt = "O jogo original está protegido: duplica-o noutro espaço e ajusta a cópia."
+text.ja = "元のセーブデータは保護されています。別のスロットに複製してから調整してください。"
+text.zh_hans = "原始存档受保护：请复制到其他存档位后调整副本。"
+text.zh_hant = "原始存檔受保護：請複製到其他存檔位後調整副本。"
+
+[[add]]
+id = "vrfw_save_tools_reserved"
+text.en = "This save belongs to a mod's mode and cannot be adjusted here."
+text.es = "Esta partida es de un modo de un mod y no se puede ajustar aquí."
+text.fr = "Cette partie appartient au mode d'un mod et ne peut pas être ajustée ici."
+text.de = "Dieser Spielstand gehört zum Modus eines Mods und kann hier nicht angepasst werden."
+text.it = "Questa partita appartiene alla modalità di una mod e non può essere sistemata qui."
+text.pt = "Este jogo pertence ao modo de um mod e não pode ser ajustado aqui."
+text.ja = "このセーブデータはMODのモード専用のため、ここでは調整できません。"
+text.zh_hans = "此存档属于模组的模式，无法在此调整。"
+text.zh_hant = "此存檔屬於模組的模式，無法在此調整。"
+
+[[add]]
+id = "vrfw_save_tools_busy"
+text.en = "The save cannot be adjusted right now. Try again in a few seconds."
+text.es = "Ahora no se puede ajustar la partida. Inténtalo de nuevo en unos segundos."
+text.fr = "La partie ne peut pas être ajustée pour l'instant. Réessaie dans quelques secondes."
+text.de = "Der Spielstand kann gerade nicht angepasst werden. Versuche es in ein paar Sekunden erneut."
+text.it = "Ora non è possibile sistemare la partita. Riprova tra qualche secondo."
+text.pt = "Agora não é possível ajustar o jogo. Tenta de novo daqui a alguns segundos."
+text.ja = "今はセーブデータを調整できません。数秒後にもう一度お試しください。"
+text.zh_hans = "现在无法调整存档，请几秒后再试。"
+text.zh_hant = "現在無法調整存檔，請幾秒後再試。"
+
+# The action found nothing, but a mod's on-load rules already changed the save during the same reload.
+[[add]]
+id = "vrfw_save_tools_by_load_rules"
+text.en = "Your mods' load rules had already adjusted this save when it was loaded again."
+text.es = "Las reglas de carga de tus mods ya han ajustado esta partida al volver a cargarla."
+text.fr = "Les règles de chargement de tes mods ont déjà ajusté cette partie en la rechargeant."
+text.de = "Die Laderegeln deiner Mods haben diesen Spielstand beim erneuten Laden bereits angepasst."
+text.it = "Le regole di caricamento delle tue mod hanno già sistemato questa partita ricaricandola."
+text.pt = "As regras de carregamento dos teus mods já ajustaram este jogo ao voltar a carregá-lo."
+text.ja = "再読み込みの際に、MODの読み込みルールでこのセーブデータはすでに調整されました。"
+text.zh_hans = "重新读取时，你的模组的读取规则已调整了此存档。"
+text.zh_hant = "重新讀取時，你的模組的讀取規則已調整了此存檔。"
+
+# The recruit service's action (content\save_adjust\recruit.toml): the season bit off the players it signed.
+[[add]]
+id = "vrfw_save_tools_clear_season"
+text.en = "Remove «Season player» from signings"
+text.es = "Quitar «Jugador de temporada» a los fichajes"
+text.fr = "Retirer « Joueur de saison » des recrues"
+text.de = "«Saisonspieler» bei Verpflichtungen entfernen"
+text.it = "Togli «Giocatore stagionale» agli ingaggi"
+text.pt = "Tirar «Jogador da temporada» às contratações"
+text.ja = "スカウトした選手の「シーズン選手」を解除"
+text.zh_hans = "取消招募球员的「赛季球员」"
+text.zh_hant = "取消招募球員的「賽季球員」"
+
+[[add]]
+id = "vrfw_save_tools_clear_season_desc"
+text.en = "The players your mods signed (contact map, office, pachangas, gacha) become normal club players. The game's season players, story players and INAROGUE players are not touched."
+text.es = "Los jugadores que ficharon tus mods (mapa de contactos, oficina, pachangas, gacha) pasan a ser jugadores normales del club. Los jugadores de temporada del juego, los de la historia y los de INAROGUE no se tocan."
+text.fr = "Les joueurs recrutés par tes mods (carte des contacts, bureau, matchs amicaux, gacha) deviennent des joueurs normaux du club. Les joueurs de saison du jeu, ceux de l'histoire et ceux d'INAROGUE ne sont pas touchés."
+text.de = "Die von deinen Mods verpflichteten Spieler (Kontaktkarte, Büro, Freundschaftsspiele, Gacha) werden normale Vereinsspieler. Saisonspieler des Spiels, Story-Spieler und INAROGUE-Spieler bleiben unverändert."
+text.it = "I giocatori ingaggiati dalle tue mod (mappa dei contatti, ufficio, amichevoli, gacha) diventano giocatori normali del club. I giocatori stagionali del gioco, quelli della storia e quelli di INAROGUE non vengono toccati."
+text.pt = "Os jogadores que os teus mods contrataram (mapa de contactos, escritório, peladinhas, gacha) passam a ser jogadores normais do clube. Os jogadores da temporada do jogo, os da história e os do INAROGUE não são alterados."
+text.ja = "MODでスカウトした選手（コンタクトマップ、オフィス、草試合、ガチャ）を通常のクラブ選手にします。ゲームのシーズン選手、ストーリーの選手、INAROGUEの選手は変更しません。"
+text.zh_hans = "你的模组招募的球员（联络地图、办公室、友谊赛、扭蛋）变为俱乐部的普通球员。游戏的赛季球员、剧情球员和 INAROGUE 球员不受影响。"
+text.zh_hant = "你的模組招募的球員（聯絡地圖、辦公室、友誼賽、扭蛋）變為俱樂部的普通球員。遊戲的賽季球員、劇情球員和 INAROGUE 球員不受影響。"
+
+[[add]]
+id = "vrfw_save_tools_clear_season_done"
+text.en = "Signings no longer season players: %d."
+text.es = "Fichajes que ya no son de temporada: %d."
+text.fr = "Recrues qui ne sont plus de saison : %d."
+text.de = "Verpflichtungen, die keine Saisonspieler mehr sind: %d."
+text.it = "Ingaggi non più stagionali: %d."
+text.pt = "Contratações que já não são da temporada: %d."
+text.ja = "シーズン選手でなくなった選手：%d人"
+text.zh_hans = "不再是赛季球员的招募球员：%d 名。"
+text.zh_hant = "不再是賽季球員的招募球員：%d 名。"

@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03037030"  # Des Einer
+moves = [
+  { move = 0x73C5AF40, level = 5 },                         # Dash Accelerator
+  { move = 0x4890FB67, level = 24 },                        # Twin Boost
+  { move = 0x41F3CDC2, level = 29 },                        # Scorching Tackle
+  { move = 0x029E7B25, level = 41 },                        # Gaia Break
+]
+
+[[edit.cards]]
+id = 0x4F8BFEE0  # FW/MF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 312, control = 242, technique = 220, pressure = 208, physical = 150, intelligence = 209, agility = 181, freedom = 313 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03037030_lightning_of_the_mountain"
+blocks = ["ie3_present_trickster_team", "ie3_recasttime_self_minus15", "ie3_card_c03037030"]
+icon = "VictoryRoadDeluxe.passive_recast_self_present"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03037030"
+passive = "c03037030_lightning_of_the_mountain"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03037030"
+tags = ["striker", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03037030"
+passive = "signature_c03037030"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03037030"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Lightning of the Mountain[C]\\nWith a «Trickster» teammate on the pitch:\\nrecast time [CPASSIVE01]-15%[C]"
+description.es = "[CPASSIVE01]Relámpago de la montaña[C]\\nCon un compañero «Ilusionista» en el campo:\\ntiempo de recarga [CPASSIVE01]-15 %[C]"
+description.fr = "[CPASSIVE01]Éclair de la montagne[C]\\nAvec un coéquipier «Illusionniste» sur le terrain :\\ntemps de recharge [CPASSIVE01]-15 %[C]"
+description.de = "[CPASSIVE01]Blitz des Berges[C]\\nMit einem «Trickser»-Mitspieler auf dem Platz:\\nAbklingzeit [CPASSIVE01]-15 %[C]"
+description.it = "[CPASSIVE01]Fulmine della montagna[C]\\nCon un compagno «Illusionista» in campo:\\ntempo di ricarica [CPASSIVE01]-15%[C]"
+description.pt = "[CPASSIVE01]Relâmpago da montanha[C]\\nCom um colega «Ilusionista» em campo:\\ntempo de recarga [CPASSIVE01]-15%[C]"
+description.ja = "[CPASSIVE01]山の稲妻[C]\\n「トリックスター」の味方がピッチにいる間：\\nリキャスト時間[CPASSIVE01]-15％[C]"
+description.zh_hans = "[CPASSIVE01]山之闪电[C]\\n场上有「幻术师」的队友时：冷却时间[CPASSIVE01]-15%[C]"
+description.zh_hant = "[CPASSIVE01]山之閃電[C]\\n場上有「幻術師」的隊友時：冷卻時間[CPASSIVE01]-15%[C]"

@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11707120"  # Livia Marsquall
+moves = [
+  { move = 0xC5B27C7E, level = 20 },                        # Storm Rider
+  { move = 0x88B554E0, level = 30 },                        # Galatyn
+  { move = 0xC42D6F54, level = 30 },                        # Aikido
+  { move = 0x4AF2F3E2, level = 38 },                        # Bridge to Nowhere
+]
+
+[[edit.cards]]
+id = 0x56C2FE49  # GK/MF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 209, control = 209, technique = 200, pressure = 185, physical = 258, intelligence = 190, agility = 232, freedom = 223 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Livia Marsquall: Bridge to the Wind
+[[edit.embed.add]]
+id = "c11707120_bridge_to_the_wind"
+blocks = ["ievr_a_when_keeper_save_by_team", "ievr_a_stack_max2_30s", "ievr_a_movespeed_self_4", "ievr_a_card_c11707120"]
+icon = "VictoryRoadDeluxe.passive_speed_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11707120"
+passive = "c11707120_bridge_to_the_wind"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11707120"
+tags = ["wall", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11707120"
+passive = "signature_c11707120"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11707120"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Bridge to the Wind[C]\\nWhen anyone on his team makes a save:\\nmove speed [CPASSIVE01]+4%[C] for 30 s (stacks up to 2 times)"
+description.es = "[CPASSIVE01]Puente al viento[C]\\nCuando alguien de su equipo hace una parada:\\nvelocidad de movimiento [CPASSIVE01]+4 %[C] durante 30 s (acumulable hasta 2 veces)"
+description.fr = "[CPASSIVE01]Pont vers le Vent[C]\\nQuand quelqu'un de son équipe fait un arrêt :\\nvitesse de déplacement [CPASSIVE01]+4 %[C] pendant 30 s (cumulable jusqu'à 2 fois)"
+description.de = "[CPASSIVE01]Brücke zum Wind[C]\\nWenn jemand aus seinem Team pariert:\\nLaufgeschwindigkeit [CPASSIVE01]+4 %[C] für 30 s (bis zu 2× stapelbar)"
+description.it = "[CPASSIVE01]Ponte verso il Vento[C]\\nQuando qualcuno della sua squadra fa una parata:\\nvelocità di movimento [CPASSIVE01]+4%[C] per 30 s (cumulabile fino a 2 volte)"
+description.pt = "[CPASSIVE01]Ponte para o Vento[C]\\nQuando alguém da sua equipa faz uma defesa:\\nvelocidade de movimento [CPASSIVE01]+4%[C] durante 30 s (acumulável até 2 vezes)"
+description.ja = "[CPASSIVE01]風への架け橋[C]\\n自チームの選手のセーブ時：移動速度[CPASSIVE01]+4％[C]\\n（30秒間、最大2回累積）"
+description.zh_hans = "[CPASSIVE01]通往风的桥[C]\\n己方球员扑救成功时：移动速度[CPASSIVE01]+4%[C]\\n（持续30秒，最多叠加2次）"
+description.zh_hant = "[CPASSIVE01]通往風的橋[C]\\n己方球員撲救成功時：移動速度[CPASSIVE01]+4%[C]\\n（持續30秒，最多疊加2次）"

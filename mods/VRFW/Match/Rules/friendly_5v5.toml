@@ -1,0 +1,20 @@
+type = "VRFW.Rule"
+schema = 1
+
+[[add]]
+# Base ruleset: friendly small match; plays the original game as it is.
+id = "friendly_5v5"
+name = "5-a-side friendly (original)"
+version = 1
+
+[add.time]
+half_minutes = "row"  # taken from the match row
+halves = "row"  # taken from the match row
+
+[add.teams]
+players = "row"  # taken from the match row
+
+[add.end]
+extra_time = false
+golden_goal = false
+penalties = false

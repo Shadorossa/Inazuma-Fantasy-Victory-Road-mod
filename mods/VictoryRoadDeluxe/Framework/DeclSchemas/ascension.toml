@@ -1,0 +1,15 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema of the VictoryRoadDeluxe.Rogue.Ascension type: `vrfw check` validates its files with it and the ModManager draws their forms from it.
+schema = 1
+
+[[add]]
+id = "VictoryRoadDeluxe.Rogue.Ascension"
+label = "Ascension levels"
+label_es = "Niveles de ascensión"
+doc = "Optional harder run levels: each one adds modifiers such as stronger rivals or fewer shops."
+doc_es = "Niveles de dificultad opcionales de una partida: cada uno añade modificadores, como rivales más fuertes o menos tiendas."
+
+[add.entry.Level]
+entry_table = "level"
+level = { type = "int", required = true }
+modifiers = { type = "table", required = true }

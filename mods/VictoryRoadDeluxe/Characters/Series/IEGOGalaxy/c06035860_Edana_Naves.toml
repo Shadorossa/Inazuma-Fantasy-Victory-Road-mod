@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c06035860"  # Edana Naves
+moves = [
+  { move = 0xDF8CB373, level = 1 },                         # Sonic Shot
+  { move = 0x828A53C8, level = 16 },                        # Plasma Ball
+  { move = 0xF5A22139, level = 38 },                        # Bindweed
+  { move = 0x7FE98F60, level = 39 },                        # Ganymede Ray
+]
+
+[[edit.cards]]
+id = 0xC4DEBC31  # FW/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 281, control = 254, technique = 217, pressure = 177, physical = 221, intelligence = 198, agility = 161, freedom = 231 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c06035860_run_into_the_box"
+blocks = ["gx_ares_when_dash_by_self", "gx_ares_stack_max3_20s", "gx_ares_techniquepower_self_shoot_4", "gx_ares_card_c06035860"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06035860"
+passive = "c06035860_run_into_the_box"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06035860"
+tags = ["striker", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06035860"
+passive = "signature_c06035860"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06035860"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Run into the Box[C]\\nOn sprinting: [CPASSIVE01]shot[C] power [CPASSIVE01]+4%[C] for 20 s\\n(stacks up to 3 times)"
+description.es = "[CPASSIVE01]Carrera al área[C]\\nAl esprintar: poder de [CPASSIVE01]tiro[C] [CPASSIVE01]+4 %[C] durante 20 s\\n(acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Course dans la surface[C]\\nEn sprintant : puissance de [CPASSIVE01]tir[C] [CPASSIVE01]+4 %[C] pendant 20 s\\n(cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Lauf in den Strafraum[C]\\nBeim Sprinten: [CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+4 %[C] für 20 s\\n(bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Corsa in area[C]\\nQuando scatta: potenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+4%[C] per 20 s\\n(cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Corrida para a área[C]\\nAo fazer um sprint:\\npoder de [CPASSIVE01]remate[C] [CPASSIVE01]+4%[C] durante 20 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]エリアへの突進[C]\\nダッシュ時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（20秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]冲向禁区[C]\\n冲刺时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（持续20秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]衝向禁區[C]\\n衝刺時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（持續20秒，最多疊加3次）"

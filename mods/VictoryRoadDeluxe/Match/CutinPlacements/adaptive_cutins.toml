@@ -1,0 +1,36 @@
+type = "VRFW.Match.CutinPlacement"
+if_option = "adaptive_cutins"
+# Which technique cut-ins move to their performer and which way they face (docs/framework/cutin-placement.md). Every
+# technique event is authored with its performer on the event origin; the attack runs along event +Z and the keeper
+# cameras sit on event -Z looking at the keeper (docs/research/cut-in-position-and-field-visibility.md §3.1, inferred
+# from samples: tune here after the in-game test).
+schema = 1
+
+[[add]]
+id = "adaptive_cutins"
+# the joint that marks the event placement skeleton (common/event/ev_point/point/point.g4sk, locators evp01...)
+point_joints = ["evp01"]
+
+  # shots: the shooter faces the goal he attacks
+  [[add.group]]
+  prefix = "ev60"
+  front = "+z"
+  facing = "attacked_goal"
+
+  # dribbles: the dribbler runs toward the goal he attacks
+  [[add.group]]
+  prefix = "ev61"
+  front = "+z"
+  facing = "attacked_goal"
+
+  # Blocks: the defender faces his own attack direction, where the attacker comes from.
+  [[add.group]]
+  prefix = "ev62"
+  front = "+z"
+  facing = "attacked_goal"
+
+  # keepers: the keeper faces the incoming ball; his front is event -Z (the side his cameras look from)
+  [[add.group]]
+  prefix = "ev63"
+  front = "-z"
+  facing = "ball"

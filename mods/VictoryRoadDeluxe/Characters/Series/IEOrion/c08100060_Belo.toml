@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c08100060"  # Belo
+moves = [
+  { move = 0x21127474, level = 13 },                        # Ultra Moon
+  { move = 0x5E233E68, level = 20 },                        # Super Elastico
+  { move = 0x25276CB9, level = 30 },                        # Solar Surprise
+  { move = 0x2752A0CC, level = 38 },                        # Capoeira Kick
+]
+
+[[edit.cards]]
+id = 0x21D0CF93  # MF/FW · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 271, control = 224, technique = 217, pressure = 180, physical = 180, intelligence = 193, agility = 182, freedom = 238 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Belo: Carnival Night
+[[edit.embed.add]]
+id = "c08100060_carnival_night"
+blocks = ["orion_other_when_goal_by_team", "orion_other_tension_1", "orion_other_card_c08100060"]
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c08100060"
+passive = "c08100060_carnival_night"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c08100060"
+tags = ["dancer", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "orion_other_card_c08100060"
+passive = "signature_c08100060"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c08100060"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Carnival Night[C]\\nWhen his team scores: team tension [CPASSIVE01]+1[C]"
+description.es = "[CPASSIVE01]Noche de carnaval[C]\\nCuando su equipo marca: tensión del equipo [CPASSIVE01]+1[C]"
+description.fr = "[CPASSIVE01]Nuit de carnaval[C]\\nQuand son équipe marque : tension de son équipe [CPASSIVE01]+1[C]"
+description.de = "[CPASSIVE01]Karnevalsnacht[C]\\nWenn sein Team ein Tor schießt:\\nSpannung seines Teams [CPASSIVE01]+1[C]"
+description.it = "[CPASSIVE01]Notte di carnevale[C]\\nQuando la sua squadra segna:\\ntensione della sua squadra [CPASSIVE01]+1[C]"
+description.pt = "[CPASSIVE01]Noite de carnaval[C]\\nQuando a sua equipa marca: tensão da sua equipa [CPASSIVE01]+1[C]"
+description.ja = "[CPASSIVE01]カーニバルの夜[C]\\n自チームのゴール時：自チームのテンション[CPASSIVE01]+1[C]"
+description.zh_hans = "[CPASSIVE01]狂欢之夜[C]\\n己方进球时：己方的气势[CPASSIVE01]+1[C]"
+description.zh_hant = "[CPASSIVE01]狂歡之夜[C]\\n己方進球時：己方的氣勢[CPASSIVE01]+1[C]"

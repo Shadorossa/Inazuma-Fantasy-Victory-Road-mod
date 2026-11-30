@@ -1,0 +1,23 @@
+type = "VRFW.Item"
+# The card skin token drops: one generic pity rule, no reward written per match (owner 2026-11-19;
+# docs/plans/mods/card-skins.md §7, docs/framework/drops.md §6). The numbers are the tunables of options.toml
+# [config.card_skins.drops].
+schema = 2
+
+# Every Chronicle match rolls: a low base chance that grows with each match without a token; the hard pity gives one
+# on the set number of matches in a row at most.
+[[VRFW.MatchDropPity]]
+Items = [{ Item = "VictoryRoadDeluxe.card_skin_token", Weight = 1 }]
+Modes = ["chronicle"]
+Counter = "VictoryRoadDeluxe.card_skin_tokens"
+Config = "card_skins.drops.chronicle"
+
+# The Legendary battles of Free Match (the «HÉROE LEGENDARIO» rows, difficulty 9) roll at a higher rate; they share the
+# counter (a token here resets it) but do not raise it: the hard pity counts Chronicle matches only.
+[[VRFW.MatchDropPity]]
+Items = [{ Item = "VictoryRoadDeluxe.card_skin_token", Weight = 1 }]
+Modes = ["free_match"]
+Difficulties = ["9"]
+Counter = "VictoryRoadDeluxe.card_skin_tokens"
+CountsTowardPity = false
+Config = "card_skins.drops.legendary"

@@ -1,0 +1,10 @@
+type = "VRFW.Game.TableEdit"
+schema = 1
+# The Chronicle hub map's «Universo del jugador» point is gone: the gacha gives player spirits, which no save obtains
+# any more (Items/NoSpirits/spirits.toml, owner 2026-11-28).
+game_path = "common/gamedata/map/w90i001/w90i001_oneplace_setting"
+table = "map/function_point"
+key_columns = ["id"]
+
+[[remove]]
+id = 0xFD055ABA  # run_players_universe_menu (the declaration takes the function point's number)

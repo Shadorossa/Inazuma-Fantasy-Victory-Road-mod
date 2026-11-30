@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04014900"  # Colin Urlane
+moves = [
+  { move = 0x39CB2F02, level = 19 },                        # Dragster
+  { move = 0xC324C788, level = 39 },                        # Blast Mine
+  { move = 0x5739C70C, level = 41 },                        # Guided Collide
+  { move = 0xDBFD9CFE, level = 56 },                        # Big Ball Trick
+]
+
+[[edit.cards]]
+id = 0xC6A554AC  # MF/DF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 166, control = 228, technique = 285, pressure = 212, physical = 205, intelligence = 227, agility = 188, freedom = 339 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Colin Urlane: Drain
+[[edit.embed.add]]
+id = "c04014900_drain"
+blocks = ["go_when_duel_won_by_self", "go_tension_minus2", "go_card_c04014900"]
+icon = "VictoryRoadDeluxe.passive_tension_rival_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04014900"
+passive = "c04014900_drain"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04014900"
+tags = ["mystic", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04014900"
+passive = "signature_c04014900"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04014900"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Drain[C]\\nOn winning a duel: rival team tension [CPASSIVE01]-2[C]"
+description.es = "[CPASSIVE01]Drenaje[C]\\nAl ganar un duelo: tensión del rival [CPASSIVE01]-2[C]"
+description.fr = "[CPASSIVE01]Drainage[C]\\nEn gagnant un duel :\\ntension de l'équipe adverse [CPASSIVE01]-2[C]"
+description.de = "[CPASSIVE01]Entzug[C]\\nBei gewonnenem Duell:\\nSpannung des gegnerischen Teams [CPASSIVE01]-2[C]"
+description.it = "[CPASSIVE01]Drenaggio[C]\\nQuando vince un duello:\\ntensione della squadra avversaria [CPASSIVE01]-2[C]"
+description.pt = "[CPASSIVE01]Drenagem[C]\\nAo ganhar um duelo: tensão da equipa adversária [CPASSIVE01]-2[C]"
+description.ja = "[CPASSIVE01]吸い取り[C]\\nデュエル勝利時：相手チームのテンション[CPASSIVE01]-2[C]"
+description.zh_hans = "[CPASSIVE01]汲取[C]\\n赢得对决时：对方的气势[CPASSIVE01]-2[C]"
+description.zh_hant = "[CPASSIVE01]汲取[C]\\n贏得對決時：對方的氣勢[CPASSIVE01]-2[C]"

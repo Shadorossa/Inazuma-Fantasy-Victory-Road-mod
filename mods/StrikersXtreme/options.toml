@@ -1,0 +1,49 @@
+type = "VRFW.Option"
+# Mod options row: the special-goal scene of the Goal Smash moves (each move's Techniques/Hissatsu/<Section>/<move>/goal_smash.toml); off plays the normal goal.
+schema = 2
+
+[[add]]
+id = "goal_scene"
+category_key = "mod_options.category_match"
+visual = true
+kind = "toggle"
+label = "goal_scene"
+help.en = "On: goals scored with this mod's moves show their special goal scene. Off: they show the normal goal scene."
+help.es = "Activado: los goles con técnicas de este mod muestran su cinemática de gol especial. Desactivado: muestran el gol normal."
+help.fr = "Activé : les buts marqués avec les techniques de ce mod montrent leur scène de but spéciale. Désactivé : ils montrent le but normal."
+help.de = "An: Tore mit Techniken dieses Mods zeigen ihre Spezial-Torszene. Aus: Sie zeigen die normale Torszene."
+help.it = "Attivato: i gol con le tecniche di questa mod mostrano la scena del gol speciale. Disattivato: mostrano il gol normale."
+help.pt = "Ativado: os golos com técnicas deste mod mostram a sua cena de golo especial. Desativado: mostram o golo normal."
+help.ja = "オン：このMODの必殺技でのゴールは特殊ゴール演出になります。オフ：通常のゴール演出になります。"
+help.zh_hans = "开：用本模组必杀技的进球显示特殊进球演出。关：显示普通进球演出。"
+help.zh_hant = "開：用本模組必殺技的進球顯示特殊進球演出。關：顯示普通進球演出。"
+default = true
+order = 300
+
+# Mod options row: every Strikers banner (each move's Techniques/Hissatsu/<Section>/<move>/Telops/ lists and Telops/, read only while this row is on).
+# They show in the language of «Rótulos personalizados» like every telop; read at the start.
+[[add]]
+id = "strikers_telops"
+category_key = "mod_options.category_match"
+visual = true
+kind = "toggle"
+label = "strikers_telops"
+help.en = "On: special moves and keshin show the Strikers banner in the language of «Custom technique banners». Off: the game's banner."
+help.es = "Activado: las supertécnicas y los espíritus guerreros muestran el rótulo de Strikers en el idioma de «Rótulos personalizados». Desactivado: el rótulo del juego."
+help.fr = "Activé : les supertechniques et les keshin montrent la bannière de Strikers dans la langue de « Bannières personnalisées ». Désactivé : la bannière du jeu."
+help.de = "An: Spezialtechniken und Keshin zeigen das Banner aus Strikers in der Sprache von „Eigene Technik-Banner“. Aus: das Banner des Spiels."
+help.it = "Attivato: supertecniche e keshin mostrano il banner di Strikers nella lingua di «Titoli tecniche personalizzati». Disattivato: il banner del gioco."
+help.pt = "Ativado: as supertécnicas e os keshin mostram o letreiro de Strikers na língua de «Letreiros personalizados». Desativado: o letreiro do jogo."
+help.ja = "オン：必殺技と化身にストライカーズのテロップを「カスタム必殺技テロップ」の言語で表示します。オフ：ゲームのテロップ。"
+help.zh_hans = "开：必杀技和化身显示 Strikers 的字幕，语言为「自定义必杀技字幕」所选。关：游戏原有字幕。"
+help.zh_hant = "開：必殺技和化身顯示 Strikers 的字幕，語言為「自訂必殺技字幕」所選。關：遊戲原有字幕。"
+default = true
+restart = true
+order = 301
+# Tunables of this mod (docs/plans/mods/open-owner-decisions.md section 2), file-only.
+# Scale of this mod's shot auras on the ball of the keeper / block cut-in the shot meets.
+[defaults.cutin_aura.rules]
+"StrikersXtreme." = 0.5
+# Trajectory default of this mod's own moves: a shot flies one straight line unless its `trajectory` says `straight = false`.
+[defaults.technique.trajectory]
+straight = true

@@ -1,0 +1,77 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01007980"  # Ty Priter
+moves = [
+  { move = 0x35E70F22, level = 13 },                        # Grenade Shot
+  { move = 0x6ADE9E01, level = 27 },                        # Illusory Ball
+  { move = 0x039DBAAC, level = 31 },                        # Land of Ice
+  { move = 0x18019E0A, level = 33 },                        # Double Grenade
+]
+
+[[edit.cards]]
+id = 0x7391775D  # FW/MF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 313, control = 258, technique = 239, pressure = 171, physical = 169, intelligence = 194, agility = 158, freedom = 297 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c01007980_fierce_strike"
+blocks = ["ie1_when_duel_won_by_teammate", "ie1_stack_max3_60s", "ie1_techniquepower_team_shoot_2_striker", "ie1_card_c01007980"]
+icon = "VictoryRoadDeluxe.passive_shoot_team_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01007980"
+passive = "c01007980_fierce_strike"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01007980"
+tags = ["striker", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.TechniquePower]]
+id = "ie1_techniquepower_team_shoot_2_striker"
+value = 2
+kinds = ["shoot"]
+target = "team"
+trait = "ie1_trait_striker"
+mode = "percent"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01007980"
+passive = "signature_c01007980"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01007980"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Fierce Strike[C]\\nWhen a teammate wins a duel:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+2%[C] for every «Striker» teammate for 60 s (stacks up to 3 times)"
+description.es = "[CPASSIVE01]Golpeo feroz[C]\\nCuando un compañero gana un duelo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+2 %[C] para cada compañero «Goleador» durante 60 s (acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Frappe féroce[C]\\nQuand un coéquipier gagne un duel :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+2 %[C] pour chaque coéquipier «Buteur» pendant 60 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Grimmiger Schlag[C]\\nWenn ein Mitspieler ein Duell gewinnt:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+2 %[C] für jeden «Torjäger»-Mitspieler für 60 s (bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Colpo feroce[C]\\nQuando un compagno vince un duello:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+2%[C] per ogni compagno «Bomber» per 60 s (cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Chute feroz[C]\\nQuando um colega ganha um duelo:\\npoder de [CPASSIVE01]remate[C] [CPASSIVE01]+2%[C] para cada colega «Goleador» durante 60 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]獰猛な強打[C]\\n味方のデュエル勝利時：\\n「ストライカー」の味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]（60秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]凶猛击球[C]\\n队友赢得对决时：所有「射手」的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]\\n（持续60秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]兇猛擊球[C]\\n隊友贏得對決時：所有「射手」的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]\\n（持續60秒，最多疊加3次）"

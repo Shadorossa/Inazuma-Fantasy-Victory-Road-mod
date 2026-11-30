@@ -1,0 +1,80 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c05023410"  # Lee Canthrup
+moves = [
+  { move = 0x53E9C2A3, level = 1 },                         # Capable Hands
+  { move = 0x9765A74A, level = 38 },                        # Beast Fang
+  { move = 0x4AF2F3E2, level = 65 },                        # Bridge to Nowhere
+  { move = 0x585098FC, level = 75 },                        # Slice and Dice
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0xA200C165, level = 43 },                        # wkk00500
+]
+
+[[edit.cards]]
+id = 0xAB66BF63  # GK/DF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 216, control = 225, technique = 232, pressure = 244, physical = 230, intelligence = 259, agility = 271, freedom = 213 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c05023410_hands_of_the_moon"
+blocks = ["cs_count_lunar_howl_team_max3", "cs_techniquepower_self_catch_5", "cs_card_c05023410"]
+icon = "VictoryRoadDeluxe.passive_catch_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05023410"
+passive = "c05023410_hands_of_the_moon"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05023410"
+tags = ["wall", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Count]]
+id = "cs_count_lunar_howl_team_max3"
+trait = "cs_trait_lunar_howl"
+side = "team"
+max = 3
+others = true
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05023410"
+passive = "signature_c05023410"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05023410"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Hands of the Moon[C]\\nPer teammate from [CPASSIVE01]Lunar Howl[C] on the pitch:\\n[CPASSIVE01]catch[C] power [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Manos de la luna[C]\\nPor cada aliado de [CPASSIVE01]Aullido Lunar[C] en el campo:\\npoder de [CPASSIVE01]parada[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Mains de la lune[C]\\nPar allié d'[CPASSIVE01]Enfants sauvages[C] sur le terrain :\\npuissance de [CPASSIVE01]arrêt[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Hände des Mondes[C]\\nPro Mitspieler von [CPASSIVE01]Wolfsfänge[C] auf dem Platz:\\n[CPASSIVE01]Fang[C]-Stärke [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Mani della luna[C]\\nPer ogni alleato di [CPASSIVE01]Ululo Lunare[C] in campo:\\npotenza di [CPASSIVE01]parata[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Mãos da lua[C]\\nPor cada aliado de [CPASSIVE01]Clã da Lua[C] em campo:\\npoder de [CPASSIVE01]defesa[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]月の手[C]\\nピッチ上の[CPASSIVE01]ツキガミの一族[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]月之手[C]\\n场上每有1名[CPASSIVE01]月神一族[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]月之手[C]\\n場上每有1名[CPASSIVE01]月神一族[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"

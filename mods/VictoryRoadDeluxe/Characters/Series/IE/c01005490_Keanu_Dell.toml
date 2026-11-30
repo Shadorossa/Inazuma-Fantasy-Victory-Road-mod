@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01005490"  # Keanu Dell
+moves = [
+  { move = 0x3069B219, level = 1 },                         # Super Sumo Stomp
+  { move = 0x53CD747F, level = 20 },                        # Tarzan Kick
+  { move = 0x67F17FA8, level = 27 },                        # Mega Quake
+  { move = 0x5506B694, level = 40 },                        # Utter Gutsiness Club
+]
+
+[[edit.cards]]
+id = 0xC85B1DC4  # FW/DF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 189, control = 296, technique = 286, pressure = 174, physical = 170, intelligence = 220, agility = 171, freedom = 375 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Keanu Dell: Sharp Spell
+[[edit.embed.add]]
+id = "c01005490_sharp_spell"
+blocks = ["ie1_when_goal_by_team", "ie1_reset_goal_by_opponent", "ie1_recasttime_self_dribble_minus4", "ie1_card_c01005490"]
+icon = "VictoryRoadDeluxe.passive_recast_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01005490"
+passive = "c01005490_sharp_spell"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01005490"
+tags = ["trickster", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01005490"
+passive = "signature_c01005490"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01005490"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Sharp Spell[C]\\nWhen his team scores:\\nrecast time of [CPASSIVE01]dribble[C] moves [CPASSIVE01]-4%[C] until the opponents score"
+description.es = "[CPASSIVE01]Hechizo afilado[C]\\nCuando su equipo marca:\\ntiempo de recarga de [CPASSIVE01]regate[C] [CPASSIVE01]-4 %[C] hasta que marque el rival"
+description.fr = "[CPASSIVE01]Sort affûté[C]\\nQuand son équipe marque :\\ntemps de recharge de [CPASSIVE01]dribble[C] [CPASSIVE01]-4 %[C] jusqu'au prochain but adverse"
+description.de = "[CPASSIVE01]Scharfer Zauber[C]\\nWenn sein Team ein Tor schießt:\\nAbklingzeit von [CPASSIVE01]Dribbling[C] [CPASSIVE01]-4 %[C] bis zum nächsten Gegentor"
+description.it = "[CPASSIVE01]Incantesimo affilato[C]\\nQuando la sua squadra segna:\\ntempo di ricarica di [CPASSIVE01]dribbling[C] [CPASSIVE01]-4%[C] finché non segnano gli avversari"
+description.pt = "[CPASSIVE01]Feitiço afiado[C]\\nQuando a sua equipa marca:\\ntempo de recarga de [CPASSIVE01]drible[C] [CPASSIVE01]-4%[C] até o adversário marcar"
+description.ja = "[CPASSIVE01]鋭い呪文[C]\\n自チームのゴール時：[CPASSIVE01]ドリブル[C]のリキャスト時間[CPASSIVE01]-4％[C]\\n（相手の得点まで）"
+description.zh_hans = "[CPASSIVE01]锐利咒语[C]\\n己方进球时：[CPASSIVE01]盘带[C]的冷却时间[CPASSIVE01]-4%[C]（直到对方进球）"
+description.zh_hant = "[CPASSIVE01]銳利咒語[C]\\n己方進球時：[CPASSIVE01]盤帶[C]的冷卻時間[CPASSIVE01]-4%[C]（直到對方進球）"

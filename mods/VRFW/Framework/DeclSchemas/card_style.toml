@@ -1,0 +1,33 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema of the VRFW.Card.Style type, schema 1 (Items/Cards/Styles; docs/framework/card-style.md): a layer of a player card's 2D look. Read by Framework/Scripts/card_style.lua and applied by the composer Interface/MenuEngine/_all/88_card_style.lua.
+schema = 1
+
+[[add]]
+id = "VRFW.Card.Style"
+version = 1
+label = "Card style layers"
+label_es = "Capas de estilo de carta"
+doc = "A layer of a player card's 2D look: card frame, plates, rarity title, spirit icon and drop list band."
+doc_es = "Una capa del aspecto 2D de una carta de jugador: marco, placas, título de rareza, icono de espíritu y banda de la lista de recompensas."
+
+[add.entry.CardStyle]
+doc = "one layer of the card look; the composer applies every layer whose condition holds, a higher `order` winning a property both give"
+order = { type = "int", default = 0, doc = "place among the layers of every mod: a higher layer wins a property both give" }
+rarity = { type = "string", values = ["any", "flattened"], default = "any", doc = "the saved rarities the layer holds for: any, or flattened = the ones the effective rarity table (Chara.EffectiveRarity) replaces and the rarity they are used as" }
+unknown_position = { type = "string", values = ["goalkeeper", "defender", "midfielder", "forward"], doc = "the look of a player whose position is not known" }
+title_sprite = { type = "string", doc = "sprite drawn in place of the rarity title of a card the layer holds for; its header loses the title" }
+header_title_rarities = { type = "strings", doc = "while the layer holds for some rarity, a player header shows the rarity title only for these game rarities (keys of VRFW.Card.Rarity: hero, fabled); a rarity a mod adds keeps its title" }
+frame = { type = "table", doc = "card frame group NN by position or staff role: sprites icon_chr_base01_{l,s}NN and icon_chr_color01_{l,s}NN", fields = { goalkeeper = { type = "int", min = 1 }, defender = { type = "int", min = 1 }, midfielder = { type = "int", min = 1 }, forward = { type = "int", min = 1 }, coach = { type = "int", min = 1 }, manager = { type = "int", min = 1 } } }
+status_plate = { type = "table", doc = "sprite of the status plate and of the header band, by position", fields = { goalkeeper = { type = "string" }, defender = { type = "string" }, midfielder = { type = "string" }, forward = { type = "string" } } }
+personal_plate = { type = "table", doc = "sprite of the personal plate, by position", fields = { goalkeeper = { type = "string" }, defender = { type = "string" }, midfielder = { type = "string" }, forward = { type = "string" } } }
+spirit_set = { type = "table", doc = "sprite set NN of the spirit icon (spirit_ef / spirit_frame / spirit_base NN), by position", fields = { goalkeeper = { type = "int", min = 1 }, defender = { type = "int", min = 1 }, midfielder = { type = "int", min = 1 }, forward = { type = "int", min = 1 } } }
+drop_band = { type = "table", doc = "sprite of a drop list row's band, by position", fields = { goalkeeper = { type = "string" }, defender = { type = "string" }, midfielder = { type = "string" }, forward = { type = "string" } } }
+cards = { type = "strings", doc = "card names (chara_param id = crc32 of the name): the layer is an animated card frame of only these cards; with `frame_animation`, no other property" }
+frame_animation = { type = "table", doc = "with `cards`: the card frame base sprites cycle through `frames` pictures every `seconds` on a clock, only while a menu runs that drew the card", fields = { large = { type = "string", required = true, doc = "format of the large base sprite of picture k (1-based, e.g. \"my_card_l%02d\"), served from the team00_01 atlas" }, small = { type = "string", required = true, doc = "format of the small base sprite of picture k" }, frames = { type = "int", min = 2, required = true, doc = "number of pictures in one loop" }, seconds = { type = "number", min = 0.1, required = true, doc = "length of one loop in seconds" } } }
+when = { type = "when", doc = "conditions on the declaring mod's config: all must hold, else the declaration is left out" }
+
+[add.entry.CardStyle.id]
+type = "name"
+required = true
+doc = "key <mod>.<name> (a-z 0-9 _)"
+v1_key = "name"

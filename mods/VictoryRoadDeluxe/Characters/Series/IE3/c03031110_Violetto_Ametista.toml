@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03031110"  # Violetto Ametista
+moves = [
+  { move = 0x3B8D915B, level = 1 },                         # Meteor Shower
+  { move = 0xB27F13ED, level = 20 },                        # Death Zone
+  { move = 0x30A819A7, level = 30 },                        # Twin Boost F
+  { move = 0x1A472053, level = 42 },                        # Double Wrath Shot
+]
+
+[[edit.cards]]
+id = 0x5914A989  # FW/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 224, control = 282, technique = 273, pressure = 174, physical = 155, intelligence = 215, agility = 167, freedom = 297 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03031110_rain_amethyst"
+blocks = ["ie3_family_triangle", "ie3_techniquepower_self_10", "ie3_card_c03031110"]
+icon = "VictoryRoadDeluxe.passive_forest_self"
+element = "forest"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03031110"
+passive = "c03031110_rain_amethyst"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03031110"
+tags = ["striker", "cannon"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03031110"
+passive = "signature_c03031110"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03031110"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Rain Amethyst[C]\\n[CPASSIVE01]Death Zone[C] technique power [CPASSIVE01]+10%[C]"
+description.es = "[CPASSIVE01]Amatista de la lluvia[C]\\nPoder de supertécnica [CPASSIVE01]Triángulo Letal[C] [CPASSIVE01]+10 %[C]"
+description.fr = "[CPASSIVE01]Améthyste de la pluie[C]\\nPuissance des supertechniques [CPASSIVE01]Triangle de la mort[C] [CPASSIVE01]+10 %[C]"
+description.de = "[CPASSIVE01]Regen-Amethyst[C]\\nStärke der [CPASSIVE01]Todesdreieck[C]-Supertechniken [CPASSIVE01]+10 %[C]"
+description.it = "[CPASSIVE01]Ametista della pioggia[C]\\nPotenza delle supertecniche [CPASSIVE01]Zona Micidiale[C] [CPASSIVE01]+10%[C]"
+description.pt = "[CPASSIVE01]Ametista da chuva[C]\\nPoder das supertécnicas [CPASSIVE01]Zona Mortal[C] [CPASSIVE01]+10%[C]"
+description.ja = "[CPASSIVE01]雨のアメジスト[C]\\n[CPASSIVE01]デスゾーン[C]系の必殺技の威力[CPASSIVE01]+10％[C]"
+description.zh_hans = "[CPASSIVE01]雨之紫水晶[C]\\n[CPASSIVE01]死亡领域[C]系必杀技威力[CPASSIVE01]+10%[C]"
+description.zh_hant = "[CPASSIVE01]雨之紫水晶[C]\\n[CPASSIVE01]死亡領域[C]系必殺技威力[CPASSIVE01]+10%[C]"

@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c07120090"  # Bobby Shearer
+birthday = { month = 8, day = 21 }
+moves = [
+  { move = 0x5643C944, level = 13 },                        # Killer Slide
+  { move = 0x7EEA4EE9, level = 20 },                        # Blade Attack
+  { move = 0x4AD6453E, level = 30 },                        # Back Tornado
+  { move = 0x3A4FFB6C, level = 30 },                        # The Ikaros
+]
+
+[[edit.cards]]
+id = 0x2AC0F0D5  # DF/MF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 165, control = 216, technique = 186, pressure = 247, physical = 242, intelligence = 319, agility = 208, freedom = 375 }
+cells = { rogue_rarity = 3 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c07120090_faithful_partner"
+blocks = ["gx_ares_when_duel_won_by_teammate", "gx_ares_by_raimon_rosters", "gx_ares_stack_max3_0s_per_half", "gx_ares_tension_1", "gx_ares_card_c07120090"]
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c07120090"
+passive = "c07120090_faithful_partner"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c07120090"
+tags = ["wall", "acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c07120090"
+passive = "signature_c07120090"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c07120090"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Faithful Partner[C]\\nWhen a teammate from [CPASSIVE01]Raimon[C] wins a duel:\\nteam tension [CPASSIVE01]+1[C] (stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Compañero fiel[C]\\nCuando un aliado de [CPASSIVE01]Raimon[C] gana un duelo:\\ntensión del equipo [CPASSIVE01]+1[C] (acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Partenaire fidèle[C]\\nQuand un allié de [CPASSIVE01]Raimon[C] gagne un duel :\\ntension de son équipe [CPASSIVE01]+1[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Treuer Gefährte[C]\\nWenn ein Mitspieler von [CPASSIVE01]Raimon[C] ein Duell gewinnt:\\nSpannung seines Teams [CPASSIVE01]+1[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Compagno fedele[C]\\nQuando un alleato di [CPASSIVE01]Raimon[C] vince un duello:\\ntensione della sua squadra [CPASSIVE01]+1[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Companheiro fiel[C]\\nQuando um aliado de [CPASSIVE01]Raimon[C] ganha um duelo:\\ntensão da sua equipa [CPASSIVE01]+1[C] (acumulável até 3 vezes por parte)"
+description.ja = "[CPASSIVE01]忠実な相棒[C]\\n[CPASSIVE01]雷門中[C]の味方のデュエル勝利時：\\n自チームのテンション[CPASSIVE01]+1[C]（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]忠实伙伴[C]\\n[CPASSIVE01]雷门中学[C]的队友赢得对决时：己方的气势[CPASSIVE01]+1[C]\\n（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]忠實夥伴[C]\\n[CPASSIVE01]雷門中學[C]的隊友贏得對決時：己方的氣勢[CPASSIVE01]+1[C]\\n（每半場最多疊加3次）"

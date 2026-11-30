@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01003330"  # Sonny East
+moves = [
+  { move = 0xBE0E4AD0, level = 3 },                         # Fireball Knuckle
+  { move = 0x44E1A25A, level = 10 },                        # Pressure Punch
+  { move = 0xE9968761, level = 17 },                        # Rocket Kobushi
+  { move = 0x5B3151F0, level = 35 },                        # Nitro Slap
+]
+
+[[edit.cards]]
+id = 0x1290BC17  # GK/DF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 220, control = 208, technique = 184, pressure = 135, physical = 262, intelligence = 146, agility = 211, freedom = 355 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Sonny East: Unshakable Instinct
+[[edit.embed.add]]
+id = "c01003330_unshakable_instinct"
+blocks = ["ie1_score_trailing", "ie1_techniquepower_self_catch_6", "ie1_card_c01003330"]
+icon = "VictoryRoadDeluxe.passive_catch_self_trailing"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01003330"
+passive = "c01003330_unshakable_instinct"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01003330"
+tags = ["beast", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01003330"
+passive = "signature_c01003330"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01003330"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Unshakable Instinct[C]\\nWhen losing: [CPASSIVE01]catch[C] power [CPASSIVE01]+6%[C]"
+description.es = "[CPASSIVE01]Instinto imperturbable[C]\\nSi va perdiendo: poder de [CPASSIVE01]parada[C] [CPASSIVE01]+6 %[C]"
+description.fr = "[CPASSIVE01]Instinct imperturbable[C]\\nSi son équipe est menée : puissance de [CPASSIVE01]arrêt[C] [CPASSIVE01]+6 %[C]"
+description.de = "[CPASSIVE01]Unerschütterlicher Instinkt[C]\\nBei Rückstand: [CPASSIVE01]Fang[C]-Stärke [CPASSIVE01]+6 %[C]"
+description.it = "[CPASSIVE01]Istinto imperturbabile[C]\\nSe è in svantaggio: potenza di [CPASSIVE01]parata[C] [CPASSIVE01]+6%[C]"
+description.pt = "[CPASSIVE01]Instinto imperturbável[C]\\nSe estiver a perder: poder de [CPASSIVE01]defesa[C] [CPASSIVE01]+6%[C]"
+description.ja = "[CPASSIVE01]動じない本能[C]\\nビハインド中：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+6％[C]"
+description.zh_hans = "[CPASSIVE01]泰然本能[C]\\n落后时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+6%[C]"
+description.zh_hant = "[CPASSIVE01]泰然本能[C]\\n落後時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+6%[C]"

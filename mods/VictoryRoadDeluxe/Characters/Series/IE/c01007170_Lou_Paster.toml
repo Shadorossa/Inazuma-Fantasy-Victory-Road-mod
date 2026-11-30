@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01007170"  # Lou Paster
+moves = [
+  { move = 0x5049A011, level = 11 },                        # Spinning Shot
+  { move = 0x332CCDC9, level = 21 },                        # Heel Kick
+  { move = 0x259F08C6, level = 30 },                        # Whirlwind Twister
+  { move = 0xC5EF0563, level = 44 },                        # Three-Legged Rush
+]
+
+[[edit.cards]]
+id = 0xFA1A3A2A  # FW/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 235, control = 261, technique = 246, pressure = 182, physical = 208, intelligence = 207, agility = 182, freedom = 282 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Lou Paster: Swift Strike
+[[edit.embed.add]]
+id = "c01007170_swift_strike"
+blocks = ["ie1_clock_last_third", "ie1_techniquepower_self_chain_shoot_6", "ie1_card_c01007170"]
+icon = "VictoryRoadDeluxe.passive_chain_shoot_self_clock"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01007170"
+passive = "c01007170_swift_strike"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01007170"
+tags = ["striker", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01007170"
+passive = "signature_c01007170"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01007170"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Swift Strike[C]\\nIn the last third of each half:\\n[CPASSIVE01]chain shot[C] power [CPASSIVE01]+6%[C]"
+description.es = "[CPASSIVE01]Golpeo veloz[C]\\nEn el último tercio de cada parte:\\npoder de [CPASSIVE01]tiro encadenado[C] [CPASSIVE01]+6 %[C]"
+description.fr = "[CPASSIVE01]Frappe rapide[C]\\nDans le dernier tiers de chaque mi-temps :\\npuissance de [CPASSIVE01]tir enchaîné[C] [CPASSIVE01]+6 %[C]"
+description.de = "[CPASSIVE01]Flinker Schlag[C]\\nIm letzten Drittel jeder Halbzeit:\\n[CPASSIVE01]Kettenschuss[C]-Stärke [CPASSIVE01]+6 %[C]"
+description.it = "[CPASSIVE01]Colpo veloce[C]\\nNell'ultimo terzo di ogni tempo:\\npotenza di [CPASSIVE01]tiro concatenato[C] [CPASSIVE01]+6%[C]"
+description.pt = "[CPASSIVE01]Chute veloz[C]\\nNo último terço de cada parte:\\npoder de [CPASSIVE01]remate encadeado[C] [CPASSIVE01]+6%[C]"
+description.ja = "[CPASSIVE01]素早い強打[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+6％[C]"
+description.zh_hans = "[CPASSIVE01]迅捷击球[C]\\n每个半场的最后三分之一：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+6%[C]"
+description.zh_hant = "[CPASSIVE01]迅捷擊球[C]\\n每個半場的最後三分之一：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+6%[C]"

@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03031880"  # Coruja Cerezo
+moves = [
+  { move = 0x78E027BC, level = 1 },                         # Shine Drive
+  { move = 0x5E233E68, level = 1 },                         # Super Elastico
+  { move = 0x73C5AF40, level = 1 },                         # Dash Accelerator
+  { move = 0x0455B9CE, level = 50 },                        # Run Ball Run
+]
+
+[[edit.cards]]
+id = 0x8707294F  # MF/FW · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 171, control = 223, technique = 224, pressure = 244, physical = 217, intelligence = 265, agility = 224, freedom = 203 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03031880_owl_s_gaze_over_the_pitch"
+blocks = ["ie3_stat_team_intelligence_2", "ie3_card_c03031880"]
+icon = "VictoryRoadDeluxe.passive_intelligence_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03031880"
+passive = "c03031880_owl_s_gaze_over_the_pitch"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03031880"
+tags = ["brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03031880"
+passive = "signature_c03031880"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03031880"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Owl's Gaze Over the Pitch[C]\\nIntelligence [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Mirada de búho sobre el campo[C]\\nInteligencia [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Regard de hibou sur le terrain[C]\\nIntelligence [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Eulenblick über das Spielfeld[C]\\nIntelligenz [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Sguardo di gufo sul campo[C]\\nIntelligenza [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Olhar de coruja sobre o campo[C]\\nInteligência [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]フィールドを見渡すフクロウの目[C]\\nチーム全員のインテリジェンス[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]俯瞰球场的猫头鹰之眼[C]\\n全队智力[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]俯瞰球場的貓頭鷹之眼[C]\\n全隊智力[CPASSIVE01]+2%[C]"

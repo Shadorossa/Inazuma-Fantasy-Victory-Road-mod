@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c06031240"  # Yuri Avelin
+moves = [
+  { move = 0x0E8FA384, level = 1 },                         # Warsaw
+  { move = 0xB58AE80E, level = 21 },                        # Silk Road
+  { move = 0x660EED1E, level = 30 },                        # Low Scythe Slice
+  { move = 0x4A17EE80, level = 45 },                        # Hunter's Net
+]
+
+[[edit.cards]]
+id = 0x741DCC32  # DF/MF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 204, control = 185, technique = 181, pressure = 251, physical = 185, intelligence = 275, agility = 242, freedom = 225 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c06031240_technical_pulse"
+blocks = ["gx_ares_stat_team_technique_2", "gx_ares_card_c06031240"]
+icon = "VictoryRoadDeluxe.passive_technique_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06031240"
+passive = "c06031240_technical_pulse"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06031240"
+tags = ["wall", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06031240"
+passive = "signature_c06031240"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06031240"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Technical Pulse[C]\\nTechnique [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Pulso técnico[C]\\nTécnica [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Pouls technique[C]\\nTechnique [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Technischer Puls[C]\\nTechnik [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Polso tecnico[C]\\nTecnica [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Pulso técnico[C]\\nTécnica [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]技巧の鼓動[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]技术脉动[C]\\n全队技术[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]技術脈動[C]\\n全隊技術[CPASSIVE01]+2%[C]"

@@ -1,0 +1,53 @@
+type = "VRFW.Game.Code"
+schema = 2
+
+# Menu redirect (docs/framework/menu-redirect.md).
+
+# () -> n, from 1, to 1, … from n, to n: the crc32 of each menu's registry name.
+[[VRFW.Command]]
+name = "CMND_VRFW_MENU_REDIRECTS"
+handler = "VRFW.menu_redirects.list"
+
+# (menu crc32, on) -> true | false: on = true: the next root reservation of `menu` (a `root = true` redirect's `from`)
+# reserves the real menu, not the redirect's `to` (a pass-through that must reach it); on = false drops that mark.
+[[VRFW.Command]]
+name = "CMND_VRFW_MENU_ROOT_REAL"
+handler = "VRFW.menu_redirects.real_root"
+
+# (menu crc32) -> from crc32 | 0, save (1 | 0): the root menu `menu` opens in place of `from` by a root redirect (taken:
+# answered once per redirected reservation); save = 1 when the declaration asks the game's autosave at that open.
+[[VRFW.Command]]
+name = "CMND_VRFW_MENU_ROOT_LANDED"
+handler = "VRFW.menu_redirects.root_landed"
+
+# u32 the game's return menu (game profile Menu.ReturnMenu)
+[[VRFW.Global]]
+name = "menu_return_menu"
+game = "Menu.ReturnMenu"
+
+# (menu crc32) -> true | false: the game's return menu is `menu` (0 = none): the screen soccer_top_menu opens straight
+# at its open, as the game reopens it after a match (docs/framework/menu-redirect.md §5). False when the game's variable
+# is not known on this build.
+[[VRFW.Command]]
+name = "CMND_VRFW_MENU_RETURN_SET"
+handler = "VRFW.menu_redirects.return_menu"
+needs = ["menu_return_menu"]
+
+# bool ReserveMenu(manager, request*): every reservation of a menu (the rpg scene's root menus: the VS root after a
+# match, InitState's next root menu, the field's menus). Installed by the script only while a `root = true` redirect is
+# declared; the script runs only for a reservation of a redirected menu (pre) and for an accepted reservation of a
+# redirected menu or of a target (post). The prologue moves 15 bytes: `mov eax, [rcx+13Ch]`, `cmp eax, 1`, `je rel32`.
+[[VRFW.Hook]]
+name = "VRFW.MenuRedirect.RootReserve"
+game = "Chronicle.ReserveMenu"
+kind = "function"
+apply = "script"
+steal = 15
+relocs = [{ at = 11, next = 15 }]
+arguments = ["ptr", "ptr"]
+returns = "u8"
+pre_when = { value = "[args[2]]:u32", in_table = "VRFW.MenuRedirect.Roots" }
+post_when = [
+  { value = "mask(ret, 0xFF)", not = 0 },
+  { value = "[args[2]]:u32", in_table = "VRFW.MenuRedirect.Reserved" },
+]

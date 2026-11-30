@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11709070"  # Cuthbert Obelidge
+moves = [
+  { move = 0xDEB28A7B, level = 13 },                        # Monkey Turn
+  { move = 0x14D1ED15, level = 20 },                        # Jumping Jack
+  { move = 0x1876DB66, level = 38 },                        # Disaster Strike
+  { move = 0x9D236FA3, level = 38 },                        # Sword of the King
+]
+
+[[edit.cards]]
+id = 0xCAA81708  # FW/MF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 300, control = 239, technique = 197, pressure = 163, physical = 234, intelligence = 171, agility = 180, freedom = 230 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Cuthbert Obelidge: Disaster Foretold
+[[edit.embed.add]]
+id = "c11709070_disaster_foretold"
+blocks = ["ievr_b_score_trailing", "ievr_b_techniquepower_self_shoot_8", "ievr_b_card_c11709070"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_trailing"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11709070"
+passive = "c11709070_disaster_foretold"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11709070"
+tags = ["beast", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11709070"
+passive = "signature_c11709070"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11709070"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Disaster Foretold[C]\\nWhen losing: [CPASSIVE01]shot[C] power [CPASSIVE01]+8%[C]"
+description.es = "[CPASSIVE01]Desastre anunciado[C]\\nSi va perdiendo: poder de [CPASSIVE01]tiro[C] [CPASSIVE01]+8 %[C]"
+description.fr = "[CPASSIVE01]Désastre annoncé[C]\\nSi son équipe est menée : puissance de [CPASSIVE01]tir[C] [CPASSIVE01]+8 %[C]"
+description.de = "[CPASSIVE01]Angekündigtes Unheil[C]\\nBei Rückstand: [CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+8 %[C]"
+description.it = "[CPASSIVE01]Disastro annunciato[C]\\nSe è in svantaggio: potenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+8%[C]"
+description.pt = "[CPASSIVE01]Desastre anunciado[C]\\nSe estiver a perder: poder de [CPASSIVE01]remate[C] [CPASSIVE01]+8%[C]"
+description.ja = "[CPASSIVE01]予告された災難[C]\\nビハインド中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+8％[C]"
+description.zh_hans = "[CPASSIVE01]预言中的灾难[C]\\n落后时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+8%[C]"
+description.zh_hant = "[CPASSIVE01]預言中的災難[C]\\n落後時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+8%[C]"

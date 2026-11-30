@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c06032040"  # Formica Anz
+moves = [
+  { move = 0xD1E62D0A, level = 1 },                         # Mushroom Hop
+  { move = 0x5739C70C, level = 17 },                        # Guided Collide
+  { move = 0x21127474, level = 20 },                        # Ultra Moon
+  { move = 0xB37CD264, level = 48 },                        # Am-Bush
+]
+
+[[edit.cards]]
+id = 0x652CB7B2  # MF/DF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 176, control = 231, technique = 252, pressure = 171, physical = 165, intelligence = 192, agility = 231, freedom = 225 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Formica Anz: Game Rhythm
+[[edit.embed.add]]
+id = "c06032040_game_rhythm"
+blocks = ["gx_ares_recasttime_team_minus3", "gx_ares_card_c06032040"]
+icon = "VictoryRoadDeluxe.passive_recast_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06032040"
+passive = "c06032040_game_rhythm"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06032040"
+tags = ["brain", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06032040"
+passive = "signature_c06032040"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06032040"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Game Rhythm[C]\\nRecast time [CPASSIVE01]-3%[C] for the whole team"
+description.es = "[CPASSIVE01]Ritmo de juego[C]\\nTiempo de recarga [CPASSIVE01]-3 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Rythme de jeu[C]\\nTemps de recharge [CPASSIVE01]-3 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Spielrhythmus[C]\\nAbklingzeit [CPASSIVE01]-3 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Ritmo di gioco[C]\\nTempo di ricarica [CPASSIVE01]-3%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Ritmo de jogo[C]\\nTempo de recarga [CPASSIVE01]-3%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]試合のリズム[C]\\nチーム全員のリキャスト時間[CPASSIVE01]-3％[C]"
+description.zh_hans = "[CPASSIVE01]比赛节奏[C]\\n全队冷却时间[CPASSIVE01]-3%[C]"
+description.zh_hant = "[CPASSIVE01]比賽節奏[C]\\n全隊冷卻時間[CPASSIVE01]-3%[C]"

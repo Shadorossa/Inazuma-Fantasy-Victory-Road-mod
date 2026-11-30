@@ -1,0 +1,8 @@
+type = "VRFW.Framework.Param"
+if_option = "pass_scramble"
+# The tension of a pass scramble's result (docs/framework/pass-scramble.md section 2): the losing team gets this much
+# tension as the game's own team gain (kind 13); the winner keeps the game's own value. Read at the start of the game.
+schema = 1
+
+[edit.game_param.CSoccerGlobalParam]
+AddTensionPowerVal_Scramble_Lose = 20.0

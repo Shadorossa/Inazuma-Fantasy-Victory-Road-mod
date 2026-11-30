@@ -1,0 +1,76 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11700150"  # Coraline Quisittor
+moves = [
+  { move = 0x70417B2E, level = 13 },                        # Deceptor Dribble
+  { move = 0x4C1D87D5, level = 20 },                        # Bed of Roses
+  { move = 0x4E5B398C, level = 30 },                        # Acrobat Bomber
+  { move = 0x7748D3F2, level = 38 },                        # Devil Ball
+]
+
+[[edit.cards]]
+id = 0x84545037  # FW/MF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 258, control = 243, technique = 216, pressure = 185, physical = 198, intelligence = 188, agility = 184, freedom = 284 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11700150_interrogation"
+blocks = ["ievr_b_count_school_committee_team_max3", "ievr_b_techniquepower_opponents_dribble_minus2", "ievr_b_card_c11700150"]
+icon = "VictoryRoadDeluxe.passive_dribble_rival_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11700150"
+passive = "c11700150_interrogation"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11700150"
+tags = ["veteran", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Count]]
+id = "ievr_b_count_school_committee_team_max3"
+trait = "ievr_b_trait_school_committee"
+side = "team"
+max = 3
+others = true
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11700150"
+passive = "signature_c11700150"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11700150"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Interrogation[C]\\nPer teammate from [CPASSIVE01]School Committee[C] on the pitch:\\n[CPASSIVE01]dribble[C] power [CPASSIVE01]-2%[C] for the whole rival team (max 3)"
+description.es = "[CPASSIVE01]Interrogatorio[C]\\nPor cada aliado de [CPASSIVE01]Comité disciplinario[C] en el campo:\\npoder de [CPASSIVE01]regate[C] [CPASSIVE01]-2 %[C] para todo el equipo rival (máx. 3)"
+description.fr = "[CPASSIVE01]Interrogatoire[C]\\nPar allié d'[CPASSIVE01]Élève du comité de discipline[C] sur le terrain :\\npuissance de [CPASSIVE01]dribble[C] [CPASSIVE01]-2 %[C] pour toute l'équipe adverse (max 3)"
+description.de = "[CPASSIVE01]Verhör[C]\\nPro Mitspieler von [CPASSIVE01]Schülerkomitee-Mitglied[C] auf dem Platz:\\n[CPASSIVE01]Dribbling[C]-Stärke [CPASSIVE01]-2 %[C] für das ganze gegnerische Team (max. 3)"
+description.it = "[CPASSIVE01]Interrogatorio[C]\\nPer ogni alleato di [CPASSIVE01]Comitato scolastico[C] in campo:\\npotenza di [CPASSIVE01]dribbling[C] [CPASSIVE01]-2%[C] per tutta la squadra avversaria (max 3)"
+description.pt = "[CPASSIVE01]Interrogatório[C]\\nPor cada aliado de [CPASSIVE01]Comitê Disciplinar[C] em campo:\\npoder de [CPASSIVE01]drible[C] [CPASSIVE01]-2%[C] para toda a equipa adversária (máx. 3)"
+description.ja = "[CPASSIVE01]尋問[C]\\nピッチ上の[CPASSIVE01]風紀委員[C]の味方1人につき：\\n相手チーム全員の[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]-2％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]审讯[C]\\n场上每有1名[CPASSIVE01]风纪委员[C]的队友：对方全队[CPASSIVE01]盘带[C]威力[CPASSIVE01]-2%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]審訊[C]\\n場上每有1名[CPASSIVE01]風紀委員[C]的隊友：對方全隊[CPASSIVE01]盤帶[C]威力[CPASSIVE01]-2%[C]\\n（最多3名）"

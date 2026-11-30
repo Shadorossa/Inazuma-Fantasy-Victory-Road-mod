@@ -1,0 +1,80 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04001490"  # Dakkar Nemo
+moves = [
+  { move = 0xDF8CB373, level = 1 },                         # Sonic Shot
+  { move = 0x6A66FA7E, level = 20 },                        # Killer Whale
+  { move = 0xDA3FF6C9, level = 31 },                        # Criss-Cross
+  { move = 0xA4B51923, level = 46 },                        # The Typhoon
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0xEE98FAD1, level = 20 },                        # wko00090
+]
+
+[[edit.cards]]
+id = 0x1501A534  # MF/FW · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 252, control = 242, technique = 275, pressure = 173, physical = 194, intelligence = 211, agility = 161, freedom = 375 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c04001490_captain_s_wind"
+blocks = ["go_movespeed_team_3_pirates_cove", "go_card_c04001490"]
+icon = "VictoryRoadDeluxe.passive_speed_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04001490"
+passive = "c04001490_captain_s_wind"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04001490"
+tags = ["speedster", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.MoveSpeed]]
+id = "go_movespeed_team_3_pirates_cove"
+percent = 3
+target = "team"
+trait = "go_trait_pirates_cove"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04001490"
+passive = "signature_c04001490"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04001490"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Captain's Wind[C]\\nMove speed [CPASSIVE01]+3%[C]\\nfor every teammate from [CPASSIVE01]Pirates Cove[C]"
+description.es = "[CPASSIVE01]Viento del capitán[C]\\nVelocidad de movimiento [CPASSIVE01]+3 %[C]\\npara cada aliado de [CPASSIVE01]Cala Pirata[C]"
+description.fr = "[CPASSIVE01]Vent du capitaine[C]\\nVitesse de déplacement [CPASSIVE01]+3 %[C]\\npour chaque allié de [CPASSIVE01]Baie des pirates[C]"
+description.de = "[CPASSIVE01]Wind des Kapitäns[C]\\nLaufgeschwindigkeit [CPASSIVE01]+3 %[C]\\nfür jeden Mitspieler von [CPASSIVE01]Pirates Cove[C]"
+description.it = "[CPASSIVE01]Vento del capitano[C]\\nVelocità di movimento [CPASSIVE01]+3%[C]\\nper ogni alleato di [CPASSIVE01]Accademia Baia dei Pirati[C]"
+description.pt = "[CPASSIVE01]Vento do capitão[C]\\nVelocidade de movimento [CPASSIVE01]+3%[C]\\npara cada aliado de [CPASSIVE01]Instituto Kaiou[C]"
+description.ja = "[CPASSIVE01]船長の風[C]\\n[CPASSIVE01]海王学園[C]の味方全員の移動速度[CPASSIVE01]+3％[C]"
+description.zh_hans = "[CPASSIVE01]船长之风[C]\\n所有[CPASSIVE01]海王[C]的队友的移动速度[CPASSIVE01]+3%[C]"
+description.zh_hant = "[CPASSIVE01]船長之風[C]\\n所有[CPASSIVE01]海王[C]的隊友的移動速度[CPASSIVE01]+3%[C]"

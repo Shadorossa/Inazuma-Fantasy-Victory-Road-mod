@@ -1,0 +1,100 @@
+type = "VRFW.Game.Code"
+schema = 2
+
+# Effective rarity (docs/framework/effective-rarity.md): the rarity the game uses for a card, read from two exported tables
+# (saved rarity -> rarity used): `Chara.StatsRarity` for the base stats, `Chara.EffectiveRarity` for the passives and the
+# EXP a level needs. The save keeps the real rarity; an empty table (no mod exports it) leaves its readers at the retail
+# answer. Each hook sits on a game function that takes the rarity as an argument, or on the instruction right after one
+# inline read of the saved rarity (a `mid` hook that answers the register the read filled), so no writer of the saved
+# rarity sees the replaced value. A site whose bytes are not the profile's (another build) keeps the game's code.
+
+# GetParamStatus(param row, level, &param id, &status options): the base stats of a card. The options carry the rarity
+# at +0x20 (owned refresh 0xD89E50, match build 0x1634380 and the status command 0xC31430 on v7.2.1), so the stats
+# rarity holds for every card that asks, the user's and the opponents'.
+[[VRFW.Hook]]
+name = "VRFW.StatusRarity"
+game = "Chara.GetParamStatus"
+kind = "function"
+arguments = ["ptr", "u16", "ptr", "ptr"]
+
+[[VRFW.Hook.answer]]
+phase = "pre"
+table = "*/Chara.StatsRarity"
+key = ["[args[4] + 0x20]:u32"]
+write = "[args[4] + 0x20]:u32"
+
+# RarityVersion(&out, &passive id, rarity): a passive's version at a rarity (passive_skill_rarity_table idList).
+[[VRFW.Hook]]
+name = "VRFW.PassiveRarity"
+game = "Passive.RarityVersion"
+kind = "function"
+arguments = ["ptr", "ptr", "u32"]
+returns = "ptr"
+
+[[VRFW.Hook.answer]]
+phase = "pre"
+table = "*/Passive.RarityTwin"
+key = ["[args[2]]:u32"]
+when = { value = "args[3]", in_table = "*/Chara.EffectiveRarity" }
+write = "args[2]"
+
+[[VRFW.Hook.answer]]
+phase = "pre"
+table = "*/Chara.EffectiveRarity"
+key = ["args[3]"]
+write = "args[3]"
+
+# RarityValue(&passive id, rarity): the effect value of a passive's version at a rarity (the % a passive gives).
+[[VRFW.Hook]]
+name = "VRFW.PassiveRarityValue"
+game = "Passive.RarityValue"
+kind = "function"
+arguments = ["ptr", "u32"]
+returns = "f32"
+
+[[VRFW.Hook.answer]]
+phase = "pre"
+table = "*/Chara.EffectiveRarity"
+key = ["args[2]"]
+write = "args[2]"
+
+# ExpTotal(level, unused, rarity): the EXP a card of that rarity needs in all to reach a level (chara_exp_table_config
+# needExp times the rarity's rate of m_expRarityRateList). Every EXP reader of the game calls it.
+[[VRFW.Hook]]
+name = "VRFW.ExpRarity"
+game = "Chara.ExpTotal"
+kind = "function"
+arguments = ["u16", "u64", "u32"]
+returns = "u32"
+
+[[VRFW.Hook.answer]]
+phase = "pre"
+table = "*/Chara.EffectiveRarity"
+key = ["args[3]"]
+write = "args[3]"
+
+# ------------------------------------------------------------------------------------------------ player bank
+
+# Card.BankFilter's rarity test: r8d holds the card's rarity before it is looked for in the filter's rarity set.
+[[VRFW.Hook]]
+name = "VRFW.BankFilterRarity"
+game = "Card.BankFilter.RarityTest"
+kind = "mid"
+
+[[VRFW.Hook.answer]]
+phase = "pre"
+table = "*/Chara.EffectiveRarity"
+key = ["regs.r8"]
+write = "regs.r8"
+
+# Card.BankListSort's rarity key: eax holds the row's rarity before the key (15 - rarity) is made.
+[[VRFW.Hook]]
+name = "VRFW.BankSortRarity"
+game = "Card.BankListSort.RarityKey"
+kind = "mid"
+
+[[VRFW.Hook.answer]]
+phase = "pre"
+table = "*/Chara.EffectiveRarity"
+key = ["regs.rax"]
+write = "regs.rax"

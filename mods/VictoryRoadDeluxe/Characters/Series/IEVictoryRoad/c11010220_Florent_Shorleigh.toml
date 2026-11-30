@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11010220"  # Florent Shorleigh
+moves = [
+  { move = 0x3B732E27, level = 13 },                        # Flying Marlin
+  { move = 0xC2E6ADBF, level = 20 },                        # Log Roll
+  { move = 0xD9BB22A7, level = 30 },                        # Air Ride
+  { move = 0x637C031A, level = 30 },                        # No Escape
+]
+
+[[edit.cards]]
+id = 0xE93661A1  # MF/DF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 254, control = 248, technique = 252, pressure = 200, physical = 205, intelligence = 243, agility = 178, freedom = 259 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11010220_marlin_on_the_wave"
+blocks = ["ievr_a_count_wind_team_max4", "ievr_a_stat_self_agility_3", "ievr_a_card_c11010220"]
+icon = "VictoryRoadDeluxe.passive_agility_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11010220"
+passive = "c11010220_marlin_on_the_wave"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11010220"
+tags = ["speedster", "acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11010220"
+passive = "signature_c11010220"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11010220"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Marlin on the Wave[C]\\nPer Wind teammate on the pitch: agility [CPASSIVE01]+3%[C]\\n(max 4)"
+description.es = "[CPASSIVE01]Marlín sobre la ola[C]\\nPor cada compañero de aire en el campo:\\nagilidad [CPASSIVE01]+3 %[C] (máx. 4)"
+description.fr = "[CPASSIVE01]Marlin sur la vague[C]\\nPar coéquipier Vent sur le terrain : agilité [CPASSIVE01]+3 %[C]\\n(max 4)"
+description.de = "[CPASSIVE01]Marlin auf der Welle[C]\\nPro Wind-Mitspieler auf dem Platz: Agilität [CPASSIVE01]+3 %[C]\\n(max. 4)"
+description.it = "[CPASSIVE01]Marlin sull'onda[C]\\nPer ogni compagno Vento in campo: agilità [CPASSIVE01]+3%[C]\\n(max 4)"
+description.pt = "[CPASSIVE01]Marlim na Onda[C]\\nPor cada colega de Vento em campo: agilidade [CPASSIVE01]+3%[C]\\n(máx. 4)"
+description.ja = "[CPASSIVE01]波に乗るカジキ[C]\\nピッチ上の風属性の味方1人につき：アジリティ[CPASSIVE01]+3％[C]\\n（最大4人）"
+description.zh_hans = "[CPASSIVE01]浪上的旗鱼[C]\\n场上每有1名风属性的队友：敏捷[CPASSIVE01]+3%[C]（最多4名）"
+description.zh_hant = "[CPASSIVE01]浪上的旗魚[C]\\n場上每有1名風屬性的隊友：敏捷[CPASSIVE01]+3%[C]（最多4名）"

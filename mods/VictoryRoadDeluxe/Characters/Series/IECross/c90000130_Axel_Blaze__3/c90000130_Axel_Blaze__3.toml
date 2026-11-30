@@ -1,0 +1,92 @@
+type = "VRFW.Character"
+read_order = "CrossSeries"
+schema = 2
+language = "en"
+
+[[add]]
+id = "axel_blaze_3"  # Axel Blaze
+base = "c01000100"  # template: Axel Blaze
+order = 47
+celebrations = ["VictoryRoadDeluxe.cross_goenji_royal"]
+celebration_auto = "VictoryRoadDeluxe.cross_goenji_royal"
+
+[add.base_row]
+id = 0x49D3E161
+name = "c90000130"
+voice_bank = 0x81789A26
+# The Cross belong team first: its kits are 0, so where the game draws the belong-team kit (face icons, menus) it shows
+# his own clothes, as his model wears them; his team of origin (Royal Academy) moves to team_2.
+team_1 = 0x654AA7B3  # crc32("cross_belong_team")
+team_2 = 0x699E68EC  # Royal Academy (the team_1 of c01000310)
+team_3 = 0
+in_ie1 = 0
+in_ie2 = 1
+in_ie3 = 0
+
+[[add.cards]]
+id = 0xA4A4D2DC  # FW/MF · fire
+from = 0x85363312  # template: Axel Blaze (c01000100)
+order = 59
+moves = [
+    { move = 0x40680BA6, level = 1 },                     # Inferno Penguin
+    { move = 0x518BCA26, level = 13 },                    # Fire Tornado
+    { move = 0x41F3CDC2, level = 20 },                    # Scorching Tackle
+    { move = 0x00D8C57C, level = 30 },                    # Fireball Storm
+    { move = 0x0B011EBF, level = 38 },                    # Fireball Screw
+  ]
+cells = { flag_36 = 0 }
+
+# Axel Blaze (Royal Academy): Inferno Penguin — Penguin technique power +6 % for every Royal Academy player of his team
+[[edit]]
+id = "VictoryRoadDeluxe.axel_blaze_3"
+
+[[edit.cards]]
+id = 0xA4A4D2DC
+growth = "normal"
+stats = { kick = 328, control = 244, technique = 258, pressure = 184, physical = 208, intelligence = 205, agility = 185, freedom = 247 }  # own stats: copy of c01000100 (GX)
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c90000130_inferno_penguin"
+blocks = ["cross_family_penguin", "cross_techniquepower_team_6_royal_academy", "cross_card_c90000130"]
+icon = "VictoryRoadDeluxe.passive_shoot_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "VictoryRoadDeluxe.axel_blaze_3"
+passive = "c90000130_inferno_penguin"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cross_card_c90000130"
+passive = "own_c90000130"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "own_c90000130"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Inferno Penguin[C]\\n[CPASSIVE01]Emperor Penguin[C] technique power [CPASSIVE01]+6%[C]\\nfor [CPASSIVE01]Royal Academy[C] players"
+description.es = "[CPASSIVE01]Pingüino infernal[C]\\nPoder de supertécnica [CPASSIVE01]Pingüino emperador[C] [CPASSIVE01]+6 %[C]\\npara los jugadores de [CPASSIVE01]Royal Academy[C]"
+description.fr = "[CPASSIVE01]Manchot infernal[C]\\nPuissance des supertechniques [CPASSIVE01]Manchot empereur[C] [CPASSIVE01]+6 %[C]\\npour les joueurs de [CPASSIVE01]Royal Academy[C]"
+description.de = "[CPASSIVE01]Höllenpinguin[C]\\nStärke der [CPASSIVE01]Kaiserpinguin[C]-Supertechniken [CPASSIVE01]+6 %[C]\\nfür die Spieler von [CPASSIVE01]Royal Academy[C]"
+description.it = "[CPASSIVE01]Pinguino infernale[C]\\nPotenza delle supertecniche [CPASSIVE01]Pinguino Imperatore[C] [CPASSIVE01]+6%[C]\\nper i giocatori della [CPASSIVE01]Royal Academy[C]"
+description.pt = "[CPASSIVE01]Pinguim infernal[C]\\nPoder das supertécnicas [CPASSIVE01]Pinguins Imperiais[C] [CPASSIVE01]+6%[C]\\npara os jogadores do [CPASSIVE01]Instituto Imperial[C]"
+description.ja = "[CPASSIVE01]インフェルノペンギン[C]\\n[CPASSIVE01]帝国学園[C]の選手の[CPASSIVE01]皇帝ペンギン[C]系の必殺技の威力[CPASSIVE01]+6％[C]"
+description.zh_hans = "[CPASSIVE01]地狱企鹅[C]\\n[CPASSIVE01]帝国[C]球员的[CPASSIVE01]皇帝企鹅[C]系必杀技威力[CPASSIVE01]+6%[C]"
+description.zh_hant = "[CPASSIVE01]地獄企鵝[C]\\n[CPASSIVE01]帝國[C]球員的[CPASSIVE01]皇帝企鵝[C]系必殺技威力[CPASSIVE01]+6%[C]"

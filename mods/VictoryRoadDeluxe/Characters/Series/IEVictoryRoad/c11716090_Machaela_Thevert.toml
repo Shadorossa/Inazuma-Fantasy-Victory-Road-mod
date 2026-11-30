@@ -1,0 +1,73 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11716090"  # Machaela Thevert
+moves = [
+  { move = 0xDCC9CCA3, level = 13 },                        # Tesla Coil
+  { move = 0x750E6DAB, level = 20 },                        # Matador Feint
+  { move = 0x7748D3F2, level = 38 },                        # Devil Ball
+  { move = 0x78218C02, level = 38 },                        # Duskfall
+]
+
+[[edit.cards]]
+id = 0x31280360  # MF/DF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 212, control = 244, technique = 234, pressure = 174, physical = 216, intelligence = 201, agility = 188, freedom = 247 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11716090_tea_with_a_trick"
+blocks = ["ievr_b_when_duel_won_by_teammate", "ievr_b_by_tea_ceremony_club", "ievr_b_stack_max3_30s", "ievr_b_techniquepower_self_dribble_5", "ievr_b_card_c11716090"]
+icon = "VictoryRoadDeluxe.passive_dribble_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11716090"
+passive = "c11716090_tea_with_a_trick"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11716090"
+tags = ["noble", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.By]]
+id = "ievr_b_by_tea_ceremony_club"
+trait = "ievr_b_trait_tea_ceremony_club"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11716090"
+passive = "signature_c11716090"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11716090"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Tea with a Trick[C]\\nWhen a teammate from [CPASSIVE01]Tea Ceremony Club[C] wins a duel:\\n[CPASSIVE01]dribble[C] power [CPASSIVE01]+5%[C] for 30 s (stacks up to 3 times)"
+description.es = "[CPASSIVE01]Té con trampa[C]\\nCuando un aliado de [CPASSIVE01]Club de ceremonia del té[C] gana un duelo:\\npoder de [CPASSIVE01]regate[C] [CPASSIVE01]+5 %[C] durante 30 s (acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Thé piégé[C]\\nQuand un allié de [CPASSIVE01]Club de la voie du thé[C] gagne un duel :\\npuissance de [CPASSIVE01]dribble[C] [CPASSIVE01]+5 %[C] pendant 30 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Tee mit Falle[C]\\nWenn ein Mitspieler von [CPASSIVE01]Teezeremonie-Club[C] ein Duell gewinnt:\\n[CPASSIVE01]Dribbling[C]-Stärke [CPASSIVE01]+5 %[C] für 30 s (bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Tè con trucco[C]\\nQuando un alleato di [CPASSIVE01]Club del tè[C] vince un duello:\\npotenza di [CPASSIVE01]dribbling[C] [CPASSIVE01]+5%[C] per 30 s (cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Chá com armadilha[C]\\nQuando um aliado de [CPASSIVE01]Clube de Cerimônia do Chá[C] ganha um duelo:\\npoder de [CPASSIVE01]drible[C] [CPASSIVE01]+5%[C] durante 30 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]罠入りのお茶[C]\\n[CPASSIVE01]茶道部[C]の味方のデュエル勝利時：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+5％[C]\\n（30秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]暗藏玄机的茶[C]\\n[CPASSIVE01]茶道社[C]的队友赢得对决时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+5%[C]\\n（持续30秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]暗藏玄機的茶[C]\\n[CPASSIVE01]茶道社[C]的隊友贏得對決時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+5%[C]\\n（持續30秒，最多疊加3次）"

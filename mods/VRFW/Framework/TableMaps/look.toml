@@ -1,0 +1,57 @@
+type = "VRFW.Framework.TableMap"
+# Maps `[[look]]` entries (looks/**/*.toml) to cells of the character tables.
+# An unresolved reference skips the row. Parts, kits, emblems and sprites are handled by the look engine. Columns use schema names (schemas/character/*.toml).
+schema = 1
+code = ["clothes", "shoes", "gloves", "exmesh", "number", "kit", "emblem", "sprite"]
+
+# model = "<character>" | "0x...": the model row used by the character's chara_base row.
+[[VRFW.Framework.TableMapMap]]
+entry = "look"
+table = "character/chara_base"
+mode = "edit"
+key = "target"
+when = "model"
+row_key = { lookup = "chara", of = "{mod}|{target}" }
+[VRFW.Framework.TableMapMap.fields]
+target = { type = "string" }
+card = { type = "id" }
+model = { type = "string", default = "" }
+body = { type = "table" }
+kit = { type = "table" }  # handled by the look engine (uniform_config)
+moment_kit = { type = "id" }
+[VRFW.Framework.TableMapMap.derive]
+model = { lookup = "model", of = "{mod}|{model}" }
+
+# body = { ... }: cells of the character's chara_model row (schema names such as head_mesh_path, clothes, shoes).
+[[VRFW.Framework.TableMapMap]]
+entry = "look"
+table = "character/chara_model"
+mode = "edit"
+key = "target"
+when = "body"
+row_key = { lookup = "body_model", of = "{mod}|{target}|{model}" }
+cells = "body"
+[VRFW.Framework.TableMapMap.fields]
+target = { type = "string" }
+card = { type = "id" }
+model = { type = "string", default = "" }
+kit = { type = "table" }
+moment_kit = { type = "id" }
+
+# moment_kit = <kit>: kit id, key or `<mod>.<name>` (crc32) set as the card's moment kit.
+[[VRFW.Framework.TableMapMap]]
+entry = "look"
+table = "character/chara_param"
+mode = "edit"
+key = "target"
+when = "moment_kit"
+row_key = { lookup = "card", of = "{mod}|{card}|{target}" }
+[VRFW.Framework.TableMapMap.fields]
+target = { type = "string", default = "" }
+card = { type = "id", default = "" }
+model = { type = "string" }
+body = { type = "table" }
+kit = { type = "table" }
+moment_kit = { type = "id" }
+[VRFW.Framework.TableMapMap.derive]
+moment_kit = { id = "{moment_kit}" }  # chara_param col 56

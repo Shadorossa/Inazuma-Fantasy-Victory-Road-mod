@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11736040"  # Evon Newground
+moves = [
+  { move = 0x6633159F, level = 13 },                        # Gravitation
+  { move = 0xC5EF0563, level = 20 },                        # Three-Legged Rush
+  { move = 0x9D236FA3, level = 38 },                        # Sword of the King
+  { move = 0x485150D9, level = 38 },                        # Body Shield
+]
+
+[[edit.cards]]
+id = 0xFE462E4D  # MF/DF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 225, control = 238, technique = 228, pressure = 177, physical = 234, intelligence = 201, agility = 189, freedom = 251 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11736040_docile_ball_ii_ii_ii"
+blocks = ["ievr_a_stat_team_control_2", "ievr_a_card_c11736040"]
+icon = "VictoryRoadDeluxe.passive_control_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11736040"
+passive = "c11736040_docile_ball_ii_ii_ii"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11736040"
+tags = ["brain", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11736040"
+passive = "signature_c11736040"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11736040"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Docile Ball II II II[C]\\nControl [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Balón dócil II II II[C]\\nControl [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Ballon Docile II II II[C]\\nContrôle [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Fügsamer Ball II II II[C]\\nKontrolle [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Pallone Docile II II II[C]\\nControllo [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Bola Dócil II II II[C]\\nControlo [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]従順なボール II II II[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]温顺之球 II II II[C]\\n全队控球[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]溫順之球 II II II[C]\\n全隊控球[CPASSIVE01]+2%[C]"

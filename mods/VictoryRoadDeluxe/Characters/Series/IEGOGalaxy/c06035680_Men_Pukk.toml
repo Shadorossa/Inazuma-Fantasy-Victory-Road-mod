@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c06035680"  # Men Pukk
+moves = [
+  { move = 0x98E76F75, level = 1 },                         # Rapid Fire
+  { move = 0x232D05EC, level = 30 },                        # Tiger Drive
+  { move = 0x8D5B6847, level = 38 },                        # Odin Sword
+  { move = 0xE0DF8DB5, level = 43 },                        # No Future
+]
+
+[[edit.cards]]
+id = 0x50C3BCB5  # FW/MF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 251, control = 267, technique = 176, pressure = 150, physical = 230, intelligence = 189, agility = 192, freedom = 231 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c06035680_eagle_eye"
+blocks = ["gx_ares_stat_team_intelligence_2", "gx_ares_card_c06035680"]
+icon = "VictoryRoadDeluxe.passive_intelligence_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06035680"
+passive = "c06035680_eagle_eye"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06035680"
+tags = ["striker", "cannon"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06035680"
+passive = "signature_c06035680"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06035680"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Eagle Eye[C]\\nIntelligence [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Ojo de águila[C]\\nInteligencia [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Œil d'aigle[C]\\nIntelligence [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Adlerauge[C]\\nIntelligenz [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Occhio d'aquila[C]\\nIntelligenza [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Olho de águia[C]\\nInteligência [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]鷹の目[C]\\nチーム全員のインテリジェンス[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]鹰眼[C]\\n全队智力[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]鷹眼[C]\\n全隊智力[CPASSIVE01]+2%[C]"

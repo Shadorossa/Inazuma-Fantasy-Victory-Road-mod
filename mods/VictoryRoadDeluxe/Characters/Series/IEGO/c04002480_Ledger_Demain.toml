@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04002480"  # Ledger Demain
+moves = [
+  { move = 0xDBFD9CFE, level = 5 },                         # Big Ball Trick
+  { move = 0x530CDFC1, level = 31 },                        # Mystifying Mist
+  { move = 0x24E5068E, level = 34 },                        # Fractal Repeller
+  { move = 0x2296A01A, level = 45 },                        # Southern Cross
+]
+
+[[edit.cards]]
+id = 0x1EAF3B9B  # MF/DF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 205, control = 296, technique = 239, pressure = 190, physical = 178, intelligence = 271, agility = 142, freedom = 209 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c04002480_you_ll_see_tomorrow"
+blocks = ["go_when_possession_change_by_team", "go_stack_max3_60s", "go_stat_self_agility_4", "go_card_c04002480"]
+icon = "VictoryRoadDeluxe.passive_agility_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04002480"
+passive = "c04002480_you_ll_see_tomorrow"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04002480"
+tags = ["trickster", "rookie"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04002480"
+passive = "signature_c04002480"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04002480"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]You'll See Tomorrow[C]\\nWhen anyone on his team steals the ball:\\nagility [CPASSIVE01]+4%[C] for 60 s (stacks up to 3 times)"
+description.es = "[CPASSIVE01]Mañana lo verás[C]\\nCuando alguien de su equipo roba el balón:\\nagilidad [CPASSIVE01]+4 %[C] durante 60 s (acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Tu verras demain[C]\\nQuand quelqu'un de son équipe récupère le ballon :\\nagilité [CPASSIVE01]+4 %[C] pendant 60 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Morgen wirst du's sehen[C]\\nWenn jemand aus seinem Team den Ball erobert:\\nAgilität [CPASSIVE01]+4 %[C] für 60 s (bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Lo vedrai domani[C]\\nQuando qualcuno della sua squadra recupera palla:\\nagilità [CPASSIVE01]+4%[C] per 60 s (cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Amanhã você vai ver[C]\\nQuando alguém da sua equipa recupera a bola:\\nagilidade [CPASSIVE01]+4%[C] durante 60 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]明日になればわかる[C]\\n自チームの選手のボール奪取時：アジリティ[CPASSIVE01]+4％[C]\\n（60秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]明天你就知道[C]\\n己方球员抢断成功时：敏捷[CPASSIVE01]+4%[C]\\n（持续60秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]明天你就知道[C]\\n己方球員搶斷成功時：敏捷[CPASSIVE01]+4%[C]\\n（持續60秒，最多疊加3次）"

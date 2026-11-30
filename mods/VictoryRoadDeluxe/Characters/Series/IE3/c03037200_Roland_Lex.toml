@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03037200"  # Roland Lex
+moves = [
+  { move = 0xA4B51923, level = 4 },                         # The Typhoon
+  { move = 0xAB6422AC, level = 23 },                        # Phantom Shot
+  { move = 0x5F989B9E, level = 43 },                        # Wyvern Crash
+  { move = 0x4031A7F5, level = 47 },                        # Mole Fake
+]
+
+[[edit.cards]]
+id = 0x6722794D  # FW/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 225, control = 290, technique = 181, pressure = 162, physical = 138, intelligence = 207, agility = 269, freedom = 293 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03037200_reserve_lungs_of_the_wind"
+blocks = ["ie3_staminarecovery_team_3", "ie3_card_c03037200"]
+icon = "VictoryRoadDeluxe.passive_stamina_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03037200"
+passive = "c03037200_reserve_lungs_of_the_wind"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03037200"
+tags = ["striker", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03037200"
+passive = "signature_c03037200"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03037200"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Reserve Lungs of the Wind[C]\\nStamina recovery [CPASSIVE01]+3%[C] for the whole team"
+description.es = "[CPASSIVE01]Pulmones de reserva del viento[C]\\nRecuperación de aguante [CPASSIVE01]+3 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Poumons de réserve du vent[C]\\nRécupération d'endurance [CPASSIVE01]+3 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Reservelunge des Windes[C]\\nAusdauererholung [CPASSIVE01]+3 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Polmoni di riserva del vento[C]\\nRecupero di resistenza [CPASSIVE01]+3%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Pulmões de reserva do vento[C]\\nRecuperação de fôlego [CPASSIVE01]+3%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]風の予備の肺[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+3％[C]"
+description.zh_hans = "[CPASSIVE01]风之备用肺活量[C]\\n全队体力恢复[CPASSIVE01]+3%[C]"
+description.zh_hant = "[CPASSIVE01]風之備用肺活量[C]\\n全隊體力恢復[CPASSIVE01]+3%[C]"

@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01009790"  # Olly Gammy
+moves = [
+  { move = 0x73C5AF40, level = 5 },                         # Dash Accelerator
+  { move = 0x4E9A9232, level = 12 },                        # Spinning Cut
+  { move = 0x2FB941B3, level = 27 },                        # Stone Prison
+  { move = 0x4DDFEDE2, level = 40 },                        # Eagle Buster
+]
+
+[[edit.cards]]
+id = 0x80CB1C25  # MF/DF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 185, control = 242, technique = 225, pressure = 147, physical = 231, intelligence = 171, agility = 181, freedom = 293 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Olly Gammy: Tireless Stride
+[[edit.embed.add]]
+id = "c01009790_tireless_stride"
+blocks = ["ie1_score_trailing", "ie1_techniquepower_self_shoot_6", "ie1_card_c01009790"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_trailing"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01009790"
+passive = "c01009790_tireless_stride"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01009790"
+tags = ["beast", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01009790"
+passive = "signature_c01009790"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01009790"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Tireless Stride[C]\\nWhen losing: [CPASSIVE01]shot[C] power [CPASSIVE01]+6%[C]"
+description.es = "[CPASSIVE01]Pisada incansable[C]\\nSi va perdiendo: poder de [CPASSIVE01]tiro[C] [CPASSIVE01]+6 %[C]"
+description.fr = "[CPASSIVE01]Foulée infatigable[C]\\nSi son équipe est menée : puissance de [CPASSIVE01]tir[C] [CPASSIVE01]+6 %[C]"
+description.de = "[CPASSIVE01]Unermüdlicher Tritt[C]\\nBei Rückstand: [CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+6 %[C]"
+description.it = "[CPASSIVE01]Calpestio instancabile[C]\\nSe è in svantaggio: potenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+6%[C]"
+description.pt = "[CPASSIVE01]Pisada incansável[C]\\nSe estiver a perder: poder de [CPASSIVE01]remate[C] [CPASSIVE01]+6%[C]"
+description.ja = "[CPASSIVE01]疲れ知らずの踏み込み[C]\\nビハインド中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]"
+description.zh_hans = "[CPASSIVE01]不倦踏步[C]\\n落后时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]"
+description.zh_hant = "[CPASSIVE01]不倦踏步[C]\\n落後時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]"

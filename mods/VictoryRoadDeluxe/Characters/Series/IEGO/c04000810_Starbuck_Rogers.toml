@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04000810"  # Starbuck Rogers
+moves = [
+  { move = 0x58B5859E, level = 1 },                         # Whip Crack
+  { move = 0x2D9F7E76, level = 1 },                         # Breath Taker
+  { move = 0xA7157B91, level = 47 },                        # Power Shield
+  { move = 0xFF5C8DAF, level = 60 },                        # Shot Stopper
+]
+
+[[edit.cards]]
+id = 0x6C7EB13D  # GK/MF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 186, control = 211, technique = 207, pressure = 196, physical = 176, intelligence = 186, agility = 277, freedom = 389 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c04000810_captain_on_the_bridge"
+blocks = ["go_count_milky_way_charter_team_max3", "go_techniquepower_self_catch_5", "go_card_c04000810"]
+icon = "VictoryRoadDeluxe.passive_catch_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04000810"
+passive = "c04000810_captain_on_the_bridge"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04000810"
+tags = ["wall", "veteran"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04000810"
+passive = "signature_c04000810"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04000810"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Captain on the Bridge[C]\\nPer teammate from [CPASSIVE01]Milky Way Charter[C] on the pitch:\\n[CPASSIVE01]catch[C] power [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Capitán del puente[C]\\nPor cada aliado de [CPASSIVE01]Vía Láctea[C] en el campo:\\npoder de [CPASSIVE01]parada[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Capitaine sur la passerelle[C]\\nPar allié de [CPASSIVE01]Voie lactée[C] sur le terrain :\\npuissance de [CPASSIVE01]arrêt[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Kapitän auf der Brücke[C]\\nPro Mitspieler von [CPASSIVE01]Milky Way Charter[C] auf dem Platz:\\n[CPASSIVE01]Fang[C]-Stärke [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Capitano sul ponte[C]\\nPer ogni alleato di [CPASSIVE01]Collegio Via Lattea[C] in campo:\\npotenza di [CPASSIVE01]parata[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Capitão da ponte[C]\\nPor cada aliado de [CPASSIVE01]Tengawara[C] em campo:\\npoder de [CPASSIVE01]defesa[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]艦橋の艦長[C]\\nピッチ上の[CPASSIVE01]天河原中[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]舰桥舰长[C]\\n场上每有1名[CPASSIVE01]天河原[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]艦橋艦長[C]\\n場上每有1名[CPASSIVE01]天河原[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]（最多3名）"

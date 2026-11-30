@@ -1,0 +1,78 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03032010"  # Cyril Fox
+moves = [
+  { move = 0x91AE65A1, level = 2 },                         # Giant Spider
+  { move = 0xA6D711A6, level = 30 },                        # Full Power Shield
+  { move = 0xA25A6D14, level = 38 },                        # The End
+  { move = 0x4523C86D, level = 45 },                        # Killer Blade
+]
+VRFW.MoveGrades = [
+  { Move = 0x91AE65A1, Grade = 1 },                         # Giant Spider
+]
+
+[[edit.cards]]
+id = 0x4A636C50  # GK/MF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 212, control = 228, technique = 231, pressure = 252, physical = 163, intelligence = 261, agility = 232, freedom = 225 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03032010_fox_in_the_henhouse"
+blocks = ["ie3_count_team_garcildo_team_max3", "ie3_techniquepower_self_catch_5", "ie3_card_c03032010"]
+icon = "VictoryRoadDeluxe.passive_catch_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03032010"
+passive = "c03032010_fox_in_the_henhouse"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03032010"
+tags = ["wall", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Count]]
+id = "ie3_count_team_garcildo_team_max3"
+trait = "ie3_trait_team_garcildo"
+side = "team"
+max = 3
+others = true
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03032010"
+passive = "signature_c03032010"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03032010"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Fox in the Henhouse[C]\\nPer teammate from [CPASSIVE01]Team Garcildo[C] on the pitch:\\n[CPASSIVE01]catch[C] power [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Zorro en el gallinero[C]\\nPor cada aliado de [CPASSIVE01]Equipo Garcildo[C] en el campo:\\npoder de [CPASSIVE01]parada[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Renard dans le poulailler[C]\\nPar allié de [CPASSIVE01]Team Garcildo[C] sur le terrain :\\npuissance de [CPASSIVE01]arrêt[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Fuchs im Hühnerstall[C]\\nPro Mitspieler von [CPASSIVE01]Team Garcildo[C] auf dem Platz:\\n[CPASSIVE01]Fang[C]-Stärke [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Volpe nel pollaio[C]\\nPer ogni alleato di [CPASSIVE01]Team Garcildo[C] in campo:\\npotenza di [CPASSIVE01]parata[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Raposa no galinheiro[C]\\nPor cada aliado de [CPASSIVE01]Team Garcildo[C] em campo:\\npoder de [CPASSIVE01]defesa[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]鶏小屋の狐[C]\\nピッチ上の[CPASSIVE01]チーム・ガルシルド[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]鸡舍里的狐狸[C]\\n场上每有1名[CPASSIVE01]贾尔席多队[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]雞舍裡的狐狸[C]\\n場上每有1名[CPASSIVE01]賈爾席多隊[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"

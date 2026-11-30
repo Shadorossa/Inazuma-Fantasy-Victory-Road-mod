@@ -1,0 +1,35 @@
+type = "VRFW.Menu"
+# The main menu's «Game modes» button and the three buttons it replaces (docs/framework/modes-hub.md §5, §50,
+# docs/framework/title-row.md). The scene is the way into the game's Competition, Battle Bay and Kizuna Station modes:
+# their cards open them and their sub-entries open their rows, so the main menu's own three buttons for them leave the
+# row and the row closes up around the others.
+schema = 2
+
+[[edit]]
+id = "title_menu_2.upper/vs_mode"
+hidden = true
+
+[[edit]]
+id = "title_menu_2.upper/bb_stadium"
+hidden = true
+
+# Kizuna Station: the Variety tab's first card (Modes/game_modes.toml `kizuna`, owner 2026-11-28)
+[[edit]]
+id = "title_menu_2.upper/kizuna_town"
+hidden = true
+
+# «Game modes»: resets into the scene; shown only while a mode that is on is listed there. Its order puts it right after
+# the game's Chronicle Mode button (200), where Kizuna Station (300, hidden above) was.
+[[add]]
+host = "title_menu_2.upper"
+id = "game_modes"
+text = "VictoryRoadDeluxe.GameModes"
+icon = "title00_07:victoryroaddeluxe_game_modes_icon_btn"
+order = 250
+action = { root_menu = "victoryroaddeluxe_modes_hub_menu" }
+needs_modes = "modes_hub"
+
+[add.title]
+plate = ["victoryroaddeluxe_game_modes_btn_base_on", "victoryroaddeluxe_game_modes_btn_base_off"]
+flavor = "VictoryRoadDeluxe.GameModesFlavor"
+players = 1

@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c02027620"  # Bash Beaton
+moves = [
+  { move = 0x1ECA5CE1, level = 19 },                        # Wrath Shot
+  { move = 0x3663DB4C, level = 26 },                        # Utter Gutsiness Bat
+  { move = 0x71831119, level = 38 },                        # Foul Offence 2
+  { move = 0xA6763B84, level = 56 },                        # Gladius Arch
+]
+
+[[edit.cards]]
+id = 0xC90A9117  # FW/MF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 230, control = 254, technique = 248, pressure = 207, physical = 205, intelligence = 230, agility = 207, freedom = 247 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c02027620_crag_swipe"
+blocks = ["ie2_family_hundredtouch", "ie2_techniquepower_team_6", "ie2_card_c02027620"]
+icon = "VictoryRoadDeluxe.passive_forest_team"
+element = "forest"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02027620"
+passive = "c02027620_crag_swipe"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02027620"
+tags = ["striker", "noble"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02027620"
+passive = "signature_c02027620"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02027620"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Crag Swipe[C]\\n[CPASSIVE01]Wrath Shot[C] technique power [CPASSIVE01]+6%[C] for the whole team"
+description.es = "[CPASSIVE01]Zarpazo del risco[C]\\nPoder de supertécnica [CPASSIVE01]Chut de toques[C] [CPASSIVE01]+6 %[C]\\npara todo el equipo"
+description.fr = "[CPASSIVE01]Coup de griffe de la falaise[C]\\nPuissance des supertechniques [CPASSIVE01]Tir fatal[C] [CPASSIVE01]+6 %[C]\\npour toute l'équipe"
+description.de = "[CPASSIVE01]Klippenhieb[C]\\nStärke der [CPASSIVE01]100-Kick-Schuss[C]-Supertechniken [CPASSIVE01]+6 %[C]\\nfür das ganze Team"
+description.it = "[CPASSIVE01]Zampata della rupe[C]\\nPotenza delle supertecniche [CPASSIVE01]Tiro dai Cento Calci[C] [CPASSIVE01]+6%[C]\\nper tutta la squadra"
+description.pt = "[CPASSIVE01]Patada do penhasco[C]\\nPoder das supertécnicas [CPASSIVE01]Jogada dos Cem Chutes[C] [CPASSIVE01]+6%[C]\\npara toda a equipa"
+description.ja = "[CPASSIVE01]崖の爪撃[C]\\nチーム全員の[CPASSIVE01]百烈ショット[C]系の必殺技の威力[CPASSIVE01]+6％[C]"
+description.zh_hans = "[CPASSIVE01]悬崖爪击[C]\\n全队[CPASSIVE01]百烈踢[C]系必杀技威力[CPASSIVE01]+6%[C]"
+description.zh_hant = "[CPASSIVE01]懸崖爪擊[C]\\n全隊[CPASSIVE01]百烈踢[C]系必殺技威力[CPASSIVE01]+6%[C]"

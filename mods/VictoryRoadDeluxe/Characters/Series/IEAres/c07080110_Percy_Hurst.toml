@@ -1,0 +1,80 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c07080110"  # Percy Hurst
+moves = [
+  { move = 0xC6655BA0, level = 13 },                        # Celestial Saw
+  { move = 0x0D368F6B, level = 20 },                        # Heaven's Time
+  { move = 0x613ABD43, level = 30 },                        # Dawnrise
+  { move = 0x1C8CE2B8, level = 38 },                        # God Knows
+]
+
+[[edit.cards]]
+id = 0x6237DBEE  # FW/MF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 284, control = 251, technique = 248, pressure = 194, physical = 182, intelligence = 216, agility = 184, freedom = 247 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Percy Hurst: Zeus's Saw
+[[edit.embed.add]]
+id = "c07080110_zeus_s_saw"
+blocks = ["gx_ares_move_whs02910_whs00340", "gx_ares_techniquepower_self_10", "gx_ares_card_c07080110"]
+icon = "VictoryRoadDeluxe.passive_wind_self"
+element = "wind"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c07080110"
+passive = "c07080110_zeus_s_saw"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c07080110"
+tags = ["striker", "divine"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Move]]
+id = "gx_ares_move_whs02910_whs00340"
+moves = ["whs02910", "whs00340"]
+
+[[edit.embed.VRFW.TechniquePower]]
+id = "gx_ares_techniquepower_self_10"
+value = 10
+target = "self"
+mode = "percent"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c07080110"
+passive = "signature_c07080110"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c07080110"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Zeus's Saw[C]\\nPower of [CR]Celestial Saw[C] and [CR]God Knows[C] [CPASSIVE01]+10%[C]"
+description.es = "[CPASSIVE01]Sierra de Zeus[C]\\nPoder de [CR]Sierra celestial[C] y [CR]Sabiduría divina[C] [CPASSIVE01]+10 %[C]"
+description.fr = "[CPASSIVE01]Scie de Zeus[C]\\nPuissance de [CR]Scie céleste[C] et [CR]Savoir suprême[C] [CPASSIVE01]+10 %[C]"
+description.de = "[CPASSIVE01]Säge des Zeus[C]\\nStärke von [CR]Himmelsklinge[C] und [CR]Göttliche Weisheit[C] [CPASSIVE01]+10 %[C]"
+description.it = "[CPASSIVE01]Sega di Zeus[C]\\nPotenza di [CR]Lama Celestiale[C] e [CR]Colpo Supremo[C] [CPASSIVE01]+10%[C]"
+description.pt = "[CPASSIVE01]Serra de Zeus[C]\\nPoder de [CR]Serra Celestial[C] e [CR]Asas Celestiais[C] [CPASSIVE01]+10%[C]"
+description.ja = "[CPASSIVE01]ゼウスのノコギリ[C]\\n[CR]天空の刃[C]と[CR]ゴッドノウズ[C]の威力[CPASSIVE01]+10％[C]"
+description.zh_hans = "[CPASSIVE01]宙斯之锯[C]\\n[CR]天空之刃[C]和[CR]神谕[C]的威力[CPASSIVE01]+10%[C]"
+description.zh_hant = "[CPASSIVE01]宙斯之鋸[C]\\n[CR]天空之刃[C]和[CR]傾聽神諭[C]的威力[CPASSIVE01]+10%[C]"

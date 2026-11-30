@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c05027260"  # Emosuke Rokudo
+moves = [
+  { move = 0xD4222DDC, level = 13 },                        # Kabuki Break
+  { move = 0xF6E75EE9, level = 23 },                        # Headbanger
+  { move = 0xADD8A52B, level = 40 },                        # Matchlock Bullet
+  { move = 0xC8760A18, level = 48 },                        # Falling Planet
+]
+
+[[edit.cards]]
+id = 0x6FC8C241  # FW/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 261, control = 267, technique = 200, pressure = 184, physical = 213, intelligence = 212, agility = 176, freedom = 238 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c05027260_forest_streak"
+blocks = ["cs_when_technique_result_won_by_teammate", "cs_by_acrobat", "cs_outcome_succeeds", "cs_stack_max3_0s_per_half", "cs_techniquepower_self_shoot_4", "cs_card_c05027260"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05027260"
+passive = "c05027260_forest_streak"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05027260"
+tags = ["cannon", "acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05027260"
+passive = "signature_c05027260"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05027260"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Forest Streak[C]\\nWhen a «Acrobat» teammate wins with a technique:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+4%[C] (stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Racha del bosque[C]\\nCuando un compañero «Acróbata» gana con una supertécnica:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+4 %[C] (acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Série de la forêt[C]\\nQuand un coéquipier «Acrobate» gagne avec une supertechnique :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+4 %[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Lauf des Waldes[C]\\nWenn ein «Akrobat»-Mitspieler mit einer Technik gewinnt:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+4 %[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Serie della foresta[C]\\nQuando un compagno «Acrobata» vince con una supertecnica:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+4%[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Sequência da floresta[C]\\nQuando um colega «Acrobata» ganha com uma supertécnica:\\npoder de [CPASSIVE01]remate[C] [CPASSIVE01]+4%[C] (acumulável até 3 vezes por parte)"
+description.ja = "[CPASSIVE01]森の好調[C]\\n「アクロバット」の味方の必殺技の成功時：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]森林连势[C]\\n「杂技型」的队友的必杀技成功时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]森林連勢[C]\\n「雜技型」的隊友的必殺技成功時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"

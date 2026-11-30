@@ -1,0 +1,74 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01001360"  # Kevin Castle
+moves = [
+  { move = 0x8DFA4265, level = 1 },                         # Toughness Block
+  { move = 0x5C38F92C, level = 18 },                        # Mistral
+  { move = 0xF08DB620, level = 28 },                        # Whirlwind
+  { move = 0x5E7E4775, level = 48 },                        # Table-Turner
+]
+
+[[edit.cards]]
+id = 0xC5EE80D9  # GK/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 180, control = 192, technique = 176, pressure = 250, physical = 282, intelligence = 220, agility = 275, freedom = 225 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Kevin Castle: Stolen Shield
+[[edit.embed.add]]
+id = "c01001360_stolen_shield"
+blocks = ["ie1_move_whk00020", "ie1_techniquepower_self_12", "ie1_card_c01001360"]
+icon = "VictoryRoadDeluxe.passive_fire_self"
+element = "fire"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01001360"
+passive = "c01001360_stolen_shield"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01001360"
+tags = ["wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Move]]
+id = "ie1_move_whk00020"
+moves = ["whk00020"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01001360"
+passive = "signature_c01001360"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01001360"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Stolen Shield[C]\\nPower of [CR]Power Shield[C] [CPASSIVE01]+12%[C]"
+description.es = "[CPASSIVE01]Escudo robado[C]\\nPoder de [CR]Escudo de fuerza[C] [CPASSIVE01]+12 %[C]"
+description.fr = "[CPASSIVE01]Bouclier volé[C]\\nPuissance de [CR]Bouclier d'énergie[C] [CPASSIVE01]+12 %[C]"
+description.de = "[CPASSIVE01]Gestohlener Schild[C]\\nStärke von [CR]Kraftschild[C] [CPASSIVE01]+12 %[C]"
+description.it = "[CPASSIVE01]Scudo rubato[C]\\nPotenza di [CR]Barriera di Forza[C] [CPASSIVE01]+12%[C]"
+description.pt = "[CPASSIVE01]Escudo roubado[C]\\nPoder de [CR]Barreira Luminosa[C] [CPASSIVE01]+12%[C]"
+description.ja = "[CPASSIVE01]奪った盾[C]\\n[CR]パワーシールド[C]の威力[CPASSIVE01]+12％[C]"
+description.zh_hans = "[CPASSIVE01]夺来之盾[C]\\n[CR]力量屏障[C]的威力[CPASSIVE01]+12%[C]"
+description.zh_hant = "[CPASSIVE01]奪來之盾[C]\\n[CR]能量防護罩[C]的威力[CPASSIVE01]+12%[C]"

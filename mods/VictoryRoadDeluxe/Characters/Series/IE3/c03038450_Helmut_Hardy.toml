@@ -1,0 +1,79 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03038450"  # Helmut Hardy
+moves = [
+  { move = 0x33ED6677, level = 25 },                        # Doppelganger
+  { move = 0x29B328E6, level = 41 },                        # Spectacle Crash
+  { move = 0x0CF4E55C, level = 45 },                        # Double Touch
+  { move = 0x31ABD82E, level = 47 },                        # Circus Block
+]
+VRFW.MoveGrades = [
+  { Move = 0x29B328E6, Grade = 2 },                         # Spectacle Crash
+]
+
+[[edit.cards]]
+id = 0x46BBE1EC  # MF/DF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 180, control = 289, technique = 317, pressure = 155, physical = 128, intelligence = 236, agility = 146, freedom = 225 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03038450_analysis_of_the_ember"
+blocks = ["ie3_stat_team_technique_2_fire", "ie3_card_c03038450"]
+icon = "VictoryRoadDeluxe.passive_technique_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03038450"
+passive = "c03038450_analysis_of_the_ember"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03038450"
+tags = ["brain", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Stat]]
+id = "ie3_stat_team_technique_2_fire"
+value = 2
+mode = "percent"
+stats = ["technique"]
+target = "team"
+trait = "ie3_trait_fire"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03038450"
+passive = "signature_c03038450"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03038450"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Analysis of the Ember[C]\\nTechnique [CPASSIVE01]+2%[C] for every Fire teammate"
+description.es = "[CPASSIVE01]Análisis de la brasa[C]\\nTécnica [CPASSIVE01]+2 %[C] para cada compañero de fuego"
+description.fr = "[CPASSIVE01]Analyse de la braise[C]\\nTechnique [CPASSIVE01]+2 %[C] pour chaque coéquipier Feu"
+description.de = "[CPASSIVE01]Analyse der Glut[C]\\nTechnik [CPASSIVE01]+2 %[C] für jeden Feuer-Mitspieler"
+description.it = "[CPASSIVE01]Analisi della brace[C]\\nTecnica [CPASSIVE01]+2%[C] per ogni compagno Fuoco"
+description.pt = "[CPASSIVE01]Análise da brasa[C]\\nTécnica [CPASSIVE01]+2%[C] para cada colega de Fogo"
+description.ja = "[CPASSIVE01]熾火の分析[C]\\n火属性の味方全員のテクニック[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]余烬之分析[C]\\n所有火属性的队友的技术[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]餘燼之分析[C]\\n所有火屬性的隊友的技術[CPASSIVE01]+2%[C]"

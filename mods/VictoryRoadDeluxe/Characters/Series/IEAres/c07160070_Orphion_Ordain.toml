@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c07160070"  # Orphion Ordain
+moves = [
+  { move = 0xAEEA9F97, level = 13 },                        # Sigma Zone
+  { move = 0xB5B7108F, level = 30 },                        # Shadow Stitch
+  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
+  { move = 0x1755397B, level = 62 },                        # Dark Energy Star
+]
+
+[[edit.cards]]
+id = 0x41C37B9B  # DF/GK · forest
+rank = 3
+growth = "normal"
+stats = { kick = 185, control = 186, technique = 197, pressure = 246, physical = 239, intelligence = 273, agility = 208, freedom = 293 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Orphion Ordain: Sigma Zone
+[[edit.embed.add]]
+id = "c07160070_sigma_zone"
+blocks = ["gx_ares_near_3m", "gx_ares_movespeed_opponents_minus2", "gx_ares_card_c07160070"]
+icon = "VictoryRoadDeluxe.passive_speed_rival_zone"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c07160070"
+passive = "c07160070_sigma_zone"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c07160070"
+tags = ["wall", "mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c07160070"
+passive = "signature_c07160070"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c07160070"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Sigma Zone[C]\\nMove speed [CPASSIVE01]-2%[C] for opponents within 3 m"
+description.es = "[CPASSIVE01]Zona sigma[C]\\nVelocidad de movimiento [CPASSIVE01]-2 %[C]\\npara los rivales a menos de 3 m"
+description.fr = "[CPASSIVE01]Zone Sigma[C]\\nVitesse de déplacement [CPASSIVE01]-2 %[C]\\npour les adversaires à moins de 3 m"
+description.de = "[CPASSIVE01]Sigma-Zone[C]\\nLaufgeschwindigkeit [CPASSIVE01]-2 %[C]\\nfür Gegner im Umkreis von 3 m"
+description.it = "[CPASSIVE01]Zona Sigma[C]\\nVelocità di movimento [CPASSIVE01]-2%[C]\\nper gli avversari entro 3 m"
+description.pt = "[CPASSIVE01]Zona Sigma[C]\\nVelocidade de movimento [CPASSIVE01]-2%[C]\\npara os adversários a menos de 3 m"
+description.ja = "[CPASSIVE01]シグマゾーン[C]\\n3m以内の相手の移動速度[CPASSIVE01]-2％[C]"
+description.zh_hans = "[CPASSIVE01]西格玛领域[C]\\n3米内对手的移动速度[CPASSIVE01]-2%[C]"
+description.zh_hant = "[CPASSIVE01]西格瑪領域[C]\\n3米內對手的移動速度[CPASSIVE01]-2%[C]"

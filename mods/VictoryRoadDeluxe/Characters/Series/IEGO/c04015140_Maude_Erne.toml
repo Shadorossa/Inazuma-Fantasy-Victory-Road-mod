@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04015140"  # Maude Erne
+moves = [
+  { move = 0xF6E75EE9, level = 12 },                        # Headbanger
+  { move = 0xB501FE5D, level = 24 },                        # Holy Roller
+  { move = 0xBBE07677, level = 30 },                        # Sidewinder
+  { move = 0x7D6E9A87, level = 66 },                        # The Wall
+]
+
+[[edit.cards]]
+id = 0x1466A775  # FW/DF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 275, control = 243, technique = 207, pressure = 174, physical = 207, intelligence = 189, agility = 228, freedom = 284 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Maude Erne: Rebound Specialist
+[[edit.embed.add]]
+id = "c04015140_rebound_specialist"
+blocks = ["go_family_rebound", "go_techniquepower_team_8", "go_card_c04015140"]
+icon = "VictoryRoadDeluxe.passive_shoot_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04015140"
+passive = "c04015140_rebound_specialist"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04015140"
+tags = ["striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04015140"
+passive = "signature_c04015140"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04015140"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Rebound Specialist[C]\\n[CPASSIVE01]Bouncing Bunny[C] technique power [CPASSIVE01]+8%[C]\\nfor the whole team"
+description.es = "[CPASSIVE01]Especialista en Remate rebotado[C]\\nPoder de supertécnica [CPASSIVE01]Remate rebotado[C] [CPASSIVE01]+8 %[C]\\npara todo el equipo"
+description.fr = "[CPASSIVE01]Spécialiste du Rebond[C]\\nPuissance des supertechniques [CPASSIVE01]Lièvre bondissant[C] [CPASSIVE01]+8 %[C]\\npour toute l'équipe"
+description.de = "[CPASSIVE01]Abpraller-Spezialist[C]\\nStärke der [CPASSIVE01]Mondsalto[C]-Supertechniken [CPASSIVE01]+8 %[C]\\nfür das ganze Team"
+description.it = "[CPASSIVE01]Specialista del Rimbalzo[C]\\nPotenza delle supertecniche [CPASSIVE01]Tiro Rimbalzante[C] [CPASSIVE01]+8%[C]\\nper tutta la squadra"
+description.pt = "[CPASSIVE01]Especialista em Ressalto[C]\\nPoder das supertécnicas [CPASSIVE01]Coelho Saltitante[C] [CPASSIVE01]+8%[C]\\npara toda a equipa"
+description.ja = "[CPASSIVE01]リバウンドのスペシャリスト[C]\\nチーム全員の[CPASSIVE01]バウンサーラビット[C]系の必殺技の威力[CPASSIVE01]+8％[C]"
+description.zh_hans = "[CPASSIVE01]反弹之专家[C]\\n全队[CPASSIVE01]弹跃之兔[C]系必杀技威力[CPASSIVE01]+8%[C]"
+description.zh_hant = "[CPASSIVE01]反彈之專家[C]\\n全隊[CPASSIVE01]彈躍之兔[C]系必殺技威力[CPASSIVE01]+8%[C]"

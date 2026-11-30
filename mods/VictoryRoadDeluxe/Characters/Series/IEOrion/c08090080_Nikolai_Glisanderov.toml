@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c08090080"  # Nikolai Glisanderov
+moves = [
+  { move = 0x5AAE42DA, level = 13 },                        # Triple Dash
+  { move = 0xDCF43422, level = 20 },                        # Aurora Dribble
+  { move = 0x637C031A, level = 30 },                        # No Escape
+  { move = 0xB9676390, level = 38 },                        # Particle Accelerator
+]
+
+[[edit.cards]]
+id = 0x791F53C9  # DF/FW · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 246, control = 176, technique = 158, pressure = 224, physical = 232, intelligence = 240, agility = 205, freedom = 263 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c08090080_triple_start"
+blocks = ["orion_other_when_dash_by_teammate", "orion_other_by_pitch_perfectionists", "orion_other_stack_max3_20s", "orion_other_movespeed_self_4", "orion_other_card_c08090080"]
+icon = "VictoryRoadDeluxe.passive_speed_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c08090080"
+passive = "c08090080_triple_start"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c08090080"
+tags = ["speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "orion_other_card_c08090080"
+passive = "signature_c08090080"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c08090080"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Triple Start[C]\\nWhen a teammate from [CPASSIVE01]Pitch Perfectionists[C] sprints:\\nmove speed [CPASSIVE01]+4%[C] for 20 s (stacks up to 3 times)"
+description.es = "[CPASSIVE01]Triple salida[C]\\nCuando un aliado de [CPASSIVE01]Chispas Perfectas[C] esprinta:\\nvelocidad de movimiento [CPASSIVE01]+4 %[C] durante 20 s (acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Triple départ[C]\\nQuand un allié de [CPASSIVE01]Perfect Spark[C] sprinte :\\nvitesse de déplacement [CPASSIVE01]+4 %[C] pendant 20 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Dreifachstart[C]\\nWenn ein Mitspieler von [CPASSIVE01]Pitch Perfectionists[C] sprintet:\\nLaufgeschwindigkeit [CPASSIVE01]+4 %[C] für 20 s (bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Triplice partenza[C]\\nQuando un alleato di [CPASSIVE01]Scintilla Perfetta[C] scatta:\\nvelocità di movimento [CPASSIVE01]+4%[C] per 20 s (cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Saída tripla[C]\\nQuando um aliado de [CPASSIVE01]Centelha Consagrada[C] faz um sprint:\\nvelocidade de movimento [CPASSIVE01]+4%[C] durante 20 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]三段スタート[C]\\n[CPASSIVE01]パーフェクトスパーク[C]の味方のダッシュ時：\\n移動速度[CPASSIVE01]+4％[C]（20秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]三重起步[C]\\n[CPASSIVE01]完美火花[C]的队友冲刺时：移动速度[CPASSIVE01]+4%[C]\\n（持续20秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]三重起步[C]\\n[CPASSIVE01]完美火花[C]的隊友衝刺時：移動速度[CPASSIVE01]+4%[C]\\n（持續20秒，最多疊加3次）"

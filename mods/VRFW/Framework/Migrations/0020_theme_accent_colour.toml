@@ -1,0 +1,33 @@
+type = "VRFW.Framework.Migration"
+# One dark theme with a contrast colour the player sets: «Interface theme» held the dark theme with one of three
+# accents (values 1 blue, 2 teal, 3 amber). The accent becomes the colour row `ui_accent` ("#RRGGBB") and the theme
+# row keeps only off (0) / dark (1).
+schema = 1
+number = 20
+id = "VRFW.theme_accent_colour"
+description = "The accent of «Interface theme» becomes the colour row ui_accent; the theme row keeps off (0) / dark (1)"
+phase = "data"
+
+# The chosen accent becomes its colour; the theme row stays for the next step. keep_target: a colour already set wins.
+[[VRFW.Framework.MigrationStep]]
+kind = "merge_option_rows"
+rows = ["theme_engine.ui_theme"]
+to = "theme_engine.ui_accent"
+keep_rows = true
+if_target = "keep_target"
+cases = [
+    { when = { "theme_engine.ui_theme" = 1 }, value = "#3B6EA8" },
+    { when = { "theme_engine.ui_theme" = 2 }, value = "#2E8B84" },
+    { when = { "theme_engine.ui_theme" = 3 }, value = "#B07F35" },
+]
+
+# Each former accent value is the dark theme (1); off (0) matches no case and stays the default, off.
+[[VRFW.Framework.MigrationStep]]
+kind = "merge_option_rows"
+rows = ["theme_engine.ui_theme"]
+to = "theme_engine.ui_theme"
+cases = [
+    { when = { "theme_engine.ui_theme" = 1 }, value = 1 },
+    { when = { "theme_engine.ui_theme" = 2 }, value = 1 },
+    { when = { "theme_engine.ui_theme" = 3 }, value = 1 },
+]

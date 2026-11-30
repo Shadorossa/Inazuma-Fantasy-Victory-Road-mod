@@ -1,0 +1,72 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04016140"  # Fletch Blitzen
+moves = [
+  { move = 0xDF8CB373, level = 4 },                         # Sonic Shot
+  { move = 0x2354CA2D, level = 19 },                        # Wind God's Dance
+  { move = 0xE0549BE6, level = 30 },                        # Easy Breezy Kid
+  { move = 0x3C843987, level = 65 },                        # Flurry Dash
+]
+
+[[edit.cards]]
+id = 0x06D3089B  # FW/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 301, control = 247, technique = 266, pressure = 150, physical = 221, intelligence = 166, agility = 127, freedom = 335 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c04016140_lightning_and_thunder"
+blocks = ["go_clock_first_third", "go_stat_self_agility_5", "go_card_c04016140"]
+icon = "VictoryRoadDeluxe.passive_agility_self_clock"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04016140"
+passive = "c04016140_lightning_and_thunder"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04016140"
+tags = ["speedster", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Clock]]
+id = "go_clock_first_third"
+half_fraction_to = "1/3"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04016140"
+passive = "signature_c04016140"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04016140"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Lightning and Thunder[C]\\nIn the first third of each half: agility [CPASSIVE01]+5%[C]"
+description.es = "[CPASSIVE01]Relámpago y rayo[C]\\nEn el primer tercio de cada parte: agilidad [CPASSIVE01]+5 %[C]"
+description.fr = "[CPASSIVE01]Éclair et foudre[C]\\nDans le premier tiers de chaque mi-temps :\\nagilité [CPASSIVE01]+5 %[C]"
+description.de = "[CPASSIVE01]Blitz und Donner[C]\\nIm ersten Drittel jeder Halbzeit: Agilität [CPASSIVE01]+5 %[C]"
+description.it = "[CPASSIVE01]Lampo e fulmine[C]\\nNel primo terzo di ogni tempo: agilità [CPASSIVE01]+5%[C]"
+description.pt = "[CPASSIVE01]Relâmpago e raio[C]\\nNo primeiro terço de cada parte: agilidade [CPASSIVE01]+5%[C]"
+description.ja = "[CPASSIVE01]稲光と雷[C]\\n各ハーフの最初の3分の1：アジリティ[CPASSIVE01]+5％[C]"
+description.zh_hans = "[CPASSIVE01]闪电与雷霆[C]\\n每个半场的最初三分之一：敏捷[CPASSIVE01]+5%[C]"
+description.zh_hant = "[CPASSIVE01]閃電與雷霆[C]\\n每個半場的最初三分之一：敏捷[CPASSIVE01]+5%[C]"

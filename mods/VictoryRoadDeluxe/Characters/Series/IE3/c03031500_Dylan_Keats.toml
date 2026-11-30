@@ -1,0 +1,74 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03031500"  # Dylan Keats
+birthday = { month = 8, day = 1 }
+moves = [
+  { move = 0xD8851BAF, level = 1 },                         # Unicorn Boost
+  { move = 0x0BFD4D80, level = 12 },                        # Grand Slam
+  { move = 0x3EC287DE, level = 15 },                        # Bubble Gum
+  { move = 0x2A37FC88, level = 42 },                        # Revolution V
+]
+
+[[edit.cards]]
+id = 0x47063014  # FW/MF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 308, control = 251, technique = 240, pressure = 177, physical = 147, intelligence = 197, agility = 188, freedom = 267 }
+cells = { rogue_rarity = 3 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Dylan Keats: Galloping Horn
+[[edit.embed.add]]
+id = "c03031500_galloping_horn"
+blocks = ["ie3_when_goal_by_team", "ie3_by_unicorn", "ie3_stack_max3_0s_per_half", "ie3_techniquepower_self_shoot_5", "ie3_card_c03031500"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03031500"
+passive = "c03031500_galloping_horn"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03031500"
+tags = ["striker", "cannon"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.By]]
+id = "ie3_by_unicorn"
+trait = "ie3_trait_unicorn"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03031500"
+passive = "signature_c03031500"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03031500"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Galloping Horn[C]\\nWhen a teammate from [CPASSIVE01]Unicorn[C] scores:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+5%[C] (stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Cuerno al galope[C]\\nCuando un aliado de [CPASSIVE01]Unicorn[C] marca:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+5 %[C] (acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Corne au galop[C]\\nQuand un allié de [CPASSIVE01]Licornes[C] marque :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+5 %[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Galoppierendes Horn[C]\\nWenn ein Mitspieler von [CPASSIVE01]Unicorn[C] ein Tor schießt:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+5 %[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Corno al galoppo[C]\\nQuando un alleato di [CPASSIVE01]L'Unicorno[C] segna:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+5%[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Chifre a galope[C]\\nQuando um aliado de [CPASSIVE01]Unicórnio[C] marca:\\npoder de [CPASSIVE01]remate[C] [CPASSIVE01]+5%[C] (acumulável até 3 vezes por parte)"
+description.ja = "[CPASSIVE01]疾走する角[C]\\n[CPASSIVE01]ユニコーン[C]の味方のゴール時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]疾驰之角[C]\\n[CPASSIVE01]独角兽[C]的队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]疾馳之角[C]\\n[CPASSIVE01]獨角獸[C]的隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"

@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01004010"  # Fingus Inky
+moves = [
+  { move = 0x3C843987, level = 18 },                        # Flurry Dash
+  { move = 0x039DBAAC, level = 20 },                        # Land of Ice
+  { move = 0x0F703132, level = 21 },                        # Black Magic
+  { move = 0x43B5739B, level = 29 },                        # Lightning Bolt
+]
+
+[[edit.cards]]
+id = 0xBF375875  # MF/DF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 216, control = 221, technique = 201, pressure = 220, physical = 212, intelligence = 215, agility = 216, freedom = 305 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c01004010_deep_lungs"
+blocks = ["ie1_staminarecovery_team_5", "ie1_card_c01004010"]
+icon = "VictoryRoadDeluxe.passive_stamina_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01004010"
+passive = "c01004010_deep_lungs"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01004010"
+tags = ["wall", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01004010"
+passive = "signature_c01004010"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01004010"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Deep Lungs[C]\\nStamina recovery [CPASSIVE01]+5%[C] for the whole team"
+description.es = "[CPASSIVE01]Pulmón hondo[C]\\nRecuperación de aguante [CPASSIVE01]+5 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Souffle profond[C]\\nRécupération d'endurance [CPASSIVE01]+5 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Tiefe Lunge[C]\\nAusdauererholung [CPASSIVE01]+5 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Fiato profondo[C]\\nRecupero di resistenza [CPASSIVE01]+5%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Pulmão profundo[C]\\nRecuperação de fôlego [CPASSIVE01]+5%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]深い肺活量[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+5％[C]"
+description.zh_hans = "[CPASSIVE01]深沉肺活量[C]\\n全队体力恢复[CPASSIVE01]+5%[C]"
+description.zh_hant = "[CPASSIVE01]深沉肺活量[C]\\n全隊體力恢復[CPASSIVE01]+5%[C]"

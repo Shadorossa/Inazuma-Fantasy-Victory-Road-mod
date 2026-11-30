@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01001810"  # Paul Siddon
+moves = [
+  { move = 0x96A7CD7D, level = 1 },                         # Tsunami Wall
+  { move = 0xDBA0E5E3, level = 1 },                         # Gigant Wall
+  { move = 0xF400CA92, level = 23 },                        # Anchors Aweigh
+  { move = 0xED1BFBD3, level = 56 },                        # Fingers of Gaia
+]
+
+[[edit.cards]]
+id = 0x86FAF9FF  # GK/MF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 158, control = 192, technique = 236, pressure = 255, physical = 250, intelligence = 235, agility = 250, freedom = 293 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c01001810_rising_tide"
+blocks = ["ie1_score_trailing", "ie1_stat_team_technique_2", "ie1_card_c01001810"]
+icon = "VictoryRoadDeluxe.passive_technique_team_trailing"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01001810"
+passive = "c01001810_rising_tide"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01001810"
+tags = ["divine", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01001810"
+passive = "signature_c01001810"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01001810"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Rising Tide[C]\\nWhen losing: technique [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Marea que remonta[C]\\nSi va perdiendo: técnica [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Marée montante[C]\\nSi son équipe est menée :\\ntechnique [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Steigende Flut[C]\\nBei Rückstand: Technik [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Marea che risale[C]\\nSe è in svantaggio:\\ntecnica [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Maré que sobe[C]\\nSe estiver a perder:\\ntécnica [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]巻き返しの潮[C]\\nビハインド中：チーム全員のテクニック[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]逆转潮汐[C]\\n落后时：全队技术[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]逆轉潮汐[C]\\n落後時：全隊技術[CPASSIVE01]+2%[C]"

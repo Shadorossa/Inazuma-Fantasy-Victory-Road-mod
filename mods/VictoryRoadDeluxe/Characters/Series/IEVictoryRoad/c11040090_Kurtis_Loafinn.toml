@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11040090"  # Kurtis Loafinn
+moves = [
+  { move = 0x53CD747F, level = 13 },                        # Tarzan Kick
+  { move = 0x19BA3BFC, level = 20 },                        # Dance on Air
+  { move = 0x4FE09C7A, level = 30 },                        # Acrobatic Keep
+  { move = 0x5E233E68, level = 38 },                        # Super Elastico
+]
+
+[[edit.cards]]
+id = 0xC1A6E374  # MF/FW · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 236, control = 239, technique = 230, pressure = 174, physical = 228, intelligence = 201, agility = 184, freedom = 217 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11040090_third_base_tarzan"
+blocks = ["ievr_a_when_technique_result_won_by_teammate", "ievr_a_by_mountain", "ievr_a_move_kind_dribble", "ievr_a_outcome_succeeds", "ievr_a_stack_max3_0s_per_half", "ievr_a_stat_self_agility_4", "ievr_a_card_c11040090"]
+icon = "VictoryRoadDeluxe.passive_agility_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11040090"
+passive = "c11040090_third_base_tarzan"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11040090"
+tags = ["acrobat", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11040090"
+passive = "signature_c11040090"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11040090"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Third Base Tarzan[C]\\nWhen a Mountain teammate wins with a [CPASSIVE01]dribble[C] technique:\\nagility [CPASSIVE01]+4%[C] (stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Tarzán de tercera[C]\\nCuando un compañero de montaña gana con una supertécnica de [CPASSIVE01]regate[C]:\\nagilidad [CPASSIVE01]+4 %[C] (acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Tarzan de Troisième Base[C]\\nQuand un coéquipier Montagne gagne avec une supertechnique de [CPASSIVE01]dribble[C] :\\nagilité [CPASSIVE01]+4 %[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Tarzan der dritten Base[C]\\nWenn ein Berg-Mitspieler mit einer [CPASSIVE01]Dribbling[C]-Technik gewinnt:\\nAgilität [CPASSIVE01]+4 %[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Tarzan di Terza Base[C]\\nQuando un compagno Montagna vince con una supertecnica di [CPASSIVE01]dribbling[C]:\\nagilità [CPASSIVE01]+4%[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Tarzan da Terceira Base[C]\\nQuando um colega de Montanha ganha com uma supertécnica de [CPASSIVE01]drible[C]:\\nagilidade [CPASSIVE01]+4%[C] (acumulável até 3 vezes por parte)"
+description.ja = "[CPASSIVE01]サードのターザン[C]\\n山属性の味方の[CPASSIVE01]ドリブル[C]技の成功時：アジリティ[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]三垒泰山[C]\\n山属性的队友的[CPASSIVE01]盘带[C]技成功时：敏捷[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]三壘泰山[C]\\n山屬性的隊友的[CPASSIVE01]盤帶[C]技成功時：敏捷[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"

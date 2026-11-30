@@ -1,0 +1,16 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema of the VictoryRoadDeluxe.Rogue.Challenge type: `vrfw check` validates its files with it and the ModManager draws their forms from it.
+schema = 1
+
+[[add]]
+id = "VictoryRoadDeluxe.Rogue.Challenge"
+label = "Run challenges"
+label_es = "Desafíos de partida"
+doc = "Optional challenges picked at the start of a run; completing them in a won run gives bonus points."
+doc_es = "Desafíos opcionales que se eligen al empezar una partida; completarlos al ganarla da puntos extra."
+
+[add.entry.Challenge]
+entry_table = "challenge"
+key = { type = "string", required = true }
+points = { type = "int", required = true }
+rules = { type = "table", required = true }

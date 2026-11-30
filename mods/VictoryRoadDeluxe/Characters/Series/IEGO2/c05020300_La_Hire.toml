@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c05020300"  # La Hire
+moves = [
+  { move = 0xA0BDF96F, level = 10 },                        # Ballista Barrage
+  { move = 0xBA221C40, level = 18 },                        # Dragon's Tail
+  { move = 0x2296A01A, level = 39 },                        # Southern Cross
+  { move = 0xAE5C7145, level = 65 },                        # Fangtasmagoria
+]
+
+[[edit.cards]]
+id = 0xA5873749  # FW/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 381, control = 242, technique = 242, pressure = 167, physical = 243, intelligence = 185, agility = 140, freedom = 367 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c05020300_iron_captain_s_lance"
+blocks = ["cs_when_goal_by_teammate", "cs_by_striker", "cs_stack_max3_0s_per_half", "cs_techniquepower_self_shoot_4", "cs_card_c05020300"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05020300"
+passive = "c05020300_iron_captain_s_lance"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05020300"
+tags = ["beast", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05020300"
+passive = "signature_c05020300"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05020300"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Iron Captain's Lance[C]\\nWhen a «Striker» teammate scores: [CPASSIVE01]shot[C] power [CPASSIVE01]+4%[C]\\n(stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Lanza del capitán de hierro[C]\\nCuando un compañero «Goleador» marca:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+4 %[C] (acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Lance du capitaine de fer[C]\\nQuand un coéquipier «Buteur» marque :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+4 %[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Lanze des eisernen Hauptmanns[C]\\nWenn ein «Torjäger»-Mitspieler ein Tor schießt:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+4 %[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Lancia del capitano di ferro[C]\\nQuando un compagno «Bomber» segna:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+4%[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Lança do capitão de ferro[C]\\nQuando um colega «Goleador» marca:\\npoder de [CPASSIVE01]remate[C] [CPASSIVE01]+4%[C] (acumulável até 3 vezes por parte)"
+description.ja = "[CPASSIVE01]鉄の隊長の槍[C]\\n「ストライカー」の味方のゴール時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]铁血队长之枪[C]\\n「射手」的队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]鐵血隊長之槍[C]\\n「射手」的隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"

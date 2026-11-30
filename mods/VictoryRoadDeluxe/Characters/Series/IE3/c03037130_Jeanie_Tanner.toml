@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03037130"  # Jeanie Tanner
+moves = [
+  { move = 0x2FB941B3, level = 20 },                        # Stone Prison
+  { move = 0xDF70E04C, level = 22 },                        # Rodeo Clown
+  { move = 0xC0A013E6, level = 31 },                        # Liar Shot
+  { move = 0x18C035B4, level = 50 },                        # Ghost Pull
+]
+
+[[edit.cards]]
+id = 0x4E4994D7  # MF/DF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 220, control = 239, technique = 227, pressure = 192, physical = 188, intelligence = 209, agility = 193, freedom = 329 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03037130_final_lockdown_of_the_mountain"
+blocks = ["ie3_clock_last_third", "ie3_techniquepower_team_block_2", "ie3_card_c03037130"]
+icon = "VictoryRoadDeluxe.passive_block_team_clock"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03037130"
+passive = "c03037130_final_lockdown_of_the_mountain"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03037130"
+tags = ["brain", "mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03037130"
+passive = "signature_c03037130"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03037130"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Final Lockdown of the Mountain[C]\\nIn the last third of each half:\\n[CPASSIVE01]block[C] power [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Cierre final de la montaña[C]\\nEn el último tercio de cada parte:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Verrouillage final de la montagne[C]\\nDans le dernier tiers de chaque mi-temps :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Schlussriegel des Berges[C]\\nIm letzten Drittel jeder Halbzeit:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Chiusura finale della montagna[C]\\nNell'ultimo terzo di ogni tempo:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Fechamento final da montanha[C]\\nNo último terço de cada parte:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]山の終盤の守り[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]山之终盘封锁[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]山之終盤封鎖[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"

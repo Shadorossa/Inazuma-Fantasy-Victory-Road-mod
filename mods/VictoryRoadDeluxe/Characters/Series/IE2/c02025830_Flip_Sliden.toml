@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c02025830"  # Flip Sliden
+moves = [
+  { move = 0x039DBAAC, level = 13 },                        # Land of Ice
+  { move = 0xC7A9BB3A, level = 27 },                        # Whirlwind Cut
+  { move = 0x65766A4F, level = 35 },                        # Meteor Blade
+  { move = 0xD9BB22A7, level = 51 },                        # Air Ride
+]
+
+[[edit.cards]]
+id = 0x708645D7  # FW/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 216, control = 254, technique = 242, pressure = 207, physical = 204, intelligence = 223, agility = 198, freedom = 271 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c02025830_inspiration_at_the_whistle"
+blocks = ["ie2_stat_team_technique_2", "ie2_card_c02025830"]
+icon = "VictoryRoadDeluxe.passive_technique_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02025830"
+passive = "c02025830_inspiration_at_the_whistle"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02025830"
+tags = ["striker", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02025830"
+passive = "signature_c02025830"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02025830"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Inspiration at the Whistle[C]\\nTechnique [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Inspiración al silbato[C]\\nTécnica [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Inspiration au coup de sifflet[C]\\nTechnique [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Inspiration beim Anpfiff[C]\\nTechnik [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Ispirazione al fischio[C]\\nTecnica [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Inspiração ao apito[C]\\nTécnica [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]笛の合図の閃き[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]哨响时的灵感[C]\\n全队技术[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]哨響時的靈感[C]\\n全隊技術[CPASSIVE01]+2%[C]"

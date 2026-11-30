@@ -1,0 +1,19 @@
+type = "VRFW.Menu"
+schema = 2
+# The Chronicle board's lock pieces (docs/framework/route-board.md §15, [[VRFW.RouteLock]]): room for a lock's keys and
+# for the key badges of its key pieces. Retail draws two keys on the keyhole (vsroute01_07b's joints _pos_atc_key01 /
+# _02) and two key badges; a declared lock may have more keys (a mod's lock of four keys). The board
+# graft reads the key slots from these counts (key instances per keyhole instance, rb_common.lua key_slots), so a lock
+# shows at most `count` keys of vsroute01_07c; attach_slots continues the keyhole's key joints at the retail step
+# (_pos_atc_key03, _04). Key badges: one instance per key piece on the board.
+
+[[VRFW.MenuPatch]]
+menu = "vs_route_town_menu"
+layer = "vsroute01_07c_gate_key_icon"
+count = 4
+attach_slots = true
+
+[[VRFW.MenuPatch]]
+menu = "vs_route_town_menu"
+layer = "vsroute01_07_obtain_gate_key_icon"
+count = 8

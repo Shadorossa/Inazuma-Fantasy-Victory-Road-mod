@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01009500"  # Ed Dupee
+moves = [
+  { move = 0x0F703132, level = 12 },                        # Black Magic
+  { move = 0xDEB28A7B, level = 13 },                        # Monkey Turn
+  { move = 0x7A67325B, level = 48 },                        # Flame Dance
+  { move = 0xB37CD264, level = 54 },                        # Am-Bush
+]
+
+[[edit.cards]]
+id = 0x528D7302  # DF/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 135, control = 194, technique = 159, pressure = 235, physical = 205, intelligence = 221, agility = 161, freedom = 408 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c01009500_relentless_trench"
+blocks = ["ie1_present_own_team_own_element_team", "ie1_techniquepower_self_block_5", "ie1_card_c01009500"]
+icon = "VictoryRoadDeluxe.passive_block_self_present"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01009500"
+passive = "c01009500_relentless_trench"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01009500"
+tags = ["wall", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01009500"
+passive = "signature_c01009500"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01009500"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Relentless Trench[C]\\nWith a teammate from his own team of his element on the pitch:\\n[CPASSIVE01]block[C] power [CPASSIVE01]+5%[C]"
+description.es = "[CPASSIVE01]Trinchera implacable[C]\\nCon un compañero de su mismo equipo de su elemento en el campo:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+5 %[C]"
+description.fr = "[CPASSIVE01]Tranchée implacable[C]\\nAvec un coéquipier de sa propre équipe de son élément sur le terrain :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+5 %[C]"
+description.de = "[CPASSIVE01]Unerbittlicher Schützengraben[C]\\nMit einem Mitspieler aus seinem eigenen Team seines Elements auf dem Platz:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+5 %[C]"
+description.it = "[CPASSIVE01]Trincea implacabile[C]\\nCon un compagno della sua squadra del suo elemento in campo:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+5%[C]"
+description.pt = "[CPASSIVE01]Trincheira implacável[C]\\nCom um colega da sua própria equipa do seu elemento em campo:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+5%[C]"
+description.ja = "[CPASSIVE01]容赦なき塹壕[C]\\n同じチームの同じ属性の味方がピッチにいる間：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]"
+description.zh_hans = "[CPASSIVE01]无情战壕[C]\\n场上有同队的同属性的队友时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]"
+description.zh_hant = "[CPASSIVE01]無情戰壕[C]\\n場上有同隊的同屬性的隊友時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]"

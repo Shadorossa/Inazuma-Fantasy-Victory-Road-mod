@@ -1,0 +1,21 @@
+type = "VRFW.Framework.Migration"
+# The game save stores a player's celebration as the crc of its id: the Chrono Stone celebrations of MissingContent now have VictoryRoadDeluxe ids.
+schema = 1
+number = 7
+id = "VictoryRoadDeluxe.missingcontent_celebration_picks"
+description = "Players who picked a Chrono Stone celebration of MissingContent keep it"
+phase = "game_save"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["performanceId"]
+from = "MissingContent.*"
+to = "VictoryRoadDeluxe.*"
+names = [
+    "cs_fist_pump", "cs_narcissist", "cs_frustrated", "cs_head_in_hands",
+]
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"

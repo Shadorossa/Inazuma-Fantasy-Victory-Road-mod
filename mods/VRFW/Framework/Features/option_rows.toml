@@ -1,0 +1,22 @@
+type = "VRFW.Game.Code"
+schema = 2
+
+# Option rows: detours installed only when a mod declares a row value (`apply = "script"`); see scripts\option_rows.lua.
+
+# void SettingRowRead(menu, Row* row): post
+[[VRFW.Hook]]
+name = "OptionRows.Read"
+game = "Option.SettingRowRead"
+apply = "script"
+
+# void SettingRowWrite(menu, Row* row): pre + post
+[[VRFW.Hook]]
+name = "OptionRows.Write"
+game = "Option.SettingRowWrite"
+apply = "script"
+
+# --- commands
+
+[[VRFW.Command]]
+name = "CMND_VRFW_SETTING_ROW"
+handler = "OptionRows.Cmd"

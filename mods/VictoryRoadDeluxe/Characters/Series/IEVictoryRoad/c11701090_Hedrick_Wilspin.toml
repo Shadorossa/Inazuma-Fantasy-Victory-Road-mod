@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11701090"  # Hedrick Wilspin
+moves = [
+  { move = 0x43B5739B, level = 13 },                        # Lightning Bolt
+  { move = 0x8FBCFC3C, level = 20 },                        # Blazing Knuckle
+  { move = 0xB8C5883B, level = 30 },                        # God Hand X
+  { move = 0xA6D711A6, level = 38 },                        # Full Power Shield
+]
+
+[[edit.cards]]
+id = 0x919F1269  # GK/MF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 219, control = 207, technique = 190, pressure = 170, physical = 270, intelligence = 177, agility = 235, freedom = 225 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Hedrick Wilspin: Restrained Spending
+[[edit.embed.add]]
+id = "c11701090_restrained_spending"
+blocks = ["ievr_a_tensioncost_team_minus3", "ievr_a_card_c11701090"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11701090"
+passive = "c11701090_restrained_spending"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11701090"
+tags = ["wall", "divine"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11701090"
+passive = "signature_c11701090"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11701090"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Restrained Spending[C]\\nTension cost [CPASSIVE01]-3%[C] for the whole team"
+description.es = "[CPASSIVE01]Gasto contenido[C]\\nCoste de tensión [CPASSIVE01]-3 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Dépense Maîtrisée[C]\\nCoût de tension [CPASSIVE01]-3 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Gezügelter Verbrauch[C]\\nSpannungskosten [CPASSIVE01]-3 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Spesa Contenuta[C]\\nCosto tensione [CPASSIVE01]-3%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Gasto Contido[C]\\nCusto de tensão [CPASSIVE01]-3%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]抑えた消費[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
+description.zh_hans = "[CPASSIVE01]节制消耗[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
+description.zh_hant = "[CPASSIVE01]節制消耗[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"

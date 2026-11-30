@@ -1,0 +1,72 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c02028650"  # Toya Boyde
+moves = [
+  { move = 0x19025F83, level = 16 },                        # Quick Draw
+  { move = 0x695A4A6F, level = 28 },                        # Magic
+  { move = 0x55C71D2A, level = 34 },                        # About Face
+  { move = 0x3EC287DE, level = 39 },                        # Bubble Gum
+]
+VRFW.MoveGrades = [
+  { Move = 0x19025F83, Grade = 1 },                         # Quick Draw
+]
+
+[[edit.cards]]
+id = 0xDE281786  # DF/MF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 167, control = 201, technique = 182, pressure = 215, physical = 236, intelligence = 261, agility = 230, freedom = 335 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c02028650_squad_inspiration"
+blocks = ["ie2_stat_team_technique_2", "ie2_card_c02028650"]
+icon = "VictoryRoadDeluxe.passive_technique_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02028650"
+passive = "c02028650_squad_inspiration"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02028650"
+tags = ["wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02028650"
+passive = "signature_c02028650"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02028650"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Squad Inspiration[C]\\nTechnique [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Inspiración de la plantilla[C]\\nTécnica [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Inspiration de l'effectif[C]\\nTechnique [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Kader-Inspiration[C]\\nTechnik [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Ispirazione della rosa[C]\\nTecnica [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Inspiração do plantel[C]\\nTécnica [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]チームの閃き[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]阵容的灵感[C]\\n全队技术[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]陣容的靈感[C]\\n全隊技術[CPASSIVE01]+2%[C]"

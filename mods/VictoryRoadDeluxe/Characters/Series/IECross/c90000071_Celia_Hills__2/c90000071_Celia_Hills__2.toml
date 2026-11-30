@@ -1,0 +1,101 @@
+type = "VRFW.Character"
+read_order = "CrossSeries"
+schema = 2
+language = "en"
+
+[[add]]
+id = "celia_hills_2"  # Celia Hills
+base = "c02024740"  # template: Celia Hills
+order = 41
+celebrations = ["VictoryRoadDeluxe.cross_otonashi"]
+celebration_auto = "VictoryRoadDeluxe.cross_otonashi"
+
+[add.base_row]
+id = 0x49B03110
+name = "c90000071"
+voice_bank = 0x25D3FD3A
+# The Cross belong team first: its kits are 0, so where the game draws the belong-team kit (face icons, menus) it shows
+# her own clothes, as her model wears them; her team of origin (Raimon, her template's team_1) moves to team_2.
+team_1 = 0x654AA7B3  # crc32("cross_belong_team")
+team_2 = 0xF01BB293  # the team_1 of c02024740 (the team of origin)
+team_3 = 0
+in_ie1 = 0
+in_ie3 = 1
+
+[add.new_model]
+id = 0x67DE4228
+from = 0xBCF49B7B  # model of Celia Hills (c02024740)
+order = 2
+[add.new_model.cells]
+head_mesh_path = "_face/12_CROSS/c90000071/c90000071.g4md"
+exmesh_1 = 0x94EACC41
+
+[[add.cards]]
+id = 0xFFF7C519  # MF/DF · wind
+from = 0x8C27F348  # template: Celia Hills (c02024740)
+order = 51
+growth_pattern = 1
+moves = [
+    { move = 0xB576BB31, level = 1 },                     # The Earth
+    { move = 0x6ADE9E01, level = 13 },                    # Illusory Ball
+    { move = 0x4E9A9232, level = 20 },                    # Spinning Cut
+    { move = 0xC16279D1, level = 30 },                    # Field of Force
+    { move = 0x32EEA7FE, level = 38 },                    # Death Zone 2
+    { move = 0x1A868BED, level = 43 },                    # Clone Defence
+  ]
+cells = { flag_38 = 0 }
+
+# Celia Hills: Live Report — each block a teammate wins: his team's tension +2 (max 3 per half)
+[[edit]]
+id = "VictoryRoadDeluxe.celia_hills_2"
+
+[[edit.cards]]
+id = 0xFFF7C519
+growth = "normal"
+stats = { kick = 257, control = 227, technique = 251, pressure = 223, physical = 165, intelligence = 231, agility = 186, freedom = 375 }  # own stats: copy of c02024740 (GX)
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c90000071_live_report"
+blocks = ["cross_when_block_won_by_teammate", "cross_stack_max3_per_half", "cross_tension_2_carrier", "cross_card_c90000071"]
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "VictoryRoadDeluxe.celia_hills_2"
+passive = "c90000071_live_report"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cross_card_c90000071"
+passive = "own_c90000071"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "own_c90000071"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Live Report[C]\\nWhen a teammate wins a block: team tension [CPASSIVE01]+2[C]\\n(stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Crónica en directo[C]\\nCuando un compañero gana un bloqueo: tensión del equipo [CPASSIVE01]+2[C]\\n(acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Reportage en direct[C]\\nQuand un coéquipier remporte un blocage : tension de son équipe [CPASSIVE01]+2[C]\\n(cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Live-Bericht[C]\\nWenn ein Mitspieler einen Block gewinnt: Spannung seines Teams [CPASSIVE01]+2[C]\\n(bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Cronaca in diretta[C]\\nQuando un compagno vince un blocco: tensione della sua squadra [CPASSIVE01]+2[C]\\n(cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Reportagem em direto[C]\\nQuando um colega ganha um bloqueio: tensão da sua equipa [CPASSIVE01]+2[C]\\n(acumulável até 3 vezes por parte)"
+description.ja = "[CPASSIVE01]生中継レポート[C]\\n味方のブロック成功時：自チームのテンション[CPASSIVE01]+2[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]现场直播[C]\\n队友拦截成功时：己方的气势[CPASSIVE01]+2[C]\\n（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]現場直播[C]\\n隊友攔截成功時：己方的氣勢[CPASSIVE01]+2[C]\\n（每半場最多疊加3次）"

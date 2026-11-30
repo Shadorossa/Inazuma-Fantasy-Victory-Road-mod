@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01003320"  # Don Keys
+moves = [
+  { move = 0x6C6C932B, level = 11 },                        # Megaton Head
+  { move = 0x332CCDC9, level = 16 },                        # Heel Kick
+  { move = 0x4D1E465C, level = 28 },                        # Fake Bomber
+  { move = 0x427719AC, level = 42 },                        # Gale Dash
+]
+
+[[edit.cards]]
+id = 0x0B8B8D56  # FW/MF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 220, control = 236, technique = 171, pressure = 213, physical = 170, intelligence = 159, agility = 171, freedom = 397 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c01003320_ravenous_aim"
+blocks = ["ie1_present_own_team_own_element_team", "ie1_tensioncost_self_shoot_minus4", "ie1_card_c01003320"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_self_present"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01003320"
+passive = "c01003320_ravenous_aim"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01003320"
+tags = ["striker", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01003320"
+passive = "signature_c01003320"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01003320"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Ravenous Aim[C]\\nWith a teammate from his own team of his element on the pitch:\\ntension cost of [CPASSIVE01]shot[C] moves [CPASSIVE01]-4%[C]"
+description.es = "[CPASSIVE01]Puntería voraz[C]\\nCon un compañero de su mismo equipo de su elemento en el campo:\\ncoste de tensión de [CPASSIVE01]tiro[C] [CPASSIVE01]-4 %[C]"
+description.fr = "[CPASSIVE01]Visée vorace[C]\\nAvec un coéquipier de sa propre équipe de son élément sur le terrain :\\ncoût de tension de [CPASSIVE01]tir[C] [CPASSIVE01]-4 %[C]"
+description.de = "[CPASSIVE01]Gierige Zielgenauigkeit[C]\\nMit einem Mitspieler aus seinem eigenen Team seines Elements auf dem Platz:\\nSpannungskosten von [CPASSIVE01]Schuss[C] [CPASSIVE01]-4 %[C]"
+description.it = "[CPASSIVE01]Mira vorace[C]\\nCon un compagno della sua squadra del suo elemento in campo:\\ncosto tensione di [CPASSIVE01]tiro[C] [CPASSIVE01]-4%[C]"
+description.pt = "[CPASSIVE01]Mira voraz[C]\\nCom um colega da sua própria equipa do seu elemento em campo:\\ncusto de tensão de [CPASSIVE01]remate[C] [CPASSIVE01]-4%[C]"
+description.ja = "[CPASSIVE01]貪欲な狙い[C]\\n同じチームの同じ属性の味方がピッチにいる間：\\n[CPASSIVE01]シュート[C]のテンション消費[CPASSIVE01]-4％[C]"
+description.zh_hans = "[CPASSIVE01]贪婪瞄准[C]\\n场上有同队的同属性的队友时：[CPASSIVE01]射门[C]的气势消耗[CPASSIVE01]-4%[C]"
+description.zh_hant = "[CPASSIVE01]貪婪瞄準[C]\\n場上有同隊的同屬性的隊友時：[CPASSIVE01]射門[C]的氣勢消耗[CPASSIVE01]-4%[C]"

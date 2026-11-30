@@ -1,0 +1,9 @@
+type = "VRFW.Game.Code"
+schema = 2
+
+# Menu loops (docs/framework/menu-loop.md).
+
+# (aura move, model character) -> the loop clip's crc32 and its motion pack's game path; 0 when none is declared.
+[[VRFW.Command]]
+name = "CMND_VRFW_MENU_LOOP"
+handler = "VRFW.menu_loops.find"

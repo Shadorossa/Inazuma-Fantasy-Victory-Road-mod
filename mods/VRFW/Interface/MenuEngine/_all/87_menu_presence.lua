@@ -1,0 +1,113 @@
+-- lua_patch.scope: every (tells the other menus when this one opens, closes or is asked to close)
+
+-- VRFW.menu.presence: answers about other menus (does menu X exist, is it closing) kept until a menu opens or closes
+-- somewhere. Every menu script tells the others (menu event "VRFW.menus_changed") at its OnInit, at its FinalizeMenu
+-- and when it asks a menu to open or close (CMND_OPEN_MENU_OBJECT / CMND_CLOSE_MENU_OBJECT); a script that reads
+-- through VRFW.menu.presence.ask drops its answers on that event, and asks fresh for the next frame entries after it
+-- (a finalized menu is gone some frames later). The player page asked up to seven such commands every
+-- frame (host menu closing, the idle menus over it, the transfer office: audit 2026-11-29 P3).
+if VRFW.menu.presence == nil then
+  local P = {}
+  --- Advanced: Answers about other menus, kept until a menu opens or closes anywhere (VRFW.menu.presence.ask).
+  VRFW.menu.presence = P
+  local C = VRFW.commands
+  local EVENT = "VRFW.menus_changed"
+  local OWNER = "VRFW.menu.presence"
+  local SETTLE = 30                  -- frame entries after a change during which every answer is asked fresh (a
+                                     -- finalized menu is destroyed some frames later)
+  local HERE = VRFW.host.script()
+
+  local answers = {}                 -- command id -> menu -> answer
+  local tick, changed_tick = 0, 0    -- frame entries seen; the frame entry of the last change
+  local changes = 0                  -- changes heard (VRFW.menu.presence.version)
+  local started, deaf = false, false
+
+  local listeners = {}               -- owner -> fn, run at every change (VRFW.menu.presence.on_change)
+
+  local function changed()
+    changed_tick = tick
+    changes = changes + 1
+    for _, fn in pairs(listeners) do
+      pcall(fn)
+    end
+    for _, by_menu in pairs(answers) do
+      for menu in pairs(by_menu) do
+        by_menu[menu] = nil
+      end
+    end
+  end
+
+  -- this script's own news for the others (the sender never gets its own event, so it also drops its own answers)
+  local function tell()
+    changed()
+    VRFW.host.command(C.VRFW_MENU_EVENT, EVENT)
+  end
+
+  local function start()
+    started = true
+    -- the owner names this script: a subscription replaces the one of the same owner in every VM (menu-event.md), so a
+    -- shared owner left only the last script that started listening. Bound to no menu (0): the subscription lasts as long
+    -- as this script's Lua state. With crc32(HERE), a script whose stem names no open menu object (title_main, a layer
+    -- group's script) lost it at the first event sent anywhere and kept its answers for good (menu-event.md)
+    if HERE == nil or VRFW.menu_event == nil or not VRFW.menu_event.on(EVENT, 0, OWNER .. "@" .. HERE, changed) then
+      deaf = true                    -- no news reaches this script: every answer is asked fresh
+      return
+    end
+    -- the per-frame entry: Step, or PostStep in a script with no Step (VRFW.host remaps it); never created
+    VRFW.host.on(HERE, "Step", { id = OWNER .. ".tick", phase = "before", fn = function() tick = tick + 1 end })
+  end
+
+  --- VRFW.menu.presence.ask(id, menu): funcLuaCommand(id, menu) == true for a command about menu `menu` (CMND_IS_EXIST_MENU, CMND_IS_OPEN_MENU_OBJECT, CMND_IS_CLOSING_MENU_OBJECT, CMND_IS_CLOSE_MENU_OBJECT...: commands the game sends with funcLuaCommand; a menu command such as CMND_IS_EXIST_MENU_OBJECT never answers true here), asked again only after a menu opened or closed somewhere. Call only from OnInit, Step or another callback.
+  function P.ask(id, menu)
+    if not started then
+      start()
+    end
+    if deaf or tick - changed_tick <= SETTLE then
+      return VRFW.host.command(id, menu) == true
+    end
+    local by_menu = answers[id]
+    if by_menu == nil then
+      by_menu = {}
+      answers[id] = by_menu
+    end
+    local v = by_menu[menu]
+    if v == nil then
+      v = VRFW.host.command(id, menu) == true
+      by_menu[menu] = v
+    end
+    return v
+  end
+
+  --- VRFW.menu.presence.version(): a number that changes whenever a menu opens or closes somewhere and at each frame entry of the settle time after it (nil when no news reaches this script), so a script can keep what it derives from other menus with the same key. Call only from OnInit, Step or another callback.
+  function P.version()
+    if not started then
+      start()
+    end
+    if deaf then
+      return nil
+    end
+    return changes * (SETTLE + 2) + math.min(tick - changed_tick, SETTLE + 1)
+  end
+
+  --- VRFW.menu.presence.on_change(owner, fn): runs fn() whenever a menu opens, closes or is asked to (in any script); the same owner replaces it. Answers false when no news reaches this script (then fn never runs: the caller keeps asking). Call only from OnInit, Step or another callback.
+  function P.on_change(owner, fn)
+    if not started then
+      start()
+    end
+    listeners[owner] = fn
+    return not deaf
+  end
+
+  if HERE ~= nil then
+    VRFW.host.install_at_init(function()
+      pcall(tell)
+    end)
+    VRFW.host.on(HERE, "FinalizeMenu", { id = OWNER .. ".finalize", phase = "before", create = true,
+      fn = function() pcall(tell) end })
+    -- a menu asked to open or close: the others hear of it when it is asked, not only at its OnInit / FinalizeMenu
+    VRFW.host.hook_command({ C.OPEN_MENU_OBJECT, C.CLOSE_MENU_OBJECT }, function(nxt, ...)
+      pcall(tell)
+      return nxt(...)
+    end, OWNER)
+  end
+end

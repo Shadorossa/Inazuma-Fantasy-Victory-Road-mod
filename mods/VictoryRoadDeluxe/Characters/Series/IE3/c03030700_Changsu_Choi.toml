@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03030700"  # Changsu Choi
+moves = [
+  { move = 0x087999EE, level = 1 },                         # Heel Drop
+  { move = 0x457EB170, level = 15 },                        # Pyrokinetic
+  { move = 0xB4B4D106, level = 20 },                        # Dragon Cannon
+  { move = 0x316A7390, level = 63 },                        # Land Dragon
+]
+
+[[edit.cards]]
+id = 0xFC3E831F  # MF/DF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 209, control = 228, technique = 284, pressure = 212, physical = 208, intelligence = 227, agility = 188, freedom = 293 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Changsu Choi: Unbound
+[[edit.embed.add]]
+id = "c03030700_unbound"
+blocks = ["ie3_stat_team_agility_2", "ie3_card_c03030700"]
+icon = "VictoryRoadDeluxe.passive_agility_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03030700"
+passive = "c03030700_unbound"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03030700"
+tags = ["cannon", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03030700"
+passive = "signature_c03030700"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03030700"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Unbound[C]\\nAgility [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Sin ataduras[C]\\nAgilidad [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Sans entraves[C]\\nAgilité [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Ungebunden[C]\\nAgilität [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Senza vincoli[C]\\nAgilità [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Sem amarras[C]\\nAgilidade [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]束縛なき者[C]\\nチーム全員のアジリティ[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]无拘无束[C]\\n全队敏捷[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]無拘無束[C]\\n全隊敏捷[CPASSIVE01]+2%[C]"

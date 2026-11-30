@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04010500"  # Rhys Semanrime
+moves = [
+  { move = 0x737DCB3F, level = 13 },                        # Pancake Defence
+  { move = 0xC41097D5, level = 30 },                        # Acrobotics
+  { move = 0x72BFA108, level = 38 },                        # Wall of Atlantis
+  { move = 0x65766A4F, level = 56 },                        # Meteor Blade
+]
+
+[[edit.cards]]
+id = 0x40DD3A9F  # DF/FW · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 194, control = 193, technique = 201, pressure = 219, physical = 265, intelligence = 257, agility = 182, freedom = 238 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c04010500_damp_powder"
+blocks = ["go_techniquepower_self_shoot_4", "go_card_c04010500"]
+icon = "VictoryRoadDeluxe.passive_shoot_self"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04010500"
+passive = "c04010500_damp_powder"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04010500"
+tags = ["cannon", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04010500"
+passive = "signature_c04010500"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04010500"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Damp Powder[C]\\n[CPASSIVE01]Shot[C] power [CPASSIVE01]+4%[C]"
+description.es = "[CPASSIVE01]Pólvora mojada[C]\\nPoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+4 %[C]"
+description.fr = "[CPASSIVE01]Poudre mouillée[C]\\nPuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+4 %[C]"
+description.de = "[CPASSIVE01]Nasses Pulver[C]\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+4 %[C]"
+description.it = "[CPASSIVE01]Polvere bagnata[C]\\nPotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+4%[C]"
+description.pt = "[CPASSIVE01]Pólvora molhada[C]\\nPoder de [CPASSIVE01]remate[C] [CPASSIVE01]+4%[C]"
+description.ja = "[CPASSIVE01]湿った火薬[C]\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]"
+description.zh_hans = "[CPASSIVE01]受潮火药[C]\\n[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]"
+description.zh_hant = "[CPASSIVE01]受潮火藥[C]\\n[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]"

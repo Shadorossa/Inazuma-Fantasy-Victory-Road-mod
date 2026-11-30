@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03036650"  # Shep Woolacombe
+moves = [
+  { move = 0x5B6C28ED, level = 20 },                        # Invisible Fake
+  { move = 0x121A2FFE, level = 44 },                        # Mirage Shot
+  { move = 0xB633C4E1, level = 45 },                        # Photon Crash
+  { move = 0x3C843987, level = 46 },                        # Flurry Dash
+]
+
+[[edit.cards]]
+id = 0xA5E042B1  # FW/MF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 215, control = 246, technique = 165, pressure = 162, physical = 197, intelligence = 167, agility = 182, freedom = 251 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03036650_burst_of_the_rock"
+blocks = ["ie3_techniquepower_team_shoot_8_cannon", "ie3_card_c03036650"]
+icon = "VictoryRoadDeluxe.passive_shoot_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03036650"
+passive = "c03036650_burst_of_the_rock"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03036650"
+tags = ["striker", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03036650"
+passive = "signature_c03036650"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03036650"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Burst of the Rock[C]\\n[CPASSIVE01]Shot[C] power [CPASSIVE01]+8%[C] for every «Cannon» teammate"
+description.es = "[CPASSIVE01]Ráfaga de la roca[C]\\nPoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+8 %[C] para cada compañero «Cañonero»"
+description.fr = "[CPASSIVE01]Rafale du rocher[C]\\nPuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+8 %[C]\\npour chaque coéquipier «Canonnier»"
+description.de = "[CPASSIVE01]Salve des Felsens[C]\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+8 %[C] für jeden «Kanonier»-Mitspieler"
+description.it = "[CPASSIVE01]Raffica della roccia[C]\\nPotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+8%[C] per ogni compagno «Cannoniere»"
+description.pt = "[CPASSIVE01]Rajada da rocha[C]\\nPoder de [CPASSIVE01]remate[C] [CPASSIVE01]+8%[C] para cada colega «Canhoneiro»"
+description.ja = "[CPASSIVE01]岩のラッシュ[C]\\n「キャノン」の味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+8％[C]"
+description.zh_hans = "[CPASSIVE01]岩石之爆发[C]\\n所有「重炮手」的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+8%[C]"
+description.zh_hant = "[CPASSIVE01]岩石之爆發[C]\\n所有「重砲手」的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+8%[C]"

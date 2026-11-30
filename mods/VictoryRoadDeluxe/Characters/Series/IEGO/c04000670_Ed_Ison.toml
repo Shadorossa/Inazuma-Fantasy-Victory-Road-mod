@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04000670"  # Ed Ison
+moves = [
+  { move = 0x12E67CC1, level = 1 },                         # Future Eye
+  { move = 0x928B9BED, level = 13 },                        # Optimal Trajectory
+  { move = 0xEFFC6FA8, level = 30 },                        # Warhead
+  { move = 0x15138722, level = 38 },                        # Will-o'-the-Wisp Shot
+]
+
+[[edit.cards]]
+id = 0x30BA3BB1  # MF/FW · forest
+rank = 3
+growth = "normal"
+stats = { kick = 228, control = 228, technique = 194, pressure = 186, physical = 278, intelligence = 161, agility = 146, freedom = 205 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c04000670_cool_head"
+blocks = ["go_when_duel_won_by_team", "go_stack_max3_0s_per_half", "go_tension_1", "go_card_c04000670"]
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04000670"
+passive = "c04000670_cool_head"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04000670"
+tags = ["brain", "rookie"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04000670"
+passive = "signature_c04000670"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04000670"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Cool Head[C]\\nWhen anyone on his team wins a duel:\\nteam tension [CPASSIVE01]+1[C] (stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Cabeza fría[C]\\nCuando alguien de su equipo gana un duelo:\\ntensión del equipo [CPASSIVE01]+1[C] (acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Tête froide[C]\\nQuand quelqu'un de son équipe gagne un duel :\\ntension de son équipe [CPASSIVE01]+1[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Kühler Kopf[C]\\nWenn jemand aus seinem Team ein Duell gewinnt:\\nSpannung seines Teams [CPASSIVE01]+1[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Testa fredda[C]\\nQuando qualcuno della sua squadra vince un duello:\\ntensione della sua squadra [CPASSIVE01]+1[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Cabeça fria[C]\\nQuando alguém da sua equipa ganha um duelo:\\ntensão da sua equipa [CPASSIVE01]+1[C] (acumulável até 3 vezes por parte)"
+description.ja = "[CPASSIVE01]冷静な頭脳[C]\\n自チームの選手のデュエル勝利時：\\n自チームのテンション[CPASSIVE01]+1[C]（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]冷静头脑[C]\\n己方球员赢得对决时：己方的气势[CPASSIVE01]+1[C]\\n（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]冷靜頭腦[C]\\n己方球員贏得對決時：己方的氣勢[CPASSIVE01]+1[C]\\n（每半場最多疊加3次）"

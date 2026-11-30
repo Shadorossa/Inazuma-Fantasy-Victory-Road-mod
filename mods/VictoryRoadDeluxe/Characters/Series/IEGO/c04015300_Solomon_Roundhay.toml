@@ -1,0 +1,73 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04015300"  # Solomon Roundhay
+moves = [
+  { move = 0x6F918884, level = 17 },                        # Easy Breezy
+  { move = 0x4FE09C7A, level = 21 },                        # Acrobatic Keep
+  { move = 0x6ADE9E01, level = 43 },                        # Illusory Ball
+  { move = 0xA4B51923, level = 53 },                        # The Typhoon
+]
+
+[[edit.cards]]
+id = 0x738EB61F  # FW/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 273, control = 242, technique = 216, pressure = 207, physical = 180, intelligence = 200, agility = 170, freedom = 284 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c04015300_southern_typhoon"
+blocks = ["go_count_wind_team_max3", "go_move_whs00990", "go_techniquepower_self_5", "go_card_c04015300"]
+icon = "VictoryRoadDeluxe.passive_wind_self_count"
+element = "wind"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04015300"
+passive = "c04015300_southern_typhoon"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04015300"
+tags = ["speedster", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Move]]
+id = "go_move_whs00990"
+moves = ["whs00990"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04015300"
+passive = "signature_c04015300"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04015300"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Southern Typhoon[C]\\nPer Wind teammate on the pitch:\\npower of [CR]The Typhoon[C] [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Tifón del sur[C]\\nPor cada compañero de aire en el campo:\\npoder de [CR]Gran tifón[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Typhon du sud[C]\\nPar coéquipier Vent sur le terrain :\\npuissance de [CR]Le Typhon[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Südlicher Taifun[C]\\nPro Wind-Mitspieler auf dem Platz:\\nStärke von [CR]Der Taifun[C] [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Tifone del sud[C]\\nPer ogni compagno Vento in campo:\\npotenza di [CR]Il Tifone[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Tufão do sul[C]\\nPor cada colega de Vento em campo:\\npoder de [CR]Furacão Invencível[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]南の台風[C]\\nピッチ上の風属性の味方1人につき：\\n[CR]ザ・タイフーン[C]の威力[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]南方台风[C]\\n场上每有1名风属性的队友：[CR]海洋飓风[C]的威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]南方颱風[C]\\n場上每有1名風屬性的隊友：[CR]海洋颶風[C]的威力[CPASSIVE01]+5%[C]\\n（最多3名）"

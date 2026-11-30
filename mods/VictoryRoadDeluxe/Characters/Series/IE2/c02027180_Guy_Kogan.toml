@@ -1,0 +1,74 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c02027180"  # Guy Kogan
+moves = [
+  { move = 0xAB6422AC, level = 11 },                        # Phantom Shot
+  { move = 0x039DBAAC, level = 23 },                        # Land of Ice
+  { move = 0x2B343D01, level = 40 },                        # Cyclone
+  { move = 0xB7300568, level = 56 },                        # Double Tornado
+]
+
+[[edit.cards]]
+id = 0x36AA6F18  # DF/FW · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 190, control = 208, technique = 221, pressure = 205, physical = 270, intelligence = 279, agility = 205, freedom = 297 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c02027180_gust_dyke"
+blocks = ["ie2_holder_speedster_opponents", "ie2_movespeed_self_5", "ie2_card_c02027180"]
+icon = "VictoryRoadDeluxe.passive_speed_self_ball"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02027180"
+passive = "c02027180_gust_dyke"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02027180"
+tags = ["wall", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.MoveSpeed]]
+id = "ie2_movespeed_self_5"
+percent = 5
+target = "self"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02027180"
+passive = "signature_c02027180"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02027180"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Gust Dyke[C]\\nWhile a «Speedster» opponent has the ball:\\nmove speed [CPASSIVE01]+5%[C]"
+description.es = "[CPASSIVE01]Dique de ráfaga[C]\\nCuando un rival «Velocista» tiene el balón:\\nvelocidad de movimiento [CPASSIVE01]+5 %[C]"
+description.fr = "[CPASSIVE01]Digue de rafale[C]\\nQuand un adversaire «Sprinteur» a le ballon :\\nvitesse de déplacement [CPASSIVE01]+5 %[C]"
+description.de = "[CPASSIVE01]Böendeich[C]\\nWenn ein «Sprinter»-Gegner den Ball hat:\\nLaufgeschwindigkeit [CPASSIVE01]+5 %[C]"
+description.it = "[CPASSIVE01]Diga di raffica[C]\\nQuando un avversario «Velocista» ha palla:\\nvelocità di movimento [CPASSIVE01]+5%[C]"
+description.pt = "[CPASSIVE01]Dique de rajada[C]\\nQuando um adversário «Velocista» tem a bola:\\nvelocidade de movimento [CPASSIVE01]+5%[C]"
+description.ja = "[CPASSIVE01]突風の堤防[C]\\n「スピードスター」の相手がボール保持中：\\n移動速度[CPASSIVE01]+5％[C]"
+description.zh_hans = "[CPASSIVE01]阵风堤坝[C]\\n「速度型」的对手持球时：移动速度[CPASSIVE01]+5%[C]"
+description.zh_hant = "[CPASSIVE01]陣風堤壩[C]\\n「速度型」的對手持球時：移動速度[CPASSIVE01]+5%[C]"

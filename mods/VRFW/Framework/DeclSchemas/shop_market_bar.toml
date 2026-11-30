@@ -1,0 +1,25 @@
+type = "VRFW.Framework.DeclSchema"
+# Schema of the market bars: a mod's new shop listed as a bar at the top of the Market menu (docs/framework/shop-market-bars.md).
+# The item build reads them (vrfw_content item layout_v2::read_market_bars); this schema describes the keys for the checker and the editors.
+# Unknown keys, wrong types or out-of-range values leave the declaration out with a warning.
+schema = 1
+
+[[add]]
+id = "VRFW.Shop.MarketBar"
+version = 1
+label = "Market bars"
+label_es = "Barras del Mercado"
+doc = "A mod's new shop gets a bar at the top of the Market menu, drawn with the art of the shop it was cloned from or of a declared game shop."
+doc_es = "Una tienda nueva de un mod tiene una barra arriba del menú Mercado, con el arte de la tienda de la que se clonó o de una tienda del juego indicada."
+
+[add.entry.ShopMarketBar]
+doc = "a bar at the top of the Market menu that opens a mod's new shop; its art is the bar of the `art` shop (default the shop's `based_on`) and its title the shop's name"
+shop = { type = "string", required = true, doc = "the shop: a mod's new shop key (<mod>.<name>), a [[add]] of VRFW.Shop or a shop of VRFW.Shop.Merge" }
+art = { type = "string", doc = "the game shop whose Market bar art the bar shows: a SHOP_INFO id (0x…); default the shop's `based_on`" }
+order = { type = "int", default = 0, doc = "the bar's place among the declared bars (lower first; ties keep the load order)" }
+
+[add.entry.ShopMarketBar.id]
+type = "name"
+required = true
+doc = "key <mod>.<name> (a-z 0-9 _)"
+v1_key = "name"

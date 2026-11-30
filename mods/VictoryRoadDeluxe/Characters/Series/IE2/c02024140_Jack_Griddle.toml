@@ -1,0 +1,72 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c02024140"  # Jack Griddle
+moves = [
+  { move = 0x53CD747F, level = 1 },                         # Tarzan Kick
+  { move = 0x1D4E888F, level = 1 },                         # Condor Dive
+  { move = 0x7A67325B, level = 34 },                        # Flame Dance
+  { move = 0xDD365E15, level = 54 },                        # Mole Shuffle
+]
+
+[[edit.cards]]
+id = 0x88AA8FFA  # MF/FW · fire
+rank = 3
+growth = "normal"
+stats = { kick = 252, control = 250, technique = 259, pressure = 188, physical = 182, intelligence = 230, agility = 166, freedom = 213 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c02024140_condor_chef"
+blocks = ["ie2_when_goal_by_teammate", "ie2_by_striker_own_group", "ie2_stack_max3_0s_per_half", "ie2_stat_self_kick_4", "ie2_card_c02024140"]
+icon = "VictoryRoadDeluxe.passive_kick_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02024140"
+passive = "c02024140_condor_chef"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02024140"
+tags = ["striker", "acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.By]]
+id = "ie2_by_striker_own_group"
+trait = "ie2_trait_striker_own_group"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02024140"
+passive = "signature_c02024140"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02024140"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Condor Chef[C]\\nWhen a «Striker» teammate from the [CPASSIVE01]Mary Times[C] group scores:\\nkick [CPASSIVE01]+4%[C] (stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Chef del cóndor[C]\\nCuando un compañero «Goleador» del grupo del [CPASSIVE01]Mary Times[C] marca:\\ntiro [CPASSIVE01]+4 %[C] (acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Chef du condor[C]\\nQuand un coéquipier «Buteur» du groupe [CPASSIVE01]Mary Times[C] marque :\\ntir [CPASSIVE01]+4 %[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Kondor-Koch[C]\\nWenn ein «Torjäger»-Mitspieler aus der Gruppe [CPASSIVE01]Mary Times[C] ein Tor schießt:\\nSchuss [CPASSIVE01]+4 %[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Chef del condor[C]\\nQuando un compagno «Bomber» del gruppo [CPASSIVE01]Mary Times[C] segna:\\ntiro [CPASSIVE01]+4%[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Chef do condor[C]\\nQuando um colega «Goleador» do grupo [CPASSIVE01]Colégio Oumihara[C] marca:\\nremate [CPASSIVE01]+4%[C] (acumulável até 3 vezes por parte)"
+description.ja = "[CPASSIVE01]コンドルのシェフ[C]\\n「ストライカー」の[CPASSIVE01]大海原中[C]系の味方のゴール時：\\nキック[CPASSIVE01]+4％[C]（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]秃鹰主厨[C]\\n「射手」的[CPASSIVE01]大海原[C]系的队友进球时：踢力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]禿鷹主廚[C]\\n「射手」的[CPASSIVE01]大海原[C]系的隊友進球時：踢力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"

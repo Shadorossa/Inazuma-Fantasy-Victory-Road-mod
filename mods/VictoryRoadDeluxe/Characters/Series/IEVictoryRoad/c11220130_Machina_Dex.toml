@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11220130"  # Machina Dex
+moves = [
+  { move = 0xD262F964, level = 13 },                        # Format Disk
+  { move = 0xF7E49F60, level = 20 },                        # Magnetism
+  { move = 0x93885A64, level = 30 },                        # Fire Drill
+  { move = 0x650FA58E, level = 38 },                        # Spin Out
+]
+
+[[edit.cards]]
+id = 0xF8033562  # DF/MF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 221, control = 182, technique = 165, pressure = 232, physical = 286, intelligence = 258, agility = 211, freedom = 325 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11220130_mind_of_a_machine"
+blocks = ["ievr_a_count_destroyers_team_max3", "ievr_a_stat_self_intelligence_5", "ievr_a_card_c11220130"]
+icon = "VictoryRoadDeluxe.passive_intelligence_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11220130"
+passive = "c11220130_mind_of_a_machine"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11220130"
+tags = ["brain", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11220130"
+passive = "signature_c11220130"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11220130"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Mind of a Machine[C]\\nPer teammate from [CPASSIVE01]Destroyers[C] on the pitch:\\nintelligence [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Mente de máquina[C]\\nPor cada aliado de [CPASSIVE01]Destructores[C] en el campo:\\ninteligencia [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Esprit de machine[C]\\nPar allié de [CPASSIVE01]Destructeurs[C] sur le terrain :\\nintelligence [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Verstand einer Maschine[C]\\nPro Mitspieler von [CPASSIVE01]Zerstörer[C] auf dem Platz:\\nIntelligenz [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Mente di macchina[C]\\nPer ogni alleato di [CPASSIVE01]Orda Devastatrice[C] in campo:\\nintelligenza [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Mente de Máquina[C]\\nPor cada aliado de [CPASSIVE01]Demolidores[C] em campo:\\ninteligência [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]機械の頭脳[C]\\nピッチ上の[CPASSIVE01]デストロイヤーズ[C]の味方1人につき：\\nインテリジェンス[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]机器之心[C]\\n场上每有1名[CPASSIVE01]毁灭者[C]的队友：智力[CPASSIVE01]+5%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]機器之心[C]\\n場上每有1名[CPASSIVE01]毀滅者[C]的隊友：智力[CPASSIVE01]+5%[C]（最多3名）"

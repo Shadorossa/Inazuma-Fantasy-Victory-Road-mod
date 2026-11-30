@@ -1,0 +1,28 @@
+type = "VRFW.Framework.TableMap"
+# Maps the `series` type (VRFW.Series, Series/**/*.toml) to the game's character series rows (character/chara_series_config):
+# one row per series a mod adds, after the game's own, in the series' `order` (docs/framework/series.md). The row's name
+# is the text `<id>_name` of chara_add_info_text, written from the entry's `name`. The fields without a column are the
+# series' presentation (bank tab, album page, layout section): the type's code reads them (crates/vrfw/pipeline/src/types/series.rs).
+schema = 1
+
+[[VRFW.Framework.TableMapMap]]
+entry = "series"
+table = "character/chara_series"
+mode = "append"
+key = "key"
+row_key = { crc32 = "{key}" }
+order = "order"
+unique = true
+count = "new series"
+[VRFW.Framework.TableMapMap.fields]
+key = { type = "string", check = "name", required = true, max_len = 64 }
+series_type = { column = "chara_series_type", type = "int", required = true }  # a number past the game's series types, one per series
+name = { column = "chara_series_name_text_id", text = "chara_add_info_text", text_id = "{key}_name", text_field = "noun", required = true }
+order = { type = "int", default = 100 }
+section = { type = "string", check = "key", max_len = 64 }
+team = { type = "id" }
+teams = { type = "list" }  # new team keys <mod>.<id>: their cards are members (a team series)
+exclusive = { type = "bool", default = false }
+icon = { type = "string" }
+icon_off = { type = "string" }
+album_page = { type = "int", default = 1 }

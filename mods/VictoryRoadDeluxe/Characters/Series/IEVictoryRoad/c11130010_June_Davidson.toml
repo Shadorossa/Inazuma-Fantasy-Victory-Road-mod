@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11130010"  # June Davidson
+moves = [
+  { move = 0x7EEA4EE9, level = 13 },                        # Blade Attack
+  { move = 0x05567847, level = 20 },                        # Runaway Train
+  { move = 0x17110E3B, level = 30 },                        # Jumbo Sandwich
+  { move = 0xC324C788, level = 38 },                        # Blast Mine
+]
+
+[[edit.cards]]
+id = 0x700366C9  # DF/GK · forest
+rank = 3
+growth = "normal"
+stats = { kick = 203, control = 180, technique = 181, pressure = 232, physical = 273, intelligence = 248, agility = 204, freedom = 225 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11130010_one_alley_one_family"
+blocks = ["ievr_a_count_back_alley_kickers_team_max3", "ievr_a_techniquepower_self_catch_5", "ievr_a_card_c11130010"]
+icon = "VictoryRoadDeluxe.passive_catch_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11130010"
+passive = "c11130010_one_alley_one_family"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11130010"
+tags = ["wall", "rebel"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11130010"
+passive = "signature_c11130010"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11130010"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]One Alley, One Family[C]\\nPer teammate from [CPASSIVE01]Back Alley Kickers[C] on the pitch:\\n[CPASSIVE01]catch[C] power [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Un callejón, una familia[C]\\nPor cada aliado de [CPASSIVE01]Goleadores del Callejón[C] en el campo:\\npoder de [CPASSIVE01]parada[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Une ruelle, une famille[C]\\nPar allié de [CPASSIVE01]Tireurs des allées sombres[C] sur le terrain :\\npuissance de [CPASSIVE01]arrêt[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Eine Gasse, eine Familie[C]\\nPro Mitspieler von [CPASSIVE01]Back Alley Kickers[C] auf dem Platz:\\n[CPASSIVE01]Fang[C]-Stärke [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Un vicolo, una famiglia[C]\\nPer ogni alleato di [CPASSIVE01]Back Alley Kickers[C] in campo:\\npotenza di [CPASSIVE01]parata[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Um Beco, Uma Família[C]\\nPor cada aliado de [CPASSIVE01]Baderneiros do Beco[C] em campo:\\npoder de [CPASSIVE01]defesa[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]路地裏はひとつの家族[C]\\nピッチ上の[CPASSIVE01]路地裏バックキックス[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]一条小巷，一家人[C]\\n场上每有1名[CPASSIVE01]后街狂徒[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]一條小巷，一家人[C]\\n場上每有1名[CPASSIVE01]後街爆踢隊[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"

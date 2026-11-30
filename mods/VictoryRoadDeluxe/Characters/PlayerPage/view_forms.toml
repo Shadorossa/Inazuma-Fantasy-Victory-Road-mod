@@ -1,0 +1,14 @@
+type = "VRFW.Menu"
+if_mod = "BasicQOL"
+read_order = "4BasicQOL"
+schema = 2
+# The player page's form key: BasicQOL's «Cambiar forma» action (default RS, rebindable) cycles the 3D model's forms
+# (Normal, Miximax, armour, Miximax armour) on the player page's form pages. Read only while
+# BasicQOL is loaded (`if_mod`); without it the model graft reads R3 itself
+# (tools/VRFW/grafts/victoryroaddeluxe_player_model/player_model_forms.toml).
+
+[[add]]
+host = "BasicQOL.view_forms"
+id = "player_page"
+menus = ["personal_plate_menu"]
+action = { lua = "VictoryRoadDeluxe.page_model_view_forms_press" }

@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01008320"  # Carl Penter
+moves = [
+  { move = 0x53CD747F, level = 17 },                        # Tarzan Kick
+  { move = 0x2EBA803A, level = 27 },                        # Dirt Ball
+  { move = 0x574008CD, level = 37 },                        # Kung Fu Fighting
+  { move = 0xB1FBC783, level = 57 },                        # Reflect Buster
+]
+
+[[edit.cards]]
+id = 0xDC8A0A57  # FW/MF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 293, control = 244, technique = 216, pressure = 174, physical = 196, intelligence = 182, agility = 161, freedom = 284 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Carl Penter: Unerring Streak
+[[edit.embed.add]]
+id = "c01008320_unerring_streak"
+blocks = ["ie1_when_duel_won_by_teammate", "ie1_stack_max3_60s", "ie1_techniquepower_self_chain_shoot_3", "ie1_card_c01008320"]
+icon = "VictoryRoadDeluxe.passive_chain_shoot_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01008320"
+passive = "c01008320_unerring_streak"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01008320"
+tags = ["striker", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01008320"
+passive = "signature_c01008320"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01008320"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Unerring Streak[C]\\nWhen a teammate wins a duel:\\n[CPASSIVE01]chain shot[C] power [CPASSIVE01]+3%[C] for 60 s (stacks up to 3 times)"
+description.es = "[CPASSIVE01]Racha certera[C]\\nCuando un compañero gana un duelo:\\npoder de [CPASSIVE01]tiro encadenado[C] [CPASSIVE01]+3 %[C] durante 60 s (acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Série infaillible[C]\\nQuand un coéquipier gagne un duel :\\npuissance de [CPASSIVE01]tir enchaîné[C] [CPASSIVE01]+3 %[C] pendant 60 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Treffsichere Serie[C]\\nWenn ein Mitspieler ein Duell gewinnt:\\n[CPASSIVE01]Kettenschuss[C]-Stärke [CPASSIVE01]+3 %[C] für 60 s (bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Serie infallibile[C]\\nQuando un compagno vince un duello:\\npotenza di [CPASSIVE01]tiro concatenato[C] [CPASSIVE01]+3%[C] per 60 s (cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Sequência certeira[C]\\nQuando um colega ganha um duelo:\\npoder de [CPASSIVE01]remate encadeado[C] [CPASSIVE01]+3%[C] durante 60 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]的確な連続[C]\\n味方のデュエル勝利時：[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]精确连发[C]\\n队友赢得对决时：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]精確連發[C]\\n隊友贏得對決時：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"

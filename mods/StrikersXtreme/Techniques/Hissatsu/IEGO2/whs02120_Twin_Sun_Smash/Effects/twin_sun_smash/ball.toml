@@ -1,0 +1,19 @@
+type = "VRFW.Effect"
+# Twin Sun Smash: in-flight shot aura (the cut-in's sun and its glow on the ball); its objects are frozen built files beside this file.
+schema = 1
+
+[[add]]
+id = "twin_sun_smash"
+base = "ega0075a"
+object = "ev6212ts00/ev6212ts00.objbin"
+
+[[VRFW.EffectShotAura]]
+id = "twin_sun_smash"
+spawn_fade = true
+when = { techniques = ["whs02120"] }
+aura = "twin_sun_smash"
+like = "ega0075a"
+
+[[VRFW.Game.File]]
+folder = "ev6212ts00"
+game_path = "effect/event/ev60/ev6212ts00"

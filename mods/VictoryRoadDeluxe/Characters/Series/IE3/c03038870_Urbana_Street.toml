@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03038870"  # Urbana Street
+moves = [
+  { move = 0x2EBA803A, level = 39 },                        # Dirt Ball
+  { move = 0x6DD736DD, level = 39 },                        # Ribbon Shower
+  { move = 0xAF28F5A0, level = 43 },                        # The Tower
+  { move = 0x49529150, level = 51 },                        # Snake Shot
+]
+
+[[edit.cards]]
+id = 0x7D977A0A  # FW/MF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 296, control = 277, technique = 275, pressure = 150, physical = 149, intelligence = 204, agility = 150, freedom = 217 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03038870_cool_head_of_the_rock"
+blocks = ["ie3_clock_first_third", "ie3_stat_team_intelligence_3", "ie3_card_c03038870"]
+icon = "VictoryRoadDeluxe.passive_intelligence_team_clock"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03038870"
+passive = "c03038870_cool_head_of_the_rock"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03038870"
+tags = ["striker", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03038870"
+passive = "signature_c03038870"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03038870"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Cool Head of the Rock[C]\\nIn the first third of each half:\\nintelligence [CPASSIVE01]+3%[C] for the whole team"
+description.es = "[CPASSIVE01]Cabeza fría de la roca[C]\\nEn el primer tercio de cada parte:\\ninteligencia [CPASSIVE01]+3 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Sang-froid du rocher[C]\\nDans le premier tiers de chaque mi-temps :\\nintelligence [CPASSIVE01]+3 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Kühler Kopf des Felsens[C]\\nIm ersten Drittel jeder Halbzeit:\\nIntelligenz [CPASSIVE01]+3 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Sangue freddo della roccia[C]\\nNel primo terzo di ogni tempo:\\nintelligenza [CPASSIVE01]+3%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Cabeça fria da rocha[C]\\nNo primeiro terço de cada parte:\\ninteligência [CPASSIVE01]+3%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]岩の冷静な頭脳[C]\\n各ハーフの最初の3分の1：\\nチーム全員のインテリジェンス[CPASSIVE01]+3％[C]"
+description.zh_hans = "[CPASSIVE01]岩石之冷静头脑[C]\\n每个半场的最初三分之一：全队智力[CPASSIVE01]+3%[C]"
+description.zh_hant = "[CPASSIVE01]岩石之冷靜頭腦[C]\\n每個半場的最初三分之一：全隊智力[CPASSIVE01]+3%[C]"

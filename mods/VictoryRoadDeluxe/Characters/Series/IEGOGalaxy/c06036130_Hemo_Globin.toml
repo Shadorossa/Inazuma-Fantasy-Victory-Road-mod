@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c06036130"  # Hemo Globin
+moves = [
+  { move = 0xA9062A29, level = 20 },                        # Ultrasonic
+  { move = 0x8B31808E, level = 34 },                        # Wormhole
+  { move = 0x93E8DBF8, level = 38 },                        # Dimensional Hand
+  { move = 0x615A3CDF, level = 53 },                        # Bounce Handler
+]
+
+[[edit.cards]]
+id = 0xA4CDDC15  # GK/MF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 208, control = 208, technique = 262, pressure = 277, physical = 135, intelligence = 254, agility = 149, freedom = 225 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Hemo Globin: Silk Thread
+[[edit.embed.add]]
+id = "c06036130_silk_thread"
+blocks = ["gx_ares_stat_team_control_3", "gx_ares_card_c06036130"]
+icon = "VictoryRoadDeluxe.passive_control_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06036130"
+passive = "c06036130_silk_thread"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06036130"
+tags = ["wall", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06036130"
+passive = "signature_c06036130"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06036130"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Silk Thread[C]\\nControl [CPASSIVE01]+3%[C] for the whole team"
+description.es = "[CPASSIVE01]Hilo de seda[C]\\nControl [CPASSIVE01]+3 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Fil de soie[C]\\nContrôle [CPASSIVE01]+3 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Seidenfaden[C]\\nKontrolle [CPASSIVE01]+3 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Filo di seta[C]\\nControllo [CPASSIVE01]+3%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Fio de seda[C]\\nControlo [CPASSIVE01]+3%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]絹の糸[C]\\nチーム全員のコントロール[CPASSIVE01]+3％[C]"
+description.zh_hans = "[CPASSIVE01]丝线[C]\\n全队控球[CPASSIVE01]+3%[C]"
+description.zh_hant = "[CPASSIVE01]絲線[C]\\n全隊控球[CPASSIVE01]+3%[C]"

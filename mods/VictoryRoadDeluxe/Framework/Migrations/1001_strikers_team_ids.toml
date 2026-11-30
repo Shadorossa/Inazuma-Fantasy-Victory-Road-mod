@@ -1,0 +1,22 @@
+type = "VRFW.Framework.Migration"
+# Inazuma Best Eleven and Inazuma Battle Eleven moved from Inazuma Fantasy to the StrikersSeries part of Victory Road Deluxe: their ids keep the numbers that the id registries and the saves hold.
+schema = 1
+number = 1001
+id = "VictoryRoadDeluxe.strikers_team_ids"
+description = "Inazuma Best Eleven and Inazuma Battle Eleven keep their numbers under the Victory Road Deluxe ids"
+phase = "data"
+
+# Every id registry and save id map: the team, its crest and its texts (keys `<team id>` and `<team id>#...`).
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_id_keep_number"
+space = "all"
+from = "InazumaFantasy.ct_ft_inazuma_best_eleven"
+to = "VictoryRoadDeluxe.ct_ft_inazuma_best_eleven"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_id_keep_number"
+space = "all"
+from = "InazumaFantasy.ct_ft_inazuma_battle_eleven"
+to = "VictoryRoadDeluxe.ct_ft_inazuma_battle_eleven"
+if_target = "keep_target"

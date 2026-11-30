@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c06039090"  # Cross Word Cryptix
+moves = [
+  { move = 0xA9A7000B, level = 1 },                         # Bouncing Bunny
+  { move = 0x05124F07, level = 18 },                        # Fission and Fusion
+  { move = 0xF626F557, level = 34 },                        # Electric Impedance
+  { move = 0x00AF8010, level = 53 },                        # Splitting Hares
+]
+
+[[edit.cards]]
+id = 0x07834EFE  # FW/DF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 258, control = 262, technique = 232, pressure = 204, physical = 167, intelligence = 223, agility = 193, freedom = 301 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c06039090_enigma_s_crossword"
+blocks = ["cs_present_trickster_team", "cs_recasttime_self_minus15", "cs_card_c06039090"]
+icon = "VictoryRoadDeluxe.passive_recast_self_present"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06039090"
+passive = "c06039090_enigma_s_crossword"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06039090"
+tags = ["brain", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c06039090"
+passive = "signature_c06039090"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06039090"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Enigma's Crossword[C]\\nWith a «Trickster» teammate on the pitch:\\nrecast time [CPASSIVE01]-15%[C]"
+description.es = "[CPASSIVE01]Crucigrama del enigma[C]\\nCon un compañero «Ilusionista» en el campo:\\ntiempo de recarga [CPASSIVE01]-15 %[C]"
+description.fr = "[CPASSIVE01]Mots croisés de l'énigme[C]\\nAvec un coéquipier «Illusionniste» sur le terrain :\\ntemps de recharge [CPASSIVE01]-15 %[C]"
+description.de = "[CPASSIVE01]Kreuzworträtsel des Rätsels[C]\\nMit einem «Trickser»-Mitspieler auf dem Platz:\\nAbklingzeit [CPASSIVE01]-15 %[C]"
+description.it = "[CPASSIVE01]Cruciverba dell'enigma[C]\\nCon un compagno «Illusionista» in campo:\\ntempo di ricarica [CPASSIVE01]-15%[C]"
+description.pt = "[CPASSIVE01]Palavras cruzadas do enigma[C]\\nCom um colega «Ilusionista» em campo:\\ntempo de recarga [CPASSIVE01]-15%[C]"
+description.ja = "[CPASSIVE01]謎のクロスワード[C]\\n「トリックスター」の味方がピッチにいる間：\\nリキャスト時間[CPASSIVE01]-15％[C]"
+description.zh_hans = "[CPASSIVE01]谜之填字[C]\\n场上有「幻术师」的队友时：冷却时间[CPASSIVE01]-15%[C]"
+description.zh_hant = "[CPASSIVE01]謎之填字[C]\\n場上有「幻術師」的隊友時：冷卻時間[CPASSIVE01]-15%[C]"

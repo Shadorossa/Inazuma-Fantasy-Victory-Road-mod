@@ -1,0 +1,76 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03038490"  # Placido Cannes
+moves = [
+  { move = 0xA7157B91, level = 13 },                        # Power Shield
+  { move = 0xDA628FD4, level = 26 },                        # Sliding Goal
+  { move = 0xA6D711A6, level = 38 },                        # Full Power Shield
+  { move = 0xBA833662, level = 58 },                        # Million Hands
+]
+
+[[edit.cards]]
+id = 0xEA0EAEE0  # GK/DF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 207, control = 205, technique = 178, pressure = 209, physical = 216, intelligence = 200, agility = 255, freedom = 335 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03038490_shield_of_the_embers"
+blocks = ["ie3_techniquepower_team_block_2_2", "ie3_card_c03038490"]
+icon = "VictoryRoadDeluxe.passive_block_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03038490"
+passive = "c03038490_shield_of_the_embers"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03038490"
+tags = ["wall", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.TechniquePower]]
+id = "ie3_techniquepower_team_block_2_2"
+value = 2
+kinds = ["block"]
+target = "team"
+positions = ["gk"]
+mode = "percent"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03038490"
+passive = "signature_c03038490"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03038490"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Shield of the Embers[C]\\n[CPASSIVE01]Block[C] power [CPASSIVE01]+2%[C] for his team's GKs"
+description.es = "[CPASSIVE01]Escudo del rescoldo[C]\\nPoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+2 %[C]\\npara los porteros de su equipo"
+description.fr = "[CPASSIVE01]Bouclier des cendres ardentes[C]\\nPuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+2 %[C]\\npour les gardiens de son équipe"
+description.de = "[CPASSIVE01]Schild der Restglut[C]\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+2 %[C] für die Torhüter seines Teams"
+description.it = "[CPASSIVE01]Scudo della cenere ardente[C]\\nPotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+2%[C]\\nper i portieri della sua squadra"
+description.pt = "[CPASSIVE01]Escudo das cinzas[C]\\nPoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+2%[C]\\npara os guarda-redes da sua equipa"
+description.ja = "[CPASSIVE01]残り火の盾[C]\\n自チームのGKの[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]残烬之盾[C]\\n己方门将的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]殘燼之盾[C]\\n己方門將的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"

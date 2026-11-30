@@ -26,6 +26,14 @@ stem = "vs_route_town_menu"
   type = "insert_before"
   point = "vs_route_town_menu.FinalizeMenu.RouteNodes"
   source = "rb_common.lua"
+  # the board script's chunk locals VRFW.route_board.LOCALS serves (upvalues once inserted)
+  host_locals = ["n9", "n21", "n11", "flag5", "flag16", "l3", "l5"]
+
+  # a route node with [VRFW.RouteNode.Walk]: Accept walks into its map first (route-board.md §14)
+  [[files.ops]]
+  type = "insert_before"
+  point = "vs_route_town_menu.FinalizeMenu.RouteNodes"
+  source = "rw_walk.lua"
 
   # a command-menu result that is a mod's item (VRFW.route_board.is_command / VRFW.route_board.command): run it; refused = error
   # sound and back to the command menu (the retail retry label)
@@ -150,6 +158,43 @@ stem = "vs_route_town_menu"
 '''
   crc = "none"
 
+  # the keys of a lock piece: as many as the lock has (a [[VRFW.RouteLock]]'s keys, else retail's two), each on its
+  # instance of the keyhole's key slots (rb_common.lua lock pieces, route-board.md §15)
+  [[files.ops]]
+  type = "replace"
+  point = "vs_route_town_menu.OnGateOpen.RouteBoard"
+  text = '''
+  for i = 0, VRFW.route_board.lock_keys(ret3) - 1 do -- VRFW route_board: the lock's keys
+    local gate_open_info, gate_open_info2 = GetGateOpenInfo(ret3, i)
+'''
+  crc = "none"
+
+  [[files.ops]]
+  type = "replace"
+  point = "vs_route_town_menu.UpdateGateKeyholeIcon.RouteBoard"
+  text = '''
+    for i = 0, VRFW.route_board.key_slots() - 1 do -- VRFW route_board: every key slot of the keyhole
+      local gate_key_icon_layer_idx = GetGateKeyIconLayerIdx(a3, i)
+'''
+  crc = "none"
+
+  [[files.ops]]
+  type = "replace"
+  point = "vs_route_town_menu.UpdateGateKeyholeIcon.RouteBoard2"
+  text = '''
+  for i2 = 0, VRFW.route_board.lock_keys(a4) - 1 do -- VRFW route_board: the lock's keys
+    local gate_key_icon_layer_idx2 = GetGateKeyIconLayerIdx(a3, i2)
+'''
+  crc = "none"
+
+  [[files.ops]]
+  type = "replace"
+  point = "vs_route_town_menu.GetGateKeyIconLayerIdx.RouteBoard"
+  text = '''
+  return VRFW.route_board.key_instance(a1, a2) -- VRFW route_board: the keyhole's key slots
+'''
+  crc = "none"
+
   # the rank badge of a chain piece, after the piece's dots
   [[files.ops]]
   type = "insert_before"
@@ -204,6 +249,8 @@ stem = "vs_route_town_command_select_menu"
   type = "insert_before"
   point = "vs_route_town_command_select_menu.FinalizeMenu.RouteNodes"
   source = "rbc_common.lua"
+  # the command menu script's chunk locals VRFW.route_board_commands.LOCALS serves (upvalues once inserted)
+  host_locals = ["n2", "n4", "n6", "n12", "t3", "flag", "flag2"]
 
   # the piece's rows: the mods' filters, then route_nodes' (a node lists only its shown difficulties)
   [[files.ops]]

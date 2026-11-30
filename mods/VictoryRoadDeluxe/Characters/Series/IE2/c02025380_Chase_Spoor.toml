@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c02025380"  # Chase Spoor
+moves = [
+  { move = 0x3D4653B0, level = 15 },                        # Poison Fog
+  { move = 0x79224D8B, level = 27 },                        # Freeze Shot
+  { move = 0x427719AC, level = 34 },                        # Gale Dash
+  { move = 0x1C8CE2B8, level = 41 },                        # God Knows
+]
+
+[[edit.cards]]
+id = 0x9F2773FD  # MF/FW · wind
+rank = 3
+growth = "normal"
+stats = { kick = 247, control = 255, technique = 263, pressure = 194, physical = 182, intelligence = 235, agility = 177, freedom = 301 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Chase Spoor: Half-Time Savings
+[[edit.embed.add]]
+id = "c02025380_half_time_savings"
+blocks = ["ie2_tensioncost_team_minus3", "ie2_card_c02025380"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02025380"
+passive = "c02025380_half_time_savings"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02025380"
+tags = ["brain", "divine"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02025380"
+passive = "signature_c02025380"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02025380"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Half-Time Savings[C]\\nTension cost [CPASSIVE01]-3%[C] for the whole team"
+description.es = "[CPASSIVE01]Ahorro de media parte[C]\\nCoste de tensión [CPASSIVE01]-3 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Économies de mi-temps[C]\\nCoût de tension [CPASSIVE01]-3 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Halbzeit-Sparen[C]\\nSpannungskosten [CPASSIVE01]-3 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Risparmio dell'intervallo[C]\\nCosto tensione [CPASSIVE01]-3%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Poupança do intervalo[C]\\nCusto de tensão [CPASSIVE01]-3%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]ハーフタイムの節約[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
+description.zh_hans = "[CPASSIVE01]中场的节省[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
+description.zh_hant = "[CPASSIVE01]中場的節省[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"

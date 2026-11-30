@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c06030860"  # Khalil Haddaoui
+moves = [
+  { move = 0x7F15DC5F, level = 1 },                         # Desert Drift
+  { move = 0x066442FB, level = 6 },                         # Gusher Crusher
+  { move = 0x414BA9BD, level = 27 },                        # Pincer Pinch
+  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
+]
+
+[[edit.cards]]
+id = 0xF3004C03  # MF/DF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 216, control = 266, technique = 240, pressure = 201, physical = 158, intelligence = 243, agility = 169, freedom = 225 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Khalil Haddaoui: Scorching Jet
+[[edit.embed.add]]
+id = "c06030860_scorching_jet"
+blocks = ["gx_ares_count_shamshir_team_max3", "gx_ares_techniquepower_self_shoot_5", "gx_ares_card_c06030860"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06030860"
+passive = "c06030860_scorching_jet"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06030860"
+tags = ["cannon", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06030860"
+passive = "signature_c06030860"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06030860"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Scorching Jet[C]\\nPer teammate from [CPASSIVE01]Shamshir[C] on the pitch:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Chorro abrasador[C]\\nPor cada aliado de [CPASSIVE01]Cimitarras[C] en el campo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Jet brûlant[C]\\nPar allié de [CPASSIVE01]Sabres Arides[C] sur le terrain :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Sengender Strahl[C]\\nPro Mitspieler von [CPASSIVE01]Shamshir[C] auf dem Platz:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Getto ustionante[C]\\nPer ogni alleato di [CPASSIVE01]Le Scimitarre[C] in campo:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Jato abrasador[C]\\nPor cada aliado de [CPASSIVE01]Cimitarra[C] em campo:\\npoder de [CPASSIVE01]remate[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]灼熱の噴流[C]\\nピッチ上の[CPASSIVE01]シャムシール[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]灼热喷流[C]\\n场上每有1名[CPASSIVE01]波斯弯刀[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]灼熱噴流[C]\\n場上每有1名[CPASSIVE01]波斯彎刀[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"

@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11902070"  # Stewart Vanguard
+moves = [
+  { move = 0xAF28F5A0, level = 13 },                        # The Tower
+  { move = 0x49933AEE, level = 20 },                        # Perfect Tower
+  { move = 0xC42D6F54, level = 30 },                        # Aikido
+  { move = 0x0F4DC9B3, level = 38 },                        # Logicstical Sync
+]
+
+[[edit.cards]]
+id = 0x27A3F179  # MF/DF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 254, control = 254, technique = 278, pressure = 208, physical = 173, intelligence = 255, agility = 171, freedom = 293 }
+cells = { rogue_rarity = 3 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Stewart Vanguard: Relay Tower
+[[edit.embed.add]]
+id = "c11902070_relay_tower"
+blocks = ["ie2_count_noble_team_max3", "ie2_stat_opponents_technique_minus2", "ie2_card_c11902070"]
+icon = "VictoryRoadDeluxe.passive_technique_rival_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11902070"
+passive = "c11902070_relay_tower"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11902070"
+tags = ["brain", "noble"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Count]]
+id = "ie2_count_noble_team_max3"
+trait = "ie2_trait_noble"
+side = "team"
+max = 3
+others = true
+
+[[edit.embed.VRFW.Stat]]
+id = "ie2_stat_opponents_technique_minus2"
+value = -2
+mode = "percent"
+stats = ["technique"]
+target = "opponents"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c11902070"
+passive = "signature_c11902070"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11902070"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Relay Tower[C]\\nPer «Noble» teammate on the pitch:\\ntechnique [CPASSIVE01]-2%[C] for the whole rival team (max 3)"
+description.es = "[CPASSIVE01]Torre de relevo[C]\\nPor cada compañero «Noble» en el campo:\\ntécnica [CPASSIVE01]-2 %[C] para todo el equipo rival (máx. 3)"
+description.fr = "[CPASSIVE01]Tour relais[C]\\nPar coéquipier «Noble» sur le terrain :\\ntechnique [CPASSIVE01]-2 %[C] pour toute l'équipe adverse (max 3)"
+description.de = "[CPASSIVE01]Relaisturm[C]\\nPro «Adel»-Mitspieler auf dem Platz:\\nTechnik [CPASSIVE01]-2 %[C] für das ganze gegnerische Team (max. 3)"
+description.it = "[CPASSIVE01]Torre di collegamento[C]\\nPer ogni compagno «Nobile» in campo:\\ntecnica [CPASSIVE01]-2%[C] per tutta la squadra avversaria (max 3)"
+description.pt = "[CPASSIVE01]Torre de retransmissão[C]\\nPor cada colega «Nobre» em campo:\\ntécnica [CPASSIVE01]-2%[C] para toda a equipa adversária (máx. 3)"
+description.ja = "[CPASSIVE01]中継タワー[C]\\nピッチ上の「貴族」の味方1人につき：\\n相手チーム全員のテクニック[CPASSIVE01]-2％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]中继塔[C]\\n场上每有1名「贵族」的队友：对方全队技术[CPASSIVE01]-2%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]中繼塔[C]\\n場上每有1名「貴族」的隊友：對方全隊技術[CPASSIVE01]-2%[C]\\n（最多3名）"

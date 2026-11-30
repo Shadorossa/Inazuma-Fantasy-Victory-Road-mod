@@ -1,0 +1,4070 @@
+# VRFW › game profile v7.2.1 › functions (docs/framework/game-build.md).
+type = "VRFW.GameProfile"
+schema = 1
+
+[[function]]
+name = "Transform.AbilityListBuildItems"
+pattern = "4C 8B DC 55 56 49 8D 6B A1 48 81 EC D8 00 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 27 0F B6 91 14 67 02 00 48 8B F1 80 FA 0B"
+rva = 0x100C8C0
+steal = 0x10
+arguments = ["ptr"]
+doc = "CMenuListViewAbility::BuildItems(view): the rows of the tab shown, at view + 0x19F10 (16 bytes each, item id at +4), count at view + 0x26710"
+
+[[function]]
+name = "Render.MenuModelSetChara"
+pattern = "48 89 5C 24 10 56 48 83 EC 20 4C 8B 89 18 01 00 00 48 8B F2 48 8B D9 4D 85 C9 0F 84 ?? ?? ?? ?? 44 3B 81 ?? ?? ?? ?? 0F 83 ?? ?? ?? ?? 8B 0A 41 8B C0 48 89 7C 24 ?? 48 8D 3C 40 33 C0 48 C1 E7 07 42 81 64 0F ?? 00 00 FF FF 66 42 89 44 0F ?? 42 89 4C 0F ?? 42 89 44 0F ??"
+rva = 0x10481A0
+steal = 0x11
+doc = "v7.2.1: the same function and prologue (the menu component +0x118 as before)"
+
+[[function]]
+name = "Render.MenuModelSetLook"
+pattern = "4C 8B DC 53 56 41 56 41 57 48 81 EC 98 00 00 00"
+rva = 0x1049F80
+steal = 0x10
+
+[[function]]
+name = "Image.BuildFaceIconComposite"
+pattern = "48 89 5C 24 18 55 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 ?? ?? ?? ?? 48 81 EC 50 04 00 00"
+rva = 0x1057820
+steal = 0xE
+arguments = ["ptr", "ptr"]
+returns = "ptr"
+doc = "v7.2.1: the frame grew by 0x10 (sub rsp, 450h); the first 16 bytes are unchanged"
+
+[[function]]
+name = "Image.FaceIconSlotDraw"
+pattern = "48 89 5C 24 10 56 48 83 EC 30 48 8B F1 48 89 7C 24 40 8B 4A 30 48 8B DA 33 C0 48 8D 96 94 00 00 00"
+rva = 0x105C280
+steal = 0x12
+arguments = ["ptr", "ptr"]
+returns = "u64"
+doc = "u64(icon component, request): finds or rebuilds the icon slot of a request; request +0x34 id (item id of an item icon), +0x38 item category, +0x3C sprite / key, +0x50 icon mode (0 = an item or plain sprite)"
+
+[[function]]
+name = "Image.BuildFaceIconRequest"
+pattern = "48 8B C4 48 89 58 08 48 89 70 10 48 89 78 18 55 41 54 41 55 41 56 41 57 48 8D 68 A8 48 81 EC 30 01 00 00 0F 29 70 C8"
+rva = 0x105C730
+steal = 0x10
+
+[[function]]
+name = "BattleBay.EnjoyMenuUpdate"
+anchor = { class = "game::EnjoySelectTeamMenu", slot = 3, slots = [70, 70], check = "48 89 5C 24 ?? 48 89 74 24 ?? 48 89 7C 24 ?? 55 41 54 41 55 41 56 41 57 48 8D AC 24 ?? ?? ?? ?? 48 81 EC A0 04 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 ?? ?? ?? ?? 48 8B F9 E8 ?? ?? ?? ?? 48 8D B7 ?? ?? ?? ?? 4C 8D A6 ?? ?? ?? ??" }
+rva = 0x1071A60
+
+[[function]]
+name = "BattleBay.EnjoyMenuBack"
+anchor = { class = "game::EnjoySelectTeamMenu", slot = 28, slots = [70, 70], check = "40 55 56 57 41 57 48 8B EC 48 83 EC 68 8B 02 4C 8B FA 48 8D 55 30 89 45 30 45 33 C0 48 8B F9 E8 ?? ?? ?? ?? 48 8B F0 48 85 C0 0F 84 ?? ?? ?? ?? 41 8B 0F 48 89 5C 24 60 81 F9 F6 71 54 06" }
+rva = 0x1073080
+
+[[function]]
+name = "BattleBay.EnjoyMenuDecide"
+anchor = { class = "game::EnjoySelectTeamMenu", slot = 43, slots = [70, 70], check = "48 89 5C 24 10 55 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 70 FF FF FF 48 81 EC 90 01 00 00 0F 29 B4 24 80 01 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 70 45 8B F8 44 89 7C 24 58 4C 8B EA 48 89 54 24 68 48 8B F1 8B 02 89 44 24 40 45 33 C0 48 8D 54 24 40 E8 ?? ?? ?? ??" }
+rva = 0x1073620
+arguments = ["ptr", "ptr", "u32"]
+
+[[function]]
+name = "BattleBay.EnjoyMenuCtor"
+pattern = "48 89 4C 24 08 55 53 56 57 41 54 41 55 41 56 41 57 48 8B EC 48 83 EC 48 48 8B F1 E8 ?? ?? ?? ?? 66 C7 81 ?? ?? 00 00 00 00 C6 81 ?? ?? ?? ?? 00 BB FF FF FF FF 89 99 ?? ?? ?? ??"
+rva = 0x10755A0
+steal = 0xF
+
+[[function]]
+name = "Menu.Open"
+anchor = { class = "game::CMenuController", slot = 7, slots = [15, 15], check = "48 89 5C 24 10 55 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 B0 FE FF FF 48 81 EC 50 02 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 40 01 00 00" }
+rva = 0x10EB300
+steal = 16
+
+[[function]]
+name = "Menu.Close"
+pattern = "48 89 5C 24 08 57 48 83 EC 20 48 8B 1D ?? ?? ?? ?? 0F B6 FA 8B D1 48 8D 4B 08"
+rva = 0x4FA140
+steal = 0x11
+relocs = [{ at = 0xD, next = 0x11 }]
+arguments = ["u32", "bool"]
+returns = "void"
+doc = "void CloseMenu(u32 nameHash, bool animate): the call of CMND_CLOSE_MENU_OBJECT; the live menu looked up in [Menu.Controller] + 8"
+
+[[function]]
+name = "Image.RefreshCharaFaceIcons"
+pattern = "48 89 5C 24 08 57 48 83 EC 30 B2 01 48 8B D9 E8 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? BF 01 00 00 00"
+rva = 0x110D750
+
+[[function]]
+name = "Item.GetItemPopup"
+pattern = "48 89 74 24 18 48 89 7C 24 20 55 48 8D 6C 24 A9 48 81 EC E0 00 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 47 48 8B F1 B9 73 9B 15 DE E8"
+rva = 0x110DE60
+steal = 0x10
+
+[[function]]
+name = "Item.ShopSlotType"
+pattern = "83 C2 F6 81 FA DC 00 00 00 0F 87 ?? ?? ?? ?? 48 63 C2 48 8D 15 ?? ?? ?? ?? 0F B6 84 02 ?? ?? ?? ?? 8B 8C 82"
+rva = 0x1199130
+# 9 = add edx, -10; cmp edx, 0DCh (the next one, ja, is relative).
+steal = 9
+arguments = ["ptr", "u16", "u16"]
+returns = "u32"
+doc = "u32(ptr unused, u16 item category, u16 item sub-kind): the shop list slot type (game tab) an item kind lists in (16 special moves, 17 auras, 1 other items; a jump table over category - 10, up to 0xDC)"
+
+[[function]]
+name = "Item.IconSprite"
+pattern = "0F B7 C2 4C 8B C9 83 C0 F6 3D D2 00 00 00 0F 87 ?? ?? ?? ?? 4C 8D 15 ?? ?? ?? ?? 48 98"
+rva = 0x10FA3C0
+steal = 14
+doc = "ptr(u32* sprite, u16 item category, u16 item sub-kind): writes the name hash of the icon sprite of an item kind at sprite (a jump table over category - 10, up to 0xD2)"
+
+[[function]]
+name = "Technique.OpenSkillTelop"
+pattern = "48 89 5C 24 08 57 48 83 EC 50 48 8B 1D ?? ?? ?? ?? 48 8D 05 ?? ?? ?? ?? 33 FF 48 89 44 24 38 48 89 7C 24 40 66 89 7C 24 48 48 85 DB 0F 84 ?? ?? ?? ?? 8B 01 BA D5 06 B5 30"
+rva = 0x111BDF0
+arguments = ["ptr"]
+
+[[function]]
+name = "Telop.RowMargins"
+# v7.2.1 0xE4E940: the same code, its root field +0x988 instead of +0x980 (wildcard)
+pattern = "48 89 5C 24 10 44 88 4C 24 20 55 56 57 41 54 41 55 41 56 41 57 48 83 EC 20 48 8B FA 49 8B D8 8B 11 85 D2 0F 84 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 44 8B C2 48 8D 54 24 60 4C 8B A8 ?? ?? ?? ?? 49 8D 4D 50 E8"
+rva = 0xE4E940
+# 15 = mov [rsp+10h], rbx; mov [rsp+20h], r9b; push rbp / rsi / rdi / r12
+steal = 0xF
+arguments = ["ptr", "ptr", "ptr", "u8"]
+returns = "bool"
+doc = "bool (const u32* row, i32* left, i32* right, u8 eldorado): the margins of a skill_telop_info_config row in the text language; its one caller, the event command that opens a move's title (0xF45FA0), passes the row of the playing event's move and places the title and the grade badge soccer10_01_lv<n> by them"
+
+[[function]]
+name = "Technique.HudSetupAuraSlot"
+pattern = "40 55 53 56 57 48 8D 6C 24 B8 48 81 EC 48 01 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 30 8B D9"
+rva = 0x111D4C0
+# 17 = push rbp / rbx / rsi / rdi; lea rbp, [rsp-48h]; sub rsp, 148h
+steal = 0x11
+doc = "v7.2.1: the same four arguments (chara, actor handle, &move, aura slot)"
+
+[[function]]
+name = "Technique.HudSetupSkillRow"
+pattern = "40 55 56 57 48 8D AC 24 60 FF FF FF 48 81 EC A0 01 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 80 00 00 00 8B F9 48 8B F2"
+rva = 0x111DF50
+steal = 0x13
+
+[[function]]
+name = "Field.ReserveCurrentVsRoute"
+pattern = "40 53 48 83 EC 50 E8 ?? ?? ?? ?? 33 DB 48 89 5C 24 28 66 89 5C 24 40 E8 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? 48 8D 54 24 20 89 44 24 20 89 5C 24 24 C7 44 24 34 01 00 00 00 48 C7 44 24 38 49 DD AB 09"
+rva = 0x1126280
+
+[[function]]
+name = "Technique.RefreshControlCommandHud"
+pattern = "40 55 53 56 48 8B EC 48 81 EC 80 00 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 F0 48 8B D9"
+rva = 0x11373C0
+
+[[function]]
+name = "Menu.SceneArchiveSelectedValid"
+anchor = { class = "game::CMenuListViewSceneArchive", slot = 69, slots = [79, 79], check = "8B 81 1C 04 00 00 3D 80 00 00 00 73 0F 48 8D 0C 81 48 81 C1 E0 01 00 00 0F 95 C0 C3" }
+rva = 0x118F600
+
+[[function]]
+name = "Option.SettingMenuSetTab"
+anchor = { class = "game::CMenuListViewSetting", slot = 71, slots = [79, 79], check = "40 53 48 83 EC 20 8B C2 48 8B D9 8B 94 81 A4 73 00 00 89 91 D4 73 00 00" }
+rva = 0x1190460
+
+[[function]]
+name = "Option.SettingMenuGetTabCount"
+anchor = { class = "game::CMenuListViewSetting", slot = 68, slots = [79, 79], check = "8B 81 A0 73 00 00 C3 CC" }
+rva = 0x11904D0
+
+[[function]]
+name = "Option.SettingRowWrite"
+pattern = "4C 8B D1 48 85 D2 0F 84 50 03 00 00 83 3A 00 0F 84 47 03 00 00 48 8B 05 ?? ?? ?? ?? 44 8B 4A 20 44 03 4A 1C"
+rva = 0x1191520
+steal = 0x15
+relocs = [{ at = 0x8, next = 0xC }, { at = 0x11, next = 0x15 }]
+arguments = ["ptr", "ptr"]
+
+[[function]]
+name = "Option.SettingRowRead"
+pattern = "45 33 C0 48 85 D2 0F 84 ?? ?? ?? ?? 44 39 02 0F 84 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 4C 8B 88 ?? ?? ?? ?? 8B 42 ?? FF C8"
+rva = 0x1191A00
+steal = 0x15
+relocs = [{ at = 0x8, next = 0xC }, { at = 0x11, next = 0x15 }]
+arguments = ["ptr", "ptr"]
+
+[[function]]
+name = "Option.SettingMenuGetItemCount"
+anchor = { class = "game::CMenuListViewSetting", slot = 67, slots = [79, 79], check = "48 63 81 D4 73 00 00 8B 84 81 C0 73 00 00 C3" }
+rva = 0x1195330
+
+[[function]]
+name = "Menu.VsCpuListSetTab"
+anchor = { class = "game::CMenuListViewSoccerVsCpu", slot = 71, slots = [79, 79], check = "48 89 5C 24 08 57 48 83 EC 20 4C 8D 89 10 16 00 00 33 FF 48 8B D9 41 88 51 04 48 81 C1 E0 01 00 00 48 8D 91 1C 08 00 00 89 79 08" }
+rva = 0x11AEC00
+arguments = ["ptr", "u8"]
+returns = "bool"
+
+[[function]]
+name = "Item.DropRateListBuildTab"
+pattern = "40 55 41 57 48 8D AC 24 18 FF FF FF 48 81 EC E8 01 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 A0 00 00 00 80 B9 38 C7 0E 00 00 4C 8B F9 44 8B CA 48 89 4C 24 60 74 0C C6 81 38 C7 0E 00 00 E8 ?? ?? ?? ?? 41 8B 87 20 C7 0E 00 83 F8 0B 0F 87 ?? ?? ?? ?? 41 83 F9 05 0F 83 ?? ?? ?? ?? 48 89 BC 24 D8 01 00 00 49 8D 0C 81 48 03 C8 4C 89 B4 24 C0 01 00 00 48 69 F9 04 3F 00 00"
+rva = 0x1229A10
+steal = 0x13
+
+[[function]]
+name = "Item.SpiritMayDrop"
+pattern = "48 89 5C 24 10 48 89 74 24 18 57 48 83 EC 40 41 0F B6 F8 48 8B F2 83 F9 05 0F 85 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 8B 98 ?? ?? ?? ?? 48 8B CB 48 8B 03 FF 50 ??"
+rva = 0x15F48E0
+steal = 0xF
+doc = "v7.2.1: the same function and prologue"
+
+[[function]]
+name = "Item.SpiritOddsLoad"
+pattern = "44 88 4C 24 20 53 55 56 57 41 54 41 55 41 56 41 57 48 83 EC 28 45 0F B6 F8 4C 8D A9 B0 01 00 00 4C 8B D2 4C 8B E1 BF 43 50 FF C8 48 8D 15 ?? ?? ?? ?? BE B8 07 A1 3D 41 B8 6F 31 F1 26"
+rva = 0x15F7BB0
+steal = 0x15
+doc = "v7.2.1: a game row's spirit odds into the drop state (col 29 / 31 / 33); [[VRFW.SpiritDropRule]]"
+
+[[function]]
+name = "Item.SpiritOddsLoadMatch"
+pattern = "44 88 4C 24 20 53 55 56 57 41 54 41 55 41 56 41 57 48 83 EC 28 45 0F B6 E8 4C 8B E2 4C 8B F1 BF 1C 9C E9 43 BE 66 51 24 0F BD 9A CC CF AA BB DC 99 77 20"
+rva = 0x15F9720
+steal = 0x15
+doc = "v7.2.1: the match result's spirit odds and roll count into the drop state; [[VRFW.SpiritDropRule]]"
+
+[[function]]
+name = "Item.SpiritTableLoad"
+pattern = "44 88 44 24 18 48 89 54 24 10 48 89 4C 24 08 55 53 56 57 41 54 41 55 41 56 41 57 48 8D 6C 24 E1 48 81 EC D8 00 00 00 41 0F B6 F8 40 80 FF 07 0F 83 ?? ?? ?? ?? 4C 8D A9 B0 01 00 00"
+rva = 0x15F6B90
+doc = "v7.2.1: one m_spiritDropTableList row into a drop state slot (called by [[VRFW.SpiritDropRule]])"
+
+[[function]]
+name = "Item.SpiritPick"
+pattern = "44 89 4C 24 20 44 89 44 24 18 48 89 54 24 10 55 53 56 57 41 54 41 55 41 56 41 57 48 8B EC 48 83 EC 38 45 33 ED 41 8B D9 48 8B FA 4C 8B F9 44 89 2A 44 38 6D 68 75 ??"
+rva = 0x15F3C70
+steal = 0x15
+doc = "v7.2.1: the drop roll's spirit candidates and the even pick"
+
+[[function]]
+name = "Item.SpiritCandidatesBuild"
+pattern = "48 8B C4 89 50 10 55 41 55 41 57 48 8D 68 A1 48 81 EC A0 00 00 00 83 B9 3C 08 00 00 00 45 0F B6 E8 44 88 45 C7 4C 8B F9 48 89 4D CF 0F 85 ?? ?? ?? ?? 83 B9 40 17 00 00 00 0F 85"
+rva = 0x15F29E0
+steal = 0x16
+
+[[function]]
+name = "Item.DropRateListUpdateItem"
+pattern = "40 55 56 57 41 56 41 57 48 8D 6C 24 C9 48 81 EC 00 01 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 27 48 8B 01 48 8B F2 45 0F B6 F9 48 8B F9 45 8B F0 FF 90 18 02 00 00"
+rva = 0x122A080
+steal = 0x14
+
+[[function]]
+name = "Route.TownUpdate"
+anchor = { class = "game::CVSRouteTownMenu", slot = 3, slots = [69, 69], check = "48 8B C4 55 56 57 41 56 48 8D 68 A1 48 81 EC A8 00 00 00 0F 29 78 B8 48 8B F9 44 0F 29 40 A8 44 0F 29 48 98 E8 ?? ?? ?? ?? 45 33 C0 C7 45 67 32 F5 E7 10" }
+rva = 0x1232400
+arguments = ["ptr"]
+
+[[function]]
+name = "BattleBay.SessionRead"
+pattern = "48 8B 15 ?? ?? ?? ?? 8B 82 10 24 00 00 85 C0 74 47 FF C8 0F B6 84 10 14 24 00 00 3C 02 73 39 48 69 C0 08 12 00 00 48 03 C2 74 2D 48 8B 50 78"
+rva = 0x124B410
+
+[[function]]
+name = "Net.IsSession"
+pattern = "48 8B 15 ?? ?? ?? ?? 8B 82 10 24 00 00 85 C0 74 27 FF C8 0F B6 84 10 14 24 00 00 3C 02 73 19 48 69 C0 08 12 00 00 48 03 C2 74 0D 0F B6 80 00 12 00 00 C0 E8 02 24 01 C3 32 C0 C3 CC CC CC CC CC CC CC CC"
+rva = 0x124B480
+returns = "bool"
+
+[[function]]
+name = "Net.ReceiveAlloc"
+pattern = "48 89 5C 24 08 57 48 83 EC 20 0F B7 81 C2 00 00 00 8B FA 48 8B D9 66 39"
+rva = 0x1264E70
+
+[[function]]
+name = "Net.PacketSend"
+pattern = "48 89 5C 24 08 48 89 74 24 10 48 89 7C 24 18 41 56 48 83 EC 60 80 B9 28"
+rva = 0x1265380
+steal = 0xF
+
+[[function]]
+name = "Net.BlobSend"
+pattern = "40 55 53 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 48 FC FF FF 48 81 EC B8 04 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 A0 03 00 00 45 8B F1"
+rva = 0x1265D70
+steal = 0x15
+
+[[function]]
+name = "Net.GameStep"
+pattern = "48 89 5C 24 08 48 89 74 24 10 57 48 81 EC 80 00 00 00 48 8B F9 0F 29 74"
+rva = 0x1279D60
+steal = 0x12
+
+[[function]]
+name = "Net.BlobReceive"
+pattern = "B8 98 34 00 00 E8 ?? ?? ?? ?? 48 2B E0 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 80 34 00 00 4C 8B 59 18"
+rva = 0x127B440
+
+[[function]]
+name = "Net.Dispatch"
+pattern = "4C 8B DC 55 53 56 57 41 57 49 8D AB E8 FD FF FF 48 81 EC F0 02 00 00 41 0F 29 7B B8"
+rva = 0x13038E0
+
+[[function]]
+name = "Net.StopOnline"
+pattern = "48 89 5C 24 08 48 89 74 24 10 48 89 7C 24 18 55 41 54 41 55 41 56 41 57 48 8B EC 48 83 EC 70 0F 29 74 24 60 4C 8B F1 33 F6 89 B1 E8 05 00 00"
+rva = 0x130D390
+steal = 0xF
+
+[[function]]
+name = "Net.StartOnline"
+pattern = "48 89 5C 24 10 55 56 57 41 54 41 55 41 56 41 57 48 8B EC 48 83 EC 70 4C 8B FA 48 8B F9 80 B9 AB 01 00 00 00 0F 85"
+rva = 0x130DD80
+steal = 0x10
+
+[[function]]
+name = "Scene.SetGamePause"
+pattern = "40 53 48 83 EC 30 0F B6 05 ?? ?? ?? ?? 0F B6 DA 88 15 ?? ?? ?? ?? 3A C2 74 39 0F B6 CA E8"
+rva = 0x1408E60
+
+[[function]]
+name = "Scene.RpgInitState"
+anchor = { class = "game::InitState", slot = 2, slots = [4, 4], check = "48 8B C4 48 89 58 18 55 56 57 41 54 41 55 41 56 41 57 48 8D A8 28 F1 FF FF 48 81 EC A0 0F 00 00 0F 29 70 B8 0F 29 78 A8 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 70 0E 00 00 48 8B 05 ?? ?? ?? ?? 4C 8B EA 4C 8B 3D ?? ?? ?? ?? 4C 8B E1 48 89 54 24 28 48 85 C0 0F 84 ?? ?? ?? ?? 80 B8 5D 04 00 00 00" }
+rva = 0x142F360
+steal = 0x12
+arguments = ["ptr", "ptr"]
+returns = "u8"
+
+[[function]]
+name = "Scene.RpgMoveMainUpdate"
+anchor = { class = "game::MoveMainState", slot = 2, slots = [4, 4], check = "48 89 5C 24 18 55 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 F0 FE FF FF 48 81 EC 10 02 00 00 0F 29 B4 24 00 02 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 F0 00 00 00 4C 8B E2 4C 8B F9" }
+rva = 0x142A000
+steal = 0x10
+arguments = ["ptr", "ptr"]
+returns = "u8"
+
+[[function]]
+name = "Scene.RpgReserveMenu"
+pattern = "48 83 EC 58 8B 02 45 33 C9 4C 8B C1 4C 89 4C 24 24"
+rva = 0x1430040
+arguments = ["ptr", "ptr", "f32"]
+doc = "ReserveMenu(rpg state machine, u32* menu name crc, f32 fade seconds): the rpg scene's own way into a root menu (InitState 0x142F360 calls it for the menu at [g_gameState]+0x2730): the menu requested with kind 4 and the fade, the machine's next state 8 (MenuState); docs/plans/modes-hub-team-photo.md §3"
+
+[[function]]
+name = "Scene.RpgTitleMenuUpdate"
+anchor = { class = "game::TitleMenuState", slot = 2, slots = [4, 4], check = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 0F B6 51 10 48 8B F1 40 B7 01 83 EA 01 0F 84 ?? ?? ?? ?? 83 EA 01 0F 84" }
+rva = 0x1418830
+steal = 0xF
+arguments = ["ptr", "ptr"]
+returns = "u8"
+
+[[function]]
+name = "Scene.Create"
+pattern = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 40 48 83 3D ?? ?? ?? ?? 00"
+rva = 0x143E2B0
+steal = 0xF
+arguments = ["ptr", "ptr", "u32", "ptr"]
+returns = "ptr"
+
+[[function]]
+name = "Game.Reset"
+pattern = "48 81 EC 88 01 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 70 01 00 00 48 8D 54 24 20 C7 44 24 20 13 5A C7 E5 E8"
+rva = 0x143E830
+
+[[function]]
+name = "Clock.GameTime"
+pattern = "48 8B 05 ?? ?? ?? ?? F3 0F 10 0D ?? ?? ?? ?? 48 8B 88 C8 69 00 00 F3 0F 10 91 68 40 01 00 0F 2E D1 F3 0F 10 81 64 40 01 00 74 03 0F 28 C2 F3 0F 10 91 5C 81 02 00"
+rva = 0xEB30B0
+steal = 0xF
+relocs = [{ at = 0x3, next = 0x7 }, { at = 0xB, next = 0xF }]
+returns = "f32"
+# Writes only rax, rcx, xmm0-xmm2; callers read rdx (0xEB3E5B), r8 (0xC64F01), r9 (0xC651E6), r10 (0xE48838), xmm4 (0xC650DE) after it.
+caller_keeps = ["rdx", "r8", "r9", "r10", "xmm4"]
+doc = "f32 (): the game clock in units of 12 s (300 = 1 h): play data [[g_gameRoot]+0x69C8]+0x14064, or the last set of its overrides +0x14068 (map), +0x2815C, +0x28158, +0x28154, +0x28150 (FLT_MAX = unset); 24 callers: the light request, the time zone (CMND_GET_GAME_TIME_ZONE), the map BGM conditions (GetTimeHour), the NPC appearances"
+
+[[function]]
+name = "Light.ApplyGameTime"
+pattern = "48 89 5C 24 08 48 89 74 24 10 48 89 7C 24 18 55 48 8B EC 48 81 EC 80 00 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 F0 48 8B 05 ?? ?? ?? ?? 48 8B 3D ?? ?? ?? ?? 48 8B 98 38 03 00 00 48 8B CB"
+rva = 0x17C3210
+doc = "void (): the field light and sky of the current map for the game clock now: builds the light request (hours = GetGameTime x 12 / 3600, FUN_140e48670) and applies it through the light manager DAT_14220d698 (0xFCA860, 0xFC9F80(.., 1, 0), 0xFCB7F0); the engine blends the map_light_set keyframes over their lightFadeTime / skyFadeTime windows. No direct callers (a vtable / event entry)"
+
+[[function]]
+name = "Match.InPlayUpdate"
+anchor = { class = "game::soccerscene::InPlayState", slot = 2, slots = [4, 4], check = "48 89 6C 24 20 56 57 41 56 48 83 EC 60 4C 8B 35 ?? ?? ?? ?? 48 8B FA 48 8B 2D ?? ?? ?? ?? 4D 85 F6 48 8B F1 41 0F 94 C0" }
+rva = 0x14504B0
+
+[[function]]
+name = "Anim.ResetCharaAction"
+pattern = "48 83 EC 58 48 8B 05 ?? ?? ?? ?? 48 89 5C 24 60 48 89 74 24 68 8B D9 48 85 C0 74 1C 80 B8 90 05 00 00 02 75 13"
+rva = 0x1468D70
+
+[[function]]
+name = "Ai.ManagerUpdate"
+pattern = "48 8B C4 55 48 83 EC 70 48 8B 29 0F 29 70 B8 0F 28 F1 48 85 ED 0F 84 B0 01 00 00"
+rva = 0x146E9D0
+steal = 0xF
+
+[[function]]
+name = "Ai.CharaUpdateInDuel"
+pattern = "F3 0F 11 4C 24 10 4C 8B DC 55 56 57 41 55 48 8B EC 48 83 EC 78 49 8B F1 49 8B F8 4D 85 C0"
+rva = 0x1474EF0
+
+[[function]]
+name = "Ai.CharaUpdateInPlay"
+pattern = "4D 85 C0 0F 84 ?? ?? ?? ?? 53 41 55 48 83 EC 68 41 83 B8 ?? ?? ?? ?? 00 49 8B D8 4C 8B E9"
+rva = 0x1475860
+
+[[function]]
+name = "Ai.ManagerRead"
+pattern = "48 8B 05 ?? ?? ?? ?? 33 D2 4C 8B 00 4D 85 C0 75 0F"
+rva = 0x1489DA0
+
+[[function]]
+name = "Effect.SkillShootBallAuraCallback"
+pattern = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 4C 8B 0D ?? ?? ?? ?? 41 8B"
+rva = 0x14AE980
+
+[[function]]
+name = "Effect.ShootBallAuraCallback"
+pattern = "40 53 48 83 EC 40 4C 8B 0D ?? ?? ?? ?? 4D 85 C9 0F 84 47 01 00 00 48 85"
+rva = 0x14AEC10
+
+[[function]]
+name = "Ball.EffectState"
+pattern = "48 89 54 24 10 48 89 4C 24 08 53 55 56 57 41 54 41 55 41 56 41 57 48 83 EC 58 4C 8B F9 33 C9 8B F1 8B E9 8B F9 8B D9 41 8B 87 E8 15 00 00"
+rva = 0x14B1040
+# 14 = two mov [rsp+x], reg; push rbx / rbp / rsi / rdi (as v7.1.2)
+steal = 0xE
+doc = "v7.2.1: the same two arguments and ball fields (+0x1730 trail, +0x1734 aura written last); g_gameRoot is loaded at +0x107 and the trail tables (0x1E98498 / 0x1E984B8) at +0x139 / +0x14A"
+
+[[function]]
+name = "Effect.BallGrounding"
+pattern = "40 53 48 81 EC 10 01 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 E0 00 00 00 83 B9 60 16 00 00 00 48 8B D9 0F 84"
+rva = 0x14B16C0
+
+[[function]]
+name = "Ball.ClearEffects"
+pattern = "48 89 5C 24 08 57 48 83 EC 20 48 8B F9 48 8B 89 10 17 00 00 48 85 C9 74 0C 48 8D 97 20 17 00 00 E8 ?? ?? ?? ?? 48 8B 8F 18 17 00 00 C7 87 20 17 00 00 FF FF FF FF"
+rva = 0x14B0B50
+arguments = ["ptr"]
+doc = "BallClearEffects(ball): the game's own end of the ball's effects: the status effect at +0x1720 removed, the trigger requests of the effect controller ([ball+0x1718]+0xD0) wiped, the ids +0x1730..+0x173C set to 0; retail runs it when the ball leaves the shot state, on a mover hit and on a hit inside the goal"
+
+[[function]]
+name = "Ball.EffectUpdate"
+pattern = "48 89 5C 24 18 55 56 57 41 56 41 57 48 83 EC 50 0F 29 74 24 40 4C 8B F2 48 8B F9 45 33 FF 4C 39 B9 10 17 00 00 75 51"
+rva = 0x14B1930
+steal = 0x10
+
+[[function]]
+name = "Ball.Command"
+# BallCommand(ball, cmd): the generic ball command (shot launch, passes, deflections); technique_engine block_return
+pattern = "40 55 53 57 48 8D 6C 24 B9 48 81 EC C0 00 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 37 0F B6 82 AC 00 00 00 48 8B FA 48 8B D9 84 C0"
+rva = 0x14B0250
+steal = 0x10
+
+[[function]]
+name = "Ball.FieldWallSet"
+# FieldWallSet(mover): turns the free-ball mover's wall box on, sized to the pitch plus the ball radius (retail, no callers); rule_api ball_walls calls it.
+pattern = "48 89 5C 24 08 57 48 83 EC 30 48 8B 1D ?? ?? ?? ?? 48 8B F9 48 85 DB"
+rva = 0x14BDA70
+
+[[function]]
+name = "Ball.MoverStart"
+# MoverStart(mover, kick): the free-ball mover's start for one kick (vtable slot 0): resets the wall box, sets it for kick flag 0x400000; rule_api ball_walls post-hooks it.
+anchor = { class = "game::BallMoveNormal", slot = 0, slots = [11, 11], check = "48 89 5C 24 10 57 48 83 EC 30 48 8B 01 48 8B FA 48 8B D9 FF 50 08" }
+rva = 0x14BE7F0
+steal = 0x10
+
+[[function]]
+name = "Ball.Tick"
+# BallTick(ball): the ball object's per-frame update (vtable); services::ball_hold skips it while a hold is on.
+anchor = { class = "game::BallComponent", slot = 9, slots = [55, 55], check = "40 55 53 48 8D 6C 24 B1 48 81 EC E8 00 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 27 44 0F B6 99 28 19 00 00 48 8B D9 41 F6 C3 01 75 0A E8" }
+rva = 0x14B6520
+steal = 0xF
+
+[[function]]
+name = "Shot.MotionBuild"
+pattern = "4C 8B DC 49 89 5B 20 55 56 57 41 54 41 55 49 8D AB 38 FF FF FF 48 81 EC A0 01 00 00 41 0F 29 7B B8 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 50 8B 81 98 00 00 00"
+rva = 0x14C4980
+
+[[function]]
+name = "Ball.MultiBezierSegment"
+anchor = { class = "game::BallMoveMultiBezier", slot = 12, slots = [13, 13], check = "48 89 5C 24 08 57 41 80 78 08 00 4D 8B D0 48 8B FA 48 8B D9 74 ?? 44 0F B7 0D ?? ?? ?? ?? 48 8D 81 FA 10 00 00" }
+rva = 0x14B8D40
+
+[[function]]
+name = "Ball.ChainRecord"
+pattern = "48 8B 05 ?? ?? ?? ?? 48 85 C0 74 ?? 48 8B 88 ?? ?? ?? ?? 48 85 C9 74 ?? 4C 8D 41 ?? 8B 49 ?? 85 C9 74 ?? 41 8B 00 FF C8 03 C8 B8 67 66 66 66 F7 E9 D1 FA 8B C2 C1 E8 1F 03 D0 8D 04 92 2B C8 48 63 C1 48 8D 04 80 48 8D 40 ?? 49 8D 04 80 C3"
+rva = 0x14C9590
+doc = "v7.2.1: the same getter, the shot history now at [g_sceneSoccer]+0x138"
+
+[[function]]
+name = "Ball.ReserveGet"
+pattern = "40 53 56 57 48 81 EC 50 01 00 00 0F 29 B4 24 40 01 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 30 01 00 00 48 8B D9 33 F6"
+rva = 0x14C9740
+
+[[function]]
+name = "Shot.LongShotFalloffTick"
+pattern = "40 57 48 83 EC 70 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 60 80 B9 BC 00 00 00 00 0F 28 E1 48 8B F9 0F 84 ?? ?? ?? ?? 48 89 9C 24 88 00 00 00 48 8B 1D ?? ?? ?? ??"
+rva = 0x14CD360
+
+[[function]]
+name = "Passive.DuelDfBonus"
+pattern = "48 83 EC 28 44 8B D1 E8 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 0F 28 E0 48 85 C0 0F 84 ?? ?? ?? ?? 4C 8B 80 20 01 00 00 4D 85 C0 0F 84 ?? ?? ?? ?? 45 85 D2 0F 84 ?? ?? ?? ?? 48 8B 15 ?? ?? ?? ?? 48 85 D2 0F 84 ?? ?? ?? ?? B8 FF 00 00 00 66 44 3B D0 73 25 41 80 FA 3A 73 1F 41 0F B6 C2 48 69 C0 70 05 00 00 48 03 C2 74 0F 8B 88 94 00 00 00 85 C9 74 05 41 3B CA 74 02 33 C0 48 85 C0 0F 84 ?? ?? ?? ?? 8B 88 94 00 00 00 0F B7 D1 44 0F B6 88 D0 00 00 00 0F B7 C1 85 C9 75 10 41 80 F9 FF 74 06 41 80 F9 02 72 74 85 C9 74 45 66 83 F8 3A 73 3F 0F B7 C2 48 69 C8 14 01 00 00 49 8D 80 78 02 00 00 48 03 C1 74 29 F3 42 0F 10 8C 01 18 03 00 00 0F 57 C0 F3 42 0F 58 8C 01 90 02 00 00 F3 0F 10 15 ?? ?? ?? ??"
+rva = 0x14D0600
+steal = 0x13
+relocs = [{ at = 8, next = 0xC }, { at = 0xF, next = 0x13 }]
+arguments = ["u32"]
+returns = "f32"
+
+[[function]]
+name = "Passive.ShotAtBonus"
+pattern = "48 8B 05 ?? ?? ?? ?? 48 85 C0 0F 84 ?? ?? ?? ?? 4C 8B 88 20 01 00 00 4D 85 C9 0F 84 ?? ?? ?? ?? 85 C9 0F 84 ?? ?? ?? ?? 4C 8B 05 ?? ?? ?? ?? 4D 85 C0 0F 84 ?? ?? ?? ?? B8 FF 00 00 00 66 3B C8 73 22 80 F9 3A 73 1D 0F B6 C1 48 69 C0 70 05 00 00 49 03 C0 74 0E 8B 90 94 00 00 00 85 D2 74 04 3B D1 74 02 33 C0 48 85 C0 0F 84 ?? ?? ?? ?? 8B 88 94 00 00 00 0F B7 D1 44 0F B6 80 D0 00 00 00 0F B7 C1 85 C9 75 10 41 80 F8 FF 74 06 41 80 F8 02 72 6C 85 C9 74 45 66 83 F8 3A 73 3F 0F B7 C2 48 69 C8 14 01 00 00 49 8D 81 78 02 00 00 48 03 C1 74 29 F3 42 0F 10 8C 09 08 03 00 00 0F 57 C0 F3 42 0F 58 8C 09 80 02 00 00 F3 0F 10 15 ?? ?? ?? ?? F3 0F 58 CA F3 0F 5F C8 EB 0B F3 0F 10 15 ?? ?? ?? ?? 0F 28"
+rva = 0x14D4540
+steal = 7
+relocs = [{ at = 3, next = 7 }]
+arguments = ["u32"]
+returns = "f32"
+
+[[function]]
+name = "Passive.DuelAtBonus"
+pattern = "48 8B 05 ?? ?? ?? ?? 48 85 C0 0F 84 ?? ?? ?? ?? 4C 8B 88 20 01 00 00 4D 85 C9 0F 84 ?? ?? ?? ?? 85 C9 0F 84 ?? ?? ?? ?? 4C 8B 05 ?? ?? ?? ?? 4D 85 C0 0F 84 ?? ?? ?? ?? B8 FF 00 00 00 66 3B C8 73 22 80 F9 3A 73 1D 0F B6 C1 48 69 C0 70 05 00 00 49 03 C0 74 0E 8B 90 94 00 00 00 85 D2 74 04 3B D1 74 02 33 C0 48 85 C0 0F 84 ?? ?? ?? ?? 8B 88 94 00 00 00 0F B7 D1 44 0F B6 80 D0 00 00 00 0F B7 C1 85 C9 75 10 41 80 F8 FF 74 06 41 80 F8 02 72 6C 85 C9 74 45 66 83 F8 3A 73 3F 0F B7 C2 48 69 C8 14 01 00 00 49 8D 81 78 02 00 00 48 03 C1 74 29 F3 42 0F 10 8C 09 14 03 00 00 0F 57 C0 F3 42 0F 58 8C 09 8C 02 00 00 F3 0F 10 15 ?? ?? ?? ?? F3 0F 58 CA F3 0F 5F C8 EB 0B F3 0F 10 15 ?? ?? ?? ?? 0F 28"
+rva = 0x14D5060
+steal = 7
+relocs = [{ at = 3, next = 7 }]
+arguments = ["u32"]
+returns = "f32"
+
+[[function]]
+name = "Passive.UpdateModifiers"
+# 0x18 = mov [rsp+18h],rbx; push rbp/rsi/rdi/r14/r15; sub rsp,80h; movaps [rsp+70h],xmm6 (no relative operand).
+pattern = "48 89 5C 24 18 55 56 57 41 56 41 57 48 81 EC 80 00 00 00 0F 29 74 24 70 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 60 0F 28 F1 4C 8B F9 F6 81 ?? ?? ?? ?? 01 0F 84"
+rva = 0x15910E0
+steal = 0x18
+arguments = ["ptr", "f32"]
+returns = "void"
+doc = "void UpdateModifiers(EffectManager*, f32 dt): every frame while bit 0 of manager +Passive.UpdateModifiersOn is set it zeroes both team modifier blocks and the block of every player on the pitch ([match manager + 0x120]: team side x 0x13C, player 0x278 + index x 0x114), then runs the effect managers (vtable +0x28: passives, special tactics, ...) that add the basic effects again; caller the scene update 0x16C0970 (v7.1.2: 0x1564BE0)"
+
+[[function]]
+name = "Passive.FindEffectHandler"
+pattern = "48 89 5C 24 08 57 48 83 EC 20 65 48 8B 04 25 58 00 00 00 48 8B F9 BB 04 00 00 00 48 03 18 8B 03 39 05 ?? ?? ?? ?? 0F 8F ?? ?? ?? ?? 8B 03 39 05 ?? ?? ?? ?? 0F 8F"
+rva = 0x158D8F0
+arguments = ["ptr"]
+returns = "ptr"
+doc = "handler FindEffectHandler(const u32* funcName): the basic effect handler of a soccer_basic_effect_config funcName hash, by binary search of the game's sorted (hash, handler) table (built on the first call); an unknown hash answers the table's fallback entry. A handler takes one 0x20-byte call record (+0 value record {f32, u8 kind}, +0x18 u32 player handle, +0x1C u8 team side or 0xFF, +0x1D u8 modifier slot 0 / 1) and adds the value to the player's or the team's modifier block; every effect manager's apply (0x157E310, Match.SpecialTacticsApply ...) calls it (v7.1.2: 0x15613D0)"
+
+[[function]]
+name = "Battle.CommandEventBuild"
+pattern = "48 8B C4 48 89 58 08 48 89 70 18 48 89 78 20 55 41 54 41 55 41 56 41 57 48 8D A8 ?? ?? ?? ?? 48 81 EC 10 04 00 00"
+rva = 0x14DA3C0
+steal = 0xF
+
+[[function]]
+name = "Battle.CommandFinish"
+pattern = "48 89 5C 24 08 48 89 54 24 10 57 48 83 EC 20 33 FF 48 8D 81 20 0C 00 00 39 B9 18 0C 00 00"
+rva = 0x14D7F90
+steal = 0xF
+
+[[function]]
+name = "Technique.ExecAuraCommand"
+pattern = "48 8B C4 55 53 56 41 57 48 8D 68 A1 48 81 EC E8 00 00 00"
+rva = 0x14E7090
+steal = 19
+
+[[function]]
+name = "Shot.FieldBlockCommit"
+pattern = "48 89 5C 24 10 48 89 74 24 18 48 89 7C 24 20 55 41 54 41 55 41 56 41 57 48 8D AC 24 50 FF FF FF 48 81 EC B0 01 00 00 44 0F 29 9C 24 50 01 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 30"
+rva = 0x14E7890
+steal = 0x18
+arguments = ["ptr"]
+
+[[function]]
+name = "Keeper.StageEvent"
+pattern = "48 89 4C 24 08 55 41 57 48 83 EC 48 41 0F B6 40 08 49 8B E9 4C 8B FA 3C 02 75 05 41 B0 01 EB 06 3C 03 41 0F 94 C0 41 0F B6 51 08"
+rva = 0x14F11B0
+steal = 0x11
+
+[[function]]
+name = "Keeper.CriticalCatchRateMult"
+pattern = "48 8B 05 ?? ?? ?? ?? 48 85 C0 0F 84 19 01 00 00 4C 8B 80 20 01 00 00 4D 85 C0 0F 84 09 01 00 00 85 C9 0F 84 01 01 00 00 4C 8B 0D ?? ?? ?? ?? 4D 85 C9 0F 84 F1 00 00 00 B8 FF 00 00 00 66 3B C8"
+rva = 0x14D4AE0
+steal = 0xA
+relocs = [{ at = 0x3, next = 0x7 }]
+arguments = ["u32"]
+returns = "f32"
+# Writes no r10, r11, xmm4, xmm5; the roll 0x14F9EF0 and 0x14FD230 keep the handle in r10 and two terms in xmm4 / xmm5 across it.
+caller_keeps = ["r10", "xmm4", "xmm5"]
+doc = "f32 (hdl): the player's summed critical catch («Tasa de Parada») multiplier: team buffs +0x118/+0x130 + his buffs +0x34/+0xBC (effect 39429CCB); the roll 0x14F9EF0 uses criticalCatchPercentage x (1 + this) + the additive 0x14D4C20"
+
+[[function]]
+name = "Shot.KickRolls"
+pattern = "4C 8B DC 55 41 54 41 57 49 8D AB 48 FD FF FF 48 81 EC A0 03 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 50 02 00 00 49 89 5B 10 4C 8B F9"
+rva = 0x1532110
+steal = 15
+doc = "void (launch): the shot launch, case 3 of the kick dispatcher 0x1542700, once per shot: rolls the force-win shot and the critical catch"
+
+[[function]]
+name = "Shot.ZoneCommandEnd"
+pattern = "4C 8B DC 49 89 53 10 55 41 55 49 8D 6B D8 48 81 EC 18 01 00 00 48 8B 02 4C 8B C2 4C 8B E9 48 85 C0 0F 84 ?? ?? ?? ??"
+rva = 0x153F7E0
+# 21 = mov r11, rsp; mov [r11+10h], rdx; push rbp; push r13; lea rbp, [r11-28h]; sub rsp, 118h (no relative operand)
+steal = 0x15
+arguments = ["ptr", "ptr"]
+doc = "void (zone, command**): the shoot zone's end of a battle command (its two callers: the command list's end callback 0x15409F0 and 0x15530C0); for the plain shot commands (types 7 and 9, the zone's +0x200 clear) it asks Shot.ZoneStepScale for the zone shot's slow motion (SoccerZoneGlobalParam zoneShootStepScale / zoneShootStepScaleInterpTime), after a special move's scene (type 8) for the scale held at the command's start (zone +0xA18 / +0xA1C)"
+
+[[function]]
+name = "Shot.ZoneStepScale"
+pattern = "40 53 48 83 EC 70 80 BC 24 A0 00 00 00 00 48 8B D9 48 8B 05 ?? ?? ?? ?? 0F 29 74 24 60 0F 28 F3 0F 29 7C 24"
+rva = 0x15319B0
+# 17 = push rbx; sub rsp, 70h; cmp byte [rsp+0A0h], 0; mov rbx, rcx (the next instruction reads rip + x)
+steal = 0x11
+arguments = ["ptr", "f32", "f32", "f32", "u8", "u32", "u32"]
+doc = "void (zone, scale, interp_s, from, force, a, b): the shoot zone's request of the match's step scale (slow motion): scale 0 freezes (a technique select), 1 is normal speed; from < 0 = the current scale; asked again only when the request changes or force; kept in [Effect.DefenseLineManager] +0x1AA8 / +0x1AAC / +0x1AB0 and handed to 0x16E1D40"
+
+[[function]]
+name = "Keeper.BattleRequestBuild"
+pattern = "48 8B C4 48 89 58 18 55 56 57 41 54 41 55 41 56 41 57 48 8D 68 A1 48 81 EC E0 00 00 00 0F 29 70 B8 0F 29 78 A8 44 0F 29 40 98 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 E7 48 89 55 B7 48 8B F1"
+rva = 0x14F1480
+steal = 0x12
+
+[[function]]
+name = "Technique.PerformanceDispatch"
+pattern = "48 83 EC 28 8B 51 04 85 D2 75 07 32 C0 48 83 C4 28 C3 48 89 5C 24 30 32 DB 48 89 74 24 38 48 89 7C 24 20 83 EA 01 0F 84 ?? ?? ?? ?? 83 EA 01 74 ?? 83 EA 01 74 ?? 83 FA 01"
+rva = 0x14F7A90
+
+[[function]]
+name = "Duel.PerformanceListTick"
+pattern = "48 89 5C 24 08 57 48 83 EC 30 0F B6 05 ?? ?? ?? ?? 48 8B F9 48 69 C8 60 A4 00 00 F3 0F 11 4C 24 20 F3 0F 11 54 24 24"
+rva = 0x14DDA70
+doc = "void PerformanceListTick(list, f32 step1, f32 step0): runs one performance list's state machine (0x14DD360) for a frame; FocusMgr::Update calls it first for its list (focusMgr+0x10) with its time step (time[1], time[0])"
+
+[[function]]
+name = "Menu.HudLayerGroupsShow"
+pattern = "48 89 5C 24 08 57 48 83 EC 20 0F B6 FA 8B D9 F6 C1 01 74 07 33 C9 E8 75 F6 3C FF"
+rva = 0x112AB40
+doc = "void HudLayerGroupsShow(u32 mask, bool): opens the soccer HUD layer groups of mask (bit 0 group 0, bits 2..6 groups 2..6, bits 9 / 10 groups 9 / 10), the counterpart of the close 0x112AC00 that the duel's framing 0x1503DD0 calls with 0x6D; retail reopens 0x6D (0x65 when [g_sceneSoccer]+0x751 is 0) when the in-play HUD comes back (0x1444830)"
+
+[[function]]
+name = "Battle.EventBuild"
+pattern = "40 53 57 48 83 EC 48 48 8B D9 48 8B FA 0F B6 4A 40 8D 41 FE 3C 17 76 09 32 C0"
+rva = 0x14F8F20
+steal = 0x11
+
+[[function]]
+name = "Technique.Power"
+pattern = "48 89 4C 24 08 53 41 54 41 56 48 81 EC 80 00 00 00 48 8B D9 4C 8B F2"
+rva = 0x14FB670
+steal = 0x11
+arguments = ["ptr", "ptr"]
+returns = "ptr"
+
+[[function]]
+name = "Duel.PowerCalc"
+pattern = "48 89 5C 24 18 48 89 54 24 10 48 89 4C 24 08 55 56 57 41 54 41 55 41 56 41 57 48 8D 6C 24 B0"
+rva = 0x14FC450
+steal = 0xF
+
+[[function]]
+name = "Duel.PowerAdjust"
+pattern = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 83 EC 20 8B 74 24 50 41 8B F9 8B DA 4C 8B F1 44 3B CE 0F 8C"
+rva = 0x1505560
+arguments = ["ptr", "u32", "ptr", "i32", "i32"]
+returns = "ptr"
+doc = "called, not hooked: ResolveMoveBattle 0x15056C0 passes each side's PowerCalc power through it (out = own, or other when own >= other and the player's capped state is set: the unit table entry +0x2950 is negative)"
+
+[[function]]
+name = "Keeper.GaugeNow"
+pattern = "48 89 5C 24 08 57 48 83 EC 20 44 0F B6 52 04 4C 8B DA 48 8B D9 41 80 FA FF 0F 84 ?? ?? ?? ?? 41 80 FA 02"
+rva = 0xEC6A50
+arguments = ["ptr", "ptr"]
+returns = "bool"
+doc = "called, not hooked: out i32[2] = the keeper gauge now (team record +0x106C) and its max (the base max +0x1070 x the team's gauge rate), both floored, for req {u32 keeper handle (0 = the team's keeper), u8 team, u8 0}; the scoreboard's keeper bar is now / max; the keeper battle request builder 0x16CB120 writes both (the max x Keeper.MinDamageRate is the minimum damage)"
+
+[[function]]
+name = "Duel.Duel"
+pattern = "48 8B C4 55 57 41 54 41 55 41 56 48 8D A8 38 FF FF FF 48 81 EC A0 01 00 00"
+rva = 0x1500370
+steal = 0x12
+
+[[function]]
+name = "Duel.ScrambleJudge"
+pattern = "48 89 4C 24 08 53 56 57 41 54 41 55 41 56 41 57 48 83 EC 40 45 8B 20 4D 8B F0 48 8B 05 ?? ?? ?? ?? 41 83 FC 05"
+rva = 0x15211D0
+# 20 = mov [rsp+8], rcx; push rbx, rsi, rdi, r12-r15; sub rsp, 40h (no rip-relative byte)
+steal = 0x14
+arguments = ["ptr", "ptr", "ptr"]
+returns = "ptr"
+doc = "the loose-ball scramble judge (only caller 0x1523050, from the scramble state 0x14490F0): out u32 = the winner handle of the records (+0x40 first, +0x80 second) from the inputs (i32 words: [0] / [6] the sides' gauge hit, 5 = just; [3] [4] / [9] [10] the values drawn against); docs/plans/difficulty-dml-design.md section 3 a"
+
+[[function]]
+name = "Scramble.FindCandidates"
+pattern = "40 55 53 57 41 55 48 8D AC 24 28 FE FF FF 48 81 EC D8 02 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 A0 01 00 00 0F 28 05 ?? ?? ?? ?? 32 DB"
+rva = 0x15281B0
+# 21 = push rbp, rbx, rdi, r13; lea rbp, [rsp-1D8h]; sub rsp, 2D8h (the next instruction is the rip-relative cookie load)
+steal = 0x15
+arguments = ["ptr"]
+doc = "void FindCandidates(Record* out): the loose-ball scramble start check of a ball in flight (only caller Scramble.Check 0x16D06F0, from the play state 0x14504B0; reads the startCheck* members of SoccerScrambleGlobalParam, .data 0x22C3B60). out +0x0C + team x 0x0C the contender of each team (u32 handle), +0x24 + team x 8 + k x 4 the two pass targets of each team, +0xD8 f32 the ball's reach time (s); a record without a contender is the finder's own no-scramble answer (the caller then posts nothing: no state 15); docs/plans/mods/victoryroaddeluxe-pass-scramble.md section 3b"
+
+[[function]]
+name = "Scramble.Post"
+pattern = "48 89 5C 24 10 57 48 81 EC 70 04 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 60 04 00 00 48 83 3D ?? ?? ?? ?? 00 44 0F B6 CA 48 8B D9"
+rva = 0x152A380
+# 20 = mov [rsp+10h], rbx; push rdi; sub rsp, 470h; mov rax, [rip+cookie] (relocated: hooked with attach_relocated)
+steal = 0x14
+relocs = [{ at = 0x10, next = 0x14 }]
+arguments = ["ptr", "u8"]
+returns = "u8"
+doc = "bool PostScramble(Record* record, u8 queue): starts a scramble from a complete start record (the 0xE0-byte record of Scramble.FindCandidates). queue 1 = post it to the soccer message queue (caller Duel.ExecResult 0x150D3F0 for the focus result kind 7: a duel left the ball loose); queue 0 = the queue handler 0x123F330 converts it (0x1525E10) into the scramble manager's request (copy 0x3A0CE0, refused while manager +0x6D4 bit 2). Scramble.Check 0x16D06F0 posts its own record inline, not through here; docs/framework/pass-scramble.md section 2"
+
+[[function]]
+name = "Scramble.Kick"
+pattern = "48 8B C4 48 89 58 10 48 89 70 18 48 89 78 20 89 48 08 55 41 54 41 55 41 56 41 57 48 8D A8 28 FE FF FF 48 81 EC B0 02 00 00"
+rva = 0x1524CD0
+arguments = ["u32", "ptr", "u8", "ptr", "u64", "ptr"]
+returns = "u8"
+doc = "bool ScrambleKick(u32 kicker, Target* t, u8 high, f32* start_offset, u64 unused, u32* kind): the scramble's own end-action kick (its only caller is the scramble step 0x1524110, once the winner owns the ball): Target +0x0C kind 1 = a point (x, y, z at +0) whose receiver is the kicker's teammate nearest to it (0x1479630), 2 = a player (handle at +0); start = the kicker's position + start_offset (a non-zero y sets the height); kind crc32(\"PASS\"); builds the ball motion and calls Ball.KickDispatch"
+
+[[function]]
+name = "Duel.ResultShareRoll"
+pattern = "40 53 48 83 EC 40 48 8B 05 ?? ?? ?? ?? 48 8B DA F3 0F 10 0D ?? ?? ?? ?? 0F 29 74 24 30 0F 28 F2"
+rva = 0x1525CF0
+steal = 0x10
+relocs = [{ at = 0x9, next = 0xD }]
+arguments = ["ptr", "ptr", "f32", "f32", "f32", "f32"]
+returns = "f32"
+doc = "a share drawn while a duel result is applied (0.8 + a draw below 0.4; Duel.ExecResult 0x150D3F0 -> 0x152A380 -> 0x1525E10 -> here); what it moves is not named yet"
+
+[[function]]
+name = "Duel.CommandChanceFlagRoll"
+pattern = "40 53 48 81 EC B0 01 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 90 01 00 00 48 8B D9 48 89 BC 24 D0 01 00 00"
+rva = 0x151FF10
+steal = 0x10
+relocs = [{ at = 0xC, next = 0x10 }]
+arguments = ["ptr", "ptr"]
+returns = "u64"
+doc = "a command builder (no direct caller: a vtable): a draw below 100 against a chance sets the command's flag +0x171; what the flag decides is not named yet"
+
+[[function]]
+name = "Duel.LineParams"
+pattern = "48 83 EC 28 80 3D ?? ?? ?? ?? 00 0F 57 C9 8B C1 F3 48 0F 2A C8 0F 84 ?? ?? ?? ?? F3 0F 10 15 ?? ?? ?? ?? 0F 57 ED 0F 2F CD"
+rva = 0x16078B0
+steal = 0xB
+relocs = [{ at = 0x6, next = 0xB }]
+arguments = ["u32", "u32", "ptr"]
+
+[[function]]
+name = "Duel.ForcedDefenderWin"
+pattern = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 0F B6 FA 48 8B F1 E8 ?? ?? ?? ?? 40 0F B6 D7 48 8B CE 0F B6 D8 E8 ?? ?? ?? ?? 84 DB 75 04 84 C0 75 18"
+rva = 0x14FF120
+arguments = ["ptr", "u8"]
+returns = "bool"
+# 15 = mov [rsp+8], rbx; mov [rsp+10h], rsi; push rdi; sub rsp, 20h (no rip-relative byte)
+steal = 0xF
+doc = "v7.2.1: asked with kind 2 by Duel.ResolveMoveBattle (0x15056C0) when ForcedAttackerWin answered false; true = the defense side wins (the aura duel ball override answers it)"
+
+[[function]]
+name = "Duel.ForcedAttackerWin"
+pattern = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 0F B6 FA 48 8B F1 E8 ?? ?? ?? ?? 40 0F B6 D7 48 8B CE 0F B6 D8 E8 ?? ?? ?? ?? 84 DB 74 04 84 C0 74 4B"
+rva = 0x14FF1A0
+arguments = ["ptr", "u8"]
+returns = "bool"
+# 15 = mov [rsp+8], rbx; mov [rsp+10h], rsi; push rdi; sub rsp, 20h (no rip-relative byte)
+steal = 0xF
+doc = "v7.2.1: asked with kind 2 by Duel.ResolveMoveBattle (0x15056C0) before it compares the two powers, after its plain-side short cuts; true = the offense side wins (the aura duel ball override answers it)"
+
+[[function]]
+name = "Duel.ApplyLineResult"
+pattern = "40 55 53 56 41 54 41 55 48 8D 6C 24 C9 48 81 EC E0 00 00 00 48 8B 05 ?? ?? ?? ??"
+rva = 0x1500DD0
+
+[[function]]
+name = "Duel.FocusMgrUpdate"
+pattern = "4C 8B DC 55 53 41 57 49 8D 6B D8 48 81 EC 10 01 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4"
+rva = 0x15114A0
+steal = 0x12
+doc = "v7.2.1: the same function (sub-state ctx+0xCFD, one caller) with a larger frame: lea rbp,[r11-28h]; sub rsp,110h (prologue still 18 bytes)"
+
+[[function]]
+name = "Event.ScenePlaying"
+pattern = "48 8B 15 ?? ?? ?? ?? 8B 82 10 24 00 00 85 C0 74 23 FF C8 0F B6 84 10 14 24 00 00 3C 02 73 15 48 69 C0 08 12 00 00 48 03 C2 74 09 F6 80 00 12 00 00 04 75 44 48 8B 0D ?? ?? ?? ?? 48 85 C9 74 38 48 8B 89 F8 1B 00 00"
+kept_off = "v7.2.1: not on this build (FocusBtlState no longer waits on it); the focus hold uses IsEventPlaying and the held field"
+doc = "v7.2.1: not on this build (FocusBtlState no longer waits on it); the focus hold sees the cut-in through IsEventPlaying and the held field"
+
+[[function]]
+name = "Duel.ResolveMoveBattle"
+pattern = "40 55 53 41 55 41 57 48 8D AC 24 68 FF FF FF 48 81 EC 98 01 00 00 44 0F"
+rva = 0x15056C0
+steal = 0xF
+
+[[function]]
+name = "Duel.ResolveSkillBattle"
+pattern = "48 89 4C 24 08 55 41 54 41 55 41 56 41 57 48 8D 6C 24 D0 48 81 EC 30 01 00 00"
+rva = 0x1504FC0
+steal = 0xE
+
+[[function]]
+name = "Duel.ExecResult"
+pattern = "48 8B C4 48 89 58 18 48 89 70 20 55 57 41 54 41 55 41 57 48 8D A8 28 FE FF FF 48 81 EC B0 02 00 00"
+rva = 0x150D3F0
+# 19 = mov rax, rsp; mov [rax+18h], rbx; mov [rax+20h], rsi; push rbp / rdi / r12 / r13 / r15 (v7.1.2: r14)
+steal = 0x13
+doc = "v7.2.1: the same function; the focus manager fields it reads are unchanged (+0x906, +0x920 + side * 0xB8, +0xAA0, +0xAA1, +0xB08, slots +0xC44 stride 0x30)"
+
+[[function]]
+name = "Technique.SubmitDuelCommand"
+pattern = "88 54 24 10 55 53 56 57 41 54 41 55 41 57 48 8B EC 48 83 EC 70 8B 41 10"
+rva = 0x1517100
+
+[[function]]
+name = "Duel.GetInfo"
+pattern = "48 83 EC 28 48 8B 05 ?? ?? ?? ?? 48 85 C0 75 28 B9 04 00 00 00 65 48 8B 04 25 58 00 00 00 48 8B 00 8B 04 01 39 05 ?? ?? ?? ?? 7F 17 48 8D 05 ?? ?? ?? ?? 48 83 C4 28 C3 48 05 80 07 00 00"
+rva = 0x1517BF0
+
+[[function]]
+name = "Shot.CanStartZone"
+pattern = "48 8B C4 48 89 58 18 48 89 68 20 56 57 41 55 41 56 41 57 48 81 EC A0 00 00 00 0F 29 70 ??"
+rva = 0x1555850
+steal = 0xF
+
+[[function]]
+name = "Shot.Request"
+pattern = "48 89 5C 24 10 55 56 57 41 54 41 55 41 56 41 57 48 8D 6C 24 D9 48 81 EC C0 00 00 00 48 83 3D ?? ?? ?? ?? 00 44 0F B6 DA"
+rva = 0x1554020
+doc = "(args, u8 flag, char* out): the kick request of a shot; the AI's zone shot executor calls it with flag 1"
+
+[[function]]
+name = "Ai.ShotDecision"
+pattern = "48 8B C4 48 89 58 08 44 89 48 20 48 89 50 10 55 56 57 41 54 41 55 41 56 41 57 48 8D 68 A9 48 81 EC 90 00 00 00 0F 29 70 B8 41 8B F8"
+rva = 0x1487710
+steal = 0xF
+doc = "(move* out, u32* chain_partner, u32 keeper, u32 carrier, u8 set_piece): the AI's shot move and chain partner; without the zone's decision the partner is the first zone list teammate Ai.ChainPartnerValid accepts, after a draw against zoneShootChainUseRate (rate kind 26)"
+
+[[function]]
+name = "Ai.ChainPartnerValid"
+pattern = "48 89 5C 24 18 55 56 57 48 81 EC 40 01 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 30 01 00 00 48 8B F2 48 8B E9 48 8B 0D ?? ?? ?? ?? 33 FF"
+rva = 0x16A7590
+arguments = ["ptr", "ptr"]
+returns = "bool"
+doc = "(const u32* carrier, const u32* teammate): Ai.ShotDecision's test of a zone list teammate as the chain partner: same side, on the pitch, neither player down, the teammate has a usable chain move; called, not hooked"
+
+[[function]]
+name = "Technique.MoveBlocksChain"
+pattern = "40 53 48 83 EC 20 48 8B 05 ?? ?? ?? ?? 4C 8D 44 24 30 48 8D 54 24 38 48 8B 98 50 09 00 00 8B 01 48 8B CB 89 44 24 30 E8"
+rva = 0xE74740
+arguments = ["ptr"]
+returns = "bool"
+doc = "(const u32* move): true = Ai.ShotDecision never chains a shot made with this move (a flag of its technique record); called, not hooked"
+
+[[function]]
+name = "Shot.IsInZoneArea"
+pattern = "48 83 EC 28 80 FA 01 77 ?? 0F B6 C2 48 69 D0 30 11 00 00 48 8B 05 ?? ?? ?? ?? 48 8B 80 ?? ?? ?? ?? 48 83 C0 60 48 03 C2 75 ?? 0F 57 C9 E8 ?? ?? ?? ?? 0F 2F 05 ?? ?? ?? ??"
+rva = 0x1556030
+steal = 0x7
+arguments = ["f32", "u8"]
+returns = "bool"
+
+[[function]]
+name = "Camera.BuildChase"
+pattern = "40 55 53 56 57 41 55 48 8D AC 24 ?? ?? ?? ?? 48 81 EC E0 01 00 00 8B 05 ?? ?? ?? ?? 48 8B F1 48 8B 0D ?? ?? ?? ?? 49 8B D8 C7 44 24 ?? 01 00 00 00 44 8B EA 89 44 24 ?? 48 85 C9 0F 84 ?? ?? ?? ?? 4C 8D 44 24 ?? 48 8D 15 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B F8 48 85 C0 0F 84 ?? ?? ?? ??"
+rva = 0x155AAA0
+doc = "v7.2.1: the same arguments (manager, type, u32* id); r12 no longer pushed, so its operands moved: Camera.ChaseSub +0x16, Camera.Manager +0x1F, Camera.ChaseKind +0x46, the controller lookup call (0xB7D4D0) +0x4D; controller fields (+0x140, +0x2A4, +0x324, +0x328) and manager fields unchanged"
+
+[[function]]
+name = "Camera.FindRow"
+pattern = "40 53 55 56 41 56 48 83 EC 28 8B 1A 4C 8B F1 8B 2D ?? ?? ?? ?? 85 DB 75 12 33 F6 48 8B C1 48 89 31 48 83 C4 28 41 5E 5E 5D 5B C3 48 8B 05 ?? ?? ?? ?? 4C 89 7C 24 20 4C 8B B8 10 0A 00 00"
+rva = 0x1561220
+doc = "v7.2.1: the same code, the soccer camera config at root +0xA10 (Game.RootCameraConfig); config +0x50 / +0x70 / +0x78 and the 0x80-byte rows unchanged"
+
+[[function]]
+name = "Camera.ChangeSoccerType"
+pattern = "40 55 53 56 57 41 55 48 8D 6C 24 E0 48 81 EC 20 01 00 00 48 8B 3D ?? ?? ?? ?? 4D 8B E8 48 8B F2 8B D9 48 85 FF 0F 84 ?? ?? ?? ?? 83 7F 0C 00 0F 85"
+rva = 0x1561340
+
+[[function]]
+name = "Camera.ApplySoccerType"
+pattern = "48 83 EC 28 48 8B 0D ?? ?? ?? ?? 48 85 C9 74 67 80 3D ?? ?? ?? ?? 00 75 39 80 3D ?? ?? ?? ?? 00 74 09 C6 05 ?? ?? ?? ?? 00 EB 20 80 3D ?? ?? ?? ?? 00 74 10"
+rva = 0x1562170
+
+[[function]]
+name = "Technique.SkillSituationOk"
+pattern = "48 89 5C 24 10 48 89 74 24 18 48 89 7C 24 20 55 41 54 41 55 41 56 41 57 48 8D 6C 24 C9 48 81 EC 90 00 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 27 88 55 C8 4C 8B F1"
+rva = 0x156FF60
+
+[[function]]
+name = "Technique.IsSkillUsable"
+pattern = "48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 20 0F B6 F2 48 8B F9 48 85 C9 0F 84 ?? ?? ?? ?? 8B 99 94 00 00 00"
+rva = 0x15708A0
+doc = "v7.2.1: the same arguments (actor, u8 slot)"
+
+[[function]]
+name = "Match.GetUnitMoveSpeedRate"
+pattern = "40 53 48 83 EC 60 48 8B D9 48 85 C9 75 0E F3 0F 10 05 ?? ?? ?? ??"
+rva = 0x1573BB0
+steal = 0xE
+
+[[function]]
+name = "Technique.BuildSkillCommand"
+pattern = "48 89 5C 24 10 48 89 6C 24 18 56 57 41 56 48 83 EC 20 4C 8B F1 48 8B FA"
+rva = 0x1577950
+
+[[function]]
+name = "Match.CalcUnitMoveSpeed"
+pattern = "4C 8B DC 53 55 57 41 55 48 83 EC 48 4C 8B 0D ?? ?? ?? ??"
+rva = 0x1578540
+
+[[function]]
+name = "Technique.LastSkillSlot"
+pattern = "48 83 EC 28 4C 8B 05 ?? ?? ?? ?? 4D 85 C0 0F 84 ?? ?? ?? ?? 85 C9 0F 84 ?? ?? ?? ?? B8 FF 00 00 00 66 3B C8 0F 83 ?? ?? ?? ?? 80 F9 3A 0F 83 ?? ?? ?? ?? 0F B6 C1 48 69 D0 70 05 00 00 4C 03 C2"
+rva = 0x15794E0
+# 11 = sub rsp, 28h; mov r8, [rip + g_soccerActors]
+steal = 0xB
+relocs = [{ at = 0x7, next = 0xB }]
+arguments = ["u32"]
+returns = "u8"
+doc = "u8 (u32 actor handle): the last of the player's 6 match skill slots that holds a move (6 = none); the command HUD's page count (1 page below 2, 2 below 4, else 3) and its page cycle read it"
+
+[[function]]
+name = "Technique.GetSkillState"
+pattern = "48 89 5C 24 10 48 89 74 24 18 57 48 83 EC 20 0F B6 FA 41 0F B6 F0 48 8B D9"
+rva = 0x1578F00
+# 15 = mov [rsp+10h], rbx; mov [rsp+18h], rsi; push rdi; sub rsp, 20h (v7.1.2: +8 / +10h)
+steal = 0xF
+doc = "v7.2.1: the same arguments (actor, u8 slot, u8 category)"
+
+[[function]]
+name = "Technique.CanUseAuraSkill"
+pattern = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 20 8B EA 48 8B F1 48 85 C9"
+rva = 0x1579B70
+steal = 0xF
+
+[[function]]
+name = "Duel.IssueCommand"
+pattern = "40 53 48 83 EC 70 0F 28 41 20 33 C0 80 79 18 00 48 8B D9 48 89 44 24 30"
+rva = 0x157CFD0
+
+[[function]]
+name = "Passive.ResolveExecCondition"
+pattern = "40 53 48 83 EC 20 65 48 8B 04 25 58 00 00 00 8B D9 B9 04 00 00 00 48 8B 00 8B 04 01 39 05 ?? ?? ?? ?? 7F 7D 0F B7 15 ?? ?? ?? ?? 45 33 C0 83 EA 01 78 37 4C 8B 15 ?? ?? ?? ?? 66 0F 1F 44 00 00 8B CA 41 2B C8 D1 F9 41 03 C8 4C 63 C9 4D 03 C9 43 39 1C CA 74 21 76 09 85 C9 7E 0E 8D 51 FF EB 04 44 8D 41 01 41 3B D0 7D D6 48 8B 05 ?? ?? ?? ?? 48 83 C4 20 5B C3 85 C9 78 EF 4B 8B 44 CA 08 48 83 C4 20 5B C3 41 FF C1 48 83 C2 10 49 83 EB 01 75 3D 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? EB 83 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 83 3D ?? ?? ?? ?? FF 0F 85 6A FF FF FF 48 8D 15 ?? ?? ?? ?? 41 B9 01 00 00 00 41 BB 11 00 00 00 0F 1F 00 48 8D 42 10 41 83 F9 12 73 AC 41 B8 12 00 00 00"
+rva = 0x15905D0
+steal = 0xF
+arguments = ["u32"]
+returns = "ptr"
+
+[[function]]
+name = "Stamina.AuraRelease"
+pattern = "48 89 5C 24 18 48 89 7C 24 20 55 41 56 41 57 48 8D AC 24 40 FC FF FF"
+rva = 0x159B9A0
+steal = 0xF
+arguments = ["ptr", "ptr"]
+returns = "bool"
+
+[[function]]
+name = "Technique.OnAuraSlotPressed"
+anchor = { class = "game::SoccerCharaCtrl", slot = 32, slots = [52, 52], check = "48 89 5C 24 20 56 57 41 54 41 56 41 57 48 83 EC 20 44 0F B6 8A 84 00 00 00" }
+rva = 0x159BB70
+steal = 0x11
+
+[[function]]
+name = "Technique.ExecSkillCommand"
+pattern = "40 55 53 56 57 41 54 41 55 41 57 48 8D AC 24 B0 FD FF FF 48 81 EC 50 03 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 40 02 00 00 4C 8B 2D ?? ?? ?? ??"
+rva = 0x159BE00
+doc = "v7.2.1: the same arguments (ctx, actor, command) and answer; Shot.BlockRequestBuild is inlined, the free-play list at match manager +0xC0"
+
+[[function]]
+name = "Technique.CanIssueSkillCommand"
+pattern = "48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 20 48 8B 05 ?? ?? ?? ?? 49 8B F0 48 8B E9"
+rva = 0x159C230
+steal = 0xF
+
+[[function]]
+name = "Input.GoAheadInput"
+pattern = "48 89 5C 24 08 55 56 57 41 56 41 57 48 83 EC 30 4C 8B F2 48 8B F9 48 83 7A 78 00 0F 84"
+rva = 0x15AA5B0
+steal = 0x10
+arguments = ["ptr", "ptr"]
+returns = "u64"
+
+[[function]]
+name = "Input.OnControlledCharaChanged"
+pattern = "4C 8B DC 55 48 81 EC B0 00 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 90 00 00 00 49 89 7B 18 49 8B F8 4D 89 7B E8 4C 8B FA"
+rva = 0x15B7A20
+steal = 0x12
+
+[[function]]
+name = "Technique.ZoneKeeperSave"
+pattern = "48 89 4C 24 08 53 56 57 48 83 EC 50 41 8B 00 49 8D 70 04 89 44 24 34 49 8B F8 8B 06 89 44 24 38 41 0F B6 40 08 88 44 24 3C 41 8B 40 0C 89 44 24 40 41 8B 40 10 89 44 24 44 41 8B 40 14 89 54 24 30 48 8B 15"
+rva = 0x15B9940
+
+[[function]]
+name = "Technique.ZoneShootExec"
+pattern = "40 55 53 56 41 56 48 8D 6C 24 C9 48 81 EC C8 00 00 00 4D 8B F0 41 0F B6 F1 4C 8B 05 ?? ?? ?? ?? 48 8B DA"
+rva = 0x15B9DA0
+doc = "v7.2.1: the same arguments (ctx, actor, command, u8 flag)"
+
+[[function]]
+name = "Status.EndByHash"
+pattern = "48 83 EC 68 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 50 44 8B 12 45 85 D2 0F 84 ?? ?? ?? ?? 66 41 83 FA 60 0F 83 ?? ?? ?? ?? 41 0F B7 C2 4C 69 D8 70 29 00 00 4C 03 D9 41 8B 83 48 29 00 00 41 3B C2 0F 85 ?? ?? ?? ?? 85 C0 0F 84 ?? ?? ?? ?? 80 BC 24 98 00 00 00 00 74 44 E8 ?? ?? ?? ?? 84 C0 74 3B 41 8B 00 49 8D 93 4C 29 00 00 0F 57 C0 66 44 89 4C 24 28 0F 11 44 24 30 4C 8D 4C 24 30 89 44 24 30 41 B0 01"
+rva = 0x15D3E90
+
+[[function]]
+name = "Technique.Element"
+pattern = "40 57 48 83 EC 20 80 7A 08 03 48 8D 42 04 48 8B F9 48 0F 45 C2 8B 10 89 54 24 38 75 10"
+rva = 0x15DA980
+steal = 0x11
+arguments = ["ptr", "ptr"]
+returns = "u8"
+
+[[function]]
+name = "Duel.ProcessPending"
+pattern = "48 8B C4 48 89 58 10 48 89 70 18 48 89 78 20 55 41 54 41 55 41 56 41 57 48 8D 68 ?? 48 81 EC D0 00 00 00 0F 29 70 ?? 48 8B 05 ?? ?? ?? ??"
+rva = 0x15DABC0
+steal = 0xF
+arguments = ["ptr"]
+
+[[function]]
+name = "Duel.SetPendingAct"
+pattern = "48 83 EC 28 4C 8B C1 48 81 C1 64 01 00 00 E8 ?? ?? ?? ??"
+rva = 0x15DB3E0
+
+[[function]]
+name = "Stamina.IsSentOff"
+pattern = "48 83 EC 28 E8 ?? ?? ?? ?? 48 85 C0 74 17 48 8B 40 28 48 85 C0 74 0E 0F B6 40 7A C0 E8 03 24 01 48 83 C4 28 C3"
+rva = 0x15DB700
+steal = 0x9
+relocs = [{ at = 0x5, next = 0x9 }]
+arguments = ["ptr"]
+returns = "bool"
+
+[[function]]
+name = "Technique.ReplaceUnitSkill"
+pattern = "48 8B C4 4C 89 48 20 55 56 57 41 54 41 55 48 8B EC"
+rva = 0x15DCAC0
+
+[[function]]
+name = "Match.ActorUnit"
+pattern = "48 89 74 24 10 57 48 83 EC 20 48 8B 35 ?? ?? ?? ?? 48 8B F9 48 85 F6 75 0D 33 C0"
+rva = 0x15DD690
+arguments = ["ptr"]
+returns = "ptr"
+
+[[function]]
+name = "Match.StartRequest"
+pattern = "48 89 5C 24 18 48 89 74 24 20 55 57 41 56 48 8D 6C 24 90 48 81 EC 70 01 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 60 8B 42 6C"
+rva = 0x17C9400
+steal = 0xE
+arguments = ["ptr", "ptr"]
+returns = "u64"
+doc = "StartMatchRequest(scene, request): the generic start of a match of every mode (request +0x68 = its match info)"
+
+[[function]]
+name = "Match.IsActorOnPitch"
+pattern = "48 89 5C 24 08 57 48 83 EC 20 0F B6 FA 48 8B D9 E8 ?? ?? ?? ?? 48 85 C0"
+rva = 0x15DE2B0
+arguments = ["ptr", "u8"]
+returns = "u8"
+
+[[function]]
+name = "Technique.AuraSlotLoadAll"
+pattern = "40 55 53 48 8B EC 48 83 EC 28 80 B9 C4 00 00 00 01 48 8B D9"
+rva = 0x15DEA30
+steal = 0x11
+
+[[function]]
+name = "Technique.AuraSlotRelease"
+pattern = "48 83 EC 28 83 FA 06 73 7C 48 89 5C 24 20 8B DA"
+rva = 0x15DEE50
+
+[[function]]
+name = "Technique.AuraSlotLoad"
+pattern = "48 83 EC 28 83 FA 06 0F 83 ?? ?? ?? ?? 48 89 5C 24 20"
+rva = 0x15DEFA0
+
+[[function]]
+name = "Technique.AuraTriggers"
+pattern = "40 55 56 57 48 8B EC 48 83 EC 20 48 8B 32 48 8B F9 48 85 F6 0F 84 ?? ?? ?? ?? 48 83 7E 08 00 0F 84 ?? ?? ?? ?? B2 FF E8"
+rva = 0x15DF970
+steal = 0xE
+
+[[function]]
+name = "Match.UnitTick"
+pattern = "40 56 48 83 EC 50 44 0F 29 44 24 20 48 8B F1 44 0F 28 C1"
+rva = 0x15E07C0
+steal = 0xF
+
+[[function]]
+name = "Technique.MetamorphoseTick"
+pattern = "48 8B C4 48 89 58 10 48 89 70 18 48 89 78 20 55 41 54 41 55 41 56 41 57 48 8D A8 78 FD FF FF"
+rva = 0x15E0B20
+steal = 0xF
+
+[[function]]
+name = "Transform.MetaEntryRelease"
+pattern = "40 57 48 83 EC 20 0F B6 FA 48 8B D1 40 80 FF 06 0F 83 ?? ?? ?? ??"
+rva = 0x15DEEE0
+arguments = ["ptr", "u8"]
+
+[[function]]
+name = "Transform.PrepareMetamorphVariant"
+pattern = "48 89 5C 24 20 55 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 10 FF FF FF"
+rva = 0x15E9D60
+
+[[function]]
+name = "Match.TeamDashStart"
+pattern = "48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 48 81 EC 90 00 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 80 00 00 00 41 0F B6 F8"
+rva = 0x15EAFC0
+steal = 0xF
+
+[[function]]
+name = "Effect.UpdateDefenseLine"
+pattern = "48 89 5C 24 08 48 89 7C 24 18 55 48 8D 6C 24 A9 48 81 EC E0 00 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 47 48 8B 3D ?? ?? ?? ?? 4C 8D 45 B7 48 8B DA C7 45 B7 00 00 80 3F 8B 52 04 C7 45 BB 00 00 80 3F 8B 0B"
+rva = 0x15FBCA0
+
+[[function]]
+name = "Effect.GoAheadArrowDraw"
+pattern = "40 55 56 57 48 8D 6C 24 B9 48 81 EC B0 00 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 37 48 8B 0D ?? ?? ?? ?? 48 8B F2 8B 52 08 48 8B 01 FF 50 30"
+rva = 0x15FCC00
+steal = 0x10
+arguments = ["ptr", "ptr"]
+
+[[function]]
+name = "Effect.LineEffectSet"
+pattern = "48 89 5C 24 18 48 89 6C 24 20 56 57 41 56 48 81 EC F0 00 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 E0 00 00 00 48 8B FA 48 8B D9 8B 91 E4 00 00 00 85 D2"
+rva = 0xEF0010
+steal = 0x15
+arguments = ["ptr", "ptr"]
+
+[[function]]
+name = "Match.GoalNetPlace"
+pattern = "40 55 41 54 41 55 41 57 48 8D 6C 24 E8 48 81 EC 18 01 00 00 48 8B 05 ?? ?? ?? ?? 48"
+rva = 0x161B6F0
+
+[[function]]
+name = "Match.GoalModelFind"
+pattern = "48 89 5C 24 08 57 48 81 EC 80 00 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 70 48 8B 3D ??"
+rva = 0x161C730
+
+[[function]]
+name = "Match.GoalBlocksBuild"
+pattern = "48 8B C4 48 89 58 08 48 89 70 10 48 89 78 18 55 41 54 41 55 41 56 41 57 48 8D 68 B8"
+rva = 0x161D750
+steal = 0xF
+
+[[function]]
+name = "Match.BuildNpcChara"
+pattern = "4C 8B DC 55 56 41 55 48 81 EC 80 00 00 00 48 8B F1 45 0F B6 E8 8B 0A 85 C9 0F 84 ?? ?? ?? ?? 66 83 F9 60 0F 83 ?? ?? ?? ?? 0F B7 C1 48 69 E8 80 03 00 00"
+rva = 0x1634380
+# 14 = mov r11, rsp; push rbp / rsi / r13; sub rsp, 80h (v7.1.2: 15)
+steal = 0xE
+doc = "v7.2.1: MatchCharaBuildNpc(SoccerChara* array, const u32* handle, u8 flag): a third argument (r8b), passed through"
+
+[[function]]
+name = "Match.BuildChara"
+pattern = "4C 89 44 24 18 48 89 54 24 10 48 89 4C 24 08 55 53 56 57 41 54 41 55 41 56 41 57 48 8D 6C 24 ?? 48 81 EC E8 00 00 00"
+rva = 0x1634620
+steal = 0xF
+doc = "v7.2.1: MatchCharaBuild(SoccerChara* array, const u32* handle, const BuildArgs*), the same 15 bytes stolen; match copies stride 0x380, handle +0x368"
+
+[[function]]
+name = "Technique.MatchSkillInstall"
+pattern = "48 89 5C 24 08 48 89 6C 24 18 48 89 74 24 20 57 41 54 41 55 41 56 41 57 48 83 EC 30 44 0F B6 EA"
+rva = 0x16353A0
+steal = 0xF
+arguments = ["ptr", "u8", "ptr", "ptr"]
+returns = "bool"
+
+[[function]]
+name = "Technique.MatchBuildSkills"
+pattern = "4C 8B DC 55 41 57 49 8D 6B E8 48 81 EC 08 01 00 00 48 8B 05 ?? ?? ?? ??"
+rva = 0x1633DD0
+steal = 0x11
+arguments = ["ptr", "ptr", "ptr", "u8"]
+returns = "bool"
+
+[[function]]
+name = "Match.FieldBuild"
+pattern = "48 8B C4 53 48 81 EC D0 00 00 00 F3 0F 10 2D ?? ?? ?? ?? B9 01 00 00 00 0F 29 70 E8"
+rva = 0x1643E60
+
+[[function]]
+name = "Match.FieldDepthRate"
+pattern = "48 8B 0D ?? ?? ?? ?? 0F 28 D9 48 8B 05 ?? ?? ?? ?? 48 85 C9 74 18 48 8B 11 48 85 D2 74 10 80 BA 92 BF 07 00 00 74 07 F3 0F 10 52 04"
+rva = 0x164AEE0
+
+[[function]]
+name = "Board.SkillPieces"
+pattern = "48 89 54 24 10 48 89 4C 24 08 53 55 56 57 41 57 48 81 EC 80 00 00 00 48 8B F1 4C 8B FA 48 8B 0D ?? ?? ?? ?? 48 8B 89 E0 69 00 00 E8 ?? ?? ?? ?? 48 85 C0"
+rva = 0x1691E00
+arguments = ["ptr", "ptr"]
+returns = "ptr"
+doc = "v7.2.1: the same function and arguments; the record lookup is a call (0xD8D0A0), the ability tables at root +0xC60"
+
+[[function]]
+name = "Board.ShapeRef"
+pattern = "48 89 5C 24 08 57 48 83 EC 20 48 8B D9 48 8B D1 48 8B 0D ?? ?? ?? ?? 33 FF 89 7C 24 38 48 8B 89 E0 69 00 00 E8 ?? ?? ?? ?? 48 85 C0 74 6B 48 8B 40 08 48 85 C0 74 62 8B 40 44"
+rva = 0x1693830
+arguments = ["ptr"]
+returns = "u32"
+doc = "v7.2.1: the same function and argument (const u32* character handle)"
+
+[[function]]
+name = "Board.Effect"
+pattern = "48 89 5C 24 10 55 56 57 41 54 41 55 41 56 41 57 48 83 EC 20 4C 8B 3D ?? ?? ?? ?? 33 F6 48 89 31 4D 8B F0 89 71 08 4C 8B EA"
+rva = 0x16939A0
+arguments = ["ptr", "ptr", "ptr", "u32", "u8"]
+returns = "ptr"
+doc = "v7.2.1: the same function and arguments (out = {row, reward, flag})"
+
+[[function]]
+name = "Technique.CharaElement"
+pattern = "48 89 5C 24 08 57 48 83 EC 20 8B DA 48 8B 15 ?? ?? ?? ?? 48 85 D2 74 6E"
+rva = 0x1696D10
+
+[[function]]
+name = "Stamina.AuraCostCheck"
+pattern = "48 89 5C 24 18 48 89 6C 24 20 56 57 41 57 48 83 EC 40 80 79 ?? 06"
+rva = 0x16A5F90
+steal = 0xE
+arguments = ["ptr"]
+returns = "bool"
+
+[[function]]
+name = "Technique.ElementAdvantage"
+pattern = "48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 41 54 41 55 41 56 41 57 48 83 EC 20 48 8B F2"
+rva = 0x16A6210
+steal = 16
+
+[[function]]
+name = "Keeper.ScenePick"
+pattern = "48 89 5C 24 20 57 48 83 EC 30 8B 1D ?? ?? ?? ?? 48 8B F9 85 DB 79 19 8B 1D ?? ?? ?? ?? 39 1D ?? ?? ?? ?? 0F 42 1D ?? ?? ?? ?? 89 1D ?? ?? ?? ??"
+rva = 0x16B9100
+
+[[function]]
+name = "Duel.ArrangeCharas"
+pattern = "48 8B C4 48 89 58 08 48 89 70 10 48 89 78 18 55 41 54 41 55 41 56 41 57 48 8D A8 48 FE FF FF 48 81 EC 90 02 00 00 0F 29 70 C8 0F 29 78 B8 44 0F 29 40 A8 44 0F 29 48 98 44 0F 29 50 88 44 0F 29 98 78 FF FF FF 44 0F 29 A0 68 FF FF FF 44 0F 29 A8 58 FF FF FF 44 0F 29 B0 48 FF FF FF 44 0F 29 B8 38 FF FF FF 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 E0 00 00 00 F3 44 0F 10 15 ?? ?? ?? ??"
+rva = 0x16CB970
+steal = 0xF
+
+[[function]]
+name = "Shot.BlockRequestBuild"
+pattern = "40 53 55 56 57 41 54 41 55 48 83 EC 28 8B 42 10 48 8B DA 4C 89 74 24 70 48 8B F9 85 C0 74 ?? 4C 8B 05 ?? ?? ?? ?? 4D 85 C0 74 ??"
+rva = 0x16CC1F0
+# 16 = push rbx / rbp / rsi / rdi / r12 / r13; sub rsp, 28h; mov eax, [rdx+10h] (no jump into them; v7.1.2: 15)
+steal = 0x10
+doc = "v7.2.1: the same function, request and intent fields; no caller on this build (its six callers inline it)"
+
+# ---- port721_render: render / image / anim / event entries (docs/internal/game-update-v7.2.1.md)
+
+[[function]]
+name = "Match.FieldSetup"
+pattern = "40 57 48 83 EC 20 48 8B 3D ?? ?? ?? ?? 44 8B C1 48 85 FF 0F 84 ?? ?? ?? ?? 48 89 74"
+rva = 0x16CCA30
+
+[[function]]
+name = "Battle.BuildEventCast"
+pattern = "48 85 D2 0F 84 49 1C 00 00 48 89 5C 24 08 48 89 74 24 18 48 89 7C 24 20 55 41 54 41 55 41 56 41 57 48 8D AC 24 70 D9 FF FF B8 90 27 00 00"
+rva = 0x14E4330
+steal = 0x13
+relocs = [{ at = 0x5, next = 0x9 }]
+arguments = ["ptr", "ptr", "u32", "ptr", "ptr", "u8", "u16", "ptr"]
+
+[[function]]
+name = "Match.EndPrizes"
+pattern = "48 8B C4 48 89 58 08 48 89 70 10 48 89 78 18 55 41 54 41 55 41 56 41 57 48 8D A8 68 FA FF FF 48 81 EC 70 06 00 00 0F 29 70 C8 0F 29 78 B8 44 0F 29 40 A8 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 30 05 00 00 88 4C 24 35"
+rva = 0x1687800
+steal = 0xF
+
+[[function]]
+name = "Technique.SkillColor"
+pattern = "40 53 48 83 EC 20 8B 01 48 8B D9 48 8D 4C 24 30 89 54 24 30"
+rva = 0xEBB5E0
+
+[[function]]
+name = "Render.CreateMatchCharaModel"
+pattern = "40 55 53 56 57 41 54 41 55 41 57 48 8D 6C 24 E0 48 81 EC 20 01 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4"
+rva = 0x16ACF30
+doc = "v7.2.1: new prologue; the uniform site Render.MatchLookUniform is at +0x460"
+
+[[function]]
+name = "Render.RefreshMatchCharaLook"
+pattern = "40 57 48 83 EC 20 48 8B F9 48 8B 0D ?? ?? ?? ?? 48 85 C9 0F 84 F8 01 00 00 85 D2 0F 84 F0 01 00 00"
+rva = 0x1572E50
+steal = 0x10
+relocs = [{ at = 0xC, next = 0x10 }]
+doc = "void(closure*, u32 model handle): a match model gets its keeper flag at a substitution or position change and is reloaded (v7.1.2 0x16B13F0; one caller, 0x157A4E0)"
+
+[[function]]
+name = "Render.RefreshActorLook"
+pattern = "44 88 44 24 18 88 54 24 10 53 55 56 57 48 83 EC 48 0F B6 81 D0 00 00 00 48 8B F1 8B 89 94 00 00 00 88 44 24 70 E8"
+rva = 0x157A4E0
+doc = "void(soccer actor, u8 keeper, u8 coach): the one caller of Render.RefreshMatchCharaLook (a substitution or position change): builds its closure [&keeper, &coach, &team (actor+0xD0), &member (team record + (0xEBE3D0(actor+0x94) + 1) * 0x80)], refreshes the main model (actor+0x98) and the 6 variant models (actor+0x3AC, stride 0x10), then zeroes actor+0x18..0x40 (kit dirt, docs/framework/kit-dirt.md)"
+
+[[function]]
+name = "Match.BuildTeamRecord"
+pattern = "48 89 5C 24 18 55 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 70 FE FF FF 48 81 EC 90 02 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 80 01 00 00 48 8B DA 48 8B F9"
+rva = 0x16B15F0
+steal = 0x10
+doc = "v7.2.1: TeamRecordBuild(team record, params) found through its caller 0x16AFA60; the same 16-byte prologue, params +4 = the team"
+
+[[function]]
+name = "Item.GoalDropRoll"
+pattern = "48 89 5C 24 10 48 89 74 24 18 48 89 7C 24 20 55 41 54 41 55 41 56 41 57 48 8D AC 24 50 FE FF FF 48 81 EC B0 02 00 00 48 8B 05"
+rva = 0x15FA450
+steal = 0xF
+
+[[function]]
+name = "Stamina.TensionPay"
+pattern = "40 55 56 48 83 EC 28 8B 29 48 8B F1 85 ED 0F 84 ?? ?? ?? ?? 44 0F B6 49 04 44 8B 41 08"
+rva = 0x16FE5A0
+steal = 0xE
+arguments = ["ptr"]
+
+[[function]]
+name = "Event.SoccerEventPlay"
+pattern = "48 89 5C 24 10 55 56 57 41 54 41 55 41 56 41 57 48 8D 6C 24 F9 48 81 EC E0 00 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 F7 44 0F B6 6D 7F"
+rva = 0x14F6520
+steal = 16
+
+[[function]]
+name = "Technique.GetEventId"
+pattern = "48 89 5C 24 ?? 48 89 74 24 ?? 57 48 83 EC 20 8B 02 48 8B D9 48 8D 4C 24 ?? 41 0F B6 F9 48 8B F2 44 89 44 24 ?? 89 44 24 ?? E8 ?? ?? ?? ?? 85 C0 78 ?? 4C 8B 05 ?? ?? ?? ?? 4D 8B 88 ?? ?? ?? ??"
+rva = 0xEBB700
+arguments = ["ptr", "ptr", "u32", "u8"]
+returns = "ptr"
+doc = "u32* (u32* out, const u32* skill, u32 card, u8 fail): the event of a move (fail = its failure event), the card's skill_info_replace row first, else skill_config +8 / +0x10; docs/game/mechanics/basic-move-cutscenes.md §2.2"
+
+[[function]]
+name = "Technique.IssueSkillCommand"
+pattern = "40 53 48 81 EC 40 03 00 00 48 8B 05 ?? ?? ?? ??"
+rva = 0x14F6EC0
+steal = 0x10
+relocs = [{ at = 0xC, next = 0x10 }]
+arguments = ["ptr"]
+returns = "u64"
+
+[[function]]
+name = "Match.Retry"
+pattern = "48 8B C4 55 48 8D 68 A1 48 81 EC A0 00 00 00 48 89 58 18"
+rva = 0x16B3D10
+steal = 0x13
+arguments = ["ptr"]
+
+[[function]]
+name = "Match.NextHalf"
+pattern = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 ?? 41 56 48 83 EC 20 48 8B 05 ?? ?? ?? ?? 0F B6 F9 48 8B 90 ?? ?? ?? ?? 8B 32 8B EE 83 E5 02"
+rva = 0x16E0080
+steal = 0xF
+doc = "v7.2.1: the same function (u8 half -> u8), the same 15-byte prologue"
+
+[[function]]
+name = "Match.CommitRestart"
+pattern = "48 83 EC 28 48 8B 0D ?? ?? ?? ?? 48 85 C9 0F 84 9C 00 00 00 8B 81 68 01 00 00 0F 57 C0 89 81 50"
+rva = 0x16E0150
+
+[[function]]
+name = "Match.EntityPos"
+pattern = "4C 8B 05 ?? ?? ?? ?? 4D 85 C0 74 32 85 C9 74 2E B8 80 02 00 00 66 3B C8 73 24 0F B7 C1 48 69 D0 60 14 00 00 49 8B 40 50 48 83 C0 10 48 03 C2 39 48 70 75 0A 48 85 C0 74 05 48 83 C0 30 C3"
+rva = 0x1819920
+arguments = ["u32"]
+returns = "ptr"
+doc = "v7.2.1: EntityPos(u32 handle) takes the handle by value (v7.1.2: const u32*); the same pool walk (+0x50, stride 0x1460, +0x70 handle, +0x30 position)"
+
+[[function]]
+name = "Ball.KickDispatch"
+pattern = "40 55 57 41 54 41 57 48 8D AC 24 A8 FE FF FF 48 81 EC 58 02 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 10 01 00 00 4C 8B 3D ?? ?? ?? ?? 48 8B F9 4D 85 FF"
+rva = 0x16E2B10
+steal = 0x16
+arguments = ["ptr"]
+returns = "u8"
+doc = "a player's kick (passes, clearances, set pieces, CMND_RESERVE_BALL_PASS): +0 kicker, +4 target, +0x10 the ball motion request (start, target, velocity, flight time +0x30, receiver +0x38, Bezier control +0x5C, kind +0x88), +0xA4 flags (bit 3 rate mover, bit 4 Bezier mover)"
+
+[[function]]
+name = "Match.RequestPass"
+pattern = "89 54 24 10 55 53 56 57 41 54 41 55 41 56 48 8D AC 24 A0 FD FF FF 48 81 EC 60 03 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 B0 01 00 00 41 0F B6 40 20 4D 8B E0 4C 8B 2D ?? ?? ?? ?? 8B FA"
+rva = 0x153E890
+steal = 0x16
+arguments = ["ptr", "u32", "ptr", "ptr", "u32"]
+returns = "u8"
+doc = "a pass request of either side (AI executor 6, user input): play controller, kicker handle, target spec; queued, then reserved at play controller +0xE0 (kicker +0x170) and kicked through Ball.KickDispatch"
+
+[[function]]
+name = "Match.CarrierContact"
+pattern = "40 56 48 83 EC 30 83 BA 94 14 00 00 00 48 8B F1 0F 84 ?? ?? ?? ?? 80 BA 88 14 00 00 03"
+rva = 0x16B7CB0
+steal = 0x10
+arguments = ["ptr", "ptr"]
+doc = "tests the ball carrier against the opponents; on a contact writes the scene's contact record +0x414 carrier, +0x418 opponent, +0x41C kind (1, 9, 0xB in range; 0xC a marked player). Called only with an empty record"
+
+[[function]]
+name = "Match.ContactOutcome"
+pattern = "40 55 56 41 54 41 56 48 83 EC 48 4C 8B E1 33 F6 48 8B 0D ?? ?? ?? ?? 4C 8B F2"
+rva = 0x169C740
+steal = 0x10
+arguments = ["ptr", "ptr"]
+doc = "judges a contact of kind 1 for the router 0x16CF590: rec +0 carrier, +4 opponent, +0xA carrier runs a dash attack; out 1 carrier wins, 2 opponent wins, 3 both fall, 4 opponent wins as a dash attacker"
+
+[[function]]
+name = "Match.CarrierDodgeRoll"
+pattern = "48 89 5C 24 20 4C 89 44 24 18 48 89 54 24 10 55 56 57 41 54 41 55 41 56 41 57 48 83 EC 20 0F B6 B1 10 24 01 00"
+rva = 0x1492490
+steal = 0x10
+arguments = ["ptr", "ptr", "u64"]
+doc = "the AI carrier's dodge of a slide, rolled per AI frame from allCourtJustAvoidRate; true fills out with the carrier and the slider"
+
+[[function]]
+name = "Actor.ActionIs"
+pattern = "48 85 C9 0F 84 ?? ?? ?? ?? 44 8B 12 45 85 D2 0F 84 ?? ?? ?? ?? 48 8B 15"
+rva = 0x157C7A0
+arguments = ["ptr", "ptr"]
+doc = "the player's current action is this hash (action record +0x24, not ended); called, not hooked"
+
+[[function]]
+name = "Match.TeamLayout"
+pattern = "40 55 41 56 48 8D AC 24 88 F9 FF FF 48 81 EC 78 07 00 00"
+rva = 0x16E3770
+steal = 0x13
+arguments = ["ptr"]
+
+[[function]]
+name = "Stamina.IsSentOffById"
+pattern = "48 83 EC 28 4C 8B 05 ?? ?? ?? ?? 4D 85 C0 74 55 85 C9 74 51 B8 FF 00 00 00 66 3B C8 73 47 80 F9 3A 73 42 0F B6 C1 48 69 D0 70 05 00 00 4C 03 C2 74 33 41 8B 80 94 00 00 00 85 C0 74 28 3B C1 75 24 49 8B C8 E8 ?? ?? ?? ?? 48 85 C0 74 17 48 8B 40 28 48 85 C0 74 0E 0F B6 40 7A C0 E8 03 24 01"
+rva = 0x157B230
+steal = 0xB
+relocs = [{ at = 0x7, next = 0xB }]
+arguments = ["u32"]
+returns = "bool"
+
+[[function]]
+name = "Match.GetActorPos"
+pattern = "40 53 48 83 EC 20 48 8B D9 48 85 C9 0F 84 ?? ?? ?? ?? 48 89 7C 24 30 48 8D B9 78 03 00 00 48 8B 07 48 8B CF FF 50 18 84 C0 74 ?? 0F B6 47 19 3C 06 73 ?? 8B D0 48 C1 E2 04 48 83 C2 34 48 03 D7 74 ?? 8B 12 EB ?? 33 D2 EB ?? 8B 93 98 00 00 00 4C 8B 05 ?? ?? ?? ?? 48 8B 7C 24 30 4D 85 C0 74 ?? 85 D2 74 ?? B8 80 02 00 00 66 3B D0 73 ?? 0F B7 C2 48 69 C8 60 14 00 00 49 8B 40 50 48 83 C0 10 48 03 C1 39 50 70 75 ?? 48 85 C0 74 ?? 48 83 C0 30 48 83 C4 20 5B C3 48 8D 05 ?? ?? ?? ??"
+rva = 0x157B5C0
+doc = "v7.2.1: the same getter (actor -> f32x4*)"
+
+[[function]]
+name = "Ball.SetOwner"
+pattern = "48 89 5C 24 18 56 57 41 56 48 83 EC 30 4C 8B C9 4C 8D 71 30 41 8B 06 89 41 38 41 89 16 FF 41 40"
+rva = 0x16F03E0
+steal = 0x14
+
+[[function]]
+name = "Input.GoAheadSend"
+pattern = "40 55 41 55 48 8D 6C 24 B1 48 81 EC C8 00 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 27 44 0F B6 C1 E8"
+rva = 0x16FC6B0
+steal = 0x10
+arguments = ["u8"]
+
+[[function]]
+name = "Audio.MatchBgmSlotCue"
+pattern = "48 89 5C 24 20 56 57 41 56 48 83 EC 20 0F B6 DA 48 8B F1 80 FB 16 0F 83 ?? ?? ?? ?? 48 8B 3D ?? ?? ?? ?? 48 8D 54 24 40 48 8D 4C 24 50 48 8B 87 ?? ?? ?? ?? 4C 8B 80 ?? ?? ?? ?? 4C 89 44 24 40"
+rva = 0x16ED7F0
+steal = 16
+doc = "u32* MatchBgmSlotCue(u32* out, u8 slot): the cue of slot `slot` of the match's current BGM set"
+
+[[function]]
+name = "Audio.MatchJingleSetRow"
+pattern = "48 89 5C 24 10 48 89 6C 24 18 56 48 83 EC 20 48 8B 05 ?? ?? ?? ?? 48 8B F1 48 8B 0A 48 8B A8 48 09 00 00 48 8B C1 48 C1 E8 20 48 85 C9 75 ?? 33 DB"
+rva = 0xE503A0
+steal = 15
+doc = "JingleSet** MatchJingleSetRow(JingleSet** out, u64* handle): the soccer_game_jingle_config set row of a handle; the only lookup of the match jingle readers (goal event cue 0xF2AF90, goal jingle check 0x16EE5F0, slot cue 0x16EEEE0, event BGM 0xF2A060)"
+
+[[function]]
+name = "Audio.NcVoiceWasapiFill"
+pattern = "48 89 5C 24 10 48 89 74 24 18 57 48 83 EC 20 48 8B D9 BF 01 00 00 00 48 83 7B 60 00 74 ?? 80 7B 1D 00 75 ?? 83 3D ?? ?? ?? ?? 00 75 ?? 48 8D 8B 18 01 00 00 E8"
+rva = 0x6A09E4
+steal = 15
+doc = "the WASAPI voice fill of the sound output (audio_engine output guard)"
+
+[[function]]
+name = "Audio.PlayCharaVoice"
+pattern = "40 55 53 56 57 48 8D AC 24 98 FE FF FF 48 81 EC 68 02 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 50 01 00 00 48 8B DA 48 8B F1 48 8B BD B0 01 00 00 48 8B 05 ?? ?? ?? ?? 48 8B 88 ?? ?? ?? ??"
+rva = 0x170E6A0
+steal = 20
+
+[[function]]
+name = "Render.BrightFadeLayer"
+pattern = "40 53 48 83 EC 30 48 63 C2 49 8B D9 48 6B D0 3C 44 0F 29 44 24 20 44 0F 29 5C 24 10 45 0F 57 DB 80 7C 24 68 00"
+rva = 0x1751890
+steal = 0x10
+arguments = ["ptr", "i32", "ptr", "ptr", "f32", "u8"]
+
+[[function]]
+name = "Render.BrightFadeColor"
+pattern = "48 83 EC 38 49 63 C0 4C 6B C0 3C 44 0F 29 44 24 10 41 0F B7 44 08 28 66 0F 6E C0 0F 5B C0 F3 0F 59 05"
+rva = 0x1751E10
+steal = 0x11
+arguments = ["ptr", "ptr", "i32"]
+
+[[function]]
+name = "Event.AlbumTakePhoto"
+pattern = "48 89 5C 24 08 57 48 83 EC 50 48 8B F9 32 DB 90 0F B6 D3 E8 ?? ?? ?? ?? 84 C0 74 7F FE C3 80 FB 40 72 ED"
+rva = 0x1770B30
+steal = 0x10
+
+[[function]]
+name = "Lua.IncludeCommand"
+pattern = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 40 48 8B D9 E8 ?? ?? ?? ?? 8B F8 48 89 5C 24 20 33 C0 C7 44 24 34 FF FF FF 7F 8B D7 48 89 44 24 28 48 8D 4C 24 20 88 44 24 30 E8 ?? ?? ?? ?? 48 8B CB"
+rva = 0x178E5A0
+
+[[function]]
+name = "Lua.ScriptCallByName"
+pattern = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 40 48 8B 01 41 8B F1"
+rva = 0x1790530
+steal = 0xF
+
+[[function]]
+name = "Lua.ScriptStartByName"
+pattern = "40 57 41 54 41 56 41 57 48 83 EC 38 48 8B 01 45 8B F9 4D 8B E0 4C 8B F2 48 8B F9 FF 50 48 84 C0"
+rva = 0x1790B00
+# push rdi; push r12; push r14; push r15; sub rsp, 38h; mov rax, [rcx] (15)
+steal = 0xF
+doc = "bool ScriptStartByName(script, name, args, count, ...): starts the named Lua function of a script object as a coroutine (lua_newthread + resume) and returns true while it is suspended; the menus start OnEnter, OnDecideFocus, OnFunction, OnSetupLayer and OnOpenLayer this way, not through Lua.ScriptCallCore"
+
+[[function]]
+name = "Lua.ScriptCallCore"
+pattern = "48 89 5C 24 18 44 89 4C 24 20 55 56 57 41 55 41 57 48 83 EC 30 41 8B E9 49 8B F8 48 8B DA 48 8B F1 E8 ?? ?? ?? ?? 48 8B D3 48 8B CE 44 8B E8 E8"
+rva = 0x4D81F0
+# mov [rsp+18h],rbx; mov [rsp+20h],r9d; push rbp; push rsi; push rdi; push r13 (15)
+steal = 0xF
+
+[[function]]
+name = "Chronicle.SeasonState"
+pattern = "40 55 53 57 48 8B EC 48 83 EC 20 80 F9 09 0F 83 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 0F B6 F9 48 81 C7 90 00 00 00 48 C1 E7 04 48 03 B8 ?? ?? 00 00"
+rva = 0x179BFF0
+# 14 = push rbp / rbx / rdi; mov rbp, rsp; sub rsp, 20h; cmp cl, 9 (the jae rel32 after it stays in place)
+steal = 0xE
+arguments = ["u8"]
+returns = "u8"
+doc = "v7.2.1: one argument (the window kind 0-8; the windows are kept in the save); the main season moved to Chronicle.MainSeasonState"
+
+[[function]]
+name = "Chronicle.MainSeasonState"
+pattern = "48 89 5C 24 08 57 48 83 EC 20 48 8B 05 ?? ?? ?? ?? 41 8B D8 48 8B B8 ?? ?? 00 00 E8 ?? ?? ?? ?? 48 85 C0 75 ?? E8"
+rva = 0x179BF20
+steal = 0xA
+arguments = ["ptr", "ptr", "i32"]
+returns = "u8"
+doc = "the Victory Road season (season number in r8d, 0 = the current one): 0 = no calendar, 1 = running, 2 = not running"
+
+[[function]]
+name = "Chronicle.ReserveMenu"
+pattern = "8B 81 3C 01 00 00 83 F8 01 0F 84 ?? ?? ?? ?? 85 C0 74 09 83 F8 03 0F 85 ?? ?? ?? ?? 33 C0 C7 81 50 01 00 00 00 00 80 BF"
+rva = 0x17AA630
+arguments = ["ptr", "ptr"]
+returns = "u8"
+
+[[function]]
+name = "Render.FieldPartyLookUniform"
+pattern = "48 89 4C 24 08 53 56 57 48 83 EC 20 48 8B 0D ?? ?? ?? ?? 33 F6 89 32 41 8B D8 66 C7 42 04 FF FF"
+rva = 0x17BEB60
+steal = 0x13
+relocs = [{ at = 0xF, next = 0x13 }]
+arguments = ["ptr", "ptr", "u32"]
+returns = "ptr"
+doc = "v7.2.1: the same (?, out, charaHdl) function; the game root load moved into the first 19 bytes (relocated)"
+
+[[function]]
+name = "Talk.IndexBuild"
+pattern = "48 89 5C 24 10 48 89 6C 24 18 56 57 41 54 41 56 41 57 48 81 EC 30 03 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 20 03 00 00 4C 8B F9 80 B9 80 22 00 00 00"
+rva = 0x17C5860
+
+[[function]]
+name = "Event.Dispatch"
+pattern = "4C 8B DC 55 56 41 56 48 8D 6C 24 ?? 48 81 EC 80 01 00 00 48 8B 05 ?? ?? ?? ??"
+rva = 0x17C5B80
+arguments = ["ptr"]
+doc = "v7.2.1: the same function with a frame pointer (push rbp; lea rbp); the game state fields it reads are unchanged"
+
+[[function]]
+name = "Field.CreatePartyActors"
+pattern = "4C 8B DC 55 53 57 49 8D AB 58 FE FF FF 48 81 EC 90 02 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 4C 8B D1"
+rva = 0x17CA250
+steal = 0x14
+
+[[function]]
+name = "Field.UpdatePartySlots"
+pattern = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 41 54 41 55 41 56 41 57 48 83 EC 20 4C 8B 35 ?? ?? ?? ?? 45 33 E4 45 32 FF 48 8B F1"
+rva = 0x17CB620
+steal = 0xF
+
+[[function]]
+name = "Transform.SlotModelId"
+pattern = "40 53 48 83 EC 40 8B 81 9C 00 00 00 48 8B DA 85 C0 74 0B 89 02"
+rva = 0x18164F0
+
+[[function]]
+name = "Transform.ProcessModelSlot"
+pattern = "40 55 53 57 48 8D AC 24 60 FD FF FF 48 81 EC A0 03 00 00"
+rva = 0x18181B0
+
+[[function]]
+name = "Transform.BuildModelSlot"
+pattern = "4C 8B DC 55 41 56 49 8D AB 88 F7 FF FF 48 81 EC 68 09 00 00"
+rva = 0x180B7D0
+steal = 0x14
+arguments = ["ptr"]
+doc = "the build step of a chara object's model (the slot ProcessModelSlot resolves): its CharaToModelId requests pass a stack copy of slot + 0x98, and an avatar-editor model takes its editor recipe (slot + 0x1A4 / + 0x1A8) from the answer"
+
+[[function]]
+name = "Transform.EditRecipeOfModel"
+pattern = "48 89 5C 24 08 48 89 6C 24 18 48 89 74 24 20 57 B8 C0 15 00 00 E8 ?? ?? ?? ?? 48 2B E0 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 B0 15 00 00"
+rva = 0x173C9C0
+steal = 0x10
+
+[[function]]
+name = "Transform.EditSourceOfModel"
+pattern = "48 89 5C 24 08 57 48 83 EC 20 48 8B DA 48 8B F9 45 84 C0 75 4E 4C 8B 0D ?? ?? ?? ?? 41 8B 81 10 24 00 00 85 C0 74 3C"
+rva = 0xD63D50
+steal = 0x10
+
+[[function]]
+name = "Transform.EditRecipeFill"
+pattern = "48 89 5C 24 08 48 89 74 24 18 48 89 7C 24 20 41 56 48 83 EC 20 8B 02 48 8B D9 48 8B 0D ?? ?? ?? ?? 4C 8B F2 48 8D 54 24 38 89 44 24 38"
+rva = 0x173CB20
+steal = 0x11
+
+[[function]]
+name = "Party.TeamInfoAssign"
+pattern = "48 89 5C 24 08 4C 8B D1 48 8D 42 7F 48 83 C1 7F 4C 8B DA 4C 3B D0 77 2C"
+rva = 0x20E3C0
+arguments = ["ptr", "ptr"]
+returns = "ptr"
+
+[[function]]
+name = "Event.VariantU32"
+pattern = "44 8B C2 48 8B C1 85 D2 75 06 83 78 08 01 76 30 0F B7 50 0C 48 8B 09 41 8B C0 66 83 FA 05 75 0F"
+rva = 0x495610
+
+[[function]]
+name = "Render.CreateProgram"
+pattern = "48 89 5C 24 18 48 89 74 24 20 48 89 4C 24 08 57 48 81 EC 20 01 00 00 0F B7 4A 1C 33 DB 49 8B F0 48 8B FA 85 C9 0F 84 ?? ?? ?? ?? 83 E9 01 0F 84"
+rva = 0x4B75A0
+steal = 0xF
+
+[[function]]
+name = "File.RequestAdd"
+pattern = "40 53 56 48 83 EC 38 80 39 00 48 8B F2 48 8B D9 74 ?? 48 8D 0D ?? ?? ?? ?? FF 15 ?? ?? ?? ?? 8B 05 ?? ?? ?? ?? 0F B7 15 ?? ?? ?? ?? FF C0 66 39 15 ?? ?? ?? ?? 89 05 ?? ?? ?? ?? 75 ?? FF C8 48 8D 0D ?? ?? ?? ?? 89 05 ?? ?? ?? ?? FF 15 ?? ?? ?? ?? 33 C0 48 83 C4 38 5E 5B C3 4C 8B 05 ?? ?? ?? ??"
+rva = 0x4BF260
+
+[[function]]
+name = "Camera.UpdateView"
+pattern = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 20 8B 81 08 03 00 00 BE FF 03 00 00"
+rva = 0x4C7890
+steal = 0x10
+
+[[function]]
+name = "Input.CommandOn"
+pattern = "40 53 48 83 EC 20 4C 8B 51 50 8B DA 4C 8B D9 4D 85 D2 74 ?? 80 79 28 00"
+rva = 0x4C9800
+steal = 0xF
+arguments = ["ptr", "u32"]
+returns = "bool"
+
+[[function]]
+name = "Lua.LoadScriptChunk"
+pattern = "48 89 74 24 10 57 48 83 EC 30 48 8B 02 48 8B F1 48 8B CA 48 8B FA FF 50 10"
+rva = 0x4D8130
+
+[[function]]
+name = "File.CriFileOpen"
+anchor = { class = "lives::CCriFileOperate", slot = 5, slots = [21, 21], check = "48 89 5C 24 18 55 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 60 FC FF FF 48 81 EC A0 04 00 00 48 8B 05 ?? ?? ?? ??" }
+rva = 0x4E86D0
+
+[[function]]
+name = "File.ResolveOverlayPath"
+pattern = "4C 89 44 24 18 48 89 4C 24 08 53 55 56 57 41 54 41 55 41 56 41 57 48 83 EC 28 48 8B FA"
+rva = 0x4E9D40
+
+[[function]]
+name = "Input.PadUpdate"
+anchor = { class = "lives::CPadSteam", slot = 4, slots = [22, 22], check = "48 89 5C 24 20 55 56 57 41 54 41 55 48 81 EC D0 00 00 00 44 0F 29 84 24 A0 00 00 00" }
+rva = 0x4EC490
+steal = 0x13
+
+[[function]]
+name = "Menu.Find"
+pattern = "40 53 48 83 EC 20 48 8B 1D ?? ?? ?? ?? 8B D1 48 8D 4B 08 E8 ?? ?? ?? ?? 48 8B D0 48 85 C0 74 39 4C 8B 43 10"
+rva = 0x4FAAF0
+arguments = ["u32"]
+returns = "ptr"
+
+[[function]]
+name = "Menu.LayerFind"
+pattern = "48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 41 54 41 55 41 56 41 57 48 83 EC 20 44 0F B7 61 3C 33 FF 44 8B 0A 45 8B E8 4C 8B F9"
+rva = 0x5354A0
+arguments = ["ptr", "ptr", "i32"]
+returns = "ptr"
+doc = "layer LayerFind(menu, const u32 *layer_name_hash, instance): binary search of the menu's layer instances (menu +0x30 base, +0x3C count, +0x48 sorted index, entries 0x178 bytes, name hash at +0x4C); null when the menu has no such instance. The menu commands' common lookup (CMND_SET_LAYER_LOCAL_SCALE 0xD12B50, CMND_SET_LAYER_LOCAL_POS 0xD13300, CMND_SET_PRIM_ALPHA 0xCFEA70)"
+
+[[function]]
+name = "Menu.LayerSetScale"
+pattern = "48 89 5C 24 08 57 48 83 EC 30 48 8B 59 40 48 8B FA 48 85 DB 0F 84 ?? ?? ?? ?? 48 8B 4B 08 48 85 C9 0F 84 ?? ?? ?? ?? F6 41 7C 08"
+rva = 0x55AA70
+arguments = ["ptr", "ptr"]
+doc = "void LayerSetScale(layer, const f32 v[4] (16 aligned: x, y, z, 0)): the layer's local scale, as CMND_SET_LAYER_LOCAL_SCALE 0xD12B50 sets it (layer +0x40 animated node or +0x10 node; skipped while node +0x7C bit 3 is set)"
+
+[[function]]
+name = "Duel.FocusStartTick"
+pattern = "40 53 48 83 EC 40 80 B9 D9 05 00 00 00 48 8B D9 0F 84 ?? ?? ?? ?? 48 89 74 24 50 48 89 7C 24 58"
+rva = 0x151AB40
+steal = 0x10
+doc = "void FocusStartTick(focus+0x60): one frame of the focus start sequence (phase focus+0x639); phase 0 returns at once. Called by the focus tick right after it decrements the countdowns focus+0x700..0x728"
+
+[[function]]
+name = "Duel.ListEndCallback"
+pattern = "40 55 56 48 83 EC 48 48 8B 2A 48 8B F1 48 85 ED 0F 84 ?? ?? ?? ?? 0F B6 95 71 01 00 00 B9 40 00 00 00"
+rva = 0x1503BB0
+steal = 0x10
+doc = "void ListEndCallback(focus, cmd*): end of a command on the duel's performance list (0x1504420, 0x1516810); for a framed command (focus+0x52) sets focus+0xD74 bit 0x800, read only by FocusMgr::Update sub-state 0x13"
+
+[[function]]
+name = "Menu.HudLayerGroupsHide"
+pattern = "48 89 5C 24 08 57 48 83 EC 20 0F B6 FA 8B D9 F6 C1 01 74 07 33 C9 E8 05 F7 3C FF"
+rva = 0x112AC00
+doc = "void HudLayerGroupsHide(u32 mask, bool): closes the soccer HUD layer groups of mask, the counterpart of Menu.HudLayerGroupsShow; the duel's framing 0x1503DD0 calls it with 0x6D"
+
+[[function]]
+name = "Menu.AreaTitleClose"
+pattern = "40 53 48 83 EC 20 48 8B 1D ?? ?? ?? ?? BA 4C F8 CA 86 48 8D 4B 08 E8"
+rva = 0x1118CB0
+doc = "void AreaTitleClose(): closes soccer_area_title_menu (crc32 0x86CAF84C, the «FOCO» banner) when it is open; the duel's framing 0x1503DD0 calls it after the HUD layer groups' close"
+
+[[function]]
+name = "Menu.FocusBattleMenuOpen"
+pattern = "48 89 5C 24 08 55 48 8B EC 48 81 EC 80 00 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 F0 48 8B 0D ?? ?? ?? ?? 48 8D 05 ?? ?? ?? ?? 48 89 45 A8 4C 8D 45 A8 33 DB C7 45 A0 56 4A 6B 72"
+rva = 0x11202F0
+doc = "void FocusBattleMenuOpen(): opens soccer_focus_battle_menu (crc32 0x726B4A56, the duel's choice countdown) through the menu manager (vtable +0x38, callback 0x111FAB0), the same open the focus start sequence's phase 3 (0x151A350) makes inline"
+
+[[function]]
+name = "Image.TextureLoadByPath"
+pattern = "48 89 5C 24 10 55 56 41 54 41 56 41 57 48 81 EC E0 00 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 D0 00 00 00 49 8B F0 44 0F B6 FA 44 0F B6"
+rva = 0x51E650
+
+[[function]]
+name = "Effect.Stop"
+pattern = "48 89 5C 24 20 57 41 56 41 57 48 83 EC 30 48 8B 1D ?? ?? ?? ?? 45 33 FF"
+rva = 0x5246B0
+
+[[function]]
+name = "Effect.ClipStart"
+pattern = "48 89 5C 24 10 48 89 6C 24 18 56 57 41 54 41 56 41 57 48 81 EC 70 01 00 00 0F 29 B4 24 60 01 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 50 01 00 00 0F 28 F2 48 8B F1 0F B6 81 C5 00 00 00"
+rva = 0x523F80
+
+[[function]]
+name = "Anim.PoseEvaluate"
+pattern = "40 55 41 54 41 55 41 56 41 57 48 81 EC C0 07 00 00 48 8D 6C 24 40 48 89 9D B8 07 00 00"
+rva = 0x4FEB90
+
+[[function]]
+name = "Anim.SkeletonCompose"
+pattern = "48 83 EC 38 4C 8B 91 D0 01 00 00 44 0F B6 89 F1 01 00 00 48 8B 81 20 01 00 00 4C 8B 81 78 01 00 00 48 8B 91 98 01 00 00"
+rva = 0x511050
+steal = 0x13
+arguments = ["ptr"]
+doc = "Compose(model + 0x70): the model's local pose (+0x1E8) into its joint matrices (+0x208) through 0x52B100, or 0x52AE40 when model + 0x240 is set; called by the model's per-frame slot 0x48 (0x5261D0, D:/re/export_v721 chunk 0006)"
+
+[[function]]
+name = "Anim.JointMatricesCompose"
+pattern = "40 55 41 54 41 55 41 56 41 57 48 83 EC 40 48 8D 6C 24 20 48 89 5D 50 48 89 75 58 48 89 7D 60 48 8B 05 ?? ?? ?? ?? 48 33 C5 48 89 45 10 4C 8B F2 48 89 55 08 4C 8B F9"
+rva = 0x52B100
+steal = 0xE
+arguments = ["ptr", "ptr", "ptr", "u8", "u64", "u8"]
+doc = "Compose(skeleton header, joint matrices, local pose, ...): mat[i] = mat[parent] * local[i] (3x4 rows, stride 0x30), joint count u16 at header + 0x20, parents u16 at header + 0x2A; the first 34 bytes equal 0x52AE40, the pattern is unique from the register moves"
+
+[[function]]
+name = "Match.JointFind"
+pattern = "48 89 5C 24 08 48 89 74 24 20 89 54 24 10 57 48 83 EC 30 4C 8B 49 20 41 0F B7 D8 8B"
+rva = 0x529E00
+
+[[function]]
+name = "BattleBay.FindChildByHash"
+pattern = "48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 41 54 41 55 41 56 41 57 48 83 EC 20 44 0F B7 61"
+rva = 0x5354A0
+arguments = ["ptr", "ptr", "u8"]
+returns = "ptr"
+
+[[function]]
+name = "Event.TimelineSeek"
+pattern = "48 89 5C 24 20 55 48 83 EC 40 0F 29 74 24 30 41 0F B6 E8 0F 28 F1 0F 29 7C 24 20 0F 2F 71 40 48 8B D9 0F 57 FF 77 09"
+rva = 0x5744D0
+arguments = ["ptr", "f32", "u8"]
+
+[[function]]
+name = "Lua.CheckStack"
+pattern = "48 89 5C 24 08 89 54 24 10 57 48 83 EC 20 4C 8B 49 10 48 8B D9 4C 8B 41 30 48 8B 79 20"
+rva = 0x5E8BF0
+
+[[function]]
+# mov rcx,[rcx+18h]; mov rcx,[rcx+108h] (11 bytes), then jmp close_state: G(L)->mainthread, so L may be any thread
+name = "Lua.Close"
+pattern = "48 8B 49 18 48 8B 89 08 01 00 00 E9"
+rva = 0x5EA8C0
+steal = 0xB
+arguments = ["ptr"]
+returns = "void"
+doc = "void lua_close(lua_State* L): closes the Lua state of L (its finalizers run, then every object is freed)"
+
+[[function]]
+# the game's Lua VM internals (Lua 5.4 code inside nie.exe): named so the slow-frame probe's samples read by name
+name = "Lua.Execute"
+pattern = "40 53 55 56 57 41 54 41 55 41 56 41 57 48 81 EC 98 00 00 00 4C 8B 69 20"
+rva = 0x5F5500
+doc = "void luaV_execute(lua_State* L, CallInfo* ci): the bytecode interpreter (every Lua function the menus run)"
+
+[[function]]
+name = "Lua.GcSweepList"
+pattern = "48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 41 54 41 55 41 56 41 57 48 83 EC 20 48 8B 41 18"
+rva = 0x5F1E80
+doc = "GCObject** sweeplist(lua_State* L, GCObject** p, int countin): the collector's sweep, frees the dead objects of a list"
+
+[[function]]
+name = "Lua.GcTraverseProto"
+pattern = "48 89 5C 24 08 57 48 83 EC 20 48 8B 42 40 33 DB"
+rva = 0x5F28D0
+doc = "int traverseproto(global_State* g, Proto* f): the collector's mark of one function prototype (its constants, upvalues, inner prototypes)"
+
+[[function]]
+name = "Lua.TableGet"
+pattern = "48 89 5C 24 18 57 48 83 EC 30 4C 8B C1 48 8B FA"
+rva = 0x5F3520
+doc = "const TValue* luaH_get(Table* t, const TValue* key): a table read by any key"
+
+[[function]]
+name = "Crt.Malloc"
+pattern = "40 53 48 83 EC 20 48 8B D9 48 83 F9 E0 77 3C 48 85 C9"
+rva = 0xA0DAC0
+doc = "void* _malloc_base(size_t n): the C runtime's allocator (the game's Lua allocates through it)"
+
+[[function]]
+name = "Lua.CreateTable"
+pattern = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B 41 18 41 8B F8 8B F2 48 8B D9 48 83 78 18 00 7E 05"
+rva = 0x5E8E20
+
+[[function]]
+name = "Lua.GetGlobal"
+pattern = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 20 48 8B 41 18 48 8B FA 48 8B E9 BA 02 00 00 00 48 8B 48 40 E8 ?? ?? ?? ?? 48 8B 5D 10 48 8B D7 48 8B CD 48 8B F0 4C 8D 43 10 4C 89 45 10 E8 ?? ?? ?? ?? 48 89 03 48 8B D6 0F B6 48 08 83 C9 40 89 4B 08 48 8B CD 4C 8B 45 10 49 83 C0"
+rva = 0x5E91A0
+arguments = ["ptr", "ptr"]
+returns = "void"
+doc = "void lua_getglobal(lua_State* L, const char* name): pushes the global name (luaH_getint(registry, LUA_RIDX_GLOBALS) + luaV_gettable)"
+
+[[function]]
+name = "Lua.GetTop"
+pattern = "48 8B 41 20 48 8B 51 10 48 2B 10 48 8D 42 F0 48 C1 F8 04 C3 CC CC CC CC"
+rva = 0x5E92B0
+
+[[function]]
+name = "Lua.GetUpvalue"
+pattern = "48 83 EC 28 4D 63 D0 4C 8B D9 E8 ?? ?? ?? ?? 8B 48 08 83 E1 3F 83 F9 06 74 2B 83 F9 26 75 77"
+rva = 0x5E92D0
+doc = "const char* lua_getupvalue(lua_State* L, int funcindex, int n): pushes upvalue n of the function, returns its name"
+
+[[function]]
+name = "Lua.Insert"
+pattern = "48 83 EC 28 4C 8B D9 E8 ?? ?? ?? ?? 49 8B 53 10 4C 8B D0 48 3B D0 76 25"
+rva = 0x5E93C0
+
+[[function]]
+name = "Lua.PCall"
+pattern = "48 89 74 24 18 57 48 83 EC 40 33 F6 48 89 6C 24 58 41 8B E8 44 8B DA 48 8B F9"
+rva = 0x5E9630
+steal = 0x11
+
+[[function]]
+name = "Lua.PushBoolean"
+pattern = "4C 8B 41 10 33 C0 85 D2 0F 95 C0 41 89 00 41 C7 40 08 01 00 00 00 48 83 41 10 10"
+rva = 0x5E9740
+
+[[function]]
+name = "Lua.PushCClosure"
+pattern = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 49 63 F8 48 8B F2 48 8B D9 45 85 C0 75 23"
+rva = 0x5E9760
+
+[[function]]
+name = "Lua.PushNumber"
+pattern = "48 8B 41 10 F2 0F 11 08 C7 40 08 03 00 00 00 48 83 41 10 10 C3 CC CC CC"
+rva = 0x5E9930
+
+[[function]]
+name = "Lua.PushString"
+pattern = "48 89 5C 24 08 57 48 83 EC 20 48 8B FA 48 8B D9 48 85 D2 75 19 48 8B 41 10"
+rva = 0x5E9950
+
+[[function]]
+name = "Lua.RawGetI"
+pattern = "40 53 48 83 EC 20 45 8B D0 48 8B D9 E8 ?? ?? ?? ?? 41 8B D2 48 8B 08 E8 ?? ?? ?? ?? 4C 8B 43 10 48 8B 10 49 89 10"
+rva = 0x5E9B50
+arguments = ["ptr", "i32", "i32"]
+returns = "void"
+doc = "void lua_rawgeti(lua_State* L, int idx, int n): pushes t[n] without metamethods"
+
+[[function]]
+name = "Lua.RawSet"
+pattern = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B F9 E8 ?? ?? ?? ?? 48 8B 5F 10 48 8B CF 48 8B F0 48 8B 10 4C 8D 43 E0"
+rva = 0x5E9BE0
+doc = "void lua_rawset(lua_State* L, int idx): t[k] = v without metamethods (key and value popped)"
+
+[[function]]
+name = "Lua.RawSetI"
+pattern = "48 89 5C 24 08 57 48 83 EC 20 45 8B D0 48 8B D9 E8 ?? ?? ?? ?? 4C 8B 4B 10 45 8B C2 49 83 E9 10"
+rva = 0x5E9C80
+
+[[function]]
+name = "Lua.Remove"
+pattern = "48 83 EC 28 4C 8B D1 E8 ?? ?? ?? ?? 49 8B 4A 10 48 83 C0 10 48 3B C1 73 21"
+rva = 0x5E9D00
+
+[[function]]
+name = "Lua.Replace"
+pattern = "40 53 48 83 EC 20 4C 8B 59 10 44 8B D2 48 8B D9 E8 ?? ?? ?? ?? 4D 8B 43 F0 4C 89 00 45 8B 43 F8 44 89 40 08 41 81 FA D8"
+rva = 0x5E9D50
+doc = "void lua_replace(lua_State* L, int idx): the top value moved to idx (popped)"
+
+[[function]]
+name = "Lua.SetGlobal"
+pattern = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 20 48 8B 41 18 48 8B FA 48 8B E9 BA 02 00 00 00 48 8B 48 40 E8 ?? ?? ?? ?? 48 8B 5D 10 48 8B D7 48 8B CD 48 8B F0 4C 8D 43 10 4C 89 45 10 E8 ?? ?? ?? ?? 48 89 03 48 8B D6 0F B6 48 08 83 C9 40 89 4B 08 48 8B CD 4C 8B 45 10 4D 8D 48 E0"
+rva = 0x5E9E30
+
+[[function]]
+name = "Lua.SetTop"
+pattern = "85 D2 78 34 48 8B 41 20 48 63 D2 48 FF C2 48 C1 E2 04 48 03 10"
+rva = 0x5E9F90
+
+[[function]]
+name = "Lua.SetUpvalue"
+pattern = "40 53 48 83 EC 20 4D 63 D0 4C 8B D9 E8 ?? ?? ?? ?? 8B 48 08 83 E1 3F 83 F9 06 74 38 83 F9 26 0F"
+rva = 0x5E9FE0
+doc = "const char* lua_setupvalue(lua_State* L, int funcindex, int n): pops the top into upvalue n, returns its name"
+
+[[function]]
+name = "Lua.ToBoolean"
+pattern = "48 83 EC 28 E8 ?? ?? ?? ?? 8B 48 08 85 C9 74 14 83 F9 01 75 05 83 38 00 74 0A"
+rva = 0x5EA130
+
+[[function]]
+name = "Lua.ToString"
+pattern = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 49 8B D8 8B F2 48 8B F9 E8 ?? ?? ?? ??"
+rva = 0x5EA1B0
+
+[[function]]
+name = "Lua.ToNumber"
+pattern = "40 53 48 83 EC 30 49 8B D8 E8 ?? ?? ?? ?? 83 78 08 03 74 22 48 8D 54 24 20"
+rva = 0x5EA250
+
+[[function]]
+name = "Lua.ToThread"
+pattern = "48 83 EC 28 E8 ?? ?? ?? ?? 83 78 08 48 74 07 33 C0 48 83 C4 28 C3 48 8B 00"
+rva = 0x5EA350
+arguments = ["ptr", "i32"]
+returns = "ptr"
+doc = "lua_State* lua_tothread(lua_State* L, int idx): the thread at idx, NULL for any other value (type tag 0x48)"
+
+[[function]]
+name = "Lua.Type"
+pattern = "48 83 EC 28 E8 ?? ?? ?? ?? 48 8D 0D ?? ?? ?? ?? 48 3B C1 74 0B 8B 40 08 83 E0 0F 48 83 C4 28 C3"
+rva = 0x5EA410
+
+[[function]]
+name = "Lua.LoadBuffer"
+pattern = "48 83 EC 48 48 8B 44 24 70 48 89 54 24 30 48 8D 15 ?? ?? ?? ?? 4C 89 44 24 38"
+rva = 0x5EBEA0
+steal = 0xE
+
+[[function]]
+name = "Lua.Traceback"
+pattern = "40 53 56 57 41 55 41 56 41 57 48 81 EC 48 01 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 20 01 00 00 4C 89 A4 24 38 01 00 00 45 8B F9 4D 8B E0"
+rva = 0x5ECAE0
+
+[[function]]
+name = "Lua.OpenDebugLibrary"
+pattern = "40 53 48 83 EC 20 33 D2 48 8B D9 44 8D 42 10 E8 ?? ?? ?? ?? 45 33 C0 48 8D 15 ?? ?? ?? ?? 48 8B CB E8 ?? ?? ?? ?? B8 01 00 00 00 48 83 C4 20 5B C3"
+rva = 0x606EE0
+
+[[function]]
+name = "Audio.CriErrorNotify"
+pattern = "48 8B C4 48 89 58 08 48 89 68 10 48 89 70 18 48 89 78 20 41 56 48 83 EC 30 4C 8B F2 4C 89 40 E8 8B F1 4C 89 48 F0 E8"
+rva = 0x620F80
+
+[[function]]
+name = "Effect.ObjectSetVec4"
+pattern = "40 53 48 83 EC 20 0F 10 0A 4C 8B DA 41 0F C2 08 00 66 0F 6F C1 66 41 0F 7E C9"
+rva = 0x62580
+
+[[function]]
+name = "Effect.PlayRequestInit"
+pattern = "48 89 5C 24 08 57 48 83 EC 20 33 FF C7 41 08 00 00 20 41 48 89 39 48 8B D9 66 89 79 0C 89 79 10 0F 28 05"
+rva = 0x94DF0
+
+[[function]]
+name = "Effect.ObjectComponent"
+pattern = "40 53 48 83 EC 20 48 8B 99 E8 00 00 00 48 85 DB 74 30 B9 04 00 00 00 65 48 8B 04 25 58 00 00 00 48 8B 00 8B 04 01 39 05 C8 DB 23 02"
+rva = 0xA8B80
+
+[[function]]
+name = "Game.MainFrame"
+pattern = "48 83 EC 48 80 3D ?? ?? ?? ?? 00 74 ?? 66 83 3D ?? ?? ?? ?? 00 77 ?? 48 8B 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 84 C0 75 ?? C6 05 ?? ?? ?? ?? 01"
+rva = 0xB49F80
+steal = 11
+relocs = [{ at = 6, next = 11 }]
+doc = "void MainFrame(void): one frame of the main loop `while (!g_quit) MainFrame();`; the stolen bytes are `sub rsp, 48h` and the RIP-relative `cmp byte [g_quitRequest], 0`"
+
+[[function]]
+name = "System.ErrorBox"
+pattern = "48 89 5C 24 08 48 89 74 24 10 48 89 7C 24 18 4C 89 64 24 20 55 41 56 41 57 48 8D AC 24 00 F8 FF FF 48 81 EC 00 09 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 F0 07 00 00 8B D1 48 8D 4C 24 30 E8"
+rva = 0xB51850
+steal = 20
+arguments = ["u32"]
+doc = "noreturn ErrorBox(u32 error): the game's fatal error. `error` = crc32 of the error's name in the exe (ErrorCode_Init_EasyAntiCheat = 0x39B51F52); its table (built by 0x24B90) gives the dialog's number E-<%08u> and text. It starts a second nie.exe `--show-error` (NIE_ERROR_CAPTION / NIE_ERROR_MESSAGE, 0xB51060) that shows the box, then exit(1). The stolen bytes are four register saves (no relative operand)"
+
+[[function]]
+name = "Game.AchievementUnlock"
+pattern = "48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 30 80 79 04 00 8B DA 48 8B F9 0F 85 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? 48 85 C9 74 0F 48 8B 01 FF 50 20 83 F8 02"
+rva = 0xB57820
+steal = 20
+
+[[function]]
+name = "Camera.SetCurrent"
+pattern = "48 89 5C 24 20 57 48 83 EC 20 48 8B 3D ?? ?? ?? ?? 48 8B D9 48 85 FF 75 0D 32 C0"
+rva = 0xB801B0
+
+[[function]]
+name = "Match.KickOffPlacement"
+pattern = "48 8B C4 48 89 58 08 48 89 68 10 48 89 70 18 57 41 54 41 55 41 56 41 57 48 81 EC B0 00 00 00 48 8B 1D ?? ?? ?? ?? 0F 29 70 C8 0F 29 78 B8 44 0F 29 40 A8 F3 44 0F 10 05 ?? ?? ?? ??"
+rva = 0x156EAA0
+steal = 24
+doc = "void KickOffPlacement(): puts both teams on their kick-off spots"
+
+[[function]]
+name = "Anim.ActRowFind"
+pattern = "40 55 57 41 54 41 56 48 8D 6C 24 C8 48 81 EC 38 01 00 00 48 8B F9 4D 8B F0 48 8B 89 C0 01 00 00 4C 8B E2 48 85 C9 74 0A"
+rva = 0xB87E00
+steal = 19
+doc = "the motion table row lookup of a player's controller (condition state pointer in r8)"
+
+[[function]]
+name = "Match.SetSoccerCharaPos"
+pattern = "48 89 5C 24 08 48 89 54 24 10 57 48 83 EC 20 48 8B 15 ?? ?? ?? ?? 8B D9 48 85 D2 74 41 85 C9 74 3D B8 FF 00 00 00 66 3B D8 73 33 80 FB 3A 73 2E 0F B6 C3 48 69 F8 70 05 00 00 48 03 FA 74 1F 83 BF 94 00 00 00 00 74 16 33 D2 48 8B CF E8 ?? ?? ?? ?? 84 C0 74 08 39 9F 94 00 00 00 74 02 33 FF 48 8B CF E8 ?? ?? ?? ?? 48 8B D8"
+rva = 0xC042C0
+
+[[function]]
+name = "Save.FlagStatusReset"
+pattern = "40 53 48 83 EC 20 48 8B D9 33 D2 48 83 C1 08 41 B8 80 02 00 00"
+rva = 0xD8F260
+steal = 15
+doc = "CGDDFlagStatus reset: memset of every flag member, the two 320-byte bit fields included"
+
+[[function]]
+name = "Save.LoadGameDataCommand"
+pattern = "40 53 48 83 EC 20 48 8B D9 83 FA 01 72 68 8B 51 08 45 33 C0 8D 42 01 89 41 08 8B 41 0C 48 8B 09 FF C0 03 D0 E8 ?? ?? ?? ?? 0F 57 C9 66 0F 2F C1 72 07 F2 48 0F 2C C0 EB 04 F2 0F 2C C0 3C 01 44 0F B6 C0 B9 02 00 00 00 44 0F 44 C1 48 8B 0D ?? ?? ?? ??"
+rva = 0xC9EB80
+
+[[function]]
+name = "Lua.CommandDispatch"
+pattern = "48 89 5C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 83 EC 20 41 8B F1"
+rva = 0xCAA280
+steal = 0xF
+
+[[function]]
+name = "Event.SkipCommand"
+pattern = "40 53 48 83 EC 20 48 8B D9 32 C0 48 8B 0D ?? ?? ?? ?? 48 85 C9 74 ?? E8 ?? ?? ?? ?? 48 8B 0B 0F B6 D0 E8 ?? ?? ?? ?? B0 01 48 83 C4 20 5B C3 CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC 48 83 EC 28"
+rva = 0xCE9B60
+doc = "v7.2.1: the same handler (the event manager operand still at +0xE); the v7.1.2 pattern spells out a call's rel32"
+
+[[function]]
+name = "Save.PostLoadFixup"
+pattern = "48 89 5C 24 08 48 89 74 24 10 48 89 7C 24 18 55 41 54 41 55 41 56 41 57 48 8D AC 24 50 FF FF FF 48 81 EC B0 01 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 A0 00 00 00 45 33 E4 48 8B 1D ?? ?? ?? ?? 48 8B BB D0 69 00 00 48 89 7C 24 78 48 8B 8B 40 6A 00 00 8B 81 14 02 00 00 89 87 0C AC 2C 00 0F B7 81 1E 02 00 00"
+rva = 0xD4AB40
+steal = 0xF
+doc = "the hook steals the three register saves (mov [rsp+8/10/18], rbx/rsi/rdi): whole instructions, no rip-relative operand"
+
+[[function]]
+name = "Save.SerializeGameData"
+pattern = "48 89 5C 24 08 48 89 6C 24 18 48 89 74 24 20 89 54 24 10 57 41 54 41 55 41 56 41 57 48 83 EC 20 48 8B 15 ?? ?? ?? ?? 48 8D 3D ?? ?? ?? ?? 33 DB 48 8D 35 ?? ?? ?? ?? 41 89 18"
+rva = 0xD49230
+
+[[function]]
+name = "Save.CharaStatusSave"
+pattern = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 54 41 56 41 57 48 83 EC 20 45 8B F8 4C 8B E2 48 8B E9 33 D2 41 B8 34 DE 2D 00"
+rva = 0xD8C5F0
+steal = 0xF
+arguments = ["ptr", "ptr", "u32", "ptr"]
+returns = "bool"
+doc = "CGDDCharaStatus::Save(this, out, capacity, written) (vtable 0x19E7C30 +0x18): packs the 6000 records (0x1F8, at this + 0x70) into the saved form at this + 0x2E24F0 (PackRecord 0x1FCA70, its only caller), writes the block, clears the saved form"
+
+[[function]]
+name = "Save.CharaStatusLoad"
+pattern = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 41 56 41 57 48 83 EC 30 41 8B F8 48 8B F2 4C 8B F1 33 D2 41 B8 34 DE 2D 00 48 81 C1 F0 24 2E 00"
+rva = 0xD8C6B0
+steal = 0xF
+arguments = ["ptr", "ptr", "u32", "ptr"]
+returns = "bool"
+doc = "CGDDCharaStatus::Load(this, block, size, read) (vtable +0x20): reads the block into the saved form, unpacks every record (UnpackRecord 0x1FCFB0, its only caller), clears the saved form, then RefreshChara on containers +0x08 +0x10 +0x40 +0x48"
+
+[[function]]
+name = "Chara.CollectionEntryAt"
+pattern = "0F B7 C2 48 FF C0 48 8D 04 40 48 8D 04 C1 C3"
+rva = 0x1FEE40
+arguments = ["ptr", "u16"]
+returns = "ptr"
+doc = "entry* EntryAt(container, u16 index) = container + (index + 1) * 0x18: slot +0x40 of the bank store's vtable (CGDDCharaCollectionBase<CGDDHumanChara,6000>, 0x19E94B0), the one lookup every handle of the bank store goes through (FindCharaRecord 0xD8D0A0, 0xD84030 and the 258 inlined copies); the virtual characters wrap that slot (docs/research/hidden-bank-live-store.md §7)"
+
+[[function]]
+name = "Save.BlockObject"
+pattern = "FF C9 83 F9 1A 0F 87 ?? ?? ?? ?? 48 63 C1 48 8D 15 ?? ?? ?? ?? 8B 8C 82 ?? ?? ?? ?? 48 03 CA FF E1"
+rva = 0xD4FC30
+
+[[function]]
+name = "Save.IsJobPending"
+pattern = "48 89 5C 24 08 57 48 83 EC 20 48 8B F9 33 DB 90 48 8B 47 28 48 8D 14 9B"
+rva = 0xD50B40
+arguments = ["ptr"]
+returns = "u8"
+
+[[function]]
+name = "Save.ApplyLoadedData"
+pattern = "40 53 55 41 57 48 83 EC 30 4C 8B 49 28 33 ED 44 8B C5"
+rva = 0xD512E0
+steal = 0xF
+
+[[function]]
+name = "Card.BankListBuild"
+pattern = "44 89 4C 24 20 4C 89 44 24 18 48 89 4C 24 08 55 53 56 57 41 54 41 56 48 8B EC 48 83 EC 68 8B 41 ?? 49 8B D8 4C 8B 75 ?? 48 8B F1"
+rva = 0xD6C000
+steal = 0xF
+arguments = ["ptr", "ptr", "ptr", "u32", "ptr", "ptr"]
+returns = "u64"
+
+[[function]]
+name = "Card.BankFilter"
+# the frame grew (sub rsp, 60h) and the function with it (0x9A8 bytes on v7.1.2); same callers and callees
+pattern = "48 89 5C 24 20 4C 89 44 24 18 89 54 24 10 48 89 4C 24 08 55 56 57 41 54 41 55 41 56 41 57 48 8B EC 48 83 EC 60 48 8B 1D ?? ?? ?? ?? 4D 8B F1"
+rva = 0xD6C580
+steal = 0x13
+arguments = ["ptr", "u32", "ptr", "ptr"]
+returns = "bool"
+
+[[function]]
+name = "Card.BankListSort"
+# the bank list's sort (list, sort type, u8), right after each build of its rows (the bank list object's rebuilds)
+pattern = "44 88 44 24 18 89 54 24 10 48 89 4C 24 08 55 53 56 57 41 54 41 55 41 56 41 57 48 8D 6C 24 88 48 81 EC 78 01 00 00"
+rva = 0xD6B1F0
+steal = 0xE
+arguments = ["ptr", "u32", "u8"]
+
+[[function]]
+name = "Board.FindCharaRecord"
+pattern = "40 53 48 83 EC 20 44 8B 0A 48 8B DA 45 85 C9 74 39 48 8B 01 41 8B D1 81 E2 FF 0F 00 00 4C 8B 40 40"
+rva = 0xD84030
+arguments = ["ptr", "ptr"]
+returns = "ptr"
+
+[[function]]
+name = "Board.IdolRefreshChara"
+pattern = "44 88 4C 24 20 48 89 54 24 10 55 56 41 54 41 55 41 57 48 8B EC 48 83 EC 70 48 8B 41 08 45 0F B6 E8"
+rva = 0xD8B450
+steal = 0x12
+arguments = ["ptr", "u32", "u8", "u8", "u8"]
+
+[[function]]
+name = "Technique.BuildSkillListFromBoard"
+pattern = "44 88 4C 24 20 44 88 44 24 18 48 89 54 24 10 48 89 4C 24 08"
+rva = 0xD88270
+steal = 0xF
+arguments = ["ptr", "ptr", "u8", "u8"]
+returns = "u64"
+
+[[function]]
+name = "Board.RebuildSkillList"
+pattern = "40 55 41 57 48 8D 6C 24 B1 48 81 EC D8 00 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 1F 48 8B 41 08 45 0F B6 C8 44 0F B6 C2"
+rva = 0xD89230
+# 16 = push rbp; push r15; lea rbp, [rsp-4Fh]; sub rsp, 0D8h (v7.1.2: push r14)
+steal = 0x10
+arguments = ["ptr", "u64", "u64", "u64"]
+returns = "u64"
+doc = "v7.2.1: the same function and arguments (character object, u8, u8)"
+
+[[function]]
+name = "Chara.HumanGetLevel"
+pattern = "48 89 5C 24 ?? 48 89 74 24 ?? 48 89 7C 24 ?? 41 56 48 83 EC 20 48 8B 41 ?? 4C 8B F2 C6 02 00 48 8B F1 0F B7 B8 ?? ?? ?? ??"
+rva = 0xD8A5C0
+arguments = ["ptr", "ptr"]
+returns = "u16"
+
+[[function]]
+name = "Chara.GetStatusStat"
+pattern = "44 0F B6 CA 45 0F B6 D8 80 FA 08 72 05 33 C0 03 C0 C3 48 8B 51 10 42 8B 84 8A 90 00 00 00 46 8B 44 8A 70"
+rva = 0xD8D5A0
+steal = 0x8
+arguments = ["ptr", "u8", "bool"]
+returns = "u32"
+doc = "int GetStatusStat(CharaStatus*, u8 stat, bool withoutBeans): an owned character's stat in menus (CMND chara info 14..21): max(base + bonus arrays, 1) + the record's prm_growth[stat] (+0x24), the growth added after the minimum"
+
+[[function]]
+name = "Option.LoadDeviceLocal"
+pattern = "48 89 5C 24 10 48 89 74 24 18 48 89 7C 24 20 55 41 56 41 57 48 8D AC 24 90 FE FF FF 48 81 EC 70 02 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 60 01 00 00 4C 8B F1"
+rva = 0xD8DC80
+steal = 0xF
+
+[[function]]
+name = "Option.SaveDeviceLocal"
+pattern = "48 89 5C 24 10 48 89 74 24 18 55 57 41 54 41 56 41 57 48 8D AC 24 80 FD FF FF 48 81 EC 80 03 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 70 02 00 00 48 8B D9 45 32 F6 41 BC 01 00 00 00"
+rva = 0xD8DFF0
+steal = 0xE
+
+[[function]]
+name = "Board.InvRecord"
+pattern = "48 89 5C 24 08 57 48 83 EC 20 8B DA 85 D2 74 60 8B C2 C1 E8 0D 83 E0 1F 83 F8 1F 73 53 48 8B 4C C1 08 48 85 C9 74 49 48 8B 01"
+rva = 0xD92E50
+arguments = ["ptr", "u32"]
+returns = "ptr"
+
+[[function]]
+name = "Technique.FilterBlockFill"
+pattern = "48 83 EC 18 48 83 3D ?? ?? ?? ?? 00 4C 8B CA 0F 84 ?? ?? ?? ?? 33 C0 89 01 89 41 0C 89 41 18 89 41 24 48 85 D2"
+rva = 0xD93330
+arguments = ["ptr", "ptr", "u32"]
+returns = "void"
+doc = "void FillSkillFilterBlock(u8 block[0x38], const FilterParam* params, u32 count): the move filter block Transform.AbilityItemFilterPass reads; a param = 12 bytes (u8 list item type, u32 value at +4, u32 option at +8)"
+
+[[function]]
+name = "Transform.AbilityItemFilterPass"
+pattern = "44 88 44 24 18 48 89 54 24 10 48 89 4C 24 08 55 53 56 57 41 54 41 57 48 8B EC 48 83 EC 68 4C 8B 65 58 49 8B F9 45 0F B6 F8"
+rva = 0xD935B0
+steal = 0xF
+arguments = ["ptr", "u64", "u8", "ptr", "ptr"]
+returns = "u8"
+
+[[function]]
+name = "Item.FilterSeriesRows"
+pattern = "48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 48 81 EC 80 00 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 70 33 ED 48 8B F9 89 A9 30 9F 01 00"
+rva = 0x10A58B0
+steal = 0xF
+arguments = ["ptr"]
+doc = "The item filter window's row builder of the series group (list item type 1): the «all» row, then one row per series"
+
+[[function]]
+name = "Item.TestSeriesStat"
+pattern = "4C 89 44 24 18 48 89 4C 24 08 41 54 41 55 41 56 41 57 48 83 EC 38 4D 8B F1 4D 8B E0 4C 8B FA 4D 85 C9"
+rva = 0xD93AF0
+arguments = ["ptr", "u64", "ptr", "ptr"]
+returns = "u8"
+
+[[function]]
+name = "Team.SetStruct"
+pattern = "45 33 C9 0F B6 C2 4C 8B D1 80 FA 10 72 ?? 48 8B 05 ?? ?? ?? ?? B9 02 00 00 00 48 8B 90 D0 69 00 00 41 8B C1 38 8A 6F AC 2C 00 0F 45 C1 0F B6 C0 48 8D 0D ?? ?? ?? ?? 0F B6 04 08 48 69 C0 74 08 00 00 41 0F B6 C8 41 80 F8 03 44 0F 42 C9 41 0F B6 C9 48 69 D1 D0 02 00 00 48 03 C2 49 03 82 B8 17 00 00 C3 CC CC CC CC CC CC CC CC CC CC CC CC 48 89 6C 24 18"
+rva = 0xDA76C0
+arguments = ["ptr", "u8", "u8"]
+returns = "ptr"
+doc = "v7.2.1: the same function, the play data at root +0x69D0"
+
+[[function]]
+name = "Party.RecountTeamInfo"
+pattern = "48 89 5C 24 10 48 89 6C 24 18 56 57 41 56 48 81 EC C0 00 00 00 48 8B 05 ?? ?? ?? ??"
+rva = 0xDACAC0
+steal = 0xE
+arguments = ["ptr"]
+doc = "RecountTeamInfo(team): the members' synergy marks and each equipped synergy slot's active byte (team + 0x270: 2 records of 12 bytes, item id at +0, active at +8)"
+
+[[function]]
+name = "Party.Load"
+anchor = { class = "game::CGDDPartyStatus", slot = 4, slots = [13, 13], check = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 41 56 41 57 48 83 EC 20 48 8B F1 E8 ?? ?? ?? ?? 0F B6 E8" }
+rva = 0xDAD2E0
+steal = 0xF
+arguments = ["ptr", "ptr", "ptr", "ptr"]
+returns = "u8"
+
+[[function]]
+name = "Item.MatchListAppend"
+pattern = "48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 54 41 55 41 56 41 57 8B 2A 45 8B F9 45 0F B6 E8 4C 8B E2 48 8B F1 85 ED 0F 84 A3 00 00 00 45 85 C9 0F 84 9A 00 00 00 8B B9 D0 0D 00 00"
+rva = 0xDB40E0
+steal = 0xF
+
+[[function]]
+name = "Item.MatchListClear"
+pattern = "41 B9 02 00 00 00 45 33 D2 0F 1F 80 00 00 00 00 41 8D 41 FE 8B D0 48 8D 04 40 4C 8D 04 81 4D 89 90 FC 04 00 00 66 45 89 90 06 05 00 00"
+rva = 0xDB44B0
+steal = 0x10
+
+[[function]]
+name = "Technique.AddTension"
+pattern = "45 0F B6 D9 80 FA 01 77 73 0F B6 C2 4C 69 D0 30 11 00 00 4C 03 D1 4D 8D 4A 60 4D 85 C9 74 5D 45 8B 89 5C 10 00 00"
+rva = 0xDC1AF0
+
+[[function]]
+name = "Option.ApplyGraphicsSettings"
+pattern = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 41 56 41 57 48 83 EC 20 0F B6 41 24 40 32 F6 0F B6 51 25 40 32 ED"
+rva = 0xDCA5B0
+steal = 0xF
+
+[[function]]
+name = "Option.LoadDeviceLocalSettings"
+pattern = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B D9 66 C7 41 08 01 01 33 C9 BE 3C 00 00 00 48 89 4B 0E 89 4B 16"
+rva = 0xDCB6F0
+steal = 0xF
+
+[[function]]
+name = "Transform.GetCharaModelInfo"
+pattern = "48 83 EC 08 44 8B 12 45 85 D2 75 07 33 C0 48 83 C4 08 C3 48 8B 51 48"
+rva = 0xDF60C0
+
+[[function]]
+name = "Talk.GeneralLookup"
+pattern = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 83 EC 20 41 8B 28 48 8D 79 48 48 8B F2 48 8B CF 8B D5 E8 ?? ?? ?? ?? 33 DB 48 8B C8 49 BE 79 78 78 78 78 78 78 78"
+rva = 0xDFDD10
+steal = 0xF
+
+[[function]]
+name = "Team.UniformModelRow"
+pattern = "48 89 5C 24 20 56 41 56 41 57 48 83 EC 30 48 8D 99 D0 00 00 00 48 8B F1 4C 8B F2 48 8B CB 41 8B 10 4D 8B F9"
+rva = 0xE0BDD0
+
+[[function]]
+name = "Board.InfoFind"
+pattern = "48 89 5C 24 18 48 89 6C 24 20 56 48 83 EC 20 45 8B 00 48 8D 69 48 48 8B F2 48 8B CD 48 8D 54 24 30"
+rva = 0xE1B060
+arguments = ["ptr", "ptr", "ptr"]
+returns = "ptr"
+
+[[function]]
+name = "Board.LockLevel"
+pattern = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 83 EC 20 48 8D B9 48 03 00 00"
+rva = 0xE1B120
+arguments = ["ptr", "ptr", "u32"]
+returns = "ptr"
+
+[[function]]
+name = "Technique.HasEffectFlag"
+pattern = "48 89 5C 24 10 48 89 74 24 20 57 48 83 EC 20 8B 19 8B F2 85 DB 74 ?? 48 8B 05 ?? ?? ?? ?? 48 85 C0 74 ?? 48 8B B8 50 09 00 00 48 8B CF 48 8B 07"
+rva = 0xEC7920
+arguments = ["ptr", "u32"]
+returns = "bool"
+doc = "(u32* move, mask): skillEffectBitFlag & mask of the move's skill record (4 = long shot)."
+
+[[function]]
+name = "Technique.SkillInfoFind"
+pattern = "40 53 55 56 48 83 EC 20 45 8B 00 48 8D 69 50 48 8B F2 48 8B CD 48 8D 54 24 40 E8 ?? ?? ?? ?? 48 8B 44 24 40 48 85 C0 75 10 33 DB 48 8B C6 48 89 1E 48 83 C4 20 5E 5D 5B C3 48 63 4C 24 44 48 89 7C 24 48 85 C9 78 15 3B 4D 08 7D 10 48 6B D9 58"
+rva = 0xE1CCE0
+arguments = ["ptr", "ptr", "ptr"]
+returns = "ptr"
+
+[[function]]
+name = "Render.TownResidentLook"
+pattern = "40 53 55 56 57 41 56 48 83 EC 20 48 8B 2D ?? ?? ?? ?? 4C 8B F1"
+rva = 0xE2D8B0
+doc = "v7.2.1: 11 fixed bytes then mov rbp,[rip+g_gameRoot] (v7.1.2: rdi), the same 18-byte steal with its displacement at +14"
+
+[[function]]
+name = "Net.EnjoyRowHash"
+pattern = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B 05 ?? ?? ?? ?? 48 8B D9 0F B6 F2 48 8B B8 F0 08 00 00"
+rva = 0xE4D9C0
+steal = 0xF
+
+[[function]]
+name = "Technique.GetAuraSkillInfo"
+pattern = "48 89 5C 24 ?? 56 57 41 56 48 83 EC 20 48 8B 05 ?? ?? ?? ?? 48 8B F1 4C 8B F2 48 8B 98 ?? ?? ?? ??"
+rva = 0xE4EED0
+doc = "v7.2.1: the same function; its call at +0x47 finds the aura record (0xE1B410)"
+
+[[function]]
+name = "Chara.ExpTotal"
+pattern = "48 89 6C 24 18 56 48 83 EC 20 0F B7 F1 41 8B E8 83 FE 01 77 0D 33 C0 48 8B 6C 24 40 48 83 C4 20 5E C3 48 8B 05 ?? ?? ?? ??"
+rva = 0xE587D0
+# mov [rsp+18h],rbp; push rsi; sub rsp,20h; movzx esi,cx; mov ebp,r8d (16)
+steal = 0x10
+arguments = ["u16", "u64", "u32"]
+returns = "u32"
+doc = "ExpTotal(level, unused, rarity) -> the EXP a card of that rarity needs in all to reach the level: the sum of chara_exp_table_config needExp below the level times the rarity's rate (m_expRarityRateList, 1.0 when the rarity has no row). Every EXP reader goes through it (11 callers: Chara.AddExp, the level-step helper 0xE6D2F0, the menus, the match prizes)"
+
+[[function]]
+name = "Save.PreSaveSync"
+pattern = "48 89 5C 24 10 57 48 83 EC 20 48 8D 4C 24 30 C7 44 24 30 2F 46 A9 5C E8 ?? ?? ?? ?? 4C 8B 15 ?? ?? ?? ?? 0F B6 F8 49 8B 8A ?? ?? ?? ?? F3 0F 10 81 ?? ?? ?? ??"
+rva = 0xE59790
+# mov [rsp+10h],rbx; push rdi; sub rsp,20h; lea rcx,[rsp+30h] (15)
+steal = 0xF
+
+[[function]]
+name = "Chara.BaseName"
+pattern = "48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 20 48 8B 05 ?? ?? ?? ?? 41 0F B6 F0 8B 39 0F B6 EA 48 8B 98 38 01 00 00"
+rva = 0xE69FD0
+
+[[function]]
+name = "Technique.SkillNameOf"
+pattern = "88 54 24 ?? 53 56 57 48 83 EC 20 48 8B 05 ?? ?? ?? ?? 48 8B F9 48 8B 98 ?? ?? ?? ?? 48 8B CB 48 8B 03 FF 50 ?? 84 C0 0F 84 ?? ?? ?? ?? 8B 07 4C 8D 44 24 ?? 48 8D 54 24 ?? 89 44 24 ?? 48 8B CB E8 ?? ?? ?? ??"
+rva = 0xE6A6E0
+doc = "v7.2.1: the same function (2130 bytes of decompiled code, same arguments)"
+
+[[function]]
+name = "Save.PostLoadSync"
+pattern = "48 89 5C 24 ?? 57 48 83 EC 20 48 8D 4C 24 ?? C7 44 24 ?? 2F 46 A9 5C E8 ?? ?? ?? ?? 4C 8B 15 ?? ?? ?? ?? 0F B6 F8 4D 8B 8A ?? ?? ?? ?? 84 C0"
+rva = 0xE6AFC0
+
+[[function]]
+name = "Render.CoachCostume"
+pattern = "4C 89 4C 24 20 56 41 54 41 56 41 57 48 83 EC 38"
+rva = 0xE6C130
+steal = 0x10
+arguments = ["ptr", "ptr", "u32", "ptr"]
+returns = "u8"
+
+[[function]]
+name = "Team.FindConfig"
+pattern = "48 89 5C 24 08 48 89 74 24 10 48 89 7C 24 18 41 56 48 83 EC 30 48 8B 05 ?? ?? ?? ?? 48 8B D9 4D"
+rva = 0xE73C90
+arguments = ["ptr", "ptr", "ptr"]
+
+[[function]]
+name = "Chara.AuraUsersCollect"
+pattern = "48 89 5C 24 ?? 55 56 57 41 54 41 55 41 56 41 57 48 8D 6C 24 ?? 48 81 EC 90 00 00 00 4C 8B EA 48 8B F1 8B 1A 85 DB 0F 84 ?? ?? ?? ?? 48 8B 3D ?? ?? ?? ?? 48 85 FF 0F 84 ?? ?? ?? ?? 48 8B BF ?? ?? ?? ??"
+rva = 0xE74350
+
+[[function]]
+name = "Passive.RarityVersion"
+pattern = "48 89 5C 24 08 44 89 44 24 18 55 56 57 41 54 41 55 41 56 41 57 48 83 EC 20 48 8B 05 ?? ?? ?? ??"
+rva = 0xE74B20
+steal = 0xF
+arguments = ["ptr", "ptr", "u32"]
+returns = "ptr"
+
+[[function]]
+name = "Passive.RarityValue"
+pattern = "48 89 5C 24 10 48 89 6C 24 18 56 57 41 55 41 56 41 57 48 83 EC 20 48 8B 05 ?? ?? ?? ?? 48 8B D9 44 8B FA 4C 8B A8 60 09 00 00"
+rva = 0xE750B0
+steal = 0xE
+arguments = ["ptr", "u32"]
+returns = "f32"
+doc = "RarityValue(&id, rarity) -> effect value of the passive's version at that rarity. Reads the rarity table itself, without Passive.RarityVersion"
+
+[[function]]
+name = "Board.BadgeEquip"
+pattern = "40 53 41 57 48 83 EC 38 8B 09 48 8B DA E8 ?? ?? ?? ?? 4C 8B F8 48 85 C0 0F 84 9A 01 00 00 8B 1B 81 FB D9 47 69 9B 74 0C"
+rva = 0xE7B180
+arguments = ["ptr", "ptr"]
+
+[[function]]
+name = "Transform.CharaToModelId"
+pattern = "48 89 5C 24 18 48 89 74 24 20 55 57 41 55 41 56 41 57 48 8B EC 48 83 EC 30"
+rva = 0xE7EE80
+steal = 0x10
+
+[[function]]
+name = "Board.BadgeUnequip"
+pattern = "48 89 5C 24 08 57 48 83 EC 20 8B 09 48 8B DA E8 ?? ?? ?? ?? 48 8B F8 48 85 C0 74 6C 48 8B 0D ?? ?? ?? ?? 48 8B 89 48 02 00 00"
+rva = 0xE80B40
+arguments = ["ptr", "ptr"]
+
+[[function]]
+name = "Item.GetEquipKit"
+pattern = "40 53 56 57 48 83 EC 20 48 8B 05 ?? ?? ?? ?? 41 8B D8 89 54 24 50 48 8B F1 41 83 F8"
+rva = 0xE80F70
+doc = "v7.2.1: the same function (8 callers, same arguments); GetEquipInvHdl and the inventory record lookup are inlined"
+
+[[function]]
+name = "Item.GetEquipInvHdl"
+pattern = "48 89 5C 24 08 89 54 24 10 57 48 83 EC 20 48 8B 05 ?? ?? ?? ?? 41 8B F8 48 8B D9 41"
+rva = 0xE84600
+arguments = ["ptr", "u32", "u32"]
+returns = "ptr"
+doc = "v7.2.1: the same function (slot < 5, out = 0 when none); the character's equipment is found through the record lookup 0xD8D0A0 of [g_gameRoot]+0x69E0"
+
+[[function]]
+name = "Party.SetOrganizedFlagBit"
+pattern = "80 FA 10 0F 83 ?? ?? ?? ?? 48 89 74 24 10 57 48 83 EC 20 48 89 5C 24 30"
+rva = 0xE81440
+arguments = ["ptr", "u8", "bool"]
+
+[[function]]
+name = "Board.EquipSlot"
+pattern = "89 4C 24 08 56 57 41 57 48 83 EC 40 49 63 F0 45 0F B6 F9 8B FA 83 FE 0C 0F 87 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 8D 54 24 60"
+rva = 0xE82A70
+steal = 0xF
+arguments = ["u32", "u32", "i32", "u8"]
+returns = "u8"
+doc = "v7.2.1: the same function and arguments"
+
+[[function]]
+name = "Chara.BaseFind"
+pattern = "48 89 5C 24 08 57 48 83 EC 20 48 8B 05 ?? ?? ?? ?? 8B F9 48 8B 98 38 01 00 00 48 8B CB 48 8B 03 FF 50 10 84 C0 75"
+rva = 0xE83B30
+arguments = ["u32"]
+returns = "ptr"
+
+[[function]]
+name = "Chara.GetSpecialtyType"
+pattern = "48 89 5C 24 08 48 89 6C 24 18 48 89 74 24 20 57 41 54 41 55 41 56 41 57 48 81 EC B0 00 00 00"
+rva = 0xE84140
+steal = 0xF
+arguments = ["ptr", "u16"]
+returns = "u8"
+
+[[function]]
+name = "Technique.GetSkillSlot"
+pattern = "89 4C 24 08 53 48 83 EC 20 48 8B 0D ?? ?? ?? ?? 0F B6 DA 48 8D 54 24 30 48 8B 89 E0 69 00 00 E8 ?? ?? ?? ?? 4C 8B C8 48 85 C0 74 57"
+rva = 0xE84EE0
+doc = "v7.2.1: the same arguments (u32 character handle, u8 slot) and answer (the slot's override +0xB4 or the record's +0x50 entry); the record lookup is a call (0xD8D0A0)"
+
+[[function]]
+name = "Technique.WriteSkillSlotTemp"
+pattern = "85 C9 0F 84 ?? ?? ?? ?? 48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 8B C1 49 0F BE F8"
+rva = 0xE84F80
+
+[[function]]
+name = "Board.CanEquip"
+pattern = "48 89 5C 24 18 89 54 24 10 55 56 57 41 54 41 55 41 56 41 57 48 83 EC 30 8B F1 89 4C 24 ?? 48 8B 0D ?? ?? ?? ??"
+rva = 0xE854B0
+# 14 = mov [rsp+18h], rbx; mov [rsp+10h], edx; push rbp / rsi / rdi / r12 (v7.1.2: 15)
+steal = 0xE
+arguments = ["u32", "u32", "u8", "u8", "u8"]
+returns = "u8"
+
+[[function]]
+name = "Board.PlaceByHandle"
+pattern = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 30 8B 01 41 8B D8 41 0F B6 F9 8B F2 4C 8B C1 85 C0 74 5E C1 E8 0C 83 E0 0F 83 F8 0D 73 53 8B D0 48 8B 05 ?? ?? ?? ?? 48 8B 88 E0 69 00 00"
+rva = 0xE85840
+arguments = ["ptr", "u32", "u32", "u8", "u8", "u8"]
+doc = "v7.2.1: a sixth argument (u8): 1 = clearing a native slot also takes its item off (v7.1.2 always did), 0 = it does not"
+
+[[function]]
+name = "Card.GetCharaRarity"
+pattern = "89 4C 24 08 48 83 EC 28 48 8B 0D ?? ?? ?? ?? 48 8D 54 24 30 48 8B 89 E0 69 00 00 E8 ?? ?? ?? ?? 48 85 C0 75 05 48 83 C4 28 C3 48 8B 40 08 8B 40 10"
+rva = 0xE85D10
+arguments = ["u32"]
+returns = "u32"
+doc = "v7.2.1: the record lookup is the shared helper 0xD8D0A0 (container + handle); same result ([[rec+8]+0x10])"
+
+[[function]]
+name = "Chara.GetParamStatus"
+pattern = "48 89 5C 24 18 55 56 57 41 54 41 55 41 56 41 57 48 81 EC 30 01 00 00 48 8B 05 ?? ?? ?? ??"
+rva = 0xE87F10
+steal = 0x10
+arguments = ["ptr", "u16", "ptr", "ptr"]
+
+[[function]]
+name = "Passive.TeamPassiveId"
+pattern = "48 89 5C 24 08 48 89 74 24 18 89 54 24 10 57 48 83 EC 20 48 8B D9 48 8D 54 24 ?? 48 8B 0D ?? ?? ?? ?? 41 0F B6 F9 41 0F B6 F0 48 8B 89 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 85 C0 75 ?? 89 03 48 8B C3 48 8B 5C 24 ??"
+rva = 0xE88680
+steal = 0xF
+arguments = ["ptr", "u32", "u8", "u8"]
+returns = "ptr"
+
+[[function]]
+name = "Passive.TeamPassiveUnlocked"
+pattern = "48 89 5C 24 10 89 4C 24 08 57 48 83 EC 20 48 8B 0D ?? ?? ?? ?? 0F B6 FA 48 8D 54 24 ?? 41 0F B6 D8 48 8B 89 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 85 C0 75 ?? 48 8B 5C 24 ?? 48 83 C4 20"
+rva = 0xE887B0
+steal = 0xE
+arguments = ["u32", "u8", "u8"]
+returns = "u8"
+
+[[function]]
+name = "Passive.SignatureSlotId"
+pattern = "89 54 24 10 53 48 83 EC 20 48 8B D9 48 8D 54 24 38 48 8B 0D ?? ?? ?? ?? 48 8B 89 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 85 C0 74 ?? 48 8B 48 08 8B 01 25 00 F0 00 00 3D 00 60 00 00"
+rva = 0xE836C0
+# 17 = mov [rsp+10h],edx; push rbx; sub rsp,20h; mov rbx,rcx; lea rdx,[rsp+38h]
+steal = 0x11
+arguments = ["ptr", "u32"]
+returns = "ptr"
+doc = "v7.2.1: the record is found through FindCharaRecord; same arguments and answer"
+
+[[function]]
+name = "Passive.SignaturePieceOpen"
+pattern = "48 89 5C 24 08 66 89 54 24 10 55 56 57 41 54 41 55 41 56 41 57 48 83 EC 20 48 8B ?? ?? ?? ?? ?? 4C 8D 44 24 68 48 8B ?? C7 44 24 68 D7 9B 55 0D"
+rva = 0x16936E0
+steal = 0x15
+arguments = ["ptr"]
+returns = "u8"
+doc = "v7.2.1: the same code at a new address"
+
+[[function]]
+name = "Item.GetGlobalBitFlag"
+pattern = "48 83 EC 28 8B 01 48 8D 54 24 30 33 C9 89 44 24 30 E8 ?? ?? ?? ?? 48 85 C0 75 05 48 83 C4 28 C3 0F B7 48 04"
+rva = 0xE910C0
+
+[[function]]
+name = "Chronicle.TrophySetTier"
+pattern = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 81 EC 90 00 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 88 00 00 00 8B 01 41 0F B6 E8 48 8B 3D ?? ?? ?? ?? 4C 8D 44 24 50"
+rva = 0xE91DC0
+steal = 0xF
+arguments = ["ptr", "u32", "u8"]
+
+[[function]]
+name = "Match.FindFlag"
+pattern = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B 05 ?? ?? ?? ?? 0F B6 F1 48 8B FA 48 8B 98 40 02 00 00 48 8B CB 48 8B 03 FF 50 10 84 C0 74 27"
+rva = 0xE93440
+
+[[function]]
+name = "Match.BuildTeam"
+pattern = "4C 8B DC 55 56 49 8D AB 38 FD FF FF 48 81 EC B8 03 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 ?? ?? ?? ?? 48 8B F2 48 89 55 ??"
+rva = 0xEA5A90
+steal = 0x13
+doc = "v7.2.1: TeamBuild(u8 side, TeamSetup*), push rsi instead of push rdi: the same 19-byte prologue length"
+
+[[function]]
+name = "Card.CountBasaraInTeam"
+pattern = "41 56 41 57 48 83 EC 38 44 0F B6 FA 44 0F B6 F1 80 F9 10 72 0B 33 C0 48 83 C4 38 41 5F 41 5E C3 48 89 5C 24 58 41 80 FF 01 48 89 6C 24 60 B8 05 00 00 00 48 89 74 24 68 BD 0B 00 00 00 0F 44 E8 48 89 7C 24 30 33 FF BB 80 00 00 00 BE 1D 00 00 00 4C 8B 1D ?? ?? ?? ?? 45 0F B6 C7 41 0F B6 D6 49 8B 8B B0 69 00 00 E8 ?? ?? ?? ?? 0F 10 04 18 0F 11 44 24 20 8B 44 24 20 85 C0 74 39"
+rva = 0xEB24B0
+steal = 0x10
+arguments = ["u8", "u8"]
+returns = "u32"
+
+[[function]]
+name = "Match.GoalEventLookup"
+pattern = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 ?? 41 56 48 83 EC 20 48 8B F1 48 8B 0D ?? ?? ?? ?? 48 85 C9 0F 84 ?? ?? ?? ?? 45 33 C0 48 8B D6 E8 ?? ?? ?? ?? 48 85 C0 0F 84 ?? ?? ?? ?? 8B B8 ?? ?? ?? ?? 4C 8B 35 ?? ?? ?? ?? 8B D7 49 8B AE ?? ?? ?? ?? 48 8D 9D ?? ?? ?? ??"
+rva = 0xEB94A0
+steal = 0xF
+
+[[function]]
+name = "Effect.MatchCharaEffectBuild"
+pattern = "48 89 7C 24 18 55 48 8D 6C 24 A9 48 81 EC F0 00 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 47 4C 8B 1D ?? ?? ?? ?? 4C 8B C9 4D 85 DB 0F 84"
+rva = 0x15E98C0
+steal = 0x12
+
+[[function]]
+name = "Effect.CharaTriggerComponentBuild"
+pattern = "48 89 5C 24 10 48 89 74 24 18 48 89 7C 24 20 55 41 54 41 55 41 56 41 57 48 8D AC 24 70 FE FF FF 48 81 EC 90 02 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 80 01 00 00 4C 8B F2 4C 8B E9 0F B6 79 60"
+rva = 0xEE3710
+steal = 0x18
+arguments = ["ptr", "ptr"]
+returns = "u8"
+doc = "v7.2.1: CChrTriggerEffComponent build (FUN_140ee3710): reads every row of up to 8 trigger groups into one list sized to their rows (u16), a group's rows counted in one byte (patch Effect.TriggerRows widens it); prologue 3 mov [rsp+x] + 5 push = 24 bytes"
+
+[[function]]
+name = "Effect.CharaEffectTrigger"
+pattern = "48 83 EC 08 48 85 C9 0F 84 ?? ?? ?? ?? 48 89 5C 24 10 48 8B 99 D0 00 00 00 48 85 DB 0F 84"
+rva = 0xEE35F0
+
+[[function]]
+name = "Event.Seek"
+pattern = "40 53 48 83 EC 30 48 83 B9 B0 05 00 00 00 48 8B D9 0F 29 74 24 20 0F 28 F1 74 09 83 B9 B8 05 00 00 00 77 09 80 B9 C0 07 00 00 00"
+rva = 0xF0E310
+arguments = ["ptr", "f32"]
+
+[[function]]
+name = "Audio.StopEventSounds"
+pattern = "48 89 5C 24 08 57 48 83 EC 30 48 8B D9 0F 29 74 24 20 48 8B 89 50 05 00 00 41 0F B6 F8 0F 28 F1"
+rva = 0xF113D0
+arguments = ["ptr", "f32", "u8"]
+
+[[function]]
+name = "Event.LoadActorChara"
+pattern = "48 89 5C 24 18 55 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 10 FB FF FF 48 81 EC F0 05 00 00"
+rva = 0xF41930
+steal = 0x18
+doc = "LOAD_ACTOR_CHARA handler (command {u32 argument count; +8 arguments, 16 bytes each, type u16 at +0xC, 3 = text}, context {+8 the slot handle*}) -> handled; the first 24 bytes are pushes and two frame instructions, no RIP-relative operand"
+
+[[function]]
+name = "Event.SlotUpdate"
+pattern = "40 57 48 83 EC 30 0F B6 81 08 05 00 00 48 8B F9 0F 29 74 24 20 0F 28 F1 3C 09 75 54"
+rva = 0xF16C50
+steal = 0x18
+
+[[function]]
+name = "Event.AttachAuraCommand"
+pattern = "40 53 56 57 48 83 EC 40 48 8B 05 ?? ?? ?? ?? 48 8B F9 48 8B 1D ?? ?? ?? ?? 48 8B 70 50 48 85 DB 0F 84 ?? ?? ?? ?? 83 39 03 0F 82"
+rva = 0xF57420
+
+[[function]]
+name = "Event.IsPlaying"
+anchor = { class = "game::CEventController", slot = 8, slots = [12, 12], check = "8B 0A 85 C9 74 58 8B C1 C1 E8 10 3C 06 74 38 48 8B 15 ?? ?? ?? ?? 48 85 D2 74 43 80 F9 14 73 3E" }
+rva = 0xF5C420
+
+[[function]]
+name = "Talk.TeamTags"
+pattern = "48 89 5C 24 20 55 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 B0 FD FF FF 48 81 EC 50 03 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 48 02 00 00 4D 8B F8 44 8B EA 4C 8B E1 48 85 C9 0F 84 ?? ?? ?? ?? 4D 85 C0 0F 84 ?? ?? ?? ?? 48 8D 4C 24 60 E8 ?? ?? ?? ?? 48 8B 15 ?? ?? ?? ??"
+rva = 0xF5DD10
+steal = 0x10
+
+[[function]]
+name = "Event.ActorByArg"
+pattern = "48 89 5C 24 10 56 48 83 EC 20 41 8B 01 48 8B DA 48 8B F1 85 C0 74 04 3C 14 72 12 33 D2 48 8B C3 89 13"
+rva = 0xF688C0
+
+[[function]]
+name = "Event.QueuePick"
+pattern = "8B 81 F4 00 00 00 48 8B D1 85 C0 74 08 3C 14 0F 82 ?? ?? ?? ??"
+rva = 0xF74090
+arguments = ["ptr"]
+
+[[function]]
+name = "Event.Release"
+pattern = "48 83 EC 18 44 8B 02 4C 8B D2 4C 8B C9 45 85 C0"
+rva = 0xF743C0
+arguments = ["ptr", "ptr"]
+
+[[function]]
+name = "Event.PlaySlow"
+pattern = "0F B7 05 ?? ?? ?? ?? F3 0F 10 1D ?? ?? ?? ?? 66 0F 6E E0 0F 5B E4 F3 0F 59 25 ?? ?? ?? ?? 0F 2F 25"
+rva = 0xF9A530
+
+[[function]]
+name = "Team.CheckSynergy"
+pattern = "48 89 5C 24 10 48 89 74 24 18 57 48 81 EC C0 00 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 B0 00 00 00 0F 57 C0 33 C0 49 8B F8 48 8B D9 0F 11 01"
+rva = 0x1465320
+steal = 0x12
+arguments = ["ptr", "ptr", "ptr"]
+returns = "ptr"
+
+[[function]]
+name = "Menu.SynergyDetailShow"
+pattern = "40 55 56 41 55 41 56 48 8B EC 48 83 EC 68 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 E8 8B 02 4D 8B E8 4C 8B F2 48 8B F1 85 C0 75 63"
+rva = 0x11C4710
+steal = 0xE
+arguments = ["ptr", "ptr", "ptr"]
+
+[[function]]
+name = "Menu.SynergyDetailRows"
+pattern = "40 53 56 57 41 55 41 57 48 83 EC 30 8B 41 4C 4C 8B F9 4C 89 64 24 28 4C 8B E2 89 44 24 60 48 8D 54 24 60 8B 41 38"
+rva = 0x11C41E0
+# 12-byte head (5 pushes + sub rsp, 30h) + mov eax, [rcx+4Ch]: the loader's inline hook needs >= 14
+steal = 0xF
+arguments = ["ptr", "ptr", "ptr"]
+
+[[function]]
+name = "Menu.AuraCommandListBuild"
+pattern = "41 54 41 56 41 57 48 83 EC 50 0F B6 81 EC DC 01 00 45 33 E4"
+rva = 0x10776A0
+steal = 0x11
+arguments = ["ptr"]
+
+[[function]]
+name = "Team.LookBuild"
+pattern = "48 89 5C 24 20 55 56 57 41 54 41 55 41 56 41 57 48 8D 6C 24 E9 48 81 EC A0 00 00 00 45 33 ED 33 C0 4C 89 29 0F 57 C0 4C 89 69 08 4C 8B F1"
+rva = 0xEA5060
+steal = 14
+arguments = ["ptr", "ptr", "ptr", "u32", "ptr", "u8"]
+returns = "ptr"
+doc = "TeamLookBuild(out, team record, …): a match team set's look from a team record (out +0x60 = its name)"
+
+[[function]]
+name = "Team.MemberPassesFilter"
+pattern = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 41 54 41 55 41 56 41 57 48 83 EC 50 48 8B 05 ?? ?? ?? ?? 4C 8B E9 4D 8B E1 4D 8B F8 44 8B F2 48 8B 98 68 01 00 00"
+rva = 0xD73860
+arguments = ["ptr", "u8", "ptr", "ptr"]
+returns = "u8"
+
+[[function]]
+name = "Chara.HasBoardSkill"
+pattern = "48 89 5C 24 08 44 88 44 24 18 57 48 83 EC 20 8B FA 89 4C 24 40 33 DB"
+rva = 0xE81180
+# 15 = mov [rsp+8], rbx; mov [rsp+18h], r8b; push rdi; sub rsp, 20h
+steal = 0xF
+arguments = ["u32", "u32"]
+returns = "u8"
+doc = "v7.2.1: the same arguments (u32 character handle, u32 move) and answer (the move on board slots 0..5, overrides first)"
+
+[[function]]
+name = "Game.Tick"
+pattern = "48 8B C4 48 89 58 18 55 56 57 41 54 41 55 41 56 41 57 48 8D A8 B8 FE FF FF 48 81 EC 10 02 00 00 0F 29 70 B8 0F 29 78 A8 44 0F 29 40 98 44 0F 29 48 88 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 C0 00 00 00 44 0F B6 E2 88 54 24 20"
+rva = 0xF91600
+steal = 0x12
+arguments = ["f32", "u8"]
+returns = "bool"
+doc = "docs/game/modes/bb-p2p-lockstep.md"
+
+[[function]]
+name = "Input.PadArrayUpdate"
+anchor = { class = "lives::CPadArray", slot = 4, slots = [23, 23], check = "4C 8B DC 53 57 41 54 48 81 EC A0 00 00 00 44 8B 51 08 4C 8D 61 08 66 0F 6F 15 ?? ?? ?? ?? 33 DB" }
+rva = 0x4A7CB0
+steal = 0xE
+arguments = ["ptr", "f32"]
+doc = "docs/game/modes/bb-p2p-lockstep.md"
+
+[[function]]
+name = "Input.AxisQuery"
+pattern = "41 54 41 55 41 56 41 57 48 83 EC 38 48 8B 41 50 44 8B EA 0F 29 74 24 20 4C 8B 40 20 4D 85 C0 74 ?? 45 8B 78 14"
+rva = 0x4C9980
+steal = 0x13
+arguments = ["ptr", "u32"]
+returns = "f32"
+doc = "docs/game/modes/bb-p2p-lockstep.md"
+
+[[function]]
+name = "Input.SoccerCtrlUpdate"
+anchor = { class = "game::CSoccerCtrl", slot = 3, slots = [5, 5], check = "40 53 48 83 EC 40 F6 41 14 01 48 8B D9 0F 29 74 24 30 0F 28 F2 0F 85 ?? ?? ?? ?? 0F 28 CA E8 ?? ?? ?? ??" }
+rva = 0x15BCD40
+steal = 0x12
+arguments = ["ptr", "f32", "f32"]
+doc = "docs/game/modes/bb-p2p-lockstep.md"
+
+[[function]]
+name = "Input.SelectControllerSet"
+pattern = "40 57 48 83 EC 20 48 8B B9 C8 00 00 00 48 85 FF 75 ?? 32 C0 48 83 C4 20 5F C3 48 89 5C 24 30 48 8B 1D ?? ?? ?? ??"
+rva = 0x16BF300
+steal = 0x10
+arguments = ["ptr", "ptr"]
+returns = "bool"
+doc = "bool SelectControllerSet(scene, u32* set hash): ctrl 0 of the scene's InputCtrl pair (+0xC8) becomes the controller of that binding set in [Input.ControllerSets] (entries 0x60 bytes at +0x8); OutOfPlayState picks the taker / defender set (0x799CF841 / 0x97905153); docs/game/modes/bb-p2p-lockstep.md"
+
+[[function]]
+name = "Match.SoccerSceneUpdate"
+anchor = { class = "game::CSceneSoccer", slot = 8, slots = [19, 19], check = "48 8B C4 48 89 58 18 55 56 57 41 54 41 55 41 56 41 57 48 8D 68 A1 48 81 EC A0 00 00 00 0F 29 70 B8 0F 29 78 A8 44 0F 29 40 98 44" }
+rva = 0x14410A0
+steal = 0xE
+arguments = ["ptr", "f32"]
+doc = "void CSceneSoccer::Update(scene, dt) (vtable slot 8): base update with the active input controller, set-play start 0x1440140, the soccer state update (state vtable +0x10), then Match.SceneUpdate 0x16C0970; the lockstep frame wraps all of it; docs/game/modes/bb-p2p-lockstep.md"
+
+[[function]]
+name = "Match.RestartStateUpdate"
+anchor = { class = "game::soccerscene::RestartState", slot = 2, slots = [4, 4], check = "48 8B C4 48 89 58 18 48 89 70 20 55 57 41 54 41 56 41 57 48 8D A8 48 FD" }
+rva = 0x144E180
+steal = 0xF
+arguments = ["ptr", "ptr"]
+returns = "bool"
+doc = "bool soccerscene::RestartState::Update(state, ctx) (vtable slot 2): the kick-off; state +0x42 = wait for the kicking human (set by the enter 0x144FFC0 only when MatchInfo.UserTeam is the kick-off team MatchInfo +0x2C28 and that team is not on the AI); docs/game/modes/bb-p2p-lockstep.md"
+
+[[function]]
+name = "Input.AimCursorUpdate"
+pattern = "48 8B C4 F3 0F 11 50 18 F3 0F 11 48 10 55 53 56 57 41 56 48"
+rva = 0x15CBEE0
+steal = 0xE
+arguments = ["ptr", "f32", "f32"]
+returns = "void"
+doc = "void AimCursor::Update(cursor, f32 dt, f32): the aim / free cursor of the local side (soccer scene +0xB0 = [Input.AimCursor], 0x260 bytes, built by 0x15CCD90); set-play aim of corners and free kicks, zone target; +0x188..+0x1A8 hold the on-screen marker (effect handle +0x190, model +0x198); docs/game/modes/bb-p2p-lockstep.md"
+
+[[function]]
+name = "Input.AimCursorOff"
+pattern = "48 8B 05 ?? ?? ?? ?? 48 85 C0 74 ?? 66 C7 80 40 02 00 00 00 01 C7 80 54 02 00 00 09 00 00 00 C6 80 58 02 00 00 00 C3"
+rva = 0x15CECC0
+arguments = []
+returns = "void"
+doc = "void AimCursorOff(): OutOfPlayState ends the set-play aim of [Input.AimCursor] (+0x240, +0x254 = 9, +0x258)"
+
+[[function]]
+name = "Match.OutOfPlayStateUpdate"
+anchor = { class = "game::soccerscene::OutOfPlayState", slot = 2, slots = [4, 4], check = "48 89 5C 24 18 55 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 00 FD" }
+rva = 0x1445170
+steal = 0xE
+arguments = ["ptr", "ptr"]
+returns = "bool"
+doc = "bool soccerscene::OutOfPlayState::Update(state, ctx) (vtable slot 2): throw-in, corner, free kick, goal kick, PK; state +0x34 = the taking team, +0x35 = the kind; its local-side gates arm the taker's control and cursor (0x16D7310, 0x16D7060, 0x15CA2D0); ctx +0x8 = the scene's active input controller; docs/game/modes/bb-p2p-lockstep.md"
+
+[[function]]
+name = "Match.RestartNextState"
+pattern = "48 89 74 24 20 55 57 41 56 48 8D 6C 24 B9 48 81 EC C0 00 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 37 48 8B F1 C7 45 A7 FD A8 C9 74"
+rva = 0x1440520
+steal = 0x15
+arguments = ["ptr", "ptr"]
+returns = "bool"
+doc = "bool RestartNextState(scene, u8* next state) (only caller CSceneSoccer::Update 0x14410A0): reads and clears the restart-type temp byte flag 0x74C9A8FD (bank 0x15) and maps it to the next soccer state (1 and 10 -> 6, 3 -> 10 kick-off, 4..8 -> 17 OutOfPlay, 8 = penalty); docs/framework/rules.md"
+
+[[function]]
+name = "Match.GoalStateUpdate"
+pattern = "48 89 5C 24 18 48 89 74 24 20 55 57 41 56 48 8D AC 24 F0 F8 FF FF 48 81 EC 10 08 00 00"
+rva = 0x144B4F0
+steal = 0xE
+arguments = ["ptr", "ptr"]
+returns = "bool"
+doc = "bool soccerscene::GoalState::Update(state, ctx) (vtable slot 2): the goal scene; once the celebration ends it asks for the next state in ctx +0x15 (10 = RestartState, the kick-off); docs/framework/rules.md"
+
+[[function]]
+name = "Input.CharaCtrlUpdate"
+pattern = "48 8B C4 48 89 58 18 57 48 81 EC 60 01 00 00 0F"
+rva = 0x15AE0F0
+steal = 0xF
+arguments = ["ptr", "f32", "u32"]
+returns = "void"
+doc = "void CharaCtrl::Update(ctrl, f32 dt, u32): the human chara control of the local side (soccer scene +0x80 = [Input.ControlledChara]); its mode objects (InPlay, Focus, SetPlay, Zone, DribbleTraining) are statics; docs/game/modes/bb-p2p-lockstep.md section 2.6"
+
+[[function]]
+name = "Input.CharaCtrlModeSwitch"
+pattern = "48 89 4C 24 08 55 56 57 41 56 48 83 EC 28 0F B6"
+rva = 0x15ADD60
+steal = 0xE
+arguments = ["ptr", "ptr"]
+returns = "bool"
+doc = "bool CharaCtrlModeSwitch(?, u8 req[2]): req[1] = the new mode index (ctrl +0x7A); leaves the old mode object, enters the new one, re-targets the local side controlled chara; docs/game/modes/bb-p2p-lockstep.md"
+
+[[function]]
+name = "Input.CharaCtrlModeChange"
+pattern = "48 89 5C 24 08 55 56 57 41 56 41 57 48 83 EC 20 49"
+rva = 0x15ADBF0
+steal = 0x10
+arguments = ["ptr", "ptr", "ptr", "ptr"]
+returns = "void"
+doc = "void CharaCtrlModeChange(ctrl, u8 req[2], old mode object, new mode object): the body of Input.CharaCtrlModeSwitch for given mode objects; docs/game/modes/bb-p2p-lockstep.md"
+
+[[function]]
+name = "Input.CharaCtrlKickOffSetup"
+pattern = "48 8B 05 ?? ?? ?? ?? 48 8B 90 60 6A 00 00 44 0F B6 82 29 2C 00 00 41"
+rva = 0x16D3110
+steal = 0xE
+relocs = [{ at = 0x3, next = 0x7 }]
+arguments = ["u8"]
+returns = "void"
+doc = "void CharaCtrlKickOffSetup(u8): RestartState (0x144E180) arms the chara control for the kick-off when the ball holder team is the local side (ctrl +0x78 bit 0, command block +0x28); docs/game/modes/bb-p2p-lockstep.md"
+
+[[function]]
+name = "Input.CharaCtrlSetPlaySetup"
+pattern = "48 8B 05 ?? ?? ?? ?? 0F B6 D1 48 8B 88 60 6A 00 00 44"
+rva = 0x16D7310
+steal = 0x11
+relocs = [{ at = 0x3, next = 0x7 }]
+arguments = ["u8"]
+returns = "void"
+doc = "void CharaCtrlSetPlaySetup(u8 taker): OutOfPlayState (0x1445170) arms the chara control for a set play; the argument is kept only when the ball holder team and the set play's taker are the local side, then 0x15B5B10 sets the control flags and command block; docs/game/modes/bb-p2p-lockstep.md"
+
+[[function]]
+name = "Input.CharaCtrlInPlaySetup"
+pattern = "88 4C 24 08 55 57 48 83 EC 48 48 8B 2D ?? ?? ?? ??"
+rva = 0x15B5CE0
+steal = 0x11
+relocs = [{ at = 0xD, next = 0x11 }]
+arguments = ["u8"]
+returns = "void"
+doc = "void CharaCtrlInPlaySetup(u8): InPlayState (via 0x16D1070) arms the chara control of the local side for open play; docs/game/modes/bb-p2p-lockstep.md"
+
+[[function]]
+name = "Input.CharaCtrlInPlayFlagSetup"
+pattern = "48 83 EC 28 48 89 5C 24 38 41 BA 01 00 00 00 48"
+rva = 0x15B5450
+steal = 0xF
+arguments = []
+returns = "void"
+doc = "void CharaCtrlInPlayFlagSetup(): the control flags part of Input.CharaCtrlInPlaySetup (local side); docs/game/modes/bb-p2p-lockstep.md"
+
+[[function]]
+name = "Input.CharaCtrlRestartSetup"
+pattern = "40 53 48 83 EC 20 48 8B 0D ?? ?? ?? ?? 33 DB 48 85 C9 8B"
+rva = 0x15B5870
+steal = 0xF
+relocs = [{ at = 0x9, next = 0xD }]
+arguments = []
+returns = "void"
+doc = "void CharaCtrlRestartSetup(): arms the chara control of the local side (callers 0x1447E00, 0x16D5DB0; ctrl +0x78 bit 4, command block via 0x15B3290); docs/game/modes/bb-p2p-lockstep.md"
+
+[[function]]
+name = "Input.CharaCtrlEventSetup"
+pattern = "48 83 EC 68 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 58 45 33"
+rva = 0x15B5170
+steal = 0xE
+relocs = [{ at = 0x7, next = 0xB }]
+arguments = []
+returns = "void"
+doc = "void CharaCtrlEventSetup(): arms the chara control of the local side (caller 0x16F1DA0; command block via 0x15B2D10); docs/game/modes/bb-p2p-lockstep.md"
+
+[[function]]
+name = "Input.CharaCtrlHoldSetup"
+pattern = "48 83 EC 28 45 33 DB 44 38 1D ?? ?? ?? ?? 45 8B"
+rva = 0x15B5320
+steal = 0xE
+relocs = [{ at = 0xA, next = 0xE }]
+arguments = []
+returns = "void"
+doc = "void CharaCtrlHoldSetup(): arms the chara control of the local side (ctrl +0x78 bit 4, command block via 0x15B2BC0); docs/game/modes/bb-p2p-lockstep.md"
+
+[[function]]
+name = "Input.CharaCtrlCommandSetup"
+pattern = "48 89 5C 24 10 56 48 83 EC 60 48 8B 05 ?? ?? ?? ??"
+rva = 0x15B5670
+steal = 0x11
+relocs = [{ at = 0xD, next = 0x11 }]
+arguments = ["u8"]
+returns = "void"
+doc = "void CharaCtrlCommandSetup(u8): arms the chara control of the local side (command block via 0x15B2D10); docs/game/modes/bb-p2p-lockstep.md"
+
+[[function]]
+name = "Input.CharaCtrlCursorSetup"
+pattern = "40 53 48 83 EC 20 48 8B 1D ?? ?? ?? ?? 45 33 D2"
+rva = 0x15B5C00
+steal = 0x10
+relocs = [{ at = 0x9, next = 0xD }]
+arguments = []
+returns = "void"
+doc = "void CharaCtrlCursorSetup(): arms the chara control of the local side (command block via 0x15B4170); docs/game/modes/bb-p2p-lockstep.md"
+
+[[function]]
+name = "Match.ResultMenuStateUpdate"
+anchor = { class = "game::soccerscene::ResultMenuState", slot = 2, slots = [4, 4], check = "48 89 5C 24 18 48 89 74 24 20 55 57 41 54 41 56 41 57 48 8D AC 24 50 DE FF FF B8 B0 22 00 00 E8" }
+rva = 0x1451B80
+steal = 0x12
+arguments = ["ptr", "ptr"]
+returns = "u64"
+doc = "game::soccerscene::ResultMenuState update (state 7 of the soccer scene's factory 0x14598C0): sub-state at +0x20; its case 0 sets the game-over byte +0x24 when (match rules mi+0 bit 18 or the scene's match type +0xACF9 == 5) and the match judge 0xEB6490 says not won; case 9 sets the next state (+0x15 of arg 2) to 8 = GameOver (game_over_menu, 0x1451410 case 7) when +0x24 is set, else 2 / 0x1B. Prologue: mov [rsp+18h],rbx; mov [rsp+20h],rsi; push rbp; push rdi; push r12; push r14; push r15 = 18 bytes, no relative operand (lea rbp / __chkstk follow)"
+
+[[function]]
+name = "Match.SceneUpdate"
+pattern = "40 55 57 48 8D 6C 24 B1 48 81 EC D8 00 00 00 44 0F 29 4C 24 70 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 D7 48 8B F9 44 0F 28 C9 48 8B 49 10"
+rva = 0x16C0970
+steal = 0xF
+arguments = ["ptr", "f32"]
+doc = "docs/game/modes/bb-p2p-lockstep.md"
+
+[[function]]
+name = "Match.RngReseed"
+pattern = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 20 48 8B 05 ?? ?? ?? ?? 48 8B 48 60 48 8B 01"
+rva = 0x1660840
+arguments = ["u64", "u32"]
+doc = "docs/game/modes/bb-p2p-lockstep.md"
+
+[[function]]
+name = "Game.RandRangeInt"
+anchor = { class = "lives::CRand", slot = 4, slots = [7, 7], check = "48 83 EC 28 FF 81 90 13 00 00 4C 8D 59 08 49 8B CB 85 D2 75 ?? 48 83 C4 28 E9 ?? ?? ?? ??" }
+rva = 0x2CBF20
+arguments = ["ptr", "i32"]
+returns = "u32"
+doc = "docs/game/modes/bb-p2p-lockstep.md"
+
+[[function]]
+name = "Chronicle.ClearStatus"
+pattern = "44 0F B7 C1 4C 8D 0D ?? ?? ?? ?? 32 C0 0F 1F 00 8D 48 01 0F B6 C0 42 38 14 08 74 0A 0F B6 C1 80 F9 06 72 EC B1 FF B8 2C 01 00 00 66 44 3B C0 73 26 80 F9 08 73 21 48 8B 05 ?? ?? ?? ?? 48 8B 90 C0 69 00 00 B8 01 00 00 00 D3 E0 42 84 84 02 48 59 01 00"
+rva = 0xE92AF0
+arguments = ["u16", "u8"]
+returns = "bool"
+doc = "bool ClearStatus(u16 slot, u8 difficulty): the clear bit of board piece save slot `slot` (below 300) at a board difficulty (1, 2, 3, 4, 10, 11 = bits 1..6 of the flag block's byte +0x15948 + slot); the handler of CMND_GET_CHRONICLE_CLEAR_STATUS (0xC5EE20) calls it"
+
+[[function]]
+name = "Chronicle.LockStatus"
+pattern = "44 0F B7 C1 4C 8D 0D ?? ?? ?? ?? 32 C0 0F 1F 00 8D 48 01 0F B6 C0 42 38 14 08 74 0A 0F B6 C1 80 F9 06 72 EC B1 FF B8 2C 01 00 00 66 44 3B C0 73 26 80 F9 08 73 21 48 8B 05 ?? ?? ?? ?? 48 8B 90 C0 69 00 00 B8 01 00 00 00 D3 E0 42 84 84 02 A0 5B 01 00"
+rva = 0xE92BB0
+arguments = ["u16", "u8"]
+returns = "bool"
+doc = "bool LockStatus(u16 slot, u8 difficulty): the lock bit, as Chronicle.ClearStatus over the flag block's bytes +0x15BA0; the handler of CMND_GET_CHRONICLE_LOCK_STATUS (0xC5EC70) calls it"
+
+[[function]]
+name = "Chronicle.IsGameCleared"
+pattern = "48 89 5C 24 ?? 48 89 6C 24 ?? 48 89 74 24 ?? 48 89 7C 24 ?? 41 56 4C 8B 35 ?? ?? ?? ?? 45 33 DB 0F B6 EA 48 8B F9 4D 8B 8E ?? ?? ?? ??"
+rva = 0x16E2000
+arguments = ["ptr", "u8"]
+returns = "bool"
+
+[[function]]
+name = "Match.IsCoachModeBlocked"
+# bool CoachModeBlocked(u8* why): true = the player's Manual / Commander toggle is refused (why = 1: an unbeaten rival)
+pattern = "40 53 41 56 48 83 EC 48 48 8B 05 ?? ?? ?? ?? 4C 8B F1 48 8B 88 ?? ?? ?? ?? F6 41 ?? 02 74 ??"
+rva = 0xEC94E0
+steal = 0xF
+relocs = [{ at = 0xB, next = 0xF }]
+arguments = ["ptr"]
+returns = "bool"
+
+[[function]]
+name = "Item.Add"
+pattern = "44 89 44 24 18 89 54 24 10 48 89 4C 24 08 55 53 56 57 41 54 41 56 41 57 48 8D 6C 24 D9 48 81 EC D0 00 00 00 48 8B 05 ?? ?? ?? ?? 4C 8B E1"
+rva = 0xE9B610
+# mov [rsp+18h],r8d; mov [rsp+10h],edx; mov [rsp+8],rcx; push rbp/rbx/rsi/rdi/r12/r14/r15 (24)
+steal = 0x18
+arguments = ["ptr", "u32", "u32", "ptr"]
+returns = "ptr"
+
+[[function]]
+name = "Shop.PurchaseRow"
+pattern = "48 8B C4 89 50 10 48 89 48 08 55 41 54 41 55 48 8D 68 A1 48 81 EC E0 00 00 00 83 B9 40 01 00 00 00 4C 8B E9 44 8B E2 0F 84"
+rva = 0x1197D60
+# mov rax,rsp; mov [rax+10h],edx; mov [rax+8],rcx; push rbp; push r12; push r13 (15)
+steal = 0xF
+arguments = ["ptr", "u32"]
+
+[[function]]
+name = "Shop.RowCost"
+pattern = "40 53 55 56 57 41 56 48 83 EC 20 4D 8B F0 48 8B F2 41 C7 00 00 00 00 00 C7 02 00 00 00 00 44 3B 89 E0 01 00 00 0F 83"
+rva = 0x1199F50
+# push rbx; push rbp; push rsi; push rdi; push r14; sub rsp,20h; mov r14,r8 (14)
+steal = 0xE
+arguments = ["ptr", "ptr", "ptr", "u32", "u32"]
+returns = "u8"
+doc = "bool ShopRowCost(shop list view, u32* item out, u32* count out, u32 row index, u32 cost index): cost `cost index` of a listed row, the item and the count one purchase takes (the row's item costs Cost1/Count1, Cost2/Count2 first, else its non-zero price slots with the shop's token items); the one price reader of the shop list: the Lua row command 0xCF8620 (the shown price, the funds check) and Shop.PurchaseRow's charge loop (0x11980CA: count x quantity taken) ask it; the cost count is Shop list 0x1199EE0. Hooked by VRFW.free_prices"
+
+[[function]]
+name = "Aura.ChangeOfCard"
+pattern = "48 89 5C 24 ?? 57 48 83 EC 30 8B 02 48 8B D9 48 8B 0D ?? ?? ?? ?? 48 8D 54 24 ?? 49 8B F8 89 44 24 ?? 4C 8D 44 24 ?? 48 8B 89 ?? ?? ?? ?? E8 ?? ?? ?? ??"
+rva = 0xE74680
+arguments = ["ptr", "ptr", "ptr"]
+returns = "ptr"
+
+[[function]]
+name = "Board.ArmedItemHandle"
+pattern = "48 89 5C 24 08 55 56 57 48 83 EC 40 41 8B 00 48 8B F1 89 44 24 68 4C 8D 44 24 68 8B 02 48 8D 4C 24 30 48 8D 54 24 70 89 44 24 70 41 0F B6 E9 E8"
+rva = 0xE4EDE0
+arguments = ["ptr", "ptr", "ptr", "u8"]
+returns = "ptr"
+
+[[function]]
+name = "Board.RefreshBeansParam"
+pattern = "48 89 5C 24 08 57 48 83 EC 20 48 8B 79 08 48 8B D9 48 85 FF 0F 84 ?? ?? ?? ?? 48 8B CF E8 ?? ?? ?? ?? 4C 8B 53 ?? 4C 8D 87 ?? ?? ?? ??"
+rva = 0xD8A830
+steal = 0xE
+arguments = ["ptr"]
+
+[[function]]
+name = "Board.TeamAutoEquipBeans"
+pattern = "48 89 5C 24 10 55 56 57 41 54 41 55 41 56 41 57 48 8D 6C 24 ?? 48 81 EC 70 01 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 ?? 4C 8B 15 ?? ?? ?? ?? 45 33 E4 88 54 24 ?? 4D 8B F1 44 89 45 ??"
+rva = 0xE8B620
+steal = 0x10
+arguments = ["u8", "u8", "u32", "ptr", "ptr", "u8"]
+returns = "u32"
+
+[[function]]
+name = "Ai.SetTeamProperty"
+pattern = "48 89 5C 24 18 48 89 74 24 20 57 48 81 EC 80 00 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 70 4C 8B 15 ?? ?? ?? ??"
+rva = 0x148CC10
+steal = 0x12
+arguments = ["u8", "u8", "ptr"]
+doc = "SetTeamAIProperty(team, aiLv, &hash): loads a SoccerAIProperty class into every member's AI property object"
+
+[[function]]
+name = "Ai.ManagerUpdate2"
+pattern = "41 56 48 83 EC 40 80 B9 90 1B 00 00 00 4C 8B F1 0F 84"
+rva = 0x146EBB0
+steal = 0x10
+arguments = ["ptr"]
+doc = "AIManager_Update2(holder): the second AI pass of both teams (the action executors)"
+
+[[function]]
+name = "Ai.AnalysisPlayerEval"
+pattern = "48 8B C4 55 53 56 41 56 48 8D 6C 24 98 48 81 EC 68 01 00 00 48 8B B5 B0 00 00 00 48 8B D9 32 C9"
+rva = 0x1656A20
+steal = 0x14
+arguments = ["ptr", "ptr", "u32", "ptr", "ptr"]
+doc = "match analysis: one option of one player (record + 0xBC0 = his actor handle); reads the strategy globals"
+
+[[function]]
+name = "Ai.AnalysisPlayerEvalAlt"
+pattern = "48 89 5C 24 08 55 48 8B EC 48 83 EC 40 45 32 D2 4C 8B DA 48 8B D9 41 83 F8 14 0F 87"
+rva = 0x16566C0
+steal = 0x10
+arguments = ["ptr", "ptr", "u32", "ptr", "ptr"]
+doc = "match analysis, other mode: one option of one player (record + 0xBC0 = his actor handle)"
+
+[[function]]
+name = "Ai.FocusSkillChoose"
+pattern = "48 8B C4 48 89 58 18 55 56 57 41 54 41 55 41 56 41 57 48 8D A8 88 FD FF FF 48 81 EC 40 03 00 00 0F 29 70 B8 0F 29 78 A8 44 0F 29 40 98"
+rva = 0x16A2F40
+steal = 0xE
+arguments = ["ptr", "ptr"]
+returns = "u8"
+doc = "the CPU's move choice in a duel: Req{own handle, other handle, isAttacker}, the result through FillMoveDesc"
+
+[[function]]
+name = "Ai.ZoneSkillChoose"
+pattern = "48 89 5C 24 18 55 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 30 FF FF FF 48 81 EC D0 01 00 00 0F 29 B4 24 C0 01 00 00"
+rva = 0x16A3AE0
+steal = 0xE
+arguments = ["ptr", "ptr"]
+returns = "u8"
+doc = "the CPU's shot / keeper / block move choice"
+
+[[function]]
+name = "Ai.GetRate"
+pattern = "48 89 5C 24 08 48 89 7C 24 10 55 48 8D 6C 24 A9 48 81 EC 90 00 00 00 4C 8B 15 ?? ?? ?? ?? 41 0F B6 D8 8B FA 8B D1"
+rva = 0x1485B30
+# mov [rsp+8],rbx; mov [rsp+10h],rdi; push rbp; lea rbp,[rsp-57h] = 16 bytes, no RIP operand (the sub rsp,90h follows)
+steal = 0x10
+arguments = ["u32", "u32", "u8"]
+returns = "f32"
+doc = "f32 GetAIRate(handle, kind, flag): a player's AI rate of `kind` (0..26: his property object's member; kinds 12-14 posOffsetRate FW / MF / DF, 17 attention, 24 sideAttention, 25 sideOffsetRate). The retail title role (titleFlag) adds its effect only in player-AI mode; flag 1 = a base 0 gets no role effect. The match roles (the VRFW.Match.Role type, schema 1) post-hook it"
+
+[[function]]
+name = "Ai.PositionOffset"
+pattern = "48 89 54 24 10 4C 8B DC 53 56 57 48 81 EC D0 00 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 30 0F B6 84 24 10 01 00 00 41 8B D9 41 0F B6 F8"
+rva = 0x1656060
+# mov [rsp+10h],rdx; mov r11,rsp; push rbx; push rsi; push rdi; sub rsp,0D0h = 18 bytes, no RIP operand
+steal = 0x12
+arguments = ["ptr", "u64", "u8", "u32", "u8"]
+returns = "ptr"
+doc = "f32x2* PositionOffset(out, pos xz, team, handle, group): a player's off-ball spot from his formation spot `pos`: depth += GetAIRate(12 / 13 / 14 by group 0x80 / 0x40 / 0x20), side += GetAIRate(25) x a ball-side factor, both clamped to the half pitch (-1..1), then to the rival's offside line (Match.OffsideLineZ). Group 0x10 (keeper) is returned as it is. Called by the positioning evaluator 0x1654EE0, the dash-spot evaluator 0x3D10E0 and 5 spot builders"
+
+[[function]]
+name = "Match.OffsideLineZ"
+pattern = "80 F9 01 77 09 33 C0 84 C9 0F 94 C0 EB 05 B8 FF 00 00 00 48 8B 0D ?? ?? ?? ?? 48 85 C9 74 3E"
+rva = 0x169CBF0
+arguments = ["u8"]
+returns = "f32"
+doc = "f32 OffsideLineZ(team): the world z of the line `team`'s attackers may not pass (the other team's line block +0x218 of the field data); 0 without a field"
+
+[[function]]
+name = "Ai.AuraChoose"
+pattern = "48 89 5C 24 10 55 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 50 FF FF FF 48 81 EC B0"
+rva = 0x381070
+steal = 0xE
+arguments = ["ptr", "ptr", "ptr"]
+doc = "the team's aura choice (keshin, armour, miximax...): out{handle, move, slot, valid}"
+
+[[function]]
+name = "Ai.FillMoveDesc"
+pattern = "48 89 5C 24 18 48 89 74 24 20 55 57 41 54 41 55 41 56 48 8D 6C 24 C9 48 81 EC 90 00 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 2F"
+rva = 0x148C560
+arguments = ["ptr", "ptr", "u32", "u8"]
+returns = "u8"
+doc = "fills a move result {id, alt, kind, power, cost, rank} from a move id of a player (0 = not his usable move)"
+
+[[function]]
+name = "Ai.DecideMemberChange"
+pattern = "40 53 57 48 83 EC 78 48 8D 99 3C CB 00 00 44 0F B6 DA 48 8B F9"
+rva = 0x1498720
+steal = 0xE
+arguments = ["ptr", "u8"]
+returns = "u8"
+doc = "the CPU's substitution decision (mode 1 half time, 2 dead ball): the list at TeamAI+0xCB3C"
+
+[[function]]
+name = "Ai.ApplyMemberChange"
+pattern = "48 89 5C 24 18 55 56 57 48 8D AC 24 30 FF FF FF 48 81 EC D0 01 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 C0 00 00 00 0F B6 F2 0F B6 D9 E8"
+rva = 0x16D2F80
+arguments = ["u8", "u8"]
+returns = "u8"
+doc = "sends a team's decided change list (TeamAI+0xCB3C) as the match's substitution message (the dead-ball and half-time loops call it after Ai.DecideMemberChange answers true)"
+
+[[function]]
+name = "Match.EventSender"
+pattern = "48 8B 15 ?? ?? ?? ?? 8B 82 10 24 00 00 85 C0 74 47 FF C8 0F B6 84 10 14 24 00 00 3C 02 73 39 48 69 C0 08 12 00 00 48 03 C2 74 2D 48 8B 50 78"
+rva = 0x124B410
+arguments = []
+returns = "ptr"
+doc = "the match event sender of the local side (null when none): the game Lua's formation and member change commands (CMND 0xEEAE71C3 handler 0xC14B80, CMND 0xE049C0C7 handler 0xC15460) post through it"
+
+[[function]]
+name = "Match.EventSenderSynced"
+pattern = "48 8B 15 ?? ?? ?? ?? 8B 82 10 24 00 00 85 C0 74 27 FF C8 0F B6 84 10 14 24 00 00 3C 02 73 19 48 69 C0 08 12 00 00 48 03 C2 74 0D 0F B6 80 00 12 00 00 C0 E8 02 24 01 C3"
+rva = 0x124B480
+arguments = []
+returns = "u8"
+doc = "true when a member change must travel as a match event (Match.MemberChangeSend); false = the handler 0xC15460 applies it at once (Match.MemberChangeApply)"
+
+[[function]]
+name = "Match.FormationChangeSend"
+pattern = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 41 56 41 57 48 83 EC 40 48 8B 05 ?? ?? ?? ?? 4C 8B F2 48 8B F1 48 85 C0 74 0D 80 B8 90 05 00 00 05 0F 84 ?? ?? ?? ?? 48 8B 49 20 48 8D 54 24 20 33 ED 48 C7 44 24 20 38 00 00 00 48 89 6C 24 28 48 8B 01 FF 50 28 48 89 44 24 78 48 8B D8 48 85 C0 74 3B 0F 57 C0 0F 11 00 0F 11 40 10 0F 11 40 20 48 89 6B 08 48 8D 05 ?? ?? ?? ?? 48 89 03 48 89 6B 10 48 89 6B 18 66 C7 43 20 00 FF C7 43 28 00 01 00 00 66 89 6B 2C 48 89 6B 30 EB 03 48 8B DD 48 8B 4E 20 48 8D 54 24 30 41 BF 08 00 00 00"
+rva = 0xA3B10
+arguments = ["ptr", "ptr"]
+returns = "u8"
+doc = "posts a formation change {u32 formation id, u8 team} through the event sender (Match.EventSender): the game Lua's UpdateSoccerFormation (CMND 0xEEAE71C3, handler 0xC14B80); the team's formation id lives at match info team record +0x1038"
+
+[[function]]
+name = "Match.MemberChangeBuild"
+pattern = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 41 54 41 55 41 56 41 57 48 83 EC 20 0F B6 82 E8 00 00 00"
+rva = 0x16E3650
+arguments = ["ptr", "ptr"]
+returns = "u8"
+doc = "builds a member change message (0x98 bytes: 29 handles, 29 slot bytes, +0x91 team, +0x92 / +0x93 flags, +0x94) from a request {u32 from[29], u32 to[29], u8 team +0xE8, u8 flags +0xE9 / +0xEA} (handler 0xC15460)"
+
+[[function]]
+name = "Match.MemberChangeSend"
+pattern = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 41 56 41 57 48 83 EC 40 48 8B 05 ?? ?? ?? ?? 48 8B EA 48 8B F1 48 85 C0 74 0D 80 B8 90 05 00 00 05 0F 84 ?? ?? ?? ?? 48 8B 49 20 48 8D 54 24 20 45 33 F6 48 C7 44 24 20 38 00 00 00 4C 89 74 24 28 48 8B 01 FF 50 28 48 89 44 24 78 48 8B D8 48 85 C0 74 3C 0F 57 C0 0F 11 00 0F 11 40 10 0F 11 40 20 4C 89 73 08 48 8D 05 ?? ?? ?? ?? 48 89 03 4C 89 73 10 4C 89 73 18 66 C7 43 20 00 FF C7 43 28 00 01 00 00 66 44 89 73 2C 4C 89 73 30 EB 03 49 8B DE 48 8B 4E 20 48 8D 54 24 30 41 BF 98 00 00 00"
+rva = 0xA3980
+arguments = ["ptr", "ptr"]
+returns = "u8"
+doc = "posts a member change message (Match.MemberChangeBuild) through the event sender (handler 0xC15460 when Match.EventSenderSynced)"
+
+[[function]]
+name = "Match.MemberChangeApply"
+pattern = "40 55 41 56 48 8D AC 24 88 F9 FF FF"
+rva = 0x16E3770
+arguments = ["ptr"]
+returns = "void"
+doc = "applies a member change message (Match.MemberChangeBuild) at once: position swaps and substitutions of one team (handler 0xC15460 when not Match.EventSenderSynced)"
+
+[[function]]
+name = "Match.SpecialTacticsRequest"
+pattern = "48 89 5C 24 10 48 89 74 24 18 48 89 7C 24 20 55 48 8D AC 24 90 FE FF FF"
+rva = 0x14F8C40
+arguments = ["ptr", "u8"]
+returns = "u8"
+doc = "issues a team's special tactic command {u8 team, u32 slot +4, u8 1 +8, u8 1 +9, u8 1 +0xA} as the game Lua's ReserveSpecialTactics does (CMND 0xF521859F, handler 0xC2C210); answers true when the command was queued"
+
+[[function]]
+name = "Duel.RequestAction"
+pattern = "40 55 53 56 57 41 56 48 8D 6C 24 C9 48 81 EC B0 00 00 00 80"
+rva = 0x15017D0
+steal = 0x13
+arguments = ["ptr", "ptr", "u8"]
+doc = "every focus (duel) action request: side step 5, breakthrough 4, pass out 6...; post = 0 is the commit"
+
+[[function]]
+name = "Ai.ConditionZoneElapsedTime"
+pattern = "48 8B 15 ?? ?? ?? ?? 48 85 D2 74 1A 8B 82 6C 32 00 00 C1 E8 02 A8 01 74 0D F3 0F 10 8A E4 09 00 00"
+rva = 0x18476E0
+arguments = ["ptr"]
+doc = "v7.2.1: play control flags +0x326C, the zone's elapsed time +0x9E4"
+
+[[function]]
+name = "Ai.ConditionNeedDirectShot"
+pattern = "48 8B 05 ?? ?? ?? ?? 48 85 C0 75 07 33 D2 E9 ?? ?? ?? ?? 80 B8 DA 00 00 00 00"
+rva = 0x1848CD0
+arguments = ["ptr"]
+doc = "v7.2.1: [g_playCtrl]+0xDA or +0x318"
+
+[[function]]
+name = "Ai.ConditionFocusElapsedRate"
+pattern = "48 8B 15 ?? ?? ?? ?? 48 85 D2 74 27 48 8B 12 45 33 C0 48 85 D2 48 8D 82 60 B9 07 00"
+rva = 0x1847460
+arguments = ["ptr"]
+doc = "AI strategy condition GetFocusElapsedTimeRate: [[g_field]]+0x7B960+0x18 (the duel's elapsed time rate)"
+
+[[function]]
+name = "Ai.ConditionZoneOwnDribbleTime"
+pattern = "40 53 48 83 EC 20 48 8B 05 ?? ?? ?? ?? 48 8B D9 0F B6 80 40 01 00 00 3C FF 75 26 48 8B 0D ?? ?? ?? ?? 48 85 C9 74 56"
+rva = 0x18477F0
+arguments = ["ptr"]
+doc = "AI strategy condition GetZoneOwnDribbleTime; its code reads g_aiConditionContext (+0x140 the team evaluated)"
+
+[[function]]
+name = "Render.SetCaptureGrid"
+pattern = "4C 8B 15 ?? ?? ?? ?? 4D 85 D2 74 43 80 F9 07 73 3E 0F B6 C2 41 B9 01 00 00 00 84 D2 75 03"
+rva = 0x1786620
+arguments = ["u8", "u8", "u8"]
+doc = "Sets the cell grid of a menu capture render-texture pool type (type, columns, rows); its first instruction loads the pool manager pointer (RIP disp32 at +3, next instruction at +7)"
+
+[[function]]
+name = "Render.GetTarget"
+pattern = "48 8B 15 ?? ?? ?? ?? 48 85 D2 74 19 80 F9 0C 73 14 0F B6 C1 33 C9 48 6B C0 70 48 03 C2 39 48 68"
+rva = 0x1726B20
+arguments = ["u8"]
+returns = "ptr"
+doc = "The render target of a slot (0..11, 0x70 bytes each, +0x68 users) or null; its first instruction loads the render target manager pointer (RIP disp32 at +3, next instruction at +7)"
+
+[[function]]
+name = "Camera.GetConfig"
+pattern = "48 83 EC 38 65 48 8B 04 25 58 00 00 00 B9 04 00 00 00 48 8B 00 8B 04 01 39 05 ?? ?? ?? ?? 7F 0C 48 8D 05 ?? ?? ?? ?? 48 83 C4 38 C3"
+rva = 0x590890
+returns = "ptr"
+doc = "The external camera config (camera/config/external_camera_config.cfg.bin: +0x48 entries of 0x5C bytes sorted by name crc, +0x50 count); the object is the `lea rax` at +0x20 (RIP disp32 at +0x23, next instruction at +0x27)"
+
+[[function]]
+name = "Render.GetSystem"
+pattern = "48 83 EC 28 B9 04 00 00 00 65 48 8B 04 25 58 00 00 00 48 8B 00 8B 04 01 39 05 ?? ?? ?? ?? 7F ?? 48 8D 05 ?? ?? ?? ?? 48 83 C4 28 C3 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 83 3D ?? ?? ?? ?? FF 75 ?? E8 ?? ?? ?? ?? 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 90 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8D 05 ?? ?? ?? ?? 48 83 C4 28 C3 CC CC CC CC CC B8 1B 8D F2 9F"
+rva = 0x134B820
+returns = "ptr"
+doc = "The render system static (thread-safe static getter: `lea rax` at +0x20, RIP disp32 at +0x23, next instruction at +0x27); +0x808 -> +0x734 the time scale (<= 0 while the game is paused)"
+
+[[function]]
+name = "Render.BindPostTargets"
+pattern = "48 89 5C 24 18 48 89 7C 24 20 41 56 48 83 EC 30 4C 8B F1 B2 02 48 8B 0D ?? ?? ?? ?? 48 8B 01 FF 90 D8 00 00 00 45 33 C0 49 8D 8E 98 33 00 00"
+rva = 0x13468F0
+# 19 = mov [rsp+18h], rbx; mov [rsp+20h], rdi; push r14; sub rsp, 30h; mov r14, rcx (the next-but-one instruction reads rip + x)
+steal = 0x13
+arguments = ["ptr"]
+returns = "u8"
+doc = "bool (render system): releases and rebinds the post render targets from the render surfaces (target 0 = render system +0x3398, its texture +0x33A0, from surface 2); the && chain ends at the first failed bind, leaving that target unbound. Callers: the graphics apply 0xF9F610 (after the swap-chain resize flag device +0x734, set by Present 0x49D2C0) and the shader load 0x13444D0"
+
+[[function]]
+name = "Render.ReleasePostTargets"
+pattern = "48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 41 54 41 55 41 56 41 57 48 83 EC 20 48 8B D9 48 81 C1 08 4F 00 00 48 8B 01 FF 50 08"
+rva = 0x13464F0
+# 16 = mov [rsp+10h], rbx; mov [rsp+18h], rbp; mov [rsp+20h], rsi; push rdi
+steal = 0x10
+arguments = ["ptr"]
+doc = "void (render system): releases every post render target, target 0's texture (+0x33A0) included; called from the graphics teardown 0xFA0780 when the game quits, while a render worker may still run a queued command list"
+
+[[function]]
+name = "Render.TonemapLuminancePass"
+pattern = "40 55 53 56 57 41 55 41 56 41 57 48 8B EC 48 83 EC 60 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 F0 80 BA AD 50 00 00 00"
+rva = 0x1335CF0
+# 18 = push rbp/rbx/rsi/rdi/r13/r14/r15; mov rbp, rsp; sub rsp, 60h (the next instruction reads rip + x)
+steal = 0x12
+arguments = ["ptr", "ptr", "u64"]
+doc = "void (draw context, render system, u64): the tonemap branch's first pass (luminance, 8x8 dispatch) on a render worker; reads target 0's texture desc (0x4B0860 = GetDesc, vtable +0x50) unchecked. Queued only by the tonemap choice 0x1347F90 (Render.TonemapPassRateTest)"
+
+[[function]]
+name = "Render.TonemapPass"
+pattern = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 54 41 56 41 57 48 83 EC 70 0F 29 74 24 60 48 8B FA 48 8B D9 E8 ?? ?? ?? ?? 8B AF 68 50 00 00"
+rva = 0x13355F0
+# 20 = four mov [rsp+x], reg (the following pushes keep it whole)
+steal = 0x14
+arguments = ["ptr", "ptr", "u64"]
+doc = "void (draw context, render system, u64): the tonemap pass without a colour LUT (tonemap.pfxo) on a render worker; reads target 0 (+0x3398 / +0x33A0)"
+
+[[function]]
+name = "Render.TonemapLutPass"
+pattern = "48 8B C4 53 55 56 57 41 54 41 56 41 57 48 81 EC D0 00 00 00 0F 29 70 B8 0F 29 78 A8 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 A0 00 00 00 4D 8B F0 48 8B F2 48 8B F9 E8"
+rva = 0x1334870
+# 20 = mov rax, rsp; push rbx/rbp/rsi/rdi/r12/r14/r15; sub rsp, 0D0h
+steal = 0x14
+arguments = ["ptr", "ptr", "ptr"]
+doc = "void (draw context, render system, colour LUT): the tonemap pass with the colour LUT (tonemap_colorgrading.pfxo) on a render worker; reads target 0 (+0x3398 / +0x33A0)"
+
+[[function]]
+name = "Render.GetSettings"
+pattern = "48 83 EC 28 65 48 8B 04 25 ?? ?? ?? ?? B9 04 00 00 00 48 8B 00 8B 04 01 39 05 ?? ?? ?? ?? 7F ?? 48 8D 05 ?? ?? ?? ?? 48 83 C4 28 C3 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 83 3D ?? ?? ?? ?? FF 75 ?? E8 ?? ?? ?? ??"
+rva = 0x97D80
+returns = "ptr"
+doc = "The render settings static (thread-safe static getter: `lea rax` at +0x20); +0xD7 / +0xD8 with a time scale <= 0 = the pause freeze (CharaRenderProperty +0x2AE = 0, FUN_14176A5B0)"
+
+[[function]]
+name = "Render.DrawListAdd"
+pattern = "4C 8B DC 49 89 5B 08 49 89 6B 10 49 89 73 18 49 89 7B 20 41 56 48 83 EC 30 48 8B D9 49 C7 43 E8 58 00 00 00 48 8B 09 48 8B FA 45 33 F6"
+rva = 0x591B50
+steal = 0xF
+arguments = ["ptr", "ptr", "ptr", "ptr"]
+returns = "u64"
+doc = "Queues one model's draw item for the frame (list, model component + 0x70, draw callback, callback context); the menu capture models' callback is Render.CaptureMeshCallback"
+
+[[function]]
+name = "Render.CaptureMeshCallback"
+pattern = "40 53 48 83 EC 20 48 8B D9 48 8B 49 18 48 83 C1 90 74 1E 48 8B 49 08 E8 ?? ?? ?? ?? 48 85 C0 74 10 48 8B D3 48 8B C8 48 83 C4 20 5B E9"
+rva = 0x1777780
+arguments = ["ptr"]
+returns = "u8"
+doc = "The per-mesh draw callback of a menu capture model (model component +0x368 while the capture redirect is on); finds the render proxy and tail-jumps to Render.CaptureMeshDraw"
+
+[[function]]
+name = "Render.CaptureMeshDraw"
+pattern = "40 55 56 41 57 48 8D 6C 24 B9 48 81 EC A0 00 00 00 4C 8B F9 48 8B F2 48 8B CA E8 ?? ?? ?? ?? 80 7E 48 00 75 0E 32 C0"
+rva = 0x17773C0
+steal = 0x11
+arguments = ["ptr", "ptr"]
+returns = "u8"
+doc = "v7.2.1: the context in rsi instead of rdi; the proxy (+0x2A8, +0x2B1) and context (+0x10, +0x48) fields are unchanged"
+
+[[function]]
+name = "Render.CharaPropertyMessage"
+anchor = { class = "game::CharaRenderProperty", slot = 3, slots = [8, 8], check = "48 89 5C 24 08 57 48 83 EC 20 48 8B D9 81 3A EE FC 34 F1 0F 85 ?? ?? ?? ?? 33 FF 48 89 B9 B8 02 00 00" }
+rva = 0x177C700
+steal = 0x13
+arguments = ["ptr", "ptr"]
+returns = "u64"
+doc = "A CharaRenderProperty's message handler; 0xF134FCEE (every frame) turns the capture redirect of its proxy (+0x2C0) on / off, copies the viewport and the cell state (+0x2AF) and sets +0x2AE = 0 during the pause freeze"
+
+[[function]]
+name = "Shop.BuildTabList"
+pattern = "40 55 53 56 57 41 54 48 8B EC 48 81 EC 80 00 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 F0 8B 81 40 20 00 00 4C 8D 45 C0"
+rva = 0x1199380
+steal = 0x11
+arguments = ["ptr"]
+
+[[function]]
+name = "Help.FillTabs"
+pattern = "8B 81 7C 0A 00 00 4C 8B C1 FF C8 83 F8 07 0F 87 ?? ?? ?? ?? 48 8D 0D"
+rva = 0x1085E70
+arguments = ["ptr"]
+returns = "u64"
+doc = "CMenuListViewHelp: fills the seven tab slots (view + 0xA80) from the screen's mode."
+
+[[function]]
+name = "Scene.NpcConfigParse"
+pattern = "4C 8B DC 53 55 57 41 56 48 81 EC E8 01 00 00 48 8B 05"
+rva = 0xDE9220
+arguments = ["ptr", "u8", "ptr", "u32"]
+returns = "bool"
+doc = "docs/framework/menu-scene.md"
+
+[[function]]
+name = "Scene.GameDataRelease"
+pattern = "48 89 5C 24 08 57 48 83 EC 20 48 8B 02 0F B6 F9"
+rva = 0x56CAE0
+arguments = ["u8", "ptr"]
+doc = "docs/framework/menu-scene.md"
+
+[[function]]
+name = "Scene.NpcDeleteAll"
+anchor = { class = "game::CMapNpcController", slot = 12, slots = [32, 32], check = "48 83 EC 38 48 89 5C 24 40 48 8B D9 48 8B 0D ?? ?? ?? ??" }
+rva = 0x17E7F70
+arguments = ["ptr"]
+doc = "docs/framework/menu-scene.md"
+
+[[function]]
+name = "Scene.NpcTableRebuild"
+pattern = "40 53 55 56 57 41 54 41 55 41 56 41 57 48 83 EC 78 0F B6 DA"
+rva = 0xDA1F20
+arguments = ["ptr", "u8"]
+doc = "docs/framework/menu-scene.md"
+
+[[function]]
+name = "Render.CaptureCellPostPass"
+pattern = "40 55 53 56 57 41 54 41 56 41 57 48 8D AC 24 90 FE FF FF 48 81 EC 70 02 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 F0"
+rva = 0x1782E90
+steal = 0x13
+arguments = ["ptr", "ptr", "ptr", "ptr"]
+doc = "docs/game/engine/menu-chara-capture.md"
+
+[[function]]
+name = "Render.RenderTexturePropertyMessage"
+anchor = { class = "game::CRenderTextureProperty", slot = 2, slots = [8, 8], check = "48 89 5C 24 20 55 56 57 41 55 41 56 48 8B EC 48 83 EC 60 48" }
+rva = 0x177D810
+steal = 0x13
+arguments = ["ptr", "ptr", "ptr"]
+returns = "u64"
+doc = "docs/game/engine/menu-chara-capture.md"
+
+[[function]]
+name = "Render.RenderTexturePropertyFrame"
+anchor = { class = "game::CRenderTextureProperty", slot = 3, slots = [8, 8], check = "48 83 EC 28 81 3A EE FC 34 F1 4C 8B C1 0F 85 ?? ?? ?? ?? 48 83 79 38 00 C6 41 55 00" }
+rva = 0x177DD40
+arguments = ["ptr", "ptr"]
+returns = "u64"
+doc = "A CRenderTextureProperty's frame message (0xF134FCEE): rebuilds its active list (+0x38, count +0x40, +0x55 set when not empty) from its entries (+0x48, 12 bytes: cell handle, mesh crc, mode, enabled) whose cell is live and whose render-target slot has users"
+
+[[function]]
+name = "Scene.NpcUpdateObjects"
+pattern = "44 88 44 24 18 88 54 24 10 57 48 83 EC 30 48 8B 05 ?? ?? ?? ?? 48 8B F9 66 C7 81 32"
+rva = 0x17EB6F0
+arguments = ["ptr", "u8"]
+doc = "docs/framework/menu-scene.md"
+
+[[function]]
+name = "Facial.DefaultLip"
+pattern = "89 54 24 10 53 48 83 EC 20 48 8B 05 ?? ?? ?? ?? 48 8B D9 48 85 C0"
+rva = 0xBD72C0
+arguments = ["ptr"]
+returns = "u32"
+doc = "docs/game/engine/scene-chara-faces.md: CCharaFacial's default lip motion (CMND_SET_MOTION_FACIAL with id 0)"
+
+[[function]]
+name = "Facial.HasMotion"
+pattern = "48 89 5C 24 20 55 56 57 48 83 EC 30 8B EA 48 8B F9 48 8B 59 60"
+rva = 0xBD57B0
+arguments = ["ptr", "u32", "u64", "u64"]
+returns = "bool"
+doc = "docs/game/engine/scene-chara-faces.md: the facial motion is in the owner's motion sets"
+
+[[function]]
+name = "Scene.CharaAttachToBone"
+pattern = "48 89 5C 24 08 48 89 74 24 18 57 48 83 EC 20 48 8B F9 49 8B F0 0F B6 89"
+rva = 0x18161A0
+arguments = ["ptr", "u32", "ptr"]
+returns = "bool"
+doc = "docs/framework/menu-scene.md «The team photo»: a scene character object held on a bone (u32 crc32 of its name, by pointer) of the character with that handle; the engine places it there every frame (object +0x230 parent handle, +0x258 bone, +0x25C attached); the retail champions' photo holds its trophy so (0x1718900)"
+
+[[function]]
+name = "Scene.CharaAttachMotion"
+pattern = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 41 54 41 55 41 56 41 57 48 81 EC C0"
+rva = 0x1817830
+arguments = ["ptr", "ptr"]
+returns = "bool"
+doc = "docs/framework/menu-scene.md"
+
+[[function]]
+name = "Match.UnitAuraAttr"
+# the null check of the actor table became a short jump
+pattern = "48 89 74 24 10 57 48 83 EC 20 48 8B 35 ?? ?? ?? ?? 48 8B F9 48 85 F6 74 ?? 48 89 5C 24 30 48 8D 99 78 03 00 00 48 8B 03 48 8B CB FF 50 18 84 C0 74 ?? 0F B6 43 19 3C 06 73 ?? 48 C1 E0 04"
+rva = 0x15DD260
+arguments = ["ptr"]
+returns = "u8"
+
+[[function]]
+name = "Match.CanStartFocusField"
+pattern = "48 89 5C 24 10 48 89 6C 24 18 56 48 83 EC 20 48 85 C9 0F 84 ?? ?? ?? ?? 4C 8B 05 ?? ?? ?? ?? 8B 99 94 00 00 00 0F B6 A9"
+rva = 0x1570FF0
+steal = 0xF
+arguments = ["ptr"]
+returns = "bool"
+doc = "docs/framework/ai-move.md"
+
+[[function]]
+name = "Status.AddEx"
+pattern = "40 55 53 56 57 41 56 41 57 48 8D 6C 24 E8 48 81 EC 18 01 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 F0 44 8B 92 A8 00 00 00 4D 8B F8 4C 89 44"
+rva = 0x15D3740
+steal = 0x15
+arguments = ["ptr", "ptr", "ptr", "u8"]
+returns = "bool"
+doc = "docs/framework/ai-move.md"
+
+[[function]]
+name = "Match.ActorIsDashing"
+pattern = "4C 8B 05 ?? ?? ?? ?? 4D 85 C0 74 ?? 8B 91 A8 00 00 00 85 D2 74 ?? 66 83 FA 60 73 ?? 0F B7 C2 48 69 C8 70 29 00 00 42 8B 84 01 48 29 00 00 3B C2 75 ?? 85 C0 74 ?? 42 8B 84 01 50 29 00 00 48 A9 80 01 00 00 0F 95 C0 C3"
+rva = 0x15DBA20
+arguments = ["ptr"]
+returns = "bool"
+doc = "docs/framework/ai-move.md"
+
+[[function]]
+name = "Save.Autosave"
+pattern = "40 53 48 83 EC 40 0F B7 44 24 3A 33 D2 66 89 44 24 2A 48 8B D9 C7 44 24"
+rva = 0x9FF20
+doc = "the autosave the field state calls on a map entry (Field.AutosaveMoveMainUpdate +26, Field.AutosaveMoveMainEnter +25); the same pattern on v7.2.1"
+
+[[function]]
+name = "Menu.SetLayerSprite"
+pattern = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 83 EC 50 48 8B E9 41 8B F9 48 8B 0D ?? ?? ?? ?? 41 8B F0 44 8B F2 48 85 C9 0F 84"
+rva = 0x558BE0
+steal = 0x14
+arguments = ["ptr", "u32", "u32", "u32", "u32", "u8"]
+
+[[function]]
+name = "Tension.GainRequest"
+pattern = "40 55 53 56 48 8D AC 24 C0 FE FF FF 48 81 EC 40 02 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 00 01 00 00 48 63 59 14 48 8B F1 85 DB"
+rva = 0x16FDE20
+steal = 0x13
+
+[[function]]
+name = "Match.PassKizunaGain"
+pattern = "89 54 24 10 4C 8B DC 55 49 8D 6B 98 48 81 EC 60 01 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 20"
+rva = 0x16DE410
+# 0x13 = mov [rsp+10h], edx; mov r11, rsp; push rbp; lea rbp, [r11-68h]; sub rsp, 160h (no relative operand).
+steal = 0x13
+arguments = ["u32", "u32"]
+returns = "void"
+doc = "void PassKizunaGain(u32 passer, u32 receiver): a completed pass adds its kizuna (bond) gain to the receiver's team (team record +0x1074, clamped at maxKizunaPower); the callers pass the pass pair (passer first)"
+
+[[function]]
+name = "Match.SpecialTacticsApply"
+# The same code is instantiated for six effect managers (0x157E310, 0x1580210, 0x1583550, 0x1583E50, 0x1584EE0): the class anchor picks the special tactics one.
+anchor = { class = "game::SoccerCommandEffectSpecialTactics", slot = 4, slots = [17, 17], check = "40 55 53 41 55 41 56 48 8D 6C 24 C1 48 81 EC E8 00 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 17 48 8B 82 D8 00 00 00 4C 8B F2 48 89 45 9F 48 8D 55 9F 48 8B 01 48 8B D9 FF 10 4C 8B E8 48 85 C0" }
+rva = 0x1581520
+# 0x13 = push rbp; push rbx; push r13; push r14; lea rbp, [rsp-3Fh]; sub rsp, 0E8h (no relative operand).
+steal = 0x13
+arguments = ["ptr", "ptr"]
+returns = "void"
+doc = "void Apply(SoccerCommandEffectSpecialTactics*, ExecSpecialTacticsEffectInfo* record): the basic effects of one active special tactic (its geoglyph) run for every player it reaches (record +0x8, 12 bytes each; +0xD0 the team); the manager update (slot 5, 0x1581000) calls it every frame, and the effects add to the players' modifier blocks ([match manager + 0x120] + 0x278 + index x 0x114)"
+
+[[function]]
+name = "Match.TacticRechargeStart"
+pattern = "4C 8B DC 55 41 56 41 57 49 8D 6B A1 48 81 EC B0 00 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 17 4C 8B 05 ?? ?? ?? ?? 44 8B FA 44 0F B6 F1"
+rva = 0x1700FA0
+# 0x13 = mov r11, rsp; push rbp; push r14; push r15; lea rbp, [r11-5Fh]; sub rsp, 0B0h (no relative operand).
+steal = 0x13
+arguments = ["u8", "u32"]
+returns = "void"
+doc = "void StartTacticRecharge(u8 team, u32 slot): a used special tactic slot starts its recharge: slot record = match info team record + 0xF00 + slot x 0x2C (4 slots; +0x10 the tactic id, +0x1C the base recharge of SPECIAL_TACTICS_INFO column 5, +0x20 = the base x (1 + the team's two cooldown rates at [match manager + 0x120] + team x 0x13C, +0x0 and +0x84: the passive effect tactic_cooldown_down 0xA5F3A487 subtracts from the first), +0x18 elapsed = 0); six callers. Two uncalled twins repeat the formula (0xDBE740, 0xEBBBD0)"
+
+[[function]]
+name = "Match.AddCard"
+pattern = "40 53 48 83 EC 20 48 8B 15 93 B6 C9 00 8B D9 48 85 D2 0F 84 DE 00 00 00 85 C9"
+rva = 0x1572670
+# 6 = push rbx; sub rsp, 20h. The disp32 stays literal: 0xEBDC30 is a byte-identical uncalled twin.
+steal = 6
+arguments = ["u32"]
+returns = "void"
+doc = "void AddCard(u32 hdl): the only writer of a squad member's card bits (+0x7A: 4 yellow, 8 sent off)"
+
+[[function]]
+name = "Match.FoulRestartBuild"
+pattern = "40 55 48 8D 6C 24 80 48 81 EC 80 01 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 30 E8 ?? ?? ?? ?? 84 C0 0F 84 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 85 C0 74 ?? 80 B8 93 0E 00 00 00"
+rva = 0x16CEE80
+steal = 0xE
+
+[[function]]
+name = "Game.SetGlobalBitFlag"
+pattern = "48 89 5C 24 08 44 88 44 24 18 57 48 83 EC 40 8B"
+rva = 0xE91600
+steal = 0xF
+arguments = ["ptr", "bool"]
+returns = "void"
+doc = "sets a global bit flag by its name hash (the native side of CMND_SET_GLOBAL_BIT_FLAG)"
+
+[[function]]
+name = "Audio.PlayCue"
+pattern = "48 8B C4 48 89 58 18 55 56 57 41 54 41 55 41 56 41 57 48 8D A8 88 FD FF FF 48 81 EC 40 03 00 00 0F 29 70 B8 0F 29 78 A8 48"
+rva = 0x170ABC0
+steal = 0xE
+arguments = ["ptr", "ptr", "ptr", "ptr", "ptr"]
+returns = "ptr"
+doc = "plays a sound cue (manager, out handle, cue hash pointer, ...): the common entry of sound effects and voices"
+
+[[function]]
+name = "Match.AddGoal"
+pattern = "48 89 5C 24 08 48 8B 05 ?? ?? ?? ?? 4C 8B CA 48"
+rva = 0xEC0060
+steal = 0xF
+relocs = [{ at = 0x8, next = 0xC }]
+arguments = ["u8", "ptr"]
+returns = "void"
+doc = "appends a goal record (team, record with scorer and time) to the match info and raises that team's score"
+
+[[function]]
+name = "Chara.AddExp"
+pattern = "48 89 5C 24 18 48 89 54 24 10 48 89 4C 24 08 55 56 57 41 54 41 55 41 56 41 57 48 83 EC 30"
+rva = 0xD80660
+steal = 0xF
+arguments = ["ptr", "ptr", "i32"]
+returns = "u64"
+doc = "adds EXP to a character (record, u32* handle, amount)"
+
+[[function]]
+name = "Game.AddMoney"
+pattern = "48 8B 05 ?? ?? ?? ?? 44 8B C9 4C 8B 80 D0 69 00 00"
+rva = 0xE6E0E0
+steal = 0x11
+relocs = [{ at = 0x3, next = 0x7 }]
+arguments = ["i32"]
+returns = "void"
+doc = "adds (or, negative, takes) money, capped"
+
+[[function]]
+name = "Chara.SetLevel"
+pattern = "48 89 5C 24 08 44 88 4C 24 20 55 56 57 41 54 41 55 41 56 41 57 48 8B EC 48 83 EC 40 8B"
+rva = 0xD80C10
+steal = 0xF
+arguments = ["ptr", "ptr", "u16", "u8", "u32"]
+returns = "u64"
+doc = "sets a character's level (record, u32* handle, level, flag)"
+
+[[function]]
+name = "Chara.SetRarity"
+pattern = "89 54 24 10 55 56 41 54 41 57 48 83 EC 58 45 8B F9 45 8B E0 48 8B E9 85 D2"
+rva = 0xD802A0
+steal = 0xE
+arguments = ["ptr", "u32", "u32", "u32", "u8"]
+doc = "SetRarity(party, handle, rarity, rarity exp, refresh board): the one writer of a live player's rarity: new records (player setup 0xD822C0), spirit summon 0xEB01C0, rarity-up 0xD80090"
+
+[[function]]
+name = "Party.AddChara"
+pattern = "40 53 56 57 41 55 41 56 41 57 48 83 EC 28 48 8B"
+rva = 0xEADE70
+steal = 0xE
+arguments = ["ptr", "ptr", "ptr"]
+returns = "ptr"
+doc = "adds a character to the party (out, i32* chara id, context): the core of CMND_ADD_PARTY"
+
+[[function]]
+name = "Match.FoulJudge"
+pattern = "40 57 41 56 41 57 48 83 EC 50 4D 8B F0 C6 01 00"
+rva = 0x16A0530
+steal = 0x10
+arguments = ["ptr", "ptr", "ptr"]
+returns = "ptr"
+doc = "decides whether a contact is a foul (out flags, contact context, result)"
+
+[[function]]
+name = "Match.FoulRate"
+pattern = "48 8B C4 48 81 EC F8 00 00 00 48 8B 15 ?? ?? ?? ?? 44 0F 29 5C 24 70 44 0F 29 ?? 24 ?? 45 0F 57 ?? 48 89 58 10 8B 59 04"
+rva = 0x169A310
+steal = 0x11
+relocs = [{ at = 0xD, next = 0x11 }]
+arguments = ["ptr"]
+returns = "f32"
+doc = "the chance that a contact is a foul (const FoulRequest* request)"
+
+[[function]]
+name = "Match.InPenaltyArea"
+pattern = "4C 8B D9 80 FA 01 77 ?? 4C 8B 15 ?? ?? ?? ?? 4D 85 D2 74 ?? 4D 8B 12 4D 85 D2 74 ?? 41 80 BA 92 BF 07 00 00"
+rva = 0x164C750
+arguments = ["ptr", "u8", "ptr", "ptr"]
+returns = "bool"
+doc = "the point (x, y, z) lies in penalty area box (0 or 1; the rectangles at [[0x220DD08]] + 0x16884 + box * 0x28) widened by margin (x, z) after offset (x, z) is added; called, not hooked"
+
+[[function]]
+name = "Ball.PassCommand"
+pattern = "48 89 5C 24 08 48 89 6C 24 18 56 57 41 56 48 83 EC 30 41 0F"
+rva = 0x14DCBA0
+steal = 0xE
+arguments = ["ptr", "ptr", "ptr", "u8"]
+returns = "u64"
+doc = "issues a pass (context, passer, f32* target position, flag)"
+
+[[function]]
+name = "Match.GameQuestStart"
+pattern = "40 55 56 57 41 54 48 8D 6C 24 C1 48 81 EC 88 00 00 00"
+rva = 0x165FFF0
+steal = 0x12
+arguments = ["ptr", "u8"]
+returns = "u64"
+doc = "starts an in-match quest (i32* quest id, flag): the native side of StartChallengeQuest"
+
+[[function]]
+name = "Match.GameQuestPhaseUpdate"
+pattern = "48 83 EC 58 48 89 5C 24 70 48 8B 1D ?? ?? ?? ??"
+rva = 0x165CE40
+steal = 0x10
+relocs = [{ at = 0xC, next = 0x10 }]
+arguments = ["u8"]
+returns = "void"
+doc = "updates the in-match quests for a game phase (UpdateSoccerGameQuestByGamePhase)"
+
+[[function]]
+name = "Menu.TutorialClose"
+pattern = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 40 0F B6 F1 B9 C3"
+rva = 0x110A300
+steal = 0xF
+arguments = ["u8", "u32"]
+returns = "void"
+doc = "closes the tutorial menu (CloseTutorialMenu)"
+
+[[function]]
+name = "Menu.TutorialQuestStart"
+pattern = "48 89 5C 24 08 55 48 8D 6C 24 A9 48 81 EC A0 00 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 47"
+rva = 0x11080D0
+steal = 0x12
+arguments = ["ptr"]
+returns = "void"
+doc = "starts a tutorial quest banner (u32* quest id; StartTutorialQuest)"
+
+[[function]]
+name = "Field.DayTimeUpdate"
+pattern = "40 57 48 83 EC 60 0F B6 84 24 90 00 00 00 33 FF"
+rva = 0x118BFA0
+steal = 0xE
+arguments = ["ptr", "u32", "u32", "u8", "u8"]
+returns = "void"
+doc = "stores the field's time of day and tells the field scripts (UpdateDayTime)"
+
+[[function]]
+name = "Audio.MenuBgmSet"
+pattern = "48 89 5C 24 10 48 89 74 24 18 48 89 7C 24 20 55 41 56 41 57 48 8D AC 24 B0 FE FF FF"
+rva = 0x121AA00
+steal = 0xF
+arguments = ["ptr"]
+returns = "void"
+doc = "sets the menu BGM and the cheer sound handles (SetPlayBgmHdl, SetCheerSEHdl)"
+
+[[function]]
+name = "Menu.AnnounceSetup"
+pattern = "48 89 5C 24 10 48 89 74 24 18 48 89 7C 24 20 55 41 54 41 55 41 56 41 57 48 8D 6C 24 D0 48 81 EC 30 01 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 00 80 B9 2A 03 00 00 00 4C 8B E2 48 8B F1"
+rva = 0x1020D50
+steal = 0xF
+arguments = ["ptr", "ptr"]
+returns = "u64"
+doc = "sets up an announce banner line (SetupAnnounce)"
+
+[[function]]
+name = "ShopTab.ViewConstruct"
+pattern = "48 89 5C 24 18 48 89 4C 24 08 57 48 83 EC 20 48 8B F9 E8 ?? ?? ?? ?? 48 8D 0D ?? ?? ?? ?? 48 89 0F FF 05 ?? ?? ?? ?? 48 8D 05 ?? ?? ?? ?? 48 89 07 33 D2 41 B8 00 1E 00 00 48 8D 8F E8 01 00 00"
+rva = 0x119A0B0
+steal = 0x12
+doc = "CMenuListViewShop constructor (one per shop menu opening): clears the 320-row array at +0x1E8 (memset 0x1E00)"
+
+[[function]]
+name = "ShopTab.ViewDestroy"
+anchor = { class = "game::CMenuListViewShop", slot = 0, slots = [79, 79], check = "48 89 5C 24 08 57 48 83 EC 20 8B FA 48 8B D9 48 8D 05 ?? ?? ?? ?? 48 89 01 48 8B 0D ?? ?? ?? ?? 48 85 C9 74 30 C7 44 24 38 B0 C3 73 F2 48 8D 54 24 38 E8 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? 48 85 C9 74 12 C7 44 24 38 1E 25 1B 1F 48 8D 54 24 38 E8 ?? ?? ?? ?? 48 8D 05 ?? ?? ?? ?? 48 89 03" }
+rva = 0x328900
+steal = 0xF
+doc = "CMenuListViewShop scalar deleting destructor (vtable entry 0; frees 0x2080 bytes when flags & 1)"
+
+[[function]]
+name = "Item.HasFreeCopy"
+pattern = "48 89 5C 24 08 48 89 6C 24 18 48 89 74 24 20 89 54 24 10 57 48 83 EC 20 41 0F B6 E8"
+rva = 0xD92BD0
+arguments = ["ptr", "u32", "u8"]
+returns = "bool"
+doc = "bool HasFreeCopy(Items* items, u32 invHdl, bool needFree): true when the record has a copy nobody wears (equipped +0x14 < stock), or never runs out"
+
+[[function]]
+name = "Item.CharaCanEquip"
+pattern = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 8B DA 85 D2 0F 84 94 00 00 00"
+rva = 0xE846F0
+arguments = ["u32", "u32"]
+returns = "bool"
+doc = "bool CharaCanEquip(u32 charaHdl, u32 invHdl): the character may wear the inventory record's item"
+
+[[function]]
+name = "Item.InventoryUsable"
+pattern = "4C 8B DC 49 89 5B 08 49 89 73 10 49 89 7B 18 41 56 48 83 EC 50 4C 8B F1 48 8B 05 ?? ?? ?? ??"
+rva = 0xE9DB70
+arguments = ["ptr"]
+returns = "bool"
+doc = "bool InventoryUsable(const u32* itemRecord): the record ([0] = its inventory handle) is not held back by a pending condition"
+
+[[function]]
+name = "Item.CanAdd"
+pattern = "48 89 5C 24 08 48 89 6C 24 10 44 88 4C 24 20 56 57 41 56 48 83 EC 40 48 8B 05 ?? ?? ?? ?? 48 8B F9 41 8B E8 44 8B F2 48 8B 98 48 02 00 00"
+rva = 0xD91970
+# mov [rsp+8],rbx; mov [rsp+10h],rbp; mov [rsp+20h],r9b (15)
+steal = 0xF
+arguments = ["ptr", "u32", "u32", "u8", "u8"]
+returns = "bool"
+doc = "bool CanAdd(inventory, u32 item, u32 count, u8, u8): the stack of the item may take `count` more (the shops', the mail's and the Lua's check before a grant); it does not look at the free records of the item's list"
+
+[[function]]
+name = "Item.Category"
+pattern = "48 89 5C 24 08 57 48 83 EC 20 48 8B 05 ?? ?? ?? ?? 8B F9 48 8B 98 48 02 00 00 48 8B CB 48 8B 03 FF 50 10 84 C0 74 2F 4C 8D 44 24 38 89 7C 24 38"
+rva = 0xD91400
+arguments = ["u32"]
+returns = "u16"
+doc = "u16 Category(u32 item): the item's category (item_config), 0 when unknown"
+
+[[function]]
+name = "Inventory.ListOfCategory"
+pattern = "0F B7 C1 83 C0 F6 3D E6 00 00 00 0F 87 80 00 00 00 48 8D 15 ?? ?? ?? ?? 48 98 0F B6 84 02"
+rva = 0xA0120
+arguments = ["u16"]
+returns = "u32"
+doc = "u32 ListOfCategory(u16 category): the inventory list (container index) that holds the items of a category, 0xFFFFFFFF for none"
+
+[[function]]
+name = "Inventory.Init"
+pattern = "88 54 24 10 55 53 56 57 41 54 41 56 41 57 48 8B EC 48 83 EC 60 48 8B D9 C6 45 48 0F E8 ?? ?? ?? ?? C6 83 48 00 03 00 0F"
+rva = 0xD975A0
+# mov [rsp+10h],dl; push rbp/rbx/rsi/rdi/r12/r14/r15 (14)
+steal = 0xE
+arguments = ["ptr", "u8"]
+doc = "Init(inventory, u8 heap): frees the 31 list containers (DestroyContainers), allocates new ones and binds every slot of a list to its record inside the inventory (the save's arrays)"
+
+[[function]]
+name = "Inventory.DestroyContainers"
+pattern = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 41 56 41 57 48 83 EC 20 48 8B E9 48 8D 59 08 BF 1F 00 00 00 45 33 FF"
+rva = 0xD91470
+# mov [rsp+8],rbx; mov [rsp+10h],rbp; mov [rsp+18h],rsi (15)
+steal = 0xF
+arguments = ["ptr"]
+doc = "DestroyContainers(inventory): destroys every list container and frees it with the game's allocator (Init, the game's end, the destructor)"
+
+[[function]]
+name = "Inventory.Reset"
+pattern = "48 89 5C 24 10 48 89 74 24 18 48 89 7C 24 20 55 41 54 41 55 41 56 41 57 48 8D AC 24 A0 F9 FF FF 48 81 EC 60 07 00 00"
+rva = 0xD99220
+# mov [rsp+10h],rbx; mov [rsp+18h],rsi; mov [rsp+20h],rdi (15)
+steal = 0xF
+arguments = ["ptr"]
+doc = "Reset(inventory): sets every container's count to 0 and zeroes every record array of the inventory in place (a new game, the game's end, the destructor)"
+
+[[function]]
+name = "Inventory.FindStack"
+pattern = "48 89 5C 24 08 44 89 44 24 18 48 89 54 24 10 55 56 57 41 54 41 55 41 56 41 57 48 83 EC 20 48 8B 01 45 0F B6 E9 4C 8B F1 4C 8B 58 30"
+rva = 0xD9A900
+arguments = ["ptr", "ptr", "u32", "u8", "u8"]
+doc = "FindStack(container, u32* outHandle, u32 item, u8 modeItem, u8 option): the handle of the record that holds the item, 0 when the item has no record"
+
+[[function]]
+name = "Item.EquipStats"
+pattern = "40 57 48 83 EC 20 48 8B FA 8B 11 48 8B 0D ?? ?? ?? ?? 48 8B 89 D8 69 00 00 E8 ?? ?? ?? ??"
+rva = 0xE99530
+arguments = ["ptr", "ptr"]
+returns = "bool"
+doc = "bool EquipStats(const u32* itemRecord, i32 out[8]): the item's 8 stat bonuses (item param +0x60..+0x7C, the stats' order)"
+
+[[function]]
+name = "Item.ExclusiveSkillForbidden"
+pattern = "48 89 5C 24 08 48 89 74 24 10 48 89 7C 24 18 44 8B 09 45 85 C9 0F 84 ?? ?? ?? ?? 48 8D 0D ?? ?? ?? ?? 48 8D 05 ?? ?? ?? ?? 0F 1F 80 00 00 00 00 44 39 09"
+rva = 0xE31860
+# mov [rsp+8],rbx; mov [rsp+10h],rsi; mov [rsp+18h],rdi (15)
+steal = 0xF
+arguments = ["ptr", "ptr"]
+returns = "bool"
+doc = "bool ExclusiveSkillForbidden(const u32* skillId, const u32* card): true when the move may not be owned (card 0 = an inventory copy): the exe's exclusive list {move, the one card allowed (0 = none)}, the aura table, two more skill lists; its callers at a save load delete such an invSkill stack that lacks flag 8 (0xE322A0, 0xE31670) and take such a move off a card's board (0xE58AE0) (hook bus point exclusive_skill)"
+
+[[function]]
+name = "Item.EquipToSlot"
+pattern = "89 4C 24 08 55 57 48 83 EC 38 41 8B E8 8B FA 41 83 F8 04 0F 87 3B 01 00 00 48 8B 05 ?? ?? ?? ??"
+rva = 0xE847C0
+# mov [rsp+8],ecx; push rbp; push rdi; sub rsp,38h; mov ebp,r8d; mov edi,edx (15)
+steal = 0xF
+arguments = ["u32", "u32", "u32"]
+returns = "bool"
+doc = "bool EquipToSlot(u32 charaHdl, u32 invHdl, u32 slot): the game's equip: the slot's worn copy given back (equipped - 1), then the record's free copy worn (0 = only remove); every write of a saved character's slots: the slot writer 0xD835A0 has one other caller, 0xD822C0, which copies a template's equipment into a new character of kinds 2 / 3 / 11 / 12 only (hook bus point chara:equip)"
+
+[[function]]
+name = "Item.CharaEquipRole"
+pattern = "48 89 5C 24 08 48 89 6C 24 18 56 57 41 56 48 83 EC 20 48 8B 2D ?? ?? ?? ?? 8B D9 8B D1 45 33 C0"
+rva = 0xE89100
+arguments = ["u32"]
+returns = "u8"
+doc = "u8 CharaEquipRole(u32 charaHdl): the position bits the filler scores items by (0 = the filler leaves the character as he is)"
+
+[[function]]
+name = "Render.MaterialStatesLoad"
+pattern = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 41 56 41 57 48 83 EC 20 48 8B 71 20 45 33 DB 4C 8B F9 41 8B DB 0F B7 6E"
+rva = 0x528EB0
+arguments = ["ptr"]
+doc = "void MaterialStatesLoad(model*): turns a G4MD's render and sampler state pairs from file ids into engine ids, in place, once per model"
+
+[[function]]
+name = "Menu.GalleryListFill"
+pattern = "48 89 74 24 10 57 8B 41 08 BE 00 02 00 00 4C 8B D9 3B C6"
+rva = 0xD6F1A0
+steal = 14
+doc = "v7.2.1: fills a gallery list (count +8, entry pointers +0x10) into an entry buffer; each entry: u32 galleryId, i16 row, bool open +6 read from the flag block's gallery bits (rows with flgNo >= 512 closed)"
+
+[[function]]
+name = "Menu.GalleryListFillOwn"
+pattern = "48 83 EC 08 4C 8B D1 48 81 C1 14 10 00 00 75 07"
+rva = 0xD6F290
+steal = 14
+doc = "v7.2.1: fills a gallery list into its own entry buffer +0x1014 (same entry layout as Menu.GalleryListFill)"
+
+[[function]]
+name = "Menu.GalleryListFillOwnCheck"
+pattern = "40 56 33 F6 4C 8B D1 48 81 C1 14 10 00 00 75 0E"
+rva = 0xD6F3A0
+steal = 14
+doc = "v7.2.1: fills a gallery list into its own entry buffer +0x1014 and answers whether any row was added (same entry layout)"
+
+[[function]]
+name = "Menu.GalleryListFillMenu"
+pattern = "48 83 EC 08 4C 8D 99 E0 01 00 00 33 C0 4D 8D 93 14 10 00 00 41 89 43 08 4D 85 D2"
+rva = 0x1080750
+steal = 20
+doc = "v7.2.1: fills the gallery list of a menu object at +0x1E0 (count +0x1E8, entry pointers +0x1F0, entries +0x11F4; same entry layout)"
+
+[[function]]
+name = "Menu.GalleryListRefreshMenu"
+pattern = "48 89 5C 24 20 57 48 83 EC 20 33 FF 48 89 6C 24 30 4C 8D 91 F4 11 00 00"
+rva = 0x1080B60
+steal = 17
+doc = "v7.2.1: refills the gallery list of a menu object at +0x1E0 (menu, unused, bool refresh) before the grid Lua SetupGalleryInfo and the open-count event (same entry layout)"
+
+[[function]]
+name = "AvatarCode.Unpack"
+pattern = "40 55 53 56 48 8B EC 48 81 EC 80 00 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 F0 41 0F 28 00 48 8B F2 41 0F 28 48 10 45 33 D2"
+rva = 0x984C0
+# push rbp/rbx/rsi; mov rbp,rsp; sub rsp,80h (14)
+steal = 0xE
+arguments = ["ptr", "ptr", "ptr"]
+doc = "Unpack(this, recipe out, u64 words of a code) -> bool: checksum 16, key 8, then (keyed) version 8 at recipe+0x56 and the fields last first, each with its width from AvatarCode.FieldWidths and checked below 1 << width (docs/formats/avatar-code.md)"
+
+[[function]]
+name = "AvatarCode.Pack"
+pattern = "40 55 41 55 48 8D 6C 24 F8 48 81 EC 08 01 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 D0 0F 10 0A 4C 8D 1D ?? ?? ?? ?? 0F 10 52 10 49 8B C0"
+rva = 0x98030
+# push rbp/r13; lea rbp,[rsp-8]; sub rsp,108h (16)
+steal = 0x10
+arguments = ["ptr", "ptr", "ptr"]
+doc = "Pack(this, recipe, u64 words out): the inverse of AvatarCode.Unpack with the same width table; writes the recipe's version (+0x56) and key (+0x57)"
+
+[[function]]
+name = "Match.BattlePower"
+pattern = "48 89 5C 24 10 48 89 74 24 18 48 89 7C 24 20 55 41 54 41 55 41 56 41 57 48 8D 6C 24 C9 48 81 EC 90 00 00 00 44 8B 0D ?? ?? ?? ?? 45 33 ED 40 32 F6"
+rva = 0x14FBEA0
+doc = "the power of a match action: rate x (technique power + stat term) / Match.PowerUnit, each product in 64 bits and cut back to 32; its two wrapping cuts are the sites Match.BattlePower.SumNarrow and .ResultNarrow"
+
+[[function]]
+name = "Item.SpiritStockAdd"
+pattern = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 41 57 4C 8B 35 ?? ?? ?? ?? 45 32 DB 45 8B F9 49 8B D8 4C 8B D2"
+rva = 0xDC6810
+arguments = ["ptr", "ptr", "ptr", "u32"]
+returns = "bool"
+doc = "bool StockAdd(this, slot*, key*, u32 count): the one leaf every spirit container's add calls; key byte +8 picks one of four kind paths, each adds the count to a u16 stock and clamps it to the game's maximum (the Item.SpiritStockAdd.Full* sites)"
+
+[[function]]
+name = "Item.HeldCount"
+pattern = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 44 88 4C 24 20 57 41 54 41 55 41 56 41 57 48 83 EC 50 41 0F B6 D9 45 0F B6 F0 44 8B FA 4C 8B E9 33 ED 8B CA E8"
+rva = 0xD91C50
+arguments = ["ptr", "u32", "u8", "u8"]
+returns = "u32"
+doc = "u32 HeldCount(inventory, u32 item, u8 mode, u8 state): how many of the item the save holds, summed over the item's records (Item.CanAdd reads it with mode 0 and state 0xFF = every record)"
+
+[[function]]
+name = "Card.BankFreePlaces"
+pattern = "48 83 EC 28 E8 ?? ?? ?? ?? B9 ?? ?? ?? ?? 2B C8 8B C1 48 83 C4 28 C3"
+rva = 0xE6B8D0
+arguments = []
+returns = "i32"
+doc = "i32 BankFreePlaces(): the bank's cap minus the players it holds (no arguments: it reads the game root)"
+
+[[function]]
+name = "Item.MatchSpiritListAppend"
+pattern = "48 89 6C 24 18 48 89 74 24 20 41 54 41 55 41 56 41 57 8B 2A 45 8B F0 45 0F B6 E9"
+rva = 0xDB3FD0
+# mov [rsp+18h],rbp; mov [rsp+20h],rsi; push r12; push r13; push r14; push r15 (18)
+steal = 0x12
+arguments = ["ptr", "ptr", "u32", "u8", "i32"]
+returns = "u8"
+doc = "u8 MatchSpiritListAppend(list, u32* id, u32 kind, u8 flags, i32 count): add a player spirit to the match's obtained spirit list (the row of the same id, kind and split flag grows; its count is one byte); 0 when the list is full"
+
+[[function]]
+name = "Item.TeamItemListFill"
+pattern = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 41 56 41 57 48 83 EC 20 49 8B E8 4C 8B FA 4C 8B F1 4D 85 C0 74 38 41 80 78 20 00 75 31"
+rva = 0xD9AB00
+steal = 0x18
+arguments = ["ptr", "u64", "ptr"]
+returns = "u32"
+doc = "TeamItemListFill(list, kind mask, filter): fills an equip picker's list with the team items the mask names (the picker rebuild 0x1076400 passes 1 << 40 for equip type 9, 1 << 41 for 10: synergy items of sub-category 221 / 222)"
+
+[[function]]
+name = "Menu.SynergyIconDraw"
+pattern = "40 55 53 56 41 56 41 57 48 8D 6C 24 B0 48 81 EC 50 01 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 40 48 8B 05 ?? ?? ?? ?? 4C 8B F9 8B 5A 04"
+rva = 0x1136400
+steal = 0x14
+arguments = ["ptr", "ptr"]
+doc = "SynergyIconDraw(layer, request): draws a synergy item's icon on a layer (list rows, detail windows, shop, dock). request: +0 the icon sheet (path crc), +4 the synergy item id, +8 team set (u8), +9 team type (u8), +0xA draw the active overlay (u8). Sets texture slot synergy_icon_base01 (0xAF69D229) to synergy_icon_base01 (sub-category 221) or synergy_icon_base02 (222), checks the synergy on the team and, with +0xA, sets slot synergy_active01 (0x4D6E248) to synergy_active01 / synergy_active02"
+
+[[function]]
+name = "Shop.RowBought"
+pattern = "48 89 5C 24 08 48 89 74 24 10 48 89 7C 24 18 41 56 48 83 EC 30 48 8B 05 ?? ?? ?? ?? 48 8B F9 49 8B F0 48 8B DA 4C 8B B0"
+rva = 0xDBC690
+arguments = ["ptr", "ptr", "ptr"]
+returns = "u8"
+doc = "u8 ShopRowBought(shop manager [Game.Root + Game.RootShopTables], const u32* shop id, const u32* shop row id): how many of the row the player bought (its save counter byte; a lot slot's own count); the shop list's remaining stock = ShopRow.Stock - this (0x1199E50)"
+
+[[function]]
+name = "Shop.Find"
+pattern = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 20 41 8B 28 48 8D 79 48 48 8B F2 48 8B"
+rva = 0xE07940
+arguments = ["ptr", "ptr", "ptr"]
+returns = "ptr"
+doc = "ShopRecord** ShopFind(shop data [Game.Root + Game.RootShopData], ShopRecord** out, const u32* shop id): the shop's record (0 = none) in *out, out returned"
+
+[[function]]
+name = "Shop.TokenGroupFind"
+pattern = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 83 EC 20 41 8B 28 48 8D 79 68 48 8B F2 48 8B CF 8B D5 E8 ?? ?? ?? ?? 33 DB 48 8B C8 49 BE 67 66 66 66 66 66 66 66 48 85 C0 74 2B 48 2B 0F 49 8B C6 48 F7 E9 48 C1 FA 04"
+rva = 0xE07A10
+arguments = ["ptr", "ptr", "ptr"]
+returns = "ptr"
+doc = "ShopTokenGroup** ShopTokenGroupFind(shop data [Game.Root + Game.RootShopData], ShopTokenGroup** out, const u32* group id): the token group (the items a shop's price slots charge, slot k = token k) in *out"
+
+[[function]]
+name = "Scene.ObjectCreate"
+pattern = "40 55 56 41 54 41 56 41 57 48 83 EC 40 44 0F B7 0D ?? ?? ?? ?? 49 8B F0 4C 8B E2 48 8B E9 41 BF 01 00 00 00 66 45 85 C9"
+rva = 0x18365E0
+steal = 5
+arguments = ["ptr", "ptr", "ptr"]
+returns = "ptr"
+doc = "(pool [[Scene.CharaObjectRoot] + 0x50], u32* handle out, request*) -> handle out: makes one scene object (0x280 slots of 0x1460 bytes). The request: +0x00 name (char*), +0x10 u32 object class (0x400 tested), +0x40 u32 model kind (0: +0x58 a chara id -> object +0x98, 1: +0x58 an id -> object +0x9C, 2: +0x58 a model name char* -> object +0xA0), +0x44 u32 -> object +0x324. Callers: CMND_CREATE_SCN_CHARA (0xC8D840: kind = its argument 12, the id = argument 1 only for kind 0 / 1), the retail photo list (0x1719750: kind = the entry's +0x08, the id its +0x00, the class its +0x04). docs/framework/menu-scene.md «The trophy create probe»"
+
+[[function]]
+name = "Field.VisualSetup"
+pattern = "48 89 5C 24 10 48 89 74 24 18 48 89 7C 24 20 48 89 4C 24 08 55 48 8B EC 48 83 EC 30 48 8B 1D ?? ?? ?? ?? 41 0F B6 F0 48 8B 3D ?? ?? ?? ?? 48 85 DB 0F 84 ?? ?? ?? ?? 41 B1 01 88 97 79 05 00 00"
+rva = 0x161BFF0
+doc = "(?, small match) at match init (from 0x161D5E0): with Field.StadiumModel set, stores the small-match byte at [Field.VisualState] + 0x579 and shows map node line1 (11-a-side) or line2 (small match) and one goal pair through 0x17931A0 (model, &node hash, &visibility); not called, read for its globals"

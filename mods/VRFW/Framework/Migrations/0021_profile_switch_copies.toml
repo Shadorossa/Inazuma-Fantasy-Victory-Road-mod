@@ -1,0 +1,16 @@
+type = "VRFW.Framework.Migration"
+# The launcher's profile switch copied every save into {data}/data/save_backups/<stamp>-<profile> (a whole copy each
+# time, none ever removed). It now stores a set of the backup store (docs/framework/save-backups.md), so the old
+# copies leave, without a copy of their own, once the store holds a newer good copy of every slot they hold. Until
+# then they stay, and the migration runs again at the next start.
+schema = 1
+number = 21
+id = "VRFW.profile_switch_copies"
+description = "The launcher's old whole save copies leave once the backup store holds a newer good copy of each slot"
+phase = "saves"
+
+# saves_folder: the folder of each copy that held the Steam save files (the launcher's old [files] saves_remote).
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_covered_save_copies"
+path = "{data}/data/save_backups"
+saves_folder = "remote"

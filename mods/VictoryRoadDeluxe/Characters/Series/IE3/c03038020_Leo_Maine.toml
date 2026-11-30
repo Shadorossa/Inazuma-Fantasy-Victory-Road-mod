@@ -1,0 +1,75 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03038020"  # Leo Maine
+moves = [
+  { move = 0x7DAF3139, level = 7 },                         # Emperor Penguin No. 2
+  { move = 0x2296A01A, level = 10 },                        # Southern Cross
+  { move = 0x70417B2E, level = 13 },                        # Deceptor Dribble
+  { move = 0x6730D416, level = 65 },                        # Emperor Penguin No. 1
+]
+
+[[edit.cards]]
+id = 0x0EF3DFF7  # FW/MF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 302, control = 243, technique = 225, pressure = 176, physical = 201, intelligence = 193, agility = 194, freedom = 225 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03038020_culmination_of_the_fallen_leaves"
+blocks = ["ie3_holder_cannon_team", "ie3_techniquepower_self_shoot_10", "ie3_card_c03038020"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_ball"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03038020"
+passive = "c03038020_culmination_of_the_fallen_leaves"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03038020"
+tags = ["striker", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Holder]]
+id = "ie3_holder_cannon_team"
+trait = "ie3_trait_cannon"
+side = "team"
+others = false
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03038020"
+passive = "signature_c03038020"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03038020"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Culmination of the Fallen Leaves[C]\\nWhile a «Cannon» teammate has the ball:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+10%[C]"
+description.es = "[CPASSIVE01]Culminación de la hojarasca[C]\\nCuando un compañero «Cañonero» tiene el balón:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+10 %[C]"
+description.fr = "[CPASSIVE01]Apothéose des feuilles mortes[C]\\nQuand un coéquipier «Canonnier» a le ballon :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+10 %[C]"
+description.de = "[CPASSIVE01]Krönung des Falllaubs[C]\\nWenn ein «Kanonier»-Mitspieler den Ball hat:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+10 %[C]"
+description.it = "[CPASSIVE01]Culmine delle foglie cadute[C]\\nQuando un compagno «Cannoniere» ha palla:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+10%[C]"
+description.pt = "[CPASSIVE01]Culminação das folhas caídas[C]\\nQuando um colega «Canhoneiro» tem a bola:\\npoder de [CPASSIVE01]remate[C] [CPASSIVE01]+10%[C]"
+description.ja = "[CPASSIVE01]落ち葉のクライマックス[C]\\n「キャノン」の味方がボール保持中：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+10％[C]"
+description.zh_hans = "[CPASSIVE01]落叶之巅峰[C]\\n「重炮手」的队友持球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+10%[C]"
+description.zh_hant = "[CPASSIVE01]落葉之巔峰[C]\\n「重砲手」的隊友持球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+10%[C]"

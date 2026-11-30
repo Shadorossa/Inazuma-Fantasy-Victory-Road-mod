@@ -1,0 +1,73 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c05026580"  # Alex Zabel
+birthday = { month = 5, day = 30 }
+moves = [
+  { move = 0x518BCA26, level = 1 },                         # Fire Tornado
+  { move = 0x00D8C57C, level = 1 },                         # Fireball Storm
+  { move = 0xEAB3792D, level = 1 },                         # Grand Fire
+  { move = 0x0B011EBF, level = 38 },                        # Fireball Screw
+]
+VRFW.MoveGrades = [
+  { Move = 0x518BCA26, Grade = 1 },                         # Fire Tornado
+]
+
+[[edit.cards]]
+id = 0x4CB89E2F  # FW/MF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 285, control = 250, technique = 228, pressure = 177, physical = 189, intelligence = 189, agility = 161, freedom = 255 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c05026580_fire_of_old"
+blocks = ["go_family_firetornado", "go_techniquepower_team_8", "go_card_c05026580"]
+icon = "VictoryRoadDeluxe.passive_fire_team"
+element = "fire"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05026580"
+passive = "c05026580_fire_of_old"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05026580"
+tags = ["striker", "veteran"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c05026580"
+passive = "signature_c05026580"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05026580"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Fire of Old[C]\\n[CPASSIVE01]Fire Tornado[C] technique power [CPASSIVE01]+8%[C]\\nfor the whole team"
+description.es = "[CPASSIVE01]Fuego de antaño[C]\\nPoder de supertécnica [CPASSIVE01]Tornado de fuego[C] [CPASSIVE01]+8 %[C]\\npara todo el equipo"
+description.fr = "[CPASSIVE01]Feu d'antan[C]\\nPuissance des supertechniques [CPASSIVE01]Tornade de feu[C] [CPASSIVE01]+8 %[C]\\npour toute l'équipe"
+description.de = "[CPASSIVE01]Feuer von einst[C]\\nStärke der [CPASSIVE01]Feuertornado[C]-Supertechniken [CPASSIVE01]+8 %[C]\\nfür das ganze Team"
+description.it = "[CPASSIVE01]Fuoco d'altri tempi[C]\\nPotenza delle supertecniche [CPASSIVE01]Tornado di Fuoco[C] [CPASSIVE01]+8%[C]\\nper tutta la squadra"
+description.pt = "[CPASSIVE01]Fogo de outrora[C]\\nPoder das supertécnicas [CPASSIVE01]Furacão de Fogo[C] [CPASSIVE01]+8%[C]\\npara toda a equipa"
+description.ja = "[CPASSIVE01]往年の炎[C]\\nチーム全員の[CPASSIVE01]ファイアトルネード[C]系の必殺技の威力[CPASSIVE01]+8％[C]"
+description.zh_hans = "[CPASSIVE01]往昔之火[C]\\n全队[CPASSIVE01]烈焰龙卷风[C]系必杀技威力[CPASSIVE01]+8%[C]"
+description.zh_hant = "[CPASSIVE01]往昔之火[C]\\n全隊[CPASSIVE01]烈焰龍捲風[C]系必殺技威力[CPASSIVE01]+8%[C]"

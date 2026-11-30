@@ -1,0 +1,22 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema of the VictoryRoadDeluxe.Rogue.Loot type: `vrfw check` validates its files with it and the ModManager draws their forms from it.
+schema = 1
+
+[[add]]
+id = "VictoryRoadDeluxe.Rogue.Loot"
+label = "Loot table"
+label_es = "Tabla de botín"
+doc = "The real game equipment and solo moves that a run can give as loot, by tier."
+doc_es = "El equipamiento y las técnicas en solitario del juego que una partida puede dar como botín, por nivel."
+
+[add.entry.Gear]
+entry_table = "gear"
+id = { type = "int", required = true }
+tier = { type = "int", required = true }
+name = { type = "string", required = true }
+
+[add.entry.Moves]
+entry_table = "moves"
+id = { type = "int", required = true }
+tier = { type = "int", required = true }
+name = { type = "string", required = true }

@@ -1,0 +1,133 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11600010"  # Victorio Cryptix
+rank = 3
+growth = "normal"
+stats = { kick = 344, control = 255, technique = 261, pressure = 185, physical = 205, intelligence = 223, agility = 170, freedom = 209 }
+
+[[edit.cards]]
+id = 0x2AA62CA1
+moves = [
+    { move = 0x00AF8010, level = 13 },                      # Splitting Hares
+    { move = 0x7C1494CF, level = 30 },                      # Tornado Tunnel
+    { move = 0x19BA3BFC, level = 30 },                      # Dance on Air
+    { move = 0xF806D6C3, level = 38 },                      # Shell Burst
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0xF85C7AB2, level = 20 },                      # wks02010
+  ]
+cells = { rogue_rarity = 4 }
+
+[[edit.cards]]
+id = 0x020D20F7  # normal card (the character's special cards keep their own set)
+moves = [
+    { move = 0x00AF8010, level = 13 },                      # Splitting Hares
+    { move = 0x7C1494CF, level = 30 },                      # Tornado Tunnel
+    { move = 0x19BA3BFC, level = 30 },                      # Dance on Air
+    { move = 0xF806D6C3, level = 38 },                      # Shell Burst
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0xF85C7AB2, level = 20 },                      # wks02010
+  ]
+
+[[edit.cards]]
+id = 0x23FA933B  # normal card (the character's special cards keep their own set)
+moves = [
+    { move = 0x00AF8010, level = 13 },                      # Splitting Hares
+    { move = 0x7C1494CF, level = 30 },                      # Tornado Tunnel
+    { move = 0x19BA3BFC, level = 30 },                      # Dance on Air
+    { move = 0xF806D6C3, level = 38 },                      # Shell Burst
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0xF85C7AB2, level = 20 },                      # wks02010
+  ]
+
+[[edit.cards]]
+id = 0x13BE3226  # special card, list of card 0x2AA62CA1
+moves = [
+    { move = 0x00AF8010, level = 13 },                      # Splitting Hares
+    { move = 0x7C1494CF, level = 30 },                      # Tornado Tunnel
+    { move = 0x19BA3BFC, level = 30 },                      # Dance on Air
+    { move = 0xF806D6C3, level = 38 },                      # Shell Burst
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0xF85C7AB2, level = 43 },                      # wks02010
+  ]
+
+[[edit.cards]]
+id = 0xBDD6A3B7  # special card, list of card 0x2AA62CA1
+moves = [
+    { move = 0x00AF8010, level = 13 },                      # Splitting Hares
+    { move = 0x7C1494CF, level = 30 },                      # Tornado Tunnel
+    { move = 0x19BA3BFC, level = 30 },                      # Dance on Air
+    { move = 0xF806D6C3, level = 38 },                      # Shell Burst
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0xF85C7AB2, level = 43 },                      # wks02010
+  ]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11600010_crypt_mask"
+blocks = ["ievr_b_family_rebound", "ievr_b_techniquepower_self_10", "ievr_b_card_c11600010"]
+icon = "VictoryRoadDeluxe.passive_shoot_self"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11600010"
+passive = "c11600010_crypt_mask"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11600010"
+tags = ["mystic", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.MoveFamily]]
+id = "ievr_b_family_rebound"
+families = ["VictoryRoadDeluxe.Rebound"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11600010"
+passive = "signature_c11600010"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11600010"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Crypt Mask[C]\\n[CPASSIVE01]Bouncing Bunny[C] technique power [CPASSIVE01]+10%[C]"
+description.es = "[CPASSIVE01]Máscara de cripta[C]\\nPoder de supertécnica [CPASSIVE01]Remate rebotado[C] [CPASSIVE01]+10 %[C]"
+description.fr = "[CPASSIVE01]Masque de crypte[C]\\nPuissance des supertechniques [CPASSIVE01]Lièvre bondissant[C] [CPASSIVE01]+10 %[C]"
+description.de = "[CPASSIVE01]Gruftmaske[C]\\nStärke der [CPASSIVE01]Mondsalto[C]-Supertechniken [CPASSIVE01]+10 %[C]"
+description.it = "[CPASSIVE01]Maschera della cripta[C]\\nPotenza delle supertecniche [CPASSIVE01]Tiro Rimbalzante[C] [CPASSIVE01]+10%[C]"
+description.pt = "[CPASSIVE01]Máscara de cripta[C]\\nPoder das supertécnicas [CPASSIVE01]Coelho Saltitante[C] [CPASSIVE01]+10%[C]"
+description.ja = "[CPASSIVE01]地下墓所の仮面[C]\\n[CPASSIVE01]バウンサーラビット[C]系の必殺技の威力[CPASSIVE01]+10％[C]"
+description.zh_hans = "[CPASSIVE01]墓穴面具[C]\\n[CPASSIVE01]弹跃之兔[C]系必杀技威力[CPASSIVE01]+10%[C]"
+description.zh_hant = "[CPASSIVE01]墓穴面具[C]\\n[CPASSIVE01]彈躍之兔[C]系必殺技威力[CPASSIVE01]+10%[C]"

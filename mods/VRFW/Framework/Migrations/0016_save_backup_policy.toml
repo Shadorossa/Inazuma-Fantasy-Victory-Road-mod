@@ -1,0 +1,36 @@
+type = "VRFW.Framework.Migration"
+# The save backup counts left the save engine's config for the save backup policy (docs/framework/save-backups.md).
+# A player's own values in the loader's config.toml move to the policy's keys, so they keep working.
+schema = 1
+number = 16
+id = "VRFW.save_backup_policy"
+description = "The player's save backup counts move to the save backup policy keys"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+file = "{data}/config.toml"
+from = "mods.VRFW.flag.trash_keep"
+to = "mods.VRFW.flag.backups.trash.keep"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+file = "{data}/config.toml"
+from = "mods.VRFW.flag.blobs.backups"
+to = "mods.VRFW.flag.backups.blobs.keep"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+file = "{data}/config.toml"
+from = "mods.VRFW.flag.slots.backups_per_slot"
+to = "mods.VRFW.flag.backups.per_save.keep"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+file = "{data}/config.toml"
+from = "mods.VRFW.flag.slots.snapshots_per_slot"
+to = "mods.VRFW.flag.backups.snapshots.keep"
+if_target = "keep_target"

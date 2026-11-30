@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11712040"  # Sahl Saltzman
+moves = [
+  { move = 0xB60E3C60, level = 20 },                        # Plasma Cut
+  { move = 0xDA3FF6C9, level = 30 },                        # Criss-Cross
+  { move = 0xE0DF8DB5, level = 38 },                        # No Future
+  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
+]
+
+[[edit.cards]]
+id = 0x0BE4EA7A  # MF/FW · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 246, control = 243, technique = 235, pressure = 170, physical = 213, intelligence = 203, agility = 184, freedom = 225 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Sahl Saltzman: Team Waist
+[[edit.embed.add]]
+id = "c11712040_team_waist"
+blocks = ["ievr_b_stat_team_agility_2", "ievr_b_card_c11712040"]
+icon = "VictoryRoadDeluxe.passive_agility_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11712040"
+passive = "c11712040_team_waist"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11712040"
+tags = ["beast", "cannon"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11712040"
+passive = "signature_c11712040"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11712040"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Team Waist[C]\\nAgility [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Cintura de equipo[C]\\nAgilidad [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Ceinture d'équipe[C]\\nAgilité [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Teamgürtel[C]\\nAgilität [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Cintura di squadra[C]\\nAgilità [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Cintura de equipa[C]\\nAgilidade [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]チームの腰[C]\\nチーム全員のアジリティ[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]团队腰力[C]\\n全队敏捷[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]團隊腰力[C]\\n全隊敏捷[CPASSIVE01]+2%[C]"

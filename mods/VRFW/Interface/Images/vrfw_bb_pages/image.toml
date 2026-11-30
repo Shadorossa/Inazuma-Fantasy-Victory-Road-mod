@@ -1,0 +1,178 @@
+type = "VRFW.Image"
+schema = 1
+
+[[VRFW.ImageTexture]]
+atlas = "#/menu/107_vs/vrfw_bb_pages/vrfw_bb_pages.g4tx"
+id = "vrfw_bb_pages"
+size = [536, 160]
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/107_vs/vrfw_bb_pages/vrfw_bb_pages.g4tx"
+id = "vrfw_bb_cat_plate_off"
+texture = "vrfw_bb_pages"
+x = 0
+y = 0
+size = [64, 56]
+recipe = "plate_off"
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/107_vs/vrfw_bb_pages/vrfw_bb_pages.g4tx"
+id = "vrfw_bb_cat_plate_on"
+texture = "vrfw_bb_pages"
+x = 68
+y = 0
+size = [64, 56]
+recipe = "plate_on"
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/107_vs/vrfw_bb_pages/vrfw_bb_pages.g4tx"
+id = "vrfw_bb_cat_main"
+texture = "vrfw_bb_pages"
+x = 136
+y = 0
+size = [96, 96]
+recipe = "glyph_main"
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/107_vs/vrfw_bb_pages/vrfw_bb_pages.g4tx"
+id = "vrfw_bb_cat_secondary"
+texture = "vrfw_bb_pages"
+x = 236
+y = 0
+size = [96, 96]
+recipe = "glyph_secondary"
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/107_vs/vrfw_bb_pages/vrfw_bb_pages.g4tx"
+id = "vrfw_bb_cat_mods"
+texture = "vrfw_bb_pages"
+x = 336
+y = 0
+size = [96, 96]
+recipe = "glyph_mods"
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/107_vs/vrfw_bb_pages/vrfw_bb_pages.g4tx"
+id = "vrfw_bb_season_all"
+texture = "vrfw_bb_pages"
+x = 436
+y = 0
+size = [96, 96]
+recipe = "glyph_all"
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/107_vs/vrfw_bb_pages/vrfw_bb_pages.g4tx"
+id = "vrfw_bb_bg_l"
+texture = "vrfw_bb_pages"
+x = 0
+y = 100
+size = [16, 48]
+recipe = "bg_l"
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/107_vs/vrfw_bb_pages/vrfw_bb_pages.g4tx"
+id = "vrfw_bb_bg_m"
+texture = "vrfw_bb_pages"
+x = 16
+y = 100
+size = [64, 48]
+recipe = "bg_m"
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/107_vs/vrfw_bb_pages/vrfw_bb_pages.g4tx"
+id = "vrfw_bb_bg_r"
+texture = "vrfw_bb_pages"
+x = 80
+y = 100
+size = [16, 48]
+recipe = "bg_r"
+
+[[VRFW.ImageRecipe]]
+id = "hex"
+game = "dx11/menu/107_vs/vs01/vs01_42/vs01_42.g4tx"
+texture = "vs01_42"
+# the flat middle of the first hexagon (its full height: the whole gradient)
+ops = [{ op = "crop", box = [95, 58, 135, 166] }, { op = "alpha_crop" }, { op = "opaque" }]
+
+[[VRFW.ImageRecipe]]
+id = "plate_off"
+from = "hex"
+ops = [{ op = "resize", size = [64, 56] }, { op = "round_corners", radius = 10 }, { op = "fade", factor = 0.62 }]
+
+[[VRFW.ImageRecipe]]
+id = "cursor_ring"
+from = "hex"
+ops = [{ op = "resize", size = [64, 56] }, { op = "fill", rgb = [0, 254, 220] }, { op = "round_corners", radius = 10 }]
+
+[[VRFW.ImageRecipe]]
+id = "lit_inner"
+from = "hex"
+ops = [{ op = "resize", size = [58, 50] }, { op = "affine", mul = [0.8, 1.05, 1.5], add = [10.0, 30.0, 60.0] }, { op = "round_corners", radius = 8 }]
+
+[[VRFW.ImageRecipe]]
+id = "plate_on"
+from = "cursor_ring"
+ops = [{ op = "paste", image = "lit_inner", centre = [32.0, 28.0] }, { op = "fade", factor = 0.85 }]
+
+[[VRFW.ImageRecipe]]
+id = "bg_full"
+from = "hex"
+ops = [{ op = "resize", size = [1, 48] }, { op = "resize", size = [96, 48] }, { op = "round_corners", radius = 10 }, { op = "fade", factor = 0.55 }]
+
+[[VRFW.ImageRecipe]]
+id = "bg_l"
+from = "bg_full"
+ops = [{ op = "crop", box = [0, 0, 16, 48] }, { op = "alpha_crop" }]
+
+[[VRFW.ImageRecipe]]
+id = "bg_m"
+from = "bg_full"
+ops = [{ op = "crop", box = [16, 0, 80, 48] }, { op = "alpha_crop" }]
+
+[[VRFW.ImageRecipe]]
+id = "bg_r"
+from = "bg_full"
+ops = [{ op = "crop", box = [80, 0, 96, 48] }, { op = "alpha_crop" }]
+
+# ---- glyphs, each fitted in a 96 x 96 cell (centred) -----------------------------------------------------------------
+[[VRFW.ImageRecipe]]
+id = "bb_icon"
+game = "dx11/menu/50_title/title00/title00_07/title00_07.g4tx"
+sprite = "icon_btn09"
+ops = [{ op = "alpha_crop" }, { op = "fit", box = [88, 88] }]
+
+[[VRFW.ImageRecipe]]
+id = "glyph_main"
+canvas = [96, 96]
+ops = [{ op = "paste", image = "bb_icon", centre = [48.0, 48.0] }]
+
+[[VRFW.ImageRecipe]]
+id = "secondary_png"
+png = "glyph_secondary.png"
+ops = [{ op = "alpha_crop" }, { op = "fit", box = [80, 80] }]
+
+[[VRFW.ImageRecipe]]
+id = "glyph_secondary"
+canvas = [96, 96]
+ops = [{ op = "paste", image = "secondary_png", centre = [48.0, 48.0] }]
+
+[[VRFW.ImageRecipe]]
+id = "mods_png"
+png = "glyph_mods.png"
+ops = [{ op = "alpha_crop" }, { op = "fit", box = [80, 80] }]
+
+[[VRFW.ImageRecipe]]
+id = "glyph_mods"
+canvas = [96, 96]
+ops = [{ op = "paste", image = "mods_png", centre = [48.0, 48.0] }]
+
+# the season carousel's «every season»: four tiles (the framework's own drawing)
+[[VRFW.ImageRecipe]]
+id = "all_png"
+png = "glyph_all.png"
+ops = [{ op = "alpha_crop" }, { op = "fit", box = [72, 72] }]
+
+[[VRFW.ImageRecipe]]
+id = "glyph_all"
+canvas = [96, 96]
+ops = [{ op = "paste", image = "all_png", centre = [48.0, 48.0] }]

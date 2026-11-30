@@ -1,0 +1,174 @@
+type = "VRFW.Match.Ai"
+switch = "legendary_ai"  # acts while the row «Legendary AI» acts in the match (options.toml)
+schema = 1
+# Legendary AI › one AI for the rival team at the level the row «Difficulty» holds (owner 2026-11-27,
+# docs/plans/difficulty-rebuild.md «Phase 2»; format docs/framework/match-ai.md). Your own team keeps the game's AI
+# (owner 2026-11-28: the shot zone rule made the owner's player shoot by itself in the area). Every value comes from options.toml:
+# the plain ones from [config.legendary_ai], the ones that change by level from [config.legendary_ai_levels]. Offline
+# matches only (online stays the game's). No styles: every team plays this AI.
+
+# The row «Difficulty» picks the level: Novice = 1 ... Destin Must Lose = 6 (the log names the lower ones
+# VictoryRoadDeluxe.Legendary.1 to .5).
+[[VRFW.Match.AiLevels]]
+Option = "VictoryRoadDeluxe.rival_difficulty"
+Config = "legendary_ai_levels"
+
+# ------------------------------------------------------------------------------------------------ the class
+
+# The game's strongest class with the always-on rates; only the duel action interval changes by level.
+[[VRFW.Match.AiClass]]
+id = "VictoryRoadDeluxe.LegendaryClass"
+Inherit = "${config.legendary_ai.ai_class_base}"
+
+[VRFW.Match.AiClass.Rates]
+passEnableRate = "${config.legendary_ai.pass_enable_rate}"
+slidingEnableRate = "${config.legendary_level.sliding_rate}"
+normalDashEnableRate = "${config.legendary_ai.dash_enable_rate}"
+attackDashEnableRate = "${config.legendary_ai.attack_dash_enable_rate}"
+focusCatchActInterval = "${config.legendary_ai.duel_catch_interval_s}"
+focusCatchActRate = "${config.legendary_ai.duel_catch_rate}"
+focusActionIntervalA = "${config.legendary_level.duel_action_s}"
+focusActionIntervalB = "${config.legendary_level.duel_action_s}"
+focusActionIntervalC = "${config.legendary_level.duel_action_s}"
+focusBreakThroughDisableTime = "${config.legendary_ai.duel_break_through_lock_s}"
+focusBreakThroughEscapeRate = "${config.legendary_ai.duel_break_through_escape_rate}"
+focusPassEnableRate = "${config.legendary_ai.duel_pass_enable_rate}"
+focusPowerChargeUseRate = "${config.legendary_ai.duel_power_charge_rate}"
+focusPowerBlockUseRate = "${config.legendary_ai.duel_power_block_rate}"
+focusFramePerfectReactRate = "${config.legendary_ai.frame_perfect_react_percent}"
+scrambleJustRate = "${config.legendary_ai.scramble_just_rate}"
+zoneShootChainUseRate = "${config.legendary_ai.zone_chain_use_rate}"
+zoneShootDisableTime = "${config.legendary_ai.zone_shot_lock_s}"
+zonePassEnableRate = "${config.legendary_ai.zone_pass_enable_rate}"
+spTacticsUseRate = "${config.legendary_ai.special_tactic_use_rate}"
+suTacticsUseRate = "${config.legendary_ai.super_tactic_use_rate}"
+auraSkillRate = "${config.legendary_ai.aura_use_rate}"
+
+# ------------------------------------------------------------------------------------------------ the play (rival only)
+
+# How the rival's whole team plays. Never your team (owner 2026-11-28: «que nunca se apliquen a mi equipo»).
+[[add]]
+id = "VictoryRoadDeluxe.Legendary"
+Side = "rival"
+Class = "VictoryRoadDeluxe.LegendaryClass"
+
+# Shared knobs (one value for the match, both sides alike): duels without dice, so a computed duel is the outcome.
+[add.Global]
+skillBattleWinPercent0_HighPowerRatio = "${config.legendary_ai.move_duel_win_row_ratio}"
+skillBattleWinPercent1_HighPowerRatio = "${config.legendary_ai.move_duel_win_row_ratio}"
+skillBattleWinPercent2_HighPowerRatio = "${config.legendary_ai.move_duel_win_row_ratio}"
+# Reaction: the level's delays, never 0 (the catalogue raises every game timer to 0.01 s).
+charaTacticsDelayTime = "${config.legendary_level.reaction_s}"
+charaTacticsDelayFluctuationTime = "${config.legendary_level.reaction_spread_s}"
+fCharaTacticsUpdateIntervalTime = "${config.legendary_level.replan_s}"
+defaultWaitTimeMax = "${config.legendary_level.wait_max_s}"
+teamStrategyUpdateInterval = "${config.legendary_level.team_strategy_s}"
+teamTacticsUpdateInterval = "${config.legendary_level.team_tactics_s}"
+passLotteryIntervalMin = "${config.legendary_level.pass_draw_min_s}"
+passLotteryIntervalMax = "${config.legendary_level.pass_draw_max_s}"
+fAutoPassIntervalTime = "${config.legendary_level.auto_pass_s}"
+# It shoots and opens its zone at every chance.
+autoRunShootProbabilityMin = "${config.legendary_ai.shot_chance_percent}"
+autoRunShootProbabilityMax = "${config.legendary_ai.shot_chance_percent}"
+autoRunZoneProbabilityMin = "${config.legendary_ai.zone_chance_percent}"
+autoRunZoneProbabilityMax = "${config.legendary_ai.zone_chance_percent}"
+autoRunZoneIntervalMin = "${config.legendary_ai.zone_interval_min_s}"
+autoRunZoneIntervalMax = "${config.legendary_ai.zone_interval_max_s}"
+autoRunZoneLotIntervalTime = "${config.legendary_ai.zone_roll_every_s}"
+# Suffocating pressure: the level's pressers, at full urgency, for the level's press time.
+uPressCharaNumMax = "${config.legendary_level.pressers}"
+uNoStopPressCharaNumMax = "${config.legendary_level.no_stop_pressers}"
+pressTimeLimit = "${config.legendary_level.press_time_s}"
+eventMoveSpeedStrength_PressBall = "${config.legendary_ai.press_urgency}"
+eventMoveSpeedStrength_PressChara = "${config.legendary_ai.press_urgency}"
+eventMoveSpeedStrength_Mark = "${config.legendary_ai.press_urgency}"
+
+# The game always asks for a move; PowerAware decides it.
+[add.Rates]
+focusAtkSkillRate = "${config.legendary_ai.move_use_rate}"
+focusDefSkillRate = "${config.legendary_ai.move_use_rate}"
+focusAtkOpponentSkillRate = "${config.legendary_ai.move_use_rate}"
+focusDefOpponentSkillRate = "${config.legendary_ai.move_use_rate}"
+zoneKeeperSkillRateVsSkill = "${config.legendary_ai.move_use_rate}"
+zoneKeeperSkillRateVsNormal = "${config.legendary_ai.move_use_rate}"
+zoneShootBlockSkillRate = "${config.legendary_ai.move_use_rate}"
+zoneShootSkillRate = "${config.legendary_ai.move_use_rate}"
+directFreeKickSkillRate = "${config.legendary_ai.move_use_rate}"
+allCourtJustAvoidRate = "${config.legendary_ai.carrier_dodge_rate}"
+
+[add.Team]
+StrategyLevel = "${config.legendary_ai.strategy_level}"
+# the level's errors: every lever asks them before it acts; none at Destin Must Lose
+LevelError = { misread = "${config.legendary_level.misread}", bad_decision = "${config.legendary_level.bad_decision}", bad_resource = "${config.legendary_level.bad_resource}", gap_m = "${config.legendary_level.gap_m}", late_s = "${config.legendary_level.late_s}" }
+# element and power: both sides' powers of every option (keeper, shot block, shot, duel), the element counted, the
+# cheapest move that wins; your moves learned per element; line duels by stats
+PowerAware = { save_tension = "${config.legendary_ai.save_tension}" }
+ElementCounter = true
+LearnUserMoves = true
+LineDuelByStats = "${config.legendary_ai.line_duel_by_stats}"
+# duels: only the ones it wins, from the game's own powers
+DuelAvoid = { real_power_only = 1, react_s = "${config.legendary_level.duel_read_s}", look_m = "${config.legendary_ai.duel_look_m}", look_s = "${config.legendary_ai.duel_look_s}", pass_rate = "${config.legendary_ai.duel_pass_rate}", dodge_m = "${config.legendary_ai.duel_dodge_m}", dodge_run_m = "${config.legendary_ai.duel_dodge_run_m}", dodge_s = "${config.legendary_ai.duel_dodge_s}", open = "${config.legendary_ai.duel_open}" }
+DuelSeek = { real_power_only = 1, react_s = "${config.legendary_level.duel_read_s}", look_m = "${config.legendary_ai.duel_seek_look_m}", stand_off_m = "${config.legendary_level.duel_stand_off_m}", seekers = "${config.legendary_ai.duel_seekers}", open = "${config.legendary_ai.duel_open}" }
+# suffocating pressure: every role chases the carrier, aimed where he runs; the press restarts at once after a kick-off
+PressCarrier = { forwards = 1, midfielders = 1, defenders = 1, range_m = "${config.legendary_ai.press_range_m}", max = "${config.legendary_level.chasers}", keep_m = "${config.legendary_ai.press_keep_m}", lead_s = "${config.legendary_ai.press_lead_s}", stick_lead = 1 }
+KickoffPress = true
+# attack: it acts at once in its shot zone, picks the chain partner that scores and attacks your weak link
+ZoneShootNow = { replan_s = "${config.legendary_level.zone_replan_s}", elapsed_s = "${config.legendary_ai.zone_shoot_elapsed_s}", direct = "${config.legendary_ai.zone_shoot_direct}" }
+ZoneAct = { limit_s = "${config.legendary_level.zone_act_limit_s}", retry_s = "${config.legendary_ai.zone_act_retry_s}" }
+ChainPartner = { lane_m = "${config.legendary_ai.chain_partner_lane_m}" }
+WeakLink = { react_s = "${config.legendary_level.weak_link_read_s}", every_s = "${config.legendary_ai.weak_link_every_s}", tired_below = "${config.legendary_ai.weak_link_tired_below}", element_m = "${config.legendary_ai.weak_link_element_m}" }
+# fouls: 5 % per foul situation (a sure goal, a chance, a counter); never in its own penalty area
+TacticalFoul = { sure_goal = "${config.legendary_ai.foul_chance}", chance = "${config.legendary_ai.foul_chance}", counter = "${config.legendary_ai.foul_chance}" }
+# the score: ahead it runs the clock
+TimeWaste = { lead = "${config.legendary_ai.lead_goals}" }
+# your pad and stick (only a side facing a human reads them: never your own pad for your AI teammates): your stick as
+# it moves (at once at the top level), your buttons, your habits; its chasers aim where your stick goes, its defender in
+# a duel covers the side you leave by, its keeper reads your shot press, it waits for your duel commit and answers it
+StickRead = { react_s = "${config.legendary_level.stick_react_s}", noise_deg = "${config.legendary_level.stick_noise_deg}", decide_s = "${config.legendary_level.stick_decide_s}" }
+PadRead = { delay_s = "${config.legendary_level.pad_read_delay_s}" }
+HumanHabits = { half_life_s = "${config.legendary_ai.habit_half_life_s}" }
+TackleDodge = { window_s = "${config.legendary_ai.tackle_dodge_window_s}" }
+FocusAttackRead = { react_s = "${config.legendary_level.stick_react_s}" }
+DuelHold = { release_at = "${config.legendary_level.duel_hold_release_at}", real_power_only = 1 }
+# passes cut: the lanes to your free receivers covered before the pass and at your pass press, the receiver attacked
+# as the ball leaves, the loose ball taken by the nearest player with one more covering goal side
+PassPredict = { receivers = "${config.legendary_level.lane_covers}", every_s = "${config.legendary_level.lane_every_s}" }
+PassLaneCut = { receivers = "${config.legendary_level.lane_covers}", range_m = "${config.legendary_ai.lane_range_m}" }
+PassRead = { players = "${config.legendary_level.receiver_attackers}", reaction_s = "${config.legendary_level.receiver_read_s}", range_m = "${config.legendary_ai.receiver_range_m}" }
+LooseBallRead = { players = "${config.legendary_ai.loose_runners}", support = "${config.legendary_ai.loose_support}", support_m = "${config.legendary_ai.loose_support_m}" }
+# its own passes: faster balls, few touches, one-twos under pressure, long balls and switches of play, the pass
+# released just before your presser arrives, the pass out of a duel it cannot win
+PassSpeed = "${config.legendary_level.pass_speed}"
+QuickPass = { touch_s = "${config.legendary_level.touch_s}", pressed_touch_s = "${config.legendary_level.pressed_touch_s}", one_two_run_m = "${config.legendary_level.one_two_run_m}", long_chance = "${config.legendary_level.long_chance}", long_min_m = "${config.legendary_ai.long_min_m}", behind_m = "${config.legendary_ai.long_behind_m}", switch_m = "${config.legendary_ai.switch_m}" }
+PressEscape = { release_s = "${config.legendary_ai.escape_release_s}", contact_m = "${config.legendary_ai.escape_contact_m}", react_s = "${config.legendary_level.escape_react_s}", back = 1 }
+DuelPassOut = { react_s = "${config.legendary_level.duel_pass_react_s}", margin = "${config.legendary_ai.duel_pass_margin}" }
+# slides: often, from the front too, never in its own penalty area; the referee's call stays the game's
+SlideTackle = { chance = "${config.legendary_level.slide_chance}", slide_m = "${config.legendary_level.slide_m}", react_s = "${config.legendary_level.slide_react_s}", front = 1, area_margin_m = "${config.legendary_ai.slide_area_margin_m}" }
+# one log line per decision of the levers above (options.toml decision_log)
+DecisionLog = { on = "${config.legendary_ai.decision_log}", every_s = "${config.legendary_ai.decision_log_every_s}", lines = "${config.legendary_ai.decision_log_lines}" }
+
+# The score: behind, two more pressers at once and two more that never stop.
+[[add.If]]
+When = "own_trail_at_least"
+Value = "${config.legendary_ai.trail_goals}"
+[add.If.Global]
+uPressCharaNumMax = "${config.legendary_ai.trail_pressers}"
+uNoStopPressCharaNumMax = "${config.legendary_ai.trail_no_stop_pressers}"
+
+# ------------------------------------------------------------------------------------------------ the rival's team
+
+# What only the rival's team does: its squad, substitutions, auras and kizuna (your own team stays yours).
+[[add]]
+id = "VictoryRoadDeluxe.LegendaryRival"
+Side = "rival"
+
+[add.Team]
+# element: the aura that beats most of your players, its starters and substitutions against your elements
+AuraElementCounter = true
+AuraGaugeResource = "${config.legendary_ai.aura_gauge_resource}"
+StaminaResource = "${config.legendary_ai.stamina_resource}"
+SubstituteAtStamina = "${config.legendary_ai.substitute_at_stamina}"
+SubstituteForElement = { keeper_weight = "${config.legendary_ai.element_keeper_weight}", min_gain = "${config.legendary_ai.element_min_gain}", min_stat_share = "${config.legendary_ai.element_min_stat_share}" }
+LineupCounter = { keeper_weight = "${config.legendary_ai.element_keeper_weight}", min_gain = "${config.legendary_ai.element_min_gain}", min_stat_share = "${config.legendary_ai.element_min_stat_share}", keeper = 1 }
+# its kizuna for a high goal chance or a must-score moment
+KizunaMoment = { chance_m = "${config.legendary_ai.kizuna_chance_m}", chance_edge = "${config.legendary_ai.kizuna_chance_edge}", must_score_half = "${config.legendary_ai.kizuna_must_score_half}", must_score_lead = "${config.legendary_ai.kizuna_must_score_lead}", restore_s = "${config.legendary_ai.kizuna_restore_s}" }

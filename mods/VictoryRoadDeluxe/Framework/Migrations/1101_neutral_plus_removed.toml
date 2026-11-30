@@ -1,0 +1,21 @@
+type = "VRFW.Framework.Migration"
+# The Talent «Neutro+» (VictoryRoadDeluxe.neutral_plus) is gone (owner 2026-11-23). The skill board keeps a player's
+# move slots and learned moves in {saves}/<slot>/VictoryRoadDeluxe/skill_board.json as move ids, and a removed move's
+# id would still be held in his match list. Its id is crc32 of its internal key `whp9<10 digits>`, the digits being
+# the number the skill id registry gave `VictoryRoadDeluxe.neutral_plus#key`: each stored copy becomes 0, the empty
+# slot and no learned move. The Talents system has no refund (a Talent is a manual bought once and learned); a copy of
+# its manual still in the bag names no move now, and its catalog number is parked by the save id map.
+schema = 1
+number = 1101
+id = "VictoryRoadDeluxe.neutral_plus_removed"
+description = "The removed Talent Neutro+ leaves the skill boards: its move slots are empty again and it is no longer learned"
+phase = "saves"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rehash_registry_names"
+space = "skill"
+registry_key = "VictoryRoadDeluxe.neutral_plus#key"
+files = ["{saves}/*/VictoryRoadDeluxe/skill_board.json"]
+key = "players"
+from = "whp9##########"
+to = ""

@@ -1,0 +1,16 @@
+type = "VRFW.Framework.Migration"
+# One format per kind of framework file (docs/framework/save-slots.md §3.1): the files a player may read or edit are TOML.
+# The slot names and the remembered slot were JSON up to 0.3.1; the code now reads only the TOML files.
+schema = 1
+number = 13
+id = "VRFW.framework_file_formats"
+description = "The slot names and the remembered slot become TOML files"
+phase = "saves"
+
+# keep_target: a start that stopped between the two writes finishes here (the TOML file is complete, the JSON one goes).
+[[VRFW.Framework.MigrationStep]]
+kind = "convert_format"
+files = ["{saves}/global/VRFW/slot_names.json", "{state}/slots/state.json"]
+from = "json"
+to = "toml"
+if_target = "keep_target"

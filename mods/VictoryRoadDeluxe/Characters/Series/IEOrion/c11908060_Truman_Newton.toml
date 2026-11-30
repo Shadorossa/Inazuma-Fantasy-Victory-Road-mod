@@ -1,0 +1,76 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11908060"  # Truman Newton
+moves = [
+  { move = 0xB10794BC, level = 13 },                        # Flash Dash
+  { move = 0x83BAE06D, level = 20 },                        # Golden Gull
+  { move = 0xB9D18D42, level = 30 },                        # Solar Flex
+  { move = 0x43B5739B, level = 38 },                        # Lightning Bolt
+]
+
+[[edit.cards]]
+id = 0x5105205C  # MF/DF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 279, control = 232, technique = 227, pressure = 188, physical = 167, intelligence = 212, agility = 184, freedom = 301 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Truman Newton: Solar Gull
+[[edit.embed.add]]
+id = "c11908060_solar_gull"
+blocks = ["orion_other_when_dash_by_teammate", "orion_other_by_orion", "orion_other_stack_max3_20s", "orion_other_techniquepower_self_shoot_3", "orion_other_card_c11908060"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11908060"
+passive = "c11908060_solar_gull"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11908060"
+tags = ["speedster", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.TechniquePower]]
+id = "orion_other_techniquepower_self_shoot_3"
+value = 3
+kinds = ["shoot"]
+target = "self"
+mode = "percent"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "orion_other_card_c11908060"
+passive = "signature_c11908060"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11908060"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Solar Gull[C]\\nWhen a teammate of his saga sprints:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+3%[C] for 20 s (stacks up to 3 times)"
+description.es = "[CPASSIVE01]Gaviota solar[C]\\nCuando un compañero de su saga esprinta:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+3 %[C] durante 20 s (acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Mouette solaire[C]\\nQuand un coéquipier de sa saga sprinte :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+3 %[C] pendant 20 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Sonnenmöwe[C]\\nWenn ein Mitspieler aus seiner Saga sprintet:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+3 %[C] für 20 s (bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Gabbiano solare[C]\\nQuando un compagno della sua saga scatta:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+3%[C] per 20 s (cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Gaivota solar[C]\\nQuando um colega da sua saga faz um sprint:\\npoder de [CPASSIVE01]remate[C] [CPASSIVE01]+3%[C] durante 20 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]太陽のカモメ[C]\\n同じシリーズの味方のダッシュ時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]太阳海鸥[C]\\n同系列的队友冲刺时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（持续20秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]太陽海鷗[C]\\n同系列的隊友衝刺時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]\\n（持續20秒，最多疊加3次）"

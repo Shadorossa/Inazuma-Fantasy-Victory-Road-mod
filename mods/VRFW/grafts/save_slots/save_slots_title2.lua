@@ -18,6 +18,7 @@ else
     end
     return init(...)
   end
+  if type(VRFW) == "table" and type(VRFW.host) == "table" then VRFW.host.record_wrapper(OnInit, init) end
 end
 
 do

@@ -1,0 +1,21 @@
+type = "VRFW.Framework.Migration"
+# Option rows are named after what they turn on: `no_duplicates` became `duplicate_players` (off by default, its stored
+# value inverted) and `no_rarities` became `rarities` (same stored numbers: 0 is every rarity, 4 is none).
+schema = 1
+number = 4
+id = "VictoryRoadDeluxe.positive_option_rows"
+description = "The rows no_duplicates and no_rarities become duplicate_players (stored value inverted) and rarities"
+phase = "data"
+
+# keep_target: a choice made on the new row wins over an older one left beside it.
+[[VRFW.Framework.MigrationStep]]
+kind = "invert_option_row"
+from = "VictoryRoadDeluxe.no_duplicates"
+to = "VictoryRoadDeluxe.duplicate_players"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_option_row"
+from = "VictoryRoadDeluxe.no_rarities"
+to = "VictoryRoadDeluxe.rarities"
+if_target = "keep_target"

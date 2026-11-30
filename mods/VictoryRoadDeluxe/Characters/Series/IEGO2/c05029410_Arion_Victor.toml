@@ -1,0 +1,80 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c05029410"  # Victor Blade
+moves = [
+  { move = 0x8A52C09B, level = 1 },                         # Doomsword Slash
+  { move = 0x0C08B663, level = 1 },                         # Doom Dive Drive
+  { move = 0x1F7F73BA, level = 13 },                        # Bicycle Slash
+  { move = 0x90CD25B4, level = 20 },                        # Supernatural Strike
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0x7978E1FA, level = 20 },                        # wks00020
+]
+celebrations = ["VictoryRoadDeluxe.cross_tsurugi"]
+celebration_auto = "VictoryRoadDeluxe.cross_tsurugi"
+
+[[edit.cards]]
+id = 0xC4DB5F07  # FW/MF · fire
+growth_pattern = 1
+growth = "normal"
+stats = { kick = 360, control = 261, technique = 231, pressure = 189, physical = 182, intelligence = 225, agility = 170, freedom = 213 }
+cells = { rogue_rarity = 0 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c05029410_black_flame_dynasty"
+blocks = ["cs_move_whs01660", "cs_techniquepower_self_12", "cs_card_c05029410"]
+icon = "VictoryRoadDeluxe.passive_fire_self"
+element = "fire"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05029410"
+passive = "c05029410_black_flame_dynasty"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05029410"
+tags = ["cannon", "noble"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Move]]
+id = "cs_move_whs01660"
+moves = ["whs01660"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05029410"
+passive = "signature_c05029410"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05029410"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Black Flame Dynasty[C]\\nPower of [CR]Supernatural Strike[C] [CPASSIVE01]+12%[C]"
+description.es = "[CPASSIVE01]Dinastía de la llama negra[C]\\nPoder de [CR]Tiro sobrenatural[C] [CPASSIVE01]+12 %[C]"
+description.fr = "[CPASSIVE01]Dynastie de la flamme noire[C]\\nPuissance de [CR]Tir surnaturel[C] [CPASSIVE01]+12 %[C]"
+description.de = "[CPASSIVE01]Dynastie der schwarzen Flamme[C]\\nStärke von [CR]Onyx-Schwinge[C] [CPASSIVE01]+12 %[C]"
+description.it = "[CPASSIVE01]Dinastia della fiamma nera[C]\\nPotenza di [CR]Tiro Soprannaturale[C] [CPASSIVE01]+12%[C]"
+description.pt = "[CPASSIVE01]Dinastia da chama negra[C]\\nPoder de [CR]Ataque das Trevas[C] [CPASSIVE01]+12%[C]"
+description.ja = "[CPASSIVE01]黒炎の王朝[C]\\n[CR]デビルバースト[C]の威力[CPASSIVE01]+12％[C]"
+description.zh_hans = "[CPASSIVE01]黑炎王朝[C]\\n[CR]堕翼强袭[C]的威力[CPASSIVE01]+12%[C]"
+description.zh_hant = "[CPASSIVE01]黑炎王朝[C]\\n[CR]墮翼強襲[C]的威力[CPASSIVE01]+12%[C]"

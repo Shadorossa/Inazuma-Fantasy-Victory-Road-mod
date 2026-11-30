@@ -1,0 +1,75 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c06030640"  # Sunny Fishton
+moves = [
+  { move = 0x8917BF4B, level = 1 },                         # Willy-Willy
+  { move = 0x3C843987, level = 18 },                        # Flurry Dash
+  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
+  { move = 0xD9BB22A7, level = 40 },                        # Air Ride
+]
+
+[[edit.cards]]
+id = 0xCBA8038B  # DF/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 217, control = 200, technique = 203, pressure = 216, physical = 171, intelligence = 259, agility = 238, freedom = 225 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Sunny Fishton: Flying Fish
+[[edit.embed.add]]
+id = "c06030640_flying_fish"
+blocks = ["gx_ares_movespeed_team_3_big_waves_galaxy", "gx_ares_card_c06030640"]
+icon = "VictoryRoadDeluxe.passive_speed_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06030640"
+passive = "c06030640_flying_fish"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06030640"
+tags = ["speedster", "acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.MoveSpeed]]
+id = "gx_ares_movespeed_team_3_big_waves_galaxy"
+percent = 3
+target = "team"
+trait = "gx_ares_trait_big_waves_galaxy"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06030640"
+passive = "signature_c06030640"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06030640"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Flying Fish[C]\\nMove speed [CPASSIVE01]+3%[C] for every teammate from [CPASSIVE01]Big Waves[C]"
+description.es = "[CPASSIVE01]Pez volador[C]\\nVelocidad de movimiento [CPASSIVE01]+3 %[C]\\npara cada aliado de [CPASSIVE01]Big Waves[C]"
+description.fr = "[CPASSIVE01]Poisson volant[C]\\nVitesse de déplacement [CPASSIVE01]+3 %[C]\\npour chaque allié de [CPASSIVE01]Big Waves[C]"
+description.de = "[CPASSIVE01]Fliegender Fisch[C]\\nLaufgeschwindigkeit [CPASSIVE01]+3 %[C]\\nfür jeden Mitspieler von [CPASSIVE01]Big Waves[C]"
+description.it = "[CPASSIVE01]Pesce volante[C]\\nVelocità di movimento [CPASSIVE01]+3%[C]\\nper ogni alleato di [CPASSIVE01]Big Waves[C]"
+description.pt = "[CPASSIVE01]Peixe-voador[C]\\nVelocidade de movimento [CPASSIVE01]+3%[C]\\npara cada aliado de [CPASSIVE01]Grandes Ondas[C]"
+description.ja = "[CPASSIVE01]トビウオ[C]\\n[CPASSIVE01]ビッグウェイブス[C]の味方全員の移動速度[CPASSIVE01]+3％[C]"
+description.zh_hans = "[CPASSIVE01]飞鱼[C]\\n所有[CPASSIVE01]蔚蓝巨浪[C]的队友的移动速度[CPASSIVE01]+3%[C]"
+description.zh_hant = "[CPASSIVE01]飛魚[C]\\n所有[CPASSIVE01]蔚藍巨浪[C]的隊友的移動速度[CPASSIVE01]+3%[C]"

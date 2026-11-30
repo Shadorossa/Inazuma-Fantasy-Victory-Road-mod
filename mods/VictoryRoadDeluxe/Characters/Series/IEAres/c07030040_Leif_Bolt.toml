@@ -1,0 +1,71 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c07030040"  # Leif Bolt
+birthday = { month = 7, day = 18 }
+moves = [
+  { move = 0x518BCA26, level = 13 },                        # Fire Tornado
+  { move = 0x41F3CDC2, level = 20 },                        # Scorching Tackle
+  { move = 0x60397CCA, level = 30 },                        # Cross Drive
+  { move = 0x427719AC, level = 38 },                        # Gale Dash
+]
+
+[[edit.cards]]
+id = 0x6952748D  # FW/MF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 273, control = 252, technique = 240, pressure = 186, physical = 189, intelligence = 209, agility = 192, freedom = 293 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Leif Bolt: Scarlet Thunder
+[[edit.embed.add]]
+id = "c07030040_scarlet_thunder"
+blocks = ["gx_ares_when_dash_by_teammate", "gx_ares_stack_max3_20s", "gx_ares_techniquepower_self_shoot_3", "gx_ares_card_c07030040"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c07030040"
+passive = "c07030040_scarlet_thunder"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c07030040"
+tags = ["striker", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c07030040"
+passive = "signature_c07030040"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c07030040"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Scarlet Thunder[C]\\nWhen a teammate sprints: [CPASSIVE01]shot[C] power [CPASSIVE01]+3%[C] for 20 s\\n(stacks up to 3 times)"
+description.es = "[CPASSIVE01]Trueno escarlata[C]\\nCuando un compañero esprinta:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+3 %[C] durante 20 s (acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Tonnerre écarlate[C]\\nQuand un coéquipier sprinte :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+3 %[C] pendant 20 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Scharlachdonner[C]\\nWenn ein Mitspieler sprintet:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+3 %[C] für 20 s (bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Tuono scarlatto[C]\\nQuando un compagno scatta:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+3%[C] per 20 s (cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Trovão escarlate[C]\\nQuando um colega faz um sprint:\\npoder de [CPASSIVE01]remate[C] [CPASSIVE01]+3%[C] durante 20 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]緋色の雷[C]\\n味方のダッシュ時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]猩红雷鸣[C]\\n队友冲刺时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（持续20秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]猩紅雷鳴[C]\\n隊友衝刺時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]\\n（持續20秒，最多疊加3次）"

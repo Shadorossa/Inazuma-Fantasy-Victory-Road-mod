@@ -1,0 +1,24 @@
+type = "VRFW.Framework.Migration"
+# The Chronicle crests «Selección Mundial» and «Equipo Femenino» were second copies of the StrikersSeries teams' emblems
+# (Teams/1004_sekai_senbatsu, Teams/1003_girls_team); the crests are removed and a save's catalog number follows the emblem.
+schema = 1
+number = 503
+id = "VictoryRoadDeluxe.crests_to_team_emblems"
+description = "The removed World Selection and Women's Team crests become the StrikersSeries team emblems in the item catalog"
+phase = "data"
+after = ["VictoryRoadDeluxe.chronicle_ids"]
+
+# keep_target: the emblem's own number wins where a save or registry already has one; the crest's number is dropped.
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_id_keep_number"
+space = "item_catalog"
+from = "VictoryRoadDeluxe.crest_world_selection"
+to = "VictoryRoadDeluxe.ct_ft_sekai_senbatsu#emblem"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_id_keep_number"
+space = "item_catalog"
+from = "VictoryRoadDeluxe.crest_womens_team"
+to = "VictoryRoadDeluxe.ct_ft_girls_team#emblem"
+if_target = "keep_target"

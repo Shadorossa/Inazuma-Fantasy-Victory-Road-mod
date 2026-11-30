@@ -1,0 +1,23 @@
+type = "VRFW.Framework.Migration"
+# The Talent «Refuerzos» (VictoryRoadDeluxe.reinforcements) is gone (owner 2026-11-26, with the group duels; skill boards:
+# 1102_reinforcements_removed.toml). Owner 2026-11-26: a player who owns it loses it. A bought Talent is its manual, an
+# `invSkill` entry of the game save whose item id is the move id (crc32 of `whp9<10 digits>`, the number the skill id
+# registry gave `VictoryRoadDeluxe.reinforcements#key`): each such entry is emptied (a free entry is all zero), with every
+# retail board cell that holds its handle and any hyper command row that names it. No refund (as «Neutro+»). Its catalog
+# and shop numbers are parked by the save id map, so no other item reads them.
+schema = 1
+number = 1103
+id = "VictoryRoadDeluxe.reinforcements_removed_game_save"
+description = "The removed Talent Refuerzos leaves the game saves: its manual is gone from the bag and from every board"
+phase = "game_save"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_remove_skills"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+space = "skill"
+registry_key = "VictoryRoadDeluxe.reinforcements#key"
+from = "whp9##########"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"

@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04011980"  # Rudy Blush
+moves = [
+  { move = 0xEBD03938, level = 22 },                        # Utter Gutsiness Catch
+  { move = 0x4AF2F3E2, level = 38 },                        # Bridge to Nowhere
+  { move = 0x4B3099D5, level = 46 },                        # Stomper Stopper
+  { move = 0xDF2D9951, level = 52 },                        # Close Counter
+]
+
+[[edit.cards]]
+id = 0x39A22E96  # GK/DF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 188, control = 221, technique = 169, pressure = 201, physical = 228, intelligence = 209, agility = 236, freedom = 375 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Rudy Blush: Constant Support
+[[edit.embed.add]]
+id = "c04011980_constant_support"
+blocks = ["go_tensioncost_team_minus2", "go_card_c04011980"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04011980"
+passive = "c04011980_constant_support"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04011980"
+tags = ["wall", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04011980"
+passive = "signature_c04011980"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04011980"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Constant Support[C]\\nTension cost [CPASSIVE01]-2%[C] for the whole team"
+description.es = "[CPASSIVE01]Apoyo constante[C]\\nCoste de tensión [CPASSIVE01]-2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Soutien constant[C]\\nCoût de tension [CPASSIVE01]-2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Ständige Unterstützung[C]\\nSpannungskosten [CPASSIVE01]-2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Supporto costante[C]\\nCosto tensione [CPASSIVE01]-2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Apoio constante[C]\\nCusto de tensão [CPASSIVE01]-2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]変わらぬ支え[C]\\nチーム全員のテンション消費[CPASSIVE01]-2％[C]"
+description.zh_hans = "[CPASSIVE01]持续支援[C]\\n全队气势消耗[CPASSIVE01]-2%[C]"
+description.zh_hant = "[CPASSIVE01]持續支援[C]\\n全隊氣勢消耗[CPASSIVE01]-2%[C]"

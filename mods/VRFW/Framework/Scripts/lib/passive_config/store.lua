@@ -1,0 +1,172 @@
+--- Advanced: Library: the per-save-slot store of passive choices (document passive_config.json, docs/framework/passive-config.md).
+--- A store is { version, slot, watermark, players = { [card id] = { param, slots = { 5 ids }, cross = { 5 ids } } }, orphans }:
+--- `slots` holds the choices of the card's own layout, `cross` those of the other layout (a staff card in a player place,
+--- a player card in a staff place; absent when none). A player with no choice left in either is removed. `orphans` keeps,
+--- as read, the version 1 players whose handle named no card at the migration (docs/framework/card-id.md).
+local M = {}
+
+local Keys = VRFW.save.card_keys
+
+local R = VRFW.passive_config.rules
+
+--- Advanced: The save document's name and format version.
+M.DOCUMENT = "passive_config.json"
+M.VERSION = 2
+
+--- Advanced: The store key of a character handle: his card id; nil for a card without one.
+function M.key(hdl)
+  return Keys.of(hdl)
+end
+
+--- Advanced: An empty store of save slot `slot`.
+function M.new(slot)
+  return { version = M.VERSION, slot = slot, watermark = nil, players = {}, orphans = {} }
+end
+
+--- Advanced: Version 1 (players by handle) -> 2 (players by card id) of document `doc` of save slot `slot`; a player whose handle the slot no longer knows goes to `orphans`. nil, "waiting" while the slot's cards are not in memory.
+function M.migrate(doc, slot)
+  if tonumber(doc.version) ~= 1 then return nil, "version " .. tostring(doc.version) .. " is unknown" end
+  local club, why = Keys.club()
+  if not club then
+    VRFW.log(string.format("passive_config: slot %s: %s version 1 waits for the slot's cards (%s)", tostring(slot), M.DOCUMENT, tostring(why)))
+    return nil, "waiting"
+  end
+  local orphans = {}
+  local players, moved, lost = Keys.rekey(doc.players, club, orphans)
+  VRFW.log(string.format("passive_config: slot %s: %s version 1 -> %d: %d player(s) keyed by card id, %d kept as orphans",
+    tostring(slot), M.DOCUMENT, M.VERSION, moved, lost))
+  doc.players, doc.orphans, doc.version = players, orphans, M.VERSION
+  return doc
+end
+
+local function empty(slots)
+  if slots == nil then return true end
+  for j = 1, R.N_SLOTS do
+    if slots[j] ~= 0 then return false end
+  end
+  return true
+end
+
+--- Advanced: The stored slots of a character in his own layout, or with `cross` in the other one (nil when none, or
+--- when the handle now holds another chara_param).
+function M.get(st, hdl, param, cross)
+  local key = M.key(hdl)
+  local e = key and st.players[key]
+  if not e or e.param ~= param then return nil end
+  if cross then return e.cross end
+  return e.slots
+end
+
+--- Advanced: Stores passive `id` in slot k (1-5) of a character's own layout, or with `cross` of the other one;
+--- answers true when the store changed.
+function M.set(st, hdl, param, k, id, cross)
+  local key = M.key(hdl)
+  if k < 1 or k > R.N_SLOTS or not key then return false end
+  local e = st.players[key]
+  if not e or e.param ~= param then
+    e = { param = param, slots = { 0, 0, 0, 0, 0 } }
+    st.players[key] = e
+  end
+  local field = cross and "cross" or "slots"
+  e[field] = e[field] or { 0, 0, 0, 0, 0 }
+  local changed = e[field][k] ~= id
+  e[field][k] = id
+  if empty(e.cross) then e.cross = nil end
+  if empty(e.slots) and e.cross == nil then st.players[key] = nil end
+  return changed
+end
+
+--- Advanced: Removes a character's choices; answers true when he had some.
+function M.reset(st, hdl)
+  local key = M.key(hdl)
+  if not key then return false end
+  local had = st.players[key] ~= nil
+  st.players[key] = nil
+  return had
+end
+
+--- Advanced: True when a character obtained in `get_order` is older than the store's watermark (or none is set yet).
+function M.is_old(st, get_order)
+  return st.watermark == nil or get_order <= st.watermark
+end
+
+--- Advanced: The handles the configured characters hold now ({ [hdl] = true }; a card not in the bank is left out).
+function M.handles(st)
+  local set, live = {}, Keys.handles()
+  for key in pairs(st.players) do
+    local hdl = live[key]
+    if hdl then set[hdl] = true end
+  end
+  return set
+end
+
+--- Advanced: A player entry as the document stores it, read: { param, slots, cross }; false when it holds no choice;
+--- nil and why when it is not { param, slots }.
+function M.entry(e)
+  if type(e) ~= "table" or type(e.param) ~= "number" or type(e.slots) ~= "table" then return nil, "not { param, slots }" end
+  if e.cross ~= nil and type(e.cross) ~= "table" then return nil, "cross: not a list" end
+  local s, x = {}, {}
+  for j = 1, R.N_SLOTS do
+    s[j] = VRFW.ids.unsigned(tonumber(e.slots[j]) or 0)
+    x[j] = VRFW.ids.unsigned(tonumber(e.cross and e.cross[j]) or 0)
+  end
+  if empty(x) then x = nil end
+  if empty(s) and not x then return false end
+  return { param = VRFW.ids.unsigned(e.param), slots = s, cross = x }
+end
+
+--- Advanced: The store of a decoded document of save slot `slot`, or nil and why it is unusable.
+function M.from_doc(doc, slot)
+  if type(doc) ~= "table" then return nil, "not a JSON object" end
+  local st = M.new(slot)
+  if type(doc.watermark) == "number" then st.watermark = doc.watermark end
+  if type(doc.orphans) == "table" then st.orphans = doc.orphans end
+  if doc.players ~= nil and type(doc.players) ~= "table" then return nil, "players: not an object" end
+  for k, e in pairs(doc.players or {}) do
+    if type(k) ~= "string" then return nil, "players." .. tostring(k) .. ": not { param, slots }" end
+    local entry, why = M.entry(e)
+    if entry == nil then return nil, "players." .. k .. ": " .. tostring(why) end
+    if entry then st.players[k] = entry end
+  end
+  return st
+end
+
+--- Advanced: The JSON document of a store.
+function M.to_doc(st)
+  local players = {}
+  for k, e in pairs(st.players) do
+    local x = e.cross
+    players[k] = { param = e.param, slots = { e.slots[1], e.slots[2], e.slots[3], e.slots[4], e.slots[5] },
+      cross = x and { x[1], x[2], x[3], x[4], x[5] } or nil }
+  end
+  return { version = M.VERSION, slot = st.slot, watermark = st.watermark, players = players, orphans = st.orphans }
+end
+
+local function same_slots(a, b)
+  if a == nil or b == nil then return a == b end
+  for j = 1, R.N_SLOTS do
+    if (a[j] or 0) ~= (b[j] or 0) then return false end
+  end
+  return true
+end
+
+--- Advanced: The handles the cards hold now whose choices differ between stores `old` and `new` (the same slot read
+--- again, as after a game reset): { [hdl] = true }; a card not in the bank is left out.
+function M.changed_handles(old, new)
+  local set, live = {}, nil
+  local function mark(key)
+    live = live or Keys.handles()
+    local hdl = live[key]
+    if hdl then set[hdl] = true end
+  end
+  for key, e in pairs(new.players) do
+    local o = old.players[key]
+    if not o or o.param ~= e.param or not same_slots(o.slots, e.slots) or not same_slots(o.cross, e.cross) then mark(key) end
+  end
+  for key in pairs(old.players) do
+    if new.players[key] == nil then mark(key) end
+  end
+  return set
+end
+
+return M

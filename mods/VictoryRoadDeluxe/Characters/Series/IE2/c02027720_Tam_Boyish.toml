@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c02027720"  # Tam Boyish
+moves = [
+  { move = 0xAAA6489B, level = 17 },                        # Spiral Shot
+  { move = 0xC66BD10D, level = 29 },                        # Zigzag Spark
+  { move = 0x2C3D95DD, level = 40 },                        # Sleeping Dust
+  { move = 0x3F00EDE9, level = 47 },                        # Dash Storm
+]
+
+[[edit.cards]]
+id = 0xC8C8FB20  # MF/DF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 227, control = 258, technique = 277, pressure = 186, physical = 184, intelligence = 239, agility = 185, freedom = 221 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c02027720_light_attunement"
+blocks = ["ie2_when_possession_keep_by_teammate", "ie2_by_own_team", "ie2_stack_max3_60s", "ie2_stat_self_control_3", "ie2_card_c02027720"]
+icon = "VictoryRoadDeluxe.passive_control_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02027720"
+passive = "c02027720_light_attunement"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02027720"
+tags = ["brain", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02027720"
+passive = "signature_c02027720"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02027720"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Light Attunement[C]\\nWhen a teammate from his own team completes a pass:\\ncontrol [CPASSIVE01]+3%[C] for 60 s (stacks up to 3 times)"
+description.es = "[CPASSIVE01]Sintonía ligero[C]\\nCuando un compañero de su mismo equipo completa un pase:\\ncontrol [CPASSIVE01]+3 %[C] durante 60 s (acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Harmonie légère[C]\\nQuand un coéquipier de sa propre équipe réussit une passe :\\ncontrôle [CPASSIVE01]+3 %[C] pendant 60 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Leichter Einklang[C]\\nWenn ein Mitspieler aus seinem eigenen Team einen Pass an den Mann bringt:\\nKontrolle [CPASSIVE01]+3 %[C] für 60 s (bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Sintonia leggera[C]\\nQuando un compagno della sua squadra completa un passaggio:\\ncontrollo [CPASSIVE01]+3%[C] per 60 s (cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Sintonia ligeira[C]\\nQuando um colega da sua própria equipa completa um passe:\\ncontrolo [CPASSIVE01]+3%[C] durante 60 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]軽やかな同調[C]\\n同じチームの味方のパス成功時：コントロール[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]轻盈共鸣[C]\\n同队的队友传球成功时：控球[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]輕盈共鳴[C]\\n同隊的隊友傳球成功時：控球[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"

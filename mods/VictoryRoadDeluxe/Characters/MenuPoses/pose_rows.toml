@@ -1,0 +1,18 @@
+type = "VRFW.Character.PoseRow"
+# The Logros screen (owner sketch 2026-11-19): the framework's pose row screen as a carousel (style "carousel",
+# VRFW's CMND_VRFW_ACHIEVEMENT_CATEGORIES): one tall card per achievement category (its name written along the card,
+# its icon from categories.toml, earned / total); the focused card opens a panel at its right with two rows of
+# figures (an earned achievement: its figure on its difficulty pedestal; a locked one: a lock and «???»), more
+# columns scrolled inside; the band under them: the focused achievement's figure, grade, name, how to get it, progress
+# bar, reward and the day it was earned. LEFT / RIGHT along the columns, UP / DOWN between the rows (the d-pad and the
+# stick stay in the category), L1 / R1 the categories, B back. Layout: mods/VRFW/options.toml
+# [defaults.pose_row.layout.carousel]. Opened by the main menu button of Menus/title_row.toml.
+schema = 1
+
+[[add]]
+id = "achievements"
+source = "CMND_VRFW_ACHIEVEMENT_CATEGORIES"
+# 31 model slots: two rows of five places (pedestal + figure each) and the band's figure (pedestal + figure)
+models = 31
+style = "carousel"
+title = "evt_achievement_screen_title"

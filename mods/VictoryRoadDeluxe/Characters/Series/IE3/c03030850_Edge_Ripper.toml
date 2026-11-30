@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03030850"  # Edge Ripper
+moves = [
+  { move = 0x2FB941B3, level = 10 },                        # Stone Prison
+  { move = 0x4E9A9232, level = 30 },                        # Spinning Cut
+  { move = 0x18C035B4, level = 38 },                        # Ghost Pull
+  { move = 0x04941270, level = 49 },                        # Vac Attack
+]
+
+[[edit.cards]]
+id = 0x8A153067  # DF/GK · forest
+rank = 3
+growth = "normal"
+stats = { kick = 180, control = 178, technique = 173, pressure = 277, physical = 225, intelligence = 286, agility = 208, freedom = 230 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Edge Ripper: Tearing Edge
+[[edit.embed.add]]
+id = "c03030850_tearing_edge"
+blocks = ["ie3_when_block_won_by_team", "ie3_by_wall", "ie3_stack_max3_0s_per_half", "ie3_stat_self_pressure_2", "ie3_card_c03030850"]
+icon = "VictoryRoadDeluxe.passive_pressure_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03030850"
+passive = "c03030850_tearing_edge"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03030850"
+tags = ["rebel", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03030850"
+passive = "signature_c03030850"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03030850"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Tearing Edge[C]\\nWhen a «Wall» teammate wins a block: pressure [CPASSIVE01]+2%[C]\\n(stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Filo desgarrador[C]\\nCuando un compañero «Muro» gana un bloqueo:\\npresión [CPASSIVE01]+2 %[C] (acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Lame déchirante[C]\\nQuand un coéquipier «Mur» remporte un blocage :\\npression [CPASSIVE01]+2 %[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Reißende Klinge[C]\\nWenn ein «Mauer»-Mitspieler einen Block gewinnt:\\nDruck [CPASSIVE01]+2 %[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Filo lacerante[C]\\nQuando un compagno «Muro» vince un blocco:\\npressione [CPASSIVE01]+2%[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Gume dilacerante[C]\\nQuando um colega «Muralha» ganha um bloqueio:\\npressão [CPASSIVE01]+2%[C] (acumulável até 3 vezes por parte)"
+description.ja = "[CPASSIVE01]切り裂く刃[C]\\n「壁」の味方のブロック成功時：プレッシャー[CPASSIVE01]+2％[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]撕裂之刃[C]\\n「铁壁」的队友拦截成功时：压迫[CPASSIVE01]+2%[C]\\n（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]撕裂之刃[C]\\n「鐵壁」的隊友攔截成功時：壓迫[CPASSIVE01]+2%[C]\\n（每半場最多疊加3次）"

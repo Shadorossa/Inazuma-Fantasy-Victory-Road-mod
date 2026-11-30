@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11737070"  # Cassia Bladecroft
+moves = [
+  { move = 0x5405771D, level = 1 },                         # Supreme Spin
+  { move = 0xB60E3C60, level = 20 },                        # Plasma Cut
+  { move = 0xAF150D21, level = 30 },                        # Swallow Counter
+  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
+]
+
+[[edit.cards]]
+id = 0x6DD71AEB  # MF/GK · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 239, control = 230, technique = 221, pressure = 188, physical = 219, intelligence = 204, agility = 193, freedom = 251 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Cassia Bladecroft: Data Sheet
+[[edit.embed.add]]
+id = "c11737070_data_sheet"
+blocks = ["ievr_a_count_fire_team_max3", "ievr_a_stat_opponents_technique_minus2", "ievr_a_card_c11737070"]
+icon = "VictoryRoadDeluxe.passive_technique_rival_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11737070"
+passive = "c11737070_data_sheet"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11737070"
+tags = ["brain", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11737070"
+passive = "signature_c11737070"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11737070"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Data Sheet[C]\\nPer Fire teammate on the pitch:\\ntechnique [CPASSIVE01]-2%[C] for the whole rival team (max 3)"
+description.es = "[CPASSIVE01]Hoja de datos[C]\\nPor cada compañero de fuego en el campo:\\ntécnica [CPASSIVE01]-2 %[C] para todo el equipo rival (máx. 3)"
+description.fr = "[CPASSIVE01]Fiche de Données[C]\\nPar coéquipier Feu sur le terrain :\\ntechnique [CPASSIVE01]-2 %[C] pour toute l'équipe adverse (max 3)"
+description.de = "[CPASSIVE01]Datenblatt[C]\\nPro Feuer-Mitspieler auf dem Platz:\\nTechnik [CPASSIVE01]-2 %[C] für das ganze gegnerische Team (max. 3)"
+description.it = "[CPASSIVE01]Scheda Dati[C]\\nPer ogni compagno Fuoco in campo:\\ntecnica [CPASSIVE01]-2%[C] per tutta la squadra avversaria (max 3)"
+description.pt = "[CPASSIVE01]Ficha de Dados[C]\\nPor cada colega de Fogo em campo:\\ntécnica [CPASSIVE01]-2%[C] para toda a equipa adversária (máx. 3)"
+description.ja = "[CPASSIVE01]データシート[C]\\nピッチ上の火属性の味方1人につき：\\n相手チーム全員のテクニック[CPASSIVE01]-2％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]数据表[C]\\n场上每有1名火属性的队友：对方全队技术[CPASSIVE01]-2%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]數據表[C]\\n場上每有1名火屬性的隊友：對方全隊技術[CPASSIVE01]-2%[C]\\n（最多3名）"

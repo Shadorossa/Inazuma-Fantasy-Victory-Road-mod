@@ -1,0 +1,79 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11250110"  # Cao Cao
+moves = [
+  { move = 0x64CDCFB9, level = 13 },                        # Rising Dragon
+  { move = 0x0E0A3F7A, level = 20 },                        # Spatial Portal
+  { move = 0xC41097D5, level = 30 },                        # Acrobotics
+  { move = 0x6ADE9E01, level = 38 },                        # Illusory Ball
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0x1E515B2E, level = 43 },                        # wkd00670
+]
+
+[[edit.cards]]
+id = 0x78158BF0  # DF/FW · mountain
+growth = "normal"
+stats = { kick = 246, control = 201, technique = 200, pressure = 267, physical = 270, intelligence = 316, agility = 180, freedom = 230 }
+cells = { rogue_rarity = 4 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11250110_black_tortoise_under_the_sun"
+blocks = ["ievr_a_count_df_zanark_outsiders_team_max3", "ievr_a_techniquepower_self_block_5", "ievr_a_card_c11250110"]
+icon = "VictoryRoadDeluxe.passive_block_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11250110"
+passive = "c11250110_black_tortoise_under_the_sun"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11250110"
+tags = ["wall", "captain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Count]]
+id = "ievr_a_count_df_zanark_outsiders_team_max3"
+trait = "ievr_a_trait_df_zanark_outsiders"
+side = "team"
+max = 3
+others = true
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11250110"
+passive = "signature_c11250110"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11250110"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Black Tortoise Under the Sun[C]\\nPer DF teammate from [CPASSIVE01]Zanark's Outsiders[C] on the pitch:\\n[CPASSIVE01]block[C] power [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Tortuga negra bajo el sol[C]\\nPor cada aliado defensa de [CPASSIVE01]Marginados de Zanark[C] en el campo:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Tortue noire sous le soleil[C]\\nPar allié défenseur de [CPASSIVE01]Parias de Zanark[C] sur le terrain :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Schwarze Schildkröte unter der Sonne[C]\\nPro Verteidiger-Mitspieler von [CPASSIVE01]Zanarks Außenseiter[C] auf dem Platz:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Tartaruga nera sotto il sole[C]\\nPer ogni alleato difensore di [CPASSIVE01]Emarginati di Zanark[C] in campo:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Tartaruga Negra Sob o Sol[C]\\nPor cada aliado defesa de [CPASSIVE01]Marginais de Zanark[C] em campo:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]太陽の下の玄武[C]\\nピッチ上のDFの[CPASSIVE01]ザナーク・ストレンジャーズ[C]の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]烈日下的玄武[C]\\n场上每有1名后卫的[CPASSIVE01]扎纳克异域[C]的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]烈日下的玄武[C]\\n場上每有1名後衛的[CPASSIVE01]扎納克異域[C]的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"

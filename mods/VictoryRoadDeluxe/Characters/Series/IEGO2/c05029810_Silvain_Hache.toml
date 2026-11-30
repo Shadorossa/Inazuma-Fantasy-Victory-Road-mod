@@ -1,0 +1,79 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c05029810"  # Silvain Hache
+moves = [
+  { move = 0x1C097E46, level = 7 },                         # Dragon Drive
+  { move = 0x768AB9C5, level = 23 },                        # Frosticle
+  { move = 0x5E5AF1A9, level = 40 },                        # Northern Impact
+  { move = 0x0E4E083A, level = 61 },                        # Zero Magnum
+]
+
+[[edit.cards]]
+id = 0xCDC1A663  # FW/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 298, control = 243, technique = 263, pressure = 190, physical = 184, intelligence = 198, agility = 169, freedom = 209 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c05029810_blizzard_weasel"
+blocks = ["cs_half_2", "cs_move_whs01680", "cs_techniquepower_team_12", "cs_card_c05029810"]
+icon = "VictoryRoadDeluxe.passive_void_team_half"
+element = "void"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05029810"
+passive = "c05029810_blizzard_weasel"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05029810"
+tags = ["speedster", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Move]]
+id = "cs_move_whs01680"
+moves = ["whs01680"]
+
+[[edit.embed.VRFW.TechniquePower]]
+id = "cs_techniquepower_team_12"
+value = 12
+target = "team"
+mode = "percent"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05029810"
+passive = "signature_c05029810"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05029810"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Blizzard Weasel[C]\\nIn the second half:\\npower of [CR]Zero Magnum[C] [CPASSIVE01]+12%[C] for the whole team"
+description.es = "[CPASSIVE01]Comadreja de la ventisca[C]\\nEn la segunda parte:\\npoder de [CR]Zero Magnum[C] [CPASSIVE01]+12 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Belette du blizzard[C]\\nEn seconde mi-temps :\\npuissance de [CR]Zéro Magnum[C] [CPASSIVE01]+12 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Wiesel des Schneesturms[C]\\nIn der zweiten Halbzeit:\\nStärke von [CR]Zero Magnum[C] [CPASSIVE01]+12 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Donnola della bufera[C]\\nNel secondo tempo:\\npotenza di [CR]Zero Magnum[C] [CPASSIVE01]+12%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Doninha da nevasca[C]\\nNa segunda parte:\\npoder de [CR]Magnum Zero[C] [CPASSIVE01]+12%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]吹雪のイタチ[C]\\n後半：チーム全員の[CR]ゼロマグナム[C]の威力[CPASSIVE01]+12％[C]"
+description.zh_hans = "[CPASSIVE01]暴雪鼬[C]\\n下半场：全队[CR]零式玛格南[C]的威力[CPASSIVE01]+12%[C]"
+description.zh_hant = "[CPASSIVE01]暴雪鼬[C]\\n下半場：全隊[CR]零式麥格農[C]的威力[CPASSIVE01]+12%[C]"

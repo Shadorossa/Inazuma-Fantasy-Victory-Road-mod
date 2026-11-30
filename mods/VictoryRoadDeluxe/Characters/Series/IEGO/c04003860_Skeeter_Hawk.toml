@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04003860"  # Skeeter Hawk
+moves = [
+  { move = 0xEF3DC416, level = 13 },                        # Skytree Hop
+  { move = 0xA9E3374B, level = 35 },                        # Cyclone Sprint
+  { move = 0x6A66FA7E, level = 37 },                        # Killer Whale
+  { move = 0x6ADE9E01, level = 52 },                        # Illusory Ball
+]
+
+[[edit.cards]]
+id = 0x318A8814  # MF/DF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 180, control = 270, technique = 167, pressure = 216, physical = 182, intelligence = 246, agility = 155, freedom = 225 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Skeeter Hawk: Low Flight
+[[edit.embed.add]]
+id = "c04003860_low_flight"
+blocks = ["go_when_dash_by_self", "go_stack_max3_20s", "go_techniquepower_self_shoot_3", "go_card_c04003860"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04003860"
+passive = "c04003860_low_flight"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04003860"
+tags = ["speedster", "acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04003860"
+passive = "signature_c04003860"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04003860"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Low Flight[C]\\nOn sprinting: [CPASSIVE01]shot[C] power [CPASSIVE01]+3%[C] for 20 s\\n(stacks up to 3 times)"
+description.es = "[CPASSIVE01]Vuelo rasante[C]\\nAl esprintar: poder de [CPASSIVE01]tiro[C] [CPASSIVE01]+3 %[C] durante 20 s\\n(acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Vol en rase-mottes[C]\\nEn sprintant : puissance de [CPASSIVE01]tir[C] [CPASSIVE01]+3 %[C] pendant 20 s\\n(cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Tiefflug[C]\\nBeim Sprinten: [CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+3 %[C] für 20 s\\n(bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Volo radente[C]\\nQuando scatta: potenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+3%[C] per 20 s\\n(cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Voo rasante[C]\\nAo fazer um sprint:\\npoder de [CPASSIVE01]remate[C] [CPASSIVE01]+3%[C] durante 20 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]低空飛行[C]\\nダッシュ時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]低空飞行[C]\\n冲刺时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]（持续20秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]低空飛行[C]\\n衝刺時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]（持續20秒，最多疊加3次）"

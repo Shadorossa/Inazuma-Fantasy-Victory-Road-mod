@@ -1,0 +1,78 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04001230"  # Duke Dartmouth
+moves = [
+  { move = 0x1C4D4906, level = 1 },                         # Whirlpool
+  { move = 0x7D6E9A87, level = 15 },                        # The Wall
+  { move = 0x585098FC, level = 39 },                        # Slice and Dice
+  { move = 0x179492C5, level = 62 },                        # Center Scythe Slice
+]
+
+[[edit.cards]]
+id = 0xEB63310C  # DF/MF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 247, control = 155, technique = 207, pressure = 204, physical = 327, intelligence = 159, agility = 155, freedom = 221 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Duke Dartmouth: Immovable Duke
+[[edit.embed.add]]
+id = "c04001230_immovable_duke"
+blocks = ["go_techniquepower_team_block_3_df_royal_academy", "go_card_c04001230"]
+icon = "VictoryRoadDeluxe.passive_block_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04001230"
+passive = "c04001230_immovable_duke"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04001230"
+tags = ["wall", "noble"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.TechniquePower]]
+id = "go_techniquepower_team_block_3_df_royal_academy"
+value = 3
+kinds = ["block"]
+target = "team"
+trait = "go_trait_df_royal_academy"
+mode = "percent"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04001230"
+passive = "signature_c04001230"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04001230"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Immovable Duke[C]\\n[CPASSIVE01]Block[C] power [CPASSIVE01]+3%[C]\\nfor every DF teammate from [CPASSIVE01]Royal Academy[C]"
+description.es = "[CPASSIVE01]Duque inamovible[C]\\nPoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+3 %[C]\\npara cada aliado defensa de [CPASSIVE01]Royal Academy[C]"
+description.fr = "[CPASSIVE01]Duc inébranlable[C]\\nPuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+3 %[C]\\npour chaque allié défenseur de [CPASSIVE01]Royal Academy[C]"
+description.de = "[CPASSIVE01]Unerschütterlicher Herzog[C]\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+3 %[C]\\nfür jeden Verteidiger-Mitspieler von [CPASSIVE01]Royal Academy[C]"
+description.it = "[CPASSIVE01]Duca irremovibile[C]\\nPotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+3%[C]\\nper ogni alleato difensore di [CPASSIVE01]Royal Academy[C]"
+description.pt = "[CPASSIVE01]Duque inabalável[C]\\nPoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+3%[C]\\npara cada aliado defesa de [CPASSIVE01]Instituto Imperial[C]"
+description.ja = "[CPASSIVE01]不動の公爵[C]\\nDFの[CPASSIVE01]帝国学園[C]の味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]"
+description.zh_hans = "[CPASSIVE01]不动公爵[C]\\n所有后卫的[CPASSIVE01]帝国[C]的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]"
+description.zh_hant = "[CPASSIVE01]不動公爵[C]\\n所有後衛的[CPASSIVE01]帝國[C]的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]"

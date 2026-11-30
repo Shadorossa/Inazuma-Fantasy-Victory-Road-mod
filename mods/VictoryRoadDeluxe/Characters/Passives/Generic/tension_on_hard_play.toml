@@ -1,0 +1,12 @@
+type = "VRFW.Passive"
+schema = 1
+# «Ataque duro y bloqueo duro: tensión», a Tension archetype passive (Characters/Passives/Generic/tension_on_hard_play_move.toml): a player
+# carrying its game passive in a passive slot makes the tension he earns for his team when he wins a focus duel with a
+# hard attack or a hard block grow by the % its game row holds (game_value: the row's value, the number its text shows,
+# is the one source).
+
+[[add]]
+id = "tension_on_hard_play"
+blocks = ["self_tension_gain_hard_play_won"]
+carried_by = ["victoryroaddeluxe_tension_on_hard_play"]
+game_value = true

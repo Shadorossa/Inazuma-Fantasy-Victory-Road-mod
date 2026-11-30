@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11735110"  # Jayce Chorden
+moves = [
+  { move = 0x7A67325B, level = 13 },                        # Flame Dance
+  { move = 0x3663DB4C, level = 20 },                        # Utter Gutsiness Bat
+  { move = 0x4890FB67, level = 30 },                        # Twin Boost
+  { move = 0x65766A4F, level = 38 },                        # Meteor Blade
+]
+
+[[edit.cards]]
+id = 0x90461FD1  # FW/DF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 267, control = 247, technique = 203, pressure = 173, physical = 215, intelligence = 184, agility = 189, freedom = 247 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Jayce Chorden: Welder's Flame
+[[edit.embed.add]]
+id = "c11735110_welder_s_flame"
+blocks = ["ievr_a_when_dash_by_teammate", "ievr_a_by_fire", "ievr_a_stack_max3_20s", "ievr_a_stat_self_kick_3", "ievr_a_card_c11735110"]
+icon = "VictoryRoadDeluxe.passive_kick_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11735110"
+passive = "c11735110_welder_s_flame"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11735110"
+tags = ["striker", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11735110"
+passive = "signature_c11735110"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11735110"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Welder's Flame[C]\\nWhen a Fire teammate sprints: kick [CPASSIVE01]+3%[C] for 20 s\\n(stacks up to 3 times)"
+description.es = "[CPASSIVE01]Llama de soldador[C]\\nCuando un compañero de fuego esprinta:\\ntiro [CPASSIVE01]+3 %[C] durante 20 s (acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Flamme de Soudeur[C]\\nQuand un coéquipier Feu sprinte :\\ntir [CPASSIVE01]+3 %[C] pendant 20 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Schweißerflamme[C]\\nWenn ein Feuer-Mitspieler sprintet:\\nSchuss [CPASSIVE01]+3 %[C] für 20 s (bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Fiamma del Saldatore[C]\\nQuando un compagno Fuoco scatta: tiro [CPASSIVE01]+3%[C] per 20 s\\n(cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Chama de Soldador[C]\\nQuando um colega de Fogo faz um sprint:\\nremate [CPASSIVE01]+3%[C] durante 20 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]溶接工の炎[C]\\n火属性の味方のダッシュ時：キック[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]焊工之焰[C]\\n火属性的队友冲刺时：踢力[CPASSIVE01]+3%[C]\\n（持续20秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]焊工之焰[C]\\n火屬性的隊友衝刺時：踢力[CPASSIVE01]+3%[C]\\n（持續20秒，最多疊加3次）"

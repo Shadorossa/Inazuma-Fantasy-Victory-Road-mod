@@ -1,0 +1,33 @@
+type = "VRFW.Game.Code"
+schema = 2
+
+# bool SetTab(this, u8 tab): the list's own function
+[[VRFW.Function]]
+name = "FreeMatch.ListSetTab"
+game = "Menu.VsCpuListSetTab"
+arguments = ["ptr", "u8"]
+returns = "bool"
+
+[[VRFW.Hook]]
+name = "FreeMatch.SetTab"
+game = "Menu.VsCpuSetTab"
+expect_fn = "FreeMatch.ListSetTab"
+apply = "script"
+needs = ["FreeMatch.ListSetTab"]
+
+# tab index built for the bar slot (its section on the shown page, then that tab's own page)
+[[VRFW.Hook.answer]]
+phase = "pre"
+table = "VRFW.FreeMatch.Page"
+key = ["state(VRFW.game_resets)", "args[2]"]
+write = "args[2]"
+
+# ------------------------------------------------------------------------------------------------ commands
+
+[[VRFW.Command]]
+name = "CMND_VRFW_FM_PAGE"
+handler = "FreeMatchPages.Cmd"
+
+[[VRFW.Command]]
+name = "CMND_VRFW_FM_SECTION_SLOTS"
+handler = "FreeMatchPages.Sections"

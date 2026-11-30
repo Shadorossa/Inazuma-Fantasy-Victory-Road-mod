@@ -1,0 +1,21 @@
+type = "VRFW.Framework.TableMap"
+schema = 1
+
+# [[flag]]: appended to its bank's list in key order (load order, then name: never the files' order); the bank count
+# is raised.
+[[VRFW.Framework.TableMapMap]]
+entry = "flag"
+table = "system/flag"
+mode = "append"
+key = "name"  # label in messages (a flag with only `id`: its position)
+key_order = true
+row_key = { lua = "flag.lua:id" }  # crc32(name), or id
+within = { table = "system/flag_bank", column = "bank", key = "{bank}" }
+keep_existing = true  # never replace a flag the bank already has
+unique_columns = ["index"]  # one flag per bit
+count = "flags"
+[VRFW.Framework.TableMapMap.fields]
+name = { type = "string" }
+id = { type = "id" }
+bank = { type = "int", required = true }
+bit = { column = "index", type = "int" }

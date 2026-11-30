@@ -1,0 +1,60 @@
+type = "VRFW.Game.Code"
+# Team docks: up to [config.limits] team_docks docks per save slot, the game's user docks as their transport
+# (Framework/Scripts\team_docks.lua, docs/framework/team-docks.md, plan docs/plans/vrfw-team-docks-999.md).
+schema = 2
+
+# The party block [[g_gameRoot]+Game.RootParty]: the team sets and the active-set bytes.
+[[VRFW.Global]]
+name = "vrfw_team_docks_party"
+base = "game_root"
+chain = ["ROOT_PARTY"]
+
+# The play data block [[g_gameRoot]+Game.RootPlayData] (Game.PlayMode).
+[[VRFW.Global]]
+name = "vrfw_team_docks_play_data"
+base = "game_root"
+chain = ["Game.RootPlayData"]
+
+# The save manager Save.IsJobPending asks.
+[[VRFW.Global]]
+name = "vrfw_team_docks_save_manager"
+game = "Save.GameDataBackup"
+
+# () -> usable, docks with a record, the highest dock number, the save slot; false when the docks are off here
+[[VRFW.Command]]
+name = "CMND_VRFW_TEAM_DOCK_INFO"
+handler = "VRFW.team_docks.info"
+
+# () -> the numbers of the docks with a record as "n,n,..."
+[[VRFW.Command]]
+name = "CMND_VRFW_TEAM_DOCK_LIST"
+handler = "VRFW.team_docks.list"
+
+# (team set) -> the dock that team set holds; nil when it holds none
+[[VRFW.Command]]
+name = "CMND_VRFW_TEAM_DOCK_OF_SET"
+handler = "VRFW.team_docks.of_set"
+
+# (dock) -> the team set that holds the dock; nil when it is stored only
+[[VRFW.Command]]
+name = "CMND_VRFW_TEAM_DOCK_SET_OF"
+handler = "VRFW.team_docks.set_of"
+
+# (dock, team set or -1 = the user dock used longest ago that no mode plays) -> the team set that holds the dock now and
+# how many places were emptied (players who left the club); nil and the refusal when it cannot move (a match runs, a
+# save job or a save session, the story play mode, the vanilla or a reserved slot)
+[[VRFW.Command]]
+name = "CMND_VRFW_TEAM_DOCK_MOUNT"
+handler = "VRFW.team_docks.mount"
+needs = ["Party.SetOrganizedFlagBit", "Party.RecountTeamInfo", "Party.LogicalToPhysical", "Save.IsJobPending", "vrfw_team_docks_party", "vrfw_team_docks_play_data", "vrfw_team_docks_save_manager"]
+
+# (charaStHdl) -> the docks that hold the player as "n,n,..." ("" = none)
+[[VRFW.Command]]
+name = "CMND_VRFW_TEAM_DOCK_REFERENCES"
+handler = "VRFW.team_docks.references"
+
+# () -> how many docks were written back from the game's user docks (the game saves next)
+[[VRFW.Command]]
+name = "CMND_VRFW_TEAM_DOCK_SYNC"
+handler = "VRFW.team_docks.sync"
+needs = ["Party.LogicalToPhysical", "vrfw_team_docks_party"]

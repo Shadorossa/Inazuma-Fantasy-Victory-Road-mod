@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c08120140"  # Kappa
+moves = [
+  { move = 0x29728358, level = 13 },                        # Planet Shield
+  { move = 0x514A6198, level = 20 },                        # Asteroid Belt
+  { move = 0x24E5068E, level = 30 },                        # Fractal Repeller
+  { move = 0x3B8D915B, level = 38 },                        # Meteor Shower
+]
+
+[[edit.cards]]
+id = 0x68E49446  # MF/GK · forest
+rank = 3
+growth = "normal"
+stats = { kick = 254, control = 215, technique = 201, pressure = 200, physical = 161, intelligence = 196, agility = 190, freedom = 259 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Kappa: Meteor Shower
+[[edit.embed.add]]
+id = "c08120140_meteor_shower"
+blocks = ["orion_other_tensioncost_team_minus3", "orion_other_card_c08120140"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c08120140"
+passive = "c08120140_meteor_shower"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c08120140"
+tags = ["astral", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "orion_other_card_c08120140"
+passive = "signature_c08120140"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c08120140"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Meteor Shower[C]\\nTension cost [CPASSIVE01]-3%[C] for the whole team"
+description.es = "[CPASSIVE01]Lluvia de meteoros[C]\\nCoste de tensión [CPASSIVE01]-3 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Pluie de météores[C]\\nCoût de tension [CPASSIVE01]-3 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Meteorschauer[C]\\nSpannungskosten [CPASSIVE01]-3 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Pioggia di meteore[C]\\nCosto tensione [CPASSIVE01]-3%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Chuva de meteoros[C]\\nCusto de tensão [CPASSIVE01]-3%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]流星群[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
+description.zh_hans = "[CPASSIVE01]流星雨[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
+description.zh_hant = "[CPASSIVE01]流星雨[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"

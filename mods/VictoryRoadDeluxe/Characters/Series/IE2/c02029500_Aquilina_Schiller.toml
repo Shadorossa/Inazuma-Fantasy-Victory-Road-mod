@@ -1,0 +1,89 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c02029500"  # Aquilina Schiller
+moves = [
+  { move = 0x7C6D5B0E, level = 1 },                         # Astro Break
+  { move = 0xAF28F5A0, level = 21 },                        # The Tower
+  { move = 0x2296A01A, level = 32 },                        # Southern Cross
+  { move = 0xA955D999, level = 59 },                        # The Earth: Infinity
+]
+growth_pattern = 1
+rank = 3
+growth = "normal"
+
+[[edit.cards]]
+id = 0x19A53AFF  # FW/MF · forest
+stats = { kick = 265, control = 250, technique = 250, pressure = 243, physical = 126, intelligence = 247, agility = 230, freedom = 231 }
+cells = { rogue_rarity = 3 }
+
+[[edit.cards]]
+id = 0xA8635544  # FW/DF · forest
+stats = { kick = 265, control = 250, technique = 250, pressure = 243, physical = 126, intelligence = 247, agility = 230, freedom = 231 }
+
+[[edit.cards]]
+id = 0x93CEB5DE  # MF/DF · forest
+stats = { kick = 217, control = 250, technique = 275, pressure = 243, physical = 126, intelligence = 274, agility = 230, freedom = 231 }
+
+[[edit.cards]]
+id = 0x9FA1DBB4  # MF/DF · forest
+stats = { kick = 217, control = 250, technique = 275, pressure = 243, physical = 126, intelligence = 274, agility = 230, freedom = 231 }
+
+[[edit.cards]]
+id = 0x4740CCA1  # MF/DF · forest
+stats = { kick = 217, control = 250, technique = 275, pressure = 243, physical = 126, intelligence = 274, agility = 230, freedom = 231 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c02029500_captain_s_constellation"
+blocks = ["ie2_when_goal_by_teammate", "ie2_by_raimon_rosters", "ie2_stack_max3_0s_per_half", "ie2_tension_3", "ie2_card_c02029500"]
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02029500"
+passive = "c02029500_captain_s_constellation"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02029500"
+tags = ["captain", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.By]]
+id = "ie2_by_raimon_rosters"
+trait = "ie2_trait_raimon_rosters"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02029500"
+passive = "signature_c02029500"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02029500"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Captain's Constellation[C]\\nWhen a teammate from [CPASSIVE01]Raimon[C] scores:\\nteam tension [CPASSIVE01]+3[C] (stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Constelación de la capitana[C]\\nCuando un aliado de [CPASSIVE01]Raimon[C] marca:\\ntensión del equipo [CPASSIVE01]+3[C] (acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Constellation de la capitaine[C]\\nQuand un allié de [CPASSIVE01]Raimon[C] marque :\\ntension de son équipe [CPASSIVE01]+3[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Sternbild der Kapitänin[C]\\nWenn ein Mitspieler von [CPASSIVE01]Raimon[C] ein Tor schießt:\\nSpannung seines Teams [CPASSIVE01]+3[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Costellazione della capitana[C]\\nQuando un alleato di [CPASSIVE01]Raimon[C] segna:\\ntensione della sua squadra [CPASSIVE01]+3[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Constelação da capitã[C]\\nQuando um aliado de [CPASSIVE01]Raimon[C] marca:\\ntensão da sua equipa [CPASSIVE01]+3[C] (acumulável até 3 vezes por parte)"
+description.ja = "[CPASSIVE01]キャプテンの星座[C]\\n[CPASSIVE01]雷門中[C]の味方のゴール時：自チームのテンション[CPASSIVE01]+3[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]队长的星座[C]\\n[CPASSIVE01]雷门中学[C]的队友进球时：己方的气势[CPASSIVE01]+3[C]\\n（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]隊長的星座[C]\\n[CPASSIVE01]雷門中學[C]的隊友進球時：己方的氣勢[CPASSIVE01]+3[C]\\n（每半場最多疊加3次）"

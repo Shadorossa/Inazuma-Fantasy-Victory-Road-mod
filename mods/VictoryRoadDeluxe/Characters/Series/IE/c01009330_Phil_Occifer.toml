@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01009330"  # Phil Occifer
+moves = [
+  { move = 0x0CF4E55C, level = 19 },                        # Double Touch
+  { move = 0x1F0836D6, level = 27 },                        # Comet Shot
+  { move = 0x1D8F2331, level = 34 },                        # Yo-Yo Ball
+  { move = 0xB576BB31, level = 75 },                        # The Earth
+]
+
+[[edit.cards]]
+id = 0x7D2D5C73  # MF/FW · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 251, control = 224, technique = 244, pressure = 181, physical = 208, intelligence = 193, agility = 216, freedom = 335 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Phil Occifer: Subtle Instinct
+[[edit.embed.add]]
+id = "c01009330_subtle_instinct"
+blocks = ["ie1_score_trailing", "ie1_techniquepower_self_chain_shoot_6", "ie1_card_c01009330"]
+icon = "VictoryRoadDeluxe.passive_chain_shoot_self_trailing"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01009330"
+passive = "c01009330_subtle_instinct"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01009330"
+tags = ["striker", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01009330"
+passive = "signature_c01009330"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01009330"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Subtle Instinct[C]\\nWhen losing: [CPASSIVE01]chain shot[C] power [CPASSIVE01]+6%[C]"
+description.es = "[CPASSIVE01]Instinto sutil[C]\\nSi va perdiendo: poder de [CPASSIVE01]tiro encadenado[C] [CPASSIVE01]+6 %[C]"
+description.fr = "[CPASSIVE01]Instinct subtil[C]\\nSi son équipe est menée :\\npuissance de [CPASSIVE01]tir enchaîné[C] [CPASSIVE01]+6 %[C]"
+description.de = "[CPASSIVE01]Subtiler Instinkt[C]\\nBei Rückstand: [CPASSIVE01]Kettenschuss[C]-Stärke [CPASSIVE01]+6 %[C]"
+description.it = "[CPASSIVE01]Istinto sottile[C]\\nSe è in svantaggio:\\npotenza di [CPASSIVE01]tiro concatenato[C] [CPASSIVE01]+6%[C]"
+description.pt = "[CPASSIVE01]Instinto sutil[C]\\nSe estiver a perder: poder de [CPASSIVE01]remate encadeado[C] [CPASSIVE01]+6%[C]"
+description.ja = "[CPASSIVE01]巧妙な本能[C]\\nビハインド中：[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+6％[C]"
+description.zh_hans = "[CPASSIVE01]微妙本能[C]\\n落后时：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+6%[C]"
+description.zh_hant = "[CPASSIVE01]微妙本能[C]\\n落後時：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+6%[C]"

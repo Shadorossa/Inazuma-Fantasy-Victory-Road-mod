@@ -1,0 +1,14 @@
+type = "VRFW.Game.Code"
+schema = 2
+
+[[VRFW.Hook]]
+name = "CoachLooks.CostumeLookup"
+game = "Render.CoachCostume"
+apply = "script"
+
+# --- commands
+
+# () -> active, live: a declared rule holds and the detour is installed
+[[VRFW.Command]]
+name = "CMND_VRFW_COACH_LOOK"
+handler = "CoachLooks.Cmd"

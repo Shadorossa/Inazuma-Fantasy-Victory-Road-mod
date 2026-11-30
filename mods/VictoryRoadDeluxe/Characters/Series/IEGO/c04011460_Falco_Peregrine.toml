@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04011460"  # Falco Peregrine
+moves = [
+  { move = 0xE0549BE6, level = 20 },                        # Easy Breezy Kid
+  { move = 0x62BE692D, level = 25 },                        # Whirlwind Force
+  { move = 0xA9E3374B, level = 30 },                        # Cyclone Sprint
+  { move = 0x4E9A9232, level = 43 },                        # Spinning Cut
+]
+
+[[edit.cards]]
+id = 0xAFF9904B  # DF/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 161, control = 220, technique = 201, pressure = 244, physical = 197, intelligence = 304, agility = 201, freedom = 230 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Falco Peregrine: Explosive Start
+[[edit.embed.add]]
+id = "c04011460_explosive_start"
+blocks = ["go_when_dash_by_self", "go_stack_max3_20s", "go_techniquepower_self_dribble_3", "go_card_c04011460"]
+icon = "VictoryRoadDeluxe.passive_dribble_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04011460"
+passive = "c04011460_explosive_start"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04011460"
+tags = ["speedster", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04011460"
+passive = "signature_c04011460"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04011460"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Explosive Start[C]\\nOn sprinting: [CPASSIVE01]dribble[C] power [CPASSIVE01]+3%[C] for 20 s\\n(stacks up to 3 times)"
+description.es = "[CPASSIVE01]Arranque explosivo[C]\\nAl esprintar: poder de [CPASSIVE01]regate[C] [CPASSIVE01]+3 %[C] durante 20 s\\n(acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Départ explosif[C]\\nEn sprintant :\\npuissance de [CPASSIVE01]dribble[C] [CPASSIVE01]+3 %[C] pendant 20 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Explosiver Antritt[C]\\nBeim Sprinten: [CPASSIVE01]Dribbling[C]-Stärke [CPASSIVE01]+3 %[C] für 20 s\\n(bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Scatto esplosivo[C]\\nQuando scatta: potenza di [CPASSIVE01]dribbling[C] [CPASSIVE01]+3%[C] per 20 s\\n(cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Arranque explosivo[C]\\nAo fazer um sprint:\\npoder de [CPASSIVE01]drible[C] [CPASSIVE01]+3%[C] durante 20 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]爆発的なスタート[C]\\nダッシュ時：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]爆发起步[C]\\n冲刺时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+3%[C]（持续20秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]爆發起步[C]\\n衝刺時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+3%[C]（持續20秒，最多疊加3次）"

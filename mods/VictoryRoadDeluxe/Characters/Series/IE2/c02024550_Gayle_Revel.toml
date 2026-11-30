@@ -1,0 +1,75 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c02024550"  # Gayle Revel
+moves = [
+  { move = 0xAAA6489B, level = 1 },                         # Spiral Shot
+  { move = 0x261BDCA8, level = 29 },                        # Moonsault
+  { move = 0xAA67E325, level = 37 },                        # Desert Blast
+  { move = 0x74CC079C, level = 49 },                        # Big Fan
+]
+
+[[edit.cards]]
+id = 0x96B81667  # MF/DF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 292, control = 232, technique = 228, pressure = 159, physical = 208, intelligence = 189, agility = 171, freedom = 251 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c02024550_desert_whirl"
+blocks = ["ie2_near_6m", "ie2_techniquepower_opponents_dribble_minus4", "ie2_card_c02024550"]
+icon = "VictoryRoadDeluxe.passive_dribble_rival_zone"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02024550"
+passive = "c02024550_desert_whirl"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02024550"
+tags = ["mystic", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.TechniquePower]]
+id = "ie2_techniquepower_opponents_dribble_minus4"
+value = -4
+kinds = ["dribble"]
+target = "opponents"
+mode = "percent"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02024550"
+passive = "signature_c02024550"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02024550"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Desert Whirl[C]\\n[CPASSIVE01]Dribble[C] power [CPASSIVE01]-4%[C] for opponents within 6 m"
+description.es = "[CPASSIVE01]Remolino del desierto[C]\\nPoder de [CPASSIVE01]regate[C] [CPASSIVE01]-4 %[C]\\npara los rivales a menos de 6 m"
+description.fr = "[CPASSIVE01]Tourbillon du désert[C]\\nPuissance de [CPASSIVE01]dribble[C] [CPASSIVE01]-4 %[C]\\npour les adversaires à moins de 6 m"
+description.de = "[CPASSIVE01]Wüstenwirbel[C]\\n[CPASSIVE01]Dribbling[C]-Stärke [CPASSIVE01]-4 %[C]\\nfür Gegner im Umkreis von 6 m"
+description.it = "[CPASSIVE01]Vortice del deserto[C]\\nPotenza di [CPASSIVE01]dribbling[C] [CPASSIVE01]-4%[C]\\nper gli avversari entro 6 m"
+description.pt = "[CPASSIVE01]Redemoinho do deserto[C]\\nPoder de [CPASSIVE01]drible[C] [CPASSIVE01]-4%[C]\\npara os adversários a menos de 6 m"
+description.ja = "[CPASSIVE01]砂漠のつむじ風[C]\\n6m以内の相手の[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]-4％[C]"
+description.zh_hans = "[CPASSIVE01]沙漠旋风[C]\\n6米内对手的[CPASSIVE01]盘带[C]威力[CPASSIVE01]-4%[C]"
+description.zh_hant = "[CPASSIVE01]沙漠旋風[C]\\n6米內對手的[CPASSIVE01]盤帶[C]威力[CPASSIVE01]-4%[C]"

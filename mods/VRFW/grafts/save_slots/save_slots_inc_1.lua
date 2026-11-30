@@ -4,8 +4,8 @@ VRFW.save_slots = VRFW.save_slots or {}
 local save_slots_loader = {
   VERSION = @crc:CMND_VRFW_LOADER_VERSION@,
   GET_SLOT = @crc:CMND_VRFW_SLOT_ACTIVE@,        -- () -> active slot
-  SLOT_INFO = 1195222835,      -- (n) -> exists, chapter, ...
-  COMMIT = 4173545121,       -- () -> bool: fence off, slot remembered
+  SLOT_INFO = @crc:CMND_VRFW_SLOT_INFO@,      -- (n) -> exists, chapter, ...
+  COMMIT = @crc:CMND_VRFW_SLOT_COMMIT@,       -- () -> bool: fence off, slot remembered
   STATE = 3534676964,         -- () -> 0 idle, 1 switching (fenced), -1 error
   LOG = @crc:CMND_VRFW_LOG@,                  -- (...) -> true: vrfw_loader\loader.log
 }

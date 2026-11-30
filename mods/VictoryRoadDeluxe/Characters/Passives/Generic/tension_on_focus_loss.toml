@@ -1,0 +1,12 @@
+type = "VRFW.Passive"
+schema = 1
+# «Tensión al perder en foco», a Tension archetype passive (Characters/Passives/Generic/tension_on_focus_loss_move.toml): a player carrying its
+# game passive in a passive slot makes the tension his team earns for each focus duel it loses grow by the % its game
+# row holds (game_value: the row's value, the number its text shows, is the one source). Each carrier on the team
+# multiplies the gain again.
+
+[[add]]
+id = "tension_on_focus_loss"
+blocks = ["team_tension_gain_focus_lost"]
+carried_by = ["victoryroaddeluxe_tension_on_focus_loss"]
+game_value = true

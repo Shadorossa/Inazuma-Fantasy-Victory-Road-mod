@@ -1,0 +1,58 @@
+type = "VRFW.Framework.Migration"
+# The former IECross mod became the Teams part of VictoryRoadDeluxe: its ids keep the numbers that the id registries and the saves hold.
+schema = 1
+number = 401
+id = "VictoryRoadDeluxe.cross_team_ids"
+description = "The Cross teams, players, kits, stadiums and special move manuals keep their numbers under the Victory Road Deluxe ids"
+phase = "data"
+
+# A move manual's catalog key holds the mod id twice (`<mod>.<move id>#catalog`), so both are renamed before the plain prefix.
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_id_keep_number"
+space = "item_catalog"
+from = "IECross.IECross.*"
+to = "VictoryRoadDeluxe.VictoryRoadDeluxe.*"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_id_keep_number"
+space = "item_catalog"
+from = "IECross"
+to = "VictoryRoadDeluxe"
+if_target = "keep_target"
+
+# The Office recruits only: the other IECross shop rows belong to the Inazuma Fantasy shops.
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_id_keep_number"
+space = "shop_index"
+from = "IECross.recruit_*"
+to = "VictoryRoadDeluxe.recruit_*"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_id_keep_number"
+space = "chara"
+from = "IECross"
+to = "VictoryRoadDeluxe"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_id_keep_number"
+space = "item"
+from = "IECross"
+to = "VictoryRoadDeluxe"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_id_keep_number"
+space = "team"
+from = "IECross"
+to = "VictoryRoadDeluxe"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_id_keep_number"
+space = "transform"
+from = "IECross"
+to = "VictoryRoadDeluxe"
+if_target = "keep_target"

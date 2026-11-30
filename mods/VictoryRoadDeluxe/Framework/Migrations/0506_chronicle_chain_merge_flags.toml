@@ -1,0 +1,196 @@
+type = "VRFW.Framework.Migration"
+# The Chronicle chains of one series and one unlock condition were fused (docs/plans/mods/chronicle-chain-merge.md): each
+# match tile's win flag follows its chain and tile id, and keeps its bit.
+schema = 1
+number = 506
+id = "VictoryRoadDeluxe.chronicle_chain_merge_flags"
+description = "The win flags of the fused Chronicle chains keep their bits under the new chain and tile names"
+phase = "data"
+
+# ie2_marytimes -> ie2_coach_routes
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_flag"
+from = "VictoryRoadDeluxe.ChainWin.ie2_marytimes.*"
+to = "VictoryRoadDeluxe.ChainWin.ie2_coach_routes.*"
+if_target = "keep_source"
+
+# ie2_rika -> ie2_coach_routes
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_flag"
+from = "VictoryRoadDeluxe.ChainWin.ie2_rika.*"
+to = "VictoryRoadDeluxe.ChainWin.ie2_coach_routes.rk_*"
+if_target = "keep_source"
+
+# ie3_tournaments -> ie3_ultimate
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_flag"
+from = "VictoryRoadDeluxe.ChainWin.ie3_tournaments.*"
+to = "VictoryRoadDeluxe.ChainWin.ie3_ultimate.*"
+if_target = "keep_source"
+
+# ie3_david -> ie3_ultimate
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_flag"
+from = "VictoryRoadDeluxe.ChainWin.ie3_david.*"
+to = "VictoryRoadDeluxe.ChainWin.ie3_ultimate.dv_*"
+if_target = "keep_source"
+
+# ie3_julia -> ie3_ultimate
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_flag"
+from = "VictoryRoadDeluxe.ChainWin.ie3_julia.*"
+to = "VictoryRoadDeluxe.ChainWin.ie3_ultimate.jl_*"
+if_target = "keep_source"
+
+# ie3_dream -> ie3_ultimate
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_flag"
+from = "VictoryRoadDeluxe.ChainWin.ie3_dream.*"
+to = "VictoryRoadDeluxe.ChainWin.ie3_ultimate.dr_*"
+if_target = "keep_source"
+
+# ie3_sonny -> ie3_ultimate
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_flag"
+from = "VictoryRoadDeluxe.ChainWin.ie3_sonny.*"
+to = "VictoryRoadDeluxe.ChainWin.ie3_ultimate.sn_*"
+if_target = "keep_source"
+
+# ie3_lizzy -> ie3_ultimate
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_flag"
+from = "VictoryRoadDeluxe.ChainWin.ie3_lizzy.*"
+to = "VictoryRoadDeluxe.ChainWin.ie3_ultimate.lz_*"
+if_target = "keep_source"
+
+# go_julia_faythe -> go_special
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_flag"
+from = "VictoryRoadDeluxe.ChainWin.go_julia_faythe.*"
+to = "VictoryRoadDeluxe.ChainWin.go_special.*"
+if_target = "keep_source"
+
+# go_gus -> go_special
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_flag"
+from = "VictoryRoadDeluxe.ChainWin.go_gus.*"
+to = "VictoryRoadDeluxe.ChainWin.go_special.gs_*"
+if_target = "keep_source"
+
+# go_vladimir -> go_special
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_flag"
+from = "VictoryRoadDeluxe.ChainWin.go_vladimir.*"
+to = "VictoryRoadDeluxe.ChainWin.go_special.vl_*"
+if_target = "keep_source"
+
+# go_sonny -> go_special
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_flag"
+from = "VictoryRoadDeluxe.ChainWin.go_sonny.*"
+to = "VictoryRoadDeluxe.ChainWin.go_special.sn_*"
+if_target = "keep_source"
+
+# go_archer_secret -> go_special
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_flag"
+from = "VictoryRoadDeluxe.ChainWin.go_archer_secret.*"
+to = "VictoryRoadDeluxe.ChainWin.go_special.ar_*"
+if_target = "keep_source"
+
+# cs_showdown -> cs_main_routes
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_flag"
+from = "VictoryRoadDeluxe.ChainWin.cs_showdown.*"
+to = "VictoryRoadDeluxe.ChainWin.cs_main_routes.*"
+if_target = "keep_source"
+
+# cs_truth -> cs_main_routes
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_flag"
+from = "VictoryRoadDeluxe.ChainWin.cs_truth.*"
+to = "VictoryRoadDeluxe.ChainWin.cs_main_routes.tr_*"
+if_target = "keep_source"
+
+# cs_old_ultimate -> cs_main_routes
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_flag"
+from = "VictoryRoadDeluxe.ChainWin.cs_old_ultimate.*"
+to = "VictoryRoadDeluxe.ChainWin.cs_main_routes.ou_*"
+if_target = "keep_source"
+
+# cs_hidden -> cs_main_routes
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_flag"
+from = "VictoryRoadDeluxe.ChainWin.cs_hidden.*"
+to = "VictoryRoadDeluxe.ChainWin.cs_main_routes.hd_*"
+if_target = "keep_source"
+
+# cs_lost -> cs_main_routes
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_flag"
+from = "VictoryRoadDeluxe.ChainWin.cs_lost.*"
+to = "VictoryRoadDeluxe.ChainWin.cs_main_routes.ls_*"
+if_target = "keep_source"
+
+# Tile ids over 16 characters (the chain build refuses them) were shortened after the pattern steps above made them.
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_flag"
+from = "VictoryRoadDeluxe.ChainWin.ie3_ultimate.dv_asian_allstars"
+to = "VictoryRoadDeluxe.ChainWin.ie3_ultimate.dv_asian_allstar"
+if_target = "keep_source"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_flag"
+from = "VictoryRoadDeluxe.ChainWin.ie3_ultimate.dv_brocken_brigade"
+to = "VictoryRoadDeluxe.ChainWin.ie3_ultimate.dv_brocken_briga"
+if_target = "keep_source"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_flag"
+from = "VictoryRoadDeluxe.ChainWin.ie3_ultimate.dv_group_a_allstars"
+to = "VictoryRoadDeluxe.ChainWin.ie3_ultimate.dv_group_a_allst"
+if_target = "keep_source"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_flag"
+from = "VictoryRoadDeluxe.ChainWin.ie3_ultimate.dv_cape_crusaders"
+to = "VictoryRoadDeluxe.ChainWin.ie3_ultimate.dv_cape_crusader"
+if_target = "keep_source"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_flag"
+from = "VictoryRoadDeluxe.ChainWin.ie3_ultimate.dv_front_back_kings"
+to = "VictoryRoadDeluxe.ChainWin.ie3_ultimate.dv_front_back_ki"
+if_target = "keep_source"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_flag"
+from = "VictoryRoadDeluxe.ChainWin.ie3_ultimate.dv_ultrasquad_omega"
+to = "VictoryRoadDeluxe.ChainWin.ie3_ultimate.dv_ultrasquad_om"
+if_target = "keep_source"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_flag"
+from = "VictoryRoadDeluxe.ChainWin.ie3_ultimate.lz_tiki_taka_troupe"
+to = "VictoryRoadDeluxe.ChainWin.ie3_ultimate.lz_tiki_taka_tro"
+if_target = "keep_source"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_flag"
+from = "VictoryRoadDeluxe.ChainWin.ie3_ultimate.lz_liquid_football"
+to = "VictoryRoadDeluxe.ChainWin.ie3_ultimate.lz_liquid_footba"
+if_target = "keep_source"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_flag"
+from = "VictoryRoadDeluxe.ChainWin.ie3_ultimate.lz_solely_goalies"
+to = "VictoryRoadDeluxe.ChainWin.ie3_ultimate.lz_solely_goalie"
+if_target = "keep_source"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_flag"
+from = "VictoryRoadDeluxe.ChainWin.ie3_ultimate.lz_absolute_legends"
+to = "VictoryRoadDeluxe.ChainWin.ie3_ultimate.lz_absolute_lege"
+if_target = "keep_source"
+

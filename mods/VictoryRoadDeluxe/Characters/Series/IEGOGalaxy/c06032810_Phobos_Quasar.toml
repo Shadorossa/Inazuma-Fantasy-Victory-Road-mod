@@ -1,0 +1,74 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c06032810"  # Phobos Quasar
+moves = [
+  { move = 0xFFD91151, level = 8 },                         # Goal Gobbler
+  { move = 0xF5C2A0A5, level = 30 },                        # Capoeira Grab
+  { move = 0xBD8A9EBE, level = 38 },                        # Infinite Wall
+  { move = 0x9AF2229C, level = 56 },                        # Gravity Point
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0x53672EC2, level = 20 },                        # wsk000300
+]
+
+[[edit.cards]]
+id = 0x1648124F  # GK/DF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 212, control = 225, technique = 177, pressure = 232, physical = 267, intelligence = 258, agility = 279, freedom = 225 }
+cells = { rogue_rarity = 3 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Phobos Quasar: Gravity Point
+[[edit.embed.add]]
+id = "c06032810_gravity_point"
+blocks = ["gx_ares_count_ixar_fleet_team_max3", "gx_ares_techniquepower_self_catch_5", "gx_ares_card_c06032810"]
+icon = "VictoryRoadDeluxe.passive_catch_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06032810"
+passive = "c06032810_gravity_point"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06032810"
+tags = ["wall", "mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06032810"
+passive = "signature_c06032810"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06032810"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Gravity Point[C]\\nPer teammate from [CPASSIVE01]Ixar Fleet[C] on the pitch:\\n[CPASSIVE01]catch[C] power [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Punto de gravedad[C]\\nPor cada aliado de [CPASSIVE01]Flota Ixar[C] en el campo:\\npoder de [CPASSIVE01]parada[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Point de gravité[C]\\nPar allié d'[CPASSIVE01]Armada Ixar[C] sur le terrain :\\npuissance de [CPASSIVE01]arrêt[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Schwerkraftpunkt[C]\\nPro Mitspieler von [CPASSIVE01]Ixar Fleet[C] auf dem Platz:\\n[CPASSIVE01]Fang[C]-Stärke [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Punto di gravità[C]\\nPer ogni alleato di [CPASSIVE01]Flotta Ixar[C] in campo:\\npotenza di [CPASSIVE01]parata[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Ponto de gravidade[C]\\nPor cada aliado de [CPASSIVE01]Frota de Ixar[C] em campo:\\npoder de [CPASSIVE01]defesa[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]重力ポイント[C]\\nピッチ上の[CPASSIVE01]イクサルフリート[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]引力点[C]\\n场上每有1名[CPASSIVE01]伊库萨尔方舟[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]引力點[C]\\n場上每有1名[CPASSIVE01]伊庫薩爾方舟[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"

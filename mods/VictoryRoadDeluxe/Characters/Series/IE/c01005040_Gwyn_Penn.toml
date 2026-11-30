@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01005040"  # Gwyn Penn
+moves = [
+  { move = 0x94E17324, level = 8 },                         # Tornado Catch
+  { move = 0x4523C86D, level = 10 },                        # Killer Blade
+  { move = 0xBFCC20E7, level = 25 },                        # Wood Chopper
+  { move = 0x96A7CD7D, level = 55 },                        # Tsunami Wall
+]
+
+[[edit.cards]]
+id = 0x7AFCCB55  # GK/DF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 167, control = 257, technique = 265, pressure = 142, physical = 207, intelligence = 211, agility = 200, freedom = 367 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Gwyn Penn: Patient Pulse
+[[edit.embed.add]]
+id = "c01005040_patient_pulse"
+blocks = ["ie1_tensioncost_team_minus2", "ie1_card_c01005040"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01005040"
+passive = "c01005040_patient_pulse"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01005040"
+tags = ["trickster", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01005040"
+passive = "signature_c01005040"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01005040"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Patient Pulse[C]\\nTension cost [CPASSIVE01]-2%[C] for the whole team"
+description.es = "[CPASSIVE01]Pulso paciente[C]\\nCoste de tensión [CPASSIVE01]-2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Pouls patient[C]\\nCoût de tension [CPASSIVE01]-2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Geduldiger Puls[C]\\nSpannungskosten [CPASSIVE01]-2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Polso paziente[C]\\nCosto tensione [CPASSIVE01]-2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Pulso paciente[C]\\nCusto de tensão [CPASSIVE01]-2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]忍耐の脈[C]\\nチーム全員のテンション消費[CPASSIVE01]-2％[C]"
+description.zh_hans = "[CPASSIVE01]耐心脉搏[C]\\n全队气势消耗[CPASSIVE01]-2%[C]"
+description.zh_hant = "[CPASSIVE01]耐心脈搏[C]\\n全隊氣勢消耗[CPASSIVE01]-2%[C]"

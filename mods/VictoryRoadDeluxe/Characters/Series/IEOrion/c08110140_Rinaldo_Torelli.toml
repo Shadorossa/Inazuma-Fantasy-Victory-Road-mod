@@ -1,0 +1,77 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c08110140"  # Rinaldo Torelli
+moves = [
+  { move = 0x7F2824DE, level = 13 },                        # Dual Storm
+  { move = 0x433E65C8, level = 20 },                        # Off-Balance Pisa Kick
+  { move = 0x1D8F2331, level = 30 },                        # Yo-Yo Ball
+  { move = 0x15EFD41D, level = 38 },                        # Dual Pass
+]
+
+[[edit.cards]]
+id = 0x2F44EE96  # DF/MF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 204, control = 177, technique = 135, pressure = 223, physical = 204, intelligence = 223, agility = 211, freedom = 343 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Rinaldo Torelli: Shared Storm
+[[edit.embed.add]]
+id = "c08110140_shared_storm"
+blocks = ["orion_other_present_guardians_of_the_queen_team", "orion_other_stat_self_technique_8", "orion_other_card_c08110140"]
+icon = "VictoryRoadDeluxe.passive_technique_self_present"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c08110140"
+passive = "c08110140_shared_storm"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c08110140"
+tags = ["brain", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Present]]
+id = "orion_other_present_guardians_of_the_queen_team"
+trait = "orion_other_trait_guardians_of_the_queen"
+side = "team"
+min = 1
+others = true
+
+[[edit.embed.VRFW.GamePassive]]
+id = "orion_other_card_c08110140"
+passive = "signature_c08110140"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c08110140"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Shared Storm[C]\\nWith a teammate from [CPASSIVE01]Guardians of the Queen[C] on the pitch:\\ntechnique [CPASSIVE01]+8%[C]"
+description.es = "[CPASSIVE01]Tormenta compartida[C]\\nCon un aliado de [CPASSIVE01]Guardianes de la Reina[C] en el campo:\\ntécnica [CPASSIVE01]+8 %[C]"
+description.fr = "[CPASSIVE01]Tempête partagée[C]\\nAvec un allié de [CPASSIVE01]Gardiens de la Reine[C] sur le terrain :\\ntechnique [CPASSIVE01]+8 %[C]"
+description.de = "[CPASSIVE01]Geteilter Sturm[C]\\nMit einem Mitspieler von [CPASSIVE01]Guardians of the Queen[C] auf dem Platz:\\nTechnik [CPASSIVE01]+8 %[C]"
+description.it = "[CPASSIVE01]Tempesta condivisa[C]\\nCon un alleato di [CPASSIVE01]Guardiani della Regina[C] in campo:\\ntecnica [CPASSIVE01]+8%[C]"
+description.pt = "[CPASSIVE01]Tempestade compartilhada[C]\\nCom um aliado de [CPASSIVE01]Guardiões da Rainha[C] em campo:\\ntécnica [CPASSIVE01]+8%[C]"
+description.ja = "[CPASSIVE01]分かち合う嵐[C]\\n[CPASSIVE01]ガーディアンズオブクイーン[C]の味方がピッチにいる間：\\nテクニック[CPASSIVE01]+8％[C]"
+description.zh_hans = "[CPASSIVE01]共享风暴[C]\\n场上有[CPASSIVE01]女王守护者[C]的队友时：技术[CPASSIVE01]+8%[C]"
+description.zh_hant = "[CPASSIVE01]共享風暴[C]\\n場上有[CPASSIVE01]女王守護者[C]的隊友時：技術[CPASSIVE01]+8%[C]"

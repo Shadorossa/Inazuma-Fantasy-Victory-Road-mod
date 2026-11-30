@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c07130040"  # Ronaldo Ramallets
+moves = [
+  { move = 0xD8794890, level = 13 },                        # Kangaroo Kick
+  { move = 0x5E233E68, level = 20 },                        # Super Elastico
+  { move = 0x36A270F2, level = 30 },                        # Rolling Slide
+  { move = 0xAA67E325, level = 38 },                        # Desert Blast
+]
+
+[[edit.cards]]
+id = 0xA20EA728  # MF/DF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 228, control = 254, technique = 271, pressure = 190, physical = 182, intelligence = 236, agility = 189, freedom = 267 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c07130040_super_elastic_ii"
+blocks = ["gx_ares_when_technique_result_won_by_self", "gx_ares_move_kind_dribble", "gx_ares_outcome_succeeds", "gx_ares_stack_max3_0s_per_half", "gx_ares_tension_1", "gx_ares_card_c07130040"]
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c07130040"
+passive = "c07130040_super_elastic_ii"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c07130040"
+tags = ["trickster", "acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c07130040"
+passive = "signature_c07130040"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c07130040"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Super Elastic II[C]\\nOn winning with a [CPASSIVE01]dribble[C] technique:\\nteam tension [CPASSIVE01]+1[C] (stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Súper elástico II[C]\\nAl ganar con una supertécnica de [CPASSIVE01]regate[C]:\\ntensión del equipo [CPASSIVE01]+1[C] (acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Super élastique II[C]\\nEn gagnant avec une supertechnique de [CPASSIVE01]dribble[C] :\\ntension de son équipe [CPASSIVE01]+1[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Superelastisch II[C]\\nBei Sieg mit einer [CPASSIVE01]Dribbling[C]-Technik:\\nSpannung seines Teams [CPASSIVE01]+1[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Super elastico II[C]\\nQuando vince con una supertecnica di [CPASSIVE01]dribbling[C]:\\ntensione della sua squadra [CPASSIVE01]+1[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Superelástico II[C]\\nAo ganhar com uma supertécnica de [CPASSIVE01]drible[C]:\\ntensão da sua equipa [CPASSIVE01]+1[C] (acumulável até 3 vezes por parte)"
+description.ja = "[CPASSIVE01]スーパーエラスティックII[C]\\n[CPASSIVE01]ドリブル[C]技の成功時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]超级弹性II[C]\\n[CPASSIVE01]盘带[C]技成功时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]超級彈性II[C]\\n[CPASSIVE01]盤帶[C]技成功時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加3次）"

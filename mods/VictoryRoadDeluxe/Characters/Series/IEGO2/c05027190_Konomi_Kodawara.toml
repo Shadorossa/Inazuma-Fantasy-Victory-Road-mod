@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c05027190"  # Konomi Kodawara
+moves = [
+  { move = 0x0BFD4D80, level = 2 },                         # Grand Slam
+  { move = 0x141046AB, level = 15 },                        # Overnight Fortress
+  { move = 0xAF150D21, level = 35 },                        # Swallow Counter
+  { move = 0x15138722, level = 56 },                        # Will-o'-the-Wisp Shot
+]
+
+[[edit.cards]]
+id = 0xEA1660D7  # MF/DF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 240, control = 251, technique = 275, pressure = 201, physical = 181, intelligence = 247, agility = 213, freedom = 335 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Konomi Kodawara: Living Example of Embers
+[[edit.embed.add]]
+id = "c05027190_living_example_of_embers"
+blocks = ["cs_techniquepower_team_dribble_3_brain", "cs_card_c05027190"]
+icon = "VictoryRoadDeluxe.passive_dribble_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05027190"
+passive = "c05027190_living_example_of_embers"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05027190"
+tags = ["wall", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05027190"
+passive = "signature_c05027190"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05027190"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Living Example of Embers[C]\\n[CPASSIVE01]Dribble[C] power [CPASSIVE01]+3%[C] for every «Brain» teammate"
+description.es = "[CPASSIVE01]Ejemplo vivo de brasas[C]\\nPoder de [CPASSIVE01]regate[C] [CPASSIVE01]+3 %[C] para cada compañero «Cerebro»"
+description.fr = "[CPASSIVE01]Exemple vivant des braises[C]\\nPuissance de [CPASSIVE01]dribble[C] [CPASSIVE01]+3 %[C]\\npour chaque coéquipier «Cerveau»"
+description.de = "[CPASSIVE01]Lebendes Vorbild der Glut[C]\\n[CPASSIVE01]Dribbling[C]-Stärke [CPASSIVE01]+3 %[C]\\nfür jeden «Stratege»-Mitspieler"
+description.it = "[CPASSIVE01]Esempio vivente delle braci[C]\\nPotenza di [CPASSIVE01]dribbling[C] [CPASSIVE01]+3%[C]\\nper ogni compagno «Cervello»"
+description.pt = "[CPASSIVE01]Exemplo vivo de brasas[C]\\nPoder de [CPASSIVE01]drible[C] [CPASSIVE01]+3%[C] para cada colega «Cérebro»"
+description.ja = "[CPASSIVE01]燠火の生きた手本[C]\\n「頭脳派」の味方全員の[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+3％[C]"
+description.zh_hans = "[CPASSIVE01]余烬的活榜样[C]\\n所有「智将」的队友的[CPASSIVE01]盘带[C]威力[CPASSIVE01]+3%[C]"
+description.zh_hant = "[CPASSIVE01]餘燼的活榜樣[C]\\n所有「智將」的隊友的[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+3%[C]"

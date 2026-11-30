@@ -1,0 +1,78 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c06031520"  # Ogar Circes
+moves = [
+  { move = 0xA3F886BF, level = 3 },                         # Rock Hammer
+  { move = 0x2FB941B3, level = 30 },                        # Stone Prison
+  { move = 0x72BFA108, level = 38 },                        # Wall of Atlantis
+  { move = 0x7F15DC5F, level = 43 },                        # Desert Drift
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0xE9EA1C82, level = 20 },                        # wsd000170
+]
+
+[[edit.cards]]
+id = 0x27087D31  # DF/MF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 200, control = 178, technique = 185, pressure = 278, physical = 278, intelligence = 312, agility = 197, freedom = 225 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c06031520_rock_hammer"
+blocks = ["gx_ares_when_block_won_by_teammate", "gx_ares_by_silica_eleven", "gx_ares_stack_max3_0s_per_half", "gx_ares_techniquepower_self_block_5", "gx_ares_card_c06031520"]
+icon = "VictoryRoadDeluxe.passive_block_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06031520"
+passive = "c06031520_rock_hammer"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06031520"
+tags = ["wall", "captain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.By]]
+id = "gx_ares_by_silica_eleven"
+trait = "gx_ares_trait_silica_eleven"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06031520"
+passive = "signature_c06031520"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06031520"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Rock Hammer[C]\\nWhen a teammate from [CPASSIVE01]Silica Eleven[C] wins a block:\\n[CPASSIVE01]block[C] power [CPASSIVE01]+5%[C] (stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Martillo de roca[C]\\nCuando un aliado de [CPASSIVE01]Sílice[C] gana un bloqueo:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+5 %[C] (acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Marteau de roche[C]\\nQuand un allié d'[CPASSIVE01]Onze de Silica[C] remporte un blocage :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+5 %[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Felshammer[C]\\nWenn ein Mitspieler von [CPASSIVE01]Silica Eleven[C] einen Block gewinnt:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+5 %[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Martello di roccia[C]\\nQuando un alleato di [CPASSIVE01]Silica[C] vince un blocco:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+5%[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Martelo de rocha[C]\\nQuando um aliado de [CPASSIVE01]Onze de Silica[C] ganha um bloqueio:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+5%[C] (acumulável até 3 vezes por parte)"
+description.ja = "[CPASSIVE01]岩のハンマー[C]\\n[CPASSIVE01]サンドリアスイレブン[C]の味方のブロック成功時：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]岩石之锤[C]\\n[CPASSIVE01]沙德利亚斯十一人[C]的队友拦截成功时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]岩石之錘[C]\\n[CPASSIVE01]沙德利亞斯十一人[C]的隊友攔截成功時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"

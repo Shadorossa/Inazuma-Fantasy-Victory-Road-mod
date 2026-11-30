@@ -1,0 +1,21 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema of the VRFW.Story.Sequence type, schema 1 (docs/framework/story-sequence.md): a story played as a
+# plain list of steps (talks, matches, rewards) in file order; its progress is the next step per save slot. Read by
+# mods/VRFW/Framework/Scripts/story_sequence.lua; played by the menu part VRFW.story_sequence (Interface/MenuEngine/_all/88_story_sequence.lua).
+schema = 1
+
+[[add]]
+label = "Story sequence"
+label_es = "Secuencia de historia"
+doc = "A story told as an ordered list of steps: talks ([[VRFW.Talk]]), matches (tiles of a [[VRFW.Chain]] board) and rewards (its chest tiles). The player resumes at the next step of each save slot."
+doc_es = "Una historia contada como una lista ordenada de pasos: diálogos ([[VRFW.Talk]]), partidos (casillas de un tablero [[VRFW.Chain]]) y recompensas (sus cofres). Cada ranura de guardado retoma en su siguiente paso."
+id = "VRFW.Story.Sequence"
+version = 1
+
+[add.entry.Sequence]
+doc = "one sequence: its id is the save key of its progress; never reorder the steps of a released sequence, only append"
+unique = "id"
+id = { type = "name", required = true, doc = "the sequence's id (a-z 0-9 _): key <mod>.<id>, the one a mode's screen plays" }
+chain = { type = "string", default = "", doc = "the [[VRFW.Chain]] board (<mod>.<name>) whose tiles its match and reward steps name: the chain builds every match game (rival team, level, template rows)" }
+friendly = { type = "string", default = "", doc = "the VRFW.Match.Friendly id every match step starts (a friendly of the declaring mod): the player's own active team plays" }
+step = { type = "records", doc = "the steps in playing order", fields = { kind = { type = "string", values = ["talk", "match", "reward"], doc = "talk: plays `talk`; match: plays the chain tile `tile`; reward: opens and pays the chain chest tile `tile` once per save" }, talk = { type = "string", doc = "talk: a [[VRFW.Talk]] key (<mod>.<name>, or <name> of the declaring mod)" }, tile = { type = "string", doc = "match: a match tile of `chain`; reward: a chest tile of `chain`" }, cleared_on_play = { type = "bool", doc = "match: any result goes on (default false: only a win goes on, a loss replays this match)" }, guests = { type = "ints", doc = "match: cards (chara_param ids) that join the player's own team for this match only (not applied yet: logged, docs/framework/story-sequence.md §5)" }, level_sync = { type = "bool", doc = "match: the player's team plays this match at the chain tile's level, as the rival does (VRFW level sync, docs/framework/level-sync.md §6; default false: the players' own levels)" } } }

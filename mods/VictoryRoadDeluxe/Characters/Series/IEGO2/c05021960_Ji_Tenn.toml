@@ -1,0 +1,81 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c05021960"  # Ji Tenn
+moves = [
+  { move = 0x19C3F43D, level = 1 },                         # Eternal Blizzard
+  { move = 0xDF8CB373, level = 9 },                         # Sonic Shot
+  { move = 0xA37D1A41, level = 24 },                        # Hyper-Swiper
+  { move = 0xE35B59DB, level = 52 },                        # Twin Sun Smash
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0x7C37F77F, level = 20 },                        # wks00720
+]
+
+[[edit.cards]]
+id = 0x46F6727C  # FW/DF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 223, control = 259, technique = 238, pressure = 198, physical = 185, intelligence = 205, agility = 181, freedom = 221 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Ji Tenn: Ice Blizzard
+[[edit.embed.add]]
+id = "c05021960_ice_blizzard"
+blocks = ["cs_count_wind_team_max3", "cs_techniquepower_self_shoot_4", "cs_card_c05021960"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05021960"
+passive = "c05021960_ice_blizzard"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05021960"
+tags = ["striker", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Count]]
+id = "cs_count_wind_team_max3"
+trait = "cs_trait_wind"
+side = "team"
+max = 3
+others = true
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05021960"
+passive = "signature_c05021960"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05021960"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Ice Blizzard[C]\\nPer Wind teammate on the pitch: [CPASSIVE01]shot[C] power [CPASSIVE01]+4%[C]\\n(max 3)"
+description.es = "[CPASSIVE01]Ventisca de hielo[C]\\nPor cada compañero de aire en el campo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+4 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Blizzard de glace[C]\\nPar coéquipier Vent sur le terrain :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+4 %[C] (max 3)"
+description.de = "[CPASSIVE01]Eisblizzard[C]\\nPro Wind-Mitspieler auf dem Platz:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+4 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Tormenta di ghiaccio[C]\\nPer ogni compagno Vento in campo:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+4%[C] (max 3)"
+description.pt = "[CPASSIVE01]Nevasca de gelo[C]\\nPor cada colega de Vento em campo:\\npoder de [CPASSIVE01]remate[C] [CPASSIVE01]+4%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]氷の吹雪[C]\\nピッチ上の風属性の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
+description.zh_hans = "[CPASSIVE01]冰之暴雪[C]\\n场上每有1名风属性的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]冰之暴雪[C]\\n場上每有1名風屬性的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（最多3名）"

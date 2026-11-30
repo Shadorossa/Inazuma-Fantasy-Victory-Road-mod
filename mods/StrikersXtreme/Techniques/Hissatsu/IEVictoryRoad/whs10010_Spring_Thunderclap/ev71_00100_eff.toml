@@ -1,0 +1,48 @@
+type = "VRFW.Game.Table"
+# Spring Thunderclap goal scene ev71_00100: these commands play the beam of the story goal scene ev05_02175, the game's
+# own object ev050160001500 (clip c0150), in place of the goal smash fire.
+# The beam sits 0.95 m lower than in the story: its ball rests 1.87 m up there, the goal smash ball 0.925 m up.
+schema = 1
+file = "data/common/event_cfg/eff/ev71_00100_eff.cfg.bin"
+from = "data/common/event_cfg/eff/ev71_00070_eff.cfg.bin"
+
+[[VRFW.Game.TableEntry]]
+command = "LOAD_ACTOR_RESOURCE"
+at = 0
+args = ["ev050160001500", "common/effect/event/ev05/ev0501600/ev050160001500/ev050160001500.objbin", 1, 0]
+
+[[VRFW.Game.TableEntry]]
+command = "ACTOR_DECLARE"
+at = 3
+args = ["ev050160001500"]
+
+[[VRFW.Game.TableEntry]]
+command = "ACTOR_ATTACH_POINT"
+at = 5
+args = ["ev050160001500", "point_eff", "evp_eff01", 0.0, -0.95, 0.0, 1]
+
+[[VRFW.Game.TableEntry]]
+command = "ACTOR_ATTACH_ROTATION"
+at = 6
+args = ["ev050160001500", 0.0, 0.0, 0.0]
+
+[[VRFW.Game.TableEntry]]
+command = "ACTOR_OPTION_A"
+at = 7
+args = ["ev050160001500", 0]
+
+[[VRFW.Game.TableEntry]]
+command = "ACTOR_PLAY_ANIM"
+at = 8
+args = ["ev050160001500", "c0150", 272, 0, 0, "NONE", 0]
+
+[[VRFW.Game.TableEntry]]
+command = "ACTOR_VISIBLE"
+at = 9
+args = ["ev050160001500", 1]
+
+[[VRFW.Game.TableEntry]]
+command = "ACTOR_VISIBLE"
+at = 11
+frame = 187
+args = ["ev050160001500", 0]

@@ -1,0 +1,75 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11160020"  # Chat Baltauk
+moves = [
+  { move = 0x2D9F7E76, level = 13 },                        # Breath Taker
+  { move = 0xDBA0E5E3, level = 20 },                        # Gigant Wall
+  { move = 0x9B3048AB, level = 30 },                        # Shadow Catch
+  { move = 0x4AF2F3E2, level = 38 },                        # Bridge to Nowhere
+]
+
+[[edit.cards]]
+id = 0x93CEBA7A  # GK/DF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 189, control = 198, technique = 169, pressure = 234, physical = 259, intelligence = 216, agility = 263, freedom = 250 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11160020_palace_guardian"
+blocks = ["ievr_b_count_noble_insight_team_max3", "ievr_b_techniquepower_self_catch_4", "ievr_b_card_c11160020"]
+icon = "VictoryRoadDeluxe.passive_catch_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11160020"
+passive = "c11160020_palace_guardian"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11160020"
+tags = ["wall", "noble"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Count]]
+id = "ievr_b_count_noble_insight_team_max3"
+trait = "ievr_b_trait_noble_insight"
+side = "team"
+max = 3
+others = true
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11160020"
+passive = "signature_c11160020"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11160020"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Palace Guardian[C]\\nPer teammate from [CPASSIVE01]Noble Insight[C] on the pitch:\\n[CPASSIVE01]catch[C] power [CPASSIVE01]+4%[C] (max 3)"
+description.es = "[CPASSIVE01]Guardián del palacio[C]\\nPor cada aliado de [CPASSIVE01]Visión Noble[C] en el campo:\\npoder de [CPASSIVE01]parada[C] [CPASSIVE01]+4 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Gardien du palais[C]\\nPar allié de [CPASSIVE01]Nobles visionnaires[C] sur le terrain :\\npuissance de [CPASSIVE01]arrêt[C] [CPASSIVE01]+4 %[C] (max 3)"
+description.de = "[CPASSIVE01]Palastwächter[C]\\nPro Mitspieler von [CPASSIVE01]Noble Insight[C] auf dem Platz:\\n[CPASSIVE01]Fang[C]-Stärke [CPASSIVE01]+4 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Guardiano del palazzo[C]\\nPer ogni alleato di [CPASSIVE01]Noble Insight[C] in campo:\\npotenza di [CPASSIVE01]parata[C] [CPASSIVE01]+4%[C] (max 3)"
+description.pt = "[CPASSIVE01]Guardião do palácio[C]\\nPor cada aliado de [CPASSIVE01]Ijin Meibundo[C] em campo:\\npoder de [CPASSIVE01]defesa[C] [CPASSIVE01]+4%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]宮殿の守護者[C]\\nピッチ上の[CPASSIVE01]偉仁銘文堂[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]宫殿守护者[C]\\n场上每有1名[CPASSIVE01]伟仁铭文堂[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]宮殿守護者[C]\\n場上每有1名[CPASSIVE01]偉仁銘文堂[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"

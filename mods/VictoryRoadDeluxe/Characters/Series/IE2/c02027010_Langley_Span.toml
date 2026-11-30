@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c02027010"  # Langley Span
+moves = [
+  { move = 0x19025F83, level = 9 },                         # Quick Draw
+  { move = 0x7EEA4EE9, level = 17 },                        # Blade Attack
+  { move = 0x6B1CF436, level = 29 },                        # Bewildered
+  { move = 0x427719AC, level = 42 },                        # Gale Dash
+]
+
+[[edit.cards]]
+id = 0xE6AABE66  # DF/MF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 180, control = 182, technique = 174, pressure = 246, physical = 242, intelligence = 262, agility = 212, freedom = 247 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Langley Span: Cliff Stride
+[[edit.embed.add]]
+id = "c02027010_cliff_stride"
+blocks = ["ie2_when_block_won_by_self", "ie2_stack_max4_0s_per_half", "ie2_tension_1", "ie2_card_c02027010"]
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02027010"
+passive = "c02027010_cliff_stride"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02027010"
+tags = ["wall", "noble"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02027010"
+passive = "signature_c02027010"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02027010"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Cliff Stride[C]\\nOn winning a block: team tension [CPASSIVE01]+1[C]\\n(stacks up to 4 times per half)"
+description.es = "[CPASSIVE01]Zancada de acantilado[C]\\nAl ganar un bloqueo: tensión del equipo [CPASSIVE01]+1[C]\\n(acumulable hasta 4 veces por parte)"
+description.fr = "[CPASSIVE01]Foulée de falaise[C]\\nEn remportant un blocage :\\ntension de son équipe [CPASSIVE01]+1[C] (cumulable jusqu'à 4 fois par mi-temps)"
+description.de = "[CPASSIVE01]Klippenschritt[C]\\nBei gewonnenem Block: Spannung seines Teams [CPASSIVE01]+1[C]\\n(bis zu 4× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Falcata di scogliera[C]\\nQuando vince un blocco:\\ntensione della sua squadra [CPASSIVE01]+1[C] (cumulabile fino a 4 volte per tempo)"
+description.pt = "[CPASSIVE01]Passada de falésia[C]\\nAo ganhar um bloqueio: tensão da sua equipa [CPASSIVE01]+1[C]\\n(acumulável até 4 vezes por parte)"
+description.ja = "[CPASSIVE01]断崖の一歩[C]\\nブロック成功時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大4回累積）"
+description.zh_hans = "[CPASSIVE01]悬崖大步[C]\\n拦截成功时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加4次）"
+description.zh_hant = "[CPASSIVE01]懸崖大步[C]\\n攔截成功時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加4次）"

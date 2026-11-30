@@ -1,0 +1,32 @@
+# VRFW pass scramble prompts: while a pass scramble's window is open for the local human side (docs/framework/pass-scramble.md),
+# one row per option over the match HUD: a green or red arrow (the passer side wins / loses that option on the stats now),
+# the button glyph and the label; the picked row is drawn larger. Rows: the layer vrfw_pass_scramble_text
+# (mods/VRFW/Interface/Menus/pass_scramble_hud.toml); answers: CMND_VRFW_PASS_SCRAMBLE_HUD; places and colours: options.toml
+# [config.pass_scramble_hud]. Wrapper only (the HUD frame hook); nothing at chunk load but globals.
+name = "vrfw_pass_scramble_hud"
+mod = "VRFW"
+order = 920
+module = "lua_bridge"
+requires = []
+conflicts = []
+wraps = ["UpdateScoreboardKeeperHp"]
+description = "VRFW: the pass scramble's option prompts and advantage arrows on the match HUD"
+
+[[files]]
+stem = "soccer_constant_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "pass_scramble_hud.lua"
+  include = { "@HUD_FRAME@" = "../library/vrfw_hud_frame.lua" }
+  marker = "vrfw pass scramble hud"
+
+# 5v5 / pachanga / battle matches: their HUD is soccer_battle_constant_menu (own script, same block)
+[[files]]
+stem = "soccer_battle_constant_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "pass_scramble_hud.lua"
+  include = { "@HUD_FRAME@" = "../library/vrfw_hud_frame.lua" }
+  marker = "vrfw pass scramble hud"

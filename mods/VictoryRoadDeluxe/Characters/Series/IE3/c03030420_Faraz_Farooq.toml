@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03030420"  # Faraz Farooq
+moves = [
+  { move = 0x1162A8AF, level = 1 },                         # Bewilder Blast
+  { move = 0x6B1CF436, level = 8 },                         # Bewildered
+  { move = 0x70417B2E, level = 28 },                        # Deceptor Dribble
+  { move = 0x4BD584B7, level = 63 },                        # Power Charge
+]
+
+[[edit.cards]]
+id = 0xCC4E5FC4  # DF/MF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 185, control = 180, technique = 171, pressure = 213, physical = 309, intelligence = 238, agility = 201, freedom = 267 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03030420_blinded_by_the_mirage"
+blocks = ["ie3_count_brain_opponents_max4", "ie3_stat_opponents_technique_minus2", "ie3_card_c03030420"]
+icon = "VictoryRoadDeluxe.passive_technique_rival_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03030420"
+passive = "c03030420_blinded_by_the_mirage"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03030420"
+tags = ["trickster", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Count]]
+id = "ie3_count_brain_opponents_max4"
+trait = "ie3_trait_brain"
+side = "opponents"
+max = 4
+others = true
+
+[[edit.embed.VRFW.Stat]]
+id = "ie3_stat_opponents_technique_minus2"
+value = -2
+mode = "percent"
+stats = ["technique"]
+target = "opponents"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03030420"
+passive = "signature_c03030420"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03030420"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Blinded by the Mirage[C]\\nPer «Brain» opponent on the pitch:\\ntechnique [CPASSIVE01]-2%[C] for the whole rival team (max 4)"
+description.es = "[CPASSIVE01]Cegados por el espejismo[C]\\nPor cada rival «Cerebro» en el campo:\\ntécnica [CPASSIVE01]-2 %[C] para todo el equipo rival (máx. 4)"
+description.fr = "[CPASSIVE01]Aveuglés par le mirage[C]\\nPar adversaire «Cerveau» sur le terrain :\\ntechnique [CPASSIVE01]-2 %[C] pour toute l'équipe adverse (max 4)"
+description.de = "[CPASSIVE01]Von der Fata Morgana geblendet[C]\\nPro «Stratege»-Gegner auf dem Platz:\\nTechnik [CPASSIVE01]-2 %[C] für das ganze gegnerische Team (max. 4)"
+description.it = "[CPASSIVE01]Accecati dal miraggio[C]\\nPer ogni avversario «Cervello» in campo:\\ntecnica [CPASSIVE01]-2%[C] per tutta la squadra avversaria (max 4)"
+description.pt = "[CPASSIVE01]Cegos pela miragem[C]\\nPor cada adversário «Cérebro» em campo:\\ntécnica [CPASSIVE01]-2%[C] para toda a equipa adversária (máx. 4)"
+description.ja = "[CPASSIVE01]蜃気楼の目くらまし[C]\\nピッチ上の「頭脳派」の相手1人につき：\\n相手チーム全員のテクニック[CPASSIVE01]-2％[C]（最大4人）"
+description.zh_hans = "[CPASSIVE01]被海市蜃楼迷惑[C]\\n场上每有1名「智将」的对手：对方全队技术[CPASSIVE01]-2%[C]\\n（最多4名）"
+description.zh_hant = "[CPASSIVE01]被海市蜃樓迷惑[C]\\n場上每有1名「智將」的對手：對方全隊技術[CPASSIVE01]-2%[C]\\n（最多4名）"

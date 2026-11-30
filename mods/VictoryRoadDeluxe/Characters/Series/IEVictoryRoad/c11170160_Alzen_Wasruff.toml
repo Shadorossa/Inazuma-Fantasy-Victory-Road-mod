@@ -1,0 +1,76 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11170160"  # Alzen Wasruff
+moves = [
+  { move = 0x19025F83, level = 13 },                        # Quick Draw
+  { move = 0x6633159F, level = 30 },                        # Gravitation
+  { move = 0x9D236FA3, level = 38 },                        # Sword of the King
+  { move = 0x0E0A3F7A, level = 38 },                        # Spatial Portal
+]
+
+[[edit.cards]]
+id = 0xCB003CF9  # DF/MF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 201, control = 185, technique = 166, pressure = 216, physical = 288, intelligence = 239, agility = 200, freedom = 259 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11170160_scales_of_shared_strength"
+blocks = ["ievr_a_stat_team_physical_2", "ievr_a_card_c11170160"]
+icon = "VictoryRoadDeluxe.passive_physical_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11170160"
+passive = "c11170160_scales_of_shared_strength"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11170160"
+tags = ["wall", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Stat]]
+id = "ievr_a_stat_team_physical_2"
+value = 2
+mode = "percent"
+stats = ["physical"]
+target = "team"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11170160"
+passive = "signature_c11170160"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11170160"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Scales of Shared Strength[C]\\nPhysical [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Balanza que reparte fuerza[C]\\nFísico [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Balance qui Partage la Force[C]\\nPhysique [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Waage der geteilten Kraft[C]\\nPhysis [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Bilancia che Divide la Forza[C]\\nFisico [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Balança que Reparte Força[C]\\nFísico [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]力を分かつ天秤[C]\\nチーム全員のフィジカル[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]分享力量的天平[C]\\n全队体格[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]分享力量的天平[C]\\n全隊體格[CPASSIVE01]+2%[C]"

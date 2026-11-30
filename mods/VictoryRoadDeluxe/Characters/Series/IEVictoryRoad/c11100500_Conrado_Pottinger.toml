@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11100500"  # Conrado Pottinger
+moves = [
+  { move = 0x41F3CDC2, level = 13 },                        # Scorching Tackle
+  { move = 0x60397CCA, level = 20 },                        # Cross Drive
+  { move = 0x4FE09C7A, level = 30 },                        # Acrobatic Keep
+  { move = 0xB3BD79DA, level = 38 },                        # Patriot Shot
+]
+
+[[edit.cards]]
+id = 0x2873EFB3  # FW/MF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 270, control = 236, technique = 204, pressure = 174, physical = 231, intelligence = 177, agility = 197, freedom = 251 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Conrado Pottinger: Crossroads
+[[edit.embed.add]]
+id = "c11100500_crossroads"
+blocks = ["ievr_a_when_goal_by_teammate", "ievr_a_by_mountain", "ievr_a_stack_max3_0s_per_half", "ievr_a_stat_self_kick_4", "ievr_a_card_c11100500"]
+icon = "VictoryRoadDeluxe.passive_kick_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11100500"
+passive = "c11100500_crossroads"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11100500"
+tags = ["striker", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11100500"
+passive = "signature_c11100500"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11100500"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Crossroads[C]\\nWhen a Mountain teammate scores: kick [CPASSIVE01]+4%[C]\\n(stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Cruce de caminos[C]\\nCuando un compañero de montaña marca: tiro [CPASSIVE01]+4 %[C]\\n(acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Carrefour[C]\\nQuand un coéquipier Montagne marque : tir [CPASSIVE01]+4 %[C]\\n(cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Scheideweg[C]\\nWenn ein Berg-Mitspieler ein Tor schießt:\\nSchuss [CPASSIVE01]+4 %[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Crocevia[C]\\nQuando un compagno Montagna segna: tiro [CPASSIVE01]+4%[C]\\n(cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Encruzilhada[C]\\nQuando um colega de Montanha marca: remate [CPASSIVE01]+4%[C]\\n(acumulável até 3 vezes por parte)"
+description.ja = "[CPASSIVE01]岐路[C]\\n山属性の味方のゴール時：キック[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]十字路口[C]\\n山属性的队友进球时：踢力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]十字路口[C]\\n山屬性的隊友進球時：踢力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"

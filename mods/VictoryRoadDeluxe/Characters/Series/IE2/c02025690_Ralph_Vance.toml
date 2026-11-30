@@ -1,0 +1,75 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c02025690"  # Ralph Vance
+moves = [
+  { move = 0x568262FA, level = 32 },                        # Dark Tornado
+  { move = 0xDD365E15, level = 42 },                        # Mole Shuffle
+  { move = 0xB4757AB8, level = 44 },                        # Divine Stamp
+  { move = 0x637C031A, level = 44 },                        # No Escape
+]
+
+[[edit.cards]]
+id = 0x80F78057  # FW/MF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 242, control = 271, technique = 267, pressure = 167, physical = 203, intelligence = 212, agility = 182, freedom = 271 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Ralph Vance: Brand-New Flash
+[[edit.embed.add]]
+id = "c02025690_brand_new_flash"
+blocks = ["ie2_clock_first_third", "ie2_tensioncost_self_shoot_minus8", "ie2_card_c02025690"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_self_clock"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02025690"
+passive = "c02025690_brand_new_flash"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02025690"
+tags = ["striker", "divine"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.TensionCost]]
+id = "ie2_tensioncost_self_shoot_minus8"
+percent = -8
+kinds = ["shoot"]
+target = "self"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02025690"
+passive = "signature_c02025690"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02025690"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Brand-New Flash[C]\\nIn the first third of each half:\\ntension cost of [CPASSIVE01]shot[C] moves [CPASSIVE01]-8%[C]"
+description.es = "[CPASSIVE01]Fogonazo flamante[C]\\nEn el primer tercio de cada parte:\\ncoste de tensión de [CPASSIVE01]tiro[C] [CPASSIVE01]-8 %[C]"
+description.fr = "[CPASSIVE01]Éclair flambant[C]\\nDans le premier tiers de chaque mi-temps :\\ncoût de tension de [CPASSIVE01]tir[C] [CPASSIVE01]-8 %[C]"
+description.de = "[CPASSIVE01]Funkelnder Blitz[C]\\nIm ersten Drittel jeder Halbzeit:\\nSpannungskosten von [CPASSIVE01]Schuss[C] [CPASSIVE01]-8 %[C]"
+description.it = "[CPASSIVE01]Lampo fiammante[C]\\nNel primo terzo di ogni tempo:\\ncosto tensione di [CPASSIVE01]tiro[C] [CPASSIVE01]-8%[C]"
+description.pt = "[CPASSIVE01]Clarão flamejante[C]\\nNo primeiro terço de cada parte:\\ncusto de tensão de [CPASSIVE01]remate[C] [CPASSIVE01]-8%[C]"
+description.ja = "[CPASSIVE01]眩い閃光[C]\\n各ハーフの最初の3分の1：\\n[CPASSIVE01]シュート[C]のテンション消費[CPASSIVE01]-8％[C]"
+description.zh_hans = "[CPASSIVE01]崭新闪光[C]\\n每个半场的最初三分之一：[CPASSIVE01]射门[C]的气势消耗[CPASSIVE01]-8%[C]"
+description.zh_hant = "[CPASSIVE01]嶄新閃光[C]\\n每個半場的最初三分之一：[CPASSIVE01]射門[C]的氣勢消耗[CPASSIVE01]-8%[C]"

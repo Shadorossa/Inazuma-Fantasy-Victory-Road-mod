@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c06035940"  # Hugaro Tarlow
+moves = [
+  { move = 0x24E5068E, level = 1 },                         # Fractal Repeller
+  { move = 0xC41097D5, level = 30 },                        # Acrobotics
+  { move = 0x14D1ED15, level = 33 },                        # Jumping Jack
+  { move = 0xAB1367C0, level = 43 },                        # Giant Beanstalk
+]
+
+[[edit.cards]]
+id = 0xF72AB484  # FW/DF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 269, control = 252, technique = 165, pressure = 162, physical = 225, intelligence = 186, agility = 198, freedom = 231 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c06035940_strong_link"
+blocks = ["gx_ares_when_duel_won_by_teammate", "gx_ares_stack_max3_0s_per_half", "gx_ares_tension_1", "gx_ares_card_c06035940"]
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06035940"
+passive = "c06035940_strong_link"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06035940"
+tags = ["striker", "cannon"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06035940"
+passive = "signature_c06035940"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06035940"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Strong Link[C]\\nWhen a teammate wins a duel: team tension [CPASSIVE01]+1[C]\\n(stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Eslabón fuerte[C]\\nCuando un compañero gana un duelo:\\ntensión del equipo [CPASSIVE01]+1[C] (acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Maillon fort[C]\\nQuand un coéquipier gagne un duel :\\ntension de son équipe [CPASSIVE01]+1[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Starkes Glied[C]\\nWenn ein Mitspieler ein Duell gewinnt:\\nSpannung seines Teams [CPASSIVE01]+1[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Anello forte[C]\\nQuando un compagno vince un duello:\\ntensione della sua squadra [CPASSIVE01]+1[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Elo forte[C]\\nQuando um colega ganha um duelo:\\ntensão da sua equipa [CPASSIVE01]+1[C] (acumulável até 3 vezes por parte)"
+description.ja = "[CPASSIVE01]強い絆の環[C]\\n味方のデュエル勝利時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]坚固环节[C]\\n队友赢得对决时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]堅固環節[C]\\n隊友贏得對決時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加3次）"

@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11700710"  # Jewelyn Plunkett
+moves = [
+  { move = 0x20D01E43, level = 13 },                        # Hey Presto
+  { move = 0x6BA49049, level = 20 },                        # Mystic Mist
+  { move = 0x4A17EE80, level = 30 },                        # Hunter's Net
+  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
+]
+
+[[edit.cards]]
+id = 0xE4B5E981  # DF/MF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 192, control = 190, technique = 178, pressure = 207, physical = 274, intelligence = 239, agility = 198, freedom = 247 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Jewelyn Plunkett: Wrought Iron
+[[edit.embed.add]]
+id = "c11700710_wrought_iron"
+blocks = ["ievr_a_count_trickster_team_max3", "ievr_a_techniquepower_self_block_4", "ievr_a_card_c11700710"]
+icon = "VictoryRoadDeluxe.passive_block_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11700710"
+passive = "c11700710_wrought_iron"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11700710"
+tags = ["wall", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11700710"
+passive = "signature_c11700710"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11700710"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Wrought Iron[C]\\nPer «Trickster» teammate on the pitch:\\n[CPASSIVE01]block[C] power [CPASSIVE01]+4%[C] (max 3)"
+description.es = "[CPASSIVE01]Hierro forjado[C]\\nPor cada compañero «Ilusionista» en el campo:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+4 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Fer Forgé[C]\\nPar coéquipier «Illusionniste» sur le terrain :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+4 %[C] (max 3)"
+description.de = "[CPASSIVE01]Schmiedeeisen[C]\\nPro «Trickser»-Mitspieler auf dem Platz:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+4 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Ferro Battuto[C]\\nPer ogni compagno «Illusionista» in campo:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+4%[C] (max 3)"
+description.pt = "[CPASSIVE01]Ferro Forjado[C]\\nPor cada colega «Ilusionista» em campo:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+4%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]鍛鉄[C]\\nピッチ上の「トリックスター」の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]锻铁[C]\\n场上每有1名「幻术师」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]鍛鐵[C]\\n場上每有1名「幻術師」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"

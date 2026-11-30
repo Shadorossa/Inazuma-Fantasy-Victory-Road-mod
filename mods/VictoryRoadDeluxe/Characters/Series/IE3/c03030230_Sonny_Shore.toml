@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03030230"  # Sonny Shore
+moves = [
+  { move = 0xD8794890, level = 5 },                         # Kangaroo Kick
+  { move = 0x78E027BC, level = 37 },                        # Shine Drive
+  { move = 0x4E9A9232, level = 40 },                        # Spinning Cut
+  { move = 0x025FD09B, level = 53 },                        # Volcano Cut
+]
+
+[[edit.cards]]
+id = 0xD1D81237  # DF/MF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 173, control = 193, technique = 196, pressure = 221, physical = 242, intelligence = 267, agility = 220, freedom = 271 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Sonny Shore: Kangaroo Leap
+[[edit.embed.add]]
+id = "c03030230_kangaroo_leap"
+blocks = ["ie3_when_dash_by_team", "ie3_by_big_waves", "ie3_stack_max3_20s", "ie3_stat_self_agility_5", "ie3_card_c03030230"]
+icon = "VictoryRoadDeluxe.passive_agility_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03030230"
+passive = "c03030230_kangaroo_leap"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03030230"
+tags = ["speedster", "acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03030230"
+passive = "signature_c03030230"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03030230"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Kangaroo Leap[C]\\nWhen a teammate from [CPASSIVE01]Big Waves[C] sprints:\\nagility [CPASSIVE01]+5%[C] for 20 s (stacks up to 3 times)"
+description.es = "[CPASSIVE01]Salto de canguro[C]\\nCuando un aliado de [CPASSIVE01]Big Waves[C] esprinta:\\nagilidad [CPASSIVE01]+5 %[C] durante 20 s (acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Saut du kangourou[C]\\nQuand un allié de [CPASSIVE01]Big Waves[C] sprinte :\\nagilité [CPASSIVE01]+5 %[C] pendant 20 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Känguru-Sprung[C]\\nWenn ein Mitspieler von [CPASSIVE01]Big Waves[C] sprintet:\\nAgilität [CPASSIVE01]+5 %[C] für 20 s (bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Salto del canguro[C]\\nQuando un alleato di [CPASSIVE01]Big Waves[C] scatta:\\nagilità [CPASSIVE01]+5%[C] per 20 s (cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Salto do canguru[C]\\nQuando um aliado de [CPASSIVE01]Grandes Ondas[C] faz um sprint:\\nagilidade [CPASSIVE01]+5%[C] durante 20 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]カンガルージャンプ[C]\\n[CPASSIVE01]ビッグウェイブス[C]の味方のダッシュ時：アジリティ[CPASSIVE01]+5％[C]\\n（20秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]袋鼠跳[C]\\n[CPASSIVE01]蔚蓝巨浪[C]的队友冲刺时：敏捷[CPASSIVE01]+5%[C]\\n（持续20秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]袋鼠跳[C]\\n[CPASSIVE01]蔚藍巨浪[C]的隊友衝刺時：敏捷[CPASSIVE01]+5%[C]\\n（持續20秒，最多疊加3次）"

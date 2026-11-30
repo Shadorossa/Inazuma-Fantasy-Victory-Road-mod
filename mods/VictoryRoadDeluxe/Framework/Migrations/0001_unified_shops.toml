@@ -1,0 +1,32 @@
+type = "VRFW.Framework.Migration"
+# The unified shops moved from InazumaFantasy to VictoryRoadDeluxe (docs/plans/mods/victoryroaddeluxe-shops-port.md).
+# Scope: the three shop keys only, in the id registries and every save's id map (space "all"); every key part equal to
+# one of them is renamed: the shop (`shop:<key>`), its name text (`shop:<key>#name`) and its rows (`row:<key>/<item>`,
+# also the rows other mods added to it). InazumaFantasy's other ids stay its own.
+schema = 1
+number = 1
+id = "VictoryRoadDeluxe.unified_shops"
+description = "The General Store, Training Shop and Special Moves shop ids of InazumaFantasy become VictoryRoadDeluxe's, same numbers"
+phase = "data"
+
+# keep_source: the old number is the one the saves hold; a number the new key got before this ran is dropped.
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_id_keep_number"
+space = "all"
+from = "InazumaFantasy.general_store"
+to = "VictoryRoadDeluxe.general_store"
+if_target = "keep_source"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_id_keep_number"
+space = "all"
+from = "InazumaFantasy.training_shop"
+to = "VictoryRoadDeluxe.training_shop"
+if_target = "keep_source"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_id_keep_number"
+space = "all"
+from = "InazumaFantasy.technique_shop"
+to = "VictoryRoadDeluxe.technique_shop"
+if_target = "keep_source"

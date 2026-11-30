@@ -1,0 +1,78 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04000040"  # Wanli Changcheng
+moves = [
+  { move = 0xBBA44137, level = 1 },                         # Great Wall
+  { move = 0x17110E3B, level = 15 },                        # Jumbo Sandwich
+  { move = 0x72BFA108, level = 37 },                        # Wall of Atlantis
+  { move = 0x485150D9, level = 38 },                        # Body Shield
+]
+
+[[edit.cards]]
+id = 0x1F1A14C0  # DF/MF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 194, control = 198, technique = 169, pressure = 248, physical = 242, intelligence = 289, agility = 155, freedom = 397 }
+cells = { rogue_rarity = 3 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Wanli Changcheng: Raimon Bulwark
+[[edit.embed.add]]
+id = "c04000040_raimon_bulwark"
+blocks = ["go_techniquepower_team_block_3_df_raimon_rosters", "go_card_c04000040"]
+icon = "VictoryRoadDeluxe.passive_block_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04000040"
+passive = "c04000040_raimon_bulwark"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04000040"
+tags = ["wall", "veteran"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.TechniquePower]]
+id = "go_techniquepower_team_block_3_df_raimon_rosters"
+value = 3
+kinds = ["block"]
+target = "team"
+trait = "go_trait_df_raimon_rosters"
+mode = "percent"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04000040"
+passive = "signature_c04000040"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04000040"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Raimon Bulwark[C]\\n[CPASSIVE01]Block[C] power [CPASSIVE01]+3%[C] for every DF teammate from [CPASSIVE01]Raimon[C]"
+description.es = "[CPASSIVE01]Baluarte de Raimon[C]\\nPoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+3 %[C]\\npara cada aliado defensa de [CPASSIVE01]Raimon[C]"
+description.fr = "[CPASSIVE01]Rempart de Raimon[C]\\nPuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+3 %[C]\\npour chaque allié défenseur de [CPASSIVE01]Raimon[C]"
+description.de = "[CPASSIVE01]Bollwerk von Raimon[C]\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+3 %[C]\\nfür jeden Verteidiger-Mitspieler von [CPASSIVE01]Raimon[C]"
+description.it = "[CPASSIVE01]Baluardo del Raimon[C]\\nPotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+3%[C]\\nper ogni alleato difensore di [CPASSIVE01]Raimon[C]"
+description.pt = "[CPASSIVE01]Baluarte do Raimon[C]\\nPoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+3%[C]\\npara cada aliado defesa de [CPASSIVE01]Raimon[C]"
+description.ja = "[CPASSIVE01]雷門の砦[C]\\nDFの[CPASSIVE01]雷門中[C]の味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]"
+description.zh_hans = "[CPASSIVE01]雷门堡垒[C]\\n所有后卫的[CPASSIVE01]雷门中学[C]的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]"
+description.zh_hant = "[CPASSIVE01]雷門堡壘[C]\\n所有後衛的[CPASSIVE01]雷門中學[C]的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]"

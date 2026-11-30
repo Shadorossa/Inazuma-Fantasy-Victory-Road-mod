@@ -1,0 +1,72 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c05028630"  # Wolfram Vulpeen
+moves = [
+  { move = 0x02E93E49, level = 11 },                        # Werewolf Howl
+  { move = 0xD262F964, level = 23 },                        # Format Disk
+  { move = 0xAE5C7145, level = 54 },                        # Fangtasmagoria
+  { move = 0xCBF2DE76, level = 76 },                        # Nocturne
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0x28522161, level = 20 },                        # wko00810
+]
+
+[[edit.cards]]
+id = 0x4DD58E8E  # FW/MF · fire
+growth = "normal"
+stats = { kick = 371, control = 261, technique = 289, pressure = 153, physical = 181, intelligence = 198, agility = 185, freedom = 293 }
+cells = { rogue_rarity = 4 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c05028630_pride_of_the_pack"
+blocks = ["cs_score_leading_level", "cs_techniquepower_team_shoot_2", "cs_card_c05028630"]
+icon = "VictoryRoadDeluxe.passive_shoot_team_leading"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05028630"
+passive = "c05028630_pride_of_the_pack"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05028630"
+tags = ["captain", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05028630"
+passive = "signature_c05028630"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05028630"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Pride of the Pack[C]\\nWhen not losing: [CPASSIVE01]shot[C] power [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Orgullo de la jauría[C]\\nSi no va perdiendo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Fierté de la meute[C]\\nSi son équipe n'est pas menée :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Stolz des Rudels[C]\\nOhne Rückstand:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Orgoglio del branco[C]\\nSe non è in svantaggio:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Orgulho da matilha[C]\\nSe não estiver a perder:\\npoder de [CPASSIVE01]remate[C] [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]群れの誇り[C]\\n負けていない間：チーム全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]狼群之傲[C]\\n未落后时：全队[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]狼群之傲[C]\\n未落後時：全隊[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]"

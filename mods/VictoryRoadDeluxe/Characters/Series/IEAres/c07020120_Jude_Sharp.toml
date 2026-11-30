@@ -1,0 +1,72 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c07020120"  # Jude Sharp
+birthday = { month = 4, day = 14 }
+moves = [
+  { move = 0x6ADE9E01, level = 13 },                        # Illusory Ball
+  { move = 0x4890FB67, level = 20 },                        # Twin Boost
+  { move = 0x30A819A7, level = 30 },                        # Twin Boost F
+  { move = 0xB039ADB4, level = 38 },                        # Inazuma Break
+]
+celebrations = ["VictoryRoadDeluxe.cross_kidou"]
+celebration_auto = "VictoryRoadDeluxe.cross_kidou"
+
+[[edit.cards]]
+id = 0x03AA908C  # MF/FW · wind
+growth_pattern = 1
+growth = "normal"
+stats = { kick = 281, control = 258, technique = 282, pressure = 200, physical = 181, intelligence = 259, agility = 157, freedom = 271 }
+cells = { rogue_rarity = 5 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Jude Sharp: Ease
+[[edit.embed.add]]
+id = "c07020120_ease"
+blocks = ["gx_ares_stat_team_intelligence_2", "gx_ares_card_c07020120"]
+icon = "VictoryRoadDeluxe.passive_intelligence_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c07020120"
+passive = "c07020120_ease"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c07020120"
+tags = ["brain", "captain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c07020120"
+passive = "signature_c07020120"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c07020120"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Ease[C]\\nIntelligence [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Soltura[C]\\nInteligencia [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Aisance[C]\\nIntelligence [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Leichtigkeit[C]\\nIntelligenz [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Disinvoltura[C]\\nIntelligenza [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Desenvoltura[C]\\nInteligência [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]身軽さ[C]\\nチーム全員のインテリジェンス[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]从容[C]\\n全队智力[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]從容[C]\\n全隊智力[CPASSIVE01]+2%[C]"

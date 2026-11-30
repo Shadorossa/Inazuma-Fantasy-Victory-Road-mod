@@ -1,0 +1,77 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03033300"  # Anfaira D'vantage
+moves = [
+  { move = 0x0710C61E, level = 1 },                         # Perimeter Zone
+  { move = 0x6C155CEA, level = 17 },                        # Card Slap
+  { move = 0xC05C40D9, level = 30 },                        # Sweet Deal
+  { move = 0x485150D9, level = 55 },                        # Body Shield
+]
+VRFW.MoveGrades = [
+  { Move = 0x6C155CEA, Grade = 1 },                         # Card Slap
+]
+
+[[edit.cards]]
+id = 0xE982842D  # MF/DF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 128, control = 252, technique = 274, pressure = 240, physical = 188, intelligence = 279, agility = 215, freedom = 209 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03033300_tactics_of_fire"
+blocks = ["ie3_tensioncost_team_minus10_noble", "ie3_card_c03033300"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03033300"
+passive = "c03033300_tactics_of_fire"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03033300"
+tags = ["brain", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.TensionCost]]
+id = "ie3_tensioncost_team_minus10_noble"
+percent = -10
+target = "team"
+trait = "ie3_trait_noble"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03033300"
+passive = "signature_c03033300"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03033300"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Tactics of Fire[C]\\nTension cost [CPASSIVE01]-10%[C] for every «Noble» teammate"
+description.es = "[CPASSIVE01]Táctica del fuego[C]\\nCoste de tensión [CPASSIVE01]-10 %[C] para cada compañero «Noble»"
+description.fr = "[CPASSIVE01]Tactique du feu[C]\\nCoût de tension [CPASSIVE01]-10 %[C]\\npour chaque coéquipier «Noble»"
+description.de = "[CPASSIVE01]Taktik des Feuers[C]\\nSpannungskosten [CPASSIVE01]-10 %[C] für jeden «Adel»-Mitspieler"
+description.it = "[CPASSIVE01]Tattica del fuoco[C]\\nCosto tensione [CPASSIVE01]-10%[C] per ogni compagno «Nobile»"
+description.pt = "[CPASSIVE01]Tática do fogo[C]\\nCusto de tensão [CPASSIVE01]-10%[C] para cada colega «Nobre»"
+description.ja = "[CPASSIVE01]炎の戦術[C]\\n「貴族」の味方全員のテンション消費[CPASSIVE01]-10％[C]"
+description.zh_hans = "[CPASSIVE01]火焰之战术[C]\\n所有「贵族」的队友的气势消耗[CPASSIVE01]-10%[C]"
+description.zh_hant = "[CPASSIVE01]火焰之戰術[C]\\n所有「貴族」的隊友的氣勢消耗[CPASSIVE01]-10%[C]"

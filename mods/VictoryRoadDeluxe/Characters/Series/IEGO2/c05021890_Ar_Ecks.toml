@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c05021890"  # Ar Ecks
+moves = [
+  { move = 0xCB79C825, level = 3 },                         # In-Line Stampede
+  { move = 0xE35B59DB, level = 22 },                        # Twin Sun Smash
+  { move = 0x828A53C8, level = 30 },                        # Plasma Ball
+  { move = 0x1755397B, level = 57 },                        # Dark Energy Star
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0x7F240509, level = 20 },                        # wko00721
+]
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 316, control = 261, technique = 254, pressure = 184, physical = 213, intelligence = 239, agility = 174, freedom = 293 }
+cells = { rogue_rarity = 2 }
+
+[[edit.cards]]
+id = 0xE8880D3E  # this card's moveset differs from the list above
+moves = [
+    { move = 0xCB79C825, level = 3 },                       # In-Line Stampede
+    { move = 0xE35B59DB, level = 22 },                      # Twin Sun Smash
+    { move = 0x828A53C8, level = 30 },                      # Plasma Ball
+    { move = 0x1755397B, level = 57 },                      # Dark Energy Star
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0x7F240509, level = 1 },                       # wko00721
+  ]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c05021890_flawless_machine_pass"
+blocks = ["cs_stat_team_control_2", "cs_card_c05021890"]
+icon = "VictoryRoadDeluxe.passive_control_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05021890"
+passive = "c05021890_flawless_machine_pass"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05021890"
+tags = ["brain", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05021890"
+passive = "signature_c05021890"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05021890"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Flawless Machine Pass[C]\\nControl [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Pase sin error de máquina[C]\\nControl [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Passe de machine sans erreur[C]\\nContrôle [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Fehlerloser Maschinenpass[C]\\nKontrolle [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Passaggio da macchina senza errori[C]\\nControllo [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Passe sem erro de máquina[C]\\nControlo [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]誤差なき機械のパス[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]零误差机械传球[C]\\n全队控球[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]零誤差機械傳球[C]\\n全隊控球[CPASSIVE01]+2%[C]"

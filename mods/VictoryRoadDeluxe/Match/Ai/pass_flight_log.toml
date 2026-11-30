@@ -1,0 +1,13 @@
+type = "VRFW.Match.Ai"
+if_option = "beta_passing"
+schema = 1
+# Beta passing › the pass flight log of both sides, in every offline match (format: docs/framework/match-ai.md; the
+# lines: docs/research/beta-pass-cooldown.md). Log only; its values come from options.toml
+# [config.pass_flight_log].
+
+[[add]]
+id = "VictoryRoadDeluxe.PassFlightLog"
+Side = "both"
+
+[add.Team]
+PassFlightLog = { on = "${config.pass_flight_log.on}", sample_s = "${config.pass_flight_log.sample_s}", max_s = "${config.pass_flight_log.max_s}", stop_mps = "${config.pass_flight_log.stop_mps}", lob_vertical_mps = "${config.pass_flight_log.lob_vertical_mps}", through_m = "${config.pass_flight_log.through_m}", lines = "${config.pass_flight_log.lines}" }

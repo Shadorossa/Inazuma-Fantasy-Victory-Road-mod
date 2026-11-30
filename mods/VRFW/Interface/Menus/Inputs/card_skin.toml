@@ -1,0 +1,15 @@
+type = "VRFW.Menu.Input"
+# The card skin windows of the shown player on the player plate (docs/framework/card-skins.md; personal_plate_menu
+# 124_card_skin.lua): pad SELECT or the keyboard's K. Only while a mod declares a card skin. Rebindable in the game's
+# «Configuración de controles».
+schema = 1
+
+[[VRFW.Menu.InputAction]]
+id = "VRFW.CardSkin.Open"
+command = "CMD_VRFW_CARD_SKIN"
+ctrl = ["MENU_CTRL", "MENU_CTRL_WITH_ANALOG_MOVE_FOCUS", "MENU_CTRL_SEPARATE_CROSS_KEY"]
+category = "basic"
+label = "vrfw_card_skin_action"
+pad = "SELECT"
+keyboard = "K"
+screens = ["personal_plate_menu"]

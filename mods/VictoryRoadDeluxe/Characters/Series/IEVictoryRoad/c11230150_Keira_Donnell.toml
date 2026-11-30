@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11230150"  # Keira Donnell
+moves = [
+  { move = 0x19025F83, level = 13 },                        # Quick Draw
+  { move = 0x0710C61E, level = 20 },                        # Perimeter Zone
+  { move = 0x660EED1E, level = 30 },                        # Low Scythe Slice
+  { move = 0x4A17EE80, level = 38 },                        # Hunter's Net
+]
+
+[[edit.cards]]
+id = 0x9339BB54  # DF/MF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 200, control = 186, technique = 180, pressure = 209, physical = 275, intelligence = 238, agility = 207, freedom = 301 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11230150_huntress_s_patience"
+blocks = ["ievr_a_when_duel_won_by_teammate", "ievr_a_by_own_team", "ievr_a_stack_max3_60s", "ievr_a_techniquepower_self_block_4", "ievr_a_card_c11230150"]
+icon = "VictoryRoadDeluxe.passive_block_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11230150"
+passive = "c11230150_huntress_s_patience"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11230150"
+tags = ["wall", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11230150"
+passive = "signature_c11230150"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11230150"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Huntress's Patience[C]\\nWhen a teammate from his own team wins a duel:\\n[CPASSIVE01]block[C] power [CPASSIVE01]+4%[C] for 60 s (stacks up to 3 times)"
+description.es = "[CPASSIVE01]Paciencia de cazadora[C]\\nCuando un compañero de su mismo equipo gana un duelo:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+4 %[C] durante 60 s (acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Patience de chasseresse[C]\\nQuand un coéquipier de sa propre équipe gagne un duel :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+4 %[C] pendant 60 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Geduld der Jägerin[C]\\nWenn ein Mitspieler aus seinem eigenen Team ein Duell gewinnt:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+4 %[C] für 60 s (bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Pazienza da cacciatrice[C]\\nQuando un compagno della sua squadra vince un duello:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+4%[C] per 60 s (cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Paciência de Caçadora[C]\\nQuando um colega da sua própria equipa ganha um duelo:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+4%[C] durante 60 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]狩人の忍耐[C]\\n同じチームの味方のデュエル勝利時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]\\n（60秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]猎手的耐心[C]\\n同队的队友赢得对决时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（持续60秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]獵手的耐心[C]\\n同隊的隊友贏得對決時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（持續60秒，最多疊加3次）"

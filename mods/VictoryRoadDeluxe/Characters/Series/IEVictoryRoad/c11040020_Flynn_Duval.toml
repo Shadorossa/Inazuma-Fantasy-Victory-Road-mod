@@ -1,0 +1,76 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11040020"  # Flynn Duval
+moves = [
+  { move = 0x7EEA4EE9, level = 13 },                        # Blade Attack
+  { move = 0x19C3F43D, level = 20 },                        # Eternal Blizzard
+  { move = 0xDE4ED944, level = 38 },                        # Snowstorm Leopard
+  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
+]
+
+[[edit.cards]]
+id = 0x22523ABF  # FW/DF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 284, control = 254, technique = 231, pressure = 188, physical = 205, intelligence = 208, agility = 173, freedom = 217 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11040020_batting_blizzard"
+blocks = ["ievr_a_count_cannon_team_max3", "ievr_a_techniquepower_self_long_shoot_4", "ievr_a_card_c11040020"]
+icon = "VictoryRoadDeluxe.passive_long_shoot_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11040020"
+passive = "c11040020_batting_blizzard"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11040020"
+tags = ["cannon", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Count]]
+id = "ievr_a_count_cannon_team_max3"
+trait = "ievr_a_trait_cannon"
+side = "team"
+max = 3
+others = true
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11040020"
+passive = "signature_c11040020"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11040020"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Batting Blizzard[C]\\nPer «Cannon» teammate on the pitch:\\n[CPASSIVE01]long shot[C] power [CPASSIVE01]+4%[C] (max 3)"
+description.es = "[CPASSIVE01]Ventisca de bateo[C]\\nPor cada compañero «Cañonero» en el campo:\\npoder de [CPASSIVE01]tiro lejano[C] [CPASSIVE01]+4 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Blizzard de Frappe[C]\\nPar coéquipier «Canonnier» sur le terrain :\\npuissance de [CPASSIVE01]tir lointain[C] [CPASSIVE01]+4 %[C] (max 3)"
+description.de = "[CPASSIVE01]Schlag-Schneesturm[C]\\nPro «Kanonier»-Mitspieler auf dem Platz:\\n[CPASSIVE01]Fernschuss[C]-Stärke [CPASSIVE01]+4 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Bufera di Battuta[C]\\nPer ogni compagno «Cannoniere» in campo:\\npotenza di [CPASSIVE01]tiro da lontano[C] [CPASSIVE01]+4%[C] (max 3)"
+description.pt = "[CPASSIVE01]Nevasca de Rebatida[C]\\nPor cada colega «Canhoneiro» em campo:\\npoder de [CPASSIVE01]remate de longe[C] [CPASSIVE01]+4%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]バッティングブリザード[C]\\nピッチ上の「キャノン」の味方1人につき：\\n[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+4％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]击球暴风雪[C]\\n场上每有1名「重炮手」的队友：[CPASSIVE01]远射[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]擊球暴風雪[C]\\n場上每有1名「重砲手」的隊友：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"

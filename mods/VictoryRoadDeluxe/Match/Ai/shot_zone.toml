@@ -1,0 +1,11 @@
+type = "VRFW.Match.ShotRule"
+switch = "legendary_ai"  # acts while the row «Legendary AI» acts in the match (options.toml)
+schema = 1
+
+[[VRFW.ZoneArea]]
+area = "retail"
+user_area = "penalty_box"
+rival_area = "retail"
+scale_config = "legendary_shoot_zone.user_box_scale"
+# the option row «Limit my shot zone to the rival's penalty area»: off = no zone rule, the game's own zone
+when_option = "VictoryRoadDeluxe.user_shot_zone_box"

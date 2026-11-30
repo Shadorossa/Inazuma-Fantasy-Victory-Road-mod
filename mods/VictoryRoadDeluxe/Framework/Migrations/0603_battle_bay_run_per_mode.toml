@@ -1,0 +1,23 @@
+type = "VRFW.Framework.Migration"
+# Each Battle Bay mode keeps its own saved run (docs/framework/modes-hub.md section 20). Until 2026-11-19 the Tournament
+# and the League shared battle_bay_tournament.json (one run of either at a time) and battle_bay_one_run.json marked the
+# Campaign a new run had ended. A League saved in the shared document moves to the League's own document; the marker is
+# read no more and goes (backed up).
+schema = 1
+number = 603
+id = "VictoryRoadDeluxe.battle_bay_run_per_mode"
+description = "A slot's saved Battle Bay League moves to its own document; the one-saved-run marker goes"
+phase = "data"
+
+# Only a document whose run is a League moves; a slot whose League document already holds one keeps both as they are.
+[[VRFW.Framework.MigrationStep]]
+kind = "move_file"
+from = "{saves}/slot*/VictoryRoadDeluxe/battle_bay_tournament.json"
+to = "{saves}/slot*/VictoryRoadDeluxe/battle_bay_league.json"
+match_key = "fmt"
+match_value = "league"
+if_target = "skip"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_file"
+path = "{saves}/slot*/VictoryRoadDeluxe/battle_bay_one_run.json"

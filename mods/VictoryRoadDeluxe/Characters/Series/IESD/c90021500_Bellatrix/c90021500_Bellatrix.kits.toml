@@ -1,0 +1,58 @@
+type = "VRFW.Kit"
+schema = 1
+
+[[add]]
+id = "cafe_waitress_bellatrix"
+game_id = "victoryroaddeluxe_uni_cafe_waitress_bellatrix"
+[[add.model]]
+type = 0
+fielder = "victoryroaddeluxe_ucafe_waitress_bellatrix"
+keeper = "victoryroaddeluxe_ucafe_waitress_bellatrix"
+shoes = "victoryroaddeluxe_scafe_waitress_bellatrix"
+[[add.model]]
+type = 1
+fielder = "victoryroaddeluxe_ucafe_waitress_bellatrix"
+keeper = "victoryroaddeluxe_ucafe_waitress_bellatrix"
+shoes = "victoryroaddeluxe_scafe_waitress_bellatrix"
+
+# Bellatrix's café-waitress look of SD figure 490188700 (white sailor blouse with blue collar, tie and
+# double-breasted buttons, brown skirt, over-knee navy socks): the group-1 row of the retail sailor uniform u115601_10
+# (mesh u115602) with its painted texture and the six buttons added to the model, and its own skin part (the beret /
+# hat goes with the card's own head, Models/<row>, owner 2026-11-20).
+[[add.clothes]]
+id = "victoryroaddeluxe_ucafe_waitress_bellatrix"
+from = "u115601_10"
+rows = [
+    [
+    "_uniform/u90021500/u90021500.g4md",
+    "_uniform/u90021500/u90021500.g4tx",
+    1,
+    0,
+    0,
+    0,
+    "_uniform/sk000301/sk000302.g4md",
+    "_uniform/sk000301/sk000301_10.g4tx",
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    2,
+    0,
+    0,
+],
+]
+
+# The retail loafers of the group-1 body (shoe model e000901_10, mesh e000902) in the skirt's brown.
+# Its retail row is body variant 1, a variant the girls' body (body type 4) has no shoes row of: the game takes a shoes
+# model's row of the wearer's body type, else its variant-0 row, so the row is variant 0 here and every wearer gets it.
+[[add.shoes]]
+id = "victoryroaddeluxe_scafe_waitress_bellatrix"
+from = "e000901_10"
+rows = [{ texture = "_uniform/u90021500/u90021500_shoes.g4tx", body_variant = 0 }]

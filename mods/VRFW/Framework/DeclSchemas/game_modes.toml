@@ -1,0 +1,25 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema of the VRFW.Framework.GameMode type, schema 1 (Framework/GameModes): fields read from the records the mods ship. `vrfw check` validates the files with it and the ModManager draws their forms from it.
+schema = 1
+
+[[add]]
+# v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
+id = "VRFW.Framework.GameMode"
+version = 1
+label = "Game modes"
+label_es = "Modos de juego"
+
+[add.entry.Context]
+entry_table = "context"
+key = { type = "string", required = true }
+enter_menus = { type = "strings", required = true }
+leave_menus = { type = "strings", required = true }
+
+[add.entry.Rule]
+entry_table = "rule"
+key = { type = "string", required = true }
+order = { type = "int", required = true }
+state = { type = "string" }
+state_is = { type = "int" }
+scene = { type = "string" }
+play_mode = { type = "ints" }

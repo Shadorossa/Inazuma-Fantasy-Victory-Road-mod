@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11735050"  # Slater Verbenbaum
+moves = [
+  { move = 0x650FA58E, level = 13 },                        # Spin Out
+  { move = 0xC21AFE80, level = 30 },                        # Whirlwind Drop
+  { move = 0x2354CA2D, level = 38 },                        # Wind God's Dance
+  { move = 0x2A37FC88, level = 38 },                        # Revolution V
+]
+
+[[edit.cards]]
+id = 0xF5E8B0E2  # FW/MF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 301, control = 246, technique = 212, pressure = 165, physical = 212, intelligence = 181, agility = 177, freedom = 234 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11735050_steel_revolution"
+blocks = ["ievr_a_holder_wind_team", "ievr_a_movespeed_self_4", "ievr_a_card_c11735050"]
+icon = "VictoryRoadDeluxe.passive_speed_self_ball"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11735050"
+passive = "c11735050_steel_revolution"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11735050"
+tags = ["striker", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11735050"
+passive = "signature_c11735050"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11735050"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Steel Revolution[C]\\nWhile a Wind teammate has the ball: move speed [CPASSIVE01]+4%[C]"
+description.es = "[CPASSIVE01]Revolución de acero[C]\\nCuando un compañero de aire tiene el balón:\\nvelocidad de movimiento [CPASSIVE01]+4 %[C]"
+description.fr = "[CPASSIVE01]Révolution d'Acier[C]\\nQuand un coéquipier Vent a le ballon :\\nvitesse de déplacement [CPASSIVE01]+4 %[C]"
+description.de = "[CPASSIVE01]Stahlrevolution[C]\\nWenn ein Wind-Mitspieler den Ball hat:\\nLaufgeschwindigkeit [CPASSIVE01]+4 %[C]"
+description.it = "[CPASSIVE01]Rivoluzione d'Acciaio[C]\\nQuando un compagno Vento ha palla:\\nvelocità di movimento [CPASSIVE01]+4%[C]"
+description.pt = "[CPASSIVE01]Revolução de Aço[C]\\nQuando um colega de Vento tem a bola:\\nvelocidade de movimento [CPASSIVE01]+4%[C]"
+description.ja = "[CPASSIVE01]鋼鉄の革命[C]\\n風属性の味方がボール保持中：移動速度[CPASSIVE01]+4％[C]"
+description.zh_hans = "[CPASSIVE01]钢铁革命[C]\\n风属性的队友持球时：移动速度[CPASSIVE01]+4%[C]"
+description.zh_hant = "[CPASSIVE01]鋼鐵革命[C]\\n風屬性的隊友持球時：移動速度[CPASSIVE01]+4%[C]"

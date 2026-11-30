@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c02024520"  # Dell Closeout
+moves = [
+  { move = 0x4523C86D, level = 1 },                         # Killer Blade
+  { move = 0xC13F00CC, level = 1 },                         # Flower Power
+  { move = 0xBC48F489, level = 46 },                        # Claw Slash
+  { move = 0x5E7E4775, level = 46 },                        # Table-Turner
+]
+
+[[edit.cards]]
+id = 0xD9F980A0  # GK/DF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 180, control = 200, technique = 182, pressure = 224, physical = 261, intelligence = 207, agility = 266, freedom = 213 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c02024520_petal_blade"
+blocks = ["ie2_keepershotpower_self_minus6_2", "ie2_card_c02024520"]
+icon = "VictoryRoadDeluxe.passive_catch_self"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02024520"
+passive = "c02024520_petal_blade"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02024520"
+tags = ["wall", "cannon"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02024520"
+passive = "signature_c02024520"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02024520"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Petal Blade[C]\\nPower of shots he faces from a «Cannon» opponent [CPASSIVE01]-6%[C]"
+description.es = "[CPASSIVE01]Cuchilla de pétalos[C]\\nPoder de los tiros que recibe de un rival «Cañonero» [CPASSIVE01]-6 %[C]"
+description.fr = "[CPASSIVE01]Lame de pétales[C]\\nPuissance des tirs qu'il reçoit d'un adversaire «Canonnier» [CPASSIVE01]-6 %[C]"
+description.de = "[CPASSIVE01]Blütenklinge[C]\\nStärke der Schüsse auf ihn von einem «Kanonier»-Gegner [CPASSIVE01]-6 %[C]"
+description.it = "[CPASSIVE01]Lama di petali[C]\\nPotenza dei tiri che riceve da un avversario «Cannoniere» [CPASSIVE01]-6%[C]"
+description.pt = "[CPASSIVE01]Lâmina de pétalas[C]\\nPoder dos remates que sofre de um adversário «Canhoneiro» [CPASSIVE01]-6%[C]"
+description.ja = "[CPASSIVE01]花びらの刃[C]\\n「キャノン」の相手から受けるシュートの威力[CPASSIVE01]-6％[C]"
+description.zh_hans = "[CPASSIVE01]花瓣之刃[C]\\n所受「重炮手」的对手射门的威力[CPASSIVE01]-6%[C]"
+description.zh_hant = "[CPASSIVE01]花瓣之刃[C]\\n所受「重砲手」的對手射門的威力[CPASSIVE01]-6%[C]"

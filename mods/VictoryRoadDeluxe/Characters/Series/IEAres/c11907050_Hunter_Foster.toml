@@ -1,0 +1,71 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11907050"  # Hunter Foster
+birthday = { month = 9, day = 16 }
+moves = [
+  { move = 0x65766A4F, level = 13 },                        # Meteor Blade
+  { move = 0x2296A01A, level = 20 },                        # Southern Cross
+  { move = 0x6DAEF91C, level = 38 },                        # Supernova
+  { move = 0xAEEA9F97, level = 38 },                        # Sigma Zone
+]
+VRFW.MoveGrades = [
+  { Move = 0x65766A4F, Grade = 1 },                         # Meteor Blade
+]
+
+[[edit.cards]]
+id = 0x224B63C9  # FW/DF · fire
+growth = "normal"
+stats = { kick = 320, control = 255, technique = 262, pressure = 205, physical = 171, intelligence = 231, agility = 174, freedom = 335 }
+cells = { rogue_rarity = 4 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11907050_breathing_down_their_neck"
+blocks = ["gx_ares_stat_team_pressure_2", "gx_ares_card_c11907050"]
+icon = "VictoryRoadDeluxe.passive_pressure_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11907050"
+passive = "c11907050_breathing_down_their_neck"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11907050"
+tags = ["captain", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c11907050"
+passive = "signature_c11907050"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11907050"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Breathing Down Their Neck[C]\\nPressure [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Aliento en la nuca[C]\\nPresión [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Souffle dans la nuque[C]\\nPression [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Im Nacken[C]\\nDruck [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Fiato sul collo[C]\\nPressione [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Bafo na nuca[C]\\nPressão [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]背後に迫る息[C]\\nチーム全員のプレッシャー[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]紧追不舍[C]\\n全队压迫[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]緊追不捨[C]\\n全隊壓迫[CPASSIVE01]+2%[C]"

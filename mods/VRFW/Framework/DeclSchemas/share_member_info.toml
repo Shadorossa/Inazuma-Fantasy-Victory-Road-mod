@@ -1,0 +1,27 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema for [[VRFW.Share.MemberInfo]]: a mod's function that adds information to each member of a shared
+# file (docs/framework/share-files.md); an unknown key, wrong type or out-of-range value drops that declaration with a warning.
+schema = 1
+
+[[add]]
+id = "VRFW.Share.MemberInfo"
+version = 1
+kind_folder = "Framework/ShareMemberInfo"
+label = "Shared file member information"
+label_es = "Información de los miembros en archivos compartidos"
+doc = "A mod's function that adds information about each member to a shared file it does not write (a team file): information only, an import never writes it back."
+doc_es = "Función de un mod que añade información de cada miembro a un archivo compartido que no escribe (un archivo de equipo): solo informativa, una importación nunca la aplica."
+
+[add.entry.MemberInfo]
+doc = "at each export of a file of one of `kinds` the framework calls the mod's exported function `provide` with each member's charaStHdl (VRFW.call_export); its answer is written under `info.<field>` of that member"
+kinds = { type = "strings", required = true, doc = "the shared data kinds whose files carry the information ([[VRFW.ShareKind]] kinds: team, player)" }
+field = { type = "string", required = true, doc = "the key of the member's `info` table the answer is written under (<Mod>.<name>)" }
+provide = { type = "string", required = true, doc = "the name of the function in the mod's [exports] functions (called as <prefix>.<name>(handle)): answers a table or a value, nil when the member has none; ids and cards in it as VRFW.share.id_ref / card_ref (written as references)" }
+member = { type = "table", doc = "what a converted team member takes from the answer ([[team]] export of a team declaration, docs/framework/share-files.md «Team files»): { <member key> = \"<answer key>\" } (\".\" = the whole answer); member keys: level, points, moves, aura, mix, passives, move_grades, equipment. An answer, or a part of it, no member key takes is kept as data (the member's `kept`)" }
+when = { type = "when", doc = "conditions on the declaring mod's config: all must hold, else the declaration is left out" }
+
+[add.entry.MemberInfo.id]
+type = "name"
+required = true
+doc = "key <mod>.<name> (a-z 0-9 _)"
+v1_key = "name"

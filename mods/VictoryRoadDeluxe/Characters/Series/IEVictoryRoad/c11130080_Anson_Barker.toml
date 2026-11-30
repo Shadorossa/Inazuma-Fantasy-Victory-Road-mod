@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11130080"  # Anson Barker
+moves = [
+  { move = 0x5643C944, level = 13 },                        # Killer Slide
+  { move = 0x087999EE, level = 20 },                        # Heel Drop
+  { move = 0x637C031A, level = 30 },                        # No Escape
+  { move = 0x72BFA108, level = 38 },                        # Wall of Atlantis
+]
+
+[[edit.cards]]
+id = 0xA1C1DD80  # MF/DF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 230, control = 238, technique = 212, pressure = 185, physical = 228, intelligence = 204, agility = 188, freedom = 242 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Anson Barker: No Man's Land
+[[edit.embed.add]]
+id = "c11130080_no_man_s_land"
+blocks = ["ievr_a_count_back_alley_kickers_team_max3", "ievr_a_stat_opponents_physical_minus3", "ievr_a_card_c11130080"]
+icon = "VictoryRoadDeluxe.passive_physical_rival_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11130080"
+passive = "c11130080_no_man_s_land"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11130080"
+tags = ["wall", "rebel"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11130080"
+passive = "signature_c11130080"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11130080"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]No Man's Land[C]\\nPer teammate from [CPASSIVE01]Back Alley Kickers[C] on the pitch:\\nphysical [CPASSIVE01]-3%[C] for the whole rival team (max 3)"
+description.es = "[CPASSIVE01]Terreno de nadie[C]\\nPor cada aliado de [CPASSIVE01]Goleadores del Callejón[C] en el campo:\\nfísico [CPASSIVE01]-3 %[C] para todo el equipo rival (máx. 3)"
+description.fr = "[CPASSIVE01]Terrain de personne[C]\\nPar allié de [CPASSIVE01]Tireurs des allées sombres[C] sur le terrain :\\nphysique [CPASSIVE01]-3 %[C] pour toute l'équipe adverse (max 3)"
+description.de = "[CPASSIVE01]Niemandsland[C]\\nPro Mitspieler von [CPASSIVE01]Back Alley Kickers[C] auf dem Platz:\\nPhysis [CPASSIVE01]-3 %[C] für das ganze gegnerische Team (max. 3)"
+description.it = "[CPASSIVE01]Terra di nessuno[C]\\nPer ogni alleato di [CPASSIVE01]Back Alley Kickers[C] in campo:\\nfisico [CPASSIVE01]-3%[C] per tutta la squadra avversaria (max 3)"
+description.pt = "[CPASSIVE01]Terra de Ninguém[C]\\nPor cada aliado de [CPASSIVE01]Baderneiros do Beco[C] em campo:\\nfísico [CPASSIVE01]-3%[C] para toda a equipa adversária (máx. 3)"
+description.ja = "[CPASSIVE01]無人地帯[C]\\nピッチ上の[CPASSIVE01]路地裏バックキックス[C]の味方1人につき：\\n相手チーム全員のフィジカル[CPASSIVE01]-3％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]无人之地[C]\\n场上每有1名[CPASSIVE01]后街狂徒[C]的队友：对方全队体格[CPASSIVE01]-3%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]無人之地[C]\\n場上每有1名[CPASSIVE01]後街爆踢隊[C]的隊友：對方全隊體格[CPASSIVE01]-3%[C]\\n（最多3名）"

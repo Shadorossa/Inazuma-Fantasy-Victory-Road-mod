@@ -1,0 +1,34 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema of the VRFW.Game.TableEdit type, schema 1 (content\tables): fields read from the records the mods ship. `vrfw check` validates the files with it and the ModManager draws their forms from it.
+schema = 1
+
+[[add]]
+# v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
+id = "VRFW.Game.TableEdit"
+version = 1
+label = "Game table edits"
+label_es = "Ediciones de tablas del juego"
+doc = "Adds, sets or deletes rows of a game table."
+doc_es = "Añade, cambia o borra filas de una tabla del juego."
+
+[add.entry.Add]
+entry_table = "add"
+key = { type = "any", required = true }
+from = { type = "any", required = true }
+cells = { type = "table", required = true }
+
+[add.entry.Delete]
+entry_table = "delete"
+key = { type = "int", required = true }
+
+[add.entry.Set]
+entry_table = "set"
+key = { type = "string" }
+cells = { type = "table" }
+
+[add.entry.File]
+file_root = true
+list = { type = "string" }
+table = { type = "string" }
+key_columns = { type = "strings" }
+values = { type = "table", doc = "named values of the file: a cell { named = \"<dotted path>\" } takes the value at that path" }

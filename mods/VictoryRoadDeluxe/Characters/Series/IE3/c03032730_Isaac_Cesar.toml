@@ -1,0 +1,76 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03032730"
+moves = [
+  { move = 0x518BCA26, level = 11 },                        # Fire Tornado
+  { move = 0x105C91A7, level = 15 },                        # Slingshot
+  { move = 0x5E233E68, level = 46 },                        # Super Elastico
+  { move = 0xA5777314, level = 55 },                        # Assault Shot
+]
+
+[[edit.cards]]
+id = 0x7D1A1857  # FW/MF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 338, control = 251, technique = 232, pressure = 154, physical = 185, intelligence = 181, agility = 200, freedom = 225 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03032730_caesar_of_the_stands"
+blocks = ["ie3_present_red_matador_team", "ie3_techniquepower_self_shoot_10", "ie3_card_c03032730"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_present"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03032730"
+passive = "c03032730_caesar_of_the_stands"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03032730"
+tags = ["striker", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Present]]
+id = "ie3_present_red_matador_team"
+trait = "ie3_trait_red_matador"
+side = "team"
+min = 1
+others = true
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03032730"
+passive = "signature_c03032730"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03032730"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Caesar of the Stands[C]\\nWith a teammate from [CPASSIVE01]Red Matador[C] on the pitch:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+10%[C]"
+description.es = "[CPASSIVE01]César de la grada[C]\\nCon un aliado de [CPASSIVE01]Los Rojos[C] en el campo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+10 %[C]"
+description.fr = "[CPASSIVE01]César des gradins[C]\\nAvec un allié de [CPASSIVE01]Toreros rouges[C] sur le terrain :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+10 %[C]"
+description.de = "[CPASSIVE01]Cäsar der Tribüne[C]\\nMit einem Mitspieler von [CPASSIVE01]Red Matador[C] auf dem Platz:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+10 %[C]"
+description.it = "[CPASSIVE01]Cesare della tribuna[C]\\nCon un alleato di [CPASSIVE01]Matador Scarlatti[C] in campo:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+10%[C]"
+description.pt = "[CPASSIVE01]César da arquibancada[C]\\nCom um aliado de [CPASSIVE01]Matador Rojo[C] em campo:\\npoder de [CPASSIVE01]remate[C] [CPASSIVE01]+10%[C]"
+description.ja = "[CPASSIVE01]観客席のカエサル[C]\\n[CPASSIVE01]レッドマタドール[C]の味方がピッチにいる間：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+10％[C]"
+description.zh_hans = "[CPASSIVE01]看台上的凯撒[C]\\n场上有[CPASSIVE01]红色斗牛士[C]的队友时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+10%[C]"
+description.zh_hant = "[CPASSIVE01]看台上的凱撒[C]\\n場上有[CPASSIVE01]紅色鬥牛士[C]的隊友時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+10%[C]"

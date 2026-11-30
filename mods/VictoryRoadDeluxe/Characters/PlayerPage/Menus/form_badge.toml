@@ -1,0 +1,35 @@
+type = "VRFW.Menu"
+schema = 2
+# The player page's form badge (graft victoryroaddeluxe_player_page parts/forms.lua): the chosen form's glyph tiles and
+# the form key's plate (three gauge copies showing the sprites of Characters/PlayerPage/Images/form_badges.toml) and the key's
+# glyph (the text of a copy of the game's page change guide, its plate hidden), hung at the page's _pos_base01.
+
+# ---- the glyph tiles (instances 0 and 1) and the key's plate (instance 2)
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_page_form_badge"
+from = "btl06_13_stamina_gauge"
+priority = 306
+
+# ---- the key glyph, drawn over the key's plate
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_page_form_key_glyph"
+from = "team00_40_change_page_guide"
+priority = 307
+
+[[VRFW.MenuPatch]]
+menu = "personal_plate_menu"
+add_layer = { name = "victoryroaddeluxe_page_form_badge", object = "victoryroaddeluxe_page_form_badge", count = 3, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_page_type_icon", groups = [{ group = "personal_plate_menu", flags = [0, 0, 0, 0, 1, 0], after = "victoryroaddeluxe_page_type_icon" }] }
+
+[[VRFW.MenuPatch]]
+menu = "personal_plate_menu"
+add_layer = { name = "victoryroaddeluxe_page_form_key_glyph", object = "victoryroaddeluxe_page_form_key_glyph", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_page_form_badge", groups = [{ group = "personal_plate_menu", flags = [0, 0, 0, 0, 1, 0], after = "victoryroaddeluxe_page_form_badge" }] }
+
+# The attach rows on the page object (trace name, _pos_base01, layer, instance): the tiles and plate, then the key glyph.
+[[VRFW.MenuObjectSet]]
+object = "victoryroaddeluxe_team11_01_personal_plate"
+add = [
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x68A4CE6A, 0x5A709C12, 0x7617E2C4, 0] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x1FA3FEFC, 0x5A709C12, 0x7617E2C4, 1] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x86AAAF46, 0x5A709C12, 0x7617E2C4, 2] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x3467EAEB, 0x5A709C12, 0x3467EAEB, 0] },
+]

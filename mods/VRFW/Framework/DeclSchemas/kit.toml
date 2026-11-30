@@ -1,0 +1,50 @@
+type = "VRFW.Framework.DeclSchema"
+# Schema of the kit declarations (type VRFW.Kit, schema 1, docs/framework/mod-layout-v2.md section 9d): one football kit
+# with all its pieces in one record. The walk turns the pieces into VRFW.Look, VRFW.Model, VRFW.Game.File and VRFW.Item
+# declarations (crates/vrfw/base/src/mods/v2/kit.rs); this schema describes the same keys for the checker and the editors.
+schema = 1
+
+[[add]]
+id = "VRFW.Kit"
+version = 1
+label = "Kits"
+label_es = "Equipaciones"
+doc = "A football kit with everything it is made of in one record: its look rows, its item, its models and its game files."
+doc_es = "Una equipación con todo lo que la forma en un solo registro: sus filas de aspecto, su objeto, sus modelos y sus archivos del juego."
+
+[add.entry.Kit]
+entry_table = "add"
+doc = "a new kit: its [[VRFW.LookKit]] row (id, game_id, from, model) and its pieces; each piece is the record body of its type, written as it is"
+game_id = { type = "any", doc = "a fixed kit nameId: a number, 0x… or a key whose crc32 it is (default crc32 of <mod>.<id>)" }
+from = { type = "any", doc = "the template kit: model row i clones its row i" }
+model = { type = "records", doc = "the model rows (home type 0, away type 1): the [[VRFW.LookKit.model]] rows", fields = { type = { type = "int", doc = "typeId: 0 home, 1 away / alternate (default: its position)" }, fielder = { type = "any", doc = "every uniformFielder column: a clothes model name or id" }, keeper = { type = "any", doc = "every uniformKeeper column" }, shoes = { type = "any", doc = "shoesFielderModelIdCrc and shoesKeeperModelIdCrc" }, glove = { type = "any", doc = "gloveModelIdCrc" }, cells = { type = "table", doc = "any field by its real name" } } }
+clothes = { type = "records", doc = "the kit's own clothes models: [[VRFW.LookClothes]] rows", fields = { id = { type = "any", doc = "the model name (u119601_10), or its number" }, from = { type = "any", doc = "the template model whose rows are copied" }, rows = { type = "any", doc = "the rows, one per body variant" }, cells = { type = "table", doc = "cells written on every row" }, unused = { type = "bool", doc = "rows no model points at" } } }
+shoes = { type = "records", doc = "the kit's own shoes: [[VRFW.LookShoes]] rows (the keys of clothes)" }
+gloves = { type = "records", doc = "the kit's own gloves: [[VRFW.LookGloves]] rows (the keys of clothes)" }
+exmesh = { type = "records", doc = "the kit's own extra meshes: [[VRFW.LookExmesh]] rows (the keys of clothes)" }
+number = { type = "records", doc = "the shirt number colours of its clothes: [[VRFW.LookNumber]] rows", fields = { clothes = { type = "string", doc = "the clothes model name" }, fill = { type = "string", doc = "digit colour RRGGBB" }, outline = { type = "string", doc = "digit outline colour RRGGBB" } } }
+sprite = { type = "records", doc = "its pictures: [[VRFW.LookSprite]] rows (file relative to the kit file)", fields = { path = { type = "string" }, face = { type = "string" }, uniform = { type = "string", doc = "kit bust of a mini-face" }, file = { type = "string", doc = "a file beside the kit file" }, from = { type = "string" } } }
+mesh = { type = "records", doc = "its models: [[add]] records of a VRFW.Model (kind = \"kit\")" }
+game_file = { type = "records", doc = "its raw game files: [[add]] records of a VRFW.Game.File; `folder` or `file` relative to the kit file", fields = { game_path = { type = "string", doc = "the game folder (or file) the files go to" }, folder = { type = "string", doc = "a folder beside the kit file that holds only the files" }, file = { type = "string", doc = "one file beside the kit file" } } }
+item = { type = "table", doc = "its item: the [[add]] record of a VRFW.Item (id, base, category = \"kit\", model = { uniform = … }, names, icon)" }
+embed = { type = "records", doc = "whole declarations of other types the kit owns (its shop rows, an icon atlas): mod-layout-v2.md section 9b" }
+
+[add.entry.Kit.id]
+type = "name"
+required = true
+doc = "the kit's own name (a-z 0-9 _): its id is crc32 of <mod>.<id> unless game_id"
+
+[add.entry.Edit]
+entry_table = "edit"
+doc = "the fabric of a game kit: its clothes, shoes, gloves, extra meshes, numbers and pictures, its item edit and its game files; its model rows stay the game's"
+id = { type = "string", required = true, doc = "the game kit: its key or 0x…" }
+clothes = { type = "records" }
+shoes = { type = "records" }
+gloves = { type = "records" }
+exmesh = { type = "records" }
+number = { type = "records" }
+sprite = { type = "records" }
+mesh = { type = "records" }
+game_file = { type = "records" }
+item = { type = "table", doc = "an [[edit]] record of a VRFW.Item: `id` names the game item" }
+embed = { type = "records" }

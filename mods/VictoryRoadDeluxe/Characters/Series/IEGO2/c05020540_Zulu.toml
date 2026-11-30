@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c05020540"  # Zulu
+moves = [
+  { move = 0x650FA58E, level = 1 },                         # Spin Out
+  { move = 0xDCC9CCA3, level = 14 },                        # Tesla Coil
+  { move = 0x64CDCFB9, level = 30 },                        # Rising Dragon
+  { move = 0x05124F07, level = 51 },                        # Fission and Fusion
+]
+
+[[edit.cards]]
+id = 0xC5668EFF  # MF/DF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 248, control = 232, technique = 223, pressure = 165, physical = 213, intelligence = 185, agility = 213, freedom = 417 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c05020540_breath_fusion"
+blocks = ["cs_staminarecovery_team_5", "cs_card_c05020540"]
+icon = "VictoryRoadDeluxe.passive_stamina_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05020540"
+passive = "c05020540_breath_fusion"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05020540"
+tags = ["brain", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05020540"
+passive = "signature_c05020540"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05020540"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Breath Fusion[C]\\nStamina recovery [CPASSIVE01]+5%[C] for the whole team"
+description.es = "[CPASSIVE01]Fusión de respiros[C]\\nRecuperación de aguante [CPASSIVE01]+5 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Fusion des souffles[C]\\nRécupération d'endurance [CPASSIVE01]+5 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Atemfusion[C]\\nAusdauererholung [CPASSIVE01]+5 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Fusione di respiri[C]\\nRecupero di resistenza [CPASSIVE01]+5%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Fusão de fôlegos[C]\\nRecuperação de fôlego [CPASSIVE01]+5%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]息吹の融合[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+5％[C]"
+description.zh_hans = "[CPASSIVE01]气息融合[C]\\n全队体力恢复[CPASSIVE01]+5%[C]"
+description.zh_hant = "[CPASSIVE01]氣息融合[C]\\n全隊體力恢復[CPASSIVE01]+5%[C]"

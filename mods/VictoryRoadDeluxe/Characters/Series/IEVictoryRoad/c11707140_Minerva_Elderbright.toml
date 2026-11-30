@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11707140"  # Minerva Elderbright
+moves = [
+  { move = 0x53CD747F, level = 13 },                        # Tarzan Kick
+  { move = 0x4FE09C7A, level = 20 },                        # Acrobatic Keep
+  { move = 0x4031A7F5, level = 30 },                        # Mole Fake
+  { move = 0x5E233E68, level = 38 },                        # Super Elastico
+]
+
+[[edit.cards]]
+id = 0x009859CF  # MF/FW · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 238, control = 236, technique = 227, pressure = 176, physical = 227, intelligence = 200, agility = 186, freedom = 221 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11707140_spirited_start"
+blocks = ["ievr_a_when_half_start_by_self", "ievr_a_tension_5", "ievr_a_card_c11707140"]
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11707140"
+passive = "c11707140_spirited_start"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11707140"
+tags = ["acrobat", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11707140"
+passive = "signature_c11707140"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11707140"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Spirited Start[C]\\nAt the start of each half: team tension [CPASSIVE01]+5[C]"
+description.es = "[CPASSIVE01]Salida con ímpetu[C]\\nAl empezar cada parte: tensión del equipo [CPASSIVE01]+5[C]"
+description.fr = "[CPASSIVE01]Départ Fougueux[C]\\nAu début de chaque mi-temps :\\ntension de son équipe [CPASSIVE01]+5[C]"
+description.de = "[CPASSIVE01]Schwungvoller Auftakt[C]\\nZu Beginn jeder Halbzeit: Spannung seines Teams [CPASSIVE01]+5[C]"
+description.it = "[CPASSIVE01]Partenza Impetuosa[C]\\nAll'inizio di ogni tempo:\\ntensione della sua squadra [CPASSIVE01]+5[C]"
+description.pt = "[CPASSIVE01]Saída com Ímpeto[C]\\nNo início de cada parte: tensão da sua equipa [CPASSIVE01]+5[C]"
+description.ja = "[CPASSIVE01]勢いよく出陣[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+5[C]"
+description.zh_hans = "[CPASSIVE01]气势出击[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+5[C]"
+description.zh_hant = "[CPASSIVE01]氣勢出擊[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+5[C]"

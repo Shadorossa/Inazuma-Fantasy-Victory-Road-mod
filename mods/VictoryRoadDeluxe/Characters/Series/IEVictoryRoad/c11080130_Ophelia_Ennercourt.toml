@@ -1,0 +1,76 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11080130"  # Ophelia Ennercourt
+moves = [
+  { move = 0x7748D3F2, level = 13 },                        # Devil Ball
+  { move = 0x5643C944, level = 20 },                        # Killer Slide
+  { move = 0xC16279D1, level = 30 },                        # Field of Force
+  { move = 0xBF6D0AC5, level = 38 },                        # Emperor Penguin No. 3
+]
+
+[[edit.cards]]
+id = 0xFF7B8CC8  # FW/DF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 289, control = 242, technique = 230, pressure = 198, physical = 208, intelligence = 205, agility = 178, freedom = 221 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Ophelia Ennercourt: Crown of Thorns
+[[edit.embed.add]]
+id = "c11080130_crown_of_thorns"
+blocks = ["ievr_b_count_noble_team_max3", "ievr_b_techniquepower_opponents_shoot_block_minus4", "ievr_b_card_c11080130"]
+icon = "VictoryRoadDeluxe.passive_shoot_block_rival_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11080130"
+passive = "c11080130_crown_of_thorns"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11080130"
+tags = ["noble", "mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Count]]
+id = "ievr_b_count_noble_team_max3"
+trait = "ievr_b_trait_noble"
+side = "team"
+max = 3
+others = true
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11080130"
+passive = "signature_c11080130"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11080130"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Crown of Thorns[C]\\nPer «Noble» teammate on the pitch:\\n[CPASSIVE01]shot block[C] power [CPASSIVE01]-4%[C] for the whole rival team (max 3)"
+description.es = "[CPASSIVE01]Corona de espinas[C]\\nPor cada compañero «Noble» en el campo:\\npoder de [CPASSIVE01]bloqueo de tiro[C] [CPASSIVE01]-4 %[C] para todo el equipo rival (máx. 3)"
+description.fr = "[CPASSIVE01]Couronne d'épines[C]\\nPar coéquipier «Noble» sur le terrain :\\npuissance de [CPASSIVE01]contre de tir[C] [CPASSIVE01]-4 %[C] pour toute l'équipe adverse (max 3)"
+description.de = "[CPASSIVE01]Dornenkrone[C]\\nPro «Adel»-Mitspieler auf dem Platz:\\n[CPASSIVE01]Schussblock[C]-Stärke [CPASSIVE01]-4 %[C] für das ganze gegnerische Team (max. 3)"
+description.it = "[CPASSIVE01]Corona di spine[C]\\nPer ogni compagno «Nobile» in campo:\\npotenza di [CPASSIVE01]blocco tiro[C] [CPASSIVE01]-4%[C] per tutta la squadra avversaria (max 3)"
+description.pt = "[CPASSIVE01]Coroa de espinhos[C]\\nPor cada colega «Nobre» em campo:\\npoder de [CPASSIVE01]bloqueio de remate[C] [CPASSIVE01]-4%[C] para toda a equipa adversária (máx. 3)"
+description.ja = "[CPASSIVE01]茨の冠[C]\\nピッチ上の「貴族」の味方1人につき：\\n相手チーム全員の[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]-4％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]荆棘王冠[C]\\n场上每有1名「贵族」的队友：\\n对方全队[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]-4%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]荊棘王冠[C]\\n場上每有1名「貴族」的隊友：\\n對方全隊[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]-4%[C]（最多3名）"

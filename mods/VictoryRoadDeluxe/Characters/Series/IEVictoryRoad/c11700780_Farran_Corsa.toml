@@ -1,0 +1,76 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11700780"  # Farran Corsa
+moves = [
+  { move = 0xAAA6489B, level = 13 },                        # Spiral Shot
+  { move = 0x5781A373, level = 20 },                        # Hurricane Arrows
+  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
+  { move = 0xDE4ED944, level = 38 },                        # Snowstorm Leopard
+]
+
+[[edit.cards]]
+id = 0x357752C8  # DF/FW · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 209, control = 196, technique = 189, pressure = 215, physical = 262, intelligence = 258, agility = 193, freedom = 221 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Farran Corsa: Hurdles at Full Speed
+[[edit.embed.add]]
+id = "c11700780_hurdles_at_full_speed"
+blocks = ["ievr_b_movespeed_team_6_track_and_field_club", "ievr_b_card_c11700780"]
+icon = "VictoryRoadDeluxe.passive_speed_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11700780"
+passive = "c11700780_hurdles_at_full_speed"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11700780"
+tags = ["speedster", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.MoveSpeed]]
+id = "ievr_b_movespeed_team_6_track_and_field_club"
+percent = 6
+target = "team"
+trait = "ievr_b_trait_track_and_field_club"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11700780"
+passive = "signature_c11700780"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11700780"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Hurdles at Full Speed[C]\\nMove speed [CPASSIVE01]+6%[C]\\nfor every teammate from [CPASSIVE01]Track and Field Club[C]"
+description.es = "[CPASSIVE01]Vallas a toda velocidad[C]\\nVelocidad de movimiento [CPASSIVE01]+6 %[C]\\npara cada aliado de [CPASSIVE01]Club de atletismo[C]"
+description.fr = "[CPASSIVE01]Haies à toute vitesse[C]\\nVitesse de déplacement [CPASSIVE01]+6 %[C]\\npour chaque allié de [CPASSIVE01]Club d'athlétisme[C]"
+description.de = "[CPASSIVE01]Hürden mit vollem Tempo[C]\\nLaufgeschwindigkeit [CPASSIVE01]+6 %[C]\\nfür jeden Mitspieler von [CPASSIVE01]Leichtathletik-Club[C]"
+description.it = "[CPASSIVE01]Ostacoli a tutta velocità[C]\\nVelocità di movimento [CPASSIVE01]+6%[C]\\nper ogni alleato di [CPASSIVE01]Club di atletica leggera[C]"
+description.pt = "[CPASSIVE01]Barreiras a toda a velocidade[C]\\nVelocidade de movimento [CPASSIVE01]+6%[C]\\npara cada aliado de [CPASSIVE01]Clube de Atletismo[C]"
+description.ja = "[CPASSIVE01]全速力のハードル[C]\\n[CPASSIVE01]陸上部[C]の味方全員の移動速度[CPASSIVE01]+6％[C]"
+description.zh_hans = "[CPASSIVE01]全速跨栏[C]\\n所有[CPASSIVE01]田径社[C]的队友的移动速度[CPASSIVE01]+6%[C]"
+description.zh_hant = "[CPASSIVE01]全速跨欄[C]\\n所有[CPASSIVE01]田徑社[C]的隊友的移動速度[CPASSIVE01]+6%[C]"

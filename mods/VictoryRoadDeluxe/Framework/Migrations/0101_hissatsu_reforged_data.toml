@@ -1,0 +1,81 @@
+type = "VRFW.Framework.Migration"
+schema = 1
+# Hissatsu numbers start at 101 so the parts of VictoryRoadDeluxe never share a migration number.
+number = 101
+id = "VictoryRoadDeluxe.hissatsu_reforged_data"
+description = "HissatsuReforged's player data becomes VictoryRoadDeluxe's: the move levels file, its ids and its settings"
+phase = "data"
+
+# The move levels of every slot move first, so a VictoryRoadDeluxe save folder that already exists keeps them.
+[[VRFW.Framework.MigrationStep]]
+kind = "move_file"
+from = "{saves}/*/HissatsuReforged/skill_uses.json"
+to = "{saves}/*/VictoryRoadDeluxe/skill_uses.json"
+if_target = "keep_target"
+
+# Ids, option rows, config sections, lists and the rest of the save folder (numbers kept).
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_mod_id"
+from = "HissatsuReforged"
+to = "VictoryRoadDeluxe"
+if_target = "keep_target"
+
+# The evolved moves took plain names: the grade is data of their evolution now (Techniques/Rules/Evolutions).
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_id_keep_number"
+space = "all"
+from = "VictoryRoadDeluxe.fist_of_justice_g5"
+to = "VictoryRoadDeluxe.fist_of_justice_evolved"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_id_keep_number"
+space = "all"
+from = "VictoryRoadDeluxe.true_hissatsu.fist_of_justice_g5"
+to = "VictoryRoadDeluxe.true_hissatsu.fist_of_justice_evolved"
+if_target = "keep_target"
+
+# InazumaFantasy's fire and forest Mano Celestial EV moved here; players may own them, so their numbers win.
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_id_keep_number"
+space = "all"
+from = "InazumaFantasy.god_hand_ev_blue"
+to = "VictoryRoadDeluxe.god_hand_ev_forest"
+if_target = "keep_source"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_id_keep_number"
+space = "all"
+from = "InazumaFantasy.true_hissatsu.god_hand_ev_blue"
+to = "VictoryRoadDeluxe.true_hissatsu.god_hand_ev_forest"
+if_target = "keep_source"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_id_keep_number"
+space = "all"
+from = "InazumaFantasy.god_hand_ev_red"
+to = "VictoryRoadDeluxe.god_hand_ev_fire"
+if_target = "keep_source"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_id_keep_number"
+space = "all"
+from = "InazumaFantasy.true_hissatsu.god_hand_ev_red"
+to = "VictoryRoadDeluxe.true_hissatsu.god_hand_ev_fire"
+if_target = "keep_source"
+
+# HissatsuReforged's forest copy was only a cut-in, never owned: it folds into the forest move.
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_id_keep_number"
+space = "all"
+from = "VictoryRoadDeluxe.god_hand_forest_g5"
+to = "VictoryRoadDeluxe.god_hand_ev_forest"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_id_keep_number"
+space = "all"
+from = "VictoryRoadDeluxe.true_hissatsu.god_hand_forest_g5"
+to = "VictoryRoadDeluxe.true_hissatsu.god_hand_ev_forest"
+if_target = "keep_target"
+

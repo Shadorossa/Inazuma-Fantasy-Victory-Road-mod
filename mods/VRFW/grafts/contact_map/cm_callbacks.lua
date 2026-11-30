@@ -49,7 +49,7 @@ function OnInit()
   Log("model pose bodies", type(list) == "table" and #list or -1)
   -- Dresses each player in his own team's kit instead of the generic kit.
   local function TeamKit(pid)
-    local team = CmPages.FORM.filled
+    local team = VRFW_ContactMapPages.FORM.filled
     if type(team) ~= "number" or team == 0 then
       return nil
     end
@@ -145,13 +145,13 @@ function OnInit()
     return
   end
   VRFW.recruit.refresh()                        -- the club counts of the element / position requirements, fresh
-  CmPages.direct = nil
-  CmPages.trail, CmPages.going, CmPages.all = {}, false, false
+  VRFW_ContactMapPages.direct = nil
+  VRFW_ContactMapPages.trail, VRFW_ContactMapPages.going, VRFW_ContactMapPages.all = {}, false, false
   if VRFW.param.has(3811836272 --[[vrfw_contact_game]]) then
-    CmPages.direct = Int(VRFW.param.get(3811836272))
+    VRFW_ContactMapPages.direct = Int(VRFW.param.get(3811836272))
     VRFW.param.clear(3811836272)
-    if CmPages.direct == 0 then
-      CmPages.direct = nil
+    if VRFW_ContactMapPages.direct == 0 then
+      VRFW_ContactMapPages.direct = nil
     end
   end
   SET = LoadSet(set)
@@ -172,8 +172,8 @@ local function DropEngineZone(layer, idx)
 end
 
 local function OpenOwnLayers()
-  if CmPages.open_form_layers ~= nil then
-    CmPages.open_form_layers()           -- the team dock's lineup layers (a team page)
+  if VRFW_ContactMapPages.open_form_layers ~= nil then
+    VRFW_ContactMapPages.open_form_layers()           -- the team dock's lineup layers (a team page)
   end
   for i = 0, N.LINE - 1 do
     funcLuaMenuCommand(C.OPEN_LAYER, L_LINE, i)
@@ -235,8 +235,8 @@ function OnSetupLayer(a1, a2)
   if OT.f <= OT.FRAMES then
     OT.setup[a1] = (OT.setup[a1] or 0) + 1
   end
-  if CmPages.FORM_LAYER[a1] then
-    CmPages.setup_form_layer(a1, a2)
+  if VRFW_ContactMapPages.FORM_LAYER[a1] then
+    VRFW_ContactMapPages.setup_form_layer(a1, a2)
     return
   end
   if a1 == L_HEADER then
@@ -292,7 +292,7 @@ function OnOpenLayer(a1, a2)
       return
     end
     OtNote("anchor open")
-    if CmPages.direct ~= nil and not CmPages.open_direct() then
+    if VRFW_ContactMapPages.direct ~= nil and not VRFW_ContactMapPages.open_direct() then
       Close(0)
       return
     end
@@ -376,7 +376,7 @@ function KEYS.poll(free)
       elseif name == "FUNC3" or name == "FUNC4" then
         KEYS.press[name] = nil
         if vrfw_co == nil and ready then
-          StartCo(name == "FUNC3" and CmPages.trial or CmPages.release)
+          StartCo(name == "FUNC3" and VRFW_ContactMapPages.trial or VRFW_ContactMapPages.release)
         end
       end
     end
@@ -392,7 +392,7 @@ function OnFunction(a1, a2)
   if id == FN.TRIAL or id == FN.RELEASE then
     KEYS.cb[id == FN.TRIAL and "FUNC3" or "FUNC4"] = KEYS.frame
     if vrfw_co == nil and ready then
-      StartCo(id == FN.TRIAL and CmPages.trial or CmPages.release)
+      StartCo(id == FN.TRIAL and VRFW_ContactMapPages.trial or VRFW_ContactMapPages.release)
     end
     return 1
   end
@@ -467,6 +467,8 @@ local function OtStep()
   OT.f = OT.f + 1
 end
 
+-- frame-calls: own screen: polls keys and pointer each Step (no engine input event yet); loop left: the 3D
+-- model's turn lock and position read, and MSG_BUSY, run each Step too.
 function Step()
   pcall(OtStep)
   if vrfw_co ~= nil then
@@ -516,7 +518,7 @@ function Step()
     end
     KEYS.co_was = vrfw_co ~= nil
     KEYS.poll(free)
-    CmNetViewStep(free)
+    NET.view_step(free)
     local l1, r1, back = KeyEdge("L1"), KeyEdge("R1"), KeyEdge("BACK")
     if free and (l1 or r1) then
       if not PageTurn(r1 and 1 or -1) then

@@ -1,0 +1,40 @@
+type = "VRFW.Item"
+# The one currency of the unified shops: the game's Battle Bay rare medal becomes Passion Points; matches pay it
+# (PassionPoints/match_drop.toml) and every other shop currency a drop would give becomes Friendship Points.
+schema = 2
+language = "en"
+
+[[edit]]
+id = "tk_bb000001"
+max_stack = 999999
+name.en = "Passion Points"
+name.es = "Puntos de pasión"
+name.fr = "Points de passion"
+name.de = "Leidenschaftspunkte"
+name.it = "Punti passione"
+name.pt = "Pontos de paixão"
+name.ja = "情熱ポイント"
+name.zh_hans = "热情点数"
+name.zh_hant = "熱情點數"
+
+# Goal drops are paid at the end of the match: win = the sum of the rolls, draw = one roll, loss = nothing.
+[VRFW.EndOfMatchRewards]
+HeldDrops = ["tk_bb000001"]
+
+# An in-match drop of a game shop currency gives Friendship Points (tk_hr000008) instead (same count and weight).
+[[VRFW.DropFilter]]
+Exclude = "shop_currencies"
+Keep = ["tk_hr000008", "tk_bb000001"]
+ReplaceWith = "tk_hr000008"
+
+# A chest's game shop currency gives Friendship Points too.
+[[VRFW.DropFilter]]
+Sources = ["chests"]
+Exclude = "shop_currencies"
+Keep = ["tk_hr000008", "tk_bb000001"]
+Fallback = "tk_hr000008"
+
+# The drop-rate list shows Passion Points first and no Friendship Points row.
+[VRFW.DropList]
+First = ["tk_bb000001"]
+Hide = ["tk_hr000008"]

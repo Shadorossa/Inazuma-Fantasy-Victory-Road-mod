@@ -87,6 +87,7 @@ end
 
 do
   local previousPostStep = rawget(_ENV, "PostStep")
+  -- frame-calls: loop left: asks the hold's cut-in state (one VRFW command) each frame; while the cut-in plays it hides the HUD layers again each frame, since the HUD's own scripts show them again
   rawset(_ENV, "PostStep", function(...)
     local result = {n = 0}
     if type(previousPostStep) == "function" then

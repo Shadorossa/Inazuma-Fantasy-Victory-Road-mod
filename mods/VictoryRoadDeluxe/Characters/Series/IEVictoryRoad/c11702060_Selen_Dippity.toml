@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11702060"  # Selen Dippity
+moves = [
+  { move = 0xDDCA0D2A, level = 13 },                        # Bouncing Bomb
+  { move = 0x087999EE, level = 20 },                        # Heel Drop
+  { move = 0xDA3FF6C9, level = 30 },                        # Criss-Cross
+  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
+]
+
+[[edit.cards]]
+id = 0x04B2A148  # MF/FW · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 248, control = 243, technique = 240, pressure = 173, physical = 213, intelligence = 207, agility = 182, freedom = 221 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11702060_bounce_and_finish"
+blocks = ["ievr_a_when_technique_result_won_by_teammate", "ievr_a_by_fire", "ievr_a_move_kind_dribble", "ievr_a_outcome_succeeds", "ievr_a_stack_max3_0s_per_half", "ievr_a_techniquepower_self_shoot_3", "ievr_a_card_c11702060"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11702060"
+passive = "c11702060_bounce_and_finish"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11702060"
+tags = ["acrobat", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11702060"
+passive = "signature_c11702060"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11702060"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Bounce and Finish[C]\\nWhen a Fire teammate wins with a [CPASSIVE01]dribble[C] technique:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+3%[C] (stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Bote y remate[C]\\nCuando un compañero de fuego gana con una supertécnica de [CPASSIVE01]regate[C]:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+3 %[C] (acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Rebond et Tir[C]\\nQuand un coéquipier Feu gagne avec une supertechnique de [CPASSIVE01]dribble[C] :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+3 %[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Abprall und Abschluss[C]\\nWenn ein Feuer-Mitspieler mit einer [CPASSIVE01]Dribbling[C]-Technik gewinnt:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+3 %[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Rimbalzo e Rifinitura[C]\\nQuando un compagno Fuoco vince con una supertecnica di [CPASSIVE01]dribbling[C]:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+3%[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Quique e Arremate[C]\\nQuando um colega de Fogo ganha com uma supertécnica de [CPASSIVE01]drible[C]:\\npoder de [CPASSIVE01]remate[C] [CPASSIVE01]+3%[C] (acumulável até 3 vezes por parte)"
+description.ja = "[CPASSIVE01]バウンド・フィニッシュ[C]\\n火属性の味方の[CPASSIVE01]ドリブル[C]技の成功時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]弹跳终结[C]\\n火属性的队友的[CPASSIVE01]盘带[C]技成功时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]彈跳終結[C]\\n火屬性的隊友的[CPASSIVE01]盤帶[C]技成功時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]\\n（每半場最多疊加3次）"

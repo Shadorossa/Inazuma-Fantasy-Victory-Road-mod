@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01006160"  # Fred Makepeace
+moves = [
+  { move = 0x19025F83, level = 10 },                        # Quick Draw
+  { move = 0x039DBAAC, level = 21 },                        # Land of Ice
+  { move = 0x1FC99D68, level = 41 },                        # Snow Angel
+  { move = 0x50880BAF, level = 56 },                        # Frozen Steal
+]
+
+[[edit.cards]]
+id = 0x5BBD6C0E  # DF/MF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 122, control = 166, technique = 128, pressure = 305, physical = 261, intelligence = 240, agility = 251, freedom = 385 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Fred Makepeace: Headstrong Armor
+[[edit.embed.add]]
+id = "c01006160_headstrong_armor"
+blocks = ["ie1_when_duel_won_by_self", "ie1_stack_max3_0s_per_half", "ie1_techniquepower_self_block_4", "ie1_card_c01006160"]
+icon = "VictoryRoadDeluxe.passive_block_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01006160"
+passive = "c01006160_headstrong_armor"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01006160"
+tags = ["wall", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01006160"
+passive = "signature_c01006160"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01006160"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Headstrong Armor[C]\\nOn winning a duel: [CPASSIVE01]block[C] power [CPASSIVE01]+4%[C]\\n(stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Coraza terca[C]\\nAl ganar un duelo: poder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+4 %[C]\\n(acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Cuirasse têtue[C]\\nEn gagnant un duel : puissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+4 %[C]\\n(cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Starrköpfiger Panzer[C]\\nBei gewonnenem Duell: [CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+4 %[C]\\n(bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Corazza testarda[C]\\nQuando vince un duello: potenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+4%[C]\\n(cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Couraça teimosa[C]\\nAo ganhar um duelo: poder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+4%[C]\\n(acumulável até 3 vezes por parte)"
+description.ja = "[CPASSIVE01]意地っ張りな鎧[C]\\nデュエル勝利時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]倔强铠甲[C]\\n赢得对决时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]倔強鎧甲[C]\\n贏得對決時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"

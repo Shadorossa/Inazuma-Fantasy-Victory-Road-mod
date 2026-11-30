@@ -1,0 +1,12 @@
+type = "VRFW.Framework.Migration"
+# The option row «Rarezas» is gone (owner 2026-11-28): VictoryRoadDeluxe always plays without rarities, as its old value
+# 1 «Quitar» did (options.toml [config.no_rarities]). The stored value of the row is removed.
+schema = 1
+number = 1301
+id = "VictoryRoadDeluxe.rarities_row_removed"
+description = "The option row «Rarezas» is removed: the mod always plays without rarities"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_option_row"
+id = "VictoryRoadDeluxe.rarities"

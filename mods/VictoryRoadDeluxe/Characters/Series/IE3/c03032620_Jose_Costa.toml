@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03032620"
+moves = [
+  { move = 0x17A96A44, level = 1 },                         # Clone Faker
+  { move = 0x105C91A7, level = 1 },                         # Slingshot
+  { move = 0x60F8D774, level = 28 },                        # Gravestone
+  { move = 0x4E9A9232, level = 48 },                        # Spinning Cut
+]
+
+[[edit.cards]]
+id = 0x65C34321  # DF/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 92, control = 209, technique = 217, pressure = 293, physical = 193, intelligence = 336, agility = 194, freedom = 325 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03032620_swift_cape"
+blocks = ["ie3_tensioncost_team_minus8_speedster", "ie3_card_c03032620"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03032620"
+passive = "c03032620_swift_cape"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03032620"
+tags = ["trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03032620"
+passive = "signature_c03032620"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03032620"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Swift Cape[C]\\nTension cost [CPASSIVE01]-8%[C] for every «Speedster» teammate"
+description.es = "[CPASSIVE01]Capote veloz[C]\\nCoste de tensión [CPASSIVE01]-8 %[C]\\npara cada compañero «Velocista»"
+description.fr = "[CPASSIVE01]Cape véloce[C]\\nCoût de tension [CPASSIVE01]-8 %[C]\\npour chaque coéquipier «Sprinteur»"
+description.de = "[CPASSIVE01]Flinkes Cape[C]\\nSpannungskosten [CPASSIVE01]-8 %[C]\\nfür jeden «Sprinter»-Mitspieler"
+description.it = "[CPASSIVE01]Capote veloce[C]\\nCosto tensione [CPASSIVE01]-8%[C] per ogni compagno «Velocista»"
+description.pt = "[CPASSIVE01]Capote veloz[C]\\nCusto de tensão [CPASSIVE01]-8%[C] para cada colega «Velocista»"
+description.ja = "[CPASSIVE01]疾風のカポーテ[C]\\n「スピードスター」の味方全員のテンション消費[CPASSIVE01]-8％[C]"
+description.zh_hans = "[CPASSIVE01]迅捷披风[C]\\n所有「速度型」的队友的气势消耗[CPASSIVE01]-8%[C]"
+description.zh_hant = "[CPASSIVE01]迅捷披風[C]\\n所有「速度型」的隊友的氣勢消耗[CPASSIVE01]-8%[C]"

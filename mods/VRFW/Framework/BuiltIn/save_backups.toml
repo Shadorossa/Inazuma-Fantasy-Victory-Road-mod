@@ -1,0 +1,106 @@
+type = "VRFW.Framework.SaveBackupPolicy"
+# How VRFW keeps copies of the saves (docs/framework/save-backups.md). Compiled into the framework: a mod cannot change it.
+# The player may change any key in `[mods.VRFW.flag.backups]` of the loader data folder's config.toml (same sections and keys).
+schema = 1
+
+[location]
+# The backup store (path tokens of the migrations engine).
+root = "{data}/backups"
+# The folder inside `root` that holds the per-slot copies and snapshots made before the store existed.
+legacy = "legacy"
+# A second folder, on another drive ("" = none).
+mirror = ""
+
+[set]
+# What a set of every slot holds: these folders whole (the Steam save folder of every account, the mods' save data,
+# the slot state, the mods' option values).
+roots = ["{steam_save}", "{saves}", "{state}/slots", "{mod_options}"]
+# The roots a restore may put back on their own, apart from any slot (`vrfw saves restore --part`): files of no slot.
+parts = ["{mod_options}"]
+# Folders left out: the trash, the online area (never backed up or restored) and the copies made before the store existed.
+skip = ["{saves}/trash", "{saves}/online", "{state}/slots/backups"]
+# File names left out wherever they are (caches the game builds again).
+skip_files = ["slot_summaries.json"]
+# The folders below a root a set follows at most.
+max_depth = 12
+
+[daily]
+# A set of every slot is made when the game opens on a new day; one every `every_days` days.
+every_days = 1
+# Sets kept, each from a different day (local calendar days); the oldest leaves only after the new day's set is good.
+keep_days = 4
+min_keep_days = 1
+max_keep_days = 365
+# Opening the game again the same day replaces that day's set (the old one goes only after the new one is verified).
+replace_same_day = true
+# For each slot, the newest sets whose copy of that slot passed its check are never removed.
+keep_last_good = 1
+
+[events]
+# Sets made before a migration, an install, an update, a restore or a slot delete: newest kept.
+keep = 20
+min = 1
+max = 200
+
+[per_save]
+# Copies of a slot's save file made before the first game write of each session, per slot.
+keep = 5
+min = 1
+max = 100
+
+[snapshots]
+# Copies of a slot's save file at boot, reset, switch, sink and session end, per slot (0 = none).
+keep = 10
+min = 0
+max = 100
+
+[blobs]
+# Rotating copies kept per mod save file.
+keep = 5
+min = 5
+max = 50
+
+[trash]
+# Folders kept in the trash (mod data of deleted or replaced slots).
+keep = 30
+min = 1
+max = 200
+
+[guard]
+# The reset guard refuses a game write that looks like a wiped game over a slot with progress.
+# Play time before the guard checks a drop of the play clock.
+min_play_minutes = 30
+# How far the play clock may go back before it counts as a reset.
+play_back_tolerance_minutes = 10
+# Acquired players from which a drop to less than half counts as a reset.
+min_players = 20
+
+[verify]
+# Read every game save back after the game writes it.
+after_game_write = true
+# The wait before each read back, in milliseconds, and how many read backs are tried.
+settle_ms = 1500
+tries = 3
+# A damaged slot at load: "auto" restores the newest good copy with a notice, "ask" lets the player choose.
+fallback = "auto"
+
+[cloud]
+# A slot whose play clock is behind the last one seen on this PC by more than this came back older from Steam Cloud.
+behind_tolerance_minutes = 10
+
+[disk]
+# A set never starts with less free space than this on the backup drive.
+min_free_mb = 512
+# Above this total size the backups page shows a notice; nothing is removed for it.
+warn_total_mb = 4096
+
+[compression]
+# How stored copies are packed ("raw" or "deflate"): every new object is written this way (daily, event, per-save and
+# snapshot sets alike), and at each game start the raw objects of older builds are packed one by one (written, read
+# back and checked, then the sets are pointed at them, then the raw copy goes). Every method is always read back.
+method = "deflate"
+level = 6
+# The head of each file (in KB) is packed first: a file whose head shrinks by less than `min_saving_percent` is stored
+# raw, so the game saves (already packed by the game) cost no packing time at all.
+probe_kb = 256
+min_saving_percent = 10

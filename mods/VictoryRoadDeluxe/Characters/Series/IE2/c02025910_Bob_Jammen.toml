@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c02025910"  # Bob Jammen
+moves = [
+  { move = 0x8E7E960B, level = 13 },                        # Drill Smasher
+  { move = 0xDA628FD4, level = 21 },                        # Sliding Goal
+  { move = 0x5E7E4775, level = 38 },                        # Table-Turner
+  { move = 0xF2CB0879, level = 75 },                        # Mugen the Hand
+]
+
+[[edit.cards]]
+id = 0x43724D62  # GK/MF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 251, control = 213, technique = 221, pressure = 205, physical = 251, intelligence = 230, agility = 236, freedom = 267 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c02025910_forge_net"
+blocks = ["ie2_keepershotpower_self_minus6_2", "ie2_card_c02025910"]
+icon = "VictoryRoadDeluxe.passive_catch_self"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02025910"
+passive = "c02025910_forge_net"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02025910"
+tags = ["wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02025910"
+passive = "signature_c02025910"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02025910"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Forge Net[C]\\nPower of shots he faces from a «Cannon» opponent [CPASSIVE01]-6%[C]"
+description.es = "[CPASSIVE01]Red de fragua[C]\\nPoder de los tiros que recibe de un rival «Cañonero» [CPASSIVE01]-6 %[C]"
+description.fr = "[CPASSIVE01]Filet de forge[C]\\nPuissance des tirs qu'il reçoit d'un adversaire «Canonnier» [CPASSIVE01]-6 %[C]"
+description.de = "[CPASSIVE01]Schmiedenetz[C]\\nStärke der Schüsse auf ihn von einem «Kanonier»-Gegner [CPASSIVE01]-6 %[C]"
+description.it = "[CPASSIVE01]Rete di fucina[C]\\nPotenza dei tiri che riceve da un avversario «Cannoniere» [CPASSIVE01]-6%[C]"
+description.pt = "[CPASSIVE01]Rede de forja[C]\\nPoder dos remates que sofre de um adversário «Canhoneiro» [CPASSIVE01]-6%[C]"
+description.ja = "[CPASSIVE01]鍛冶場の網[C]\\n「キャノン」の相手から受けるシュートの威力[CPASSIVE01]-6％[C]"
+description.zh_hans = "[CPASSIVE01]熔炉之网[C]\\n所受「重炮手」的对手射门的威力[CPASSIVE01]-6%[C]"
+description.zh_hant = "[CPASSIVE01]熔爐之網[C]\\n所受「重砲手」的對手射門的威力[CPASSIVE01]-6%[C]"

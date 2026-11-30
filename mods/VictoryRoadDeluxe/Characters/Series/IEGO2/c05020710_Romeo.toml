@@ -1,0 +1,74 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c05020710"  # Romeo
+moves = [
+  { move = 0x06B22DB5, level = 1 },                         # Gyro-Blocker
+  { move = 0x8B31808E, level = 12 },                        # Wormhole
+  { move = 0xE4849E49, level = 16 },                        # Wild Dunk
+  { move = 0x4AF2F3E2, level = 57 },                        # Bridge to Nowhere
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0x7200101B, level = 43 },                        # wkk00490
+]
+
+[[edit.cards]]
+id = 0xBB95AED4  # GK/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 182, control = 209, technique = 188, pressure = 274, physical = 184, intelligence = 261, agility = 236, freedom = 313 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Romeo: Changing of the Guard
+[[edit.embed.add]]
+id = "c05020710_changing_of_the_guard"
+blocks = ["cs_zone_opponent_half", "cs_stat_team_kick_2", "cs_card_c05020710"]
+icon = "VictoryRoadDeluxe.passive_kick_team_zone"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05020710"
+passive = "c05020710_changing_of_the_guard"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05020710"
+tags = ["wall", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05020710"
+passive = "signature_c05020710"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05020710"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Changing of the Guard[C]\\nIn the opponent's half:\\nkick [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Cambio de guardia[C]\\nEn campo rival: tiro [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Relève de la garde[C]\\nDans le camp adverse :\\ntir [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Wachwechsel[C]\\nIn der gegnerischen Hälfte:\\nSchuss [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Cambio della guardia[C]\\nNella metà campo avversaria:\\ntiro [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Troca da guarda[C]\\nNo meio-campo adversário:\\nremate [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]衛兵交代[C]\\n敵陣：チーム全員のキック[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]换岗[C]\\n在对方半场：全队踢力[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]換崗[C]\\n在對方半場：全隊踢力[CPASSIVE01]+2%[C]"

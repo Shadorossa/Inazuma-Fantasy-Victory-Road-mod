@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11160060"  # Keepie Upshire
+moves = [
+  { move = 0x1A868BED, level = 13 },                        # Clone Defence
+  { move = 0x4EA586F0, level = 20 },                        # Grand Glow
+  { move = 0x70417B2E, level = 30 },                        # Deceptor Dribble
+  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
+]
+
+[[edit.cards]]
+id = 0xF7A27F7E  # MF/DF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 220, control = 248, technique = 242, pressure = 176, physical = 213, intelligence = 213, agility = 189, freedom = 230 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11160060_the_ball_thinks"
+blocks = ["ievr_b_holds_ball", "ievr_b_stat_team_technique_2", "ievr_b_card_c11160060"]
+icon = "VictoryRoadDeluxe.passive_technique_team_ball"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11160060"
+passive = "c11160060_the_ball_thinks"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11160060"
+tags = ["trickster", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11160060"
+passive = "signature_c11160060"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11160060"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]The Ball Thinks[C]\\nWith the ball: technique [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]El balón piensa[C]\\nCon el balón: técnica [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Le ballon réfléchit[C]\\nAvec le ballon :\\ntechnique [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Der Ball denkt mit[C]\\nMit Ball: Technik [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Il pallone pensa[C]\\nCon la palla: tecnica [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]A bola pensa[C]\\nCom a bola: técnica [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]ボールが考える[C]\\nボール保持中：チーム全員のテクニック[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]会思考的球[C]\\n持球时：全队技术[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]會思考的球[C]\\n持球時：全隊技術[CPASSIVE01]+2%[C]"

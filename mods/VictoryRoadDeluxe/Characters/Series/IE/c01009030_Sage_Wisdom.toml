@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01009030"  # Sage Wisdom
+moves = [
+  { move = 0x2EBA803A, level = 13 },                        # Dirt Ball
+  { move = 0x53CD747F, level = 24 },                        # Tarzan Kick
+  { move = 0xC7A9BB3A, level = 37 },                        # Whirlwind Cut
+  { move = 0xC21AFE80, level = 43 },                        # Whirlwind Drop
+]
+
+[[edit.cards]]
+id = 0x7F6BE22A  # MF/FW · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 167, control = 259, technique = 265, pressure = 185, physical = 176, intelligence = 225, agility = 186, freedom = 355 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c01009030_versatile_feint"
+blocks = ["ie1_when_duel_won_by_teammate", "ie1_stack_max3_60s", "ie1_techniquepower_self_dribble_3", "ie1_card_c01009030"]
+icon = "VictoryRoadDeluxe.passive_dribble_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01009030"
+passive = "c01009030_versatile_feint"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01009030"
+tags = ["trickster", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01009030"
+passive = "signature_c01009030"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01009030"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Versatile Feint[C]\\nWhen a teammate wins a duel:\\n[CPASSIVE01]dribble[C] power [CPASSIVE01]+3%[C] for 60 s (stacks up to 3 times)"
+description.es = "[CPASSIVE01]Amago versátil[C]\\nCuando un compañero gana un duelo:\\npoder de [CPASSIVE01]regate[C] [CPASSIVE01]+3 %[C] durante 60 s (acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Feinte polyvalente[C]\\nQuand un coéquipier gagne un duel :\\npuissance de [CPASSIVE01]dribble[C] [CPASSIVE01]+3 %[C] pendant 60 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Vielseitige Finte[C]\\nWenn ein Mitspieler ein Duell gewinnt:\\n[CPASSIVE01]Dribbling[C]-Stärke [CPASSIVE01]+3 %[C] für 60 s (bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Finta versatile[C]\\nQuando un compagno vince un duello:\\npotenza di [CPASSIVE01]dribbling[C] [CPASSIVE01]+3%[C] per 60 s (cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Finta versátil[C]\\nQuando um colega ganha um duelo:\\npoder de [CPASSIVE01]drible[C] [CPASSIVE01]+3%[C] durante 60 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]万能のフェイント[C]\\n味方のデュエル勝利時：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]万能假动作[C]\\n队友赢得对决时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]萬能假動作[C]\\n隊友贏得對決時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"

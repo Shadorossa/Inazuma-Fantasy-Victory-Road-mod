@@ -1,0 +1,24 @@
+type = "VRFW.Menu.ScreenArt"
+schema = 1
+
+# The hidden card box screen drawn as the game's player bank (docs/framework/card-box.md §4): every role is the bank's
+# own sprite (list base, scroll bar and list count team14_01, tab bar cmn06_04 / cmn06_20, sort bar cmn06_11, free
+# count team14_07, filter guide team14_02, focus frame team00_01). The header is the top menu's own.
+[[add]]
+Screen = "card_box"
+Atlas = "#/menu/102_team/team14/team14_01/team14_01.g4tx"
+
+[add.Sprites]
+list_base = "bank_list_search_base01"
+scroll_line = "scr_line02"
+scroll_thumb = "scr_obj02"
+count_base = "base_person01"
+count_icon = "icon_person01"
+tab_bar = { Atlas = "#/menu/20_cmn/cmn06/cmn06_04/cmn06_04.g4tx", Sprite = "list_tab_base01_03" }
+tab = { Atlas = "#/menu/20_cmn/cmn06/cmn06_20/cmn06_20.g4tx", Sprite = "icon_base01" }
+sort = { Atlas = "#/menu/20_cmn/cmn06/cmn06_11/cmn06_11.g4tx", Sprite = "sort_base02" }
+sort_icon = { Atlas = "#/menu/20_cmn/cmn06/cmn06_11/cmn06_11.g4tx", Sprite = "icon_sort01" }
+total_base = { Atlas = "#/menu/102_team/team14/team14_07/team14_07.g4tx", Sprite = "base_person01" }
+total_icon = { Atlas = "#/menu/102_team/team14/team14_07/team14_07.g4tx", Sprite = "icon_bank01" }
+filter = { Atlas = "#/menu/102_team/team14/team14_02/team14_02.g4tx", Sprite = "filter_base01" }
+card_focus = { Atlas = "#/menu/102_team/team00/team00_01/team00_01.g4tx", Sprite = "icon_chr_focus_s01" }

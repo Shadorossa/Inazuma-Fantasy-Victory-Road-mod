@@ -1,0 +1,34 @@
+type = "VRFW.Framework.DeclSchema"
+# Schema of the series declarations (type VRFW.Series, schema 1, a mod's Series\**\*.toml): the character series a mod
+# adds (docs/framework/series.md). The series type builds them on the table map Framework/TableMaps/series; this
+# schema describes the same keys for the checker and the editors.
+schema = 1
+
+[[add]]
+# v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
+id = "VRFW.Series"
+version = 1
+label = "Character series"
+label_es = "Series de personajes"
+doc = "A character series a mod adds, declared once: its series row and name, its bank tab, its album page and its layout section."
+doc_es = "Una serie de personajes que añade un mod, declarada una vez: su fila de serie y su nombre, su pestaña del banco, su página del álbum y su sección de carpetas."
+
+[add.entry.Series]
+entry_table = "series"
+doc = "one series; the first declaration of an id wins (another mod's characters join it by its belong team)"
+series_type = { type = "int", required = true, doc = "chara_series_type: a number past the game's series types, one per series" }
+name = { type = "table", required = true, doc = "the series' name per language (name.en …, or name.all)" }
+order = { type = "int", default = 100, doc = "its place among the declared series: table rows, bank tabs, album tabs (smaller first)" }
+section = { type = "string", doc = "the layout section (Characters/<Section>/ …); default: made from the English name" }
+team = { type = "any", doc = "the belong team (chara_base team_1..3) that makes a character a member: a name or a number; none = no bank tab, no filter value unless `teams`" }
+teams = { type = "strings", doc = "new teams (<mod>.<id> of a VRFW.Team) whose cards, players and staff, are members besides their own series: a team series, with its own bank tab and album tab" }
+exclusive = { type = "bool", default = false, doc = "the members are listed in «All» and their own tab only" }
+icon = { type = "string", doc = "the tab icon: \"<atlas>:<sprite>\" or a tab_icon icon \"<mod>.<name>\" ([[VRFW.Icon]]); none = no bank tab" }
+icon_off = { type = "string", doc = "the unfocused icon, a sprite of the icon's atlas (default: icon)" }
+album_page = { type = "int", default = 1, min = 1, doc = "the page of the player album's «Juego» bar its tab sits on" }
+
+[add.entry.Series.id]
+type = "name"
+required = true
+doc = "the series id: its row key is crc32 of it, its name text <id>_name"
+v1_key = "key"

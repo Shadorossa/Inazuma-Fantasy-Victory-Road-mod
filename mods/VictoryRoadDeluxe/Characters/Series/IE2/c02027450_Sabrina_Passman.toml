@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c02027450"  # Sabrina Passman
+moves = [
+  { move = 0x73C5AF40, level = 1 },                         # Dash Accelerator
+  { move = 0x316A7390, level = 17 },                        # Land Dragon
+  { move = 0x427719AC, level = 49 },                        # Gale Dash
+  { move = 0xC3D894B7, level = 58 },                        # The Dawn
+]
+
+[[edit.cards]]
+id = 0x85CFD3BE  # FW/MF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 294, control = 240, technique = 232, pressure = 212, physical = 194, intelligence = 224, agility = 198, freedom = 215 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Sabrina Passman: Peak Onslaught
+[[edit.embed.add]]
+id = "c02027450_peak_onslaught"
+blocks = ["ie2_clock_last_third", "ie2_techniquepower_self_shoot_4", "ie2_card_c02027450"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_clock"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02027450"
+passive = "c02027450_peak_onslaught"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02027450"
+tags = ["striker", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02027450"
+passive = "signature_c02027450"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02027450"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Peak Onslaught[C]\\nIn the last third of each half: [CPASSIVE01]shot[C] power [CPASSIVE01]+4%[C]"
+description.es = "[CPASSIVE01]Acometida de cumbre[C]\\nEn el último tercio de cada parte:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+4 %[C]"
+description.fr = "[CPASSIVE01]Assaut du sommet[C]\\nDans le dernier tiers de chaque mi-temps :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+4 %[C]"
+description.de = "[CPASSIVE01]Gipfelansturm[C]\\nIm letzten Drittel jeder Halbzeit:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+4 %[C]"
+description.it = "[CPASSIVE01]Assalto della cima[C]\\nNell'ultimo terzo di ogni tempo:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+4%[C]"
+description.pt = "[CPASSIVE01]Investida do cume[C]\\nNo último terço de cada parte: poder de [CPASSIVE01]remate[C] [CPASSIVE01]+4%[C]"
+description.ja = "[CPASSIVE01]頂の猛攻[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]"
+description.zh_hans = "[CPASSIVE01]山顶猛攻[C]\\n每个半场的最后三分之一：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]"
+description.zh_hant = "[CPASSIVE01]山頂猛攻[C]\\n每個半場的最後三分之一：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]"

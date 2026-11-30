@@ -1,0 +1,135 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c02020900"  # Torch
+growth = "normal"
+stats = { kick = 343, control = 259, technique = 261, pressure = 186, physical = 190, intelligence = 230, agility = 167, freedom = 213 }
+celebrations = ["VictoryRoadDeluxe.cross_burn"]
+celebration_auto = "VictoryRoadDeluxe.cross_burn"
+cells = { rogue_rarity = 5 }
+
+[[edit.cards]]
+id = 0x6DB78C11
+moves = [
+    { move = 0x5FE1545F, level = 1 },                       # Flame Veil
+    { move = 0xAE2B3429, level = 1 },                       # Atomic Flare
+    { move = 0x132416F6, level = 35 },                      # Dog Run
+    { move = 0x111B676E, level = 60 },                      # Fire Blizzard
+  ]
+
+[[edit.cards]]
+id = 0xE7DC0330
+moves = [
+    { move = 0x5FE1545F, level = 1 },                       # Flame Veil
+    { move = 0xAE2B3429, level = 1 },                       # Atomic Flare
+    { move = 0x132416F6, level = 35 },                      # Dog Run
+    { move = 0x111B676E, level = 60 },                      # Fire Blizzard
+  ]
+
+[[edit.cards]]
+id = 0xEBB36D5A
+moves = [
+    { move = 0x5FE1545F, level = 1 },                       # Flame Veil
+    { move = 0xAE2B3429, level = 1 },                       # Atomic Flare
+    { move = 0x132416F6, level = 35 },                      # Dog Run
+    { move = 0x111B676E, level = 60 },                      # Fire Blizzard
+  ]
+
+[[edit.cards]]
+id = 0xD30FB7F5  # special card, list of card 0x6DB78C11
+moves = [
+    { move = 0x5FE1545F, level = 1 },                       # Flame Veil
+    { move = 0xAE2B3429, level = 1 },                       # Atomic Flare
+    { move = 0x132416F6, level = 35 },                      # Dog Run
+    { move = 0x111B676E, level = 60 },                      # Fire Blizzard
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+  ]
+
+[[edit.cards]]
+id = 0xFAC70307  # special card, list of card 0x6DB78C11
+moves = [
+    { move = 0x5FE1545F, level = 1 },                       # Flame Veil
+    { move = 0xAE2B3429, level = 1 },                       # Atomic Flare
+    { move = 0x132416F6, level = 35 },                      # Dog Run
+    { move = 0x111B676E, level = 60 },                      # Fire Blizzard
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+  ]
+
+[[edit.cards]]
+id = 0xE12368AC  # special card, list of card 0x6DB78C11
+moves = [
+    { move = 0x5FE1545F, level = 1 },                       # Flame Veil
+    { move = 0xAE2B3429, level = 1 },                       # Atomic Flare
+    { move = 0x132416F6, level = 35 },                      # Dog Run
+    { move = 0x111B676E, level = 60 },                      # Fire Blizzard
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+  ]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c02020900_torch_heart"
+blocks = ["ie2_tensioncost_team_minus8_alius_prominence", "ie2_card_c02020900"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02020900"
+passive = "c02020900_torch_heart"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02020900"
+tags = ["captain", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.TensionCost]]
+id = "ie2_tensioncost_team_minus8_alius_prominence"
+percent = -8
+target = "team"
+trait = "ie2_trait_alius_prominence"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02020900"
+passive = "signature_c02020900"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02020900"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Torch Heart[C]\\nTension cost [CPASSIVE01]-8%[C]\\nfor every teammate from [CPASSIVE01]Prominence[C]"
+description.es = "[CPASSIVE01]Corazón de antorcha[C]\\nCoste de tensión [CPASSIVE01]-8 %[C]\\npara cada aliado de [CPASSIVE01]Prominence[C]"
+description.fr = "[CPASSIVE01]Cœur de torche[C]\\nCoût de tension [CPASSIVE01]-8 %[C]\\npour chaque allié de [CPASSIVE01]Prominence[C]"
+description.de = "[CPASSIVE01]Fackelherz[C]\\nSpannungskosten [CPASSIVE01]-8 %[C]\\nfür jeden Mitspieler von [CPASSIVE01]Prominence[C]"
+description.it = "[CPASSIVE01]Cuore di torcia[C]\\nCosto tensione [CPASSIVE01]-8%[C] per ogni alleato di [CPASSIVE01]Prominence[C]"
+description.pt = "[CPASSIVE01]Coração de tocha[C]\\nCusto de tensão [CPASSIVE01]-8%[C]\\npara cada aliado de [CPASSIVE01]Proeminência[C]"
+description.ja = "[CPASSIVE01]松明の心[C]\\n[CPASSIVE01]プロミネンス[C]の味方全員のテンション消費[CPASSIVE01]-8％[C]"
+description.zh_hans = "[CPASSIVE01]火炬之心[C]\\n所有[CPASSIVE01]太阳火焰[C]的队友的气势消耗[CPASSIVE01]-8%[C]"
+description.zh_hant = "[CPASSIVE01]火炬之心[C]\\n所有[CPASSIVE01]太陽火焰[C]的隊友的氣勢消耗[CPASSIVE01]-8%[C]"

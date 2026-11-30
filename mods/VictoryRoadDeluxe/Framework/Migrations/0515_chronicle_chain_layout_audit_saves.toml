@@ -1,0 +1,304 @@
+type = "VRFW.Framework.Migration"
+# The Chronicle boards of the layout audit (owner 2026-11-25, docs/framework/chain-board.md section 1): three routes get
+# their own board again (Rika's out of ie2_coach_routes, David Evans's out of ie3_ultimate, Lucia's out of
+# ie3_ultimate_2) and six boards lose chest tiles (their rewards became match drops) and the locks that guarded only
+# them. Each split route starts from a copy of its parent's progress (the string, the rank marks, the paid chests, the
+# news); then every chain loses the positions of the tiles that are no longer on it. The kept tiles keep their order; a
+# new tile (a split route's own start, an empty chest closing the road of a rival that led nowhere) comes after them and
+# starts not done; a chest that became a lock keeps its character (an opened chest = an open lock).
+schema = 1
+number = 515
+id = "VictoryRoadDeluxe.chronicle_chain_layout_audit_saves"
+description = "Each save keeps the progress, ranks and paid chests of the Chronicle chains split back out or cleared of chests"
+phase = "saves"
+
+# ie2_coach_routes (49 tiles) -> ie2_rika: a copy of its progress first
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie2_coach_routes"
+to_chain = "VictoryRoadDeluxe.ie2_rika"
+part = "ranks"
+separator = ";"
+keep_from = true
+if_length = [45, 49]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie2_coach_routes"
+to_chain = "VictoryRoadDeluxe.ie2_rika"
+part = "paid"
+separator = ";"
+keep_from = true
+if_length = [45, 49]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie2_coach_routes"
+to_chain = "VictoryRoadDeluxe.ie2_rika"
+part = "news"
+separator = ","
+keep_from = true
+if_length = [45, 49]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie2_coach_routes"
+to_chain = "VictoryRoadDeluxe.ie2_rika"
+pad_to = 49
+keep_from = true
+if_length = [45, 49]
+
+# ie3_ultimate (56 tiles) -> ie3_david: a copy of its progress first
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie3_ultimate"
+to_chain = "VictoryRoadDeluxe.ie3_david"
+part = "ranks"
+separator = ";"
+keep_from = true
+if_length = [44, 56]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie3_ultimate"
+to_chain = "VictoryRoadDeluxe.ie3_david"
+part = "paid"
+separator = ";"
+keep_from = true
+if_length = [44, 56]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie3_ultimate"
+to_chain = "VictoryRoadDeluxe.ie3_david"
+part = "news"
+separator = ","
+keep_from = true
+if_length = [44, 56]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie3_ultimate"
+to_chain = "VictoryRoadDeluxe.ie3_david"
+pad_to = 56
+keep_from = true
+if_length = [44, 56]
+
+# ie3_ultimate_2 (38 tiles) -> ie3_lizzy: a copy of its progress first
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie3_ultimate_2"
+to_chain = "VictoryRoadDeluxe.ie3_lizzy"
+part = "ranks"
+separator = ";"
+keep_from = true
+if_length = [38]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie3_ultimate_2"
+to_chain = "VictoryRoadDeluxe.ie3_lizzy"
+part = "paid"
+separator = ";"
+keep_from = true
+if_length = [38]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie3_ultimate_2"
+to_chain = "VictoryRoadDeluxe.ie3_lizzy"
+part = "news"
+separator = ","
+keep_from = true
+if_length = [38]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.ie3_ultimate_2"
+to_chain = "VictoryRoadDeluxe.ie3_lizzy"
+pad_to = 38
+keep_from = true
+if_length = [38]
+
+# ie2_rika: the tiles that left it (26 of the 49 of ie2_coach_routes); a tile appended after them starts not done
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.ie2_rika"
+part = "ranks"
+positions = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 46, 47]
+separator = ";"
+if_length = [49]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.ie2_rika"
+positions = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 46, 47]
+if_length = [49]
+
+# ie3_david: the tiles that left it (37 of the 56 of ie3_ultimate, and Brocken Brigade 13, Cape Crusaders 16, Young
+# Inazuma 28, now Chronicle nodes of their own); a tile appended after them starts not done
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.ie3_david"
+part = "ranks"
+positions = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 16, 28, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56]
+separator = ";"
+if_length = [56]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.ie3_david"
+positions = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 16, 28, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56]
+if_length = [56]
+
+# ie3_lizzy: the tiles that left it (26 of the 38 of ie3_ultimate_2); a tile appended after them starts not done
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.ie3_lizzy"
+part = "ranks"
+positions = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 32, 33, 34, 35, 36, 37, 38]
+separator = ";"
+if_length = [38]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.ie3_lizzy"
+positions = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 32, 33, 34, 35, 36, 37, 38]
+if_length = [38]
+
+# ie2_coach_routes: the tiles that left it (23 of the 49 of ie2_coach_routes, and Young Inazuma m01 6, now the route
+# node ie2_young_inazuma); a tile appended after them starts not done
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.ie2_coach_routes"
+part = "ranks"
+positions = [6, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 48, 49]
+separator = ";"
+if_length = [45, 49]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.ie2_coach_routes"
+positions = [6, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 48, 49]
+if_length = [45, 49]
+
+# ie3_ultimate: the tiles that left it (21 of the 56 of ie3_ultimate); a tile appended after them starts not done
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.ie3_ultimate"
+part = "ranks"
+positions = [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 49, 50]
+separator = ";"
+if_length = [44, 56]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.ie3_ultimate"
+positions = [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 49, 50]
+if_length = [44, 56]
+
+# ie3_ultimate_2: the tiles that left it (13 of the 38 of ie3_ultimate_2, and Rose Griffons 9, now a Chronicle node
+# of its own); a tile appended after them starts not done
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.ie3_ultimate_2"
+part = "ranks"
+positions = [9, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 38]
+separator = ";"
+if_length = [38]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.ie3_ultimate_2"
+positions = [9, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 38]
+if_length = [38]
+
+# cs_brawl: the tiles that left it (7 of the 18 of cs_brawl); a tile appended after them starts not done
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.cs_brawl"
+part = "ranks"
+positions = [7, 8, 9, 10, 11, 17, 18]
+separator = ";"
+if_length = [18]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.cs_brawl"
+positions = [7, 8, 9, 10, 11, 17, 18]
+if_length = [18]
+
+# cs_main_routes: the tiles that left it (9 of the 59 of cs_main_routes); a tile appended after them starts not done
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.cs_main_routes"
+part = "ranks"
+positions = [9, 10, 16, 17, 29, 30, 54, 57, 58]
+separator = ";"
+if_length = [59]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.cs_main_routes"
+positions = [9, 10, 16, 17, 29, 30, 54, 57, 58]
+if_length = [59]
+
+# cs_main_routes_2: the tiles that left it (8 of the 35 of cs_main_routes_2); a tile appended after them starts not done
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.cs_main_routes_2"
+part = "ranks"
+positions = [9, 10, 11, 14, 15, 17, 19, 27]
+separator = ";"
+if_length = [35]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.cs_main_routes_2"
+positions = [9, 10, 11, 14, 15, 17, 19, 27]
+if_length = [35]
+
+# go_maddie: the tiles that left it (1 of the 13 of go_maddie); a tile appended after them starts not done
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.go_maddie"
+part = "ranks"
+positions = [7]
+separator = ";"
+if_length = [13]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.go_maddie"
+positions = [7]
+if_length = [13]
+
+# gx_earth_space: the tiles that left it (9 of the 53 of gx_earth_space); a tile appended after them starts not done
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.gx_earth_space"
+part = "ranks"
+positions = [21, 25, 28, 33, 37, 42, 46, 50, 51]
+separator = ";"
+if_length = [53]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.gx_earth_space"
+positions = [21, 25, 28, 33, 37, 42, 46, 50, 51]
+if_length = [53]
+
+# gx_managers: the tiles that left it (8 of the 21 of gx_managers); a tile appended after them starts not done
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.gx_managers"
+part = "ranks"
+positions = [10, 11, 15, 17, 18, 19, 20, 21]
+separator = ";"
+if_length = [21]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.gx_managers"
+positions = [10, 11, 15, 17, 18, 19, 20, 21]
+if_length = [21]

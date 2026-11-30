@@ -1,0 +1,15 @@
+type = "VRFW.Game.Code"
+read_order = "Equipment"
+# The item card's data commands (Scripts/item_card.lua), called by the item card parts of the graft victoryroaddeluxe_player_page.
+schema = 2
+
+# (item, charaStHdl) -> { passive, affinity, tiers = { { pieces, reward } }, page_names }: the item card's effect page
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_ITEM_PAGE"
+handler = "VictoryRoadDeluxe.ItemCard.Page"
+
+# (item, charaStHdl) -> { name, count, members, worn, also, title, title_any }: the item card's set page, nothing for an
+# item of no set
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_ITEM_SET"
+handler = "VictoryRoadDeluxe.ItemCard.Set"

@@ -36,7 +36,7 @@ local function NetOpen()
   N.full = false
 end
 
-function CmPages.hide_locked_zones()
+function VRFW_ContactMapPages.hide_locked_zones()
   if VIEW_ALL.on then
     return #MAP.zones
   end
@@ -89,23 +89,23 @@ local function OpenMap(i)
       zz.reqs = {}
     end
   end
-  CmPages.own = {}
-  CmPages.load_seen()
-  if #MAP.zones > 0 and not CmPages.direct and not CmPages.going and CmPages.hide_locked_zones() == 0 then
+  VRFW_ContactMapPages.own = {}
+  VRFW_ContactMapPages.load_seen()
+  if #MAP.zones > 0 and not VRFW_ContactMapPages.direct and not VRFW_ContactMapPages.going and VRFW_ContactMapPages.hide_locked_zones() == 0 then
     MAP = nil
     funcLuaCommand(C.SE, SE_NG)
     Message(Kit.text(T.TEAMS_NONE))
     return
   end
-  CmPages.all = CmPages.going == true
+  VRFW_ContactMapPages.all = VRFW_ContactMapPages.going == true
   LoadRecord()
-  CmPages.waive_signed()
+  VRFW_ContactMapPages.waive_signed()
   if MAP.kind == "network" then
     NetOpen()
     SetMode("network")
   elseif MAP.kind == "list" and #MAP.zones == 1 then
     zone = 1
-    members = MAP.pitch and CmPages.members(1) or ZoneMembers(1)
+    members = MAP.pitch and VRFW_ContactMapPages.members(1) or ZoneMembers(1)
     focus.grid = 1
     SetMode("grid")
   else
@@ -117,7 +117,7 @@ end
 
 local function OpenZone(z)
   zone = z
-  members = MAP.pitch and CmPages.members(z) or ZoneMembers(z)
+  members = MAP.pitch and VRFW_ContactMapPages.members(z) or ZoneMembers(z)
   focus.grid = 1
   for g, i in ipairs(members) do
     if MAP.nodes[i].kind == "player" and not IsSigned(i) then
@@ -137,10 +137,10 @@ local function OpenZone(z)
 end
 
 -- Opens one team page directly.
-function CmPages.open_direct()
-  local f = Call(@crc:CMND_VRFW_CONTACT_FIND@, SET.key, CmPages.direct)
+function VRFW_ContactMapPages.open_direct()
+  local f = Call(@crc:CMND_VRFW_CONTACT_FIND@, SET.key, VRFW_ContactMapPages.direct)
   if type(f) ~= "table" or f.map == nil then
-    Log("direct", "no team page for game", CmPages.direct)
+    Log("direct", "no team page for game", VRFW_ContactMapPages.direct)
     return false
   end
   for i, m in ipairs(SET.maps) do
@@ -149,7 +149,7 @@ function CmPages.open_direct()
       if MAP ~= nil and mode ~= "grid" and MAP.zones[f.zone] ~= nil then
         OpenZone(f.zone)
       end
-      Log("direct", "game", CmPages.direct, "map", f.map, "zone", f.zone)
+      Log("direct", "game", VRFW_ContactMapPages.direct, "map", f.map, "zone", f.zone)
       return MAP ~= nil
     end
   end
@@ -157,12 +157,12 @@ function CmPages.open_direct()
 end
 
 -- Opens a team page by its map and team (zone.team).
-function CmPages.open_page(map_key, team, all)
+function VRFW_ContactMapPages.open_page(map_key, team, all)
   for mi, m in ipairs(SET.maps) do
     if m.key == map_key then
-      CmPages.going = all
+      VRFW_ContactMapPages.going = all
       OpenMap(mi)
-      CmPages.going = false
+      VRFW_ContactMapPages.going = false
       if MAP == nil or MAP.key ~= map_key then
         return false
       end
@@ -180,7 +180,7 @@ function CmPages.open_page(map_key, team, all)
   return false
 end
 
-function CmPages.ghost_ask(i)
+function VRFW_ContactMapPages.ghost_ask(i)
   local n = MAP.nodes[i]
   local text = Kit.format(T.SOLD_AT, (n.sold_at or "") ~= "" and n.sold_at or Kit.text(T.UNKNOWN))
   local from_team = MAP.zones[zone] and MAP.zones[zone].team or nil
@@ -198,17 +198,17 @@ function CmPages.ghost_ask(i)
   if not go then
     return
   end
-  local from = {map = MAP.key, team = from_team, grid = focus.grid, all = CmPages.all}
-  if not CmPages.open_page(n.sold_map, n.sold_team, true) then
+  local from = {map = MAP.key, team = from_team, grid = focus.grid, all = VRFW_ContactMapPages.all}
+  if not VRFW_ContactMapPages.open_page(n.sold_map, n.sold_team, true) then
     Log("go", "no page", n.sold_map, n.sold_team, "for card", n.card)
-    CmPages.open_page(from.map, from.team, from.all)
+    VRFW_ContactMapPages.open_page(from.map, from.team, from.all)
     focus.grid = from.grid
     DrawAll()
     funcLuaCommand(C.SE, SE_NG)
     Message(text)
     return
   end
-  CmPages.trail[#CmPages.trail + 1] = from
+  VRFW_ContactMapPages.trail[#VRFW_ContactMapPages.trail + 1] = from
   for g, k in ipairs(members) do
     local m = MAP.nodes[k]
     local same = m.kind == "player" and m.card == n.card
@@ -221,17 +221,17 @@ function CmPages.ghost_ask(i)
     end
   end
   DrawAll()
-  Log("go", "card", n.card, "to", n.sold_map, n.sold_team, "from", from.map, from.team, "depth", #CmPages.trail)
+  Log("go", "card", n.card, "to", n.sold_map, n.sold_team, "from", from.map, from.team, "depth", #VRFW_ContactMapPages.trail)
 end
 
-function CmPages.go_back()
-  local from = table.remove(CmPages.trail)
-  if from == nil or not CmPages.open_page(from.map, from.team, from.all) then
+function VRFW_ContactMapPages.go_back()
+  local from = table.remove(VRFW_ContactMapPages.trail)
+  if from == nil or not VRFW_ContactMapPages.open_page(from.map, from.team, from.all) then
     return false
   end
   focus.grid = from.grid
   DrawAll()
-  Log("go back", from.map, from.team, "depth", #CmPages.trail)
+  Log("go back", from.map, from.team, "depth", #VRFW_ContactMapPages.trail)
   return true
 end
 
@@ -269,7 +269,7 @@ local function HubYield(on)
     Log("hub yield", tostring(on), "no parent menu")
     return
   end
-  local ok, err = pcall(funcLuaCommand, C.MENU_CALL, HUB.menu, "vrfw_hub_yield", on, MENU)
+  local ok, err = pcall(funcLuaCommand, C.MENU_CALL, HUB.menu, "VRFW_hub_yield", on, MENU)
   Log("hub yield", tostring(on), "menu", HUB.menu, tostring(ok), tostring(err))
 end
 
@@ -288,18 +288,18 @@ local function Leave(result)
   Close(result)
 end
 
-CmPages.leave = Leave
-CmPages.recruited = function()
+VRFW_ContactMapPages.leave = Leave
+VRFW_ContactMapPages.recruited = function()
   if MAP ~= nil and mode == "grid" then
     DrawAll()
   end
 end
 
 local function Back()
-  if mode == "grid" and #CmPages.trail > 0 and CmPages.go_back() then
+  if mode == "grid" and #VRFW_ContactMapPages.trail > 0 and VRFW_ContactMapPages.go_back() then
     return
   end
-  if CmPages.direct and mode ~= "shop" then
+  if VRFW_ContactMapPages.direct and mode ~= "shop" then
     Leave(0)                          -- opened on one team page by its hub: back to the hub
     return
   end
@@ -364,7 +364,7 @@ local function MoveGrid(dx, dy)
     return
   end
   if MAP.pitch then
-    local g = CmPages.pitch_move(dx, dy)
+    local g = VRFW_ContactMapPages.pitch_move(dx, dy)
     if g ~= nil then
       focus.grid = g
       funcLuaCommand(C.SE, SE_OK)

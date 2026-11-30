@@ -1,0 +1,51 @@
+# VRFW › game profiles › the format of a profile folder (docs/framework/game-build.md).
+# Every file starts with `type = "VRFW.GameProfile"` and `schema = 1`. Every entry is keyed by NAME (`System.Thing[.Part]`).
+type = "VRFW.GameProfile"
+schema = 1
+
+[file."build.toml"]
+keys = { label = "build name", sha1 = "SHA-1 of nie.exe (lower-case hex)", file_size = "size of nie.exe in bytes", time_date_stamp = "PE TimeDateStamp", size_of_image = "PE SizeOfImage", fit_signatures_percent = "percent of the function / site patterns a running image must hold at their recorded RVA to start", steam_build = "Steam build id (optional)", status = "supported", store_family = "SHA-1 keying the per-build save sidecars (default: sha1)", cpk_scheme = "aes | xor_crc32", lua = "the Lua build", note = "free text" }
+
+[file."functions.toml"]
+entry = "[[function]]"
+keys = { name = "System.Thing", pattern = "IDA pattern, exactly one match in .text", offset = "address = match + offset", rva = "the match RVA on this build (fast path + check)", arguments = "argument types", returns = "return type", steal = "bytes an inline hook moves (whole instructions, no wildcard)", caller_keeps = "volatile registers the function never writes and its callers keep live across it (a detour uses leaf_detour_entry!)", kept_off = "why the pattern has no match on v7.2.1 on purpose (an expected refusal)" }
+
+[file."sites.toml"]
+entry = "[[site]]"
+keys = { name = "System.Thing (the decision it changes)", kind = "call | mid | vtable | code | data", pattern = "IDA pattern", offset = "address = match + offset", rva = "match RVA", at = "the patched / hooked instruction, from the match (registry sites)", count = "identical copies expected (default 1)", expect = "the game's bytes at the address (hex, ?? any)", steal = "bytes moved by a hook", relocs = "[{ at, next }] displacements inside the stolen bytes", continue_at = "mid: where `skip` resumes", rip = "{ disp_off, next_ip_off, target_rva }: the operand naming a vtable", slot = "vtable slot", target_rva = "call: the RVA the call must reach", arguments = "argument types", returns = "return type" }
+
+[file."globals.toml"]
+entry = "[[global]], [[offset]]"
+keys = { name = "System.Thing", pattern = "the code holding the RIP operand (or `site`)", site = "a function / site whose code holds it", site_rva = "the code's match RVA", disp_off = "disp32 offset in the code", next_ip_off = "end of the instruction", rva = "the variable's RVA", value = "[[offset]]: a named constant of the code (pointer chain step)", aliases = "[[offset]]: the names mods used for it (ROOT_PARTY)" }
+
+[file."structs.toml"]
+entry = "[struct.<Name>], [[field]]"
+keys = { size = "bytes", stride = "array stride", fields = "{ Field = { at, type, from_code } }", pattern = "[[field]]: code using the field, its bytes wildcarded", capture = "[[field]]: disp8@N | disp32@N | imm8@N | imm16@N | imm32@N", adjust = "[[field]]: added to the captured value", known = "[[field]]: the value on this build" }
+
+[file."edits.toml"]
+entry = "[[edit]]"
+keys = { name = "System.Thing.What", site = "a [[site]] kind = code", write = "new bytes (hex) from the site's address" }
+
+[file."constants.toml"]
+entry = "[[constant]]"
+keys = { name = "Rules.Thing", sites = "every [[site]] holding the immediate", width = "u8 | u16 | u32 | i8 | i16 | i32", retail = "the game's value", max = "largest value every site can hold" }
+
+[file."capacity.toml"]
+entry = "[[immediate_table]]"
+keys = { name = "System.Thing", width = "u8 | u16 | u32", retail = "the game's value", max = "the largest value the framework writes", at = "the RVA of every immediate on this build (the list is the count lock)" }
+
+[file."vtables.toml"]
+entry = "[vtable.<Class>]"
+keys = { global = "the [[global]] that is the vtable", slots = "{ SlotName = index }" }
+
+[file."lua.toml"]
+entry = "[[point]], [[lua_function]], [[host]], [[command]]"
+keys = { name = "<stem>.<function>[.<What>] ([[command]]: CMND_*)", stem = "the retail Lua stem key", function = "[[point]]: the enclosing retail function (main = main chunk)", anchor = "[[point]]: the text the op edits (\"\" = bytecode_child: end of the main chunk)", occurrence = "[[point]]: 1 (default) = the anchor occurs exactly the op's count times; N > 1 = its N-th occurrence", fingerprint = "[[lua_function]]: fnv1a64:<16 hex> of the canonical prototype (docs/internal/lua-points.md §3)", source = "[[point]]: <op type>:<graft>, in_graft_text; [[lua_function]]: wraps | point | redefines | promotes:<graft>, host:<stem>; [[host]]: global:; [[command]]: crc:, grafts:", locals = "[[host]]: locals.<name> = { function, upvalue, upvalues, type }: a main-chunk local the host serves (an upvalue of that retail global)", unreachable = "[[host]]: main-chunk locals no global function reaches" }
+
+[file."addresses.toml"]
+entry = "[code], [global], [copies]"
+keys = { type = "VRFW.Addresses", schema = "1 (the format version)", build = "v7.2.1", code = "name = match RVA of a code signature", global = "name = RVA of a global variable", copies = "name = [the match RVA of every identical copy]" }
+
+[file."assets.toml"]
+entry = "[[asset]]"
+keys = { name = "System.Thing", kind = "shader | geometry | …", size = "bytes", crc32 = "CRC-32", sha1 = "SHA-1" }

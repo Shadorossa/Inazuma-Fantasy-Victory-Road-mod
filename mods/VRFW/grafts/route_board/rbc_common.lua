@@ -4,6 +4,7 @@ VRFW.route_board_commands.STEM = "vs_route_town_command_select_menu"
 VRFW.route_board_commands.LOCALS = {
   n2 = {function() return n2 end, function(v) n2 = v end},         -- the piece's save slot (statusFlagIndex)
   n4 = {function() return n4 end, function(v) n4 = v end},         -- the piece's game id
+  n6 = {function() return n6 end, function(v) n6 = v end},         -- the battle list's kind: 0 a match piece, 1 a gate piece
   n12 = {function() return n12 end, function(v) n12 = v end},      -- the parent menu (the board)
   t3 = {function() return t3 end, function(v) t3 = v end},         -- the menu's rows ({difficultyType, ...}, OnInit)
   flag = {function() return flag end, function(v) flag = v end},
@@ -42,6 +43,47 @@ end
 function VRFW.route_board_commands.guide(item, icons, texts, cmds)
 end
 
+VRFW.route_board_commands.ROWS = @crc:vsroute01_16_sub_list@
+-- The commands a row refresh leaves out: the row's open (it plays the row's open animation again) and, on the focused
+-- row, the focus flag and the cursor placement (the row already has both).
+VRFW.route_board_commands.OPEN_LAYER = @crc:CMND_OPEN_LAYER@
+VRFW.route_board_commands.SET_FOCUS = VRFW.commands.FOCUS_SET          -- (layer, instance, on)
+VRFW.route_board_commands.CURSOR_LOCATOR = VRFW.commands.SET_CURSOR_LOCATOR      -- (layer, cursor, instance, count)
+
+-- Runs fn(...) with the calls of each menu command of `skips` left out when skips[command](layer, at) answers true;
+-- answers fn's results.
+function VRFW.route_board_commands.without_commands(skips, fn, ...)
+  local menu = {}
+  for command, skip in pairs(skips) do
+    menu[command] = function(continue, ...)
+      local _, layer, at = ...
+      if skip(layer, at) then
+        return nil
+      end
+      return continue(...) -- the arguments as given (their count kept)
+    end
+  end
+  return VRFW.host.with_commands({ menu = menu }, fn, ...)
+end
+
+-- Sets battle row `instance` (0-based) up again from the menu's rows (t3) in place, for a mod that changed that row: the
+-- retail OnSetupLayer and every hook on it run without the row's closing CMND_OPEN_LAYER, so the row does not play its
+-- open animation again; on the focused row the retail OnChangeFocus runs again (button guide, level-sync icon) without
+-- its focus flag and cursor placement. Call only from OnInit, Step or another callback.
+function VRFW.route_board_commands.refresh_row(instance)
+  local C = VRFW.route_board_commands
+  local function this_row(layer, at)
+    return layer == C.ROWS and at == instance
+  end
+  local function rows(layer)
+    return layer == C.ROWS
+  end
+  C.without_commands({ [C.OPEN_LAYER] = this_row }, OnSetupLayer, C.ROWS, instance)
+  if VRFW.host.menu_command(VRFW.commands.FOCUS_INDEX, C.ROWS) == instance then
+    C.without_commands({ [C.SET_FOCUS] = rows, [C.CURSOR_LOCATOR] = rows }, OnChangeFocus, C.ROWS, instance)
+  end
+end
+
 function VRFW.route_board_commands.service_piece()
   if VRFW.node_menu == nil or VRFW.node_menu.menu_of_slot == nil or VRFW.route_board_commands == nil or VRFW.route_board_commands.L == nil then
     return false
@@ -51,7 +93,19 @@ function VRFW.route_board_commands.service_piece()
 end
 
 VRFW.route_board_commands.panel = VRFW.route_board_commands.panel or {extra = 0, bands = {}}
-VRFW.route_board_commands.GEOMETRY = {FIRST_ROW_MID_Y = 442, ROW_STEP = 70, ROW_HALF_HEIGHT = 30, PANEL_MID_X = 436}
+-- The battle list as placed: a match piece's list (vsroute01_15c) has its first row's centre line at screen y 442; a gate
+-- piece's list (vsroute01_15d) places its rows 40 px lower (its first row locator _atc_list01 at 69 px under the list's
+-- origin, the match list's at 29), so ROW_SHIFT gives that offset per list kind.
+VRFW.route_board_commands.GEOMETRY = {FIRST_ROW_MID_Y = 442, ROW_STEP = 70, ROW_HALF_HEIGHT = 30, PANEL_MID_X = 436,
+  ROW_SHIFT = {[0] = 0, [1] = 40}}
+
+-- Returns the screen y (1920 x 1080, y down) of the centre line of battle row `index` (from 1) in the list as placed (its
+-- kind's layout: a match or a gate piece).
+function VRFW.route_board_commands.row_mid_y(index)
+  local g = VRFW.route_board_commands.GEOMETRY
+  local kind = VRFW.route_board_commands.panel.kind
+  return g.FIRST_ROW_MID_Y + (g.ROW_SHIFT[kind] or 0) + g.ROW_STEP * (math.max(index or 1, 1) - 1)
+end
 
 function VRFW.route_board_commands.list_layer(layer, kind, rows)
   local p = VRFW.route_board_commands.panel
@@ -133,8 +187,7 @@ end
 
 function VRFW.route_board_commands.panel_band_top(id)
   local p = VRFW.route_board_commands.panel
-  local g = VRFW.route_board_commands.GEOMETRY
-  local y = g.FIRST_ROW_MID_Y + g.ROW_STEP * (math.max(p.rows or 1, 1) - 1) + g.ROW_HALF_HEIGHT
+  local y = VRFW.route_board_commands.row_mid_y(p.rows) + VRFW.route_board_commands.GEOMETRY.ROW_HALF_HEIGHT
   local own = VRFW.route_board_commands.band_order(p, id)
   local seen = {[id] = true}
   for _, list in ipairs({p.bands or {}, p.reserved or {}}) do

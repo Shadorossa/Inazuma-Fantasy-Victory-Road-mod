@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04011820"  # Saul Hermit
+moves = [
+  { move = 0x3C843987, level = 1 },                         # Flurry Dash
+  { move = 0x035C1112, level = 17 },                        # Gungnir
+  { move = 0x5739C70C, level = 44 },                        # Guided Collide
+  { move = 0xD9BB22A7, level = 48 },                        # Air Ride
+]
+
+[[edit.cards]]
+id = 0xC28FAC2B  # MF/FW · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 153, control = 311, technique = 215, pressure = 136, physical = 196, intelligence = 219, agility = 194, freedom = 381 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c04011820_damp_powder"
+blocks = ["go_techniquepower_self_shoot_4", "go_card_c04011820"]
+icon = "VictoryRoadDeluxe.passive_shoot_self"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04011820"
+passive = "c04011820_damp_powder"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04011820"
+tags = ["cannon", "acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04011820"
+passive = "signature_c04011820"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04011820"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Damp Powder[C]\\n[CPASSIVE01]Shot[C] power [CPASSIVE01]+4%[C]"
+description.es = "[CPASSIVE01]Pólvora mojada[C]\\nPoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+4 %[C]"
+description.fr = "[CPASSIVE01]Poudre mouillée[C]\\nPuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+4 %[C]"
+description.de = "[CPASSIVE01]Nasses Pulver[C]\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+4 %[C]"
+description.it = "[CPASSIVE01]Polvere bagnata[C]\\nPotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+4%[C]"
+description.pt = "[CPASSIVE01]Pólvora molhada[C]\\nPoder de [CPASSIVE01]remate[C] [CPASSIVE01]+4%[C]"
+description.ja = "[CPASSIVE01]湿った火薬[C]\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]"
+description.zh_hans = "[CPASSIVE01]受潮火药[C]\\n[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]"
+description.zh_hant = "[CPASSIVE01]受潮火藥[C]\\n[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]"

@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11210140"  # Pharos Radris
+moves = [
+  { move = 0x1FA91CF4, level = 13 },                        # Negative Feedback
+  { move = 0x7BC5D9F0, level = 20 },                        # Rotary Sander
+  { move = 0x2D9F7E76, level = 30 },                        # Breath Taker
+  { move = 0xB8A509A7, level = 30 },                        # Asterocks
+]
+
+[[edit.cards]]
+id = 0xF0E2D975  # GK/MF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 258, control = 207, technique = 205, pressure = 212, physical = 254, intelligence = 220, agility = 235, freedom = 251 }
+cells = { rogue_rarity = 3 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11210140_contagious_save"
+blocks = ["ievr_b_when_keeper_save_by_self", "ievr_b_tension_2", "ievr_b_card_c11210140"]
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11210140"
+passive = "c11210140_contagious_save"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11210140"
+tags = ["wall", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11210140"
+passive = "signature_c11210140"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11210140"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Contagious Save[C]\\nOn making a save: team tension [CPASSIVE01]+2[C]"
+description.es = "[CPASSIVE01]Salvada que contagia[C]\\nAl hacer una parada: tensión del equipo [CPASSIVE01]+2[C]"
+description.fr = "[CPASSIVE01]Arrêt contagieux[C]\\nEn faisant un arrêt : tension de son équipe [CPASSIVE01]+2[C]"
+description.de = "[CPASSIVE01]Ansteckende Parade[C]\\nBei einer Parade: Spannung seines Teams [CPASSIVE01]+2[C]"
+description.it = "[CPASSIVE01]Parata contagiosa[C]\\nQuando fa una parata:\\ntensione della sua squadra [CPASSIVE01]+2[C]"
+description.pt = "[CPASSIVE01]Defesa contagiante[C]\\nAo fazer uma defesa: tensão da sua equipa [CPASSIVE01]+2[C]"
+description.ja = "[CPASSIVE01]伝染するセーブ[C]\\nセーブ時：自チームのテンション[CPASSIVE01]+2[C]"
+description.zh_hans = "[CPASSIVE01]鼓舞人心的扑救[C]\\n扑救成功时：己方的气势[CPASSIVE01]+2[C]"
+description.zh_hant = "[CPASSIVE01]鼓舞人心的撲救[C]\\n撲救成功時：己方的氣勢[CPASSIVE01]+2[C]"

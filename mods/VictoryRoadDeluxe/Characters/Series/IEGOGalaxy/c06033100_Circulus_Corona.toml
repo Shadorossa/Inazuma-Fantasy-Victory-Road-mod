@@ -1,0 +1,119 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c06033100"  # Circulus Corona
+
+[[edit.cards]]
+id = 0xB83E7FE4  # FW/MF · fire
+moves = [
+    { move = 0xCD391C9D, level = 12 },                      # Loyal Heart Shot
+    { move = 0x7D536206, level = 25 },                      # Atlas Sword
+    { move = 0xDAC3A5F6, level = 47 },                      # Big Bang
+    { move = 0xFF0F7E1F, level = 75 },                      # Galactic GigaFall
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0xBE333B90, level = 20 },                      # wso000310
+  ]
+rank = 3
+growth = "normal"
+stats = { kick = 356, control = 265, technique = 269, pressure = 190, physical = 166, intelligence = 234, agility = 177, freedom = 231 }
+cells = { rogue_rarity = 3 }
+
+[[edit.cards]]
+id = 0x06864400  # special card, list of card 0xB83E7FE4
+moves = [
+    { move = 0xCD391C9D, level = 12 },                      # Loyal Heart Shot
+    { move = 0x7D536206, level = 25 },                      # Atlas Sword
+    { move = 0xDAC3A5F6, level = 47 },                      # Big Bang
+    { move = 0xFF0F7E1F, level = 75 },                      # Galactic GigaFall
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0xBE333B90, level = 43 },                      # wso000310
+  ]
+
+[[edit.cards]]
+id = 0x2F4EF0F2  # special card, list of card 0xB83E7FE4
+moves = [
+    { move = 0xCD391C9D, level = 12 },                      # Loyal Heart Shot
+    { move = 0x7D536206, level = 25 },                      # Atlas Sword
+    { move = 0xDAC3A5F6, level = 47 },                      # Big Bang
+    { move = 0xFF0F7E1F, level = 75 },                      # Galactic GigaFall
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0xBE333B90, level = 43 },                      # wso000310
+  ]
+
+[[edit.cards]]
+id = 0x34AA9B59  # special card, list of card 0xB83E7FE4
+moves = [
+    { move = 0xCD391C9D, level = 12 },                      # Loyal Heart Shot
+    { move = 0x7D536206, level = 25 },                      # Atlas Sword
+    { move = 0xDAC3A5F6, level = 47 },                      # Big Bang
+    { move = 0xFF0F7E1F, level = 75 },                      # Galactic GigaFall
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0xBE333B90, level = 43 },                      # wso000310
+  ]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c06033100_loyal_heart"
+blocks = ["gx_ares_when_goal_by_teammate", "gx_ares_by_big_bang", "gx_ares_stack_max2_0s_per_half", "gx_ares_tension_3", "gx_ares_card_c06033100"]
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06033100"
+passive = "c06033100_loyal_heart"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06033100"
+tags = ["captain", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.By]]
+id = "gx_ares_by_big_bang"
+trait = "gx_ares_trait_big_bang"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06033100"
+passive = "signature_c06033100"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06033100"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Loyal Heart[C]\\nWhen a teammate from [CPASSIVE01]Big Bang[C] scores:\\nteam tension [CPASSIVE01]+3[C] (stacks up to 2 times per half)"
+description.es = "[CPASSIVE01]Corazón leal[C]\\nCuando un aliado de [CPASSIVE01]Big Bang[C] marca:\\ntensión del equipo [CPASSIVE01]+3[C] (acumulable hasta 2 veces por parte)"
+description.fr = "[CPASSIVE01]Cœur loyal[C]\\nQuand un allié de [CPASSIVE01]Big Bang[C] marque :\\ntension de son équipe [CPASSIVE01]+3[C] (cumulable jusqu'à 2 fois par mi-temps)"
+description.de = "[CPASSIVE01]Treues Herz[C]\\nWenn ein Mitspieler von [CPASSIVE01]Urknall[C] ein Tor schießt:\\nSpannung seines Teams [CPASSIVE01]+3[C] (bis zu 2× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Cuore leale[C]\\nQuando un alleato di [CPASSIVE01]Big Bang[C] segna:\\ntensione della sua squadra [CPASSIVE01]+3[C] (cumulabile fino a 2 volte per tempo)"
+description.pt = "[CPASSIVE01]Coração leal[C]\\nQuando um aliado de [CPASSIVE01]Big Bang[C] marca:\\ntensão da sua equipa [CPASSIVE01]+3[C] (acumulável até 2 vezes por parte)"
+description.ja = "[CPASSIVE01]忠義の心[C]\\n[CPASSIVE01]ビッグバン[C]の味方のゴール時：自チームのテンション[CPASSIVE01]+3[C]\\n（ハーフごとに最大2回累積）"
+description.zh_hans = "[CPASSIVE01]忠诚之心[C]\\n[CPASSIVE01]大爆炸[C]的队友进球时：己方的气势[CPASSIVE01]+3[C]\\n（每半场最多叠加2次）"
+description.zh_hant = "[CPASSIVE01]忠誠之心[C]\\n[CPASSIVE01]大霹靂[C]的隊友進球時：己方的氣勢[CPASSIVE01]+3[C]\\n（每半場最多疊加2次）"

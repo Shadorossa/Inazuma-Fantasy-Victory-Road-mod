@@ -1,0 +1,15 @@
+type = "VRFW.Match.Drop"
+schema = 1
+
+# The training beans are out of the game (owner 2026-11-28), always while VRD is active. With `all_sources` and no
+# mode keys the build takes them out of the match drops, prizes, chest tables and the reward tables of VRFW's
+# [config.item.removed_items] (trophies, quests, mail, data file presents), and the run time refuses every other grant.
+# `hidden`: no shop sells them and no item list shows the copies a save holds (docs/framework/drops.md §6b). The saves
+# keep those copies: without VRD they show again. The bean effects and menus are off in Characters/Training.
+# A drop, chest or prize table that only gives beans gives Passion Points instead (`fallback`), as the achievement
+# rewards do for a bean (Modes/Achievements/Tables/trophy_config.toml): no table is left giving beans.
+[[remove]]
+categories = ["stat_beans"]
+all_sources = true
+hidden = true
+fallback = "tk_bb000001"

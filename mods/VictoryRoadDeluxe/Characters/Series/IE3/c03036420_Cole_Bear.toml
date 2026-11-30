@@ -1,0 +1,76 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03036420"  # Cole Bear
+moves = [
+  { move = 0xA7B451B3, level = 20 },                        # Paladin Strike
+  { move = 0x695A4A6F, level = 27 },                        # Magic
+  { move = 0xB3BD79DA, level = 32 },                        # Patriot Shot
+  { move = 0x105C91A7, level = 44 },                        # Slingshot
+]
+
+[[edit.cards]]
+id = 0xE9250018  # MF/FW · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 180, control = 251, technique = 238, pressure = 205, physical = 149, intelligence = 221, agility = 178, freedom = 346 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03036420_strategy_of_the_mountain"
+blocks = ["ie3_stat_team_technique_3_striker", "ie3_card_c03036420"]
+icon = "VictoryRoadDeluxe.passive_technique_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03036420"
+passive = "c03036420_strategy_of_the_mountain"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03036420"
+tags = ["brain", "divine"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Stat]]
+id = "ie3_stat_team_technique_3_striker"
+value = 3
+mode = "percent"
+stats = ["technique"]
+target = "team"
+trait = "ie3_trait_striker"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03036420"
+passive = "signature_c03036420"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03036420"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Strategy of the Mountain[C]\\nTechnique [CPASSIVE01]+3%[C] for every «Striker» teammate"
+description.es = "[CPASSIVE01]Estrategia de la montaña[C]\\nTécnica [CPASSIVE01]+3 %[C] para cada compañero «Goleador»"
+description.fr = "[CPASSIVE01]Stratégie de la montagne[C]\\nTechnique [CPASSIVE01]+3 %[C] pour chaque coéquipier «Buteur»"
+description.de = "[CPASSIVE01]Strategie des Berges[C]\\nTechnik [CPASSIVE01]+3 %[C] für jeden «Torjäger»-Mitspieler"
+description.it = "[CPASSIVE01]Strategia della montagna[C]\\nTecnica [CPASSIVE01]+3%[C] per ogni compagno «Bomber»"
+description.pt = "[CPASSIVE01]Estratégia da montanha[C]\\nTécnica [CPASSIVE01]+3%[C] para cada colega «Goleador»"
+description.ja = "[CPASSIVE01]山の戦略[C]\\n「ストライカー」の味方全員のテクニック[CPASSIVE01]+3％[C]"
+description.zh_hans = "[CPASSIVE01]山之战略[C]\\n所有「射手」的队友的技术[CPASSIVE01]+3%[C]"
+description.zh_hant = "[CPASSIVE01]山之戰略[C]\\n所有「射手」的隊友的技術[CPASSIVE01]+3%[C]"

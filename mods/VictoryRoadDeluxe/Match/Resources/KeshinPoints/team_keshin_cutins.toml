@@ -1,0 +1,13 @@
+type = "VRFW.Hissatsu"
+if_option = "keshin_points"
+schema = 3
+
+# Team keshin summons: the aura row plays the every-participant summon event (Animations/team_keshin_summons.toml).
+
+[[VRFW.HissatsuAura]]
+aura = "wks00300"  # Griffin: ev80_00040 -> ev80_80300 (3 players)
+cells = { event = { crc = "ev80_80300" } }
+
+[[VRFW.HissatsuAura]]
+aura = "wks00240"  # Arthur: ev80_00060 -> ev80_80240 (2 players)
+cells = { event = { crc = "ev80_80240" } }

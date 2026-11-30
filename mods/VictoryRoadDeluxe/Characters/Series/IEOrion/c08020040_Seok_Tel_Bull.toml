@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c08020040"  # Seok Tel-bull
+moves = [
+  { move = 0x7CACF0B0, level = 13 },                        # Horn Train
+  { move = 0x41F3CDC2, level = 20 },                        # Scorching Tackle
+  { move = 0x6ADE9E01, level = 30 },                        # Illusory Ball
+  { move = 0x734EB913, level = 38 },                        # Bullseye Blaze
+]
+
+[[edit.cards]]
+id = 0xA27A2DD4  # MF/DF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 255, control = 242, technique = 239, pressure = 186, physical = 158, intelligence = 220, agility = 185, freedom = 259 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Seok Tel-bull: Matador's Cape
+[[edit.embed.add]]
+id = "c08020040_matador_s_cape"
+blocks = ["orion_other_count_trickster_team_max4", "orion_other_stat_opponents_control_minus1", "orion_other_card_c08020040"]
+icon = "VictoryRoadDeluxe.passive_control_rival_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c08020040"
+passive = "c08020040_matador_s_cape"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c08020040"
+tags = ["trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "orion_other_card_c08020040"
+passive = "signature_c08020040"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c08020040"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Matador's Cape[C]\\nPer «Trickster» teammate on the pitch:\\ncontrol [CPASSIVE01]-1%[C] for the whole rival team (max 4)"
+description.es = "[CPASSIVE01]Capote[C]\\nPor cada compañero «Ilusionista» en el campo:\\ncontrol [CPASSIVE01]-1 %[C] para todo el equipo rival (máx. 4)"
+description.fr = "[CPASSIVE01]Cape du matador[C]\\nPar coéquipier «Illusionniste» sur le terrain :\\ncontrôle [CPASSIVE01]-1 %[C] pour toute l'équipe adverse (max 4)"
+description.de = "[CPASSIVE01]Capa des Toreros[C]\\nPro «Trickser»-Mitspieler auf dem Platz:\\nKontrolle [CPASSIVE01]-1 %[C] für das ganze gegnerische Team (max. 4)"
+description.it = "[CPASSIVE01]Cappa del torero[C]\\nPer ogni compagno «Illusionista» in campo:\\ncontrollo [CPASSIVE01]-1%[C] per tutta la squadra avversaria (max 4)"
+description.pt = "[CPASSIVE01]Capa do toureiro[C]\\nPor cada colega «Ilusionista» em campo:\\ncontrolo [CPASSIVE01]-1%[C] para toda a equipa adversária (máx. 4)"
+description.ja = "[CPASSIVE01]闘牛士のマント[C]\\nピッチ上の「トリックスター」の味方1人につき：\\n相手チーム全員のコントロール[CPASSIVE01]-1％[C]（最大4人）"
+description.zh_hans = "[CPASSIVE01]斗牛士披风[C]\\n场上每有1名「幻术师」的队友：对方全队控球[CPASSIVE01]-1%[C]\\n（最多4名）"
+description.zh_hant = "[CPASSIVE01]鬥牛士披風[C]\\n場上每有1名「幻術師」的隊友：對方全隊控球[CPASSIVE01]-1%[C]\\n（最多4名）"

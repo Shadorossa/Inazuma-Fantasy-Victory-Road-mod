@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04002430"  # Daffyd Blayne
+moves = [
+  { move = 0x0E0A3F7A, level = 1 },                         # Spatial Portal
+  { move = 0x5DA7EA06, level = 22 },                        # Boomerang Bluff
+  { move = 0xCABBA212, level = 26 },                        # Menacing Glare
+  { move = 0x7D6E9A87, level = 65 },                        # The Wall
+]
+
+[[edit.cards]]
+id = 0xFD5BE250  # DF/MF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 186, control = 243, technique = 194, pressure = 185, physical = 231, intelligence = 300, agility = 163, freedom = 221 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c04002430_stern_frown"
+blocks = ["go_count_striker_opponents_max3", "go_techniquepower_self_block_4", "go_card_c04002430"]
+icon = "VictoryRoadDeluxe.passive_block_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04002430"
+passive = "c04002430_stern_frown"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04002430"
+tags = ["wall", "rookie"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04002430"
+passive = "signature_c04002430"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04002430"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Stern Frown[C]\\nPer «Striker» opponent on the pitch:\\n[CPASSIVE01]block[C] power [CPASSIVE01]+4%[C] (max 3)"
+description.es = "[CPASSIVE01]Ceño fruncido[C]\\nPor cada rival «Goleador» en el campo:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+4 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Sourcils froncés[C]\\nPar adversaire «Buteur» sur le terrain :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+4 %[C] (max 3)"
+description.de = "[CPASSIVE01]Finstere Miene[C]\\nPro «Torjäger»-Gegner auf dem Platz:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+4 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Cipiglio[C]\\nPer ogni avversario «Bomber» in campo:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+4%[C] (max 3)"
+description.pt = "[CPASSIVE01]Cenho franzido[C]\\nPor cada adversário «Goleador» em campo:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+4%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]しかめっ面[C]\\nピッチ上の「ストライカー」の相手1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]紧锁眉头[C]\\n场上每有1名「射手」的对手：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]緊鎖眉頭[C]\\n場上每有1名「射手」的對手：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"

@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03038800"  # Sunil Rahman
+moves = [
+  { move = 0xB01D1B68, level = 9 },                         # Power Spike
+  { move = 0x7BC5D9F0, level = 29 },                        # Rotary Sander
+  { move = 0xA7157B91, level = 47 },                        # Power Shield
+  { move = 0xF2CB0879, level = 72 },                        # Mugen the Hand
+]
+
+[[edit.cards]]
+id = 0x32D6ECCD  # GK/MF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 205, control = 204, technique = 181, pressure = 204, physical = 213, intelligence = 196, agility = 258, freedom = 339 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03038800_armor_of_ardor"
+blocks = ["ie3_present_captain_team", "ie3_techniquepower_self_catch_10", "ie3_card_c03038800"]
+icon = "VictoryRoadDeluxe.passive_catch_self_present"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03038800"
+passive = "c03038800_armor_of_ardor"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03038800"
+tags = ["wall", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03038800"
+passive = "signature_c03038800"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03038800"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Armor of Ardor[C]\\nWith a «Captain» teammate on the pitch:\\n[CPASSIVE01]catch[C] power [CPASSIVE01]+10%[C]"
+description.es = "[CPASSIVE01]Coraza del ardor[C]\\nCon un compañero «Capitán» en el campo:\\npoder de [CPASSIVE01]parada[C] [CPASSIVE01]+10 %[C]"
+description.fr = "[CPASSIVE01]Cuirasse de l'ardeur[C]\\nAvec un coéquipier «Capitaine» sur le terrain :\\npuissance de [CPASSIVE01]arrêt[C] [CPASSIVE01]+10 %[C]"
+description.de = "[CPASSIVE01]Panzer der Inbrunst[C]\\nMit einem «Kapitän»-Mitspieler auf dem Platz:\\n[CPASSIVE01]Fang[C]-Stärke [CPASSIVE01]+10 %[C]"
+description.it = "[CPASSIVE01]Corazza dell'ardore[C]\\nCon un compagno «Capitano» in campo:\\npotenza di [CPASSIVE01]parata[C] [CPASSIVE01]+10%[C]"
+description.pt = "[CPASSIVE01]Couraça do ardor[C]\\nCom um colega «Capitão» em campo:\\npoder de [CPASSIVE01]defesa[C] [CPASSIVE01]+10%[C]"
+description.ja = "[CPASSIVE01]灼熱の鎧[C]\\n「キャプテン」の味方がピッチにいる間：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+10％[C]"
+description.zh_hans = "[CPASSIVE01]灼热之铠甲[C]\\n场上有「队长」的队友时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+10%[C]"
+description.zh_hant = "[CPASSIVE01]灼熱之鎧甲[C]\\n場上有「隊長」的隊友時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+10%[C]"

@@ -1,0 +1,74 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01002310"  # Greg Bernard
+moves = [
+  { move = 0x49529150, level = 1 },                         # Snake Shot
+  { move = 0x01DB04F5, level = 19 },                        # Defence Scan
+  { move = 0x0710C61E, level = 38 },                        # Perimeter Zone
+  { move = 0xB3BD79DA, level = 44 },                        # Patriot Shot
+]
+
+[[edit.cards]]
+id = 0x981AB9F0  # FW/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 185, control = 293, technique = 300, pressure = 162, physical = 173, intelligence = 227, agility = 161, freedom = 263 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Greg Bernard: Water Serpent
+[[edit.embed.add]]
+id = "c01002310_water_serpent"
+blocks = ["ie1_move_whs00120", "ie1_techniquepower_team_10", "ie1_card_c01002310"]
+icon = "VictoryRoadDeluxe.passive_mountain_team"
+element = "mountain"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01002310"
+passive = "c01002310_water_serpent"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01002310"
+tags = ["striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Move]]
+id = "ie1_move_whs00120"
+moves = ["whs00120"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01002310"
+passive = "signature_c01002310"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01002310"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Water Serpent[C]\\nPower of [CR]Snake Shot[C] [CPASSIVE01]+10%[C] for the whole team"
+description.es = "[CPASSIVE01]Serpiente de agua[C]\\nPoder de [CR]Remate serpiente[C] [CPASSIVE01]+10 %[C]\\npara todo el equipo"
+description.fr = "[CPASSIVE01]Serpent d'eau[C]\\nPuissance de [CR]Souffle du serpent[C] [CPASSIVE01]+10 %[C]\\npour toute l'équipe"
+description.de = "[CPASSIVE01]Wasserschlange[C]\\nStärke von [CR]Schlangenschuss[C] [CPASSIVE01]+10 %[C]\\nfür das ganze Team"
+description.it = "[CPASSIVE01]Serpente d'acqua[C]\\nPotenza di [CR]Tiro del Serpente[C] [CPASSIVE01]+10%[C]\\nper tutta la squadra"
+description.pt = "[CPASSIVE01]Serpente d'água[C]\\nPoder de [CR]Chute da Serpente[C] [CPASSIVE01]+10%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]水の蛇[C]\\nチーム全員の[CR]スネークショット[C]の威力[CPASSIVE01]+10％[C]"
+description.zh_hans = "[CPASSIVE01]水蛇[C]\\n全队[CR]蛇行弧射[C]的威力[CPASSIVE01]+10%[C]"
+description.zh_hant = "[CPASSIVE01]水蛇[C]\\n全隊[CR]蛇行射門[C]的威力[CPASSIVE01]+10%[C]"

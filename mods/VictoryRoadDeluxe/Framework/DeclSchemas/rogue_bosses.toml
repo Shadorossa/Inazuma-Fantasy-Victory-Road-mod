@@ -1,0 +1,69 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema of the VictoryRoadDeluxe.Rogue.Boss type: `vrfw check` validates its files with it and the ModManager draws their forms from it.
+schema = 1
+
+[[add]]
+id = "VictoryRoadDeluxe.Rogue.Boss"
+label = "Bosses and special rivals"
+label_es = "Jefes y rivales especiales"
+doc = "The special rivals, elite and gate fights of a run and when they appear."
+doc_es = "Los rivales especiales y los combates de élite y de puerta de una partida, y cuándo aparecen."
+
+[add.entry.Boss]
+entry_table = "boss"
+single = true
+special_chance = { type = "number" }
+special_level_bonus = { type = "int" }
+
+[add.entry.Epic]
+entry_table = "epic"
+single = true
+enabled = { type = "bool" }
+from_phase = { type = "int" }
+chance = { type = "number" }
+level_offset = { type = "int" }
+minor_weight = { type = "number" }
+special_weight = { type = "number" }
+
+[add.entry.Gate]
+entry_table = "gate"
+single = true
+enabled = { type = "bool" }
+from_phase = { type = "int" }
+chance = { type = "number" }
+level_offset = { type = "int" }
+emblematic_weight = { type = "number" }
+special_weight = { type = "number" }
+
+[add.entry.Ladder]
+entry_table = "ladder"
+single = true
+levels = { type = "ints" }
+template_game = { type = "string" }
+stadium = { type = "int" }
+
+[add.entry.Tags]
+entry_table = "tags"
+single = true
+boss_only = { type = "strings" }
+minor = { type = "strings" }
+
+[add.entry.Special]
+entry_table = "special"
+id = { type = "name", required = true }
+team = { type = "string", required = true, ref = "team" }
+rival = { type = "string", required = true }
+emblem = { type = "int", required = true }
+roles = { type = "strings", required = true }
+tags = { type = "strings", required = true }
+min_phase = { type = "int", required = true }
+weight = { type = "number", required = true }
+level_bonus = { type = "int" }
+rules = { type = "string", required = true }
+source = { type = "string", required = true }
+stadium = { type = "int" }
+requires_defeated = { type = "strings" }
+
+[add.entry.File]
+file_root = true
+requires_scope = { type = "string" }

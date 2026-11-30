@@ -1,0 +1,74 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01001160"  # Ollie Webb
+moves = [
+  { move = 0x01DB04F5, level = 25 },                        # Defence Scan
+  { move = 0x0F703132, level = 35 },                        # Black Magic
+  { move = 0x28B0E96F, level = 42 },                        # Heavy Mettle
+  { move = 0x60397CCA, level = 51 },                        # Cross Drive
+]
+
+[[edit.cards]]
+id = 0xC66A54B7  # DF/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 138, control = 204, technique = 200, pressure = 205, physical = 288, intelligence = 251, agility = 213, freedom = 301 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Ollie Webb: Net Tracker
+[[edit.embed.add]]
+id = "c01001160_net_tracker"
+blocks = ["ie1_count_who00130_whd00140_team_max3", "ie1_tensioncost_opponents_2", "ie1_card_c01001160"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_rival_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01001160"
+passive = "c01001160_net_tracker"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01001160"
+tags = ["brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.TensionCost]]
+id = "ie1_tensioncost_opponents_2"
+percent = 2
+target = "opponents"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01001160"
+passive = "signature_c01001160"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01001160"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Net Tracker[C]\\nPer teammate carrying [CR]Attack Scan[C] and [CR]Defence Scan[C] on the pitch:\\ntension cost [CPASSIVE01]+2%[C] for the whole rival team (max 3)"
+description.es = "[CPASSIVE01]Rastreador de red[C]\\nPor cada compañero con [CR]Escáner ataque[C] y [CR]Escáner defensa[C] en el campo:\\ncoste de tensión [CPASSIVE01]+2 %[C] para todo el equipo rival (máx. 3)"
+description.fr = "[CPASSIVE01]Traqueur de réseau[C]\\nPar coéquipier avec [CR]Scanner attaque[C] et [CR]Scanner défense[C] sur le terrain :\\ncoût de tension [CPASSIVE01]+2 %[C] pour toute l'équipe adverse (max 3)"
+description.de = "[CPASSIVE01]Netzspürer[C]\\nPro Mitspieler mit [CR]Superscan[C] und [CR]Superscan[C] auf dem Platz:\\nSpannungskosten [CPASSIVE01]+2 %[C] für das ganze gegnerische Team (max. 3)"
+description.it = "[CPASSIVE01]Tracciatore di rete[C]\\nPer ogni compagno con [CR]Scan Offensivo[C] e [CR]Scan Difensivo[C] in campo:\\ncosto tensione [CPASSIVE01]+2%[C] per tutta la squadra avversaria (max 3)"
+description.pt = "[CPASSIVE01]Rastreador de rede[C]\\nPor cada colega com [CR]Escâner Ofensivo[C] e [CR]Escâner Defensivo[C] em campo:\\ncusto de tensão [CPASSIVE01]+2%[C] para toda a equipa adversária (máx. 3)"
+description.ja = "[CPASSIVE01]ネットトラッカー[C]\\nピッチ上の[CR]スーパースキャン[C]と[CR]スーパースキャン[C]を持つの味方1人につき：\\n相手チーム全員のテンション消費[CPASSIVE01]+2％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]网络追踪者[C]\\n场上每有1名持有[CR]超级扫描[C]和[CR]超级扫描[C]的队友：\\n对方全队气势消耗[CPASSIVE01]+2%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]網路追蹤者[C]\\n場上每有1名持有[CR]超級掃描[C]和[CR]超級掃描[C]的隊友：\\n對方全隊氣勢消耗[CPASSIVE01]+2%[C]（最多3名）"

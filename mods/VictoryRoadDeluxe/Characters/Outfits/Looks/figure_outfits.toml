@@ -1,0 +1,18 @@
+type = "VRFW.Look"
+schema = 2
+
+# Clothes that reproduce an SD figure's outfit on the normal body, as a kit (uniform_config), the look its outfit names
+# (Items/Outfits/figure_outfits.toml). Built by the author from the game files and shipped frozen (the builder stays in
+# the scratch repo: research/scripts/vrd_sd_cafe_outfit_build.py; docs/plans/mods/victoryroaddeluxe-outfits.md).
+# The files are named u<number of the card's row> (Characters/Outfits/Looks/outfit_wearer_skin/u90021500 for c90021500), the shape of the
+# game's own clothes: the game names a clothes model's miniface bust after its texture file, and a texture stem without
+# "_" gives the bust <stem>_l.g4tx, kept in the card's folder (Characters/Series/IESD/<card>/Uniform/); a longer stem with
+# "_" would share one bust with every other.
+# Each row is the retail sailor uniform's group-1 variant row with the socks (skin) texture of the uniform's first row,
+# _uniform/sk000301/sk000301_10.g4tx: the game takes the empty textures of a variant row from its model's first row, and
+# a model's first row must name them (an empty one draws nothing, so the card showed only its head).
+
+# His card's face icon is Edgar's own (the figure wears no hat).
+[[VRFW.LookSprite]]
+face = "c90030900"
+from = "c03030900"

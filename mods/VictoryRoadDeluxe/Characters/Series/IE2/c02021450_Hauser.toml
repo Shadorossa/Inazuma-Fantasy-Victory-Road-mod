@@ -1,0 +1,75 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c02021450"  # Hauser
+moves = [
+  { move = 0x28B0E96F, level = 1 },                         # Heavy Mettle
+  { move = 0x3069B219, level = 38 },                        # Super Sumo Stomp
+  { move = 0x29728358, level = 51 },                        # Planet Shield
+  { move = 0x1B854A64, level = 60 },                        # Cosmic Blast
+]
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 212, control = 190, technique = 208, pressure = 248, physical = 255, intelligence = 293, agility = 193, freedom = 242 }
+
+[[edit.cards]]
+id = 0xA0A48C62  # a game card Victory Road Deluxe does not change: its INAROGUE tier
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Hauser: Heavy Gravity
+[[edit.embed.add]]
+id = "c02021450_heavy_gravity"
+blocks = ["ie2_holder_speedster_opponents", "ie2_move_whd00360", "ie2_techniquepower_self_15", "ie2_card_c02021450"]
+icon = "VictoryRoadDeluxe.passive_fire_self_ball"
+element = "mountain"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02021450"
+passive = "c02021450_heavy_gravity"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02021450"
+tags = ["beast", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Move]]
+id = "ie2_move_whd00360"
+moves = ["whd00360"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02021450"
+passive = "signature_c02021450"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02021450"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Heavy Gravity[C]\\nWhile a «Speedster» opponent has the ball:\\npower of [CR]Super Sumo Stomp[C] [CPASSIVE01]+15%[C]"
+description.es = "[CPASSIVE01]Gravedad pesada[C]\\nCuando un rival «Velocista» tiene el balón:\\npoder de [CR]Superpisotón de sumo[C] [CPASSIVE01]+15 %[C]"
+description.fr = "[CPASSIVE01]Gravité pesante[C]\\nQuand un adversaire «Sprinteur» a le ballon :\\npuissance de [CR]Sumo-écrasement[C] [CPASSIVE01]+15 %[C]"
+description.de = "[CPASSIVE01]Schwere Gravitation[C]\\nWenn ein «Sprinter»-Gegner den Ball hat:\\nStärke von [CR]Superstampfer[C] [CPASSIVE01]+15 %[C]"
+description.it = "[CPASSIVE01]Gravità pesante[C]\\nQuando un avversario «Velocista» ha palla:\\npotenza di [CR]Super Pestone Sumo[C] [CPASSIVE01]+15%[C]"
+description.pt = "[CPASSIVE01]Gravidade pesada[C]\\nQuando um adversário «Velocista» tem a bola:\\npoder de [CR]Super Pisada[C] [CPASSIVE01]+15%[C]"
+description.ja = "[CPASSIVE01]重い重力[C]\\n「スピードスター」の相手がボール保持中：\\n[CR]スーパー四股踏み[C]の威力[CPASSIVE01]+15％[C]"
+description.zh_hans = "[CPASSIVE01]沉重引力[C]\\n「速度型」的对手持球时：[CR]超级四股踏[C]的威力[CPASSIVE01]+15%[C]"
+description.zh_hant = "[CPASSIVE01]沉重引力[C]\\n「速度型」的對手持球時：[CR]超級力士踏地[C]的威力[CPASSIVE01]+15%[C]"

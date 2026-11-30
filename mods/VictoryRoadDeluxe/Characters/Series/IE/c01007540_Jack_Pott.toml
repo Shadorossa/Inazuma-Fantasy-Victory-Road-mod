@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01007540"  # Jack Pott
+moves = [
+  { move = 0xBE0E4AD0, level = 11 },                        # Fireball Knuckle
+  { move = 0x8DFA4265, level = 11 },                        # Toughness Block
+  { move = 0xF14FDC17, level = 25 },                        # Shot Pocket
+  { move = 0xC379BE95, level = 59 },                        # Counter Strike
+]
+
+[[edit.cards]]
+id = 0xD63EC135  # GK/DF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 192, control = 208, technique = 188, pressure = 193, physical = 257, intelligence = 186, agility = 242, freedom = 320 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c01007540_awake_rampart"
+blocks = ["ie1_clock_last_third", "ie1_techniquepower_team_catch_4_wall", "ie1_card_c01007540"]
+icon = "VictoryRoadDeluxe.passive_catch_team_clock"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01007540"
+passive = "c01007540_awake_rampart"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01007540"
+tags = ["wall", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01007540"
+passive = "signature_c01007540"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01007540"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Awake Rampart[C]\\nIn the last third of each half:\\n[CPASSIVE01]catch[C] power [CPASSIVE01]+4%[C] for every «Wall» teammate"
+description.es = "[CPASSIVE01]Muralla despierta[C]\\nEn el último tercio de cada parte:\\npoder de [CPASSIVE01]parada[C] [CPASSIVE01]+4 %[C] para cada compañero «Muro»"
+description.fr = "[CPASSIVE01]Muraille éveillée[C]\\nDans le dernier tiers de chaque mi-temps :\\npuissance de [CPASSIVE01]arrêt[C] [CPASSIVE01]+4 %[C] pour chaque coéquipier «Mur»"
+description.de = "[CPASSIVE01]Wache Mauer[C]\\nIm letzten Drittel jeder Halbzeit:\\n[CPASSIVE01]Fang[C]-Stärke [CPASSIVE01]+4 %[C] für jeden «Mauer»-Mitspieler"
+description.it = "[CPASSIVE01]Muraglia sveglia[C]\\nNell'ultimo terzo di ogni tempo:\\npotenza di [CPASSIVE01]parata[C] [CPASSIVE01]+4%[C] per ogni compagno «Muro»"
+description.pt = "[CPASSIVE01]Muralha desperta[C]\\nNo último terço de cada parte:\\npoder de [CPASSIVE01]defesa[C] [CPASSIVE01]+4%[C] para cada colega «Muralha»"
+description.ja = "[CPASSIVE01]目覚めた城壁[C]\\n各ハーフの最後の3分の1：\\n「壁」の味方全員の[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]"
+description.zh_hans = "[CPASSIVE01]清醒城墙[C]\\n每个半场的最后三分之一：\\n所有「铁壁」的队友的[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]"
+description.zh_hant = "[CPASSIVE01]清醒城牆[C]\\n每個半場的最後三分之一：\\n所有「鐵壁」的隊友的[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]"

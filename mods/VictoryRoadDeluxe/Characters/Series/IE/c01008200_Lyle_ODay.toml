@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01008200"  # Lyle O'Day
+moves = [
+  { move = 0x2EBA803A, level = 14 },                        # Dirt Ball
+  { move = 0x2CFC3E63, level = 20 },                        # Dragon Crash
+  { move = 0x6B1CF436, level = 25 },                        # Bewildered
+  { move = 0x4890FB67, level = 36 },                        # Twin Boost
+]
+
+[[edit.cards]]
+id = 0xEF7E02E2  # FW/MF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 259, control = 247, technique = 221, pressure = 173, physical = 189, intelligence = 185, agility = 177, freedom = 293 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Lyle O'Day: Hungry Streak
+[[edit.embed.add]]
+id = "c01008200_hungry_streak"
+blocks = ["ie1_when_goal_by_team", "ie1_reset_goal_by_opponent", "ie1_techniquepower_self_shoot_5", "ie1_card_c01008200"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01008200"
+passive = "c01008200_hungry_streak"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01008200"
+tags = ["striker", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01008200"
+passive = "signature_c01008200"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01008200"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Hungry Streak[C]\\nWhen his team scores:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+5%[C] until the opponents score"
+description.es = "[CPASSIVE01]Racha hambrienta[C]\\nCuando su equipo marca:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+5 %[C] hasta que marque el rival"
+description.fr = "[CPASSIVE01]Série affamée[C]\\nQuand son équipe marque :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+5 %[C] jusqu'au prochain but adverse"
+description.de = "[CPASSIVE01]Hungrige Serie[C]\\nWenn sein Team ein Tor schießt:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+5 %[C] bis zum nächsten Gegentor"
+description.it = "[CPASSIVE01]Serie affamata[C]\\nQuando la sua squadra segna:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+5%[C] finché non segnano gli avversari"
+description.pt = "[CPASSIVE01]Sequência faminta[C]\\nQuando a sua equipa marca:\\npoder de [CPASSIVE01]remate[C] [CPASSIVE01]+5%[C] até o adversário marcar"
+description.ja = "[CPASSIVE01]飢えた連続[C]\\n自チームのゴール時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]\\n（相手の得点まで）"
+description.zh_hans = "[CPASSIVE01]饥渴连发[C]\\n己方进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]（直到对方进球）"
+description.zh_hant = "[CPASSIVE01]飢渴連發[C]\\n己方進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]（直到對方進球）"

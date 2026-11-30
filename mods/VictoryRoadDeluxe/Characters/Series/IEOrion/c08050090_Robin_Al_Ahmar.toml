@@ -1,0 +1,76 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c08050090"  # Robin Al-Ahmar
+moves = [
+  { move = 0x12DB8440, level = 13 },                        # Red Hot Shower
+  { move = 0x00A10ABD, level = 20 },                        # Ball Lightning
+  { move = 0x5DA7EA06, level = 30 },                        # Boomerang Bluff
+  { move = 0x18019E0A, level = 30 },                        # Double Grenade
+]
+
+[[edit.cards]]
+id = 0xA5F48F89  # MF/FW · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 267, control = 223, technique = 216, pressure = 180, physical = 180, intelligence = 190, agility = 184, freedom = 225 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Robin Al-Ahmar: Fireworks
+[[edit.embed.add]]
+id = "c08050090_fireworks"
+blocks = ["orion_other_holder_arabian_firebirds_team", "orion_other_techniquepower_self_long_shoot_12", "orion_other_card_c08050090"]
+icon = "VictoryRoadDeluxe.passive_long_shoot_self_ball"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c08050090"
+passive = "c08050090_fireworks"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c08050090"
+tags = ["cannon"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.TechniquePower]]
+id = "orion_other_techniquepower_self_long_shoot_12"
+value = 12
+kinds = ["long_shoot"]
+target = "self"
+mode = "percent"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "orion_other_card_c08050090"
+passive = "signature_c08050090"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c08050090"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Fireworks[C]\\nWhile a teammate from [CPASSIVE01]Arabian Firebirds[C] has the ball:\\n[CPASSIVE01]long shot[C] power [CPASSIVE01]+12%[C]"
+description.es = "[CPASSIVE01]Fuego de artificio[C]\\nCuando un aliado de [CPASSIVE01]Ejército del Fénix Árabe[C] tiene el balón:\\npoder de [CPASSIVE01]tiro lejano[C] [CPASSIVE01]+12 %[C]"
+description.fr = "[CPASSIVE01]Feu d'artifice[C]\\nQuand un allié de [CPASSIVE01]Phénix d'Arabie[C] a le ballon :\\npuissance de [CPASSIVE01]tir lointain[C] [CPASSIVE01]+12 %[C]"
+description.de = "[CPASSIVE01]Feuerwerk[C]\\nWenn ein Mitspieler von [CPASSIVE01]Arabische Feuervögel[C] den Ball hat:\\n[CPASSIVE01]Fernschuss[C]-Stärke [CPASSIVE01]+12 %[C]"
+description.it = "[CPASSIVE01]Fuoco d'artificio[C]\\nQuando un alleato di [CPASSIVE01]Arabe Fenici[C] ha palla:\\npotenza di [CPASSIVE01]tiro da lontano[C] [CPASSIVE01]+12%[C]"
+description.pt = "[CPASSIVE01]Fogo de artifício[C]\\nQuando um aliado de [CPASSIVE01]Legião Fênix da Arábia[C] tem a bola:\\npoder de [CPASSIVE01]remate de longe[C] [CPASSIVE01]+12%[C]"
+description.ja = "[CPASSIVE01]打ち上げ花火[C]\\n[CPASSIVE01]アラブの火の鳥軍団[C]の味方がボール保持中：\\n[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+12％[C]"
+description.zh_hans = "[CPASSIVE01]烟火[C]\\n[CPASSIVE01]阿拉伯火鸟军团[C]的队友持球时：[CPASSIVE01]远射[C]威力[CPASSIVE01]+12%[C]"
+description.zh_hant = "[CPASSIVE01]煙火[C]\\n[CPASSIVE01]阿拉伯火鳥軍團[C]的隊友持球時：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+12%[C]"

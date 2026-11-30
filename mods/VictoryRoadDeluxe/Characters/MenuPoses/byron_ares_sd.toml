@@ -1,0 +1,14 @@
+type = "VRFW.Character.MenuPose"
+schema = 1
+# Byron Love (Ares) stands in the menus in the pose of his Inazuma Eleven SD figure 490208600 (owner 2026-11-23, the
+# figure of the achievements trophy sketch; Level-5-derived, legal review pending): the figure's own clip solved with the
+# SD avatar's muscle limits, read as is (not mirrored, as the sketch shows it: he points with his left hand), retargeted
+# onto his c000101 body with a breathing loop. Scratch repo research/scripts/byron_ares_menu_pose.py.
+# The .glb is git-ignored: tools/VictoryRoadDeluxe/byron_ares_menu_pose_frozen_assets.tsv.
+# Only the Ares Byron: the game's other Byron Love rows keep their own pose (namesakes = false).
+[[add]]
+id = "byron_ares_sd"
+glb = "./byron_ares_sd/byron_ares_sd_pose.glb"
+action = "byron_ares_sd_pose"
+characters = ["c07080010"]
+namesakes = false

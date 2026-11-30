@@ -1,0 +1,76 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11804050"  # Sturm Schwartzkopf
+moves = [
+  { move = 0x12E67CC1, level = 13 },                        # Future Eye
+  { move = 0x8B90AAAC, level = 20 },                        # Fortissimo
+  { move = 0xF9C4BCF4, level = 38 },                        # Double Helix
+  { move = 0x7DD6FEF8, level = 38 },                        # Athena's Anthem
+]
+
+[[edit.cards]]
+id = 0xFBA21F82  # FW/MF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 207, control = 259, technique = 224, pressure = 181, physical = 185, intelligence = 189, agility = 170, freedom = 225 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11804050_turf_veteran"
+blocks = ["go_count_ie2_team_max3", "go_techniquepower_self_shoot_5", "go_card_c11804050"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11804050"
+passive = "c11804050_turf_veteran"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11804050"
+tags = ["veteran", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Count]]
+id = "go_count_ie2_team_max3"
+trait = "go_trait_ie2"
+side = "team"
+max = 3
+others = true
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c11804050"
+passive = "signature_c11804050"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11804050"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Turf Veteran[C]\\nPer teammate of the IE2 saga on the pitch:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Veterano del césped[C]\\nPor cada compañero de la saga IE2 en el campo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Vétéran du gazon[C]\\nPar coéquipier de la saga IE2 sur le terrain :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Rasenveteran[C]\\nPro Mitspieler der Saga IE2 auf dem Platz:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Veterano del prato[C]\\nPer ogni compagno della saga IE2 in campo:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Veterano do gramado[C]\\nPor cada colega da saga IE2 em campo:\\npoder de [CPASSIVE01]remate[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]芝生のベテラン[C]\\nピッチ上のIE2シリーズの味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]草地老将[C]\\n场上每有1名IE2系列的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]草地老將[C]\\n場上每有1名IE2系列的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"

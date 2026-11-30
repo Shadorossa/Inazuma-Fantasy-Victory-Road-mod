@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04002040"  # Matther Horne
+moves = [
+  { move = 0x039DBAAC, level = 1 },                         # Land of Ice
+  { move = 0x6A66FA7E, level = 30 },                        # Killer Whale
+  { move = 0x5739C70C, level = 32 },                        # Guided Collide
+  { move = 0xB9676390, level = 47 },                        # Particle Accelerator
+]
+
+[[edit.cards]]
+id = 0xB513DC4B  # DF/MF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 144, control = 158, technique = 184, pressure = 263, physical = 292, intelligence = 223, agility = 147, freedom = 213 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c04002040_arctic_orca"
+blocks = ["go_when_block_won_by_self", "go_stack_max3_30s", "go_stat_self_kick_4", "go_card_c04002040"]
+icon = "VictoryRoadDeluxe.passive_kick_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04002040"
+passive = "c04002040_arctic_orca"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04002040"
+tags = ["beast", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04002040"
+passive = "signature_c04002040"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04002040"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Arctic Orca[C]\\nOn winning a block: kick [CPASSIVE01]+4%[C] for 30 s\\n(stacks up to 3 times)"
+description.es = "[CPASSIVE01]Orca del ártico[C]\\nAl ganar un bloqueo: tiro [CPASSIVE01]+4 %[C] durante 30 s\\n(acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Orque de l'Arctique[C]\\nEn remportant un blocage : tir [CPASSIVE01]+4 %[C] pendant 30 s\\n(cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Arktischer Orca[C]\\nBei gewonnenem Block: Schuss [CPASSIVE01]+4 %[C] für 30 s\\n(bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Orca artica[C]\\nQuando vince un blocco: tiro [CPASSIVE01]+4%[C] per 30 s\\n(cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Orca do Ártico[C]\\nAo ganhar um bloqueio: remate [CPASSIVE01]+4%[C] durante 30 s\\n(acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]北極のシャチ[C]\\nブロック成功時：キック[CPASSIVE01]+4％[C]\\n（30秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]北极虎鲸[C]\\n拦截成功时：踢力[CPASSIVE01]+4%[C]（持续30秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]北極虎鯨[C]\\n攔截成功時：踢力[CPASSIVE01]+4%[C]（持續30秒，最多疊加3次）"

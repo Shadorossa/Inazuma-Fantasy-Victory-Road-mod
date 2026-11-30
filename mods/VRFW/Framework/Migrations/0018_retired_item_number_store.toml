@@ -1,0 +1,12 @@
+type = "VRFW.Framework.Migration"
+# The 0.3.1 item engine kept global item catalog numbers in state/ids/item_engine_slots.json; VRFW 0.4.0 never reads that file.
+# Each save keeps its own numbers in slot<N>/VRFW/save_ids.json, so the old file only holds keys of retired mod ids.
+schema = 1
+number = 18
+id = "VRFW.retired_item_number_store"
+description = "The item number store of the 0.3.1 item engine is removed: each save keeps its own numbers"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_file"
+path = "{state}/ids/item_engine_slots.json"

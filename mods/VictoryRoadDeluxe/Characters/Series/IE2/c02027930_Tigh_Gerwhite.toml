@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c02027930"  # Tigh Gerwhite
+moves = [
+  { move = 0x53CD747F, level = 1 },                         # Tarzan Kick
+  { move = 0x574008CD, level = 35 },                        # Kung Fu Fighting
+  { move = 0x316A7390, level = 55 },                        # Land Dragon
+  { move = 0xF02C9C02, level = 55 },                        # Tiger Storm
+]
+
+[[edit.cards]]
+id = 0xDB4DE76B  # FW/MF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 261, control = 244, technique = 223, pressure = 190, physical = 196, intelligence = 200, agility = 184, freedom = 293 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Tigh Gerwhite: Plateau Fang
+[[edit.embed.add]]
+id = "c02027930_plateau_fang"
+blocks = ["ie2_clock_last_third", "ie2_techniquepower_self_shoot_4", "ie2_card_c02027930"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_clock"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02027930"
+passive = "c02027930_plateau_fang"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02027930"
+tags = ["striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02027930"
+passive = "signature_c02027930"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02027930"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Plateau Fang[C]\\nIn the last third of each half: [CPASSIVE01]shot[C] power [CPASSIVE01]+4%[C]"
+description.es = "[CPASSIVE01]Colmillo de meseta[C]\\nEn el último tercio de cada parte:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+4 %[C]"
+description.fr = "[CPASSIVE01]Croc du plateau[C]\\nDans le dernier tiers de chaque mi-temps :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+4 %[C]"
+description.de = "[CPASSIVE01]Hochebenenfang[C]\\nIm letzten Drittel jeder Halbzeit:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+4 %[C]"
+description.it = "[CPASSIVE01]Zanna dell'altopiano[C]\\nNell'ultimo terzo di ogni tempo:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+4%[C]"
+description.pt = "[CPASSIVE01]Presa do planalto[C]\\nNo último terço de cada parte: poder de [CPASSIVE01]remate[C] [CPASSIVE01]+4%[C]"
+description.ja = "[CPASSIVE01]台地の牙[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]"
+description.zh_hans = "[CPASSIVE01]高原之牙[C]\\n每个半场的最后三分之一：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]"
+description.zh_hant = "[CPASSIVE01]高原之牙[C]\\n每個半場的最後三分之一：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]"

@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04013680"  # Tom-Tom Thrasher
+moves = [
+  { move = 0x2A4E3349, level = 13 },                        # Heart Beat
+  { move = 0x17110E3B, level = 22 },                        # Jumbo Sandwich
+  { move = 0xA9E3374B, level = 22 },                        # Cyclone Sprint
+  { move = 0x0E8FA384, level = 33 },                        # Warsaw
+]
+
+[[edit.cards]]
+id = 0x98F7A120  # DF/MF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 112, control = 188, technique = 184, pressure = 220, physical = 263, intelligence = 220, agility = 196, freedom = 217 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Tom-Tom Thrasher: Substitute Relief
+[[edit.embed.add]]
+id = "c04013680_substitute_relief"
+blocks = ["go_staminarecovery_team_3", "go_card_c04013680"]
+icon = "VictoryRoadDeluxe.passive_stamina_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04013680"
+passive = "c04013680_substitute_relief"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04013680"
+tags = ["wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04013680"
+passive = "signature_c04013680"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04013680"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Substitute Relief[C]\\nStamina recovery [CPASSIVE01]+3%[C] for the whole team"
+description.es = "[CPASSIVE01]Relevo de suplente[C]\\nRecuperación de aguante [CPASSIVE01]+3 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Relève du remplaçant[C]\\nRécupération d'endurance [CPASSIVE01]+3 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Einwechsel-Ablösung[C]\\nAusdauererholung [CPASSIVE01]+3 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Cambio della riserva[C]\\nRecupero di resistenza [CPASSIVE01]+3%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Revezamento do reserva[C]\\nRecuperação de fôlego [CPASSIVE01]+3%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]控えの交代[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+3％[C]"
+description.zh_hans = "[CPASSIVE01]替补接力[C]\\n全队体力恢复[CPASSIVE01]+3%[C]"
+description.zh_hant = "[CPASSIVE01]替補接力[C]\\n全隊體力恢復[CPASSIVE01]+3%[C]"

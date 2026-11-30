@@ -1,0 +1,78 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04011620"  # Luke Dwight
+moves = [
+  { move = 0xD471DE6C, level = 7 },                         # Snakebite
+  { move = 0xA9062A29, level = 24 },                        # Ultrasonic
+  { move = 0x2C5D1441, level = 30 },                        # Song of the Three Kingdoms
+  { move = 0xFC5DC53F, level = 38 },                        # Double God Hand
+]
+
+[[edit.cards]]
+id = 0xC8118121  # GK/DF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 200, control = 197, technique = 197, pressure = 207, physical = 213, intelligence = 178, agility = 217, freedom = 255 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Luke Dwight: Star Legacy
+[[edit.embed.add]]
+id = "c04011620_star_legacy"
+blocks = ["go_half_1", "go_move_whd01040", "go_techniquepower_self_15", "go_card_c04011620"]
+icon = "VictoryRoadDeluxe.passive_fire_self_half"
+element = "fire"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04011620"
+passive = "c04011620_star_legacy"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04011620"
+tags = ["wall", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Half]]
+id = "go_half_1"
+halves = [1]
+
+[[edit.embed.VRFW.Move]]
+id = "go_move_whd01040"
+moves = ["whd01040"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04011620"
+passive = "signature_c04011620"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04011620"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Star Legacy[C]\\nIn the first half: power of [CR]Asterocks[C] [CPASSIVE01]+15%[C]"
+description.es = "[CPASSIVE01]Herencia Estrella[C]\\nEn la primera parte:\\npoder de [CR]Estrella de roca[C] [CPASSIVE01]+15 %[C]"
+description.fr = "[CPASSIVE01]Héritage des Étoiles[C]\\nEn première mi-temps :\\npuissance de [CR]Corolle minérale[C] [CPASSIVE01]+15 %[C]"
+description.de = "[CPASSIVE01]Stern-Erbe[C]\\nIn der ersten Halbzeit:\\nStärke von [CR]Felsenquetsche[C] [CPASSIVE01]+15 %[C]"
+description.it = "[CPASSIVE01]Eredità delle Stelle[C]\\nNel primo tempo: potenza di [CR]Asteroccia[C] [CPASSIVE01]+15%[C]"
+description.pt = "[CPASSIVE01]Herança da Estrela[C]\\nNa primeira parte: poder de [CR]Asterochas[C] [CPASSIVE01]+15%[C]"
+description.ja = "[CPASSIVE01]星の遺産[C]\\n前半：[CR]アスタリスクロック[C]の威力[CPASSIVE01]+15％[C]"
+description.zh_hans = "[CPASSIVE01]星之传承[C]\\n上半场：[CR]星印封锁[C]的威力[CPASSIVE01]+15%[C]"
+description.zh_hant = "[CPASSIVE01]星之傳承[C]\\n上半場：[CR]星印封鎖[C]的威力[CPASSIVE01]+15%[C]"

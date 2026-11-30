@@ -1,0 +1,64 @@
+type = "VRFW.Game.Code"
+schema = 2
+
+# Synergy categories (docs/framework/synergy.md §10; logic scripts\synergy_categories.lua, gate in scripts\synergy.lua).
+# Written only when a mod declares [[VRFW.SynergyRules]] equip = "distinct_category" (apply = "script").
+
+# ---- the slots' lists
+
+# TeamItemListFill(list, kind mask, filter): pre; a synergy slot's mask (1 << 40 or 1 << 41) is widened to both, so each
+# slot lists every synergy (the category rule replaces the offensive / defensive split).
+[[VRFW.Hook]]
+name = "SynergyCategories.ListFill"
+game = "Item.TeamItemListFill"
+kind = "function"
+apply = "script"
+arguments = ["ptr", "u64", "ptr"]
+returns = "u32"
+pre_when = { value = "mask(args[2], 0x30000000000)", not = 0 }
+
+# ---- the icon
+
+# SynergyIconDraw(layer, request): post; a categorized synergy's icon gets its category's plate (and active overlay).
+[[VRFW.Hook]]
+name = "SynergyCategories.Icon"
+game = "Menu.SynergyIconDraw"
+kind = "function"
+apply = "script"
+arguments = ["ptr", "ptr"]
+post_when = { value = "[args[2] + 4]:u32", in_table = "SynergyCategories.Items" }
+
+# SetLayerSprite(layer, sheet, sprite, texture slot, 0, 1): the plates are drawn with it (a mod's sprites reach their
+# atlas through its VRFW.Game.SpriteRedirect).
+[[VRFW.Function]]
+name = "SynergyCategories.SetLayerSprite"
+game = "Menu.SetLayerSprite"
+arguments = ["ptr", "u32", "u32", "u32", "u32", "u8"]
+
+# ---- commands
+
+# () -> array of { key, name, description, r, g, b, sheet, plate, plate_active, plate_off, tab_icon, tab_icon_off, count } in list order, and whether the equip rule is active.
+[[VRFW.Command]]
+name = "CMND_VRFW_SYNERGY_CATEGORIES"
+handler = "VRFW.synergy_category_commands.list"
+
+# (index) the category tab of the synergy screen: from the next build on its list keeps that category's synergies; 0 lets
+# the list be grouped by category -> the selected place (0 for none), the count of synergy lists built for a tab so far
+[[VRFW.Command]]
+name = "CMND_VRFW_SYNERGY_CATEGORY_SELECT"
+handler = "VRFW.synergy_category_commands.select"
+
+# (item) -> the synergy's category key ("" for none), its place in the list (0 for none)
+[[VRFW.Command]]
+name = "CMND_VRFW_SYNERGY_CATEGORY"
+handler = "VRFW.synergy_category_commands.of"
+
+# (slot 1 item, slot 2 item, slot (1-based), item) -> "free" | "moves" | "taken", the other slot (0 for none)
+[[VRFW.Command]]
+name = "CMND_VRFW_SYNERGY_EQUIP_CHECK"
+handler = "VRFW.synergy_category_commands.equip_check"
+
+# (slot 1 item, slot 2 item) -> the slot the rule keeps inactive (0 for none)
+[[VRFW.Command]]
+name = "CMND_VRFW_SYNERGY_INACTIVE"
+handler = "VRFW.synergy_category_commands.inactive"

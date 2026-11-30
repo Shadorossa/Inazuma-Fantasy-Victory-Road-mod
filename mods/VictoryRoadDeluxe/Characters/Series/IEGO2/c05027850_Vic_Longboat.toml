@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c05027850"  # Vic Longboat
+moves = [
+  { move = 0x17110E3B, level = 8 },                         # Jumbo Sandwich
+  { move = 0x72BFA108, level = 38 },                        # Wall of Atlantis
+  { move = 0x52CEB5F6, level = 50 },                        # Iron Wall
+  { move = 0x93885A64, level = 52 },                        # Fire Drill
+]
+
+[[edit.cards]]
+id = 0x49721454  # DF/GK · fire
+rank = 3
+growth = "normal"
+stats = { kick = 93, control = 193, technique = 211, pressure = 266, physical = 278, intelligence = 298, agility = 231, freedom = 284 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Vic Longboat: Built-Up Charge
+[[edit.embed.add]]
+id = "c05027850_built_up_charge"
+blocks = ["cs_when_block_won_by_teammate", "cs_by_wall", "cs_stack_max3_0s_per_half", "cs_techniquepower_self_block_3", "cs_card_c05027850"]
+icon = "VictoryRoadDeluxe.passive_block_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05027850"
+passive = "c05027850_built_up_charge"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05027850"
+tags = ["wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05027850"
+passive = "signature_c05027850"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05027850"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Built-Up Charge[C]\\nWhen a «Wall» teammate wins a block:\\n[CPASSIVE01]block[C] power [CPASSIVE01]+3%[C] (stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Carga acumulada[C]\\nCuando un compañero «Muro» gana un bloqueo:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+3 %[C] (acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Charge accumulée[C]\\nQuand un coéquipier «Mur» remporte un blocage :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+3 %[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Aufgestaute Ladung[C]\\nWenn ein «Mauer»-Mitspieler einen Block gewinnt:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+3 %[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Carica accumulata[C]\\nQuando un compagno «Muro» vince un blocco:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+3%[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Carga acumulada[C]\\nQuando um colega «Muralha» ganha um bloqueio:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+3%[C] (acumulável até 3 vezes por parte)"
+description.ja = "[CPASSIVE01]溜めた力[C]\\n「壁」の味方のブロック成功時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]蓄积之力[C]\\n「铁壁」的队友拦截成功时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]\\n（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]蓄積之力[C]\\n「鐵壁」的隊友攔截成功時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]\\n（每半場最多疊加3次）"

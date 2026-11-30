@@ -1,0 +1,20 @@
+type = "VRFW.Rule"
+schema = 1
+
+[[add]]
+id = "free_match"
+name = "Free match (original)"
+version = 1
+
+[add.time]
+half_minutes = "row"  # "row" = value of the match row
+halves = "row"
+
+[add.teams]
+players = "row"
+
+[add.end]
+extra_time = false  # a draw stays a draw
+golden_goal = false
+penalties = false
+extended_vgoal = "row"

@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11703030"  # Edmin Streator
+moves = [
+  { move = 0x19025F83, level = 1 },                         # Quick Draw
+  { move = 0x21127474, level = 20 },                        # Ultra Moon
+  { move = 0x750E6DAB, level = 30 },                        # Matador Feint
+  { move = 0xC16279D1, level = 38 },                        # Field of Force
+]
+
+[[edit.cards]]
+id = 0xC1793268  # MF/GK · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 227, control = 227, technique = 225, pressure = 196, physical = 219, intelligence = 207, agility = 190, freedom = 251 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11703030_stop_and_check"
+blocks = ["ievr_a_count_godhand_team_max3", "ievr_a_stat_opponents_technique_minus2", "ievr_a_card_c11703030"]
+icon = "VictoryRoadDeluxe.passive_technique_rival_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11703030"
+passive = "c11703030_stop_and_check"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11703030"
+tags = ["brain", "mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11703030"
+passive = "signature_c11703030"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11703030"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Stop and Check[C]\\nPer teammate carrying a [CPASSIVE01]God Hand[C] technique on the pitch:\\ntechnique [CPASSIVE01]-2%[C] for the whole rival team (max 3)"
+description.es = "[CPASSIVE01]Detener y comprobar[C]\\nPor cada compañero con una supertécnica [CPASSIVE01]Mano Celestial[C] en el campo:\\ntécnica [CPASSIVE01]-2 %[C] para todo el equipo rival (máx. 3)"
+description.fr = "[CPASSIVE01]Arrêt et Vérification[C]\\nPar coéquipier avec une supertechnique [CPASSIVE01]Main céleste[C] sur le terrain :\\ntechnique [CPASSIVE01]-2 %[C] pour toute l'équipe adverse (max 3)"
+description.de = "[CPASSIVE01]Anhalten und Prüfen[C]\\nPro Mitspieler mit einer [CPASSIVE01]Himmelshand[C]-Supertechnik auf dem Platz:\\nTechnik [CPASSIVE01]-2 %[C] für das ganze gegnerische Team (max. 3)"
+description.it = "[CPASSIVE01]Ferma e Controlla[C]\\nPer ogni compagno con una supertecnica [CPASSIVE01]Mano di Luce[C] in campo:\\ntecnica [CPASSIVE01]-2%[C] per tutta la squadra avversaria (max 3)"
+description.pt = "[CPASSIVE01]Parar e Verificar[C]\\nPor cada colega com uma supertécnica [CPASSIVE01]Mão Fantasma[C] em campo:\\ntécnica [CPASSIVE01]-2%[C] para toda a equipa adversária (máx. 3)"
+description.ja = "[CPASSIVE01]ストップ・アンド・チェック[C]\\nピッチ上の[CPASSIVE01]ゴッドハンド[C]系の技を持つの味方1人につき：\\n相手チーム全員のテクニック[CPASSIVE01]-2％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]停下并检查[C]\\n场上每有1名持有[CPASSIVE01]神之手[C]系技能的队友：\\n对方全队技术[CPASSIVE01]-2%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]停下並檢查[C]\\n場上每有1名持有[CPASSIVE01]神之手[C]系技能的隊友：\\n對方全隊技術[CPASSIVE01]-2%[C]（最多3名）"

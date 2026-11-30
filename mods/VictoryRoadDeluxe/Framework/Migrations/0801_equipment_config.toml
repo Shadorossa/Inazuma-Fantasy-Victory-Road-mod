@@ -1,0 +1,19 @@
+type = "VRFW.Framework.Migration"
+# The equipment generator of CharacterReforged read a player's overrides from the loader's config.toml; 0.4.0 ships its output as data.
+# Migration 2 moved the CharacterReforged sections to VictoryRoadDeluxe; the equipment keys left in them are read by nothing, so they go.
+schema = 1
+number = 801
+id = "VictoryRoadDeluxe.equipment_config"
+description = "The equipment generator settings of a player's config.toml are removed: the equipment ships as data"
+phase = "data"
+after = ["VictoryRoadDeluxe.character_reforged_rename"]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.VictoryRoadDeluxe.equipment"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "VictoryRoadDeluxe.equipment"

@@ -1,0 +1,72 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c01007810"  # Kurt Price
+moves = [
+  { move = 0x3069B219, level = 14 },                        # Super Sumo Stomp
+  { move = 0x6B1CF436, level = 15 },                        # Bewildered
+  { move = 0x53CD747F, level = 26 },                        # Tarzan Kick
+  { move = 0xB1FBC783, level = 55 },                        # Reflect Buster
+]
+VRFW.MoveGrades = [
+  { Move = 0x3069B219, Grade = 1 },                         # Super Sumo Stomp
+]
+
+[[edit.cards]]
+id = 0xA391A623  # MF/FW · forest
+rank = 3
+growth = "normal"
+stats = { kick = 180, control = 267, technique = 243, pressure = 193, physical = 154, intelligence = 207, agility = 173, freedom = 417 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Kurt Price: Calm Pulse
+[[edit.embed.add]]
+id = "c01007810_calm_pulse"
+blocks = ["ie1_tensioncost_team_minus3", "ie1_card_c01007810"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01007810"
+passive = "c01007810_calm_pulse"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01007810"
+tags = ["brain", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01007810"
+passive = "signature_c01007810"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01007810"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Calm Pulse[C]\\nTension cost [CPASSIVE01]-3%[C] for the whole team"
+description.es = "[CPASSIVE01]Pulso tranquilo[C]\\nCoste de tensión [CPASSIVE01]-3 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Pouls tranquille[C]\\nCoût de tension [CPASSIVE01]-3 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Ruhiger Puls[C]\\nSpannungskosten [CPASSIVE01]-3 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Polso tranquillo[C]\\nCosto tensione [CPASSIVE01]-3%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Pulso tranquilo[C]\\nCusto de tensão [CPASSIVE01]-3%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]落ち着いた脈動[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
+description.zh_hans = "[CPASSIVE01]安稳脉搏[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
+description.zh_hant = "[CPASSIVE01]安穩脈搏[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"

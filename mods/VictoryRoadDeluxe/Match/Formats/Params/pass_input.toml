@@ -1,0 +1,10 @@
+type = "VRFW.Framework.Param"
+read_order = "Football"
+schema = 1
+# The pass pre-buffer: how long a pass pressed while the player cannot pass yet (receiving the ball, kicking,
+# dashing, leaving a duel) is kept and then played when the lock ends. A long buffer never makes a pass faster: it
+# only turns an early press into a late kick, which feels like a pause between the press and the ball leaving. A short
+# buffer drops a press made too early, so the player presses again. 0.2 s is the retail value, chosen by the owner on
+# 2026-11-20 (it was 2.0); docs/research/pass-delay-audit.md.
+[edit.game_param.CSoccerGlobalParam]
+passPreBufferingInputTime = 0.2

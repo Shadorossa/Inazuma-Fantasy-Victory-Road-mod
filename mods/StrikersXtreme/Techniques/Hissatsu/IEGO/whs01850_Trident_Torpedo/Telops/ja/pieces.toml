@@ -1,0 +1,41 @@
+type = "VRFW.TelopPieces"
+schema = 1
+# SH/wks0009_heavy_aqua_lance (scn_sh.bin@0xBA60000): the pane tree and keys of the GO Strikers 2013 telop; frames at `fps`, layout units (y up).
+fps = 60
+length = 100
+canvas = [640.0, 480.0]
+picture = "telop.png"
+
+[[node]]
+name = "RootPane"
+position = [0.0, 0.0]
+size = [640.0, 480.0]
+
+[[node]]
+name = "Master"
+parent = "RootPane"
+position = [0.0, 0.0]
+size = [852.0, 436.0]
+
+[[node]]
+name = "Null_00"
+parent = "Master"
+position = [1.0, 30.0]
+size = [30.0, 40.0]
+
+[[node]]
+name = "btm"
+parent = "Null_00"
+box = [0, 120, 490, 116]
+position = [6.0, -71.0]
+size = [490.0, 116.0]
+alpha = 0.749
+keys.alpha = [[0.0, 0.0, 0.0936], [8.0, 0.749, 0.0936]]
+
+[[node]]
+name = "top"
+parent = "Null_00"
+box = [0, 0, 492, 118]
+position = [2.0, -68.0]
+size = [492.0, 118.0]
+keys.alpha = [[0.0, 0.0, 0.125], [8.0, 1.0, 0.125]]

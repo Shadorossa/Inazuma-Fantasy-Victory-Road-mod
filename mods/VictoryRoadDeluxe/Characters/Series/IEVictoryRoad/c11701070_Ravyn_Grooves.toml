@@ -1,0 +1,81 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11701070"  # Ravyn Grooves
+moves = [
+  { move = 0x50880BAF, level = 13 },                        # Frozen Steal
+  { move = 0x768AB9C5, level = 20 },                        # Frosticle
+  { move = 0xC42D6F54, level = 30 },                        # Aikido
+  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
+]
+
+[[edit.cards]]
+id = 0x0F1C3FE7  # MF/DF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 224, control = 246, technique = 238, pressure = 173, physical = 215, intelligence = 205, agility = 182, freedom = 235 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11701070_rhythmic_frost"
+blocks = ["ievr_a_count_dancer_team_max3", "ievr_a_move_who00750", "ievr_a_techniquepower_self_5", "ievr_a_card_c11701070"]
+icon = "VictoryRoadDeluxe.passive_wind_self_count"
+element = "wind"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11701070"
+passive = "c11701070_rhythmic_frost"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11701070"
+tags = ["brain", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Count]]
+id = "ievr_a_count_dancer_team_max3"
+trait = "ievr_a_trait_dancer"
+side = "team"
+max = 3
+others = true
+
+[[edit.embed.VRFW.Move]]
+id = "ievr_a_move_who00750"
+moves = ["who00750"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11701070"
+passive = "signature_c11701070"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11701070"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Rhythmic Frost[C]\\nPer «Dancer» teammate on the pitch:\\npower of [CR]Frosticle[C] [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Escarcha rítmica[C]\\nPor cada compañero «Bailarín» en el campo:\\npoder de [CR]Círculo de hielo[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Givre Rythmé[C]\\nPar coéquipier «Danseur» sur le terrain :\\npuissance de [CR]Cercle arctique[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Rhythmischer Frost[C]\\nPro «Tänzer»-Mitspieler auf dem Platz:\\nStärke von [CR]Frostwelle[C] [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Brina Ritmica[C]\\nPer ogni compagno «Ballerino» in campo:\\npotenza di [CR]Orbita Polare[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Geada Rítmica[C]\\nPor cada colega «Bailarino» em campo:\\npoder de [CR]Anel de Gelo[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]リズミカル・フロスト[C]\\nピッチ上の「ダンサー」の味方1人につき：\\n[CR]ホワイトブレード[C]の威力[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]节奏冰霜[C]\\n场上每有1名「舞者」的队友：[CR]雪花冰刃[C]的威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]節奏冰霜[C]\\n場上每有1名「舞者」的隊友：[CR]雪花冰刃[C]的威力[CPASSIVE01]+5%[C]\\n（最多3名）"

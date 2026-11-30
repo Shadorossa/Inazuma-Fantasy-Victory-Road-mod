@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c06030670"  # Marsha Ark
+moves = [
+  { move = 0xD8794890, level = 1 },                         # Kangaroo Kick
+  { move = 0x322F0C40, level = 17 },                        # Spider Web
+  { move = 0xA8215D7C, level = 38 },                        # The Mountain
+  { move = 0x2B8C597E, level = 43 },                        # Fugue Wave
+]
+
+[[edit.cards]]
+id = 0xE0855048  # MF/DF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 247, control = 248, technique = 257, pressure = 185, physical = 205, intelligence = 231, agility = 197, freedom = 213 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c06030670_web_of_tides"
+blocks = ["gx_ares_count_mountain_team_max4", "gx_ares_stat_opponents_agility_minus1", "gx_ares_card_c06030670"]
+icon = "VictoryRoadDeluxe.passive_agility_rival_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06030670"
+passive = "c06030670_web_of_tides"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06030670"
+tags = ["mystic", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06030670"
+passive = "signature_c06030670"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06030670"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Web of Tides[C]\\nPer Mountain teammate on the pitch:\\nagility [CPASSIVE01]-1%[C] for the whole rival team (max 4)"
+description.es = "[CPASSIVE01]Telaraña de mareas[C]\\nPor cada compañero de montaña en el campo:\\nagilidad [CPASSIVE01]-1 %[C] para todo el equipo rival (máx. 4)"
+description.fr = "[CPASSIVE01]Toile des marées[C]\\nPar coéquipier Montagne sur le terrain :\\nagilité [CPASSIVE01]-1 %[C] pour toute l'équipe adverse (max 4)"
+description.de = "[CPASSIVE01]Gezeitennetz[C]\\nPro Berg-Mitspieler auf dem Platz:\\nAgilität [CPASSIVE01]-1 %[C] für das ganze gegnerische Team (max. 4)"
+description.it = "[CPASSIVE01]Ragnatela di maree[C]\\nPer ogni compagno Montagna in campo:\\nagilità [CPASSIVE01]-1%[C] per tutta la squadra avversaria (max 4)"
+description.pt = "[CPASSIVE01]Teia das marés[C]\\nPor cada colega de Montanha em campo:\\nagilidade [CPASSIVE01]-1%[C] para toda a equipa adversária (máx. 4)"
+description.ja = "[CPASSIVE01]潮の網[C]\\nピッチ上の山属性の味方1人につき：\\n相手チーム全員のアジリティ[CPASSIVE01]-1％[C]（最大4人）"
+description.zh_hans = "[CPASSIVE01]潮汐之网[C]\\n场上每有1名山属性的队友：对方全队敏捷[CPASSIVE01]-1%[C]\\n（最多4名）"
+description.zh_hant = "[CPASSIVE01]潮汐之網[C]\\n場上每有1名山屬性的隊友：對方全隊敏捷[CPASSIVE01]-1%[C]\\n（最多4名）"

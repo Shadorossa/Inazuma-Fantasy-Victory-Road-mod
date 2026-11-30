@@ -1,0 +1,50 @@
+type = "VRFW.Framework.Migration"
+# The Chronicle chains ie3_ultimate, go_special and cs_main_routes were split in two (owner 2026-11-21): the win flags of the second
+# halves' tiles move to the new chain's key (the tile ids stay, the bit stays).
+schema = 1
+number = 511
+id = "VictoryRoadDeluxe.chronicle_chains_split_flags"
+description = "The win flags of the second halves of the split Chronicle chains keep their bits"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_flag"
+from = "VictoryRoadDeluxe.ChainWin.ie3_ultimate.dr_*"
+to = "VictoryRoadDeluxe.ChainWin.ie3_ultimate_2.dr_*"
+if_target = "keep_source"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_flag"
+from = "VictoryRoadDeluxe.ChainWin.ie3_ultimate.sn_*"
+to = "VictoryRoadDeluxe.ChainWin.ie3_ultimate_2.sn_*"
+if_target = "keep_source"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_flag"
+from = "VictoryRoadDeluxe.ChainWin.ie3_ultimate.lz_*"
+to = "VictoryRoadDeluxe.ChainWin.ie3_ultimate_2.lz_*"
+if_target = "keep_source"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_flag"
+from = "VictoryRoadDeluxe.ChainWin.go_special.sn_*"
+to = "VictoryRoadDeluxe.ChainWin.go_special_2.sn_*"
+if_target = "keep_source"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_flag"
+from = "VictoryRoadDeluxe.ChainWin.go_special.ar_*"
+to = "VictoryRoadDeluxe.ChainWin.go_special_2.ar_*"
+if_target = "keep_source"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_flag"
+from = "VictoryRoadDeluxe.ChainWin.cs_main_routes.hd_*"
+to = "VictoryRoadDeluxe.ChainWin.cs_main_routes_2.hd_*"
+if_target = "keep_source"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_flag"
+from = "VictoryRoadDeluxe.ChainWin.cs_main_routes.ls_*"
+to = "VictoryRoadDeluxe.ChainWin.cs_main_routes_2.ls_*"
+if_target = "keep_source"

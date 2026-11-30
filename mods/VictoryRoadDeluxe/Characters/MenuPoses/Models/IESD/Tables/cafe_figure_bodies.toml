@@ -1,0 +1,22 @@
+type = "VRFW.Game.TableEdit"
+read_order = "SDSeries"
+schema = 1
+game_path = "common/gamedata/character/chara_base"
+table = "character/chara_base"
+# The bodies of the café figures (Models/Figures/cafe_figures.toml), copied from the retail totem body a000010 like
+# the other figures (sd_model_bodies.toml): the menus' 3D model layers show them with SET_MODEL_CHARA.
+
+[[add]]
+id = 0x26245F85  # crc32("sd490188700")
+from = 0x21320D2B  # a000010
+cells = { name = { text = "sd490188700" }, model = 0x6B977C8B }
+
+[[add]]
+id = 0x25A08BEB  # crc32("sd490188500")
+from = 0x21320D2B  # a000010
+cells = { name = { text = "sd490188500" }, model = 0x6813A8E5 }
+
+[[add]]
+id = 0x2462E1DC  # crc32("sd490188400")
+from = 0x21320D2B  # a000010
+cells = { name = { text = "sd490188400" }, model = 0x69D1C2D2 }

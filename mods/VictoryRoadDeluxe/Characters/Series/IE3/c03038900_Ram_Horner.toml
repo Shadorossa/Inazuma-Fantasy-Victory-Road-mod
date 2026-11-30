@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03038900"  # Ram Horner
+moves = [
+  { move = 0x5506B694, level = 1 },                         # Utter Gutsiness Club
+  { move = 0xA7B451B3, level = 20 },                        # Paladin Strike
+  { move = 0x1162A8AF, level = 31 },                        # Bewilder Blast
+  { move = 0x316A7390, level = 44 },                        # Land Dragon
+]
+
+[[edit.cards]]
+id = 0x331486FA  # MF/FW · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 248, control = 240, technique = 261, pressure = 197, physical = 190, intelligence = 232, agility = 193, freedom = 225 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03038900_cool_head_of_the_mountain"
+blocks = ["ie3_clock_first_third", "ie3_stat_team_intelligence_3", "ie3_card_c03038900"]
+icon = "VictoryRoadDeluxe.passive_intelligence_team_clock"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03038900"
+passive = "c03038900_cool_head_of_the_mountain"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03038900"
+tags = ["brain", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03038900"
+passive = "signature_c03038900"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03038900"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Cool Head of the Mountain[C]\\nIn the first third of each half:\\nintelligence [CPASSIVE01]+3%[C] for the whole team"
+description.es = "[CPASSIVE01]Cabeza fría de la montaña[C]\\nEn el primer tercio de cada parte:\\ninteligencia [CPASSIVE01]+3 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Sang-froid de la montagne[C]\\nDans le premier tiers de chaque mi-temps :\\nintelligence [CPASSIVE01]+3 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Kühler Kopf des Berges[C]\\nIm ersten Drittel jeder Halbzeit:\\nIntelligenz [CPASSIVE01]+3 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Sangue freddo della montagna[C]\\nNel primo terzo di ogni tempo:\\nintelligenza [CPASSIVE01]+3%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Cabeça fria da montanha[C]\\nNo primeiro terço de cada parte:\\ninteligência [CPASSIVE01]+3%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]山の冷静な頭脳[C]\\n各ハーフの最初の3分の1：\\nチーム全員のインテリジェンス[CPASSIVE01]+3％[C]"
+description.zh_hans = "[CPASSIVE01]山之冷静头脑[C]\\n每个半场的最初三分之一：全队智力[CPASSIVE01]+3%[C]"
+description.zh_hant = "[CPASSIVE01]山之冷靜頭腦[C]\\n每個半場的最初三分之一：全隊智力[CPASSIVE01]+3%[C]"

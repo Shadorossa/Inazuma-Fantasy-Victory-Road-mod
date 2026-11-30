@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11170150"  # Kieran Knavenly
+moves = [
+  { move = 0x530CDFC1, level = 13 },                        # Mystifying Mist
+  { move = 0xAF150D21, level = 20 },                        # Swallow Counter
+  { move = 0x84385EE2, level = 30 },                        # Black Tide Ride
+  { move = 0x9D236FA3, level = 38 },                        # Sword of the King
+]
+
+[[edit.cards]]
+id = 0xE02D6F3A  # DF/GK · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 185, control = 178, technique = 162, pressure = 235, physical = 269, intelligence = 240, agility = 209, freedom = 271 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11170150_witness_fog"
+blocks = ["ievr_a_count_forest_team_max3", "ievr_a_stat_opponents_technique_minus2", "ievr_a_card_c11170150"]
+icon = "VictoryRoadDeluxe.passive_technique_rival_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11170150"
+passive = "c11170150_witness_fog"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11170150"
+tags = ["wall", "mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11170150"
+passive = "signature_c11170150"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11170150"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Witness Fog[C]\\nPer Forest teammate on the pitch:\\ntechnique [CPASSIVE01]-2%[C] for the whole rival team (max 3)"
+description.es = "[CPASSIVE01]Niebla de los testigos[C]\\nPor cada compañero de bosque en el campo:\\ntécnica [CPASSIVE01]-2 %[C] para todo el equipo rival (máx. 3)"
+description.fr = "[CPASSIVE01]Brouillard des Témoins[C]\\nPar coéquipier Forêt sur le terrain :\\ntechnique [CPASSIVE01]-2 %[C] pour toute l'équipe adverse (max 3)"
+description.de = "[CPASSIVE01]Nebel der Zeugen[C]\\nPro Wald-Mitspieler auf dem Platz:\\nTechnik [CPASSIVE01]-2 %[C] für das ganze gegnerische Team (max. 3)"
+description.it = "[CPASSIVE01]Nebbia dei Testimoni[C]\\nPer ogni compagno Foresta in campo:\\ntecnica [CPASSIVE01]-2%[C] per tutta la squadra avversaria (max 3)"
+description.pt = "[CPASSIVE01]Névoa das Testemunhas[C]\\nPor cada colega de Floresta em campo:\\ntécnica [CPASSIVE01]-2%[C] para toda a equipa adversária (máx. 3)"
+description.ja = "[CPASSIVE01]証人の霧[C]\\nピッチ上の林属性の味方1人につき：\\n相手チーム全員のテクニック[CPASSIVE01]-2％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]证人迷雾[C]\\n场上每有1名林属性的队友：对方全队技术[CPASSIVE01]-2%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]證人迷霧[C]\\n場上每有1名林屬性的隊友：對方全隊技術[CPASSIVE01]-2%[C]\\n（最多3名）"

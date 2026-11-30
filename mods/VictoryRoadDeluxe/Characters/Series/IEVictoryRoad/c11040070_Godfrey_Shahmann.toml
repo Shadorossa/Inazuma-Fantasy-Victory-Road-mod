@@ -1,0 +1,82 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11040070"  # Godfrey Shahmann
+moves = [
+  { move = 0xB5B7108F, level = 1 },                         # Shadow Stitch
+  { move = 0x750E6DAB, level = 20 },                        # Matador Feint
+  { move = 0x21127474, level = 30 },                        # Ultra Moon
+  { move = 0xC16279D1, level = 38 },                        # Field of Force
+]
+
+[[edit.cards]]
+id = 0x5F25CEFA  # MF/GK · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 225, control = 230, technique = 228, pressure = 194, physical = 216, intelligence = 208, agility = 188, freedom = 247 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Godfrey Shahmann: Bullfighter's Feint
+[[edit.embed.add]]
+id = "c11040070_bullfighter_s_feint"
+blocks = ["ievr_a_count_beast_opponents_max3", "ievr_a_move_who00550", "ievr_a_techniquepower_self_5", "ievr_a_card_c11040070"]
+icon = "VictoryRoadDeluxe.passive_forest_self_count"
+element = "forest"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11040070"
+passive = "c11040070_bullfighter_s_feint"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11040070"
+tags = ["brain", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Count]]
+id = "ievr_a_count_beast_opponents_max3"
+trait = "ievr_a_trait_beast"
+side = "opponents"
+max = 3
+others = true
+
+[[edit.embed.VRFW.Move]]
+id = "ievr_a_move_who00550"
+moves = ["who00550"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11040070"
+passive = "signature_c11040070"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11040070"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Bullfighter's Feint[C]\\nPer «Beast» opponent on the pitch:\\npower of [CR]Matador Feint[C] [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Finta de torero[C]\\nPor cada rival «Bestia» en el campo:\\npoder de [CR]Engaño torero[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Feinte de Torero[C]\\nPar adversaire «Bête» sur le terrain :\\npuissance de [CR]Esquive du torero[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Torero-Finte[C]\\nPro «Bestie»-Gegner auf dem Platz:\\nStärke von [CR]Torero-Finte[C] [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Finta del Torero[C]\\nPer ogni avversario «Bestia» in campo:\\npotenza di [CR]Finta del Torero[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Finta de Toureiro[C]\\nPor cada adversário «Fera» em campo:\\npoder de [CR]Finta do Toureiro[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]闘牛士のフェイント[C]\\nピッチ上の「野獣」の相手1人につき：\\n[CR]マタドールフェイント[C]の威力[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]斗牛士假动作[C]\\n场上每有1名「野兽」的对手：[CR]斗牛诱步[C]的威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]鬥牛士假動作[C]\\n場上每有1名「野獸」的對手：[CR]鬥牛誘步[C]的威力[CPASSIVE01]+5%[C]\\n（最多3名）"

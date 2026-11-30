@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c02025350"  # Mark Smudge
+moves = [
+  { move = 0x94E17324, level = 17 },                        # Tornado Catch
+  { move = 0xDD6B2708, level = 20 },                        # Majin the Hand
+  { move = 0xEBD03938, level = 37 },                        # Utter Gutsiness Catch
+  { move = 0x93E8DBF8, level = 38 },                        # Dimensional Hand
+]
+
+[[edit.cards]]
+id = 0x2A890DB0  # GK/DF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 192, control = 185, technique = 158, pressure = 230, physical = 274, intelligence = 192, agility = 279, freedom = 247 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c02025350_foliage_net"
+blocks = ["ie2_keepershotpower_self_minus6_4", "ie2_card_c02025350"]
+icon = "VictoryRoadDeluxe.passive_catch_self"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02025350"
+passive = "c02025350_foliage_net"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02025350"
+tags = ["wall", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02025350"
+passive = "signature_c02025350"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02025350"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Foliage Net[C]\\nPower of shots he faces from a «Acrobat» opponent [CPASSIVE01]-6%[C]"
+description.es = "[CPASSIVE01]Red del follaje[C]\\nPoder de los tiros que recibe de un rival «Acróbata» [CPASSIVE01]-6 %[C]"
+description.fr = "[CPASSIVE01]Filet du feuillage[C]\\nPuissance des tirs qu'il reçoit d'un adversaire «Acrobate» [CPASSIVE01]-6 %[C]"
+description.de = "[CPASSIVE01]Laubnetz[C]\\nStärke der Schüsse auf ihn von einem «Akrobat»-Gegner [CPASSIVE01]-6 %[C]"
+description.it = "[CPASSIVE01]Rete del fogliame[C]\\nPotenza dei tiri che riceve da un avversario «Acrobata» [CPASSIVE01]-6%[C]"
+description.pt = "[CPASSIVE01]Rede da folhagem[C]\\nPoder dos remates que sofre de um adversário «Acrobata» [CPASSIVE01]-6%[C]"
+description.ja = "[CPASSIVE01]茂みの網[C]\\n「アクロバット」の相手から受けるシュートの威力[CPASSIVE01]-6％[C]"
+description.zh_hans = "[CPASSIVE01]枝叶之网[C]\\n所受「杂技型」的对手射门的威力[CPASSIVE01]-6%[C]"
+description.zh_hant = "[CPASSIVE01]枝葉之網[C]\\n所受「雜技型」的對手射門的威力[CPASSIVE01]-6%[C]"

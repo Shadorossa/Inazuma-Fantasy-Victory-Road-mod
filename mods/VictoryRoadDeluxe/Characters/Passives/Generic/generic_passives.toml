@@ -1,0 +1,32 @@
+type = "VRFW.Passive.Config"
+# Victory Road Deluxe's generic passives in the passive lists of the passive configuration (docs/framework/passive-config.md).
+# Read whatever the options are: a passive that needs an option row is hidden while that row is off, never removed.
+schema = 1
+
+# «Energía+» (Characters/Passives/Generic/energy_plus_move.toml): a bigger full PE bar. While the PE option «stamina_points» is off it is
+# hidden (in no list; a slot holding it reads empty, a chosen one shows the slot's default) and does nothing (its
+# effect is in the StaminaPoints folders (`<kind>/StaminaPoints/`)); the cards and the stored choices keep it, so it is back when the row is on.
+# A general passive: coaches and managers hold it (players carry archetype passives only).
+[[VRFW.Passive.ConfigPassive]]
+passive = "victoryroaddeluxe_energy_plus"
+holders = ["staff"]
+requires_option = "stamina_points"
+
+# «Tensión al perder en foco» (Characters/Passives/Generic/tension_on_focus_loss_move.toml): a Tension archetype passive offered next to the
+# game's own archetype passives (category 9: the archetype slots); its effect is Passives/tension_on_focus_loss.toml.
+[[VRFW.Passive.ConfigPassive]]
+passive = "victoryroaddeluxe_tension_on_focus_loss"
+holders = ["player"]
+
+# «Ataque duro y bloqueo duro: tensión» (Characters/Passives/Generic/tension_on_hard_play_move.toml): a Tension archetype passive offered next to
+# the game's own archetype passives (category 9: the archetype slots); its effect is Passives/tension_on_hard_play.toml.
+[[VRFW.Passive.ConfigPassive]]
+passive = "victoryroaddeluxe_tension_on_hard_play"
+holders = ["player"]
+
+# «PT+» (Characters/Passives/Generic/tension_plus_move.toml): a bigger full tension gauge for the carrier's team, + its value in % of the
+# starting maximum per carrier (its effect is Characters/Passives/Generic/tension_plus.toml). A general passive: coaches and managers
+# hold it (players carry archetype passives only).
+[[VRFW.Passive.ConfigPassive]]
+passive = "victoryroaddeluxe_tension_plus"
+holders = ["staff"]

@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c07020160"  # Aren Yarrow
+moves = [
+  { move = 0x19025F83, level = 13 },                        # Quick Draw
+  { move = 0x73C5AF40, level = 20 },                        # Dash Accelerator
+  { move = 0x55C71D2A, level = 30 },                        # About Face
+  { move = 0x259F08C6, level = 38 },                        # Whirlwind Twister
+]
+
+[[edit.cards]]
+id = 0x67C65588  # MF/GK · wind
+rank = 3
+growth = "normal"
+stats = { kick = 224, control = 240, technique = 257, pressure = 220, physical = 177, intelligence = 247, agility = 192, freedom = 259 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c07020160_party_pooper"
+blocks = ["gx_ares_tensiongain_opponents_minus5", "gx_ares_card_c07020160"]
+icon = "VictoryRoadDeluxe.passive_tension_gain_rival"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c07020160"
+passive = "c07020160_party_pooper"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c07020160"
+tags = ["brain", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c07020160"
+passive = "signature_c07020160"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c07020160"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Party Pooper[C]\\nTension earned [CPASSIVE01]-5%[C] for the whole rival team"
+description.es = "[CPASSIVE01]Aguar la fiesta[C]\\nTensión ganada [CPASSIVE01]-5 %[C] para todo el equipo rival"
+description.fr = "[CPASSIVE01]Gâcher la fête[C]\\nTension gagnée [CPASSIVE01]-5 %[C] pour toute l'équipe adverse"
+description.de = "[CPASSIVE01]Spielverderber[C]\\nGewonnene Spannung [CPASSIVE01]-5 %[C]\\nfür das ganze gegnerische Team"
+description.it = "[CPASSIVE01]Guastafeste[C]\\nTensione guadagnata [CPASSIVE01]-5%[C]\\nper tutta la squadra avversaria"
+description.pt = "[CPASSIVE01]Estragar a festa[C]\\nTensão ganha [CPASSIVE01]-5%[C] para toda a equipa adversária"
+description.ja = "[CPASSIVE01]水を差す[C]\\n相手チーム全員の獲得テンション[CPASSIVE01]-5％[C]"
+description.zh_hans = "[CPASSIVE01]扫兴[C]\\n对方全队获得的气势[CPASSIVE01]-5%[C]"
+description.zh_hant = "[CPASSIVE01]掃興[C]\\n對方全隊獲得的氣勢[CPASSIVE01]-5%[C]"

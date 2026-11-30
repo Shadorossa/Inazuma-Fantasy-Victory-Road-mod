@@ -1,0 +1,36 @@
+type = "VRFW.Game.Table"
+if_option = "beta_passing"
+schema = 1
+game_path = "gamedata/command/soccer_cmd_event"
+
+# Beta passing (docs/research/beta-pass-cooldown.md): in the two kick events of the controlled player (CMD_EVENT_INFO
+# -700363115 and -487715409, timing [5, 0]) retail runs an event of type 408 over the whole kick motion. Type 408 keeps the
+# controller timer above 0, and while it is the game does not hand the control to another player (the receiver). The
+# beta had an event of type 100 in that slot; these rows go back to it, with the same window [0, 0, 1, 0].
+[[list]]
+name = "CMD_EVENT_TYPE"
+columns = ["c0"]
+set = [
+  { row = 36, cells = { c0 = 100 } },  # event -700363115 (2 kick actions), retail 408
+  { row = 44, cells = { c0 = 100 } },  # event -487715409 (7 kick actions), retail 408
+  # the pass actions' own events (research/pass_speed_research.md of the scratch repo): PASS = CRC32 "PASS"
+  # (-119195248, event 2135864511), FREE_PASS = CRC32 "FREE_PASS" (1992746255, event -1122082171). SHOOT stays retail.
+  { row = 438, cells = { c0 = 100 } },  # PASS, timing [5, 0], retail 408
+  { row = 441, cells = { c0 = 100 } },  # PASS, timing [5, 686037898], retail 408
+  { row = 445, cells = { c0 = 100 } },  # FREE_PASS, timing [5, 313362541], retail 408
+  { row = 449, cells = { c0 = 100 } },  # FREE_PASS, timing [5, -420483485], retail 408
+]
+
+# The start slowdown of the PASS kick variant 686037898: its type-21 event (CMD_EVENT_TYPE row 442, window [0..0.1])
+# scales the player's rates by 0.3 (the handler 0x8EFE0 multiplies the actor's rates at +0x118); the demo build had no
+# such event. 1.0 = no slowdown. The event's only data row: [0, start 0, end 0.1, 0, value].
+# The ball release of the PASS action: its type-20 event (handler 0x8EAC0, function hash 0x97EB4781) launches the
+# pending pass from its window start, a fraction of the kick motion. Retail starts it at 0.2 (5 frames of 戦1パス1, 6 of
+# 戦1パス2); the beta had no such row and released at 0.0 through the motion event of the same function in p020.mevbin.
+[[list]]
+name = "CMD_EVENT_DATA"
+columns = ["c0", "c1", "c2", "c3", "c4"]
+set = [
+  { row = 438, cells = { c1 = 0.0 } },  # PASS timing [5, 0], type 20 (CMD_EVENT_TYPE row 439): start, retail 0.2
+  { row = 441, cells = { c4 = 1.0 } },  # under CMD_EVENT_TYPE row 442, retail 0.3
+]

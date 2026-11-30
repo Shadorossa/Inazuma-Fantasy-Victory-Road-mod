@@ -1,0 +1,32 @@
+type = "VRFW.Character"
+read_order = "CrossSeries"
+schema = 2
+language = "en"
+
+[[add]]
+id = "ivan_mercer_cross"  # Ivan Mercer (Cross)
+base = "c11030020"
+order = 87
+
+[add.base_row]
+id = 0x15A61B91  # crc32("c90000430")
+name = "c90000430"
+team_1 = 0x654AA7B3  # crc32("cross_belong_team")
+team_2 = 0x8CE2D311  # the team_1 of c11030020 (the team of origin)
+team_3 = 0xC05A9FA9  # the team_2 of c11030020
+
+[add.new_model]
+id = 0xEE4ADA72  # crc32("c90000430_model")
+from = 0xA0A18E9C  # model of c11030020
+order = 95
+[add.new_model.cells]
+head_mesh_path = "_face/90_CROSS/c90000430/c90000430.g4md"
+
+[[add.cards]]
+id = 0xCA0FF130  # crc32("c90000430_card")
+from = 0x9072E6AF  # Ivan Mercer's first card (c11030020)
+order = 92
+element = "wind"
+position = "mf"
+sub_position = "fw"
+growth_pattern = 0

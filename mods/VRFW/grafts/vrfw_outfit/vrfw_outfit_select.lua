@@ -1,4 +1,4 @@
--- ===== VRFW outfit_select BEGIN ===== (research/grafts/vrfw_outfit) "Equipamiento" (equip_menu_select) gets
+-- ===== VRFW outfit_select BEGIN ===== (grafts/vrfw_outfit) "Equipamiento" (equip_menu_select) gets
 do
   VRFW.outfit = VRFW.outfit or {}
   VRFW.outfit.COUNT = @crc:CMND_VRFW_OUTFIT_COUNT@
@@ -196,6 +196,22 @@ do
     funcLuaMenuCommand(VRFW.outfit.SET_SKIN, VRFW.outfit.L_ROW, 1676671618, 1558763435, 3319891473, 0, i)
   end
 
+  -- The screen's state for other mods' grafts of equip_menu_select. This patch file owns the script's promoted locals
+  -- (story flag, type table, shown player); a graft of another mod that named them would be built into a patch of its
+  -- own that declares them again and redefines every retail function, wiping this file's wrappers (2026-11-29: no
+  -- «Elegir atuendo» row and Accept on a slot opened nothing). Such a graft reads them here instead.
+  VRFW.equip_select = VRFW.equip_select or {}
+  function VRFW.equip_select.story()
+    return flag6
+  end
+  -- the row types in row order (the live table: CreateEquipTypeTable builds a new one each time)
+  function VRFW.equip_select.types()
+    return t
+  end
+  function VRFW.equip_select.player()
+    return n
+  end
+
   if VRFW.outfit.prev_create_equip_type_table == nil then
     VRFW.outfit.prev_create_equip_type_table = CreateEquipTypeTable
     VRFW.outfit.prev_on_enter = OnEnter
@@ -238,6 +254,7 @@ do
     end
     return VRFW.outfit.prev_on_enter(a1, a2)
   end
+  if type(VRFW) == "table" and type(VRFW.host) == "table" then VRFW.host.record_wrapper(OnEnter, VRFW.outfit.prev_on_enter) end
 
   function OnDecideFocus(a1, a2)
     if a1 ~= VRFW.outfit.L_ROW then
@@ -252,6 +269,7 @@ do
     funcLuaMenuCommand(VRFW.outfit.CHANGE_GROUP, VRFW.outfit.G_LIST)
     return r
   end
+  if type(VRFW) == "table" and type(VRFW.host) == "table" then VRFW.host.record_wrapper(OnDecideFocus, VRFW.outfit.prev_on_decide_focus) end
 
   -- the eye key on row type 4 switches the card look outside the story (retail uses the key only with flag6)
   function OnFunction(a1, a2)
@@ -264,6 +282,7 @@ do
     end
     return VRFW.outfit.prev_on_function(a1, a2)
   end
+  if type(VRFW) == "table" and type(VRFW.host) == "table" then VRFW.host.record_wrapper(OnFunction, VRFW.outfit.prev_on_function) end
 
   -- L / R to another player
   function ChangeChara(a1)

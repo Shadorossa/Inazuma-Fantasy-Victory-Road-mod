@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11700400"  # Shawl Creedstern
+moves = [
+  { move = 0x62DEE8B1, level = 20 },                        # Jumping Whack
+  { move = 0xED1BFBD3, level = 30 },                        # Fingers of Gaia
+  { move = 0x52CEB5F6, level = 30 },                        # Iron Wall
+  { move = 0xD471DE6C, level = 38 },                        # Snakebite
+]
+
+[[edit.cards]]
+id = 0xFFE86699  # GK/DF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 207, control = 197, technique = 167, pressure = 232, physical = 281, intelligence = 219, agility = 262, freedom = 242 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11700400_bamboo_armor"
+blocks = ["ievr_a_count_mountain_team_max3", "ievr_a_techniquepower_self_block_3", "ievr_a_card_c11700400"]
+icon = "VictoryRoadDeluxe.passive_block_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11700400"
+passive = "c11700400_bamboo_armor"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11700400"
+tags = ["wall", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11700400"
+passive = "signature_c11700400"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11700400"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Bamboo Armor[C]\\nPer Mountain teammate on the pitch:\\n[CPASSIVE01]block[C] power [CPASSIVE01]+3%[C] (max 3)"
+description.es = "[CPASSIVE01]Armadura de bambú[C]\\nPor cada compañero de montaña en el campo:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+3 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Armure de bambou[C]\\nPar coéquipier Montagne sur le terrain :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+3 %[C] (max 3)"
+description.de = "[CPASSIVE01]Bambusrüstung[C]\\nPro Berg-Mitspieler auf dem Platz:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+3 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Armatura di bambù[C]\\nPer ogni compagno Montagna in campo:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+3%[C] (max 3)"
+description.pt = "[CPASSIVE01]Armadura de Bambu[C]\\nPor cada colega de Montanha em campo:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+3%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]竹の鎧[C]\\nピッチ上の山属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]\\n（最大3人）"
+description.zh_hans = "[CPASSIVE01]竹甲[C]\\n场上每有1名山属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]竹甲[C]\\n場上每有1名山屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]（最多3名）"

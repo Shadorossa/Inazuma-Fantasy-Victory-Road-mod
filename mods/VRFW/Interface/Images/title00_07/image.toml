@@ -1,0 +1,68 @@
+type = "VRFW.Image"
+schema = 1
+
+[[VRFW.ImageTexture]]
+atlas = "#/menu/50_title/title00/title00_07/title00_07.g4tx"
+id = "vrfw_mods_tile"
+size = [1084, 160]
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/50_title/title00/title00_07/title00_07.g4tx"
+id = "vrfw_mods_btn_base_off"
+texture = "vrfw_mods_tile"
+x = 0
+y = 0
+size = [392, 160]
+recipe = "base_off"
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/50_title/title00/title00_07/title00_07.g4tx"
+id = "vrfw_mods_btn_base_on"
+texture = "vrfw_mods_tile"
+x = 396
+y = 0
+size = [392, 160]
+recipe = "base_on"
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/50_title/title00/title00_07/title00_07.g4tx"
+id = "vrfw_mods_icon_btn"
+texture = "vrfw_mods_tile"
+x = 792
+y = 0
+png = "vrfw_mods_icon_btn.png"
+
+# the background: the mod's own scene (392 x 160, mods/VRFW/_tools/mods_tile_bg.py --export)
+[[VRFW.ImageRecipe]]
+id = "scene"
+png = "vrfw_mods_scene.png"
+
+# the retail tile shape (its alpha): btn_base01_off is a whole texture of title00_07.g4tx (392 x 160), not a sprite
+[[VRFW.ImageRecipe]]
+id = "shape"
+game = "dx11/menu/50_title/title00/title00_07/title00_07.g4tx"
+texture = "btn_base01_off"
+
+[[VRFW.ImageRecipe]]
+id = "off_rgb"
+from = "scene"
+ops = [{ op = "duotone", lo_pct = 1.0, hi_pct = 99.0, median = 0.5, blue = [30.0, 0.66], blue_max = 205.0, red = [2.0, -0.25, 0.0035], green = [0.0, 0.33, 0.002] }]
+
+[[VRFW.ImageRecipe]]
+id = "bright"
+from = "off_rgb"
+ops = [{ op = "affine", mul = [1.25, 1.25, 1.25], add = [0.0, 18.0, 40.0] }]
+
+[[VRFW.ImageRecipe]]
+id = "base_off"
+from = "off_rgb"
+ops = [{ op = "alpha_from", image = "shape" }]
+
+# retail _on look: the colour scene under a blue wash, heavier lower-left
+[[VRFW.ImageRecipe]]
+id = "base_on"
+from = "scene"
+ops = [
+    { op = "mix_gradient", image = "bright", weight = [0.6, -0.5, 0.25], clamp = [0.15, 0.7] },
+    { op = "alpha_from", image = "shape" },
+]

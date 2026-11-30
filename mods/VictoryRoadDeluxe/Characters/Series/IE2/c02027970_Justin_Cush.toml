@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c02027970"  # Justin Cush
+moves = [
+  { move = 0x5C38F92C, level = 19 },                        # Mistral
+  { move = 0x5E7E4775, level = 38 },                        # Table-Turner
+  { move = 0xF64674CB, level = 52 },                        # Fist of Justice
+  { move = 0x8AF3EAB9, level = 64 },                        # Hammer of Fury
+]
+
+[[edit.cards]]
+id = 0xBF21226F  # GK/MF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 220, control = 212, technique = 216, pressure = 213, physical = 255, intelligence = 231, agility = 248, freedom = 209 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Justin Cush: Ember Gate
+[[edit.embed.add]]
+id = "c02027970_ember_gate"
+blocks = ["ie2_clock_last_third", "ie2_techniquepower_self_catch_3", "ie2_card_c02027970"]
+icon = "VictoryRoadDeluxe.passive_catch_self_clock"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02027970"
+passive = "c02027970_ember_gate"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02027970"
+tags = ["wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02027970"
+passive = "signature_c02027970"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02027970"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Ember Gate[C]\\nIn the last third of each half: [CPASSIVE01]catch[C] power [CPASSIVE01]+3%[C]"
+description.es = "[CPASSIVE01]Puerta de brasa[C]\\nEn el último tercio de cada parte:\\npoder de [CPASSIVE01]parada[C] [CPASSIVE01]+3 %[C]"
+description.fr = "[CPASSIVE01]Porte de braise[C]\\nDans le dernier tiers de chaque mi-temps :\\npuissance de [CPASSIVE01]arrêt[C] [CPASSIVE01]+3 %[C]"
+description.de = "[CPASSIVE01]Gluttor[C]\\nIm letzten Drittel jeder Halbzeit:\\n[CPASSIVE01]Fang[C]-Stärke [CPASSIVE01]+3 %[C]"
+description.it = "[CPASSIVE01]Porta di brace[C]\\nNell'ultimo terzo di ogni tempo:\\npotenza di [CPASSIVE01]parata[C] [CPASSIVE01]+3%[C]"
+description.pt = "[CPASSIVE01]Porta de brasa[C]\\nNo último terço de cada parte: poder de [CPASSIVE01]defesa[C] [CPASSIVE01]+3%[C]"
+description.ja = "[CPASSIVE01]熾火の門[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+3％[C]"
+description.zh_hans = "[CPASSIVE01]炭火之门[C]\\n每个半场的最后三分之一：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+3%[C]"
+description.zh_hant = "[CPASSIVE01]炭火之門[C]\\n每個半場的最後三分之一：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+3%[C]"

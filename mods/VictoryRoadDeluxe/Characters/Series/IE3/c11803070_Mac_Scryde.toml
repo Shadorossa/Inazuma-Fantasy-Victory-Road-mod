@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11803070"  # Mac Scryde
+moves = [
+  { move = 0xDEB28A7B, level = 13 },                        # Monkey Turn
+  { move = 0x105C91A7, level = 20 },                        # Slingshot
+  { move = 0x5E233E68, level = 38 },                        # Super Elastico
+  { move = 0x54C4DCA3, level = 38 },                        # Butterfly Trance
+]
+
+[[edit.cards]]
+id = 0x544345B9  # MF/FW · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 242, control = 238, technique = 244, pressure = 200, physical = 189, intelligence = 228, agility = 196, freedom = 251 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Mac Scryde: Butterfly Pedigree
+[[edit.embed.add]]
+id = "c11803070_butterfly_pedigree"
+blocks = ["ie3_score_trailing", "ie3_stat_team_physical_2", "ie3_card_c11803070"]
+icon = "VictoryRoadDeluxe.passive_physical_team_trailing"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11803070"
+passive = "c11803070_butterfly_pedigree"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11803070"
+tags = ["trickster", "veteran"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c11803070"
+passive = "signature_c11803070"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11803070"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Butterfly Pedigree[C]\\nWhen losing: physical [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Casta de mariposa[C]\\nSi va perdiendo: físico [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Lignée du papillon[C]\\nSi son équipe est menée :\\nphysique [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Schmetterlings-Abstammung[C]\\nBei Rückstand: Physis [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Stirpe della farfalla[C]\\nSe è in svantaggio:\\nfisico [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Linhagem da borboleta[C]\\nSe estiver a perder: físico [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]蝶の血筋[C]\\nビハインド中：チーム全員のフィジカル[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]蝴蝶血统[C]\\n落后时：全队体格[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]蝴蝶血統[C]\\n落後時：全隊體格[CPASSIVE01]+2%[C]"

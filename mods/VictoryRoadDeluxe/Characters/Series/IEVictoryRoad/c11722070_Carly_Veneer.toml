@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11722070"  # Carly Veneer
+moves = [
+  { move = 0xA3980723, level = 20 },                        # Colosseum Guard
+  { move = 0x8AF3EAB9, level = 30 },                        # Hammer of Fury
+  { move = 0xBD8A9EBE, level = 38 },                        # Infinite Wall
+  { move = 0x485150D9, level = 38 },                        # Body Shield
+]
+
+[[edit.cards]]
+id = 0x6769C369  # GK/DF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 196, control = 194, technique = 157, pressure = 220, physical = 284, intelligence = 203, agility = 265, freedom = 255 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Carly Veneer: Closed Doors
+[[edit.embed.add]]
+id = "c11722070_closed_doors"
+blocks = ["ievr_b_score_leading", "ievr_b_techniquepower_team_block_2", "ievr_b_card_c11722070"]
+icon = "VictoryRoadDeluxe.passive_block_team_leading"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11722070"
+passive = "c11722070_closed_doors"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11722070"
+tags = ["wall", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11722070"
+passive = "signature_c11722070"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11722070"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Closed Doors[C]\\nWhen winning: [CPASSIVE01]block[C] power [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Puertas cerradas[C]\\nSi va ganando:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Portes closes[C]\\nSi son équipe mène :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Geschlossene Türen[C]\\nBei Führung: [CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Porte chiuse[C]\\nSe è in vantaggio:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Portas fechadas[C]\\nSe estiver a ganhar:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]閉ざされた扉[C]\\nリード中：チーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]紧闭之门[C]\\n领先时：全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]緊閉之門[C]\\n領先時：全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"

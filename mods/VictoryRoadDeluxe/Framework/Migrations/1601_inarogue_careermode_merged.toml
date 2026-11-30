@@ -1,0 +1,162 @@
+type = "VRFW.Framework.Migration"
+# InaRogue and CareerMode became the two parts of ExtraModes (docs/mods/extramodes.md): mod lists, ids, save files and
+# slot records keep their values. Ids take the part prefix (ExtraModes.InaRogue.*, ExtraModes.CareerMode.*).
+schema = 1
+number = 1601
+id = "VictoryRoadDeluxe.merge_inarogue_careermode"
+description = "InaRogue and CareerMode become ExtraModes: mod lists, ids, save files and slot records keep their values"
+phase = "data"
+
+# The points item a 0.3.1 save holds under its old Spanish key: same number, new key (else its count is lost).
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_id_keep_number"
+space = "all"
+from = "inarogue.puntos_rogue"
+to = "ExtraModes.InaRogue.rogue_points"
+if_target = "keep_source"
+
+# Every other id of the two mods takes its part prefix (both spellings a save may hold).
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_id_keep_number"
+space = "all"
+from = "InaRogue"
+to = "ExtraModes.InaRogue"
+if_target = "keep_source"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_id_keep_number"
+space = "all"
+from = "inarogue"
+to = "ExtraModes.InaRogue"
+if_target = "keep_source"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_id_keep_number"
+space = "all"
+from = "CareerMode"
+to = "ExtraModes.CareerMode"
+if_target = "keep_source"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_id_keep_number"
+space = "all"
+from = "careermode"
+to = "ExtraModes.CareerMode"
+if_target = "keep_source"
+
+# The save files of both mods share ExtraModes' folders (their names differ): moved file by file, before the folders
+# are renamed. InaRogue wrote its folder in lower case.
+[[VRFW.Framework.MigrationStep]]
+kind = "move_file"
+from = "{saves}/*/InaRogue/*"
+to = "{saves}/*/ExtraModes/*"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "move_file"
+from = "{saves}/*/inarogue/*"
+to = "{saves}/*/ExtraModes/*"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "move_file"
+from = "{saves}/*/CareerMode/*"
+to = "{saves}/*/ExtraModes/*"
+if_target = "keep_target"
+
+# Their subfolders (the save engine's .backup) move the same way.
+[[VRFW.Framework.MigrationStep]]
+kind = "move_folder"
+from = "{saves}/*/InaRogue/*"
+to = "{saves}/*/ExtraModes/*"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "move_folder"
+from = "{saves}/*/inarogue/*"
+to = "{saves}/*/ExtraModes/*"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "move_folder"
+from = "{saves}/*/CareerMode/*"
+to = "{saves}/*/ExtraModes/*"
+if_target = "keep_target"
+
+# The slot documents name their mod as text.
+[[VRFW.Framework.MigrationStep]]
+kind = "replace_value"
+files = ["{saves}/*/CareerMode.json"]
+key = "mod"
+from = "CareerMode"
+to = "ExtraModes"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "replace_value"
+files = ["{saves}/*/InaRogue.json"]
+key = "mod"
+from = "InaRogue"
+to = "ExtraModes"
+
+# INAROGUE's reserved slot and its save import record.
+[[VRFW.Framework.MigrationStep]]
+kind = "replace_value"
+files = ["{saves}/global/VRFW/reserved_slots.json"]
+from = "InaRogue"
+to = "ExtraModes"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "replace_value"
+files = ["{saves}/global/VRFW/reserved_slots.json"]
+from = "inarogue"
+to = "ExtraModes"
+
+# The claim name the framework remembers beside the owner (format 2): the slot keeps its claim under the new name.
+[[VRFW.Framework.MigrationStep]]
+kind = "replace_value"
+files = ["{saves}/global/VRFW/reserved_slots.json"]
+key = "names"
+from = "InaRogue.SaveSlot"
+to = "ExtraModes.InaRogue.SaveSlot"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+file = "{saves}/global/VRFW/save_imports.json"
+from = 'done."inarogue<-inazuma_fantasy"'
+to = 'done."ExtraModes<-inazuma_fantasy"'
+if_target = "keep_target"
+
+# Mod lists, options, config sections and the (now empty) old save folders.
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_mod_id"
+from = "InaRogue"
+to = "ExtraModes"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_mod_id"
+from = "CareerMode"
+to = "ExtraModes"
+if_target = "keep_target"
+
+# The old mods' changelogs are not ExtraModes': the player sees ExtraModes' once.
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{state}/changelog_seen.json"
+key = "mods.InaRogue"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{state}/changelog_seen.json"
+key = "mods.CareerMode"
+
+# The old mods' caches are rebuilt by nobody: removed without a backup.
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_folder"
+path = "{data}/cache/mods/InaRogue"
+cache = true
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_folder"
+path = "{data}/cache/mods/CareerMode"
+cache = true

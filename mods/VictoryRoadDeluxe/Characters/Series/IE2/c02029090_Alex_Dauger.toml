@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c02029090"  # Alex Dauger
+moves = [
+  { move = 0x5405771D, level = 14 },                        # Supreme Spin
+  { move = 0x00196EC2, level = 24 },                        # Earthquake
+  { move = 0x3F00EDE9, level = 38 },                        # Dash Storm
+  { move = 0x4CDC2C6B, level = 51 },                        # Shooting Star
+]
+
+[[edit.cards]]
+id = 0xCEAC435D  # DF/MF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 225, control = 192, technique = 197, pressure = 236, physical = 248, intelligence = 281, agility = 215, freedom = 275 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c02029090_flint_cut"
+blocks = ["ie2_count_mountain_team_max3", "ie2_techniquepower_self_block_2", "ie2_card_c02029090"]
+icon = "VictoryRoadDeluxe.passive_block_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02029090"
+passive = "c02029090_flint_cut"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02029090"
+tags = ["wall", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02029090"
+passive = "signature_c02029090"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02029090"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Flint Cut[C]\\nPer Mountain teammate on the pitch:\\n[CPASSIVE01]block[C] power [CPASSIVE01]+2%[C] (max 3)"
+description.es = "[CPASSIVE01]Corte de pedernal[C]\\nPor cada compañero de montaña en el campo:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+2 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Coupe de silex[C]\\nPar coéquipier Montagne sur le terrain :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+2 %[C] (max 3)"
+description.de = "[CPASSIVE01]Feuersteinschnitt[C]\\nPro Berg-Mitspieler auf dem Platz:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+2 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Taglio di selce[C]\\nPer ogni compagno Montagna in campo:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+2%[C] (max 3)"
+description.pt = "[CPASSIVE01]Corte de sílex[C]\\nPor cada colega de Montanha em campo:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+2%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]火打ち石の切り込み[C]\\nピッチ上の山属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
+description.zh_hans = "[CPASSIVE01]燧石切入[C]\\n场上每有1名山属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]燧石切入[C]\\n場上每有1名山屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]（最多3名）"

@@ -1,0 +1,77 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04013160"  # Cham Barra
+moves = [
+  { move = 0x0BFD4D80, level = 12 },                        # Grand Slam
+  { move = 0x79E3E635, level = 18 },                        # Racing Flame
+  { move = 0x81FC5E34, level = 50 },                        # Driving Header
+  { move = 0xB9676390, level = 55 },                        # Particle Accelerator
+]
+
+[[edit.cards]]
+id = 0x033B9A2B  # DF/MF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 185, control = 207, technique = 224, pressure = 288, physical = 236, intelligence = 335, agility = 194, freedom = 259 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Cham Barra: Fire Pack
+[[edit.embed.add]]
+id = "c04013160_fire_pack"
+blocks = ["go_stat_team_physical_3_fire", "go_card_c04013160"]
+icon = "VictoryRoadDeluxe.passive_physical_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04013160"
+passive = "c04013160_fire_pack"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04013160"
+tags = ["beast", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Stat]]
+id = "go_stat_team_physical_3_fire"
+value = 3
+mode = "percent"
+stats = ["physical"]
+target = "team"
+trait = "go_trait_fire"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04013160"
+passive = "signature_c04013160"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04013160"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Fire Pack[C]\\nPhysical [CPASSIVE01]+3%[C] for every Fire teammate"
+description.es = "[CPASSIVE01]Manada de Fuego[C]\\nFísico [CPASSIVE01]+3 %[C] para cada compañero de fuego"
+description.fr = "[CPASSIVE01]Meute de Feu[C]\\nPhysique [CPASSIVE01]+3 %[C] pour chaque coéquipier Feu"
+description.de = "[CPASSIVE01]Feuer-Rudel[C]\\nPhysis [CPASSIVE01]+3 %[C] für jeden Feuer-Mitspieler"
+description.it = "[CPASSIVE01]Branco di Fuoco[C]\\nFisico [CPASSIVE01]+3%[C] per ogni compagno Fuoco"
+description.pt = "[CPASSIVE01]Matilha de Fogo[C]\\nFísico [CPASSIVE01]+3%[C] para cada colega de Fogo"
+description.ja = "[CPASSIVE01]火の群れ[C]\\n火属性の味方全員のフィジカル[CPASSIVE01]+3％[C]"
+description.zh_hans = "[CPASSIVE01]火之群[C]\\n所有火属性的队友的体格[CPASSIVE01]+3%[C]"
+description.zh_hant = "[CPASSIVE01]火之群[C]\\n所有火屬性的隊友的體格[CPASSIVE01]+3%[C]"

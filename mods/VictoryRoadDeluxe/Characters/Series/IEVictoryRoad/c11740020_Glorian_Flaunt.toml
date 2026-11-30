@@ -1,0 +1,74 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11740020"  # Glorian Flaunt
+moves = [
+  { move = 0x5E5AF1A9, level = 13 },                        # Northern Impact
+  { move = 0x0D368F6B, level = 20 },                        # Heaven's Time
+  { move = 0x4AD6453E, level = 30 },                        # Back Tornado
+  { move = 0x2354CA2D, level = 38 },                        # Wind God's Dance
+]
+
+[[edit.cards]]
+id = 0x3F570A07  # FW/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 267, control = 243, technique = 215, pressure = 182, physical = 200, intelligence = 185, agility = 185, freedom = 301 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11740020_order_of_the_day"
+blocks = ["ievr_b_tensioncost_team_minus6_student_council", "ievr_b_card_c11740020"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11740020"
+passive = "c11740020_order_of_the_day"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11740020"
+tags = ["captain", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.TensionCost]]
+id = "ievr_b_tensioncost_team_minus6_student_council"
+percent = -6
+target = "team"
+trait = "ievr_b_trait_student_council"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11740020"
+passive = "signature_c11740020"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11740020"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Order of the Day[C]\\nTension cost [CPASSIVE01]-6%[C]\\nfor every teammate from [CPASSIVE01]Student Council[C]"
+description.es = "[CPASSIVE01]Orden del día[C]\\nCoste de tensión [CPASSIVE01]-6 %[C]\\npara cada aliado de [CPASSIVE01]Consejo estudiantil[C]"
+description.fr = "[CPASSIVE01]Ordre du jour[C]\\nCoût de tension [CPASSIVE01]-6 %[C]\\npour chaque allié de [CPASSIVE01]Conseil des élèves[C]"
+description.de = "[CPASSIVE01]Tagesordnung[C]\\nSpannungskosten [CPASSIVE01]-6 %[C]\\nfür jeden Mitspieler von [CPASSIVE01]Schülervertretung[C]"
+description.it = "[CPASSIVE01]Ordine del giorno[C]\\nCosto tensione [CPASSIVE01]-6%[C]\\nper ogni alleato di [CPASSIVE01]Consiglio studentesco[C]"
+description.pt = "[CPASSIVE01]Ordem do dia[C]\\nCusto de tensão [CPASSIVE01]-6%[C]\\npara cada aliado de [CPASSIVE01]Conselho Estudantil[C]"
+description.ja = "[CPASSIVE01]議題[C]\\n[CPASSIVE01]生徒会[C]の味方全員のテンション消費[CPASSIVE01]-6％[C]"
+description.zh_hans = "[CPASSIVE01]议程[C]\\n所有[CPASSIVE01]学生会[C]的队友的气势消耗[CPASSIVE01]-6%[C]"
+description.zh_hant = "[CPASSIVE01]議程[C]\\n所有[CPASSIVE01]學生會[C]的隊友的氣勢消耗[CPASSIVE01]-6%[C]"

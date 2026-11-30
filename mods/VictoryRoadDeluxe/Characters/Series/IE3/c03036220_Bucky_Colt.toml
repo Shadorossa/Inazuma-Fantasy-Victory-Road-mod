@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03036220"  # Bucky Colt
+moves = [
+  { move = 0x5049A011, level = 7 },                         # Spinning Shot
+  { move = 0xC19E2AEE, level = 38 },                        # Pegasus Shot
+  { move = 0x8C990270, level = 41 },                        # Gunshot
+  { move = 0xB6F26F5F, level = 54 },                        # Tri-Pegasus
+]
+
+[[edit.cards]]
+id = 0xEDA87CAA  # FW/MF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 250, control = 246, technique = 219, pressure = 194, physical = 167, intelligence = 198, agility = 189, freedom = 293 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03036220_energy_saving_of_the_thicket"
+blocks = ["ie3_tensioncost_team_minus3", "ie3_card_c03036220"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03036220"
+passive = "c03036220_energy_saving_of_the_thicket"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03036220"
+tags = ["striker", "divine"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03036220"
+passive = "signature_c03036220"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03036220"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Energy Saving of the Thicket[C]\\nTension cost [CPASSIVE01]-3%[C] for the whole team"
+description.es = "[CPASSIVE01]Ahorro de energía de la espesura[C]\\nCoste de tensión [CPASSIVE01]-3 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Économie d'énergie du fourré[C]\\nCoût de tension [CPASSIVE01]-3 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Energiesparen des Dickichts[C]\\nSpannungskosten [CPASSIVE01]-3 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Risparmio energetico della macchia[C]\\nCosto tensione [CPASSIVE01]-3%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Poupança de energia do matagal[C]\\nCusto de tensão [CPASSIVE01]-3%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]茂みの省エネ[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
+description.zh_hans = "[CPASSIVE01]密林之节能[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
+description.zh_hant = "[CPASSIVE01]密林之節能[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"

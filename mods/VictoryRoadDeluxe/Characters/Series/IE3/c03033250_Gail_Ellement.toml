@@ -1,0 +1,72 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03033250"  # Gail Ellement
+moves = [
+  { move = 0x4F58F805, level = 1 },                         # Coil Turn
+  { move = 0x2354CA2D, level = 25 },                        # Wind God's Dance
+  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
+  { move = 0x5781A373, level = 55 },                        # Hurricane Arrows
+]
+VRFW.MoveGrades = [
+  { Move = 0x4F58F805, Grade = 2 },                         # Coil Turn
+]
+
+[[edit.cards]]
+id = 0x95371A5F  # DF/MF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 89, control = 266, technique = 293, pressure = 144, physical = 162, intelligence = 298, agility = 140, freedom = 247 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03033250_impetus_of_the_wind"
+blocks = ["ie3_when_dash_by_team", "ie3_by_striker", "ie3_stack_max4_20s", "ie3_stat_self_agility_4", "ie3_card_c03033250"]
+icon = "VictoryRoadDeluxe.passive_agility_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03033250"
+passive = "c03033250_impetus_of_the_wind"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03033250"
+tags = ["speedster", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03033250"
+passive = "signature_c03033250"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03033250"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Impetus of the Wind[C]\\nWhen a «Striker» teammate sprints:\\nagility [CPASSIVE01]+4%[C] for 20 s (stacks up to 4 times)"
+description.es = "[CPASSIVE01]Ímpetu del viento[C]\\nCuando un compañero «Goleador» esprinta:\\nagilidad [CPASSIVE01]+4 %[C] durante 20 s (acumulable hasta 4 veces)"
+description.fr = "[CPASSIVE01]Élan du vent[C]\\nQuand un coéquipier «Buteur» sprinte :\\nagilité [CPASSIVE01]+4 %[C] pendant 20 s (cumulable jusqu'à 4 fois)"
+description.de = "[CPASSIVE01]Schwung des Windes[C]\\nWenn ein «Torjäger»-Mitspieler sprintet:\\nAgilität [CPASSIVE01]+4 %[C] für 20 s (bis zu 4× stapelbar)"
+description.it = "[CPASSIVE01]Impeto del vento[C]\\nQuando un compagno «Bomber» scatta:\\nagilità [CPASSIVE01]+4%[C] per 20 s (cumulabile fino a 4 volte)"
+description.pt = "[CPASSIVE01]Ímpeto do vento[C]\\nQuando um colega «Goleador» faz um sprint:\\nagilidade [CPASSIVE01]+4%[C] durante 20 s (acumulável até 4 vezes)"
+description.ja = "[CPASSIVE01]風の勢い[C]\\n「ストライカー」の味方のダッシュ時：アジリティ[CPASSIVE01]+4％[C]\\n（20秒間、最大4回累積）"
+description.zh_hans = "[CPASSIVE01]风之气势[C]\\n「射手」的队友冲刺时：敏捷[CPASSIVE01]+4%[C]\\n（持续20秒，最多叠加4次）"
+description.zh_hant = "[CPASSIVE01]風之氣勢[C]\\n「射手」的隊友衝刺時：敏捷[CPASSIVE01]+4%[C]\\n（持續20秒，最多疊加4次）"

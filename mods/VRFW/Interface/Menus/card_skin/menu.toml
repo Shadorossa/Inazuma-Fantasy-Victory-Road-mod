@@ -1,0 +1,85 @@
+type = "VRFW.Menu"
+schema = 2
+
+# The card skin screen vrfw_card_skin_menu (its script vrfw_card_skin_menu.lua beside this file; docs/framework/
+# card-skins.md «The skin screen»): the looks of one owned card and the card in the look under the cursor, built from
+# the game's own pieces so it follows the interface theme: the game's black backdrop over the menu below (cmn02_01_blackbg,
+# as the game's own overlay screens dim what they open over), the header, the player's big card on top, one game list
+# row per look in a grid under it (save01_02_list_item: its plates, the lit one under the cursor), the game's rarity banners, check mark and lock, the
+# token item's own icon, the big card (the game's formation card, as the skill board's), the button guide.
+# Pools ([config.card_skin_menu] columns x max_rows = 3 x 4 = 12 looks): vrfw_card_skin_row one row per look,
+# vrfw_card_skin_part 4 quads per look (banner, check mark, lock, token icon), vrfw_card_skin_text one token count per
+# look plus the worn line.
+[[VRFW.MenuScreen]]
+name = "vrfw_card_skin_menu"
+like = "language_option_menu"
+# input priority 240 as the list panel: above the menu it opens over, under the question / message windows
+set = { priority = 240 }
+base = "savedata_management_menu"
+script = "vrfw_card_skin_menu.lua"
+
+[VRFW.MenuScreen.rows]
+layer = [
+    { layer = "save01_01_list_attach_base", object = "vrfw_pr_rows" },
+    { layer = "save01_02_list_item", count = 1 },
+    { layer = "cmn02_01_blackbg", object = "cmn02_01_blackbg" },  # the game's black backdrop object (the base screen has no such layer)
+    { layer = "vrfw_card_skin_row", object = "save01_02_list_item", count = 12, align = [1, 8], scale = 0.20000000298023224 },
+    { layer = "vrfw_card_skin_part", object = "vrfw_pc_plate", count = 48, align = [1, 8], scale = 0.20000000298023224 },
+    { layer = "vrfw_card_skin_card", object = "vrfw_view_card", count = 1 },
+    { layer = "vrfw_card_skin_text", object = "save01_02_list_item", count = 13, align = [1, 8], scale = 0.20000000298023224 },
+    { layer = "mainmenu90_01_header" },
+    { layer = "mainmenu90_05_content_guide_line01" },
+    { layer = "cmn05_01_cursor" },
+    { layer = "mainmenu01_10_return_arrow_button_guide" },
+    { layer = "mainmenu01_06_base_button_guide" },
+    { layer = "mainmenu01_07_button_guide" },
+]
+# Up / Down move a grid row, Left / Right one look (CMD_FUNCTION VRFW.card_skin_menu_up / _down / _left / _right), Accept
+# picks, Back / right click leave with no pick.
+commands = [
+    { layer = "save01_02_list_item", input = "CMD_ENTER", command = "CMD_ENTER", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_BACK", command = "CMD_BACK", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_UP", command = "CMD_FUNCTION", arg = "VRFW.card_skin_menu_up", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_DOWN", command = "CMD_FUNCTION", arg = "VRFW.card_skin_menu_down", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_LEFT", command = "CMD_FUNCTION", arg = "VRFW.card_skin_menu_left", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_RIGHT", command = "CMD_FUNCTION", arg = "VRFW.card_skin_menu_right", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_MOUSE_RIGHT_CLICK", command = "CMD_BACK", flag = 1 },
+]
+# the plain blank sprite of the item icon quads, the card bases and frames, the header, what the card draws (element
+# icons, level numbers, position badges) and the rarity banners. The item icon atlases of the token costs are the
+# resources of the mods whose skin files name the tokens (the game draws an item icon only from an atlas the menu
+# loads, as retail get_item_popup / shop_menu list theirs; docs/framework/card-skins.md «The skin screen»)
+resources = [
+    "#/menu/220_img/vrfw_plain/vrfw_plain.g4tx",
+    "#/menu/102_team/team00/team00_01/<LG>/team00_01.g4tx",
+    "#/menu/100_mainmenu/mainmenu90/mainmenu90_01/<LG>/mainmenu90_01.g4tx",
+    "#/menu/200_icon/15_icon_common/icon_common.g4tx",
+    "#/menu/200_icon/15_icon_common/<LG>/icon_common.g4tx",
+    "#/menu/200_icon/15_icon_common2/<LG>/icon_common2.g4tx",
+    "#/menu/200_icon/100_num/num_menu01.g4tx",
+    "#/menu/200_icon/05_icon_rarity/<LG>/icon_rarity.g4tx",
+]
+group_base = [
+    { layer = "cmn02_01_blackbg", flags = [0, 1, 1, 0, 1, 0] },
+    { layer = "mainmenu90_01_header", flags = [0, 1, 1, 0, 1, 0] },
+    { layer = "cmn05_01_cursor", flags = [0, 0, 1, 0, 1, 0] },
+    { layer = "save01_01_list_attach_base", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "save01_02_list_item", flags = [1, 1, 0, 0, 1, 0] },
+    { layer = "mainmenu90_05_content_guide_line01", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "mainmenu01_10_return_arrow_button_guide", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "mainmenu01_06_base_button_guide", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "mainmenu01_07_button_guide", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "vrfw_card_skin_row", flags = [0, 0, 0, 0, 1, 0] },
+    { layer = "vrfw_card_skin_part", flags = [0, 0, 0, 0, 1, 0] },
+    { layer = "vrfw_card_skin_card", flags = [0, 0, 0, 0, 1, 0] },
+    { layer = "vrfw_card_skin_text", flags = [0, 0, 0, 0, 1, 0] },
+]
+group = [
+    { group = "common", slice = [0, 3] },
+    { group = "vrfw_card_skin_menu", flags = [1], slice = [3, 10] },
+]
+focus_group = [
+    { layer = "save01_02_list_item", flags = [0, 0, 0], slice = [0, 1] },
+]
+shift_base = []
+shift = []

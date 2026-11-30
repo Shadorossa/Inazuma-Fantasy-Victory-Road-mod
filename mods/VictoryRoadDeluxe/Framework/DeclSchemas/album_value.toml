@@ -1,0 +1,16 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema of VictoryRoadDeluxe.AlbumValue (the AlbumValues folder): what a player card is worth when the album prices his signing. `vrfw check` validates the files with it and the ModManager draws their forms from it.
+schema = 1
+
+[[add]]
+label = "Album values"
+label_es = "Valores del álbum"
+doc = "What player cards are worth when the album prices a signing. The price rule is in options.toml [config.album]; a card no file values takes the median of the declared values."
+doc_es = "Lo que vale cada carta de jugador cuando el álbum pone precio a su fichaje. La regla del precio está en options.toml [config.album]; una carta sin valor toma la mediana de los declarados."
+id = "VictoryRoadDeluxe.AlbumValue"
+version = 1
+
+[add.entry.AlbumValue]
+doc = "one value and the cards worth it; a later file's value for a card wins"
+value = { type = "number", required = true, doc = "the value, 0 or more" }
+cards = { type = "ints", required = true, doc = "the chara_param ids of the cards" }

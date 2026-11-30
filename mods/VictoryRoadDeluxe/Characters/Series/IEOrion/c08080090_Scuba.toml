@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c08080090"  # Scuba
+moves = [
+  { move = 0x1C4D4906, level = 13 },                        # Whirlpool
+  { move = 0x46FA651E, level = 20 },                        # Water Veil
+  { move = 0xB2BEB853, level = 30 },                        # Whale Guard
+  { move = 0xA0CABC03, level = 30 },                        # Cannonball
+]
+
+[[edit.cards]]
+id = 0x5D644B38  # DF/FW · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 242, control = 182, technique = 167, pressure = 235, physical = 204, intelligence = 258, agility = 203, freedom = 238 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c08080090_reef_wall"
+blocks = ["orion_other_stat_team_control_2", "orion_other_card_c08080090"]
+icon = "VictoryRoadDeluxe.passive_control_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c08080090"
+passive = "c08080090_reef_wall"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c08080090"
+tags = ["wall", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "orion_other_card_c08080090"
+passive = "signature_c08080090"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c08080090"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Reef Wall[C]\\nControl [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Muralla del arrecife[C]\\nControl [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Muraille du récif[C]\\nContrôle [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Riffmauer[C]\\nKontrolle [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Muraglia della scogliera[C]\\nControllo [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Muralha do recife[C]\\nControlo [CPASSIVE01]+2%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]サンゴ礁の壁[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]礁石之墙[C]\\n全队控球[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]礁石之牆[C]\\n全隊控球[CPASSIVE01]+2%[C]"

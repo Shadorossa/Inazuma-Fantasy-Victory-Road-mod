@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11708050"  # Harris Gridley
+moves = [
+  { move = 0xB633C4E1, level = 13 },                        # Photon Crash
+  { move = 0x41F3CDC2, level = 30 },                        # Scorching Tackle
+  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
+  { move = 0x613ABD43, level = 38 },                        # Dawnrise
+]
+
+[[edit.cards]]
+id = 0x402212EF  # MF/DF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 227, control = 244, technique = 230, pressure = 173, physical = 217, intelligence = 203, agility = 188, freedom = 247 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11708050_luminous_combination"
+blocks = ["ievr_a_holder_fire_team", "ievr_a_stat_self_technique_6", "ievr_a_card_c11708050"]
+icon = "VictoryRoadDeluxe.passive_technique_self_ball"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11708050"
+passive = "c11708050_luminous_combination"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11708050"
+tags = ["brain", "noble"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11708050"
+passive = "signature_c11708050"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11708050"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Luminous Combination[C]\\nWhile a Fire teammate has the ball: technique [CPASSIVE01]+6%[C]"
+description.es = "[CPASSIVE01]Combinación luminosa[C]\\nCuando un compañero de fuego tiene el balón:\\ntécnica [CPASSIVE01]+6 %[C]"
+description.fr = "[CPASSIVE01]Combinaison Lumineuse[C]\\nQuand un coéquipier Feu a le ballon :\\ntechnique [CPASSIVE01]+6 %[C]"
+description.de = "[CPASSIVE01]Leuchtende Kombination[C]\\nWenn ein Feuer-Mitspieler den Ball hat:\\nTechnik [CPASSIVE01]+6 %[C]"
+description.it = "[CPASSIVE01]Combinazione Luminosa[C]\\nQuando un compagno Fuoco ha palla: tecnica [CPASSIVE01]+6%[C]"
+description.pt = "[CPASSIVE01]Combinação Luminosa[C]\\nQuando um colega de Fogo tem a bola: técnica [CPASSIVE01]+6%[C]"
+description.ja = "[CPASSIVE01]輝くコンビネーション[C]\\n火属性の味方がボール保持中：テクニック[CPASSIVE01]+6％[C]"
+description.zh_hans = "[CPASSIVE01]光辉连携[C]\\n火属性的队友持球时：技术[CPASSIVE01]+6%[C]"
+description.zh_hant = "[CPASSIVE01]光輝連攜[C]\\n火屬性的隊友持球時：技術[CPASSIVE01]+6%[C]"

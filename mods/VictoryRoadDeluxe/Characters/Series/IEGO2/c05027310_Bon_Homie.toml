@@ -1,0 +1,68 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c05027310"  # Bon Homie
+moves = [
+  { move = 0x4031A7F5, level = 2 },                         # Mole Fake
+  { move = 0x2A4E3349, level = 13 },                        # Heart Beat
+  { move = 0x56FBAD3B, level = 24 },                        # Seal Matrix
+  { move = 0xDA3FF6C9, level = 30 },                        # Criss-Cross
+]
+
+[[edit.cards]]
+id = 0x214B3EB1  # MF/DF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 103, control = 309, technique = 236, pressure = 155, physical = 127, intelligence = 242, agility = 208, freedom = 230 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c05027310_personal_streak"
+blocks = ["cs_when_technique_result_won_by_self", "cs_move_kind_dribble", "cs_outcome_succeeds", "cs_stack_max5_0s", "cs_reset_goal_by_opponent", "cs_stat_self_technique_2", "cs_card_c05027310"]
+icon = "VictoryRoadDeluxe.passive_technique_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05027310"
+passive = "c05027310_personal_streak"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05027310"
+tags = ["trickster", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05027310"
+passive = "signature_c05027310"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05027310"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Personal Streak[C]\\nOn winning with a [CPASSIVE01]dribble[C] technique:\\ntechnique [CPASSIVE01]+2%[C] until the opponents score (stacks up to 5 times)"
+description.es = "[CPASSIVE01]Racha personal[C]\\nAl ganar con una supertécnica de [CPASSIVE01]regate[C]:\\ntécnica [CPASSIVE01]+2 %[C] hasta que marque el rival (acumulable hasta 5 veces)"
+description.fr = "[CPASSIVE01]Série personnelle[C]\\nEn gagnant avec une supertechnique de [CPASSIVE01]dribble[C] :\\ntechnique [CPASSIVE01]+2 %[C] jusqu'au prochain but adverse (cumulable jusqu'à 5 fois)"
+description.de = "[CPASSIVE01]Persönlicher Lauf[C]\\nBei Sieg mit einer [CPASSIVE01]Dribbling[C]-Technik:\\nTechnik [CPASSIVE01]+2 %[C] bis zum nächsten Gegentor (bis zu 5× stapelbar)"
+description.it = "[CPASSIVE01]Serie personale[C]\\nQuando vince con una supertecnica di [CPASSIVE01]dribbling[C]:\\ntecnica [CPASSIVE01]+2%[C] finché non segnano gli avversari (cumulabile fino a 5 volte)"
+description.pt = "[CPASSIVE01]Sequência pessoal[C]\\nAo ganhar com uma supertécnica de [CPASSIVE01]drible[C]:\\ntécnica [CPASSIVE01]+2%[C] até o adversário marcar (acumulável até 5 vezes)"
+description.ja = "[CPASSIVE01]個人の好調[C]\\n[CPASSIVE01]ドリブル[C]技の成功時：テクニック[CPASSIVE01]+2％[C]\\n（相手の得点まで、最大5回累積）"
+description.zh_hans = "[CPASSIVE01]个人连势[C]\\n[CPASSIVE01]盘带[C]技成功时：技术[CPASSIVE01]+2%[C]\\n（直到对方进球，最多叠加5次）"
+description.zh_hant = "[CPASSIVE01]個人連勢[C]\\n[CPASSIVE01]盤帶[C]技成功時：技術[CPASSIVE01]+2%[C]\\n（直到對方進球，最多疊加5次）"

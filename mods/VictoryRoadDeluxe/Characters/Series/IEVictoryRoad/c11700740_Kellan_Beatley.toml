@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11700740"  # Kellan Beatley
+moves = [
+  { move = 0xAEEA9F97, level = 13 },                        # Sigma Zone
+  { move = 0x21127474, level = 20 },                        # Ultra Moon
+  { move = 0x6BA49049, level = 30 },                        # Mystic Mist
+  { move = 0x7DD6FEF8, level = 38 },                        # Athena's Anthem
+]
+
+[[edit.cards]]
+id = 0x99C21DC4  # MF/DF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 215, control = 244, technique = 235, pressure = 173, physical = 217, intelligence = 201, agility = 186, freedom = 259 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11700740_chamber_concert"
+blocks = ["ievr_b_count_wind_orchestra_club_team_max3", "ievr_b_stat_self_control_4", "ievr_b_card_c11700740"]
+icon = "VictoryRoadDeluxe.passive_control_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11700740"
+passive = "c11700740_chamber_concert"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11700740"
+tags = ["brain", "mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11700740"
+passive = "signature_c11700740"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11700740"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Chamber Concert[C]\\nPer teammate from [CPASSIVE01]Wind Orchestra Club[C] on the pitch:\\ncontrol [CPASSIVE01]+4%[C] (max 3)"
+description.es = "[CPASSIVE01]Concierto de cámara[C]\\nPor cada aliado de [CPASSIVE01]Banda juvenil de viento[C] en el campo:\\ncontrol [CPASSIVE01]+4 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Concert de chambre[C]\\nPar allié d'[CPASSIVE01]Orchestre du ven[C] sur le terrain :\\ncontrôle [CPASSIVE01]+4 %[C] (max 3)"
+description.de = "[CPASSIVE01]Kammerkonzert[C]\\nPro Mitspieler von [CPASSIVE01]Blasorchester-Club[C] auf dem Platz:\\nKontrolle [CPASSIVE01]+4 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Concerto da camera[C]\\nPer ogni alleato di [CPASSIVE01]Club dell'orchestra[C] in campo:\\ncontrollo [CPASSIVE01]+4%[C] (max 3)"
+description.pt = "[CPASSIVE01]Concerto de câmara[C]\\nPor cada aliado de [CPASSIVE01]Clube de Sopro[C] em campo:\\ncontrolo [CPASSIVE01]+4%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]室内楽コンサート[C]\\nピッチ上の[CPASSIVE01]吹奏楽部[C]の味方1人につき：\\nコントロール[CPASSIVE01]+4％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]室内乐音乐会[C]\\n场上每有1名[CPASSIVE01]管乐社[C]的队友：控球[CPASSIVE01]+4%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]室內樂音樂會[C]\\n場上每有1名[CPASSIVE01]管樂社[C]的隊友：控球[CPASSIVE01]+4%[C]（最多3名）"

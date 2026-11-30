@@ -1,0 +1,76 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04017410"  # Wilbur Watkins
+moves = [
+  { move = 0x7C6D5B0E, level = 1 },                         # Astro Break
+  { move = 0x7FE98F60, level = 10 },                        # Ganymede Ray
+  { move = 0xB4757AB8, level = 40 },                        # Divine Stamp
+  { move = 0x6DAEF91C, level = 55 },                        # Supernova
+]
+
+[[edit.cards]]
+id = 0xC5D35950  # FW/MF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 340, control = 240, technique = 219, pressure = 132, physical = 201, intelligence = 144, agility = 154, freedom = 247 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c04017410_relay_streak"
+blocks = ["ie3_count_go1_team_max4", "ie3_techniquepower_self_shoot_4", "ie3_card_c04017410"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04017410"
+passive = "c04017410_relay_streak"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04017410"
+tags = ["striker", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Count]]
+id = "ie3_count_go1_team_max4"
+trait = "ie3_trait_go1"
+side = "team"
+max = 4
+others = true
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c04017410"
+passive = "signature_c04017410"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04017410"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Relay Streak[C]\\nPer teammate of the GO saga on the pitch:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+4%[C] (max 4)"
+description.es = "[CPASSIVE01]Racha del relevo[C]\\nPor cada compañero de la saga GO en el campo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+4 %[C] (máx. 4)"
+description.fr = "[CPASSIVE01]Série du relais[C]\\nPar coéquipier de la saga GO sur le terrain :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+4 %[C] (max 4)"
+description.de = "[CPASSIVE01]Staffel-Serie[C]\\nPro Mitspieler der Saga GO auf dem Platz:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+4 %[C] (max. 4)"
+description.it = "[CPASSIVE01]Serie del testimone[C]\\nPer ogni compagno della saga GO in campo:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+4%[C] (max 4)"
+description.pt = "[CPASSIVE01]Sequência do revezamento[C]\\nPor cada colega da saga GO em campo:\\npoder de [CPASSIVE01]remate[C] [CPASSIVE01]+4%[C] (máx. 4)"
+description.ja = "[CPASSIVE01]リレーの勢い[C]\\nピッチ上のGOシリーズの味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（最大4人）"
+description.zh_hans = "[CPASSIVE01]接力气势[C]\\n场上每有1名GO系列的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（最多4名）"
+description.zh_hant = "[CPASSIVE01]接力氣勢[C]\\n場上每有1名GO系列的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（最多4名）"

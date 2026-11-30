@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c07010070"  # Maxime Dassier
+birthday = { month = 6, day = 16 }
+moves = [
+  { move = 0xA81CA5FD, level = 13 },                        # Sparky Spin
+  { move = 0xDEBC00D6, level = 20 },                        # Flash Dance
+  { move = 0x73C5AF40, level = 30 },                        # Dash Accelerator
+  { move = 0xF5915315, level = 38 },                        # Flying Colours
+]
+
+[[edit.cards]]
+id = 0x38BF742E  # MF/DF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 231, control = 257, technique = 284, pressure = 213, physical = 173, intelligence = 269, agility = 185, freedom = 301 }
+cells = { rogue_rarity = 3 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Maxime Dassier: Dance of Sparkles
+[[edit.embed.add]]
+id = "c07010070_dance_of_sparkles"
+blocks = ["gx_ares_when_dash_by_teammate", "gx_ares_stack_max3_20s", "gx_ares_stat_self_agility_4", "gx_ares_card_c07010070"]
+icon = "VictoryRoadDeluxe.passive_agility_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c07010070"
+passive = "c07010070_dance_of_sparkles"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c07010070"
+tags = ["acrobat", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c07010070"
+passive = "signature_c07010070"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c07010070"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Dance of Sparkles[C]\\nWhen a teammate sprints: agility [CPASSIVE01]+4%[C] for 20 s\\n(stacks up to 3 times)"
+description.es = "[CPASSIVE01]Danza de destellos[C]\\nCuando un compañero esprinta:\\nagilidad [CPASSIVE01]+4 %[C] durante 20 s (acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Danse des éclats[C]\\nQuand un coéquipier sprinte :\\nagilité [CPASSIVE01]+4 %[C] pendant 20 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Funkeltanz[C]\\nWenn ein Mitspieler sprintet:\\nAgilität [CPASSIVE01]+4 %[C] für 20 s (bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Danza di bagliori[C]\\nQuando un compagno scatta: agilità [CPASSIVE01]+4%[C] per 20 s\\n(cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Dança de lampejos[C]\\nQuando um colega faz um sprint:\\nagilidade [CPASSIVE01]+4%[C] durante 20 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]きらめきの舞[C]\\n味方のダッシュ時：アジリティ[CPASSIVE01]+4％[C]\\n（20秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]闪光之舞[C]\\n队友冲刺时：敏捷[CPASSIVE01]+4%[C]（持续20秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]閃光之舞[C]\\n隊友衝刺時：敏捷[CPASSIVE01]+4%[C]（持續20秒，最多疊加3次）"

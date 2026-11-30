@@ -1,0 +1,74 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c02024470"  # Natalie Sunrise
+moves = [
+  { move = 0x3EC287DE, level = 1 },                         # Bubble Gum
+  { move = 0x55C71D2A, level = 1 },                         # About Face
+  { move = 0x4D1E465C, level = 29 },                        # Fake Bomber
+  { move = 0x21127474, level = 57 },                        # Ultra Moon
+]
+
+[[edit.cards]]
+id = 0xA54C1ED2  # MF/DF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 186, control = 262, technique = 275, pressure = 176, physical = 198, intelligence = 228, agility = 178, freedom = 255 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Natalie Sunrise: Lunar Dawn
+[[edit.embed.add]]
+id = "c02024470_lunar_dawn"
+blocks = ["ie2_clock_first_third", "ie2_tensiongain_self_6", "ie2_card_c02024470"]
+icon = "VictoryRoadDeluxe.passive_tension_gain_self_clock"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02024470"
+passive = "c02024470_lunar_dawn"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02024470"
+tags = ["mystic", "rookie"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.TensionGain]]
+id = "ie2_tensiongain_self_6"
+percent = 6
+target = "self"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02024470"
+passive = "signature_c02024470"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02024470"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Lunar Dawn[C]\\nIn the first third of each half:\\ntension earned [CPASSIVE01]+6%[C]"
+description.es = "[CPASSIVE01]Amanecer lunar[C]\\nEn el primer tercio de cada parte:\\ntensión ganada [CPASSIVE01]+6 %[C]"
+description.fr = "[CPASSIVE01]Aube lunaire[C]\\nDans le premier tiers de chaque mi-temps :\\ntension gagnée [CPASSIVE01]+6 %[C]"
+description.de = "[CPASSIVE01]Monddämmerung[C]\\nIm ersten Drittel jeder Halbzeit:\\nGewonnene Spannung [CPASSIVE01]+6 %[C]"
+description.it = "[CPASSIVE01]Alba lunare[C]\\nNel primo terzo di ogni tempo:\\ntensione guadagnata [CPASSIVE01]+6%[C]"
+description.pt = "[CPASSIVE01]Amanhecer lunar[C]\\nNo primeiro terço de cada parte: tensão ganha [CPASSIVE01]+6%[C]"
+description.ja = "[CPASSIVE01]月の夜明け[C]\\n各ハーフの最初の3分の1：獲得テンション[CPASSIVE01]+6％[C]"
+description.zh_hans = "[CPASSIVE01]月之黎明[C]\\n每个半场的最初三分之一：获得的气势[CPASSIVE01]+6%[C]"
+description.zh_hant = "[CPASSIVE01]月之黎明[C]\\n每個半場的最初三分之一：獲得的氣勢[CPASSIVE01]+6%[C]"

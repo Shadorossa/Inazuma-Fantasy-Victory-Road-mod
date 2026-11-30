@@ -1,0 +1,20 @@
+type = "VRFW.Character.StatCurve"
+schema = 1
+# How the own stats of the characters (the [[edit]] blocks of Characters/Series) grow with the level, up to the level cap of Characters/level.toml.
+
+[[add]]
+id = "deluxe"
+reference_level = 200
+highest_value = 9999
+start_ratio = 0.10
+growth = [
+  { type = "slow", exponent = 1.6, reference_factor = 1.50 },
+  { type = "normal", exponent = 1.0, reference_factor = 1.35 },
+  { type = "fast", exponent = 0.6, reference_factor = 1.25 },
+]
+past_cap_exponent = 0.7
+cap_scale = 0.5
+plain_card_gain = 0.35
+plain_card_shape = 2.0
+run_speed_band = 0.05
+run_speed_npc = true

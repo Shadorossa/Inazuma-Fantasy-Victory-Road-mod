@@ -1,0 +1,76 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c03036920"  # Marina Coaster
+moves = [
+  { move = 0x627FC293, level = 6 },                         # Meteor Attack
+  { move = 0x520F1E48, level = 8 },                         # Psycho Shot
+  { move = 0x46FA651E, level = 50 },                        # Water Veil
+  { move = 0xB2BEB853, level = 51 },                        # Whale Guard
+]
+
+[[edit.cards]]
+id = 0xE1FD934B  # FW/GK · wind
+rank = 3
+growth = "normal"
+stats = { kick = 228, control = 238, technique = 205, pressure = 154, physical = 134, intelligence = 147, agility = 208, freedom = 309 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03036920_wild_instinct_of_the_wind"
+blocks = ["ie3_stat_team_physical_8_rebel", "ie3_card_c03036920"]
+icon = "VictoryRoadDeluxe.passive_physical_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03036920"
+passive = "c03036920_wild_instinct_of_the_wind"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03036920"
+tags = ["striker", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Stat]]
+id = "ie3_stat_team_physical_8_rebel"
+value = 8
+mode = "percent"
+stats = ["physical"]
+target = "team"
+trait = "ie3_trait_rebel"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03036920"
+passive = "signature_c03036920"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03036920"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Wild Instinct of the Wind[C]\\nPhysical [CPASSIVE01]+8%[C] for every «Rebel» teammate"
+description.es = "[CPASSIVE01]Instinto salvaje del viento[C]\\nFísico [CPASSIVE01]+8 %[C] para cada compañero «Rebelde»"
+description.fr = "[CPASSIVE01]Instinct sauvage du vent[C]\\nPhysique [CPASSIVE01]+8 %[C] pour chaque coéquipier «Rebelle»"
+description.de = "[CPASSIVE01]Wilder Instinkt des Windes[C]\\nPhysis [CPASSIVE01]+8 %[C] für jeden «Rebell»-Mitspieler"
+description.it = "[CPASSIVE01]Istinto selvaggio del vento[C]\\nFisico [CPASSIVE01]+8%[C] per ogni compagno «Ribelle»"
+description.pt = "[CPASSIVE01]Instinto selvagem do vento[C]\\nFísico [CPASSIVE01]+8%[C] para cada colega «Rebelde»"
+description.ja = "[CPASSIVE01]風の野生の本能[C]\\n「反逆者」の味方全員のフィジカル[CPASSIVE01]+8％[C]"
+description.zh_hans = "[CPASSIVE01]风之野性本能[C]\\n所有「叛逆」的队友的体格[CPASSIVE01]+8%[C]"
+description.zh_hant = "[CPASSIVE01]風之野性本能[C]\\n所有「叛逆」的隊友的體格[CPASSIVE01]+8%[C]"

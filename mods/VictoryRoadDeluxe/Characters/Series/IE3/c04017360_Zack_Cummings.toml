@@ -1,0 +1,76 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04017360"  # Zack Cummings
+moves = [
+  { move = 0x29728358, level = 1 },                         # Planet Shield
+  { move = 0xAD6E4BF9, level = 1 },                         # Harvest
+  { move = 0x00196EC2, level = 10 },                        # Earthquake
+  { move = 0x7207C577, level = 67 },                        # Boost Glider
+]
+
+[[edit.cards]]
+id = 0x8FDDD912  # DF/MF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 248, control = 167, technique = 162, pressure = 257, physical = 266, intelligence = 267, agility = 235, freedom = 213 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c04017360_hillside_tremor"
+blocks = ["ie3_techniquepower_team_block_8_neo_japan", "ie3_card_c04017360"]
+icon = "VictoryRoadDeluxe.passive_block_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04017360"
+passive = "c04017360_hillside_tremor"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04017360"
+tags = ["wall", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.TechniquePower]]
+id = "ie3_techniquepower_team_block_8_neo_japan"
+value = 8
+kinds = ["block"]
+target = "team"
+trait = "ie3_trait_neo_japan"
+mode = "percent"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c04017360"
+passive = "signature_c04017360"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04017360"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Hillside Tremor[C]\\n[CPASSIVE01]Block[C] power [CPASSIVE01]+8%[C]\\nfor every teammate from [CPASSIVE01]Neo National[C]"
+description.es = "[CPASSIVE01]Temblor de la ladera[C]\\nPoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+8 %[C]\\npara cada aliado de [CPASSIVE01]Neo Japón[C]"
+description.fr = "[CPASSIVE01]Tremblement du versant[C]\\nPuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+8 %[C]\\npour chaque allié de [CPASSIVE01]Néo Japon[C]"
+description.de = "[CPASSIVE01]Beben des Hangs[C]\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+8 %[C]\\nfür jeden Mitspieler von [CPASSIVE01]Neo Japan[C]"
+description.it = "[CPASSIVE01]Tremore del pendio[C]\\nPotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+8%[C]\\nper ogni alleato di [CPASSIVE01]Neo Japan[C]"
+description.pt = "[CPASSIVE01]Tremor da encosta[C]\\nPoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+8%[C]\\npara cada aliado de [CPASSIVE01]Novo Japão[C]"
+description.ja = "[CPASSIVE01]山腹の震動[C]\\n[CPASSIVE01]ネオジャパン[C]の味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+8％[C]"
+description.zh_hans = "[CPASSIVE01]山坡震颤[C]\\n所有[CPASSIVE01]新生日本[C]的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+8%[C]"
+description.zh_hant = "[CPASSIVE01]山坡震顫[C]\\n所有[CPASSIVE01]新生日本[C]的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+8%[C]"

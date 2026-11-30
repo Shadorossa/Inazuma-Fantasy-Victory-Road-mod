@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04000290"  # Hugues Baudet
+moves = [
+  { move = 0x2354CA2D, level = 22 },                        # Wind God's Dance
+  { move = 0x768AB9C5, level = 43 },                        # Frosticle
+  { move = 0x04941270, level = 50 },                        # Vac Attack
+  { move = 0xB0F8060A, level = 60 },                        # Ozone Flayer
+]
+
+[[edit.cards]]
+id = 0xA930BEE3  # MF/DF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 225, control = 269, technique = 180, pressure = 207, physical = 176, intelligence = 250, agility = 154, freedom = 355 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Hugues Baudet: Lynx Eye
+[[edit.embed.add]]
+id = "c04000290_lynx_eye"
+blocks = ["go_count_raimon_rosters_team_max3", "go_stat_self_technique_5", "go_card_c04000290"]
+icon = "VictoryRoadDeluxe.passive_technique_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04000290"
+passive = "c04000290_lynx_eye"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04000290"
+tags = ["brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04000290"
+passive = "signature_c04000290"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04000290"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Lynx Eye[C]\\nPer teammate from [CPASSIVE01]Raimon[C] on the pitch:\\ntechnique [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Mirada de lince[C]\\nPor cada aliado de [CPASSIVE01]Raimon[C] en el campo:\\ntécnica [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Œil de lynx[C]\\nPar allié de [CPASSIVE01]Raimon[C] sur le terrain :\\ntechnique [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Luchsauge[C]\\nPro Mitspieler von [CPASSIVE01]Raimon[C] auf dem Platz:\\nTechnik [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Occhio di lince[C]\\nPer ogni alleato di [CPASSIVE01]Raimon[C] in campo: tecnica [CPASSIVE01]+5%[C]\\n(max 3)"
+description.pt = "[CPASSIVE01]Olhar de lince[C]\\nPor cada aliado de [CPASSIVE01]Raimon[C] em campo: técnica [CPASSIVE01]+5%[C]\\n(máx. 3)"
+description.ja = "[CPASSIVE01]山猫の眼[C]\\nピッチ上の[CPASSIVE01]雷門中[C]の味方1人につき：テクニック[CPASSIVE01]+5％[C]\\n（最大3人）"
+description.zh_hans = "[CPASSIVE01]猞猁之眼[C]\\n场上每有1名[CPASSIVE01]雷门中学[C]的队友：技术[CPASSIVE01]+5%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]猞猁之眼[C]\\n場上每有1名[CPASSIVE01]雷門中學[C]的隊友：技術[CPASSIVE01]+5%[C]（最多3名）"

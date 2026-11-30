@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c11110500"  # Apia Crownwell
+moves = [
+  { move = 0x750E6DAB, level = 13 },                        # Matador Feint
+  { move = 0x518BCA26, level = 20 },                        # Fire Tornado
+  { move = 0x79E3E635, level = 30 },                        # Racing Flame
+  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
+]
+
+[[edit.cards]]
+id = 0x1513C603  # FW/MF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 277, control = 242, technique = 205, pressure = 171, physical = 215, intelligence = 177, agility = 185, freedom = 234 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Apia Crownwell: Burning Crown
+[[edit.embed.add]]
+id = "c11110500_burning_crown"
+blocks = ["ievr_b_score_leading", "ievr_b_techniquepower_self_shoot_6", "ievr_b_card_c11110500"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_leading"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11110500"
+passive = "c11110500_burning_crown"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11110500"
+tags = ["striker", "noble"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11110500"
+passive = "signature_c11110500"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11110500"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Burning Crown[C]\\nWhen winning: [CPASSIVE01]shot[C] power [CPASSIVE01]+6%[C]"
+description.es = "[CPASSIVE01]Corona ardiente[C]\\nSi va ganando: poder de [CPASSIVE01]tiro[C] [CPASSIVE01]+6 %[C]"
+description.fr = "[CPASSIVE01]Couronne ardente[C]\\nSi son équipe mène : puissance de [CPASSIVE01]tir[C] [CPASSIVE01]+6 %[C]"
+description.de = "[CPASSIVE01]Brennende Krone[C]\\nBei Führung: [CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+6 %[C]"
+description.it = "[CPASSIVE01]Corona ardente[C]\\nSe è in vantaggio: potenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+6%[C]"
+description.pt = "[CPASSIVE01]Coroa ardente[C]\\nSe estiver a ganhar: poder de [CPASSIVE01]remate[C] [CPASSIVE01]+6%[C]"
+description.ja = "[CPASSIVE01]燃える王冠[C]\\nリード中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]"
+description.zh_hans = "[CPASSIVE01]燃烧的王冠[C]\\n领先时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]"
+description.zh_hant = "[CPASSIVE01]燃燒的王冠[C]\\n領先時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]"

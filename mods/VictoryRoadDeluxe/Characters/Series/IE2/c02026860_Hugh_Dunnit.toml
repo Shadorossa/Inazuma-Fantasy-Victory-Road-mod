@@ -1,0 +1,69 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c02026860"  # Hugh Dunnit
+moves = [
+  { move = 0x44E1A25A, level = 12 },                        # Pressure Punch
+  { move = 0xF14FDC17, level = 23 },                        # Shot Pocket
+  { move = 0x46A71C03, level = 23 },                        # Black Hole
+  { move = 0xF309624E, level = 52 },                        # Dual Smash
+]
+
+[[edit.cards]]
+id = 0x1F441E7C  # GK/FW · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 240, control = 209, technique = 212, pressure = 220, physical = 243, intelligence = 231, agility = 247, freedom = 263 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c02026860_glacier_shield"
+blocks = ["ie2_count_mountain_team_max4", "ie2_techniquepower_self_catch_2", "ie2_card_c02026860"]
+icon = "VictoryRoadDeluxe.passive_catch_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02026860"
+passive = "c02026860_glacier_shield"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02026860"
+tags = ["wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02026860"
+passive = "signature_c02026860"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02026860"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Glacier Shield[C]\\nPer Mountain teammate on the pitch:\\n[CPASSIVE01]catch[C] power [CPASSIVE01]+2%[C] (max 4)"
+description.es = "[CPASSIVE01]Escudo de glaciar[C]\\nPor cada compañero de montaña en el campo:\\npoder de [CPASSIVE01]parada[C] [CPASSIVE01]+2 %[C] (máx. 4)"
+description.fr = "[CPASSIVE01]Bouclier du glacier[C]\\nPar coéquipier Montagne sur le terrain :\\npuissance de [CPASSIVE01]arrêt[C] [CPASSIVE01]+2 %[C] (max 4)"
+description.de = "[CPASSIVE01]Gletscherschild[C]\\nPro Berg-Mitspieler auf dem Platz:\\n[CPASSIVE01]Fang[C]-Stärke [CPASSIVE01]+2 %[C] (max. 4)"
+description.it = "[CPASSIVE01]Scudo del ghiacciaio[C]\\nPer ogni compagno Montagna in campo:\\npotenza di [CPASSIVE01]parata[C] [CPASSIVE01]+2%[C] (max 4)"
+description.pt = "[CPASSIVE01]Escudo do glaciar[C]\\nPor cada colega de Montanha em campo:\\npoder de [CPASSIVE01]defesa[C] [CPASSIVE01]+2%[C] (máx. 4)"
+description.ja = "[CPASSIVE01]氷河の盾[C]\\nピッチ上の山属性の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]\\n（最大4人）"
+description.zh_hans = "[CPASSIVE01]冰川之盾[C]\\n场上每有1名山属性的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]（最多4名）"
+description.zh_hant = "[CPASSIVE01]冰川之盾[C]\\n場上每有1名山屬性的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]（最多4名）"

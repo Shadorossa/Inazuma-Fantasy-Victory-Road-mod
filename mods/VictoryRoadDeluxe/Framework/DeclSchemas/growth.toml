@@ -1,0 +1,16 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema of the VictoryRoadDeluxe.Rogue.Growth type: `vrfw check` validates its files with it and the ModManager draws their forms from it.
+schema = 1
+
+[[add]]
+id = "VictoryRoadDeluxe.Rogue.Growth"
+label = "Level growth"
+label_es = "Crecimiento de nivel"
+doc = "The level cap, the starting level and the rival levels of a run."
+doc_es = "El nivel máximo, el nivel inicial y los niveles de los rivales de una partida."
+
+[add.entry.Growth]
+single = true
+LevelCap = { type = "int" }
+StartLevel = { type = "int" }
+RivalLevels = { type = "lists" }

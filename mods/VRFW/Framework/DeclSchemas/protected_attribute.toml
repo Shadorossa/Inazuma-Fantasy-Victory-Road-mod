@@ -1,0 +1,21 @@
+type = "VRFW.Framework.DeclSchema"
+schema = 1
+
+[[add]]
+# v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
+id = "VRFW.Character.ProtectedAttribute"
+version = 1
+label = "Protected attributes"
+label_es = "Atributos protegidos"
+doc = "A bit of a saved player's attribute word that framework services never change."
+doc_es = "Un bit de la palabra de atributos de un jugador guardado que los servicios del framework nunca cambian."
+
+[add.entry.ProtectedAttribute]
+doc = "a bit of a saved player record's attribute word that framework services never change on that record"
+bit = { type = "int", min = 1, max = 4294967295, required = true, doc = "the bit's value (one bit: 0x10000000)" }
+
+[add.entry.ProtectedAttribute.id]
+type = "name"
+required = true
+doc = "the bit's name (key <mod>.<name>)"
+v1_key = "name"

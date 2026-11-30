@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+schema = 2
+
+[[edit]]
+id = "c04013820"  # Carter Spaid
+moves = [
+  { move = 0x332CCDC9, level = 6 },                         # Heel Kick
+  { move = 0x65766A4F, level = 16 },                        # Meteor Blade
+  { move = 0x518BCA26, level = 43 },                        # Fire Tornado
+  { move = 0x3C843987, level = 55 },                        # Flurry Dash
+]
+
+[[edit.cards]]
+id = 0x688664A0  # FW/MF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 269, control = 251, technique = 219, pressure = 189, physical = 149, intelligence = 198, agility = 185, freedom = 213 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Carter Spaid: Fire Tornado Specialist
+[[edit.embed.add]]
+id = "c04013820_fire_tornado_specialist"
+blocks = ["go_family_firetornado", "go_techniquepower_team_8", "go_card_c04013820"]
+icon = "VictoryRoadDeluxe.passive_fire_team"
+element = "fire"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04013820"
+passive = "c04013820_fire_tornado_specialist"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04013820"
+tags = ["striker", "cannon"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04013820"
+passive = "signature_c04013820"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04013820"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Fire Tornado Specialist[C]\\n[CPASSIVE01]Fire Tornado[C] technique power [CPASSIVE01]+8%[C]\\nfor the whole team"
+description.es = "[CPASSIVE01]Especialista en Tornado de fuego[C]\\nPoder de supertécnica [CPASSIVE01]Tornado de fuego[C] [CPASSIVE01]+8 %[C]\\npara todo el equipo"
+description.fr = "[CPASSIVE01]Spécialiste de la Tornade de feu[C]\\nPuissance des supertechniques [CPASSIVE01]Tornade de feu[C] [CPASSIVE01]+8 %[C]\\npour toute l'équipe"
+description.de = "[CPASSIVE01]Feuertornado-Spezialist[C]\\nStärke der [CPASSIVE01]Feuertornado[C]-Supertechniken [CPASSIVE01]+8 %[C]\\nfür das ganze Team"
+description.it = "[CPASSIVE01]Specialista del Tornado di fuoco[C]\\nPotenza delle supertecniche [CPASSIVE01]Tornado di Fuoco[C] [CPASSIVE01]+8%[C]\\nper tutta la squadra"
+description.pt = "[CPASSIVE01]Especialista em Tornado de Fogo[C]\\nPoder das supertécnicas [CPASSIVE01]Furacão de Fogo[C] [CPASSIVE01]+8%[C]\\npara toda a equipa"
+description.ja = "[CPASSIVE01]ファイアトルネードのスペシャリスト[C]\\nチーム全員の[CPASSIVE01]ファイアトルネード[C]系の必殺技の威力[CPASSIVE01]+8％[C]"
+description.zh_hans = "[CPASSIVE01]火焰龙卷风之专家[C]\\n全队[CPASSIVE01]烈焰龙卷风[C]系必杀技威力[CPASSIVE01]+8%[C]"
+description.zh_hant = "[CPASSIVE01]火焰龍捲風之專家[C]\\n全隊[CPASSIVE01]烈焰龍捲風[C]系必殺技威力[CPASSIVE01]+8%[C]"

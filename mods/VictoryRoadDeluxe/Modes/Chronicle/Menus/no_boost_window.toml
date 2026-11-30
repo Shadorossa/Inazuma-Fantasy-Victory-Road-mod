@@ -1,0 +1,16 @@
+type = "VRFW.Menu"
+# The drop-rate list («Tasa de aparición», vs_route_town_drop_rate_list_menu) without the retail boosted-appearance
+# window («Equipos con índice de obtención aumentado»: the star groups A-D with the boosted one marked, general_window
+# 87): its key hint «<CMD_FUNC1> Comprobar aparición aumentada» (layer mainmenu01_15_button_guide) is taken out of the
+# screen, and so are the two CMD_FUNC1 rows that call the screen's OpenBoostWindow (function 0x1DD9076E), from the
+# list and from the detail mode. The boost is a player-spirit odds boost: with «Jugadores duplicados» off (the
+# default) no match drops a spirit, so it changes nothing; with the row on the spirit tabs keep the game's odds.
+schema = 2
+
+[[VRFW.MenuPatch]]
+menu = "vs_route_town_drop_rate_list_menu"
+remove_layers = ["mainmenu01_15_button_guide"]
+remove_commands = [
+    { layer = "town02_02c_list_bg", input = "CMD_FUNC1", command = "CMD_FUNCTION", arg = 0x1DD9076E },
+    { layer = "win05_37_drop_rate_list", input = "CMD_FUNC1", command = "CMD_FUNCTION", arg = 0x1DD9076E },
+]

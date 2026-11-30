@@ -1,0 +1,148 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 2
+
+language = "en"
+
+
+# Reservas C (go_07, 3DS team 32C1161C; template tm_cro_go1_1620)
+[[add]]
+id = "go_sonny_m10"
+key = "evt_go_sonny_m10"
+based_on = "tm_cro_go1_1620"
+level = 84
+series = "GO1"
+kit = { home = "IE2_shinteikoku", flip = true }  # Royal Academy Redux Kit worn with its away model: the closest Victory Road kit to the original unknown wear (research/build/taisen_route_kits.tsv).
+roster = "exact"
+name.es = "Reservas C"
+name.en = "Reserves Gamma"
+name.fr = "Reserves Gamma"
+name.de = "Reserves Gamma"
+name.it = "Reserves Gamma"
+name.pt = "Reserves Gamma"
+name.ja = "リザーブスγ"
+name.zh_hans = "Reserves Gamma"
+name.zh_hant = "Reserves Gamma"
+short.es = "Reservas C"
+short.en = "Reserves Gamma"
+short.fr = "Reserves Gamma"
+short.de = "Reserves Gamma"
+short.it = "Reserves Gamma"
+short.pt = "Reserves Gamma"
+short.ja = "リザーブスγ"
+short.zh_hans = "Reserves Gamma"
+short.zh_hant = "Reserves Gamma"
+emblem = "VictoryRoadDeluxe.go_sonny_m10"
+
+[[add.member]]
+slot = 0
+player = "c04002920"  # Astro Ceres
+number = 1
+moves = ["whk00010", "whk00860"]  # God Hand, All-Star
+rarity_step = 1
+captain = true  # the first player of the original line-up (the sources name no captain)
+
+[[add.member]]
+slot = 1
+player = "c04003360"  # Naji Khamsa
+number = 2
+moves = ["who00730", "whs00510", "whd00880"]  # Hey Presto, Meteor Blade, Side Swipe
+rarity_step = 1
+
+[[add.member]]
+slot = 2
+player = "c04003130"  # Pallas Brandish
+number = 3
+moves = ["whd00870", "who00840", "whd00900"]  # Solar Surprise, Rising Dragon, Mystic Mist
+rarity_step = 1
+
+[[add.member]]
+slot = 3
+player = "c04002950"  # Namak Haumea
+number = 4
+moves = ["whd00750", "whd00500"]  # Whirlpool, Whirlwind Force
+rarity_step = 1
+
+[[add.member]]
+slot = 4
+player = "c04002960"  # Mac Emake
+number = 5
+moves = ["whs01510", "who00670", "whd00740"]  # Bouncing Bomb, Pyrokinetic, Runaway Train
+rarity_step = 1
+
+[[add.member]]
+slot = 5
+player = "c04003330"  # George Wu
+number = 6
+moves = ["who00840", "whs01550", "who00820"]  # Rising Dragon, Triangle ZZ, Warp Step
+rarity_step = 1
+
+[[add.member]]
+slot = 6
+player = "c04002940"  # Xeno Eris
+number = 7
+moves = ["whs01480", "who00720", "whd00870"]  # Emperor Penguin 7, Dragster, Solar Surprise
+rarity_step = 1
+
+[[add.member]]
+slot = 7
+player = "c04003140"  # Themis Law
+number = 8
+moves = ["whs01560", "whd00730", "who00820"]  # Optimal Trajectory, Hunter's Net, Warp Step
+rarity_step = 1
+
+[[add.member]]
+slot = 8
+player = "c04003150"  # Atlas Carrier
+number = 9
+moves = ["who00700", "whd00500", "whs01540"]  # Grand Slam, Whirlwind Force, Ballista Barrage
+rarity_step = 1
+
+[[add.member]]
+slot = 9
+player = "c04002930"  # Chiron Vestal
+number = 10
+moves = ["whs01650", "who00760", "whs01500"]  # Sidewinder, Boomerang Bluff, Katana Kick
+rarity_step = 1
+
+[[add.member]]
+slot = 10
+player = "c04003340"  # Geert Vandevijf
+number = 11
+moves = ["whs00510", "whs01620", "who00800"]  # Meteor Blade, Entropic Arrows, Ball Lightning
+rarity_step = 1
+
+[[add.member]]
+slot = 11
+player = "c04003120"  # Eos Dawn
+number = 12
+moves = ["whk00010", "whs01540", "whk00840"]  # God Hand, Ballista Barrage, Shot Stopper
+rarity_step = 1
+
+[[add.member]]
+slot = 12
+player = "c04003320"  # Leonidas Epsilon
+number = 13
+moves = ["whk00010", "whs01620", "whk00840"]  # God Hand, Entropic Arrows, Shot Stopper
+rarity_step = 1
+
+[[add.member]]
+slot = 13
+player = "c04003350"  # Folke Fem
+number = 14
+moves = ["who00820", "whs01540", "who00840"]  # Warp Step, Ballista Barrage, Rising Dragon
+rarity_step = 1
+
+[[add.member]]
+slot = 14
+player = "c04003160"  # Orion Hunter
+number = 15
+moves = ["whd00780", "who00800", "who00820"]  # Cyclone Sprint, Ball Lightning, Warp Step
+rarity_step = 1
+
+# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
+[[edit]]
+id = "go_sonny_m10"
+card_moves = 4

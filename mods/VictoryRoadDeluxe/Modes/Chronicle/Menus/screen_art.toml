@@ -1,0 +1,61 @@
+type = "VRFW.Menu.ScreenArt"
+read_order = "Chronicle"
+schema = 1
+
+[[add]]
+Screen = "chain_board"
+Atlas = "#/menu/220_img/chronicle_deluxe_chain/chronicle_deluxe_chain.g4tx"
+
+[add.Sprites]
+background = { Atlas = "#/menu/220_img/chronicle_deluxe_chain/chronicle_deluxe_chain_back.g4tx", Sprite = "chronicle_deluxe_chain_back" }
+panel = "chronicle_deluxe_chain_panel"
+head = "chronicle_deluxe_chain_head"
+ring = "chronicle_deluxe_chain_ring"
+tile_locked = "chronicle_deluxe_chain_tile_locked"
+tile_open = "chronicle_deluxe_chain_tile_open"
+tile_done = "chronicle_deluxe_chain_tile_done"
+tile_start = "chronicle_deluxe_chain_tile_start"
+icon_start = "chronicle_deluxe_chain_icon_start"
+icon_chest = "chronicle_deluxe_chain_icon_chest"
+icon_chest_open = "chronicle_deluxe_chain_icon_chest_open"
+icon_lock = "chronicle_deluxe_chain_icon_lock"
+icon_check = "chronicle_deluxe_chain_icon_check"
+# the tick over a revealed Taisen Route drop the player already holds (a one-copy item)
+drop_tick = "chronicle_deluxe_chain_icon_check"
+line = "chronicle_deluxe_chain_line"
+arrow_r = "chronicle_deluxe_chain_arrow_r"
+arrow_l = "chronicle_deluxe_chain_arrow_l"
+icon_unknown = "chronicle_deluxe_chain_icon_unknown"
+icon_chest_locked = "chronicle_deluxe_chain_icon_chest_locked"
+icon_schest = "chronicle_deluxe_chain_icon_schest"
+icon_schest_open = "chronicle_deluxe_chain_icon_schest_open"
+icon_schest_locked = "chronicle_deluxe_chain_icon_schest_locked"
+tile_hidden = "chronicle_deluxe_chain_tile_hidden"
+tile_chest = "chronicle_deluxe_chain_tile_chest"
+icon_blocked = "chronicle_deluxe_chain_icon_blocked"
+icon_unblocked = "chronicle_deluxe_chain_icon_unblocked"
+card = "chronicle_deluxe_chain_card"
+help_panel = "chronicle_deluxe_chain_help_panel"
+# The overlay form (VRFW chain-board.md section 11: the chain over a walk map seen from above): the tiles as this mod's
+# Chronicle board pieces. The retail piece art (vsroute00_05: base, focus ring, start / chest / gate / unknown icons),
+# the retail orbs (vsroute01_06c) and this mod's node badge (Images/vsroute01_06c.toml: the pill and the rank hexagons).
+node_base = { Atlas = "#/menu/30_vsroute/vsroute00/vsroute00_05/<LG>/vsroute00_05.g4tx", Sprite = "route_base01" }
+node_ring = { Atlas = "#/menu/30_vsroute/vsroute00/vsroute00_05/<LG>/vsroute00_05.g4tx", Sprite = "vsroute_focus_ring01" }
+node_start = { Atlas = "#/menu/30_vsroute/vsroute00/vsroute00_05/<LG>/vsroute00_05.g4tx", Sprite = "icon_vsroute_start01" }
+node_chest = { Atlas = "#/menu/30_vsroute/vsroute00/vsroute00_05/<LG>/vsroute00_05.g4tx", Sprite = "icon_vsroute_treasure01" }
+node_chest_locked = { Atlas = "#/menu/30_vsroute/vsroute00/vsroute00_05/<LG>/vsroute00_05.g4tx", Sprite = "icon_vsroute_treasure01" }
+node_chest_open = { Atlas = "#/menu/30_vsroute/vsroute00/vsroute00_05/<LG>/vsroute00_05.g4tx", Sprite = "icon_vsroute_treasure02" }
+node_blocked = { Atlas = "#/menu/30_vsroute/vsroute00/vsroute00_05/<LG>/vsroute00_05.g4tx", Sprite = "icon_vsroute_gate01" }
+node_unblocked = { Atlas = "#/menu/30_vsroute/vsroute00/vsroute00_05/<LG>/vsroute00_05.g4tx", Sprite = "icon_vsroute_gate02" }
+# A rival not open yet shows the «?» shield the retail Chronicle board gives a locked team piece (vs_route_town_menu
+# picks icon_vsroute_close01-09 by route; the round red icon_vsroute_unknown02 marks its locked warp pieces) (owner 2026-11-24).
+node_unknown = { Atlas = "#/menu/30_vsroute/vsroute00/vsroute00_05/<LG>/vsroute00_05.g4tx", Sprite = "icon_vsroute_close01" }
+node_pill = { Atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06c.g4tx", Sprite = "chronicle_deluxe_orb_bar_route_ranked" }
+node_orb_1 = { Atlas = "#/menu/30_vsroute/vsroute01/vsroute01_06c/vsroute01_06c.g4tx", Sprite = "clear_icon01" }
+node_orb_2 = { Atlas = "#/menu/30_vsroute/vsroute01/vsroute01_06c/vsroute01_06c.g4tx", Sprite = "clear_icon04" }
+node_rank_none = { Atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06c.g4tx", Sprite = "chronicle_deluxe_node_rank_none" }
+node_rank_b = { Atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06c.g4tx", Sprite = "chronicle_deluxe_node_rank_b" }
+node_rank_a = { Atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06c.g4tx", Sprite = "chronicle_deluxe_node_rank_a" }
+node_rank_s = { Atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06c.g4tx", Sprite = "chronicle_deluxe_node_rank_s" }
+node_rank_z = { Atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06c.g4tx", Sprite = "chronicle_deluxe_node_rank_z" }
+node_rank_omega = { Atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06c.g4tx", Sprite = "chronicle_deluxe_node_rank_omega" }

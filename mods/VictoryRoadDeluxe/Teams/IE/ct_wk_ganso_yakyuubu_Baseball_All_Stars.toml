@@ -1,0 +1,152 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 2
+
+language = "en"
+
+
+# Source: wiki_teams_build.py (old Inazuma Fantasy tool, removed 2026-11-12) Ganso Yakyuubu (IE, «Sonny Raimon's route» #4; report status: missing).
+[[add]]
+id = "ct_wk_ganso_yakyuubu"
+key = "evt_ct_wk_ganso_yakyuubu"
+based_on = "tm_cro_ie1_1320"
+kit = 0xC1F231A9
+level = 55
+series = "IE1"
+roster = "exact"
+member = [
+  { card = 0x3D971753, slot = 0, number = 1, rarity_step = 1 }, # Subaru = Teller Scoap (GK)
+  { card = 0x080F5938, slot = 1, number = 2, rarity_step = 1, captain = true }, # Kyuuji = Jody MacGough (DF)
+  { card = 0xA6F456CE, slot = 2, number = 3, rarity_step = 1 }, # Kakigawa = Earl Grayson (DF)
+  { card = 0x2D80A56C, slot = 3, number = 4, rarity_step = 1 }, # Kanae (scout character) = Mia Pitchford (DF)
+  { card = 0xF4FBB200, slot = 4, number = 5, rarity_step = 1 }, # Nakazono = Doug Outon (MF)
+  { card = 0x2357A3D4, slot = 5, number = 6, rarity_step = 1 }, # Oobayashi = Ollie Seeker (MF)
+  { card = 0x86854230, slot = 6, number = 7, rarity_step = 1 }, # Takagi = Tim Eisback (DF)
+  { card = 0xD83BEA97, slot = 7, number = 8, rarity_step = 1 }, # Torahama Kouko = Alexia Sand (DF)
+  { card = 0x62FDAFD9, slot = 8, number = 9, rarity_step = 1 }, # Tamada = Theo Bernoulli (MF)
+  { card = 0x3A31C519, slot = 9, number = 10, rarity_step = 1 }, # Terai = Nick Templeton (FW)
+  { card = 0xC82C58A8, slot = 10, number = 11, rarity_step = 1 }, # Kabe = Glen Adeer (FW)
+  { card = 0xF3F21ADC, slot = 11, number = 12, rarity_step = 1 }, # Sorahara = Conor Trail (GK)
+  { card = 0x7E06F28B, slot = 12, number = 13, rarity_step = 1 }, # Hiroaki = Boe Tyer (GK)
+  { card = 0x04D7D484, slot = 13, number = 14, rarity_step = 1 }, # Sakata = Neville List (DF)
+  { card = 0x74BAC74A, slot = 14, number = 15, rarity_step = 1 }, # Chouno = Shaun Imago (DF)
+]
+name.en = "Baseball All Stars"
+name.ja = "元祖･野球部"
+name.es = "Baseball All Stars"
+name.fr = "Baseball All Stars"
+name.de = "Baseball All Stars"
+name.it = "Baseball All Stars"
+name.pt = "Baseball All Stars"
+name.zh_hans = "Baseball All Stars"
+name.zh_hant = "Baseball All Stars"
+short.en = "Baseball All Stars"
+short.ja = "元祖･野球部"
+short.es = "Baseball All Stars"
+short.fr = "Baseball All Stars"
+short.de = "Baseball All Stars"
+short.it = "Baseball All Stars"
+short.pt = "Baseball All Stars"
+short.zh_hans = "Baseball All Stars"
+short.zh_hant = "Baseball All Stars"
+emblem = "VictoryRoadDeluxe.ct_wk_ganso_yakyuubu"
+
+# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
+[[edit]]
+id = "ct_wk_ganso_yakyuubu"
+card_moves = 4
+
+# Variant ie1_sonny_u04 of this team (joined from ie1_sonny_u04_Baseball_All_Stars.toml, 2026-11-29)
+# u04: DS PracticeGame1 record 65 «Grandes bateadores» Lv 55
+[[add]]
+id = "ie1_sonny_u04"
+based_on = "VictoryRoadDeluxe.ct_wk_ganso_yakyuubu"
+roster = "exact"
+series = "IE1"
+kit = { home = 0x6A1C4C4D, flip = true }  # Inazuma Kids FC Kit (GO) worn with its away model: the closest Victory Road kit to the original Ame no Wear (research/build/taisen_route_kits.tsv).
+same_as = "VictoryRoadDeluxe.ct_wk_ganso_yakyuubu"
+
+[[add.member]]
+slot = 0
+player = "c01006220"  # Teller Scoap
+number = 1
+level_offset = 10
+moves = ["whk00100", "whk00140", "whs00140", "who00230"]  # Tornado Catch, Whirlwind, Comet Shot, Moonsault
+levels = [7, 21, 30, 64]
+
+[[add.member]]
+slot = 1
+player = "c01003070"  # Shaun Imago
+number = 2
+level_offset = 8
+moves = ["whd00030", "whs00210", "who00040", "whs00160"]  # Coil Turn, Cross Drive, Illusory Ball, Clone Shot
+levels = [10, 18, 28, 40]
+
+[[add.member]]
+slot = 2
+player = "c01003120"  # Jody MacGough
+number = 3
+captain = true
+level_offset = 8
+moves = ["who00050", "whd00210", "whs00270", "whd00120"]  # Dash Accelerator, Blade Attack, Utter Gutsiness Bat, Hurricane Arrows
+levels = [6, 16, 25, 45]
+
+[[add.member]]
+slot = 3
+player = "c01004660"  # Doug Outon
+number = 4
+level_offset = 8
+moves = ["who00050", "whs00230", "whs00270", "whs00310"]  # Dash Accelerator, Psycho Shot, Utter Gutsiness Bat, Divine Arrows
+levels = [12, 20, 30, 64]
+
+[[add.member]]
+slot = 4
+player = "c01006180"  # Sean Trawler
+number = 5
+level_offset = 8
+moves = ["who00140", "whs00190", "whd00130", "who00040"]  # Bewildered, Spiral Shot, Spinning Cut, Illusory Ball
+levels = [11, 24, 39, 56]
+
+[[add.member]]
+slot = 5
+player = "c01010720"  # Ollie Seeker
+number = 6
+moves = ["whd00100", "who00170", "whd00010", "whs00360"]  # Sumo Stomp, Mole Fake, The Wall, Dirt Ball
+levels = [5, 26, 35, 45]
+
+[[add.member]]
+slot = 6
+player = "c01007660"  # Cruz Ligner
+number = 7
+moves = ["whs00130", "who00050", "whd00130", "who00230"]  # Spinning Shot, Dash Accelerator, Spinning Cut, Moonsault
+levels = [13, 25, 29, 37]
+
+[[add.member]]
+slot = 7
+player = "c01009620"  # Theo Bernoulli
+number = 8
+moves = ["who00090", "who00240", "who00040", "whs00160"]  # Rodeo Clown, Magic, Illusory Ball, Clone Shot
+levels = [6, 18, 29, 40]
+
+[[add.member]]
+slot = 8
+player = "c01008490"  # Nick Templeton
+number = 9
+moves = ["whd00150", "whs00230", "whd00060", "whd00170"]  # Ghost Pull, Psycho Shot, Spider Web, Bamboo Pattern
+levels = [13, 26, 33, 39]
+
+[[add.member]]
+slot = 9
+player = "c01007150"  # Glen Adeer
+number = 10
+moves = ["whs00190", "whd00030", "whs00040", "whd00070"]  # Spiral Shot, Coil Turn, Wrath Shot, Cyclone
+levels = [11, 18, 23, 31]
+
+[[add.member]]
+slot = 10
+player = "c01009090"  # Erhard Blower
+number = 11
+moves = ["whs00230", "whd00210", "whd00120", "whs00310"]  # Psycho Shot, Blade Attack, Hurricane Arrows, Divine Arrows
+levels = [20, 36, 48, 60]

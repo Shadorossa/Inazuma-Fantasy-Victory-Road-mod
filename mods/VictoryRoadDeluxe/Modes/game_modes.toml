@@ -1,0 +1,489 @@
+type = "VRFW.Mode"
+# The game's own modes as cards of the «Game modes» scene (docs/framework/modes-hub.md), beside the cards the mods
+# bring. Accept hands the scene over to the game's menu with no game reset (VRFW.reset.hand_over, docs/framework/modes-hub.md
+# §46), with the title mode its own title button sets; no mode is entered and the game's menu leaves its own way. Order decides the place among all the cards.
+schema = 3
+
+[[add]]
+id = "free_match"
+icon = "#/menu/50_title/title00/title00_07/title00_07.g4tx:icon_btn03"
+name.en = "Free Match"
+name.es = "Partido libre"
+name.fr = "Match libre"
+name.de = "Freies Spiel"
+name.it = "Partita libera"
+name.pt = "Jogo livre"
+name.ja = "フリーマッチ"
+name.zh_hans = "自由比赛"
+name.zh_hant = "自由比賽"
+description.en = "Competition Mode: play a match with the teams and rules you choose."
+description.es = "Modo Competición: juega un partido con los equipos y las reglas que elijas."
+description.fr = "Mode Compétition : joue un match avec les équipes et les règles de ton choix."
+description.de = "Wettbewerbsmodus: Spiele ein Match mit Teams und Regeln deiner Wahl."
+description.it = "Modalità Competizione: gioca una partita con le squadre e le regole che scegli."
+description.pt = "Modo Competição: joga uma partida com as equipas e as regras que escolheres."
+description.ja = "対戦モード：好きなチームとルールで試合をしよう。"
+description.zh_hans = "对战模式：用你选择的队伍和规则进行比赛。"
+description.zh_hant = "對戰模式：用你選擇的隊伍和規則進行比賽。"
+
+[[add.entry]]
+host = "modes_hub"
+order = 10
+
+# the game's VS root (the Competition button of the title)
+[add.flow]
+start = { direct = { vs = true, title_mode = 1 } }
+
+[[add]]
+id = "battle_bay"
+icon = "#/menu/107_vs/vs01/vs01_47/<LG>/vs01_47.g4tx:header_logo_bb01"
+name.en = "Battle Bay"
+name.es = "Bahía Batalla"
+name.fr = "Baie Bataille"
+name.de = "Kampfbucht"
+name.it = "Baia Battaglia"
+name.pt = "Baía Batalha"
+name.ja = "BBスタジアム"
+name.zh_hans = "BB体育场"
+name.zh_hant = "BB體育場"
+description.en = "The Battle Bay stadium: campaign, 1v1 and online matches."
+description.es = "El estadio de Bahía Batalla: campaña, 1 contra 1 y partidos en línea."
+description.fr = "Le stade de la Baie Bataille : campagne, 1 contre 1 et matchs en ligne."
+description.de = "Das Stadion der Kampfbucht: Kampagne, 1-gegen-1 und Online-Spiele."
+description.it = "Lo stadio di Baia Battaglia: campagna, 1 contro 1 e partite online."
+description.pt = "O estádio da Baía Batalha: campanha, 1 contra 1 e partidas online."
+description.ja = "BBスタジアム：キャンペーン、1対1、オンライン対戦。"
+description.zh_hans = "BB体育场：战役、1对1和在线比赛。"
+description.zh_hant = "BB體育場：戰役、1對1和線上比賽。"
+
+[[add.entry]]
+host = "modes_hub"
+order = 20
+
+# the Battle Bay stadium's top menu (the BB Stadium button of the title)
+[add.flow]
+start = { direct = { menu = "bb_stadium_top_menu", title_mode = 2 } }
+
+# Variety: one tab for the modes that would each take a tab of their own (a mod's single mode: INAROGUE, Career Mode,
+# Crazy Rules, Karma Tower…). A mode joins it by putting its entry on the extension point `VictoryRoadDeluxe.variety`
+# (docs/framework/modes-hub.md section 22). The group has no card picture, so it is shown only through its entries: with
+# none on, it has no tab; its `start` is never entered.
+[[add]]
+id = "variety"
+icon = "#/menu/200_icon/16_icon_list_tab/icon_list_tab.g4tx:icon_list_tab_token01"
+name.en = "Variety"
+name.es = "Variados"
+name.fr = "Variés"
+name.de = "Vielfalt"
+name.it = "Varie"
+name.pt = "Variados"
+name.ja = "いろいろ"
+name.zh_hans = "多样"
+name.zh_hant = "多樣"
+description.en = "More ways to play, brought by the mods."
+description.es = "Más formas de jugar, traídas por los mods."
+description.fr = "Plus de façons de jouer, apportées par les mods."
+description.de = "Mehr Arten zu spielen, von den Mods."
+description.it = "Altri modi di giocare, portati dalle mod."
+description.pt = "Mais formas de jogar, trazidas pelos mods."
+description.ja = "MODが追加する、いろいろな遊び方。"
+description.zh_hans = "由模组带来的更多玩法。"
+description.zh_hant = "由模組帶來的更多玩法。"
+
+[[add.entry]]
+host = "modes_hub"
+order = 30
+
+[add.flow]
+start = { root_menu = "victoryroaddeluxe_modes_hub_menu" }
+
+# ---- groups: a mode on `modes_hub` is a group of the «Game modes» scene, a page of its own with a tab in the band under
+# the header. Its cards are the modes on the extension point named after its key; each one opens the game's menu and
+# presses one of its rows (Battle Bay) or opens one of its screens straight (Free Match: `screen`, the Competition menu
+# never drawn, docs/framework/modes-hub.md §49).
+[[VRFW.ExtensionPoint]]
+id = "VictoryRoadDeluxe.free_match"
+label.en = "Free Match cards"
+label.es = "Tarjetas de Partido libre"
+label.fr = "Cartes de Match libre"
+label.de = "Karten von Freies Spiel"
+label.it = "Carte di Partita libera"
+label.pt = "Cartões de Jogo livre"
+label.ja = "フリーマッチのカード"
+label.zh_hans = "自由比赛的卡片"
+label.zh_hant = "自由比賽的卡片"
+
+[[VRFW.ExtensionPoint]]
+id = "VictoryRoadDeluxe.battle_bay"
+label.en = "Battle Bay cards"
+label.es = "Tarjetas de Bahía Batalla"
+label.fr = "Cartes de la Baie Bataille"
+label.de = "Karten der Kampfbucht"
+label.it = "Carte di Baia Battaglia"
+label.pt = "Cartões da Baía Batalha"
+label.ja = "BBスタジアムのカード"
+label.zh_hans = "BB体育场的卡片"
+label.zh_hant = "BB體育場的卡片"
+
+[[VRFW.ExtensionPoint]]
+id = "VictoryRoadDeluxe.variety"
+label.en = "Variety cards"
+label.es = "Tarjetas de Variados"
+label.fr = "Cartes de Variés"
+label.de = "Karten von Vielfalt"
+label.it = "Carte di Varie"
+label.pt = "Cartões de Variados"
+label.ja = "いろいろのカード"
+label.zh_hans = "多样的卡片"
+label.zh_hant = "多樣的卡片"
+
+# Kizuna Station: the game's own Kizuna mode (its root menu kizuna_town_top_menu, title mode 3), the first card of the
+# Variety tab, left of Super Victory Road (owner 2026-11-28); the main menu's own Kizuna button is hidden
+# (Interface/MainMenu/Menus/title_row.toml). Its name is the game's own (menu text 309104990, the title's button), its
+# line the title's balloon for that button (menu text 105078362) on one line. Its own Back to the title comes back to
+# this card (VRFW.direct_row.ask_root, docs/framework/modes-hub.md §50).
+[[add]]
+id = "kizuna"
+icon = "#/menu/50_title/title00/title00_07/title00_07.g4tx:icon_btn07"
+name.en = "Kizuna Station"
+name.es = "Estación Kizuna"
+name.fr = "Station Kizuna"
+name.de = "Kizuna-Station"
+name.it = "Kizuna Station"
+name.pt = "Estação Kizuna"
+name.ja = "キズナステーション"
+name.zh_hans = "友情驿站"
+name.zh_hant = "閃緣驛站"
+description.en = "Collect objects and build your own space! Invite friends, or visit the towns of others!"
+description.es = "¡Recoge objetos para crear tu propio espacio! Invita a tus amigos o visita ciudades de otros."
+description.fr = "Accumulez des objets et construisez votre propre espace ! Invitez des amis ou visitez les villes des autres !"
+description.de = "Sammle Objekte und baue dein eigenes Reich! Lade Freunde ein oder besuche die Städte anderer!"
+description.it = "Raccogli oggetti e crea la città dei tuoi sogni! Invita gli amici o visita altre città!"
+description.pt = "Colecione objetos e crie o seu mundo Inazuma! Convide seus amigos ou visite outras cidades!"
+description.ja = "オブジェを集めて　自分だけのイナズマワールドがつくれる！招待したり訪問したり　プレイヤー同士交流して楽しもう。"
+description.zh_hans = "收集各种物品，打造属于自己的闪电世界！邀请好友、拜访他人，一起体验交流的乐趣吧。"
+description.zh_hant = "收集各式物件，打造你專屬的閃電世界！邀請朋友、拜訪他人，享受與其他玩家交流的樂趣。"
+
+[[add.entry]]
+host = "VictoryRoadDeluxe.variety"
+order = 40
+
+[add.card]
+wide_image = "#/menu/220_img/victoryroaddeluxe_mode_wide_card/victoryroaddeluxe_mode_wide_card.g4tx:victoryroaddeluxe_kizuna_wide"   # the card's picture: the landscape card of the modes hub's slanted row
+
+# the game's Kizuna Station menu (the Kizuna button of the title)
+[add.flow]
+start = { direct = { menu = "kizuna_town_top_menu", title_mode = 3 } }
+
+# Free Match: the Competition menu's list of bot teams (its large row with the icon_list_l01_on icon), opened straight
+[[add]]
+id = "free_match_cpu"
+icon = "#/menu/100_mainmenu/mainmenu90/mainmenu90_10/mainmenu90_10.g4tx:icon_list_l01_on"
+name.en = "Free Match"
+name.es = "Partido libre"
+name.fr = "Match libre"
+name.de = "Freies Spiel"
+name.it = "Partita libera"
+name.pt = "Jogo livre"
+name.ja = "フリーマッチ"
+name.zh_hans = "自由比赛"
+name.zh_hant = "自由比賽"
+description.en = "Play against bot teams and face tougher and tougher rivals."
+description.es = "Juega contra equipos de la CPU y enfréntate a rivales cada vez más duros."
+description.fr = "Joue contre des équipes de l’ordinateur et affronte des rivaux toujours plus forts."
+description.de = "Spiele gegen Computerteams und stelle dich immer stärkeren Gegnern."
+description.it = "Gioca contro squadre della CPU e affronta rivali sempre più forti."
+description.pt = "Joga contra equipas da CPU e enfrenta rivais cada vez mais fortes."
+description.ja = "CPUチームと対戦して、より強い相手に挑もう。"
+description.zh_hans = "与电脑队伍比赛，挑战越来越强的对手。"
+description.zh_hant = "與電腦隊伍比賽，挑戰越來越強的對手。"
+
+[[add.entry]]
+host = "VictoryRoadDeluxe.free_match"
+order = 10
+
+[add.card]
+wide_image = "#/menu/220_img/victoryroaddeluxe_mode_wide_card/victoryroaddeluxe_mode_wide_card.g4tx:victoryroaddeluxe_free_match_cpu_wide"   # the card's picture: the landscape card of the modes hub's slanted row
+
+[add.flow.start.direct]
+vs = true
+title_mode = 1
+screen = "soccer_vs_cpu_list_menu"
+
+# Compete online: the Competition menu's online menu (its large row with the icon_list_l02_on icon), opened straight as
+# after an online match (the online top menu, network_top_menu); the online flow from there is the retail one
+[[add]]
+id = "free_match_online"
+icon = "#/menu/100_mainmenu/mainmenu90/mainmenu90_10/mainmenu90_10.g4tx:icon_list_l02_on"
+name.en = "Compete Online"
+name.es = "Competir en línea"
+name.fr = "Compétition en ligne"
+name.de = "Online-Wettkampf"
+name.it = "Competizione online"
+name.pt = "Competir online"
+name.ja = "オンライン対戦"
+name.zh_hans = "在线对战"
+name.zh_hant = "線上對戰"
+description.en = "Ranked and room matches against other players."
+description.es = "Partidos clasificatorios y en sala contra otros jugadores."
+description.fr = "Matchs classés et en salon contre d’autres joueurs."
+description.de = "Ranglisten- und Raumspiele gegen andere Spieler."
+description.it = "Partite classificate e in stanza contro altri giocatori."
+description.pt = "Partidas classificadas e em sala contra outros jogadores."
+description.ja = "ほかのプレイヤーとランクマッチやルームマッチ。"
+description.zh_hans = "与其他玩家进行排位赛和房间比赛。"
+description.zh_hant = "與其他玩家進行排位賽和房間比賽。"
+
+[[add.entry]]
+host = "VictoryRoadDeluxe.free_match"
+order = 30
+
+[add.card]
+wide_image = "#/menu/220_img/victoryroaddeluxe_mode_wide_card/victoryroaddeluxe_mode_wide_card.g4tx:victoryroaddeluxe_free_match_online_wide"   # the card's picture: the landscape card of the modes hub's slanted row
+
+[add.flow.start.direct]
+vs = true
+title_mode = 1
+screen = "network_top_menu"
+
+# Play against the player's own teams: the Competition menu's team pick (its small row with the icon_list_m27_on icon),
+# opened straight
+[[add]]
+id = "free_match_my_teams"
+icon = "#/menu/100_mainmenu/mainmenu90/mainmenu90_12/mainmenu90_12.g4tx:icon_list_m27_on"
+name.en = "Play vs My Teams"
+name.es = "Competir contra mis equipos"
+name.fr = "Affronter mes équipes"
+name.de = "Gegen meine Teams"
+name.it = "Sfida le mie squadre"
+name.pt = "Competir contra as minhas equipas"
+name.ja = "マイチームと対戦"
+name.zh_hans = "对战我的队伍"
+name.zh_hant = "對戰我的隊伍"
+description.en = "Pit your own teams against each other."
+description.es = "Enfrenta a tus propios equipos entre sí."
+description.fr = "Fais s’affronter tes propres équipes."
+description.de = "Lass deine eigenen Teams gegeneinander antreten."
+description.it = "Fai sfidare le tue squadre tra loro."
+description.pt = "Põe as tuas próprias equipas frente a frente."
+description.ja = "自分のチーム同士を対戦させよう。"
+description.zh_hans = "让你自己的队伍互相对战。"
+description.zh_hant = "讓你自己的隊伍互相對戰。"
+
+[[add.entry]]
+host = "VictoryRoadDeluxe.free_match"
+order = 20
+
+[add.card]
+wide_image = "#/menu/220_img/victoryroaddeluxe_mode_wide_card/victoryroaddeluxe_mode_wide_card.g4tx:victoryroaddeluxe_free_match_my_teams_wide"   # the card's picture: the landscape card of the modes hub's slanted row
+
+[add.flow.start.direct]
+vs = true
+title_mode = 1
+screen = "soccer_vs_mydock_menu"
+
+# Campaign: the stadium's campaign row (it opens bb_stadium_campaign_top_menu)
+[[add]]
+id = "battle_bay_campaign"
+icon = "#/menu/100_mainmenu/mainmenu90/mainmenu90_11/mainmenu90_11.g4tx:icon_list_m04_on"
+name.en = "Campaign"
+name.es = "Campaña"
+name.fr = "Campagne"
+name.de = "Kampagne"
+name.it = "Campagna"
+name.pt = "Campanha"
+name.ja = "キャンペーン"
+name.zh_hans = "战役"
+name.zh_hant = "戰役"
+description.en = "Battle Bay's campaign against the stadium's teams."
+description.es = "La campaña de Bahía Batalla contra los equipos del estadio."
+description.fr = "La campagne de la Baie Bataille contre les équipes du stade."
+description.de = "Die Kampagne der Kampfbucht gegen die Teams des Stadions."
+description.it = "La campagna di Baia Battaglia contro le squadre dello stadio."
+description.pt = "A campanha da Baía Batalha contra as equipas do estádio."
+description.ja = "BBスタジアムのチームと戦うキャンペーン。"
+description.zh_hans = "与BB体育场队伍对战的战役。"
+description.zh_hant = "與BB體育場隊伍對戰的戰役。"
+
+[[add.entry]]
+host = "VictoryRoadDeluxe.battle_bay"
+order = 10
+
+[add.card]
+wide_image = "#/menu/220_img/victoryroaddeluxe_mode_wide_card/victoryroaddeluxe_mode_wide_card.g4tx:victoryroaddeluxe_battle_bay_campaign_wide"   # the card's picture: the landscape card of the modes hub's slanted row
+# its wide and short picture in the column, with and without the focus
+column_image = "#/menu/220_img/victoryroaddeluxe_mode_wide_card/victoryroaddeluxe_mode_wide_card.g4tx:victoryroaddeluxe_battle_bay_campaign_compact"
+# one column with the Tournament and League cards: the three of them take one place of the page, top to bottom
+# (docs/framework/modes-hub.md section 18)
+column = "victoryroaddeluxe_battle_bay_runs"
+
+[add.flow.start.direct]
+menu = "bb_stadium_top_menu"
+title_mode = 2
+
+[add.flow.start.direct.row]
+item = "bb_stadium_campaign_top_menu"
+# marked so the Battle Bay Tournament (graft victoryroaddeluxe_battle_bay_tournament) leaves the row to the Campaign
+# whatever Tournament or League is saved: each Battle Bay mode keeps its own saved run (docs/framework/modes-hub.md §20)
+# the mark the daily challenge graft reads: a press of this card goes the row's own way, or plays the daily challenge
+# when its option was chosen
+mark = "victoryroaddeluxe_battle_bay_card_campaign"
+
+# With a saved campaign (the stadium menu's own check) the campaign row asks Continue / New game in a sub-window: the
+# scene asks it over the card instead, and the option chosen answers the row's sub-window (New game's yes / no
+# confirmation with yes), so the stadium menu and its question are never seen. The Daily challenge option (graft
+# victoryroaddeluxe_battle_bay_daily_challenge) is the row's third: with no saved campaign the card still asks New game
+# / Daily challenge (`always`), and the graft plays the day's next match when Daily challenge was chosen.
+[add.flow.start.direct.row.choice]
+when = "CMND_GET_BB_STADIUM_CAMPAIGN_INFO"
+when_args = [0]
+options = ["VictoryRoadDeluxe.ModesHub.Continue", "VictoryRoadDeluxe.ModesHub.NewGame", "VictoryRoadDeluxe.battle_bay_daily_challenge_daily"]
+always = [1, 2]
+
+# Tournament: the stadium's campaign row, marked so the Battle Bay Tournament (graft victoryroaddeluxe_battle_bay_tournament)
+# takes it: a new Tournament (knockout, or groups then knockout) in the Tournament's own saved run; while a Tournament
+# runs, the card asks Continue (its screen) / New game (a new Tournament in its place). A saved Campaign or League is
+# never touched.
+[[add]]
+id = "battle_bay_tournament"
+icon = "#/menu/100_mainmenu/mainmenu90/mainmenu90_11/mainmenu90_11.g4tx:icon_list_m04_on"
+name.en = "Tournament"
+name.es = "Torneo"
+name.fr = "Tournoi"
+name.de = "Turnier"
+name.it = "Torneo"
+name.pt = "Torneio"
+name.ja = "トーナメント"
+name.zh_hans = "锦标赛"
+name.zh_hant = "錦標賽"
+description.en = "A knockout tournament, or groups then knockout, against the stadium's teams."
+description.es = "Un torneo de eliminatorias, o de grupos y eliminatorias, contra los equipos del estadio."
+description.fr = "Un tournoi à élimination directe, ou par groupes puis à élimination, contre les équipes du stade."
+description.de = "Ein K.-o.-Turnier, oder Gruppen und dann K.-o.-Runden, gegen die Teams des Stadions."
+description.it = "Un torneo a eliminazione diretta, o a gironi e poi a eliminazione, contro le squadre dello stadio."
+description.pt = "Um torneio a eliminar, ou por grupos e depois a eliminar, contra as equipas do estádio."
+description.ja = "スタジアムのチームとのトーナメント、またはグループリーグからのトーナメント。"
+description.zh_hans = "与体育场队伍进行的淘汰赛，或小组赛加淘汰赛。"
+description.zh_hant = "與體育場隊伍進行的淘汰賽，或小組賽加淘汰賽。"
+
+[[add.entry]]
+host = "VictoryRoadDeluxe.battle_bay"
+order = 12
+
+[add.card]
+wide_image = "#/menu/220_img/victoryroaddeluxe_mode_wide_card/victoryroaddeluxe_mode_wide_card.g4tx:victoryroaddeluxe_battle_bay_tournament_wide"   # the card's picture: the landscape card of the modes hub's slanted row
+# its wide and short picture in the column, with and without the focus
+column_image = "#/menu/220_img/victoryroaddeluxe_mode_wide_card/victoryroaddeluxe_mode_wide_card.g4tx:victoryroaddeluxe_battle_bay_tournament_compact"
+column = "victoryroaddeluxe_battle_bay_runs"
+# the line over the focused card while this mode's run is in progress: the next match, as the stadium's badge draws it
+status = "CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_NEXT_LINE"
+status_args = [0]
+
+[add.flow]
+start = { direct = { menu = "bb_stadium_top_menu", title_mode = 2, row = { item = "bb_stadium_campaign_top_menu", mark = "victoryroaddeluxe_battle_bay_card_tournament", choice = { when = "CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_RUNNING", when_args = [0], options = ["VictoryRoadDeluxe.ModesHub.Continue", "VictoryRoadDeluxe.ModesHub.NewGame"] } } } }
+
+# League: the stadium's campaign row, marked so the Battle Bay Tournament takes it as a new League (round robin) in the
+# League's own saved run; while a League runs, the card asks Continue (its hub) / New game (a new League in its place)
+[[add]]
+id = "battle_bay_league"
+icon = "#/menu/100_mainmenu/mainmenu90/mainmenu90_11/mainmenu90_11.g4tx:icon_list_m04_on"
+name.en = "League"
+name.es = "Liga"
+name.fr = "Championnat"
+name.de = "Liga"
+name.it = "Campionato"
+name.pt = "Liga"
+name.ja = "リーグ"
+name.zh_hans = "联赛"
+name.zh_hant = "聯賽"
+description.en = "A round-robin league of the stadium's teams, with its own table and calendar."
+description.es = "Una liga todos contra todos de los equipos del estadio, con su clasificación y su calendario."
+description.fr = "Un championnat où chaque équipe du stade affronte toutes les autres, avec son classement et son calendrier."
+description.de = "Eine Liga, in der jedes Team des Stadions gegen jedes spielt, mit Tabelle und Spielplan."
+description.it = "Un campionato tra le squadre dello stadio, tutte contro tutte, con classifica e calendario."
+description.pt = "Uma liga de todos contra todos das equipas do estádio, com a sua classificação e o seu calendário."
+description.ja = "スタジアムのチームによる総当たりリーグ。順位表と日程つき。"
+description.zh_hans = "体育场队伍的循环联赛，有积分榜和赛程。"
+description.zh_hant = "體育場隊伍的循環聯賽，有積分榜和賽程。"
+
+[[add.entry]]
+host = "VictoryRoadDeluxe.battle_bay"
+order = 14
+
+[add.card]
+wide_image = "#/menu/220_img/victoryroaddeluxe_mode_wide_card/victoryroaddeluxe_mode_wide_card.g4tx:victoryroaddeluxe_battle_bay_league_wide"   # the card's picture: the landscape card of the modes hub's slanted row
+# its wide and short picture in the column, with and without the focus
+column_image = "#/menu/220_img/victoryroaddeluxe_mode_wide_card/victoryroaddeluxe_mode_wide_card.g4tx:victoryroaddeluxe_battle_bay_league_compact"
+column = "victoryroaddeluxe_battle_bay_runs"
+# the line over the focused card while this mode's run is in progress: the next match, as the stadium's badge draws it
+status = "CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_NEXT_LINE"
+status_args = [2]
+
+[add.flow]
+start = { direct = { menu = "bb_stadium_top_menu", title_mode = 2, row = { item = "bb_stadium_campaign_top_menu", mark = "victoryroaddeluxe_battle_bay_card_league", choice = { when = "CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_RUNNING", when_args = [2], options = ["VictoryRoadDeluxe.ModesHub.Continue", "VictoryRoadDeluxe.ModesHub.NewGame"] } } } }
+
+# One on one: the stadium's team select row
+[[add]]
+id = "battle_bay_one_on_one"
+icon = "#/menu/100_mainmenu/mainmenu90/mainmenu90_11/mainmenu90_11.g4tx:icon_list_m28_on"
+name.en = "One on One"
+name.es = "Uno contra uno"
+name.fr = "Un contre un"
+name.de = "Eins gegen eins"
+name.it = "Uno contro uno"
+name.pt = "Um contra um"
+name.ja = "1対1"
+name.zh_hans = "1对1"
+name.zh_hant = "1對1"
+description.en = "A one on one match in the Battle Bay stadium."
+description.es = "Un partido uno contra uno en el estadio de Bahía Batalla."
+description.fr = "Un match un contre un dans le stade de la Baie Bataille."
+description.de = "Ein Eins-gegen-eins-Spiel im Stadion der Kampfbucht."
+description.it = "Una partita uno contro uno nello stadio di Baia Battaglia."
+description.pt = "Uma partida um contra um no estádio da Baía Batalha."
+description.ja = "BBスタジアムで1対1の試合。"
+description.zh_hans = "在BB体育场进行1对1比赛。"
+description.zh_hant = "在BB體育場進行1對1比賽。"
+
+[[add.entry]]
+host = "VictoryRoadDeluxe.battle_bay"
+order = 20
+
+[add.card]
+wide_image = "#/menu/220_img/victoryroaddeluxe_mode_wide_card/victoryroaddeluxe_mode_wide_card.g4tx:victoryroaddeluxe_battle_bay_one_on_one_wide"   # the card's picture: the landscape card of the modes hub's slanted row
+
+[add.flow]
+start = { direct = { menu = "bb_stadium_top_menu", title_mode = 2, row = { item = "enjoy_team_select_menu" } } }
+
+# Multiplayer: the stadium's online row
+[[add]]
+id = "battle_bay_multiplayer"
+icon = "#/menu/100_mainmenu/mainmenu90/mainmenu90_11/mainmenu90_11.g4tx:icon_list_m27_on"
+name.en = "Multiplayer"
+name.es = "Multijugador"
+name.fr = "Multijoueur"
+name.de = "Mehrspieler"
+name.it = "Multigiocatore"
+name.pt = "Multijogador"
+name.ja = "マルチプレイ"
+name.zh_hans = "多人游戏"
+name.zh_hant = "多人遊戲"
+description.en = "The Battle Bay stadium's online rooms."
+description.es = "Las salas en línea del estadio de Bahía Batalla."
+description.fr = "Les salons en ligne du stade de la Baie Bataille."
+description.de = "Die Online-Räume des Stadions der Kampfbucht."
+description.it = "Le stanze online dello stadio di Baia Battaglia."
+description.pt = "As salas online do estádio da Baía Batalha."
+description.ja = "BBスタジアムのオンラインルーム。"
+description.zh_hans = "BB体育场的在线房间。"
+description.zh_hant = "BB體育場的線上房間。"
+
+[[add.entry]]
+host = "VictoryRoadDeluxe.battle_bay"
+order = 30
+
+[add.card]
+wide_image = "#/menu/220_img/victoryroaddeluxe_mode_wide_card/victoryroaddeluxe_mode_wide_card.g4tx:victoryroaddeluxe_battle_bay_multiplayer_wide"   # the card's picture: the landscape card of the modes hub's slanted row
+
+[add.flow]
+start = { direct = { menu = "bb_stadium_top_menu", title_mode = 2, row = { item = "network_menu" } } }

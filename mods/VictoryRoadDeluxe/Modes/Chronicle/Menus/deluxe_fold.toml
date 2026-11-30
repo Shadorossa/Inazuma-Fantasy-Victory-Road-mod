@@ -1,0 +1,13 @@
+type = "VRFW.Menu"
+read_order = "Chronicle"
+schema = 2
+
+# The Deluxe fold's toggle (owner 2026-11-24, chronicle_command_hooks.lua): the battle list's own input row, so the
+# pad's RB / R1 and the keyboard binding of the game's CMD_FUNCR1 action both reach the menu's OnFunction with the
+# argument chronicle_deluxe_fold_toggle. The glyph beside the row names the same action ([config.deluxe_fold]
+# toggle_input).
+[[VRFW.MenuPatch]]
+menu = "vs_route_town_command_select_menu"
+add_commands = [
+    { layer = "vsroute01_16_sub_list", input = "CMD_FUNCR1", command = "CMD_FUNCTION", arg = "chronicle_deluxe_fold_toggle", flag = 1 },
+]

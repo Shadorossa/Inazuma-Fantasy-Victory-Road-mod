@@ -1,0 +1,12 @@
+type = "VRFW.Game.Table"
+read_order = "Chronicle"
+schema = 1
+game_path = "menu/config/menu_graphic_number_config"
+
+[[VRFW.Game.TableKeyed]]
+list = "MENU_GRAPHIC_NUMBER"
+key_columns = ["#0"]
+
+[[VRFW.Game.TableKeyed.set]]
+key = 0xAA5F9EE0  # "num_menu01b_02_": max digits 2 -> 3
+cells = { "#5" = 3 }

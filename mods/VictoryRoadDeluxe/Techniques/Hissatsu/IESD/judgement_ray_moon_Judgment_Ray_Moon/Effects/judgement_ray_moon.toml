@@ -1,0 +1,24 @@
+type = "VRFW.Effect"
+read_order = "SDSeries"
+schema = 1
+# The effect object of Judgement Ray (Moon) (Hissatsu/judgement_ray_moon.toml): ev62861360, Rayos del juicio's
+# ev62013600 with the Inazuma Eleven SD Moon move's look (171312000, clip 1312000, against the SD Judgement Ray 171311900,
+# clip 1311900), a frozen built asset beside this file listed in tools/VictoryRoadDeluxe/judgement_ray_moon_frozen_assets.tsv
+# (scratch side: D:/agents/sdjudgement/build_sd.py with cfg_jr.json, and make_object.py; owner-approved preview
+# 2026-11-18). Rayos del juicio's meshes, clips and timing are kept. Each material takes the change the SD Moon move makes
+# to its SD renderer of the same name: the magic circles take the SD gold picture (moon_06), the rays the SD orange one
+# (moon_07), the night backdrop the SD space (moon_03), the back lights the SD moon tint (material colour and its keys,
+# at the game's brightness). The night backdrop is shown in the second shot too (owner 2026-11-18), and the SD moon
+# scenery is added: the full moon with its glow and three clouds, each placed where the SD camera frames it on the event
+# camera's picture and then still in the event's world, in both shots. Every texture is under its own name.
+
+[[VRFW.Game.File]]
+folder = "judgement_ray_moon/ev62861360"
+game_path = "effect/event/ev62/ev62861360"
+
+# The event loads it in place of Rayos del juicio's object.
+[[VRFW.EffectEventCommand]]
+event = "ev62_86136"
+command = "CMD_799A1EBA"  # LOAD_ACTOR_RESOURCE
+args = ["ev62013600"]
+set = ["ev62013600", "common/effect/event/ev62/ev62861360/ev62861360.objbin"]

@@ -1,0 +1,120 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 2
+
+language = "en"
+
+
+# Corredoras Natas (go_07, 3DS team E5AC037B; template tm_cro_legend_GO1_01)
+[[add]]
+id = "go_sonny_m03"
+key = "evt_go_sonny_m03"
+based_on = "tm_cro_legend_GO1_01"
+level = 69
+series = "GO1"
+kit = 0x5B4A7FCC  # Solaria-Zeus Kit: the closest Victory Road kit to the original Rabbit Wear (research/build/taisen_route_kits.tsv).
+roster = "exact"
+name.es = "Corredoras Natas"
+name.en = "Girl Racers"
+name.fr = "Girl Racers"
+name.de = "Girl Racers"
+name.it = "Girl Racers"
+name.pt = "Girl Racers"
+name.ja = "スピードギャルズ"
+name.zh_hans = "Girl Racers"
+name.zh_hant = "Girl Racers"
+short.es = "Corredoras Natas"
+short.en = "Girl Racers"
+short.fr = "Girl Racers"
+short.de = "Girl Racers"
+short.it = "Girl Racers"
+short.pt = "Girl Racers"
+short.ja = "スピードギャルズ"
+short.zh_hans = "Girl Racers"
+short.zh_hant = "Girl Racers"
+emblem = "VictoryRoadDeluxe.go_sonny_m03"
+
+[[add.member]]
+slot = 0
+player = "c04012100"  # Eira Dynamic
+number = 1
+moves = ["whd00810", "whd00240", "whk00790"]  # Pancake Defence, Land of Ice, Crystal Barrier
+rarity_step = 1
+captain = true  # the first player of the original line-up (the sources name no captain)
+
+[[add.member]]
+slot = 1
+player = "c04014070"  # Precious Cryan
+number = 2
+moves = ["who00670", "whd00780", "whd00800"]  # Pyrokinetic, Cyclone Sprint, Killer Whale
+rarity_step = 1
+
+[[add.member]]
+slot = 2
+player = "c04011970"  # Stella Thee
+number = 3
+moves = ["whs01610", "whd00780", "whd00800"]  # Sonic Shot, Cyclone Sprint, Killer Whale
+rarity_step = 1
+
+[[add.member]]
+slot = 3
+player = "c04011420"  # Eolia Amhart
+number = 4
+moves = ["whs01490", "who00730", "whd00810"]  # Jumping Jack , Hey Presto, Pancake Defence
+rarity_step = 1
+
+[[add.member]]
+slot = 4
+player = "c04014180"  # Montana Fleetfoot
+number = 5
+moves = ["who00730", "who00720", "whs01530"]  # Hey Presto, Dragster, Warhead
+rarity_step = 1
+
+[[add.member]]
+slot = 5
+player = "c04010090"  # Saskia Fresh
+number = 6
+moves = ["who00670", "who00680", "whs01650"]  # Pyrokinetic, Log Roll, Sidewinder
+rarity_step = 1
+
+[[add.member]]
+slot = 6
+player = "c04010420"  # Anne Tenney
+number = 7
+moves = ["who00730", "whs01640", "who00780"]  # Hey Presto, Flying Fish, Blast Mine
+rarity_step = 1
+
+[[add.member]]
+slot = 7
+player = "c04013440"  # Eska Layte
+number = 8
+moves = ["whs01520", "whs01490"]  # Headbanger, Jumping Jack 
+rarity_step = 1
+
+[[add.member]]
+slot = 8
+player = "c04014090"  # Cynthia Electra
+number = 9
+moves = ["whs01640", "whd00780"]  # Flying Fish, Cyclone Sprint
+rarity_step = 1
+
+[[add.member]]
+slot = 9
+player = "c04010690"  # Clara Schott
+number = 10
+moves = ["who00670", "who00730"]  # Pyrokinetic, Hey Presto
+rarity_step = 1
+
+[[add.member]]
+slot = 10
+player = "c04014320"  # Holly Blue
+number = 11
+moves = ["who00760", "whs01650"]  # Boomerang Bluff, Sidewinder
+rarity_step = 1
+
+# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
+[[edit]]
+id = "go_sonny_m03"
+card_moves = 4

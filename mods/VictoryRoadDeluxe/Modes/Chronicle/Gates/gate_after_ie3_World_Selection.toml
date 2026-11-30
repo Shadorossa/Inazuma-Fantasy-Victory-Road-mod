@@ -1,0 +1,29 @@
+type = "VRFW.Team"
+schema = 2
+language = "en"
+# Chronicle season gates (folded from Parts/ChronicleGates, 2026-11-28): read only while the hidden row chronicle_gates
+# of options.toml is on (off: the gates come in a later release), after the mod's other files (read_order).
+if_option = "chronicle_gates"
+read_order = "ChronicleGates"
+# The rival of the season gate after IE3 (node gate_after_ie3, side_nodes_season_gates.toml of this folder): the Inazuma Eleven
+# Strikers World Selection (owner 2026-11-25). Its members, numbers, captain and techniques are the free-match team's
+# (StrikersSeries ct_ft_sekai_senbatsu, `members_of`: one roster for both); formation, kit, crest and name (9 languages) are the same.
+# The gate's level and keys live in the node declarations.
+
+[[add]]
+id = "gate_after_ie3"
+members_of = "ct_ft_sekai_senbatsu"
+roster = "exact"
+formation = 0x93E074B8  # F-Dot Prison, as the World Selection
+kit = "strikers_uni_world_selection"  # the World Selection kit (Teams/IEStrikers/ct_ft_sekai_senbatsu_World_Selection/Kits/world_selection.toml)
+# The World Selection's name, written here too so the gate's own crest item carries it (owner 2026-11-25).
+name.en = "World Selection"
+name.es = "Selección Mundial"
+name.fr = "Sélection Mondiale"
+name.de = "Weltauswahl"
+name.it = "Selezione Mondiale"
+name.pt = "Seleção Mundial"
+name.ja = "世界選抜"
+name.zh_hans = "世界选拔队"
+name.zh_hant = "世界選拔隊"
+emblem = "VictoryRoadDeluxe.ct_ft_sekai_senbatsu"

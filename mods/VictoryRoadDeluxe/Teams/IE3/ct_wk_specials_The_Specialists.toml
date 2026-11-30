@@ -1,0 +1,156 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 2
+
+language = "en"
+
+
+# The Specialists (IE3 «Lucia's Ultimate Tournament», Team Ogre team 655): roster, kit and crest of the archived Chronicles Deluxe team.
+[[add]]
+id = "ct_wk_specials"
+key = "evt_ct_wk_specials"
+based_on = "tm_cro_ie3_1920"
+kit = { home = 0x368C7CA2, flip = true }  # Secret Service Kit worn with its away model: the closest Victory Road kit to the original SP Wear (away) (research/build/taisen_route_kits.tsv).
+level = 54
+series = "IE3"
+formation = 0xE4E7442E  # F-Butterfly (F-Mariposa)
+roster = "exact"
+name.es = "Los Especialistas"
+name.en = "The Specialists"
+name.it = "Specialisti"
+name.ja = "スペシャルズ"
+name.fr = "The Specialists"
+name.de = "The Specialists"
+name.pt = "The Specialists"
+name.zh_hans = "The Specialists"
+name.zh_hant = "The Specialists"
+short.es = "Los Especialistas"
+short.en = "The Specialists"
+short.it = "Specialisti"
+short.ja = "スペシャルズ"
+short.fr = "The Specialists"
+short.de = "The Specialists"
+short.pt = "The Specialists"
+short.zh_hans = "The Specialists"
+short.zh_hant = "The Specialists"
+emblem = "VictoryRoadDeluxe.ct_wk_specials"
+
+[[add.member]]
+slot = 0
+card = 0x56000FB0  # Jay Pan
+rarity_step = 1
+number = 1
+moves = ["whd00100", "whd00360", "whk00580", "whk00630"]  # Sumo Stomp, Super Sumo Stomp, Nitro Slap, Million Hands
+
+[[add.member]]
+slot = 1
+card = 0xA253CC14  # Ben Curd
+rarity_step = 1
+number = 2
+moves = ["whd00110", "who00070", "whd00510"]  # Horn Train, Scorching Tackle, Mad Express
+
+[[add.member]]
+slot = 2
+card = 0x8DE5997F  # Ken Mayfield
+rarity_step = 1
+number = 3
+moves = ["whd00160", "who00170", "whd00230", "who00270"]  # Doppelganger, Mole Fake, Shooting Star, Gale Dash
+
+[[add.member]]
+slot = 3
+card = 0xFFB18F27  # Becca Pilgreen
+rarity_step = 1
+number = 4
+moves = ["whd00220", "who00450", "whd00170"]  # About Face, Big Fan, Bamboo Pattern
+
+[[add.member]]
+slot = 4
+card = 0x8ECD1172  # Sue Accharin
+rarity_step = 1
+number = 5
+moves = ["who00240", "who00040", "whs00140", "whd00160"]  # Magic, Illusory Ball, Comet Shot, Doppelganger
+
+[[add.member]]
+slot = 5
+card = 0xF924C83D  # Severin Volei
+rarity_step = 1
+number = 6
+moves = ["who00410", "whs00240", "whs00410"]  # Warp Drive, Condor Dive, The Phoenix
+
+[[add.member]]
+slot = 6
+card = 0x7FFB223B  # Fanella Waftgood
+rarity_step = 1
+number = 7
+moves = ["who00310", "whs00260", "whd00420"]  # Dual Pass, Triangle Z, Asteroid Belt
+
+[[add.member]]
+slot = 7
+card = 0x3BCC15A9  # Monarch Rome
+rarity_step = 1
+number = 8
+moves = ["whd00290", "who00200", "whs00080"]  # Photon Crash, Heaven's Time, Death Zone
+
+[[add.member]]
+slot = 8
+card = 0x3178DECB  # Ralph Chasing
+rarity_step = 1
+number = 9
+moves = ["whs00090", "whs01140", "whs00860"]  # Phantom Shot, Paladin Strike, Dark Phoenix
+
+[[add.member]]
+slot = 9
+card = 0x4DA54BDA  # Sagaminator
+rarity_step = 1
+number = 10
+captain = true
+moves = ["who00050", "whs00280", "who00510", "whs00260"]  # Dash Accelerator, Reflect Buster, Bewilder Blast, Triangle Z
+
+[[add.member]]
+slot = 10
+card = 0xB6655EFA  # Brava Hardy
+rarity_step = 1
+number = 11
+moves = ["who00100", "whs00080", "whs00590"]  # Black Magic, Death Zone, Dual Strike
+
+[[add.member]]
+slot = 11
+card = 0x7AEAB14F  # Alex Copple
+rarity_step = 1
+number = 12
+moves = ["whk00260", "who00050", "whk00300"]  # Fireball Head, Dash Accelerator, Beast Fang
+
+[[add.member]]
+slot = 12
+card = 0x96144A04  # Poppy Playhard
+rarity_step = 1
+number = 13
+moves = ["whd00130", "who00490", "who00520"]  # Spinning Cut, Kangaroo Kick, The Ikaros
+
+[[add.member]]
+slot = 13
+card = 0x034EBC49  # Kit Fischer
+rarity_step = 1
+number = 14
+moves = ["whd00670", "whs00280", "who00050", "whd00520"]  # Stone Prison, Reflect Buster, Dash Accelerator, Frozen Steal
+
+[[add.member]]
+slot = 14
+card = 0x9489ED52  # Connor Seuer
+rarity_step = 1
+number = 15
+moves = ["who00290", "whd00190", "whk00300"]  # Aurora Dribble, Divine Stamp, Beast Fang
+
+[[add.member]]
+slot = 15
+card = 0x1A558D08  # Becks Binder
+rarity_step = 1
+number = 16
+moves = ["who00120", "whd00420", "who00430"]  # Poison Fog, Asteroid Belt, Southern Cross
+
+# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
+[[edit]]
+id = "ct_wk_specials"
+card_moves = 4

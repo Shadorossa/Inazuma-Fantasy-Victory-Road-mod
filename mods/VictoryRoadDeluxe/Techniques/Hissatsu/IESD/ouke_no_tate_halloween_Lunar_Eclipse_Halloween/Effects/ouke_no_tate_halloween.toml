@@ -1,0 +1,30 @@
+type = "VRFW.Effect"
+read_order = "SDSeries"
+schema = 1
+# The effect object of Ouke no Tate (Halloween) (Hissatsu/ouke_no_tate_halloween.toml): ev63861460, Escudo lunar's
+# ev63014600 with the Inazuma Eleven SD Halloween move's look (171411603, clip 1411603, against the SD Ouke no Tate
+# 171402300), a frozen built asset beside this file listed in tools/VictoryRoadDeluxe/ouke_no_tate_halloween_frozen_assets.tsv
+# (scratch side: D:/agents/sdjudgement/build_sd.py with cfg_ot.json, and make_object.py; owner-approved preview
+# 2026-11-18). Escudo lunar's meshes, clips and timing are kept. The shield's gradient pictures move from the SD Ouke no
+# Tate's lavender to the SD Halloween shield's violet and magenta. The SD Halloween scenery is added as a still backdrop
+# in the event's world (owner 2026-11-18), behind the goal where the save shot's camera sees it: the sunset sky, the full
+# moon with its glow, a cloud, and five SD bats (the SD bat mesh, eight wing planes) flapping with each SD bat's own
+# texture-offset curve. The miss event plays the same object (its last clip c0052 has the same backdrop). Every texture,
+# the particle textures too, is under its own name.
+
+[[VRFW.Game.File]]
+folder = "ouke_no_tate_halloween/ev63861460"
+game_path = "effect/event/ev63/ev63861460"
+
+# Both events load it in place of Escudo lunar's object.
+[[VRFW.EffectEventCommand]]
+event = "ev63_86146"
+command = "CMD_799A1EBA"  # LOAD_ACTOR_RESOURCE
+args = ["ev63014600"]
+set = ["ev63014600", "common/effect/event/ev63/ev63861460/ev63861460.objbin"]
+
+[[VRFW.EffectEventCommand]]
+event = "ev63_86147"
+command = "CMD_799A1EBA"  # LOAD_ACTOR_RESOURCE
+args = ["ev63014600"]
+set = ["ev63014600", "common/effect/event/ev63/ev63861460/ev63861460.objbin"]

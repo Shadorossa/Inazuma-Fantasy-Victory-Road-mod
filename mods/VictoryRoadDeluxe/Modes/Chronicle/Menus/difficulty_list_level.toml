@@ -1,0 +1,20 @@
+type = "VRFW.Menu"
+read_order = "Chronicle"
+schema = 2
+# The board's difficulty list (command menu, vsroute01_16_sub_list): the rival level of every row but the Legendary one
+# is the number "num_menu01b_02_" (#AA5F9EE0), whose display maximum is the retail 99, so the Deluxe battle (Lv 100) and
+# any row above Lv 99 showed 99. Its digit slots are 3 by Tables/menu_graphic_number_config.toml; here its display
+# maximum rises to what those slots draw and its digit box takes the 3-digit width of the same list's Legendary number
+# (_num_enemy_lv_dmy02), as the free-match class cards do (free_match_class_level.toml).
+
+[[VRFW.MenuObjectSet]]
+object = "vsroute01_16_sub_list"
+set = [
+    { parameter = "DispMaxValue", match = { 1 = 0xAA5F9EE0 }, values = { 2 = 999 } },
+]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/30_vsroute/vsroute01/vsroute01_16/vsroute01_16.g4pkm"
+joint = "_num_enemy_lv_dmy01"
+translate = [-6.5, 0.0, 0.0]
+scale = [13.0, 23.0, 1.0]

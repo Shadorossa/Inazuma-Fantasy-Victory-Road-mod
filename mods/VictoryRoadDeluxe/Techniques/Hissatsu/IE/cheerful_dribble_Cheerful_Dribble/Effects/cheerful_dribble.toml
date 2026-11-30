@@ -1,0 +1,166 @@
+type = "VRFW.Effect"
+schema = 1
+# Regate alegre's cut-in (Clone Faker's event ev61_00010 copied as ev61_80369): the copies' body aura and the blur
+# effect ev61000100 in party colours (ev610001tc), and a confetti shower: CrossSeries' feather object ev61951000 as
+# the copy ev61803691 (white paper, four colour groups) played as event actors.
+
+[[VRFW.EffectEventCommand]]
+args = ["c00<TYPE><NO>_s01_p<VARIATION>", "body_aura_bunshin_feint"]
+command = "CMD_C3FB5CC5"
+event = "ev61_80369"
+list = "eff"
+set = ["c00<TYPE><NO>_s01_p<VARIATION>", "body_aura_bunshin_feint_cheerful_dribble", 0, 1]
+
+[[VRFW.EffectEventCommand]]
+args = ["c00<TYPE><NO>_s02_p<VARIATION>", "body_aura_bunshin_feint"]
+command = "CMD_C3FB5CC5"
+event = "ev61_80369"
+list = "eff"
+set = ["c00<TYPE><NO>_s02_p<VARIATION>", "body_aura_bunshin_feint_cheerful_dribble", 0, 1]
+
+[[VRFW.EffectEventCommand]]
+args = ["ev61000100"]
+command = "CMD_799A1EBA"
+event = "ev61_80369"
+list = "eff"
+set = ["ev61000100", "common/effect/event/ev61/ev610001tc/ev610001tc.objbin"]
+
+[[VRFW.EffectRecolor]]
+aura = "body_aura_bunshin_feint"
+color = [[0.0, 1.21, 1.45, 1.09, 0.0]]
+colorize = 0.75
+copy = "body_aura_bunshin_feint_cheerful_dribble"
+hue = 100.0
+mode = "set"
+rim = [[0.0, 0.733, 1.0, 0.6, 1.0]]
+saturation = 0.8
+
+[[VRFW.EffectRecolor]]
+colorize = 0.75
+copy = "ev610001tc"
+hue = 100.0
+mode = "set"
+object = "ev61000100"
+particles = true
+saturation = 0.8
+vertex_colors = "all"
+
+[[VRFW.EffectRecolor.tint]]
+material = "Effect_DistortionBlur_01"
+rgb = [1.0, 0.982, 0.0]
+
+[[VRFW.EffectRecolor.tint]]
+material = "Effect_DistortionBlur_02"
+rgb = [1.0, 0.4, 0.963]
+
+[[VRFW.EffectRecolor.tint]]
+material = "Effect_DistortionBlur_04"
+rgb = [0.276, 0.669, 1.0]
+
+[[VRFW.EffectRecolor.tint]]
+material = "MA_t_line_01_ALP"
+rgb = [0.333, 1.0, 0.0]
+
+[VRFW.EffectRecolor.per_texture.Jump_01]
+
+[VRFW.EffectRecolor.per_texture.Jump_02]
+
+[VRFW.EffectRecolor.per_texture.Jump_03]
+
+[VRFW.EffectRecolor.per_texture.Jump_04]
+
+[VRFW.EffectRecolor.per_texture.Jump_05]
+
+[VRFW.EffectRecolor.per_texture.bunshin_11]
+saturation = 2.0
+value = 2.0
+
+[VRFW.EffectRecolor.per_texture.bunshin_12]
+
+[VRFW.EffectRecolor.per_texture.bunshin_20]
+saturation = 2.0
+value = 2.0
+
+[VRFW.EffectRecolor.per_texture.bunshin_27]
+saturation = 2.0
+value = 2.0
+
+[VRFW.EffectRecolor.per_texture.bunshin_36]
+saturation = 2.0
+value = 2.0
+
+[VRFW.EffectRecolor.per_texture.bunshin_37]
+colorize = 0.8
+hue = 105.0
+mode = "set"
+
+[VRFW.EffectRecolor.per_texture.bunshin_38]
+
+# One copy, one neutral paper texture; four independent mesh/material colour groups.
+
+[[VRFW.EffectRecolor]]
+object = "ev61951000"
+copy = "ev61803691"
+textures = "none"
+materials = "none"
+
+[VRFW.EffectRecolor.images]
+ev_feather = "cheerful_dribble/paper_white.png"
+
+[[VRFW.EffectRecolor.tint]]
+mesh = ["_200_Jump_A", "_200_Jump_B", "_200_Jump_C", "_220_line_01", "_220_line_02", "_445_round_wind_02a", "_500_Distortion_up1", "_990_blur_01", "_990_blur_02", "_990_blur_03", "_990_blur_05", "_990_blur_06", "bunsinita1", "bunsinita2"]
+alpha = 0.0
+op = "set"
+
+# mint
+[[VRFW.EffectRecolor.tint]]
+mesh = ["_200_zz_03100_d00_feather_1_mp000", "_200_zz_03100_d00_feather_1_mp004", "_200_zz_03100_d00_feather_1_mp008", "_200_zz_03100_d00_feather_1_mp012", "_200_zz_03100_d00_feather_1_mp016", "_200_zz_03100_d00_feather_1_mp020", "_200_zz_03100_d00_feather_1_mp024", "_200_zz_03100_d00_feather_1_mp028", "_200_zz_03100_d00_feather_1_mp032", "_200_zz_03100_d00_feather_1_mp036", "_200_zz_03100_d00_feather_1_mp040", "_200_zz_03100_d00_feather_1_mp044", "_200_zz_03100_d01_feather_2_mp003", "_200_zz_03100_d01_feather_2_mp007", "_200_zz_03100_d01_feather_2_mp011", "_200_zz_03100_d01_feather_2_mp015", "_200_zz_03100_d01_feather_2_mp019", "_200_zz_03100_d01_feather_2_mp023", "_200_zz_03100_d01_feather_2_mp027", "_200_zz_03100_d02_feather_3_mp000", "_200_zz_03100_d02_feather_3_mp004", "_200_zz_03100_d02_feather_3_mp008", "_200_zz_03100_d02_feather_3_mp012", "_200_zz_03100_d02_feather_3_mp016", "_200_zz_03100_d02_feather_3_mp020", "_200_zz_03100_d02_feather_3_mp024", "_200_zz_03100_d02_feather_3_mp028", "_200_zz_03100_d02_feather_3_mp032", "_200_zz_03100_d02_feather_3_mp036", "_200_zz_03100_d02_feather_3_mp040", "_200_zz_03100_d02_feather_3_mp044", "_200_zz_03100_d03_feather_4_mp001", "_200_zz_03100_d03_feather_4_mp005", "_200_zz_03100_d03_feather_4_mp009", "_200_zz_03100_d03_feather_4_mp013", "_200_zz_03100_d03_feather_4_mp017", "_200_zz_03100_d03_feather_4_mp021", "_200_zz_03100_d03_feather_4_mp025", "_200_zz_03100_d03_feather_4_mp029", "_200_zz_03100_d03_feather_4_mp033", "_200_zz_03100_d03_feather_4_mp037", "_200_zz_03100_d03_feather_4_mp041"]
+rgb = [0.22, 1.0, 0.5]
+op = "set"
+
+# gold
+[[VRFW.EffectRecolor.tint]]
+mesh = ["_200_zz_03100_d00_feather_1_mp001", "_200_zz_03100_d00_feather_1_mp005", "_200_zz_03100_d00_feather_1_mp009", "_200_zz_03100_d00_feather_1_mp013", "_200_zz_03100_d00_feather_1_mp017", "_200_zz_03100_d00_feather_1_mp021", "_200_zz_03100_d00_feather_1_mp025", "_200_zz_03100_d00_feather_1_mp029", "_200_zz_03100_d00_feather_1_mp033", "_200_zz_03100_d00_feather_1_mp037", "_200_zz_03100_d00_feather_1_mp041", "_200_zz_03100_d01_feather_2_mp000", "_200_zz_03100_d01_feather_2_mp004", "_200_zz_03100_d01_feather_2_mp008", "_200_zz_03100_d01_feather_2_mp012", "_200_zz_03100_d01_feather_2_mp016", "_200_zz_03100_d01_feather_2_mp020", "_200_zz_03100_d01_feather_2_mp024", "_200_zz_03100_d01_feather_2_mp028", "_200_zz_03100_d02_feather_3_mp001", "_200_zz_03100_d02_feather_3_mp005", "_200_zz_03100_d02_feather_3_mp009", "_200_zz_03100_d02_feather_3_mp013", "_200_zz_03100_d02_feather_3_mp017", "_200_zz_03100_d02_feather_3_mp021", "_200_zz_03100_d02_feather_3_mp025", "_200_zz_03100_d02_feather_3_mp029", "_200_zz_03100_d02_feather_3_mp033", "_200_zz_03100_d02_feather_3_mp037", "_200_zz_03100_d02_feather_3_mp041", "_200_zz_03100_d02_feather_3_mp045", "_200_zz_03100_d03_feather_4_mp002", "_200_zz_03100_d03_feather_4_mp006", "_200_zz_03100_d03_feather_4_mp010", "_200_zz_03100_d03_feather_4_mp014", "_200_zz_03100_d03_feather_4_mp018", "_200_zz_03100_d03_feather_4_mp022", "_200_zz_03100_d03_feather_4_mp026", "_200_zz_03100_d03_feather_4_mp030", "_200_zz_03100_d03_feather_4_mp034", "_200_zz_03100_d03_feather_4_mp038", "_200_zz_03100_d03_feather_4_mp042"]
+rgb = [1.0, 0.78, 0.06]
+op = "set"
+
+# pink
+[[VRFW.EffectRecolor.tint]]
+mesh = ["_200_zz_03100_d00_feather_1_mp002", "_200_zz_03100_d00_feather_1_mp006", "_200_zz_03100_d00_feather_1_mp010", "_200_zz_03100_d00_feather_1_mp014", "_200_zz_03100_d00_feather_1_mp018", "_200_zz_03100_d00_feather_1_mp022", "_200_zz_03100_d00_feather_1_mp026", "_200_zz_03100_d00_feather_1_mp030", "_200_zz_03100_d00_feather_1_mp034", "_200_zz_03100_d00_feather_1_mp038", "_200_zz_03100_d00_feather_1_mp042", "_200_zz_03100_d01_feather_2_mp001", "_200_zz_03100_d01_feather_2_mp005", "_200_zz_03100_d01_feather_2_mp009", "_200_zz_03100_d01_feather_2_mp013", "_200_zz_03100_d01_feather_2_mp017", "_200_zz_03100_d01_feather_2_mp021", "_200_zz_03100_d01_feather_2_mp025", "_200_zz_03100_d01_feather_2_mp029", "_200_zz_03100_d02_feather_3_mp002", "_200_zz_03100_d02_feather_3_mp006", "_200_zz_03100_d02_feather_3_mp010", "_200_zz_03100_d02_feather_3_mp014", "_200_zz_03100_d02_feather_3_mp018", "_200_zz_03100_d02_feather_3_mp022", "_200_zz_03100_d02_feather_3_mp026", "_200_zz_03100_d02_feather_3_mp030", "_200_zz_03100_d02_feather_3_mp034", "_200_zz_03100_d02_feather_3_mp038", "_200_zz_03100_d02_feather_3_mp042", "_200_zz_03100_d02_feather_3_mp046", "_200_zz_03100_d03_feather_4_mp003", "_200_zz_03100_d03_feather_4_mp007", "_200_zz_03100_d03_feather_4_mp011", "_200_zz_03100_d03_feather_4_mp015", "_200_zz_03100_d03_feather_4_mp019", "_200_zz_03100_d03_feather_4_mp023", "_200_zz_03100_d03_feather_4_mp027", "_200_zz_03100_d03_feather_4_mp031", "_200_zz_03100_d03_feather_4_mp035", "_200_zz_03100_d03_feather_4_mp039", "_200_zz_03100_d03_feather_4_mp043"]
+rgb = [1.0, 0.12, 0.48]
+op = "set"
+
+# blue
+[[VRFW.EffectRecolor.tint]]
+mesh = ["_200_zz_03100_d00_feather_1_mp003", "_200_zz_03100_d00_feather_1_mp007", "_200_zz_03100_d00_feather_1_mp011", "_200_zz_03100_d00_feather_1_mp015", "_200_zz_03100_d00_feather_1_mp019", "_200_zz_03100_d00_feather_1_mp023", "_200_zz_03100_d00_feather_1_mp027", "_200_zz_03100_d00_feather_1_mp031", "_200_zz_03100_d00_feather_1_mp035", "_200_zz_03100_d00_feather_1_mp039", "_200_zz_03100_d00_feather_1_mp043", "_200_zz_03100_d01_feather_2_mp002", "_200_zz_03100_d01_feather_2_mp006", "_200_zz_03100_d01_feather_2_mp010", "_200_zz_03100_d01_feather_2_mp014", "_200_zz_03100_d01_feather_2_mp018", "_200_zz_03100_d01_feather_2_mp022", "_200_zz_03100_d01_feather_2_mp026", "_200_zz_03100_d01_feather_2_mp030", "_200_zz_03100_d02_feather_3_mp003", "_200_zz_03100_d02_feather_3_mp007", "_200_zz_03100_d02_feather_3_mp011", "_200_zz_03100_d02_feather_3_mp015", "_200_zz_03100_d02_feather_3_mp019", "_200_zz_03100_d02_feather_3_mp023", "_200_zz_03100_d02_feather_3_mp027", "_200_zz_03100_d02_feather_3_mp031", "_200_zz_03100_d02_feather_3_mp035", "_200_zz_03100_d02_feather_3_mp039", "_200_zz_03100_d02_feather_3_mp043", "_200_zz_03100_d03_feather_4_mp000", "_200_zz_03100_d03_feather_4_mp004", "_200_zz_03100_d03_feather_4_mp008", "_200_zz_03100_d03_feather_4_mp012", "_200_zz_03100_d03_feather_4_mp016", "_200_zz_03100_d03_feather_4_mp020", "_200_zz_03100_d03_feather_4_mp024", "_200_zz_03100_d03_feather_4_mp028", "_200_zz_03100_d03_feather_4_mp032", "_200_zz_03100_d03_feather_4_mp036", "_200_zz_03100_d03_feather_4_mp040", "_200_zz_03100_d03_feather_4_mp044"]
+rgb = [0.08, 0.6, 1.0]
+op = "set"
+
+# Short views keep their single original feather flight.
+# Short views retain the feather launch phases.
+[[VRFW.EffectEventEffect]]
+event = "ev61_80369"
+object = "ev61803691"
+actor = "ev61803691_confetti"
+cuts = ["c0010", "c0020", "c0050"]
+clips = { c0010 = "c0200", c0020 = "c0200", c0050 = "c0500" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+# The original continuation clip spans the full 93-frame third view.
+# Do not repeat c0200: its last pose remains visible when the cut outlasts it.
+[[VRFW.EffectEventEffect]]
+event = "ev61_80369"
+object = "ev61803691"
+actor = "ev61803691_confetti_fall"
+cuts = ["c0030"]
+clips = { c0030 = "c0300" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+# Separate playback instance, placed around the main player for the fourth camera.
+[[VRFW.EffectEventEffect]]
+event = "ev61_80369"
+object = "ev61803691"
+actor = "ev61803691_confetti_view4"
+cut = "c0040"
+clips = { c0040 = "c0300" }
+attach = { point = "c00<TYPE><NO>_s00_p<VARIATION>", locator = "c_c_1_0", offset = [0.0, -1.0, 0.0] }

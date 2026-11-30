@@ -1,0 +1,1449 @@
+type = "VRFW.Team"
+read_order = "Chronicle"
+schema = 2
+language = "en"
+
+# Special Tournaments II: Sonny and Archer: the boards sn_, ar_ of the fused chain go_special, split off for one page each (owner 2026-11-21); the original node of go_sonny.
+[[VRFW.RouteNode]]
+Name = "go_chain_sonny"
+Slot = 333
+After = "fbtl_cro04_220_010"  # WHEN: Demon's Horn, the anchor of its own series: its win opens the node
+Beside = "fbtl_cro04_060_010"  # WHERE: Royal Academy (3DS mr06b01), GO «Royal Academy renovada»
+Dir = "LD"
+Pos = [12.0, 16.0]
+Team = "VictoryRoadDeluxe.go_sonny_m01"  # only gives the piece a game (never played)
+TemplateGame = "fbtl_cro04_220_010"
+Difficulties = [4]  # cleared when every match of the chain is won
+Icon = "chain_go_special_2.png"  # Sonny Raimon (VR c06039040) gold bust (chain_icon_build.py --vr-bust c06039040 --era-kit)
+Chain = "go_special_2"
+Style = "chain"  # the chain nodes' placement rule (the part's options.toml)
+Title.es = "Torneos secretos de GO"
+Title.en = "GO Secret Tournaments"
+Title.fr = "Tournois secrets de GO"
+Title.de = "GO-Geheimturniere"
+Title.it = "Tornei segreti di GO"
+Title.pt = "Torneios secretos de GO"
+Title.ja = "GO秘密大会"
+Title.zh_hans = "GO秘密大赛"
+Title.zh_hant = "GO祕密大賽"
+
+
+# The chain's stadium as its board's background (owner 2026-11-21): a static picture of the stadium of the node's own
+# match seen from above (Picture); Accept opens the chain board at once with that picture behind it, never a walk into
+# the stadium (Enter = false: no map load, no field mode). The other keys are the view the picture was rendered with.
+[VRFW.RouteNode.Walk]
+Game = "fbtl_cro04_220_010"  # the node's match: its stadium_map and its map_environment's hour
+Entry = [0.0, 0.0, -12.0, 0.0]  # 12 m into one half, facing the centre spot (facing 0 = +z)
+Point = [0.0, 0.0]  # the centre spot: the chain's host stands there
+Radius = 2.5  # the talk input works this close to him
+Npc = "c06039040"  # the chain icon's character, in his own clothes
+NpcFacing = 180  # toward the walker's entry
+Board = "overhead"  # the chain board over the stadium seen from above (the 2D board's angle)
+BoardSpacing = 4.21  # metres per column: the board's pages on screen inside a 16:10 screen, above the team card
+View = [35.0, 45.0, 20.0, 82.0]  # the 2D board's angle from 82 m up
+Picture = "#/menu/220_img/chronicle_deluxe_chain/chronicle_deluxe_chain_stadium_go_special_2.g4tx:chronicle_deluxe_chain_stadium_go_special_2"  # that view as the board's background (Images/chain_stadium)
+Enter = false  # the node opens its chain board at once: the walk is only this picture
+
+[[VRFW.Chain]]
+Name = "go_special_2"
+AllowAdjacentChests = true  # its 3DS original runs chests in a row with no free cell to split them: kept until the owner redesigns it (2026-11-24)
+TemplateGame = "fbtl_cro04_220_010"
+Difficulty = 4
+SingleRanked = true  # one difficulty per tile, the ranked one at the tile's level (owner 2026-11-20): the pieces show the rank hexagon alone
+RivalStats = "normal"
+Rules = "chronicle_deluxe_chain"
+FreeMatchTab = "chain"  # its beaten teams in the free match tab «Inazuma Eleven saga: Taisen Route»
+Title.es = "Torneos secretos de GO"
+Title.en = "GO Secret Tournaments"
+Title.fr = "Tournois secrets de GO"
+Title.de = "GO-Geheimturniere"
+Title.it = "Tornei segreti di GO"
+Title.pt = "Torneios secretos de GO"
+Title.ja = "GO秘密大会"
+Title.zh_hans = "GO秘密大赛"
+Title.zh_hant = "GO祕密大賽"
+[VRFW.Chain.Board]
+Layout = "hex"  # the honeycomb: every link joins neighbouring cells, one page, no filler cells (owner rule 2026-11-21)
+Cols = 16
+Rows = 4
+
+[[VRFW.Chain.RankReward]]
+Rank = "A"
+Rival = "emblem"
+[[VRFW.Chain.RankReward]]
+Rank = "S"
+Item = "abl_000001"
+Text = "chronicle_deluxe_chain_prize_upgrade_book"
+
+[[VRFW.Chain.Tile]]
+Id = "sn_start"
+Kind = "start"
+Pos = [1, 2]
+
+  # 1: Triple Amenaza (go_07, original level 50; new team)
+[[VRFW.Chain.Tile]]
+Id = "sn_m01"
+Kind = "match"
+Pos = [2, 1]
+Links = ["sn_m04", "sn_start"]
+Team = "VictoryRoadDeluxe.go_sonny_m01"
+Level = 69
+[[VRFW.Chain.Tile.Drop]]  # «Paradise pendant» (original drop)
+Item = "eq_ac9353168"
+Chance = 40
+[[VRFW.Chain.Tile.Drop]]  # «Uplifting gloves» (original drop)
+Item = "eq_mi9078558"
+Chance = 30
+[[VRFW.Chain.Tile.Drop]]  # «Gauntlets» (original drop)
+Item = "eq_mi9816627"
+Chance = 25
+[[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
+Item = "btl_re000003"
+Chance = 25
+[[VRFW.Chain.Tile.Drop]]  # «Headbanger» (original drop)
+Item = "whs01520"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Optimal Trajectory» (original drop)
+Item = "whs01560"
+Chance = 20
+
+  # 2: Informales (go_07, original level 42; new team)
+[[VRFW.Chain.Tile]]
+Id = "sn_m02"
+Kind = "match"
+Pos = [1, 3]
+Links = ["sn_m05", "sn_start"]
+Team = "VictoryRoadDeluxe.go_sonny_m02"
+Level = 61
+[[VRFW.Chain.Tile.Drop]]  # «Discipline boots» (original drop)
+Item = "eq_sh9473177"
+Chance = 40
+[[VRFW.Chain.Tile.Drop]]  # «Alius Soap» (original drop)
+Item = "ke000939"
+Chance = 40
+[[VRFW.Chain.Tile.Drop]]  # «Genesis Boots» (original drop)
+Item = "eq_sh021201"
+Chance = 25
+[[VRFW.Chain.Tile.Drop]]  # «Fortissimo» (original drop)
+Item = "whs01570"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Genesis gloves» (original drop)
+Item = "eq_mi9940294"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Southern Cross» (original drop)
+Item = "who00430"
+Chance = 20
+
+  # 3: Corredoras Natas (go_07, original level 50; new team)
+[[VRFW.Chain.Tile]]
+Id = "sn_m03"
+Kind = "match"
+Pos = [2, 2]
+Links = ["sn_m06", "sn_start"]
+Team = "VictoryRoadDeluxe.go_sonny_m03"
+Level = 69
+[[VRFW.Chain.Tile.Drop]]  # «Hyper-Swiper» (original drop)
+Item = "whd00980"
+Chance = 45
+[[VRFW.Chain.Tile.Drop]]  # «Bouncing Bunny» (original drop)
+Item = "whs01940"
+Chance = 40
+[[VRFW.Chain.Tile.Drop]]  # «Bonsai Arrangement» (original drop)
+Item = "ke000976"
+Chance = 30
+[[VRFW.Chain.Tile.Drop]]  # «<MNT:TENMAS> Boots» (original drop)
+Item = "eq_sh050201"
+Chance = 25
+[[VRFW.Chain.Tile.Drop]]  # «Mystic Mist» (original drop)
+Item = "whd00900"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Sherwind gloves» (original drop)
+Item = "eq_mi9754844"
+Chance = 20
+
+  # 4: Porteros Delanteros L (go_07, original level 55; new team)
+[[VRFW.Chain.Tile]]
+Id = "sn_m04"
+Kind = "match"
+Pos = [3, 1]
+Links = ["sn_m07"]
+Team = "VictoryRoadDeluxe.go_sonny_m04"
+Level = 74
+[[VRFW.Chain.Tile.Drop]]  # «Smooth Oil» (original drop)
+Item = "ke000947"
+Chance = 40
+[[VRFW.Chain.Tile.Drop]]  # «Emperor Penguin 7» (original drop)
+Item = "whs01480"
+Chance = 30
+[[VRFW.Chain.Tile.Drop]]  # «Combustion Catch» (original drop)
+Item = "whk00760"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Bridge to Nowhere» (original drop)
+Item = "whk00890"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Black Ash» (original drop)
+Item = "whs01730"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Diffusal Chord» (original drop)
+Item = "who01310"
+Chance = 10
+
+  # 5: Dioses y Marcianos (go_07, original level 60; new team)
+[[VRFW.Chain.Tile]]
+Id = "sn_m05"
+Kind = "match"
+Pos = [1, 4]
+Links = ["sn_p14"]
+Team = "VictoryRoadDeluxe.go_sonny_m05"
+Level = 79
+[[VRFW.Chain.Tile.Drop]]  # «Frosticle» (original drop)
+Item = "who00750"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Northern Impact» (original drop)
+Item = "whs00930"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Premium boots» (original drop)
+Item = "eq_sh9690122"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Atomic Flare» (original drop)
+Item = "whs00790"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Horn Train» (original drop)
+Item = "whd00110"
+Chance = 10
+[[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
+Item = "btl_re000003"
+Chance = 10
+
+  # 6: Superheroínas (go_07, original level 55; vanilla team)
+[[VRFW.Chain.Tile]]
+Id = "sn_m06"
+Kind = "match"
+Pos = [2, 3]
+Links = ["sn_m08"]
+Team = "tm_cro_legend_GO1_06"
+Level = 74
+[[VRFW.Chain.Tile.Drop]]  # «Zephyr Shot» (original drop)
+Item = "whs01460"
+Chance = 25
+[[VRFW.Chain.Tile.Drop]]  # «Vitality boots» (original drop)
+Item = "eq_sh9415583"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Vitality gloves» (original drop)
+Item = "eq_mi9240420"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Dragster» (original drop)
+Item = "who00720"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Verdure Vortex» (original drop)
+Item = "who01320"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Black Dawn» (original drop)
+Item = "whs02670"
+Chance = 15
+
+  # 7: En la Cumbre L (go_07, original level 56; new team)
+[[VRFW.Chain.Tile]]
+Id = "sn_m07"
+Kind = "match"
+Pos = [3, 2]
+Links = ["sn_m09"]
+Team = "VictoryRoadDeluxe.go_sonny_m07"
+Level = 75
+[[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
+Item = "btl_re000003"
+Chance = 35
+[[VRFW.Chain.Tile.Drop]]  # «Uplifting boots» (original drop)
+Item = "eq_sh9594195"
+Chance = 25
+[[VRFW.Chain.Tile.Drop]]  # «Paradise bracelet» (original drop)
+Item = "eq_mi9002989"
+Chance = 25
+[[VRFW.Chain.Tile.Drop]]  # «Jumping Jack » (original drop)
+Item = "whs01490"
+Chance = 25
+[[VRFW.Chain.Tile.Drop]]  # «The Wall» (original drop)
+Item = "whd00010"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «God Hand» (original drop)
+Item = "whk00010"
+Chance = 20
+
+  # 8: Gerentes (go_07, original level 60; vanilla team)
+[[VRFW.Chain.Tile]]
+Id = "sn_m08"
+Kind = "match"
+Pos = [3, 3]
+Team = "tm_cro_legend_GO1_08"
+Level = 79
+[[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
+Item = "btl_re000003"
+Chance = 35
+[[VRFW.Chain.Tile.Drop]]  # «Bonsai Arrangement» (original drop)
+Item = "ke000976"
+Chance = 30
+[[VRFW.Chain.Tile.Drop]]  # «Endless Summer Ukulele» (original drop)
+Item = "ke000985"
+Chance = 30
+[[VRFW.Chain.Tile.Drop]]  # «God Hand» (original drop)
+Item = "whk00010"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Rainbow Bubble Burst» (original drop)
+Item = "whs01740"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «God Knows» (original drop)
+Item = "whs00340"
+Chance = 15
+
+  # 9: Tijeretas L (go_07, original level 57; new team)
+[[VRFW.Chain.Tile]]
+Id = "sn_m09"
+Kind = "match"
+Pos = [4, 2]
+Links = ["sn_m11"]
+Team = "VictoryRoadDeluxe.go_sonny_m09"
+Level = 76
+[[VRFW.Chain.Tile.Drop]]  # «Legendary Wolf» (original drop)
+Item = "whs00600"
+Chance = 25
+[[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
+Item = "btl_re000003"
+Chance = 25
+[[VRFW.Chain.Tile.Drop]]  # «Dark Energy Star» (original drop)
+Item = "whs01690"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «White Hurricane» (original drop)
+Item = "whs01670"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Cosmic Bracelet» (original drop)
+Item = "eq_mi0106601"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Supernatural Strike» (original drop)
+Item = "whs01660"
+Chance = 1
+
+  # 10: Reservas C (go_07, original level 65; new team)
+[[VRFW.Chain.Tile]]
+Id = "sn_m10"
+Kind = "match"
+Pos = [3, 4]
+Links = ["sn_m12", "sn_p14"]
+Team = "VictoryRoadDeluxe.go_sonny_m10"
+Level = 84
+[[VRFW.Chain.Tile.Drop]]  # «Fire Tornado» (original drop)
+Item = "whs00030"
+Chance = 30
+[[VRFW.Chain.Tile.Drop]]  # «Eastern gloves» (original drop)
+Item = "eq_mi9247531"
+Chance = 30
+[[VRFW.Chain.Tile.Drop]]  # «Triangle ZZ» (original drop)
+Item = "whs01550"
+Chance = 25
+[[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
+Item = "btl_re000003"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Savage Bracelet» (original drop)
+Item = "eq_mi0100101"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Black Tide Ride» (original drop)
+Item = "who01020"
+Chance = 5
+
+  # 11: Juego Supremo (go_07, original level 58; new team)
+[[VRFW.Chain.Tile]]
+Id = "sn_m11"
+Kind = "match"
+Pos = [4, 1]
+Links = ["sn_m13"]
+Team = "VictoryRoadDeluxe.go_sonny_m11"
+Level = 77
+[[VRFW.Chain.Tile.Drop]]  # «Sleeping Dust» (original drop)
+Item = "whd00470"
+Chance = 25
+[[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
+Item = "btl_re000003"
+Chance = 25
+[[VRFW.Chain.Tile.Drop]]  # «Jackknife» (original drop)
+Item = "who01260"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Gothic pendant» (original drop)
+Item = "eq_ac9442366"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Fire Tornado DD» (original drop)
+Item = "whs01760"
+Chance = 10
+[[VRFW.Chain.Tile.Drop]]  # «Brimstone Rain» (original drop)
+Item = "whs01630"
+Chance = 1
+
+  # 12: Jaque Mate (Blanco) (go_07, original level 65; vanilla team)
+[[VRFW.Chain.Tile]]
+Id = "sn_m12"
+Kind = "match"
+Pos = [4, 4]
+Links = ["sn_m14"]
+Team = "tm_cro_legend_IE3_11"
+Level = 84
+[[VRFW.Chain.Tile.Drop]]  # «God Hand» (a move this team plays)
+Item = "whk00010"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Blazing Knuckle» (a move this team plays)
+Item = "whk00210"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Fist of Justice» (a move this team plays)
+Item = "whk00440"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Triple Defence» (a move this team plays)
+Item = "whk00080"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Illusory Ball» (a usual drop of the same game)
+Item = "who00040"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Scorching Tackle» (a usual drop of the same game)
+Item = "who00070"
+Chance = 15
+
+  # 13: Listillos (go_07, original level 59; new team)
+[[VRFW.Chain.Tile]]
+Id = "sn_m13"
+Kind = "match"
+Pos = [5, 2]
+Links = ["sn_m15"]
+Team = "VictoryRoadDeluxe.go_sonny_m13"
+Level = 78
+[[VRFW.Chain.Tile.Drop]]  # «Great Dragon's Reverse Scale» (original drop)
+Item = "ke000964"
+Chance = 40
+[[VRFW.Chain.Tile.Drop]]  # «Driving Header» (original drop)
+Item = "whs02460"
+Chance = 35
+[[VRFW.Chain.Tile.Drop]]  # «Kangaroo Kick» (original drop)
+Item = "who00490"
+Chance = 35
+[[VRFW.Chain.Tile.Drop]]  # «Bungee Ball Burst» (original drop)
+Item = "who00990"
+Chance = 25
+[[VRFW.Chain.Tile.Drop]]  # «Discipline boots» (original drop)
+Item = "eq_sh9473177"
+Chance = 25
+[[VRFW.Chain.Tile.Drop]]  # «Muscle Bracelet» (original drop)
+Item = "eq_mi0102701"
+Chance = 20
+
+  # 14: Patadón Cósmico (go_07, original level 67; new team)
+[[VRFW.Chain.Tile]]
+Id = "sn_m14"
+Kind = "match"
+Pos = [5, 4]
+Links = ["sn_m16"]
+Team = "VictoryRoadDeluxe.go_sonny_m14"
+Level = 86
+[[VRFW.Chain.Tile.Drop]]  # «Crimson Gene» (original drop)
+Item = "ke000962"
+Chance = 40
+[[VRFW.Chain.Tile.Drop]]  # «Skull Badge» (original drop)
+Item = "ke000932"
+Chance = 30
+[[VRFW.Chain.Tile.Drop]]  # «Paradise bracelet» (original drop)
+Item = "eq_mi9002989"
+Chance = 25
+[[VRFW.Chain.Tile.Drop]]  # «Fugue Wave» (original drop)
+Item = "who00830"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Whirlwind Force» (original drop)
+Item = "whd00500"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Dark Matter» (original drop)
+Item = "whs01350"
+Chance = 15
+
+  # 15: Era Ígnea (go_07, original level 60; new team)
+[[VRFW.Chain.Tile]]
+Id = "sn_m15"
+Kind = "match"
+Pos = [5, 1]
+Team = "VictoryRoadDeluxe.go_sonny_m15"
+Level = 79
+[[VRFW.Chain.Tile.Drop]]  # «Perfect World Flags» (original drop)
+Item = "ke000958"
+Chance = 30
+[[VRFW.Chain.Tile.Drop]]  # «Combustion Catch» (original drop)
+Item = "whk00760"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Pyrokinetic» (original drop)
+Item = "who00670"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Bouncing Bomb» (original drop)
+Item = "whs01510"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Champion gloves» (original drop)
+Item = "eq_mi9603705"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «God Hand V» (original drop)
+Item = "whk00850"
+Chance = 15
+
+  # 16: Schilleros (go_07, original level 70; new team)
+[[VRFW.Chain.Tile]]
+Id = "sn_m16"
+Kind = "match"
+Pos = [6, 3]
+Team = "VictoryRoadDeluxe.go_sonny_m16"
+Level = 89
+[[VRFW.Chain.Tile.Drop]]  # «Seal Matrix» (original drop)
+Item = "who00860"
+Chance = 30
+[[VRFW.Chain.Tile.Drop]]  # «Gigaton Head» (original drop)
+Item = "whs02070"
+Chance = 25
+[[VRFW.Chain.Tile.Drop]]  # «Side Swipe» (original drop)
+Item = "whd00880"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Power Gloves» (original drop)
+Item = "eq_mi0104701"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
+Item = "btl_re000003"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Ball Lightning» (original drop)
+Item = "who00800"
+Chance = 1
+
+# The original board's chests and locks (research/scripts/vrd_chain_original_shapes.py; appended: the
+# progress is one character per tile in declaration order).
+
+[[VRFW.Chain.Tile]]
+Id = "sn_c06"
+Kind = "chest"
+Pos = [7, 1]  # go_07 cell 6: «Bufón»
+Links = ["sn_c09", "sn_l_new2"]
+[[VRFW.Chain.Tile.Reward]]
+Item = "tk_hr000008"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Items/Currencies/no_shop_collectibles.toml)
+[[VRFW.Chain.Tile.Reward]]
+Item = "tk_bb000001"
+
+[[VRFW.Chain.Tile]]
+Id = "sn_c09"
+Kind = "chest"
+Pos = [8, 1]  # go_07 cell 9: «Puente sin final»
+[[VRFW.Chain.Tile.Reward]]
+Item = 0x4AF2F3E2  # manual of the VR skill of the same name
+
+  # a lock (was a path cell): opens once every earlier team is won with rank S (owner 2026-11-23) (owner 2026-11-20: every chain has locks)
+[[VRFW.Chain.Tile]]
+Id = "sn_p14"
+Kind = "blocked"
+Pos = [2, 4]  # go_07 cell 14: «Ángeles del Caos» plays elsewhere
+[[VRFW.Chain.Tile.Requires]]
+PreviousRank = "S"
+
+[[VRFW.Chain.Tile]]
+Id = "sn_c15"
+Kind = "chest"
+Pos = [5, 3]  # go_07 cell 15: «Reina blanca»
+Links = ["sn_m09"]  # no two chests linked in a row (owner 2026-11-24)
+[[VRFW.Chain.Tile.Reward]]
+Item = "tk_hr000008"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Items/Currencies/no_shop_collectibles.toml)
+[[VRFW.Chain.Tile.Reward]]
+Item = "tk_bb000001"
+
+[[VRFW.Chain.Tile]]
+Id = "sn_c18"
+Kind = "chest"
+Pos = [4, 3]  # go_07 cell 18: «Drake»
+Links = ["sn_m08"]
+[[VRFW.Chain.Tile.Reward]]
+Item = "tk_hr000008"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Items/Currencies/no_shop_collectibles.toml)
+[[VRFW.Chain.Tile.Reward]]
+Item = "tk_bb000001"
+
+[[VRFW.Chain.Tile]]
+Id = "sn_c20"
+Kind = "chest"
+Pos = [8, 3]  # go_07 cell 20: «Rey negro»
+Links = ["ar_m04"]  # no two chests linked in a row (owner 2026-11-24)
+[[VRFW.Chain.Tile.Reward]]
+Item = "tk_hr000008"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Items/Currencies/no_shop_collectibles.toml)
+[[VRFW.Chain.Tile.Reward]]
+Item = "tk_bb000001"
+
+[[VRFW.Chain.Tile]]
+Id = "sn_c21"
+Kind = "chest"
+Pos = [7, 3]  # go_07 cell 21: «Piscinazo»
+Links = ["sn_m16"]
+[[VRFW.Chain.Tile.Reward]]
+Item = "abl_000001"  # stand-in for «cuaderno de supertécnica / habilidad»
+
+# no in-match drops in this chain's matches (the rewards are the rank rewards above)
+
+  # 1: Medios L (go_08, original level 70; new team)
+[[VRFW.Chain.Tile]]
+Id = "ar_m01"
+Kind = "match"
+Pos = [6, 2]
+Links = ["ar_m03", "sn_m16"]
+Team = "VictoryRoadDeluxe.go_archer_secret_m01"
+Level = 61
+[[VRFW.Chain.Tile.Drop]]  # «Shot Pocket» (original drop)
+Item = "whk00040"
+Chance = 25
+[[VRFW.Chain.Tile.Drop]]  # «Blast Mine» (original drop)
+Item = "who00780"
+Chance = 25
+[[VRFW.Chain.Tile.Drop]]  # «Side Swipe» (original drop)
+Item = "whd00880"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Cosmic Bracelet» (original drop)
+Item = "eq_mi0106601"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Dance on Air» (original drop)
+Item = "who00810"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Ball Lightning» (original drop)
+Item = "who00800"
+Chance = 15
+
+  # 2: Estrellas Fugaces (go_08, original level 70; new team)
+[[VRFW.Chain.Tile]]
+Id = "ar_m02"
+Kind = "match"
+Pos = [6, 4]
+Links = ["ar_m04", "sn_m16"]
+Team = "VictoryRoadDeluxe.go_archer_secret_m02"
+Level = 61
+[[VRFW.Chain.Tile.Drop]]  # «Blazing Chili» (original drop)
+Item = "ke000953"
+Chance = 50
+[[VRFW.Chain.Tile.Drop]]  # «Thief's Eye» (original drop)
+Item = "whd00770"
+Chance = 45
+[[VRFW.Chain.Tile.Drop]]  # «Verdant gloves» (original drop)
+Item = "eq_mi9565336"
+Chance = 45
+[[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
+Item = "btl_re000003"
+Chance = 40
+[[VRFW.Chain.Tile.Drop]]  # «Side Swipe» (original drop)
+Item = "whd00880"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Ozone Flayer» (original drop)
+Item = "whd00790"
+Chance = 1
+
+  # 3: Forestos L (go_08, original level 72; new team)
+[[VRFW.Chain.Tile]]
+Id = "ar_m03"
+Kind = "match"
+Pos = [7, 2]
+Links = ["ar_m05"]
+Team = "VictoryRoadDeluxe.go_archer_secret_m03"
+Level = 63
+[[VRFW.Chain.Tile.Drop]]  # «Power boots» (original drop)
+Item = "eq_sh9347388"
+Chance = 30
+[[VRFW.Chain.Tile.Drop]]  # «Knights Boots» (original drop)
+Item = "eq_sh9008942"
+Chance = 25
+[[VRFW.Chain.Tile.Drop]]  # «Will-o'-the-Wisp Shot» (original drop)
+Item = "whs01590"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Slice and Dice» (original drop)
+Item = "whd00820"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Knights Gloves» (original drop)
+Item = "eq_mi9320453"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Pyrokinetic» (original drop)
+Item = "who00670"
+Chance = 15
+
+  # 4: Defensa Férrea (go_08, original level 72; new team)
+[[VRFW.Chain.Tile]]
+Id = "ar_m04"
+Kind = "match"
+Pos = [7, 4]
+Links = ["ar_m06"]
+Team = "VictoryRoadDeluxe.go_archer_secret_m04"
+Level = 63
+[[VRFW.Chain.Tile.Drop]]  # «Bonsai Arrangement» (original drop)
+Item = "ke000976"
+Chance = 30
+[[VRFW.Chain.Tile.Drop]]  # «Eternal boots» (original drop)
+Item = "eq_sh9356510"
+Chance = 25
+[[VRFW.Chain.Tile.Drop]]  # «Jumbo Sandwich» (original drop)
+Item = "whd00850"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Flying Fish» (original drop)
+Item = "whs01640"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Eternal gloves» (original drop)
+Item = "eq_mi9423649"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Dragon Drive» (original drop)
+Item = "whs01990"
+Chance = 15
+
+  # 5: Tacos de Acero L (go_08, original level 74; new team)
+[[VRFW.Chain.Tile]]
+Id = "ar_m05"
+Kind = "match"
+Pos = [8, 2]
+Links = ["ar_m07"]
+Team = "VictoryRoadDeluxe.go_archer_secret_m05"
+Level = 65
+[[VRFW.Chain.Tile.Drop]]  # «Ultrasonic» (original drop)
+Item = "whk00820"
+Chance = 50
+[[VRFW.Chain.Tile.Drop]]  # «Mystifying Mist» (original drop)
+Item = "whd00720"
+Chance = 35
+[[VRFW.Chain.Tile.Drop]]  # «Rainbow Bubble Burst» (original drop)
+Item = "whs01740"
+Chance = 35
+[[VRFW.Chain.Tile.Drop]]  # «Hey Presto» (original drop)
+Item = "who00730"
+Chance = 30
+[[VRFW.Chain.Tile.Drop]]  # «Land of Ice» (original drop)
+Item = "whd00240"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Pincer Pinch» (original drop)
+Item = "whd00830"
+Chance = 5
+
+  # 6: Milicia Goleadora (go_08, original level 74; new team)
+[[VRFW.Chain.Tile]]
+Id = "ar_m06"
+Kind = "match"
+Pos = [8, 4]
+Links = ["ar_m08"]
+Team = "VictoryRoadDeluxe.go_archer_secret_m06"
+Level = 65
+[[VRFW.Chain.Tile.Drop]]  # «Fusion of Light and Dark» (original drop)
+Item = "ke000986"
+Chance = 30
+[[VRFW.Chain.Tile.Drop]]  # «Ancient gloves» (original drop)
+Item = "eq_mi9748711"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Track Cycling» (original drop)
+Item = "ht30170"
+Chance = 5
+[[VRFW.Chain.Tile.Drop]]  # «Ozone Flayer» (original drop)
+Item = "whd00790"
+Chance = 1
+[[VRFW.Chain.Tile.Drop]]  # «Paradise bracelet» (drop of a team not on the board)
+Item = "eq_mi9002989"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «World Encyclopedia of Azul» (drop of a team not on the board)
+Item = "ke000974"
+Chance = 40
+
+  # 7: Buen Rollo (go_08, original level 76; new team)
+[[VRFW.Chain.Tile]]
+Id = "ar_m07"
+Kind = "match"
+Pos = [9, 3]
+Team = "VictoryRoadDeluxe.go_archer_secret_m07"
+Level = 67
+[[VRFW.Chain.Tile.Drop]]  # «Echo gloves» (original drop)
+Item = "eq_mi9183820"
+Chance = 35
+[[VRFW.Chain.Tile.Drop]]  # «Shot Trap» (original drop)
+Item = "whk00660"
+Chance = 30
+[[VRFW.Chain.Tile.Drop]]  # «All-Star» (original drop)
+Item = "whk00860"
+Chance = 25
+[[VRFW.Chain.Tile.Drop]]  # «Close Counter» (original drop)
+Item = "whk00770"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Tezcat's bracelet» (drop of a team not on the board)
+Item = "eq_mi9155683"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Tornado Tunnel» (drop of a team not on the board)
+Item = "who00950"
+Chance = 15
+
+  # 8: Glotones Voraces (go_08, original level 76; new team)
+[[VRFW.Chain.Tile]]
+Id = "ar_m08"
+Kind = "match"
+Pos = [9, 4]
+Team = "VictoryRoadDeluxe.go_archer_secret_m08"
+Level = 67
+[[VRFW.Chain.Tile.Drop]]  # «World Slopes Catalogue» (original drop)
+Item = "ke000981"
+Chance = 40
+[[VRFW.Chain.Tile.Drop]]  # «Log Roll» (original drop)
+Item = "who00680"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Vampire gloves» (original drop)
+Item = "eq_mi9944542"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Bloodsucker Bite» (original drop)
+Item = "whs02300"
+Chance = 10
+[[VRFW.Chain.Tile.Drop]]  # «Runaway Train» (original drop)
+Item = "whd00740"
+Chance = 1
+[[VRFW.Chain.Tile.Drop]]  # «Whirlpool» (drop of a team not on the board)
+Item = "whd00750"
+Chance = 20
+
+  # 9: Espíritu de Paradón (go_08, original level 78; new team)
+[[VRFW.Chain.Tile]]
+Id = "ar_m09"
+Kind = "match"
+Pos = [10, 2]
+Links = ["ar_m11"]
+Team = "VictoryRoadDeluxe.go_archer_secret_m09"
+Level = 69
+[[VRFW.Chain.Tile.Drop]]  # «Flurry Dash» (original drop)
+Item = "who00020"
+Chance = 35
+[[VRFW.Chain.Tile.Drop]]  # «Fingers of Gaia» (original drop)
+Item = "whk00750"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Anchors Aweigh» (original drop)
+Item = "whk00740"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Power Spike» (original drop)
+Item = "whk00830"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Am-Bush» (original drop)
+Item = "whd00590"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Werewolf Howl» (drop of a team not on the board)
+Item = "whs02290"
+Chance = 10
+
+  # 10: 20 000 Leguas (go_08, original level 78; new team)
+[[VRFW.Chain.Tile]]
+Id = "ar_m10"
+Kind = "match"
+Pos = [11, 4]
+Links = ["ar_m12"]
+Team = "VictoryRoadDeluxe.go_archer_secret_m10"
+Level = 69
+[[VRFW.Chain.Tile.Drop]]  # «Mole Fake» (original drop)
+Item = "who00170"
+Chance = 50
+[[VRFW.Chain.Tile.Drop]]  # «Sidewinder» (original drop)
+Item = "whs01650"
+Chance = 35
+[[VRFW.Chain.Tile.Drop]]  # «Boomerang Bluff» (original drop)
+Item = "who00760"
+Chance = 35
+[[VRFW.Chain.Tile.Drop]]  # «Pancake Defence» (original drop)
+Item = "whd00810"
+Chance = 30
+[[VRFW.Chain.Tile.Drop]]  # «Flying Fish» (original drop)
+Item = "whs01640"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Whirlpool» (original drop)
+Item = "whd00750"
+Chance = 20
+
+  # 11: Tiros Lejanos (go_08, original level 80; new team)
+[[VRFW.Chain.Tile]]
+Id = "ar_m11"
+Kind = "match"
+Pos = [11, 3]
+Links = ["ar_m13"]
+Team = "VictoryRoadDeluxe.go_archer_secret_m11"
+Level = 71
+[[VRFW.Chain.Tile.Drop]]  # «Noble boots» (original drop)
+Item = "eq_sh9820759"
+Chance = 30
+[[VRFW.Chain.Tile.Drop]]  # «Noble gloves» (original drop)
+Item = "eq_mi9092031"
+Chance = 30
+[[VRFW.Chain.Tile.Drop]]  # «Snowstorm Leopard» (original drop)
+Item = "whs01710"
+Chance = 25
+[[VRFW.Chain.Tile.Drop]]  # «Flying Fish» (original drop)
+Item = "whs01640"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Optimal Trajectory» (original drop)
+Item = "whs01560"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Capable Hands» (drop of a team not on the board)
+Item = "whk00880"
+Chance = 2
+
+  # 12: Enfermizos (go_08, original level 80; new team)
+[[VRFW.Chain.Tile]]
+Id = "ar_m12"
+Kind = "match"
+Pos = [12, 3]
+Links = ["ar_m14"]
+Team = "VictoryRoadDeluxe.go_archer_secret_m12"
+Level = 71
+[[VRFW.Chain.Tile.Drop]]  # «Dream Glasses» (original drop)
+Item = "ke000942"
+Chance = 40
+[[VRFW.Chain.Tile.Drop]]  # «Stripe boots» (original drop)
+Item = "eq_sh9234979"
+Chance = 40
+[[VRFW.Chain.Tile.Drop]]  # «Rainbow Bubble Burst» (original drop)
+Item = "whs01740"
+Chance = 35
+[[VRFW.Chain.Tile.Drop]]  # «Tonghanian boots» (original drop)
+Item = "eq_sh9594512"
+Chance = 35
+[[VRFW.Chain.Tile.Drop]]  # «Whip Crack» (original drop)
+Item = "whk00780"
+Chance = 30
+[[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
+Item = "btl_re000003"
+Chance = 30
+
+  # 13: Go-Go Kids (go_08, original level 82; new team)
+[[VRFW.Chain.Tile]]
+Id = "ar_m13"
+Kind = "match"
+Pos = [11, 2]
+Team = "VictoryRoadDeluxe.go_archer_secret_m13"
+Level = 73
+[[VRFW.Chain.Tile.Drop]]  # «Straight Counter» (original drop)
+Item = "whs02660"
+Chance = 25
+[[VRFW.Chain.Tile.Drop]]  # «Air Ride» (original drop)
+Item = "who00590"
+Chance = 25
+[[VRFW.Chain.Tile.Drop]]  # «Pyroclastic» (original drop)
+Item = "who00770"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Holy Roller» (original drop)
+Item = "whs02140"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Flurry gloves» (drop of a team not on the board)
+Item = "eq_mi9247554"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Southern Cross» (drop of a team not on the board)
+Item = "who00430"
+Chance = 10
+
+  # 14: Tecnicolores (go_08, original level 82; new team)
+[[VRFW.Chain.Tile]]
+Id = "ar_m14"
+Kind = "match"
+Pos = [13, 3]
+Links = ["ar_m15"]
+Team = "VictoryRoadDeluxe.go_archer_secret_m14"
+Level = 73
+[[VRFW.Chain.Tile.Drop]]  # «Promise Pendant» (original drop)
+Item = "eq_ac0103801"
+Chance = 35
+[[VRFW.Chain.Tile.Drop]]  # «Zephyr Shot» (original drop)
+Item = "whs01460"
+Chance = 35
+[[VRFW.Chain.Tile.Drop]]  # «Cupid's Arrow» (original drop)
+Item = "whs02060"
+Chance = 30
+[[VRFW.Chain.Tile.Drop]]  # «Silver pendant» (original drop)
+Item = "eq_ac9379367"
+Chance = 25
+[[VRFW.Chain.Tile.Drop]]  # «Whirlwind Force» (original drop)
+Item = "whd00500"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Pancake Defence» (original drop)
+Item = "whd00810"
+Chance = 20
+
+  # 15: A Nuestra Bola (go_08, original level 84; new team)
+[[VRFW.Chain.Tile]]
+Id = "ar_m15"
+Kind = "match"
+Pos = [13, 2]
+Links = ["ar_m16"]
+Team = "VictoryRoadDeluxe.go_archer_secret_m15"
+Level = 75
+[[VRFW.Chain.Tile.Drop]]  # «Manager Badge» (original drop)
+Item = "abl_000002"
+Chance = 50
+[[VRFW.Chain.Tile.Drop]]  # «Eastern boots» (original drop)
+Item = "eq_sh9380218"
+Chance = 30
+[[VRFW.Chain.Tile.Drop]]  # «Eastern gloves» (original drop)
+Item = "eq_mi9247531"
+Chance = 30
+[[VRFW.Chain.Tile.Drop]]  # «Doom Dive Drive» (original drop)
+Item = "whs01580"
+Chance = 25
+[[VRFW.Chain.Tile.Drop]]  # «Fugue Wave» (original drop)
+Item = "who00830"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Savage Bracelet» (original drop)
+Item = "eq_mi0100101"
+Chance = 15
+
+  # 16: Feudalistas (go_08, original level 86; new team)
+[[VRFW.Chain.Tile]]
+Id = "ar_m16"
+Kind = "match"
+Pos = [13, 1]
+Links = ["ar_s2c06"]
+Team = "VictoryRoadDeluxe.go_archer_secret_m16"
+Level = 77
+[[VRFW.Chain.Tile.Drop]]  # «God Hand» (original drop)
+Item = "whk00010"
+Chance = 25
+[[VRFW.Chain.Tile.Drop]]  # «Swallow Counter» (original drop)
+Item = "who01010"
+Chance = 25
+[[VRFW.Chain.Tile.Drop]]  # «Doom Dive Drive» (original drop)
+Item = "whs01580"
+Chance = 25
+[[VRFW.Chain.Tile.Drop]]  # «Warp Step» (original drop)
+Item = "who00820"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Bright gloves» (original drop)
+Item = "eq_mi9733596"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Pyroclastic» (original drop)
+Item = "who00770"
+Chance = 20
+
+  # 17: Bicharracos (go_09, original level 20; new team)
+[[VRFW.Chain.Tile]]
+Id = "ar_m17"
+Kind = "match"
+Pos = [15, 2]
+Links = ["ar_s2c06", "ar_s2c07", "ar_s2c09", "ar_s2c10", "ar_s3p03"]
+Team = "VictoryRoadDeluxe.go_archer_secret_m17"
+Level = 61
+[[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
+Item = "btl_re000003"
+Chance = 45
+[[VRFW.Chain.Tile.Drop]]  # «World Slopes Catalogue» (original drop)
+Item = "ke000981"
+Chance = 40
+[[VRFW.Chain.Tile.Drop]]  # «Runaway Train» (original drop)
+Item = "whd00740"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Log Roll» (original drop)
+Item = "who00680"
+Chance = 1
+[[VRFW.Chain.Tile.Drop]]  # «Eternal Blizzard» (drop of a team not on the board)
+Item = "whs00440"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Frosticle» (drop of a team not on the board)
+Item = "who00750"
+Chance = 20
+
+  # 18: Esmeraldas (go_10, original level 70; new team)
+[[VRFW.Chain.Tile]]
+Id = "ar_m18"
+Kind = "match"
+Pos = [15, 4]
+Links = ["ar_m19", "ar_s3c12", "ar_s3p11"]
+Team = "VictoryRoadDeluxe.go_archer_secret_m18"
+Level = 61
+[[VRFW.Chain.Tile.Drop]]  # «Terror boots» (original drop)
+Item = "eq_sh9754783"
+Chance = 50
+[[VRFW.Chain.Tile.Drop]]  # «Slice and Dice» (original drop)
+Item = "whd00820"
+Chance = 35
+[[VRFW.Chain.Tile.Drop]]  # «Lunar Sea Boots» (original drop)
+Item = "eq_sh041201"
+Chance = 25
+[[VRFW.Chain.Tile.Drop]]  # «Ballista Barrage» (original drop)
+Item = "whs01540"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Lunar Sea gloves» (original drop)
+Item = "eq_mi9442634"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Sonic Shot» (original drop)
+Item = "whs01610"
+Chance = 10
+
+  # 19: Renegados (go_10, original level 70; new team)
+[[VRFW.Chain.Tile]]
+Id = "ar_m19"
+Kind = "match"
+Pos = [14, 3]
+Links = ["ar_m20", "ar_s3c14", "ar_s3c16"]
+Team = "VictoryRoadDeluxe.go_archer_secret_m19"
+Level = 61
+[[VRFW.Chain.Tile.Drop]]  # «Will-o'-the-Wisp Shot» (original drop)
+Item = "whs01590"
+Chance = 25
+[[VRFW.Chain.Tile.Drop]]  # «Snowstorm Leopard» (original drop)
+Item = "whs01710"
+Chance = 25
+[[VRFW.Chain.Tile.Drop]]  # «Side Swipe» (original drop)
+Item = "whd00880"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Ozone Flayer» (original drop)
+Item = "whd00790"
+Chance = 1
+[[VRFW.Chain.Tile.Drop]]  # «Land of Ice» (drop of a team not on the board)
+Item = "whd00240"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Moving Horn» (drop of a team not on the board)
+Item = "ke000990"
+Chance = 30
+
+  # 20: Raimon United (go_10, original level 70; new team)
+[[VRFW.Chain.Tile]]
+Id = "ar_m20"
+Kind = "match"
+Pos = [13, 4]
+Links = ["ar_s3c18"]
+Team = "VictoryRoadDeluxe.go_archer_secret_m20"
+Level = 61
+[[VRFW.Chain.Tile.Drop]]  # «Thief's Eye» (original drop)
+Item = "whd00770"
+Chance = 45
+[[VRFW.Chain.Tile.Drop]]  # «Prodigy Boots» (original drop)
+Item = "eq_sh040501"
+Chance = 25
+[[VRFW.Chain.Tile.Drop]]  # «Hunter's Net» (original drop)
+Item = "whd00730"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Mystifying Mist» (original drop)
+Item = "whd00720"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Prodigy gloves» (original drop)
+Item = "eq_mi9911112"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Fortissimo» (original drop)
+Item = "whs01570"
+Chance = 1
+
+# The original board's chests and locks (research/scripts/vrd_chain_original_shapes.py; appended: the
+# progress is one character per tile in declaration order).
+
+[[VRFW.Chain.Tile]]
+Id = "ar_c05"
+Kind = "chest"
+Pos = [9, 2]  # go_08 cell 5: «Trickster»
+Links = ["ar_m07", "ar_m09"]
+[[VRFW.Chain.Tile.Reward]]
+Item = "tk_hr000008"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Items/Currencies/no_shop_collectibles.toml)
+[[VRFW.Chain.Tile.Reward]]
+Item = "tk_bb000001"
+
+[[VRFW.Chain.Tile]]
+Id = "ar_c14"
+Kind = "chest"
+Pos = [10, 3]  # go_08 cell 14: «Ultratécnica»
+Links = ["ar_m08", "ar_m10"]
+[[VRFW.Chain.Tile.Reward]]
+Item = "abl_000001"  # stand-in for «cuaderno de supertécnica / habilidad»
+
+[[VRFW.Chain.Tile]]
+Id = "ar_c22"
+Kind = "chest"
+Pos = [12, 1]  # go_08 cell 22: «Ahorro»
+Links = ["ar_m16"]
+[[VRFW.Chain.Tile.Reward]]
+Item = "abl_000001"  # stand-in for «cuaderno de supertécnica / habilidad»
+
+[[VRFW.Chain.Tile]]
+Id = "ar_s2c06"
+Kind = "chest"
+Pos = [14, 1]  # go_09 cell 6: «Botas pureza»
+[[VRFW.Chain.Tile.Reward]]
+Item = "eq_sh9517507"  # same name (classic:Botas pureza)
+
+[[VRFW.Chain.Tile]]
+Id = "ar_s2c07"
+Kind = "chest"
+Pos = [16, 1]  # go_09 cell 7: «Ficha EG»
+[[VRFW.Chain.Tile.Reward]]
+Item = "tk_hr000008"  # stand-in for «Ficha EG»
+Count = 3
+
+[[VRFW.Chain.Tile]]
+Id = "ar_s2c09"
+Kind = "chest"
+Pos = [15, 3]  # go_09 cell 9: «Remolino acuático»
+[[VRFW.Chain.Tile.Reward]]
+Item = 0xC2E6ADBF  # manual of the VR skill of the same name
+
+[[VRFW.Chain.Tile]]
+Id = "ar_s2c10"
+Kind = "chest"
+Pos = [15, 1]  # go_09 cell 10: «Regate +10»
+[[VRFW.Chain.Tile.Reward]]
+Item = "abl_000001"  # stand-in for «cuaderno de supertécnica / habilidad»
+
+  # a lock (was a path cell): opens once every earlier team is won with rank S (owner 2026-11-23) (owner 2026-11-20: every chain has locks)
+[[VRFW.Chain.Tile]]
+Id = "ar_s3p03"
+Kind = "blocked"
+Pos = [16, 2]  # go_10 cell 3: «Metaleros» plays elsewhere
+Links = ["ar_s3p11"]
+[[VRFW.Chain.Tile.Requires]]
+PreviousRank = "S"
+
+  # a lock (was a path cell): opens once every earlier team is won with rank S (owner 2026-11-23) (owner 2026-11-20: every chain has locks)
+[[VRFW.Chain.Tile]]
+Id = "ar_s3p11"
+Kind = "blocked"
+Pos = [16, 3]  # go_10 cell 11: «Go-Goleadores» plays elsewhere
+[[VRFW.Chain.Tile.Requires]]
+PreviousRank = "S"
+
+[[VRFW.Chain.Tile]]
+Id = "ar_s3c12"
+Kind = "chest"
+Pos = [16, 4]  # go_10 cell 12: «Bufón»
+[[VRFW.Chain.Tile.Reward]]
+Item = "tk_hr000008"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Items/Currencies/no_shop_collectibles.toml)
+[[VRFW.Chain.Tile.Reward]]
+Item = "tk_bb000001"
+
+[[VRFW.Chain.Tile]]
+Id = "ar_s3c14"
+Kind = "chest"
+Pos = [14, 4]  # go_10 cell 14: «Niebla mística»
+[[VRFW.Chain.Tile.Reward]]
+Item = 0x6BA49049  # manual of the VR skill of the same name
+
+[[VRFW.Chain.Tile]]
+Id = "ar_s3c16"
+Kind = "chest"
+Pos = [14, 2]  # go_10 cell 16: «Colgante sacro»
+[[VRFW.Chain.Tile.Reward]]
+Item = "eq_ac9205462"  # same name (classic:Colgante sacro)
+
+[[VRFW.Chain.Tile]]
+Id = "ar_s3c18"
+Kind = "chest"
+Pos = [12, 4]  # go_10 cell 18: «Vega»
+[[VRFW.Chain.Tile.Reward]]
+Item = "tk_hr000008"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Items/Currencies/no_shop_collectibles.toml)
+[[VRFW.Chain.Tile.Reward]]
+Item = "tk_bb000001"
+
+# no in-match drops in this chain's matches (the rewards are the rank rewards above)
+
+  # a new lock before the chest sn_c06: opens with a rival of another branch (sn_m16)
+[[VRFW.Chain.Tile]]
+Id = "sn_l_new2"
+Kind = "blocked"
+Pos = [6, 1]
+Links = ["sn_m15"]
+[[VRFW.Chain.Tile.Requires]]
+Win = "VictoryRoadDeluxe.go_sonny_m16"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_go_special_2_01"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_go_special_2_02"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_go_special_2_03"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_go_special_2_04"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_go_special_2_05"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_go_special_2_06"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_go_special_2_07"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_go_special_2_08"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_go_special_2_09"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_go_special_2_10"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_go_special_2_11"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_go_special_2_12"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_go_special_2_13"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_go_special_2_14"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_go_special_2_15"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_go_special_2_16"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_go_special_2_17"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_go_special_2_18"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_go_special_2_19"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_go_special_2_20"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_go_special_2_21"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_go_special_2_22"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_go_special_2_23"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_go_special_2_24"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_go_special_2_25"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_go_special_2_26"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_go_special_2_27"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_go_special_2_28"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_go_special_2_29"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_go_special_2_30"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_go_special_2_31"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_go_special_2_32"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_go_special_2_33"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_go_special_2_34"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_go_special_2_35"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_go_special_2_36"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"

@@ -1,0 +1,34 @@
+type = "VRFW.Hissatsu"
+read_order = "SDSeries"
+schema = 3
+# Space Sunrise (Inazuma Eleven SD, スペースサンライズ, SD move 171311700): Photon Crash (whd00290) with the
+# SD move's cut-in, the duel carried to the Moon under the rising sun (Animations/space_sunrise.toml,
+# Effects/space_sunrise.toml). Its numbers (power, TP, recast, growth) are its base's after the rebalance; its element is
+# mountain, the SD move's attribute (the base is fire); its series (Inazuma Eleven SD) is its own. Nobody learns it: it
+# is sold in the Special Moves shop (Shop/space_sunrise.toml).
+
+[[add]]
+id = "space_sunrise"
+base = "whd00290"
+manual = true
+element = "mountain"
+cells = { seriesIdCrc = { crc = "sd_chara_series" } }  # the Inazuma Eleven SD series row (Tables/chara_series_config.toml)
+event = "VictoryRoadDeluxe.space_sunrise"
+name.en = "Space Sunrise"
+name.es = "Amanecer espacial"
+name.fr = "Aube spatiale"
+name.de = "Sonnenaufgang im All"
+name.it = "Alba spaziale"
+name.pt = "Amanhecer espacial"
+name.ja = "スペースサンライズ"
+name.zh_hans = "太空日出"
+name.zh_hant = "太空日出"
+description.en = "Carry the duel up to the Moon and take the ball\nas the sun rises behind the Earth."
+description.es = "Lleva el duelo hasta la Luna y roba el balón\nmientras el sol sale tras la Tierra."
+description.fr = "Emmène le duel jusqu'à la Lune et prends le ballon\npendant que le soleil se lève derrière la Terre."
+description.de = "Trage das Duell bis zum Mond und hol dir den Ball,\nwährend hinter der Erde die Sonne aufgeht."
+description.it = "Porta il duello fino alla Luna e ruba il pallone\nmentre il sole sorge dietro la Terra."
+description.pt = "Leva o duelo até à Lua e rouba a bola\nenquanto o sol nasce atrás da Terra."
+description.ja = "月面まで勝負を持ちこみ、\n地球の向こうから昇る太陽とともにボールを奪う！"
+description.zh_hans = "把对决带到月球之上，\n在地球后升起的朝阳中夺下球。"
+description.zh_hant = "把對決帶到月球之上，\n在地球後升起的朝陽中奪下球。"

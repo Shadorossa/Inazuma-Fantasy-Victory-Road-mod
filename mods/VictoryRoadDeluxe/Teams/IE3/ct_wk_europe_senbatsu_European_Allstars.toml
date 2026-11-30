@@ -1,0 +1,156 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 2
+
+language = "en"
+
+
+# European Allstars (IE3 «Dave's Ultimate Tournament», Team Ogre team 571): roster, kit and crest of the archived Chronicles Deluxe team.
+# Added from the Team Ogre line-up (left out of the archived roster, VR cards now): Davi Peroqué; Juan Nadal
+[[add]]
+id = "ct_wk_europe_senbatsu"
+key = "evt_ct_wk_europe_senbatsu"
+based_on = "tm_cro_ie3_1920"
+kit = { home = "IE3_brockenborg", flip = true }  # Brocken Brigade Kit worn with its away model: the closest Victory Road kit to the original Brocken Wear (away) (research/build/taisen_route_kits.tsv).
+level = 46
+series = "IE3"
+roster = "exact"
+name.es = "Astros Europeos"
+name.en = "European Allstars"
+name.it = "Allstars d'Europa"
+name.ja = "ヨーロッパ選抜"
+name.fr = "European Allstars"
+name.de = "European Allstars"
+name.pt = "European Allstars"
+name.zh_hans = "European Allstars"
+name.zh_hant = "European Allstars"
+short.es = "Astros Europeos"
+short.en = "European Allstars"
+short.it = "Allstars d'Europa"
+short.ja = "ヨーロッパ選抜"
+short.fr = "European Allstars"
+short.de = "European Allstars"
+short.pt = "European Allstars"
+short.zh_hans = "European Allstars"
+short.zh_hant = "European Allstars"
+emblem = "VictoryRoadDeluxe.ct_wk_europe_senbatsu"
+
+[[add.member]]
+slot = 0
+card = 0xEE79F563  # Freddy McQueen
+rarity_step = 1
+number = 1
+moves = ["whk00610", "whk00400", "who00260", "whk00390"]  # Galatyn, Safety First, Invisible Fake, Black Hole
+
+[[add.member]]
+slot = 1
+card = 0xDC4F97E1  # David Buckingham
+rarity_step = 1
+number = 2
+moves = ["whd00670", "who00040", "who00210"]  # Stone Prison, Illusory Ball, Foul Offence
+
+[[add.member]]
+slot = 2
+card = 0x6E6DDD8E  # Ottorino Nobili
+rarity_step = 1
+number = 3
+moves = ["whk00120", "whd00560", "whd00630"]  # Full Power Shield, Barbarian Shield, Power Charge
+
+[[add.member]]
+slot = 3
+card = 0x131A29CB  # Angelo Gabrini
+rarity_step = 1
+number = 4
+moves = ["whs00310", "whd00290", "whs00300"]  # Divine Arrows, Photon Crash, Shine Drive
+
+[[add.member]]
+slot = 4
+card = 0x3FBB4E2A  # Paul Appleton
+rarity_step = 1
+number = 5
+moves = ["who00630", "who00080", "whd00070"]  # Ultra Moon, Zigzag Spark, Cyclone
+
+[[add.member]]
+slot = 5
+card = 0x212C4B49  # Anton Graziuso
+rarity_step = 1
+number = 6
+moves = ["who00300", "whd00560", "whd00250"]  # Double Touch, Barbarian Shield, Clone Defence
+
+[[add.member]]
+slot = 6
+card = 0x0A01188A  # Gianluca Zanardi
+rarity_step = 1
+number = 7
+moves = ["whs00570", "who00570", "whs00870"]  # Heel Kick, Echo Ball, Triple Boost
+
+[[add.member]]
+slot = 7
+card = 0x4CA8AEBB  # Alain Favreau
+rarity_step = 1
+number = 8
+moves = ["whs01280", "whd00070", "who00610"]  # Eiffel Tower, Cyclone, Dog Run
+
+[[add.member]]
+slot = 8
+card = 0x45B257DF  # Peter Naumann
+rarity_step = 1
+number = 9
+moves = ["who00620", "whs00310", "whs00210"]  # Sub-Terfuge, Divine Arrows, Cross Drive
+
+[[add.member]]
+slot = 9
+card = 0x95B286A1  # Niklas Kuster
+rarity_step = 1
+number = 10
+captain = true
+moves = ["who00020", "who00370", "whs00400"]  # Flurry Dash, Lightning Bolt, Emperor Penguin No. 2
+
+[[add.member]]
+slot = 10
+card = 0x18B4B764  # Igor Ferreira
+rarity_step = 1
+number = 11
+moves = ["whs01290", "who00550"]  # Slingshot, Matador Feint
+
+[[add.member]]
+slot = 11
+card = 0x4D6AC48C  # Roger Pialat
+rarity_step = 1
+number = 12
+moves = ["whd00650", "who00310", "who00320"]  # Yo-Yo Ball, Dual Pass, Bubble Gum
+
+[[add.member]]
+slot = 12
+card = 0x5CA9669E  # Maximilian Müller
+rarity_step = 1
+number = 13
+moves = ["whd00130", "whd00340"]  # Spinning Cut, Volcano Cut
+
+[[add.member]]
+slot = 13
+card = 0x85B34E84  # Romuald Huysmans
+rarity_step = 1
+number = 14
+moves = ["whk00650"]  # The Stinger
+
+[[add.member]]
+slot = 14
+player = "c03032710"  # Davi Peroqué
+rarity_step = 1
+number = 15
+moves = ["who00620", "whs00430", "whs01040"]  # Sub-Terfuge, Dark Tornado, Gladius Arch
+
+[[add.member]]
+slot = 15
+player = "c03032660"  # Juan Nadal
+rarity_step = 1
+number = 16
+moves = ["whs01280", "whd00290"]  # Eiffel Tower, Photon Crash
+
+# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
+[[edit]]
+id = "ct_wk_europe_senbatsu"
+card_moves = 4

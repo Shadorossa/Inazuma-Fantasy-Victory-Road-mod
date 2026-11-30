@@ -1,0 +1,79 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 2
+
+language = "en"
+
+
+[[add]]
+id = "ct_iy_09"
+key = "evt_ct_iy_09"
+based_on = "tm_cro_legend_IE2_03"  # The Ice Queens (its tactics / team skills)
+formation = 0xC2D71727
+kit = 0xC1F231A9
+level = 75
+series = "IE2"
+roster = "exact"
+member = [
+  { card = 0xF41F1188, slot = 0, number = 1, rarity_step = 1 },   # Rocky Black (GK)
+  { card = 0x0DA4EC35, slot = 1, number = 2, rarity_step = 1 },   # Ian Smith (DF)
+  { card = 0x45ECD22E, slot = 2, number = 3, rarity_step = 1 },   # Parry Waxon (DF)
+  { card = 0x5F733701, slot = 3, number = 4, rarity_step = 1 },   # Blade Healen (DF)
+  { card = 0xC120DBD6, slot = 4, number = 5, rarity_step = 1 },   # Hellen Hearth (DF)
+  { card = 0x250D6B98, slot = 5, number = 6, rarity_step = 1 },   # Kerry Bootgaiter (MF)
+  { card = 0x289AEE4E, slot = 6, number = 7, rarity_step = 1 },   # Cannon Random (MF)
+  { card = 0xA245B60E, slot = 7, number = 8, rarity_step = 1 },   # Cadence Soundtown (MF)
+  { card = 0xBAA40899, slot = 8, number = 9, rarity_step = 1 },   # Mercury (FW)
+  { card = 0x0B186BB2, slot = 9, number = 10, rarity_step = 1 },   # Rihm (FW)
+  { card = 0xC5D35950, slot = 10, number = 11, rarity_step = 1, captain = true },   # Wilbur Watkins (FW)
+]
+name.es = "Ases del Inazuma 2"
+name.en = "Inazuma '09"
+name.ja = "イナズマ'09"
+name.fr = "Inazuma '09"
+name.de = "Inazuma '09"
+name.it = "Inazuma '09"
+name.pt = "Inazuma '09"
+name.zh_hans = "Inazuma '09"
+name.zh_hant = "Inazuma '09"
+short.es = "Ases del Inazuma 2"
+short.en = "Inazuma '09"
+short.ja = "イナズマ'09"
+short.fr = "Inazuma '09"
+short.de = "Inazuma '09"
+short.it = "Inazuma '09"
+short.pt = "Inazuma '09"
+short.zh_hans = "Inazuma '09"
+short.zh_hant = "Inazuma '09"
+emblem = "VictoryRoadDeluxe.ct_iy_09"
+
+# each player plays its card's first 4 moves (the engine reads them from the card)
+[[edit]]
+id = "ct_iy_09"
+card_moves = 4
+
+# Variant ie2_marytimes_l08 of this team (joined from ie2_marytimes_l08_Inazuma_09.toml, 2026-11-29)
+# l08: DS PracticeGame1B record 368 «Ases de Inazuma 2» Lv 75
+[[add]]
+id = "ie2_marytimes_l08"
+based_on = "VictoryRoadDeluxe.ct_iy_09"
+series = "IE2"
+kit = { home = "IE1_sengoku", flip = true }  # Shuriken Kit worn with its away model: the closest Victory Road kit to the original Shinkai no Wear (away) (research/build/taisen_route_kits.tsv).
+same_as = "VictoryRoadDeluxe.ct_iy_09"
+
+[[edit]]
+id = "ie2_marytimes_l08"
+member = [
+  { slot = 0, patch = true, level_offset = 0, moves = [0x5E7E4775, 0x96A7CD7D, 0xC2BBD4A2], levels = [41, 41, 86] },
+  { slot = 1, patch = true, level_offset = 0, moves = [0x485150D9, 0x8DFA4265, 0x01DB04F5, 0x922AB1CF], levels = [41, 65, 73, 79] },
+  { slot = 2, patch = true, level_offset = 0, moves = [0x322F0C40, 0x1A868BED, 0x0F703132, 0xB4757AB8], levels = [41, 41, 61, 86] },
+  { slot = 3, patch = true, level_offset = 0, moves = [0x5643C944, 0x71831119, 0x55C71D2A, 0x0CF4E55C], levels = [41, 41, 68, 70] },
+  { slot = 4, patch = true, level_offset = 0, moves = [0x2C3D95DD, 0x27D9B69F, 0x4C1D87D5], levels = [41, 41, 87] },
+  { slot = 5, patch = true, level_offset = 0, moves = [0x259F08C6, 0x55C71D2A, 0x70417B2E, 0x58E8FC83], levels = [50, 56, 70, 88] },
+  { slot = 6, patch = true, level_offset = 0, moves = [0x19025F83, 0x68982058, 0xC0FD6AFB, 0x47657634], levels = [41, 41, 72, 88] },
+  { slot = 7, patch = true, level_offset = 0, moves = [0x7A67325B, 0x3EC287DE, 0x01DB04F5, 0xDD365E15], levels = [41, 73, 80, 90] },
+  { slot = 8, patch = true, level_offset = 0, moves = [0x3B8D915B, 0x029E7B25, 0x514A6198], levels = [41, 41, 41] },  # Mercury, DS Lv 75: who00420@41 · whs00750@41 · whd00420@41
+  { slot = 9, patch = true, level_offset = 0, moves = [0x1B854A64, 0xAB6422AC, 0x10A0C298, 0x4683AADF], levels = [41, 59, 77, 115] },
+]

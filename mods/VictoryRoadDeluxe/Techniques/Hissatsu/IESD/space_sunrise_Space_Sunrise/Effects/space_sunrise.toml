@@ -1,0 +1,20 @@
+type = "VRFW.Effect"
+read_order = "SDSeries"
+schema = 1
+# The effect object of Space Sunrise (Hissatsu/space_sunrise.toml): ev62860290, the Inazuma Eleven SD Space Sunrise
+# pieces (171311700: the lunar ground, the Moon, the Earth, the sun, the skyline streaks and the whiteout, 38 pieces with
+# their own SD materials and curves) with one clip per shot, a frozen built asset beside this file listed in
+# tools/VictoryRoadDeluxe/space_sunrise_frozen_assets.tsv (scratch side: D:/agents/spacesunrise/build_sunrise.py and
+# make_object.py, owner-approved preview). Photon Crash's own object is hidden in every shot.
+
+[[VRFW.Game.File]]
+folder = "space_sunrise/ev62860290"
+game_path = "effect/event/ev62/ev62860290"
+
+# It plays in the three shots, attached like Photon Crash's object.
+[[VRFW.EffectEventEffect]]
+event = "ev62_86029"
+object = "effect/event/ev62/ev62860290/ev62860290.objbin"
+actor = "ev62860290"
+cuts = ["c0010", "c0020", "c0030"]
+attach = { point = "point_eff", locator = "evp_eff01" }

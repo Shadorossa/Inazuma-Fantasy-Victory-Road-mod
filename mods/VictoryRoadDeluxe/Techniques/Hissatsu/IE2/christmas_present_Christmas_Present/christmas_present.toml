@@ -1,0 +1,46 @@
+type = "VRFW.Hissatsu"
+schema = 3
+# Regalo de Navidad / Christmas Present (owner 2026-11-23, by LegendaryAd, from the community mod NeuvasTecnicas): a dribble move on
+# who00390, so its power, TP, recast, growth and category are its base's; its cut-in is a copy of the base's event
+# with the effects of Effects/christmas_present.toml. Nobody learns it: its manual is sold in the Special Moves shop
+# (Items/Shops/new_techniques.toml). Docs: docs/plans/mods/victoryroaddeluxe-hissatsu-port.md (New techniques, 2026-11-23).
+
+[[add]]
+id = "christmas_present"
+base = "who00390"
+manual = true
+element = "wind"
+name.en = "Christmas Present"
+name.es = "Regalo de Navidad"
+name.fr = "Cadeau de Noël"
+name.de = "Weihnachtsgeschenk"
+name.it = "Regalo di Natale"
+name.pt = "Presente de Natal"
+name.ja = "クリスマスプレゼント"
+name.zh_hans = "圣诞礼物"
+name.zh_hant = "聖誕禮物"
+description.en = "Hide the ball among Christmas presents\nand hop away happily with it."
+description.es = "Esconde el balón entre regalos de Navidad\ny escápate dando saltitos de alegría."
+description.fr = "Cache le ballon parmi les cadeaux de Noël\net file en sautillant de joie."
+description.de = "Versteck den Ball zwischen Geschenken\nund hüpf fröhlich davon."
+description.it = "Nascondi il pallone tra i regali di Natale\ne scappa saltellando di gioia."
+description.pt = "Esconda a bola entre presentes de Natal\ne fuja dando pulinhos de alegria."
+description.ja = "プレゼントの中にボールを隠し\n楽しく跳ねながら抜き去る！"
+description.zh_hans = "把球藏进圣诞礼物中，\n欢快地蹦跳着突破。"
+description.zh_hant = "把球藏進聖誕禮物中，\n歡快地蹦跳著突破。"
+
+[add.animation]
+telop = "christmas_present"
+cuts = [
+  "c0100",
+  "c0200",
+  "c0300",
+  "c0400",
+  "c0500",
+]
+from = "ev61_00390"
+id = "ev61_80953"
+# One final-shot override shared by the body rigs; duplicate actor/cut entries overwrite each other.
+clips = [
+  { cut = "c0050", actor = "s01", glb = "./christmas_present/c000101.glb", action = "happy_hop", armature = "c000101", fit = "hold" },
+]

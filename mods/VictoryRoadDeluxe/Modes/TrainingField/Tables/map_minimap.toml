@@ -1,0 +1,16 @@
+type = "VRFW.Game.Table"
+read_order = "TrainingField"
+schema = 1
+game_path = "map/map_minimap"
+# The match minimap of the Training Field pachanga map s08g001: without a row the minimap draws the pitch wrong
+# (scratch repo docs/game/media/cross-stadium-port.md section 10). It uses the s11g001 template's hierarchy row 47 (area 0,
+# scale 1, density 17), the same values as a copy, so no hierarchy row is added.
+
+[[VRFW.Game.TableList]]
+id = "m_mapMinimapDataList"
+columns = ["mapId", "mapHierarchyData"]
+splice = [
+  { at = 146, remove = 0, rows = [
+    [0xD9C5FDC1, [47, 1]],
+  ] },
+]

@@ -1,0 +1,156 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 2
+
+language = "en"
+
+
+# Asian Allstars (IE3 «Dave's Ultimate Tournament», Team Ogre team 569): roster, kit and crest of the archived Chronicles Deluxe team.
+# Added from the Team Ogre line-up (left out of the archived roster, VR cards now): Jeongsu Cho; Songhwan Ko; Paekyeong Park; Eunyeong Kim
+[[add]]
+id = "ct_wk_asia_senbatsu"
+key = "evt_ct_wk_asia_senbatsu"
+based_on = "tm_cro_ie3_1920"
+kit = { home = 0x1813F4FF, flip = true }  # Fire Dragon Kit worn with its away model: the closest Victory Road kit to the original F Dragon Wear (away) (research/build/taisen_route_kits.tsv).
+level = 40
+series = "IE3"
+roster = "exact"
+name.es = "Astros Asiáticos"
+name.en = "Asian Allstars"
+name.it = "Allstars d'Asia"
+name.ja = "アジア選抜"
+name.fr = "Asian Allstars"
+name.de = "Asian Allstars"
+name.pt = "Asian Allstars"
+name.zh_hans = "Asian Allstars"
+name.zh_hant = "Asian Allstars"
+short.es = "Astros Asiáticos"
+short.en = "Asian Allstars"
+short.it = "Allstars d'Asia"
+short.ja = "アジア選抜"
+short.fr = "Asian Allstars"
+short.de = "Asian Allstars"
+short.pt = "Asian Allstars"
+short.zh_hans = "Asian Allstars"
+short.zh_hant = "Asian Allstars"
+emblem = "VictoryRoadDeluxe.ct_wk_asia_senbatsu"
+
+[[add.member]]
+slot = 0
+card = 0xC9014941  # Quincy Horace
+rarity_step = 1
+number = 1
+moves = ["whk00580", "whk00290", "whk00450"]  # Nitro Slap, Flame Breath, Burnout
+
+[[add.member]]
+slot = 1
+card = 0x9A14F842  # Jamila Wali
+rarity_step = 1
+number = 2
+moves = ["whd00580", "whd00390", "who00210", "whs00210"]  # Desert Blast, Double Cyclone, Foul Offence, Cross Drive
+
+[[add.member]]
+slot = 2
+card = 0xC8C32376  # David Waterman
+rarity_step = 1
+number = 3
+moves = ["whd00600", "whd00240", "who00030"]  # Gravestone, Land of Ice, Whirlwind Twister
+
+[[add.member]]
+slot = 3
+card = 0xD1D81237  # Sonny Shore
+rarity_step = 1
+number = 4
+moves = ["whd00610", "whs00270", "whk00250"]  # Racing Flame, Utter Gutsiness Bat, Utter Gutsiness Catch
+
+[[add.member]]
+slot = 4
+card = 0xCC4E5FC4  # Faraz Farooq
+rarity_step = 1
+number = 5
+moves = ["who00490", "whs00300", "whd00130"]  # Kangaroo Kick, Shine Drive, Spinning Cut
+
+[[add.member]]
+slot = 5
+card = 0x2FBA860F  # Mansur Jasim
+rarity_step = 1
+number = 6
+moves = ["who00510", "who00140", "who00250"]  # Bewilder Blast, Bewildered, Deceptor Dribble
+
+[[add.member]]
+slot = 6
+card = 0xB139AB81  # Sulayk Sulaiman
+rarity_step = 1
+number = 7
+moves = ["who00510", "whs00360", "who00350"]  # Bewilder Blast, Dirt Ball, Foul Offence 2
+
+[[add.member]]
+slot = 7
+card = 0xE22C1A82  # Joe Dawes
+rarity_step = 1
+number = 8
+captain = true
+moves = ["who00030", "whd00080"]  # Whirlwind Twister, Fake Ball
+
+[[add.member]]
+slot = 8
+card = 0x322CCBFC  # Hank Tennyson
+rarity_step = 1
+number = 9
+moves = ["whs01130", "who00470", "whd00150"]  # Megalodon, Water Veil, Ghost Pull
+
+[[add.member]]
+slot = 9
+card = 0xE6A16630  # Majdi Ismail
+rarity_step = 1
+number = 10
+moves = ["who00470", "whs00460", "who00230"]  # Water Veil, Tsunami Boost, Moonsault
+
+[[add.member]]
+slot = 10
+card = 0x99902C2C  # Minho Cho
+rarity_step = 1
+number = 11
+moves = ["whs01190", "whk00160"]  # Mirage Shot, Wild Claw
+
+[[add.member]]
+slot = 11
+card = 0xB5B4D733  # Matt Fischer
+rarity_step = 1
+number = 12
+moves = ["whd00610", "who00460", "who00070"]  # Racing Flame, Flame Veil, Scorching Tackle
+
+[[add.member]]
+slot = 12
+player = "c03030610"  # Jeongsu Cho
+rarity_step = 1
+number = 13
+moves = ["who00500", "who00460", "who00060"]  # Heel Drop, Flame Veil, Rolling Hell
+
+[[add.member]]
+slot = 13
+player = "c03030650"  # Songhwan Ko
+rarity_step = 1
+number = 14
+moves = ["whd00410", "whd00020", "whd00610"]  # Flame Dance, Killer Slide, Racing Flame
+
+[[add.member]]
+slot = 14
+player = "c03030660"  # Paekyeong Park
+rarity_step = 1
+number = 15
+moves = ["who00490", "whd00060", "whs00460"]  # Kangaroo Kick, Spider Web, Tsunami Boost
+
+[[add.member]]
+slot = 15
+player = "c03030680"  # Eunyeong Kim
+rarity_step = 1
+number = 16
+moves = ["whk00590", "whk00460", "whs00200", "whk00040"]  # Barrier Reef, Ice Block, Freeze Shot, Shot Pocket
+
+# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
+[[edit]]
+id = "ct_wk_asia_senbatsu"
+card_moves = 4

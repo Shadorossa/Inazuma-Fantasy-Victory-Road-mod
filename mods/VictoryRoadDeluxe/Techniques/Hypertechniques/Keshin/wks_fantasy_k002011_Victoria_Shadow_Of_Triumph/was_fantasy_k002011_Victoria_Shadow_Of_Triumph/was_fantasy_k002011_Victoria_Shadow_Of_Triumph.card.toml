@@ -1,0 +1,26 @@
+type = "VRFW.Character"
+read_order = "Spirit"
+schema = 2
+# The armed form of Victoria's new warrior spirit (k002011), every body group through its look rows.
+language = "en"
+
+[[add]]
+id = "victoria_armour"
+base = "c11600010"
+battle = false
+
+[add.base_row]
+id = 0x4A285F77
+name = "evt_kvct01"
+
+[add.new_model]
+id = 0xC4AB790E
+from = "c11600010"
+[add.new_model.cells]
+clothes = 0x5190E5FD  # kvct01
+shoes = 0
+gloves = 0
+force_kit = 1
+
+[[add.cards]]
+id = 0x448719CB

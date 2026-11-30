@@ -1,0 +1,46 @@
+type = "VRFW.Script"
+schema = 1
+
+# As Battle Bay Deluxe: the Draft pool (about 5,000 players from 268 squads) and the Campaign tables are read in one
+# VM, past the default 8 MB and 200,000 instructions.
+[settings]
+budget = 5000000
+memory_kb = 65536
+
+# The Campaign start: the seven rivals from every unlocked team, and the start without the difficulty window
+[[add]]
+file = "battle_bay_campaign.lua"
+
+# The Campaign's special-conditions fields, their order kept in the save slot
+[[add]]
+file = "battle_bay_campaign_fields.lua"
+allow = ["save"]
+
+# The champions' celebration after the Campaign's last match (the signal VRFW.trophy)
+[[add]]
+file = "battle_bay_campaign_trophy.lua"
+allow = ["flags"]
+
+# The Active team and Personal Teams tiles: their team mirrored onto the tile, their match request and level sync
+[[add]]
+file = "battle_bay_active_team.lua"
+allow = ["save"]
+
+# The Draft: the Draft tile's 16 picks written over its member rows (with «Random special moves», each with a drawn set
+# of moves), the drafted squad kept in the save slot while its Campaign runs, and the Draft tile's decide in the free
+# match; it tells the Tournament script when a run's drafted squad is lost (a signal)
+[[add]]
+file = "battle_bay_draft.lua"
+allow = ["save", "flags"]
+
+# The Tournament and the League: the run (draw, rounds, simulated matches, standings) kept in the save slot, its matches
+# played on the Campaign's fields, the options and team picks of the grid and the League team's line-up
+[[add]]
+file = "battle_bay_tournament.lua"
+allow = ["save", "flags"]
+
+# The daily challenge: the day's team and rivals drawn from the day (the same for every player), its run played on the
+# Campaign's fields (lent and given back) and the day's best result kept in the save slot
+[[add]]
+file = "battle_bay_daily_challenge.lua"
+allow = ["save", "flags"]

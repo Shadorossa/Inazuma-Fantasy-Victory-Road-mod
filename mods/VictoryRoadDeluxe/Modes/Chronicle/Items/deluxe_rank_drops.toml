@@ -1,0 +1,9 @@
+type = "VRFW.Item"
+read_order = "Chronicle"
+# The Deluxe battle's drops scale with the rank the match is won with (the rank hexagon of the node badge): each goal
+# roll rolls the Deluxe drop slots again at their chance x (multiplier - 1). The difficulties, drop rarities and the
+# multiplier of each rank are [config.deluxe_rank_drops] of options.toml (docs/framework/drops.md §6).
+schema = 2
+
+[[VRFW.MatchDropRankChance]]
+Config = "deluxe_rank_drops"

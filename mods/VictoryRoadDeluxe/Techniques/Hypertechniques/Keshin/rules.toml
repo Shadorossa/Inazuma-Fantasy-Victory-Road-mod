@@ -1,0 +1,32 @@
+type = "VRFW.Rule.Behaviour"
+if_option = "keshin_points"
+# The keshin duel (VRFW.Match.AuraDuel `VictoryRoadDeluxe.keshin_duel`, docs/framework/aura-duel.md) picks the clash
+# cut-in its power-duel cut-in shows (Match/DuelClips/keshin_clash.toml): the winner holds his ground with the ball
+# (sub-clip 02); a draw (both pools empty) throws him back and the ball flies (02a). Each rule forces the next pick of
+# both power cases; the case the duel ends in takes it. A power win's aura duel is resolved at its cut-in build, so the
+# pick is taken by that same duel's cut-in; the other case's pick is dropped then.
+schema = 1
+
+[[add]]
+id = "keshin_clash_won_charge"
+on = "match:aura_duel:VictoryRoadDeluxe.keshin_duel:won"
+[add.do]
+play_scene = { situation = "duel.power_charge_won", scene = "VictoryRoadDeluxe.keshin_clash_punch_holds" }
+
+[[add]]
+id = "keshin_clash_won_block"
+on = "match:aura_duel:VictoryRoadDeluxe.keshin_duel:won"
+[add.do]
+play_scene = { situation = "duel.power_block_won", scene = "VictoryRoadDeluxe.keshin_clash_catch_holds" }
+
+[[add]]
+id = "keshin_clash_draw_charge"
+on = "match:aura_duel:VictoryRoadDeluxe.keshin_duel:draw"
+[add.do]
+play_scene = { situation = "duel.power_charge_won", scene = "VictoryRoadDeluxe.keshin_clash_punch_knocked" }
+
+[[add]]
+id = "keshin_clash_draw_block"
+on = "match:aura_duel:VictoryRoadDeluxe.keshin_duel:draw"
+[add.do]
+play_scene = { situation = "duel.power_block_won", scene = "VictoryRoadDeluxe.keshin_clash_catch_knocked" }

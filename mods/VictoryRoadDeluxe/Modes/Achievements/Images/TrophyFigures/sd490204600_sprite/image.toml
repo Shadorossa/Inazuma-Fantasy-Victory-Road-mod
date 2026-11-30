@@ -1,0 +1,39 @@
+type = "VRFW.Image"
+# The trophy room's sprite of the SD figure sd490204600 (VictoryRoadDeluxe achievements, plan
+# docs/plans/mods/victoryroaddeluxe-achievements-trophy-room.md §4): sd490204600_sprite in colour (earned) and
+# sd490204600_sprite_dark, the same picture filled black with its alpha kept (not earned). sd490204600_sprite.png
+# (512 x 512, the figure's ground point at pixel 256, 468: the base sprite's top centre) is a built asset,
+# git-ignored and shipped as a frozen asset (tools/VictoryRoadDeluxe/achievements_room_frozen_assets.tsv), made by the scratch repo's
+# research/scripts/sd/figure_sprites.py.
+schema = 1
+
+[[VRFW.ImageRecipe]]
+id = "sd490204600_sprite_dark"
+png = "sd490204600_sprite.png"
+ops = [{ op = "fill", rgb = [0, 0, 0] }]
+
+[[VRFW.ImageTexture]]
+atlas = "#/menu/220_img/sd490204600_sprite/sd490204600_sprite.g4tx"
+id = "sd490204600_sprite"
+png = "sd490204600_sprite.png"
+
+[[VRFW.ImageTexture]]
+atlas = "#/menu/220_img/sd490204600_sprite/sd490204600_sprite.g4tx"
+id = "sd490204600_sprite_dark"
+recipe = "sd490204600_sprite_dark"
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/220_img/sd490204600_sprite/sd490204600_sprite.g4tx"
+id = "sd490204600_sprite"
+texture = "sd490204600_sprite"
+x = 0
+y = 0
+size = [512, 512]
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/220_img/sd490204600_sprite/sd490204600_sprite.g4tx"
+id = "sd490204600_sprite_dark"
+texture = "sd490204600_sprite_dark"
+x = 0
+y = 0
+size = [512, 512]

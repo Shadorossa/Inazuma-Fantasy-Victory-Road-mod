@@ -1,0 +1,167 @@
+-- The Draft's constants, its options ([config.draft]) and the Draft tile's declaration (Teams/Tiles/draft, read through the
+-- tile library).
+local Shared = require "lib/battle_bay/draft/context"
+local Tiles = require "lib/battle_bay/tiles"
+local TeamConfig = VRFW.teams.config
+
+local D = {}
+
+local floor = math.floor
+
+local CANDIDATES = 5
+local POS_ANY, POS_GK, POS_DF = 0, 1, 4
+local STARTERS = 11
+local STAFF = { coach = 5, manager = 6 }
+local NONE, PICKING, COMPLETE, CAMPAIGN = 0, 1, 2, 3
+local PHASE_NAME = { [0] = "None", "Picking", "Complete", "Campaign" }
+
+local ROSTER_VERSION = 1
+local BLOB = "battle_bay_draft.json"               -- the roster of a running draft campaign, per save slot
+local FILTER_BLOB = "battle_bay_draft_filters.json" -- the last choices of the Draft's filter panel, per save slot
+local FILTER_ROWS = { "scouts", "gender", "random_moves" }
+local GENDER_ALL, GENDER_MALE, GENDER_FEMALE = 0, 1, 2 -- The filter's «all» value and the chara_gender values of a person.
+-- The values each start panel row offers, the default first (scouts: 1 = in the pool, 0 = out; random_moves: 1 = the
+-- drafted players play drawn special moves, lib/battle_bay/draft/moves.lua).
+local FILTER_CHOICES = { scouts = { 1, 0 }, gender = { GENDER_ALL, GENDER_MALE, GENDER_FEMALE }, random_moves = { 0, 1 } }
+local FILTERS = { scouts = 1, gender = GENDER_ALL, random_moves = 0 }
+Shared.FILTER_SLOT = nil
+local OBJ_SIZE = 0x8A0                     -- the grid object image of the BB pages service (record pass)
+
+-- The name of the Draft's seeded generator (VRFW.random).
+local RANDOM_NAME = "VictoryRoadDeluxe.BattleBayDraft"
+
+local KEY_TEAM = "VictoryRoadDeluxe.battle_bay_draft.team"
+local KEY_PHASE = "VictoryRoadDeluxe.battle_bay_draft.phase"
+
+local info, warn, err = VRFW.logger("VictoryRoadDeluxe.BattleBayDraft")
+
+local function fail(msg)
+  error(msg, 0)
+end
+
+-- An integer argument of a command (nil = `default`; true / false = 1 / 0).
+local function int(value, default)
+  if type(value) == "number" then
+    return floor(value)
+  end
+  if value == true then
+    return 1
+  end
+  if value == false then
+    return 0
+  end
+  return default
+end
+
+local function num_set(list)
+  local s = {}
+  if type(list) == "table" then
+    for _, v in ipairs(list) do
+      if type(v) == "number" then
+        s[floor(v)] = true
+      end
+    end
+  end
+  return s
+end
+
+local function num_set_u32(list)
+  local s = {}
+  if type(list) == "table" then
+    for _, v in ipairs(list) do
+      if type(v) == "number" then
+        s[VRFW.ids.unsigned(v)] = true
+      end
+    end
+  end
+  return s
+end
+
+local CFG = {
+  team = Tiles.draft_id(),
+  special = num_set(VRFW.config("draft.special_rarities", {})),
+  exclude = num_set_u32(VRFW.config("draft.exclude", {})),
+  seed = tonumber(VRFW.config("campaign.seed", 0)) or 0,
+}
+
+-- The Draft tile's declaration: { key, formation, level, members = { { slot, card } } }; nil, why when it does not fit.
+local function draft_decl(record)
+  if type(record.key) ~= "string" then
+    return nil, "the team has no key"
+  end
+  local formation = VRFW.ids.parse(record.formation, { hash_names = true })
+  if not formation then
+    return nil, "the team has no formation"
+  end
+  if type(record.member) ~= "table" then
+    return nil, "the team has no member list"
+  end
+  local members = {}
+  for _, m in ipairs(record.member) do
+    if type(m) ~= "table" or type(m.slot) ~= "number" then
+      return nil, "a member without slot"
+    end
+    local card = VRFW.ids.parse(m.card, { hash_names = true })
+    if not card then
+      return nil, "a member without card"
+    end
+    members[#members + 1] = { slot = floor(m.slot) % 256, card = card }
+  end
+  local level = type(record.level) == "number" and math.max(0, floor(record.level)) or 0
+  return { key = record.key, formation = formation, level = level, members = members }
+end
+
+local function find_decl(id)
+  local tile = Tiles.resolve(id)
+  if tile.record == nil then
+    return nil, tile.why
+  end
+  return draft_decl(tile.record)
+end
+
+local DECL, DECL_ERR = find_decl(CFG.team)
+local TEAM = DECL and VRFW.crc32(DECL.key) or 0
+
+if DECL then
+  info(string.format("team %s = %s (%s), %d members, formation %s, level %d", CFG.team, DECL.key, VRFW.ids.hex_text(TEAM),
+    #DECL.members, VRFW.ids.hex_text(DECL.formation), DECL.level))
+else
+  warn("off (" .. tostring(DECL_ERR) .. "): the Draft tile does nothing")
+end
+pcall(VRFW.state.set, KEY_TEAM, TEAM)
+pcall(VRFW.state.set, KEY_PHASE, NONE)
+
+-- The names the later parts of the Draft read.
+Shared.TeamConfig = TeamConfig
+Shared.D = D
+Shared.CANDIDATES = CANDIDATES
+Shared.POS_ANY = POS_ANY
+Shared.POS_GK = POS_GK
+Shared.POS_DF = POS_DF
+Shared.STARTERS = STARTERS
+Shared.STAFF = STAFF
+Shared.NONE = NONE
+Shared.PICKING = PICKING
+Shared.COMPLETE = COMPLETE
+Shared.CAMPAIGN = CAMPAIGN
+Shared.PHASE_NAME = PHASE_NAME
+Shared.ROSTER_VERSION = ROSTER_VERSION
+Shared.BLOB = BLOB
+Shared.FILTER_BLOB = FILTER_BLOB
+Shared.FILTER_ROWS = FILTER_ROWS
+Shared.GENDER_ALL = GENDER_ALL
+Shared.GENDER_MALE = GENDER_MALE
+Shared.GENDER_FEMALE = GENDER_FEMALE
+Shared.FILTER_CHOICES = FILTER_CHOICES
+Shared.FILTERS = FILTERS
+Shared.OBJ_SIZE = OBJ_SIZE
+Shared.KEY_PHASE = KEY_PHASE
+Shared.RANDOM_NAME = RANDOM_NAME
+Shared.info = info
+Shared.warn = warn
+Shared.err = err
+Shared.fail = fail
+Shared.int = int
+Shared.CFG = CFG
+Shared.DECL = DECL
+Shared.TEAM = TEAM

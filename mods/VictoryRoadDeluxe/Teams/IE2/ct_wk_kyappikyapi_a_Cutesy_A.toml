@@ -1,0 +1,79 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 2
+
+language = "en"
+
+
+# Source: wiki_teams_build.py (old Inazuma Fantasy tool, removed 2026-11-12) Kyappikyapi A.
+[[add]]
+id = "ct_wk_kyappikyapi_a"
+key = "evt_ct_wk_kyappikyapi_a"
+based_on = "tm_cro_ie2_2020"
+kit = 0xC1F231A9
+level = 58
+series = "IE2"
+roster = "exact"
+member = [
+  { card = 0xF316B954, slot = 0, number = 1, rarity_step = 1 }, # Dosu Koi = Daisy Fields (GK)
+  { card = 0xD83BEA97, slot = 1, number = 2, rarity_step = 1 }, # Torahama Kouko = Alexia Sand (DF)
+  { card = 0xC120DBD6, slot = 2, number = 3, rarity_step = 1 }, # Hori Michiko = Hellen Hearth (DF)
+  { card = 0xB678FCB6, slot = 3, number = 4, rarity_step = 1 }, # Fudeyama Tome = Tammy Fielding (DF)
+  { card = 0xD3D65385, slot = 4, number = 5, rarity_step = 1 }, # Tanabe Sayaka = Pip Daltry (DF)
+  { card = 0xAF63CDF7, slot = 5, number = 6, rarity_step = 1 }, # Ootama Konomi = Alex Lovely (DF)
+  { card = 0xD21439B2, slot = 6, number = 7, rarity_step = 1 }, # Tachimi Ritsuko = Lizzy Squirrel (MF)
+  { card = 0xBC572F93, slot = 7, number = 8, rarity_step = 1 }, # Yorozu Hiromi = Bela Bluebells (MF)
+  { card = 0xF2D4D363, slot = 8, number = 9, rarity_step = 1 }, # Midou Reika = Lily Willow (FW)
+  { card = 0x9B9E6D9E, slot = 9, number = 10, rarity_step = 1 }, # Kisaragi Mako = Maddie Moonlight (FW)
+  { card = 0x558C257D, slot = 10, number = 11, rarity_step = 1, captain = true }, # Kisaragi Sarina = Samantha Moonlight (FW)
+]
+name.es = "Chavalillas A"
+name.en = "Cutesy A"
+name.ja = "キャッピキャピＡ"
+name.fr = "Cutesy A"
+name.de = "Cutesy A"
+name.it = "Cutesy A"
+name.pt = "Cutesy A"
+name.zh_hans = "Cutesy A"
+name.zh_hant = "Cutesy A"
+short.es = "Chavalillas A"
+short.en = "Cutesy A"
+short.ja = "キャッピキャピＡ"
+short.fr = "Cutesy A"
+short.de = "Cutesy A"
+short.it = "Cutesy A"
+short.pt = "Cutesy A"
+short.zh_hans = "Cutesy A"
+short.zh_hant = "Cutesy A"
+emblem = "VictoryRoadDeluxe.ct_wk_kyappikyapi_a"
+
+# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
+[[edit]]
+id = "ct_wk_kyappikyapi_a"
+card_moves = 4
+
+# Variant ie2_rika_l04 of this team (joined from ie2_rika_l04_Cutesy_A.toml, 2026-11-29)
+# l04: DS PracticeGame1B record 366 «Chavalillas A» Lv 0 (no fixed level: the wiki's)
+[[add]]
+id = "ie2_rika_l04"
+based_on = "VictoryRoadDeluxe.ct_wk_kyappikyapi_a"
+series = "IE2"
+same_as = "VictoryRoadDeluxe.ct_wk_kyappikyapi_a"
+
+[[edit]]
+id = "ie2_rika_l04"
+member = [
+  { slot = 0, patch = true, moves = [0xC13F00CC, 0xBC48F489, 0x5405771D, 0x5E7E4775], levels = [41, 41, 65, 77] },
+  { slot = 1, patch = true, moves = [0xDF70E04C, 0x4D1E465C, 0x6B1CF436, 0x31ABD82E], levels = [41, 41, 72, 82] },
+  { slot = 2, patch = true, moves = [0x2C3D95DD, 0x27D9B69F, 0x4C1D87D5], levels = [41, 41, 87] },
+  { slot = 3, patch = true, moves = [0x592A96B4, 0xB5B7108F, 0x2AF65736], levels = [75, 80, 120] },
+  { slot = 4, patch = true, moves = [0x4F58F805, 0x695A4A6F, 0x039DBAAC, 0x2C3D95DD], levels = [41, 59, 70, 88] },
+  { slot = 5, patch = true, moves = [0xDF70E04C, 0x259F08C6, 0x6ADE9E01, 0x2EBA803A], levels = [41, 62, 74, 85] },
+  { slot = 6, patch = true, moves = [0x73C5AF40, 0x695A4A6F, 0x5643C944, 0xA8E0F6C2], levels = [41, 61, 68, 94] },
+  { slot = 7, patch = true, moves = [0x5049A011, 0x55C71D2A, 0xDEB28A7B, 0x6DD736DD], levels = [41, 41, 66, 80] },
+  { slot = 8, patch = true, moves = [0x54C4DCA3, 0x6DD736DD, 0x2C3D95DD], levels = [41, 41, 80] },
+  { slot = 9, patch = true, moves = [0x1F0836D6, 0xDF70E04C, 0x7B64F3D2, 0x7DAF3139], levels = [41, 48, 61, 100] },
+  { slot = 10, patch = true, moves = [0x1F0836D6, 0x27D9B69F, 0x54C4DCA3], levels = [41, 80, 105] },
+]

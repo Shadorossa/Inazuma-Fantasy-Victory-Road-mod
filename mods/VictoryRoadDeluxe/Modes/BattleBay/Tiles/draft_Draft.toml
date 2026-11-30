@@ -1,0 +1,191 @@
+type = "VRFW.Team"
+# The Draft tile of the Estadio BB grid: its 16 members are placeholders the Draft writes its picks over in memory
+# (Scripts/battle_bay_draft.lua); the first slot of the «Main teams» grid.
+schema = 2
+[VRFW.BbUnlock]
+Open = ["draft"]
+
+[[add]]
+id = "draft"
+key = "battlebaydeluxe_draft"
+description = "VictoryRoadDeluxe.battle_bay_draft_description"
+formation = 0x94116F1A
+kit = 0x7A2BAC24
+roster = "exact"
+appears = [{ list = "bb_stadium", category = "main", season = "battle_bay_modes", sort_before = "bb_01_team_raimon", row = { copy = false, order = 0, stadium = 0x22E965A5, image = "ev_chronicle_img/ev_bb_s10g001_01.g4tx", bgm = 0x6C1E6CDD, unlock_text = 1012830425, image_name = "ev_bb_s10g001_01" } }]
+same_as = ["bb_01_team_raimon"]
+name_text = "VictoryRoadDeluxe.battle_bay_draft_name"
+tactics = [0x43D8B1AC, 0x71EED32E, 0x921A0AE5]
+skills = []
+stadium = 0x22E965A5
+stadium_image = "ev_chronicle_img/ev_bb_s10g001_01.g4tx"
+emblem = "VictoryRoadDeluxe.draft"
+
+[[add.member]]
+slot = 0
+card = 0x3055CF22
+captain = true
+moves = [0x8C382852, 0xA491AFFF, 0x35E70F22, 0x5DFA931B]
+
+[[add.member]]
+slot = 1
+card = 0x0263ADA0
+moves = [0x7D6E9A87, 0x166B0073, 0x4031A7F5, 0x67F17FA8]
+
+[[add.member]]
+slot = 2
+card = 0x29C98EDE
+moves = [0x5643C944, 0x7EEA4EE9, 0x4AD6453E, 0x5781A373]
+
+[[add.member]]
+slot = 3
+card = 0x1B789CE1
+moves = [0x3C843987, 0x19025F83, 0x17A96A44, 0x37A1B17B]
+
+[[add.member]]
+slot = 4
+card = 0x54390A26
+moves = [0xDF70E04C, 0x1F0836D6, 0xDEB28A7B, 0x0455B9CE]
+
+[[add.member]]
+slot = 5
+card = 0xE197746B
+moves = [0x35E70F22, 0x6B1CF436, 0xACAC21CE, 0x4890FB67]
+
+[[add.member]]
+slot = 6
+card = 0x660F68A4
+moves = [0x259F08C6, 0xA8E0F6C2, 0x17A96A44, 0x2D3E5454]
+
+[[add.member]]
+slot = 7
+card = 0x02E4DD1D
+moves = [0x5049A011, 0x4E9A9232, 0x6ADE9E01, 0x64B40078]
+
+[[add.member]]
+slot = 8
+card = 0x2B08403A
+moves = [0x6ADE9E01, 0x4E9A9232, 0x4890FB67, 0xB039ADB4]
+
+[[add.member]]
+slot = 9
+card = 0x3197A515
+moves = [0x2CFC3E63, 0x0597D3F9, 0xC66BD10D, 0x58E8FC83]
+
+[[add.member]]
+slot = 10
+card = 0x288C9454
+moves = [0x518BCA26, 0x41F3CDC2, 0x63BDA8A4, 0x19025F83]
+
+[[add.member]]
+slot = 11
+card = 0x1ABAF6D6
+moves = [0x01DB04F5, 0x0F703132, 0x61FB16FD, 0xDF70E04C]
+
+[[add.member]]
+slot = 12
+card = 0x4D223B67
+moves = [0x4F58F805, 0x55C71D2A, 0x592A96B4, 0xB5B7108F]
+
+[[add.member]]
+slot = 13
+card = 0xF88C452A
+moves = [0x19025F83, 0xAAA6489B, 0x6ADE9E01, 0x4AD6453E]
+
+[[add.member]]
+slot = 14
+card = 0x7F1459E5
+moves = [0x06130797, 0xC66BD10D, 0x2B343D01, 0x79224D8B]
+
+[[add.member]]
+slot = 15
+card = 0x8968E5CD
+moves = [0xA4B51923, 0x2BF596BF, 0x4E9A9232, 0xB2BEB853]
+
+[[add.member]]
+slot = 16
+card = 0x7574F8F7
+number = 0
+
+[[add.member]]
+slot = 17
+card = 0x32D48227
+number = 0
+
+[[add.member]]
+slot = 18
+card = 0x4814D147
+number = 0
+
+[[add.member]]
+slot = 19
+card = 0x2873EFB3
+number = 0
+
+# ---- «Random special moves» of the Draft: one empty loadout row per player slot of the Draft tile; the Draft fills the row
+# of a slot with its drafted player's drawn set and points the slot's member row at it (lib/battle_bay/draft/moves.lua,
+# [config.draft.random_moves] loadout).
+
+[[VRFW.TeamLoadout]]
+id = "VictoryRoadDeluxe.battle_bay_draft.slot_0_random_moves"
+moves = []
+
+[[VRFW.TeamLoadout]]
+id = "VictoryRoadDeluxe.battle_bay_draft.slot_1_random_moves"
+moves = []
+
+[[VRFW.TeamLoadout]]
+id = "VictoryRoadDeluxe.battle_bay_draft.slot_2_random_moves"
+moves = []
+
+[[VRFW.TeamLoadout]]
+id = "VictoryRoadDeluxe.battle_bay_draft.slot_3_random_moves"
+moves = []
+
+[[VRFW.TeamLoadout]]
+id = "VictoryRoadDeluxe.battle_bay_draft.slot_4_random_moves"
+moves = []
+
+[[VRFW.TeamLoadout]]
+id = "VictoryRoadDeluxe.battle_bay_draft.slot_5_random_moves"
+moves = []
+
+[[VRFW.TeamLoadout]]
+id = "VictoryRoadDeluxe.battle_bay_draft.slot_6_random_moves"
+moves = []
+
+[[VRFW.TeamLoadout]]
+id = "VictoryRoadDeluxe.battle_bay_draft.slot_7_random_moves"
+moves = []
+
+[[VRFW.TeamLoadout]]
+id = "VictoryRoadDeluxe.battle_bay_draft.slot_8_random_moves"
+moves = []
+
+[[VRFW.TeamLoadout]]
+id = "VictoryRoadDeluxe.battle_bay_draft.slot_9_random_moves"
+moves = []
+
+[[VRFW.TeamLoadout]]
+id = "VictoryRoadDeluxe.battle_bay_draft.slot_10_random_moves"
+moves = []
+
+[[VRFW.TeamLoadout]]
+id = "VictoryRoadDeluxe.battle_bay_draft.slot_11_random_moves"
+moves = []
+
+[[VRFW.TeamLoadout]]
+id = "VictoryRoadDeluxe.battle_bay_draft.slot_12_random_moves"
+moves = []
+
+[[VRFW.TeamLoadout]]
+id = "VictoryRoadDeluxe.battle_bay_draft.slot_13_random_moves"
+moves = []
+
+[[VRFW.TeamLoadout]]
+id = "VictoryRoadDeluxe.battle_bay_draft.slot_14_random_moves"
+moves = []
+
+[[VRFW.TeamLoadout]]
+id = "VictoryRoadDeluxe.battle_bay_draft.slot_15_random_moves"
+moves = []

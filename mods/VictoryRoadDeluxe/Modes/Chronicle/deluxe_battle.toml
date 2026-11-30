@@ -1,0 +1,22 @@
+type = "VRFW.Team"
+read_order = "Chronicle"
+# The Deluxe battle (difficulty row 10, options.toml [defaults.match_difficulty] HeroicaPlus): the rival of every
+# Chronicle game's row plays at Lv 100, and the row's own level sync (col 39) is Lv 100 too, so the command menu's
+# level ball shows 100; the rival's members have no level offset, so the difficulty list (the rounded-up average of
+# their levels) shows 100 too. The user's squad plays at Lv 100 by Framework/LevelSync/deluxe_battle.toml.
+schema = 2
+
+[[VRFW.LevelMap]]
+Name = "deluxe_battle"
+Games = ["fbtl_cro*"]
+Difficulties = [10]
+By = "rival"
+Level = 100
+Moves = false
+LevelOffsets = false  # every rival player at exactly Lv 100 (the members' level offsets made the row show 101)
+# The retail row 10 plays the «Héroe Legendario» team (tm_cro_*_XX20, member stat rates 6-9), a game's own legendary
+# row the framework keeps as it is: the Deluxe battle plays its ordinary-profile copy (rates 1, docs/framework/rival-stats.md
+# §3b). The Legendary battle (Class4, Lv 200) is not mapped here and keeps its own rival.
+RivalStats = "normal"
+Sync = 0
+Clones = true

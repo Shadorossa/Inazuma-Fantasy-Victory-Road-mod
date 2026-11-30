@@ -1,0 +1,160 @@
+type = "VRFW.Game.Code"
+schema = 2
+
+# The Estadio BB Tournament and League's native pieces (Scripts/battle_bay_tournament.lua, lib/battle_bay/tournament/, graft
+# victoryroaddeluxe_battle_bay_tournament). The enjoy table, the grid and the session block are the Campaign's
+# (Features/battle_bay_campaign.toml); the member rows and team records are VRFW's shared bindings.
+
+# ------------------------------------------------------------------------------------------------ what other readers see
+
+# 1 while a Tournament or League is armed: the Campaign's start draws no rivals (Scripts/battle_bay_campaign.lua).
+[[VRFW.State]]
+key = "VictoryRoadDeluxe.battle_bay_tournament.armed"
+fallback = 0
+
+# The running run's player team (0 = none): the Draft keeps its drafted squad for such a run.
+[[VRFW.State]]
+key = "VictoryRoadDeluxe.battle_bay_tournament.player_team"
+fallback = 0
+
+# ------------------------------------------------------------------------------------------------ the venue of a run's match
+
+# Match.StartRequest(scene, request): a Battle Bay request (+0xA0 ExplicitTeams = 1) is played in the stadium the
+# VictoryRoadDeluxe.BattleBayFinalStadium table holds (key 0): the Tournament's final stadium or a League home match's stadium.
+[[VRFW.Hook]]
+name = "BattleBayTournamentVenue"
+game = "Match.StartRequest"
+kind = "function"
+
+[[VRFW.Hook.answer]]
+phase = "pre"
+when = [
+  { value = "[args[2] + 0xA0]:u8", equals = 1 },
+  { value = "0", in_table = "VictoryRoadDeluxe.BattleBayFinalStadium" },
+]
+value = "lookup(VictoryRoadDeluxe.BattleBayFinalStadium, 0)"
+write = "[args[2] + 0x88]:u32"
+
+# ------------------------------------------------------------------------------------------------ commands
+
+# -> the run's state for the screens: armed / configured / pending / active / ended, the format, the offered sizes, the next match, the Campaign path of a running run
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_INFO"
+handler = "VictoryRoadDeluxe.BattleBayTournamentInfo"
+needs = ["battle_bay_session", "BattleBaySession"]
+
+# (format 0 knockout / 1 groups / 2 league, none = the selected mode) -> true while that mode has a running run: the
+# Modes hub's Tournament card (0) and League card (2) ask Continue / New game over their own mode's run
+# (Modes/game_modes.toml, direct row choice); no binding needed, the hub's VM asks it
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_RUNNING"
+handler = "VictoryRoadDeluxe.BattleBayTournamentRunning"
+
+# (format 0 knockout / 1 groups / 2 league) -> true: the mode the other commands work on, the Tournament or the League,
+# each with its own saved run (battle_bay_tournament.json, battle_bay_league.json per save slot)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_SELECT"
+handler = "VictoryRoadDeluxe.BattleBayTournamentSelect"
+
+# (format 0 knockout / 1 groups / 2 league / -1 the default, teams, options confirmed, filter, home and away, no national sides, pick order) -> ok, why: the next start of the Campaign grid draws the run
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_ARM"
+handler = "VictoryRoadDeluxe.BattleBayTournamentArm"
+needs = ["battle_bay_session", "BattleBaySession"]
+
+# -> true: no run is armed
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_DISARM"
+handler = "VictoryRoadDeluxe.BattleBayTournamentDisarm"
+needs = ["battle_bay_session", "BattleBaySession"]
+
+# (the rule engine's eight state values) -> { event, show, rules }: the top menu sync after a match (the result recorded, the Campaign's fields back)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_SYNC"
+handler = "VictoryRoadDeluxe.BattleBayTournamentSync"
+needs = ["battle_bay_session", "BattleBaySession"]
+
+# (format, -1 = the selected mode) -> { text, rival } or false: the next-match line of the run in progress (badge and Modes hub cards)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_NEXT_LINE"
+handler = "VictoryRoadDeluxe.BattleBayTournamentNextLine"
+needs = ["battle_bay_session", "BattleBaySession"]
+
+# (page, -1 = the first) -> the view the screens draw (bracket, tables, results, League hub)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_VIEW"
+handler = "VictoryRoadDeluxe.BattleBayTournamentView"
+needs = ["battle_bay_session", "BattleBaySession"]
+
+# (question, index) -> handled, value: the Campaign path of a running run (the loading screen's match count and rivals)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_CAMPAIGN_INFO"
+handler = "VictoryRoadDeluxe.BattleBayTournamentCampaignInfo"
+needs = ["battle_bay_session", "BattleBaySession"]
+
+# -> true: the running run ends, the Campaign's fields come back
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_ABANDON"
+handler = "VictoryRoadDeluxe.BattleBayTournamentAbandon"
+needs = ["battle_bay_session", "BattleBaySession"]
+
+# -> true: an ended run (champion / out) shown once is put aside
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_CLOSE"
+handler = "VictoryRoadDeluxe.BattleBayTournamentClose"
+needs = ["battle_bay_session", "BattleBaySession"]
+
+# -> { event = "step" | "over" | "none" }: after an elimination, the next remaining round simulated and saved
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_STEP"
+handler = "VictoryRoadDeluxe.BattleBayTournamentStep"
+needs = ["battle_bay_session", "BattleBaySession"]
+
+# -> { ok, why, event, gf, ga }: the League hub's «Simulate»: the player's next league match simulated and saved
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_SIM"
+handler = "VictoryRoadDeluxe.BattleBayTournamentSim"
+needs = ["battle_bay_session", "BattleBaySession"]
+
+# (difficulty 1-16) -> { ok, waiting }: the drawn run starts at that difficulty
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_START"
+handler = "VictoryRoadDeluxe.BattleBayTournamentStart"
+needs = ["battle_bay_session", "BattleBaySession"]
+
+# -> { ok, rules }: the run's next match written into the Campaign's fields (lent), its venue requested
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_PREPARE"
+handler = "VictoryRoadDeluxe.BattleBayTournamentPrepare"
+needs = ["battle_bay_session", "BattleBaySession", "battle_bay_enjoy_table", "BattleBayEnjoyTable", "BattleBayEnjoyRow", "MemberRow"]
+
+# -> true: the Campaign's fields back without a match
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_UNLOAD"
+handler = "VictoryRoadDeluxe.BattleBayTournamentUnload"
+needs = ["battle_bay_session", "BattleBaySession"]
+
+# -> true when a lost group or league match leaves the player in the run (the game over telop is skipped)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_STILL_IN"
+handler = "VictoryRoadDeluxe.BattleBayTournamentStillIn"
+needs = ["battle_bay_session", "BattleBaySession"]
+
+# (operation, format, team, player) -> { ok, why, on, n, max, teams }: the teams picked by hand on the grid
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_PICK"
+handler = "VictoryRoadDeluxe.BattleBayTournamentPick"
+needs = ["battle_bay_session", "BattleBaySession"]
+
+# -> { ok, why, kind ("copy" / "own" / "draft"), team, formation, level, emblem, kit, coach, tactics, stadium, members =
+# { { slot, card } ... } }: the League team for the League hub's team page
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_LEAGUE_SQUAD"
+handler = "VictoryRoadDeluxe.BattleBayLeagueSquad"
+needs = ["battle_bay_session", "BattleBaySession", "battle_bay_enjoy_table", "BattleBayEnjoyTable", "BattleBayEnjoyRow", "TeamRecord", "MemberRow"]
+
+# (formation, "position:card,..." of the team dock's positions 0-18) -> { ok, why, changed }: the League team plays that order
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_LEAGUE_SQUAD_SET"
+handler = "VictoryRoadDeluxe.BattleBayLeagueSquadSet"
+needs = ["battle_bay_session", "BattleBaySession", "TeamRecord", "MemberRow"]

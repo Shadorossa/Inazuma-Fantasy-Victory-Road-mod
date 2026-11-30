@@ -1,0 +1,31 @@
+type = "VRFW.Framework.Flag"
+read_order = "Chronicle"
+schema = 1
+# The win flags of the Taisen Route tiles that became Chronicle route nodes (owner 2026-11-25): no board declares them
+# any more, but a save keeps its bit under the name (the chain_win_flags files list a board's own tiles only). Each
+# node reads its old tiles' flags as its win (`WonFlags`); Young Inazuma's node also sets its own `WinFlag`, which the
+# free match fbtl_free_001 waits for (Tables/soccer_opponent_info.toml).
+
+[[add]]
+id = "VictoryRoadDeluxe.ChainWin.ie2_coach_routes.m01"  # Young Inazuma (tm_tutorial_002) on the coaches' board
+bank = 0
+
+[[add]]
+id = "VictoryRoadDeluxe.ChainWin.ie3_david.dv_brocken_briga"  # Brocken Brigade (tm_cro_legend_IE3_06) on David Evans's board
+bank = 0
+
+[[add]]
+id = "VictoryRoadDeluxe.ChainWin.ie3_david.dv_cape_crusader"  # Cape Crusaders (tm_cro_legend_IE3_07) on David Evans's board
+bank = 0
+
+[[add]]
+id = "VictoryRoadDeluxe.ChainWin.ie3_david.dv_young_inazuma"  # Young Inazuma (tm_tutorial_002) on David Evans's board
+bank = 0
+
+[[add]]
+id = "VictoryRoadDeluxe.ChainWin.ie3_ultimate_2.sn_m02"  # Rose Griffons (tm_cro_legend_IE3_05) on ie3_ultimate_2
+bank = 0
+
+[[add]]
+id = "VictoryRoadDeluxe.NodeWin.ie2_young_inazuma"  # route node ie2_young_inazuma cleared (its WinFlag)
+bank = 0

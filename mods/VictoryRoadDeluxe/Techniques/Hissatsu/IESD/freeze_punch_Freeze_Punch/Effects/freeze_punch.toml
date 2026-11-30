@@ -1,0 +1,36 @@
+type = "VRFW.Effect"
+read_order = "SDSeries"
+schema = 1
+# The effect objects of Freeze Punch (Hissatsu/freeze_punch.toml), frozen built assets beside this file listed in
+# tools/VictoryRoadDeluxe/sd_only_shoot_keeper_frozen_assets.tsv (preview research/build/previews/owner/sd_only_shoot_keeper.gif).
+# - ev63800310, the save's: the Inazuma Eleven SD Freeze Punch scene (171402800, clip 1402803) shot by shot: its 122
+#   effect pieces (the keeper's ice aura and wind, the ball's aura, glows and trails, the ice ground and its 61 ice
+#   shards, the hit ring) with their SD materials and curves, one clip per shot of Animations/freeze_punch.toml, placed
+#   as the SD places them round the keeper and the ball, the fist aura on the keeper's punching hand (scratch repository side,
+#   research/scripts/sd/freeze_punch_port/build_sunrise.py and make_object.py). Despeje de fuego's own object is hidden
+#   in the save.
+# - ev63800311, the miss's: the same pieces and clips for shots A-C; in its last shot (the ball beats the fist and
+#   flies into the goal) no ice ground, shards, ice wind or hit ring, the fist aura on the keeper's hand and the ball's
+#   pieces on the ball. Despeje de fuego's own object is hidden in both.
+
+[[VRFW.Game.File]]
+folder = "freeze_punch/ev63800310"
+game_path = "effect/event/ev63/ev63800310"
+
+[[VRFW.Game.File]]
+folder = "freeze_punch/ev63800311"
+game_path = "effect/event/ev63/ev63800311"
+
+[[VRFW.EffectEventEffect]]
+event = "ev63_80030"
+object = "effect/event/ev63/ev63800310/ev63800310.objbin"
+actor = "ev63800310"
+cuts = ["c0010", "c0020", "c0030", "c0040"]
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+[[VRFW.EffectEventEffect]]
+event = "ev63_80031"
+object = "effect/event/ev63/ev63800311/ev63800311.objbin"
+actor = "ev63800311"
+cuts = ["c0010", "c0020", "c0030", "c0040"]
+attach = { point = "point_eff", locator = "evp_eff01" }

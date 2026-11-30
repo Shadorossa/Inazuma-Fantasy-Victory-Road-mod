@@ -1,0 +1,13 @@
+type = "VRFW.Game.Table"
+read_order = "Chronicle"
+schema = 1
+game_path = "gamedata/soccer/soccer_drop_config"
+# Frozen built output of the scratch repo's research/tools/ChronicleDeluxe/chronicle_deluxe_chains_build.py: do not edit. The item-drop table of Chronicle
+# Deluxe's chain matches: 0 % per goal roll, so they drop nothing during the match (their rewards are the end-of-match
+# win prizes; docs/game/mods/chronicle-deluxe.md §7).
+
+[[VRFW.Game.TableKeyed]]
+table = "soccer/soccer_drop_item_drop_table"
+[[VRFW.Game.TableKeyed.add]]
+key = 0x399B2472  # crc32("VictoryRoadDeluxe.no_item_drops")
+cells = { data = { set = [ { dropRarity = 0, weight = 0.0 } ] } }

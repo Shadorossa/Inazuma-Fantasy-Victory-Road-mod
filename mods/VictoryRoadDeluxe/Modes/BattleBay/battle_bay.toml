@@ -1,0 +1,15 @@
+type = "VRFW.Framework.LevelSync"
+schema = 1
+
+# Every Battle Bay match plays at one level, both teams: retail, added and chain teams, the active, personal and Draft teams (owner 2026-11-24).
+[[add]]
+id = "battle_bay_lv40"
+games = ["fbtl_bb_stadium_00"]
+# Only offline matches requested from the Battle Bay; a career match of the same game is left as it is.
+modes = ["battle_bay"]
+level_config = "level_sync.level"
+teams = "both"
+# Stats of the level; every move the saved player has learned stays usable (owner 2026-10-22, 2026-11-11).
+moves = "saved"
+# The user's players (active, personal and Draft teams) play with the pure base stats of the level: no training, equipment, skill board nor birthday (owner 2026-11-25).
+stats = "base"

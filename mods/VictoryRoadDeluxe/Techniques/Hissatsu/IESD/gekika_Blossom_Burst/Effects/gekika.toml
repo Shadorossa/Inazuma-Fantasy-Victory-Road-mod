@@ -1,0 +1,21 @@
+type = "VRFW.Effect"
+read_order = "SDSeries"
+schema = 1
+# The effect object of Blossom Burst (Hissatsu/gekika.toml): ev61860310, the Inazuma Eleven SD Gekika pieces (171204800:
+# the 40 petals, the besieging trails, the emblem and its glow, the ground attack and the dark ground of the first shot,
+# with their own SD materials and curves) in the container of Guided Collide's object ev61009600, one clip per shot, the
+# dark ground widened for the wide screen, a frozen built asset beside this file listed in
+# tools/VictoryRoadDeluxe/gekika_frozen_assets.tsv (scratch side: D:/agents/taiga/gekika/build/build_sunrise.py,
+# make_object.py and D:/agents/taiga/gekika/widescreen.json, owner-approved preview).
+
+[[VRFW.Game.File]]
+folder = "gekika/ev61860310"
+game_path = "effect/event/ev61/ev61860310"
+
+# It plays in the four shots, attached at the event's effect point.
+[[VRFW.EffectEventEffect]]
+event = "ev61_86031"
+object = "effect/event/ev61/ev61860310/ev61860310.objbin"
+actor = "ev61860310"
+cuts = ["c0010", "c0020", "c0030", "c0040"]
+attach = { point = "point_eff", locator = "evp_eff01" }

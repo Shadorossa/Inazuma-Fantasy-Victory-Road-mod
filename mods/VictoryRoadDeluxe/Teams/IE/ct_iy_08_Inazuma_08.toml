@@ -1,0 +1,78 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 2
+
+language = "en"
+
+
+[[add]]
+id = "ct_iy_08"
+key = "evt_ct_iy_08"
+based_on = "tm_cro_legend_ie1_12"  # FF National Pick A (its formation, tactics, team skills)
+kit = 0xC1F231A9
+level = 85
+series = "IE1"
+roster = "exact"
+member = [
+  { card = 0x8FE0009B, slot = 0, number = 1, rarity_step = 1 },   # Albert Green (GK)
+  { card = 0xA0402FEA, slot = 1, number = 2, rarity_step = 1 },   # Newton Flust (DF)
+  { card = 0xE80811F1, slot = 2, number = 3, rarity_step = 1 },   # Ricky Clover (DF)
+  { card = 0xB678FCB6, slot = 3, number = 4, rarity_step = 1 },   # Tammy Fielding (DF)
+  { card = 0xBADFCAC5, slot = 4, number = 5, rarity_step = 1 },   # Light Nobel (MF)
+  { card = 0x62821416, slot = 5, number = 6, rarity_step = 1 },   # Steve Eagle (MF)
+  { card = 0xD0A05E79, slot = 6, number = 7, rarity_step = 1 },   # Arion Matlock (MF)
+  { card = 0x810188B1, slot = 7, number = 8, rarity_step = 1 },   # Cameron Morefield (MF)
+  { card = 0xC88BDC9D, slot = 8, number = 9, rarity_step = 1 },   # Edward Gladstone (MF)
+  { card = 0x3F84F4AD, slot = 9, number = 10, rarity_step = 1 },  # Neil Turner (FW)
+  { card = 0xFF85EDF6, slot = 10, number = 11, rarity_step = 1, captain = true },   # Johan Tassman (FW)
+]
+name.es = "Ases de Inazuma"
+name.en = "Inazuma '08"
+name.ja = "イナズマ'08"
+name.fr = "Inazuma '08"
+name.de = "Inazuma '08"
+name.it = "Inazuma '08"
+name.pt = "Inazuma '08"
+name.zh_hans = "Inazuma '08"
+name.zh_hant = "Inazuma '08"
+short.es = "Ases de Inazuma"
+short.en = "Inazuma '08"
+short.ja = "イナズマ'08"
+short.fr = "Inazuma '08"
+short.de = "Inazuma '08"
+short.it = "Inazuma '08"
+short.pt = "Inazuma '08"
+short.zh_hans = "Inazuma '08"
+short.zh_hant = "Inazuma '08"
+emblem = "VictoryRoadDeluxe.ct_iy_08"
+
+# each player plays its card's first 4 moves (the engine reads them from the card)
+[[edit]]
+id = "ct_iy_08"
+card_moves = 4
+
+# Variant ie1_sonny_l09 of this team (joined from ie1_sonny_l09_Inazuma_08.toml, 2026-11-29)
+# l09: DS PracticeGame1 record 54 «Ases de Inazuma» Lv 75
+[[add]]
+id = "ie1_sonny_l09"
+based_on = "VictoryRoadDeluxe.ct_iy_08"
+series = "IE1"
+kit = { home = "ORION_star_unicorn", flip = true }  # Star-Spangled Unicorns Kit worn with its away model: the closest Victory Road kit to the original Shinkai no Wear (away) (research/build/taisen_route_kits.tsv).
+same_as = "VictoryRoadDeluxe.ct_iy_08"
+
+[[edit]]
+id = "ie1_sonny_l09"
+member = [
+  { slot = 0, patch = true, level_offset = 8, moves = [0xBFCC20E7, 0x5C38F92C, 0xBD8A9EBE, 0x55C71D2A], levels = [1, 1, 1, 68] },
+  { slot = 1, patch = true, level_offset = 2, moves = [0xB5B7108F, 0x17A96A44, 0x6B1CF436, 0x2EBA803A], levels = [1, 1, 52, 93] },
+  { slot = 2, patch = true, level_offset = 4, moves = [0x4F58F805, 0x5781A373, 0x627FC293, 0x4AD6453E], levels = [1, 1, 44, 64] },
+  { slot = 4, patch = true, level_offset = 0, moves = [0xACAC21CE, 0x3663DB4C, 0x73C5AF40, 0x6B1CF436], levels = [1, 25, 46, 72] },
+  { slot = 5, patch = true, level_offset = 4, moves = [0x1D4E888F, 0x7B64F3D2, 0x6ADE9E01, 0x7207C577], levels = [1, 20, 28, 90] },
+  { slot = 6, patch = true, level_offset = 10, moves = [0x0D368F6B, 0xB4757AB8, 0x2B343D01, 0xF08DB620], levels = [1, 1, 53, 80] },
+  { slot = 7, patch = true, level_offset = 0, moves = [0x3C843987, 0x5049A011, 0x34256515, 0x79224D8B], levels = [1, 10, 28, 49] },
+  { slot = 8, patch = true, level_offset = 0, moves = [0x60397CCA, 0x4E9A9232, 0x4890FB67, 0xB4757AB8], levels = [1, 34, 38, 88] },
+  { slot = 9, patch = true, level_offset = 6, moves = [0xB3BD79DA, 0x245D62F1, 0x518BCA26, 0x01DB04F5], levels = [1, 1, 1, 38] },
+  { slot = 10, patch = true, level_offset = 6, moves = [0x4B142F09, 0xAB6422AC, 0x79224D8B, 0xC7A9BB3A], levels = [1, 1, 29, 47] },
+]

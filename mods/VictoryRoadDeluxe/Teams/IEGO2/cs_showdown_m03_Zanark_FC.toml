@@ -1,0 +1,155 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 2
+
+language = "en"
+
+
+# Zanark FC (cs_04, 3DS team 0ECB4481; template bb_10_team_zanark_domain)
+[[add]]
+id = "cs_showdown_m03"
+key = "evt_cs_showdown_m03"
+based_on = "bb_10_team_zanark_domain"
+level = 117
+series = "GO2"
+kit = "GO2_zanark_domain"  # Zanark's Domain Kit: the closest Victory Road kit to the original Zanark Wear (away) (research/build/taisen_route_kits.tsv).
+roster = "exact"
+name.es = "Zanark FC"
+name.en = "Zanark FC"
+name.fr = "Zanark FC"
+name.de = "Zanark FC"
+name.it = "Zanark FC"
+name.pt = "Zanark FC"
+name.ja = "ザナークＦＣ"
+name.zh_hans = "Zanark FC"
+name.zh_hant = "Zanark FC"
+short.es = "Zanark FC"
+short.en = "Zanark FC"
+short.fr = "Zanark FC"
+short.de = "Zanark FC"
+short.it = "Zanark FC"
+short.pt = "Zanark FC"
+short.ja = "ザナークＦＣ"
+short.zh_hans = "Zanark FC"
+short.zh_hant = "Zanark FC"
+emblem = "VictoryRoadDeluxe.cs_showdown_m03"
+
+[[add.member]]
+slot = 0
+player = "c05021410"  # Eka
+number = 1
+moves = ["whk01060", "whk00410"]  # Rotary Sander, Wormhole
+rarity_step = 1
+captain = true  # the first player of the original line-up (the sources name no captain)
+
+[[add.member]]
+slot = 1
+player = "c05021440"  # Catvari
+number = 2
+moves = ["whd01070", "whd00010"]  # Fire Drill, The Wall
+rarity_step = 1
+
+[[add.member]]
+slot = 2
+player = "c05021420"  # Dva
+number = 3
+moves = ["whd01070", "whs00960"]  # Fire Drill, Tiger Drive
+rarity_step = 1
+
+[[add.member]]
+slot = 3
+player = "c05022640"  # Ludeau
+number = 4
+moves = ["whd00850", "whd00830"]  # Jumbo Sandwich, Pincer Pinch
+rarity_step = 1
+
+[[add.member]]
+slot = 4
+player = "c05022650"  # Dios
+number = 5
+moves = ["who01070", "who00780"]  # Decoy Deploy, Blast Mine
+rarity_step = 1
+
+[[add.member]]
+slot = 5
+player = "c05022660"  # Grigham
+number = 6
+moves = ["who01070", "who00020", "who00530"]  # Decoy Deploy, Flurry Dash, Wind God's Dance
+rarity_step = 1
+
+[[add.member]]
+slot = 6
+player = "c05021450"  # Panca
+number = 7
+moves = ["who00990", "who00080"]  # Bungee Ball Burst, Zigzag Spark
+rarity_step = 1
+
+[[add.member]]
+slot = 7
+player = "c05021460"  # Sas
+number = 8
+moves = ["who00990", "whd01030"]  # Bungee Ball Burst, Magnetism
+rarity_step = 1
+
+[[add.member]]
+slot = 8
+player = "c05021480"  # Asta
+number = 9
+moves = ["who00990", "whd01030", "whs00960", "who00790"]  # Bungee Ball Burst, Magnetism, Tiger Drive, Criss-Cross
+rarity_step = 1
+
+[[add.member]]
+slot = 9
+player = "c05021510"  # Dasan
+number = 10
+moves = ["whs02110", "whs01690", "who00700"]  # Falling Planet, Dark Energy Star, Grand Slam
+rarity_step = 1
+
+[[add.member]]
+slot = 10
+player = "c05020800"  # Gamma
+number = 11
+moves = ["whs02200", "who01040"]  # Atomic Spin, Format Disk
+rarity_step = 1
+
+[[add.member]]
+slot = 11
+player = "c05020710"  # Romeo
+number = 12
+moves = ["whk01030", "whk00410"]  # Gyro-Blocker, Wormhole
+rarity_step = 1
+
+[[add.member]]
+slot = 12
+player = "c05022630"  # Driss
+number = 13
+moves = ["whd00020", "who00700"]  # Killer Slide, Grand Slam
+rarity_step = 1
+
+[[add.member]]
+slot = 13
+player = "c05020420"  # Oscar
+number = 14
+moves = ["whd01000", "whk01000", "whs01650"]  # Tesla Coil, Breath Taker, Sidewinder
+rarity_step = 1
+
+[[add.member]]
+slot = 14
+player = "c05021560"  # Niyuta
+number = 15
+moves = ["whs02110", "who00990", "whs01590"]  # Falling Planet, Bungee Ball Burst, Will-o'-the-Wisp Shot
+rarity_step = 1
+
+[[add.member]]
+slot = 15
+player = "c05021490"  # Navan
+number = 16
+moves = ["whs02110", "whd00640"]  # Falling Planet, Vac Attack
+rarity_step = 1
+
+# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
+[[edit]]
+id = "cs_showdown_m03"
+card_moves = 4

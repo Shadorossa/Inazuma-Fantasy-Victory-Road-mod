@@ -1,0 +1,808 @@
+type = "VRFW.Team"
+read_order = "Chronicle"
+schema = 2
+language = "es"
+
+[[VRFW.RouteNode]]
+Name = "ie1_chain_sonny"
+Slot = 283
+After = "fbtl_cro01_120_010"
+Beside = "0x32A9A186"
+Dir = "LU"
+Pos = [-4.75, -5.25]
+RoadFrom = [-4.0, -6.0]
+Team = "tm_cro_legend_ie1_11"  # only gives the piece a game (never played)
+TemplateGame = "fbtl_cro01_120_010"
+Difficulties = [4]  # cleared when every match of the chain is won
+Icon = "chain_ie1_sonny.png"  # Sonny Raimon (VR c11902080, the IE1 card) gold bust in the Raimon kit (chain_icon_build.py --vr-bust c11902080 --kit u010101_10_00)
+Chain = "ie1_sonny"
+Style = "chain"  # the chain nodes' placement rule (the part's options.toml)
+Title.es = "Ruta prémium de Sonny"
+Title.en = "Sonny's Premium Route"
+Title.fr = "Route premium de Sonny"
+Title.de = "Sonnys Premium-Route"
+Title.it = "Percorso premium di Sonny"
+Title.pt = "Rota premium de Sonny"
+Title.ja = "総一郎のプレミアム対戦ルート"
+Title.zh_hans = "总一郎的高级对战路线"
+Title.zh_hant = "總一郎的高級對戰路線"
+
+# The chain's stadium as its board's background (owner 2026-11-21): a static picture of the stadium of the node's own
+# match seen from above (Picture); Accept opens the chain board at once with that picture behind it, never a walk into
+# the stadium (Enter = false: no map load, no field mode). The other keys are the view the picture was rendered with.
+[VRFW.RouteNode.Walk]
+Game = "fbtl_cro01_120_010"  # the node's match: its stadium_map and its map_environment's hour
+Entry = [0.0, 0.0, -12.0, 0.0]  # 12 m into one half, facing the centre spot (facing 0 = +z)
+Point = [0.0, 0.0]  # the centre spot: the chain's host stands there
+Radius = 2.5  # the talk input works this close to him
+Npc = "c11902080"  # the chain icon's character, in his own clothes
+NpcFacing = 180  # toward the walker's entry
+Board = "overhead"  # the chain board over the stadium seen from above (the 2D board's angle)
+BoardSpacing = 6.85  # metres per column: the board's pages on screen inside a 16:10 screen, above the team card
+View = [35.0, 45.0, 20.0, 82.0]  # the 2D board's angle from 82 m up
+Picture = "#/menu/220_img/chronicle_deluxe_chain/chronicle_deluxe_chain_stadium_ie1_sonny.g4tx:chronicle_deluxe_chain_stadium_ie1_sonny"  # that view as the board's background (Images/chain_stadium)
+Enter = false  # the node opens its chain board at once: the walk is only this picture
+
+[[VRFW.Chain]]
+Name = "ie1_sonny"
+TemplateGame = "fbtl_cro01_120_010"
+Difficulty = 4
+SingleRanked = true  # one difficulty per tile, the ranked one at the tile's level (owner 2026-11-20): the pieces show the rank hexagon alone
+RivalStats = "normal"
+Rules = "chronicle_deluxe_chain"
+FreeMatchTab = "chain"  # its beaten teams in the free match tab «Inazuma Eleven saga: Taisen Route»
+Title.es = "Ruta prémium de Sonny"
+Title.en = "Sonny's Premium Route"
+Title.fr = "Route premium de Sonny"
+Title.de = "Sonnys Premium-Route"
+Title.it = "Percorso premium di Sonny"
+Title.pt = "Rota premium de Sonny"
+Title.ja = "総一郎のプレミアム対戦ルート"
+Title.zh_hans = "总一郎的高级对战路线"
+Title.zh_hant = "總一郎的高級對戰路線"
+[VRFW.Chain.Board]
+Cols = 6
+Rows = 4
+
+[[VRFW.Chain.RankReward]]
+Rank = "A"
+Rival = "emblem"
+[[VRFW.Chain.RankReward]]
+Rank = "S"
+Item = "abl_000001"
+Text = "chronicle_deluxe_chain_prize_upgrade_book"
+
+[[VRFW.Chain.Tile]]
+Id = "start"
+Kind = "start"
+Pos = [1, 3]
+Links = ["u01"]
+
+  # Upper #1: FF Regional Pick B (wiki: FF Chiku Senbatsu B, level 40-50, Win the match)
+[[VRFW.Chain.Tile]]
+Id = "u01"
+Kind = "match"
+Pos = [1, 4]
+Links = ["u02"]
+Team = "tm_cro_legend_ie1_11"
+Level = 40
+[[VRFW.Chain.Tile.Reward]]  # Magic -> Magic
+Item = 0x695A4A6F
+[[VRFW.Chain.Tile.Reward]]  # Eagle Buster -> Eagle Buster
+Item = 0x4DDFEDE2
+[[VRFW.Chain.Tile.Drop]]  # «Eagle Buster» (original drop)
+Item = "whs00720"
+Chance = 50
+[[VRFW.Chain.Tile.Drop]]  # «Magic» (original drop)
+Item = "who00240"
+Chance = 5
+[[VRFW.Chain.Tile.Drop]]  # «Sliding Goal» (a move this team plays)
+Item = "whk00070"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Toughness Block» (a move this team plays)
+Item = "whk00110"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Fireball Knuckle» (a move this team plays)
+Item = "whk00030"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Gigant Wall» (a move this team plays)
+Item = "whk00170"
+Chance = 15
+
+  # Upper #2: The Windies (wiki: The Windies, level 35-45, players only)
+[[VRFW.Chain.Tile]]
+Id = "u02"
+Kind = "match"
+Pos = [2, 4]
+Links = ["u03"]
+Team = "VictoryRoadDeluxe.ie1_sonny_u02"
+Level = 45
+Challenge = "VictoryRoadDeluxe.OnlyEarth"  # The Windies (wind) beats earth: a squad of earth only
+[[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
+Item = "btl_re000003"
+Chance = 50
+[[VRFW.Chain.Tile.Drop]]  # «Rolling Kick» (original drop)
+Item = "whs00150"
+Chance = 5
+[[VRFW.Chain.Tile.Drop]]  # «Killer Blade» (a move this team plays)
+Item = "whk00190"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Warp Space» (a move this team plays)
+Item = "whk00050"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Blade Attack» (a move this team plays)
+Item = "whd00210"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Whirlwind» (a move this team plays)
+Item = "whk00140"
+Chance = 15
+
+  # Upper #3: Benchers 2 (wiki: Benchers 2, level 50-58, Win the match)
+[[VRFW.Chain.Tile]]
+Id = "u03"
+Kind = "match"
+Pos = [3, 4]
+Links = ["u04"]
+Team = "VictoryRoadDeluxe.ie1_sonny_u03"
+Level = 50
+[[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
+Item = "btl_re000003"
+Chance = 50
+[[VRFW.Chain.Tile.Drop]]  # «Ghost Pull» (original drop)
+Item = "whd00150"
+Chance = 5
+[[VRFW.Chain.Tile.Drop]]  # «Dragon Crash» (original drop)
+Item = "whs00060"
+Chance = 5
+[[VRFW.Chain.Tile.Drop]]  # «Coil Turn» (a move this team plays)
+Item = "whd00030"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Power Shield» (a move this team plays)
+Item = "whk00020"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Whirlwind» (a move this team plays)
+Item = "whk00140"
+Chance = 15
+
+  # Upper #4: Baseball All Stars (wiki: Ganso Yakyuubu, level 55-65, Win the match)
+[[VRFW.Chain.Tile]]
+Id = "u04"
+Kind = "match"
+Pos = [4, 4]
+Links = ["u05"]
+Team = "VictoryRoadDeluxe.ie1_sonny_u04"
+Level = 55
+[[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
+Item = "btl_re000003"
+Chance = 50
+[[VRFW.Chain.Tile.Drop]]  # «Dynamite Shot» (original drop)
+Item = "whs00170"
+Chance = 5
+[[VRFW.Chain.Tile.Drop]]  # «Tornado Catch» (a move this team plays)
+Item = "whk00100"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Whirlwind» (a move this team plays)
+Item = "whk00140"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Comet Shot» (a move this team plays)
+Item = "whs00140"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Moonsault» (a move this team plays)
+Item = "who00230"
+Chance = 15
+
+  # Upper #5: FF National Pick B (wiki: FF Zenkoku Senbatsu B, level 60-70, Win the match)
+[[VRFW.Chain.Tile]]
+Id = "u05"
+Kind = "match"
+Pos = [5, 4]
+Links = ["u06"]
+Team = "tm_cro_legend_ie1_08"
+Level = 60
+[[VRFW.Chain.Tile.Reward]]  # Majin The Hand -> Majin the Hand
+Item = 0xA491AFFF
+[[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
+Item = "btl_re000003"
+Chance = 50
+[[VRFW.Chain.Tile.Drop]]  # «Majin the Hand» (original drop)
+Item = "whk00220"
+Chance = 5
+[[VRFW.Chain.Tile.Drop]]  # «Wood Chopper» (a move this team plays)
+Item = "whk00130"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Infinite Wall» (a move this team plays)
+Item = "whk00230"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Table-Turner» (a move this team plays)
+Item = "whk00280"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Gigant Wall» (a move this team plays)
+Item = "whk00170"
+Chance = 15
+
+  # Upper #6: Glasses (wiki: 〇Megane〇, level 65-75, Win the match)
+[[VRFW.Chain.Tile]]
+Id = "u06"
+Kind = "match"
+Pos = [6, 4]
+Links = ["u07"]
+Team = "tm_cro_legend_ie1_04"
+Level = 65
+[[VRFW.Chain.Tile.Reward]]  # Inazuma-1 -> Inazuma-1
+Item = 0x07D16DA0
+[[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
+Item = "btl_re000003"
+Chance = 50
+[[VRFW.Chain.Tile.Drop]]  # «Inazuma-1» (original drop)
+Item = "whs00050"
+Chance = 5
+[[VRFW.Chain.Tile.Drop]]  # «Fake Ball» (a move this team plays)
+Item = "whd00080"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Majin the Hand» (a move this team plays)
+Item = "whk00470"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Shot Pocket» (a move this team plays)
+Item = "whk00040"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Dimensional Hand» (a move this team plays)
+Item = "whk00500"
+Chance = 15
+
+  # Upper #7: The Fires (wiki: The Fires, level 60-72, players only)
+[[VRFW.Chain.Tile]]
+Id = "u07"
+Kind = "match"
+Pos = [6, 3]
+Links = ["u08"]
+Team = "VictoryRoadDeluxe.ie1_sonny_u07"
+Level = 72
+Challenge = "VictoryRoadDeluxe.OnlyWood"  # The Fires (fire) beats wood: a squad of wood only
+[[VRFW.Chain.Tile.Reward]]  # Fire Tornado -> Fire Tornado
+Item = 0x518BCA26
+[[VRFW.Chain.Tile.Reward]]  # Fire Rooster -> Fire Rooster
+Item = 0x37A1B17B
+[[VRFW.Chain.Tile.Drop]]  # «Fire Rooster» (original drop)
+Item = "whs00370"
+Chance = 5
+[[VRFW.Chain.Tile.Drop]]  # «Fire Tornado» (original drop)
+Item = "whs00030"
+Chance = 5
+[[VRFW.Chain.Tile.Drop]]  # «Power Shield» (a move this team plays)
+Item = "whk00020"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Full Power Shield» (a move this team plays)
+Item = "whk00120"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Hawk Shot» (a move this team plays)
+Item = "whs00100"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Spinning Cut» (a move this team plays)
+Item = "whd00130"
+Chance = 15
+
+  # Upper #8: Strange Guys (wiki: Ayashii Yatsura, level 75-83, Win the match)
+[[VRFW.Chain.Tile]]
+Id = "u08"
+Kind = "match"
+Pos = [6, 2]
+Links = ["u09"]
+Team = "VictoryRoadDeluxe.ie1_sonny_u08"
+Level = 75
+[[VRFW.Chain.Tile.Reward]]  # Infinite Wall -> Infinite Wall
+Item = 0xBD8A9EBE
+[[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
+Item = "btl_re000003"
+Chance = 50
+[[VRFW.Chain.Tile.Drop]]  # «Infinite Wall» (original drop)
+Item = "whk00230"
+Chance = 5
+[[VRFW.Chain.Tile.Drop]]  # «Illusory Ball» (a usual drop of the same game)
+Item = "who00040"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Scorching Tackle» (a usual drop of the same game)
+Item = "who00070"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Killer Slide» (a usual drop of the same game)
+Item = "whd00020"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Blade Attack» (a usual drop of the same game)
+Item = "whd00210"
+Chance = 15
+
+  # Upper #9: Fallen Zeus (wiki: Ura Zeus, level 80-90, Win the match)
+[[VRFW.Chain.Tile]]
+Id = "u09"
+Kind = "match"
+Pos = [5, 2]
+Team = "tm_cro_legend_ie1_09"
+Level = 80
+[[VRFW.Chain.Tile.Drop]]  # «Tsunami Wall» (a move this team plays)
+Item = "whk00200"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Gigant Wall» (a move this team plays)
+Item = "whk00170"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Sumo Stomp» (a move this team plays)
+Item = "whd00100"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Colosseum Guard» (a move this team plays)
+Item = "whk00620"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Shadow Stitch» (a usual drop of the same game)
+Item = "whd00090"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Spinning Cut» (a usual drop of the same game)
+Item = "whd00130"
+Chance = 15
+
+  # Upper: the branch's double chest (wiki clear reward «Gold shield pendant», S-clear reward «Dark Phoenix»)
+[[VRFW.Chain.Tile]]
+Id = "u_chest"
+Kind = "dchest"
+Pos = [6, 1]
+[[VRFW.Chain.Tile.SReward]]  # Dark Phoenix (manual)
+Item = 0x22EF6FDB
+
+  # Lower #1: FF Regional Pick A (wiki: FF Chiku Senbatsu A, level 35-45, Win the match)
+[[VRFW.Chain.Tile]]
+Id = "l01"
+Kind = "match"
+Pos = [1, 2]
+Links = ["l02", "start"]
+Team = "tm_cro_legend_ie1_05"
+Level = 35
+[[VRFW.Chain.Tile.Reward]]  # God Hand -> God Hand
+Item = 0x8C382852
+[[VRFW.Chain.Tile.Reward]]  # Fake Bomber -> Fake Bomber
+Item = 0x4D1E465C
+[[VRFW.Chain.Tile.Drop]]  # «Fake Bomber» (original drop)
+Item = "whd00330"
+Chance = 50
+[[VRFW.Chain.Tile.Drop]]  # «God Hand» (original drop)
+Item = "whk00010"
+Chance = 5
+[[VRFW.Chain.Tile.Drop]]  # «Warp Space» (a move this team plays)
+Item = "whk00050"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Whirlwind» (a move this team plays)
+Item = "whk00140"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Blade Attack» (a move this team plays)
+Item = "whd00210"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Shadow Catch» (a move this team plays)
+Item = "whk00800"
+Chance = 15
+
+  # Lower #2: The Woods (wiki: The Woods, level 30-40, players only)
+[[VRFW.Chain.Tile]]
+Id = "l02"
+Kind = "match"
+Pos = [1, 1]
+Links = ["l03"]
+Team = "VictoryRoadDeluxe.ie1_sonny_l02"
+Level = 40
+Challenge = "VictoryRoadDeluxe.OnlyWind"  # The Woods (wood) beats wind: a squad of wind only
+[[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
+Item = "btl_re000003"
+Chance = 50
+[[VRFW.Chain.Tile.Drop]]  # «Warp Space» (original drop)
+Item = "whk00050"
+Chance = 5
+[[VRFW.Chain.Tile.Drop]]  # «Whirlwind» (a move this team plays)
+Item = "whk00140"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Clone Faker» (a move this team plays)
+Item = "who00010"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Clone Shot» (a move this team plays)
+Item = "whs00160"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Coil Turn» (a move this team plays)
+Item = "whd00030"
+Chance = 15
+
+  # Lower #3: Benchers 1 (wiki: Benchers 1, level 45-49, Win the match)
+[[VRFW.Chain.Tile]]
+Id = "l03"
+Kind = "match"
+Pos = [2, 1]
+Links = ["l04"]
+Team = "VictoryRoadDeluxe.ie1_sonny_l03"
+Level = 45
+[[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
+Item = "btl_re000003"
+Chance = 50
+[[VRFW.Chain.Tile.Drop]]  # «Ghost Pull» (original drop)
+Item = "whd00150"
+Chance = 5
+[[VRFW.Chain.Tile.Drop]]  # «Snake Shot» (original drop)
+Item = "whs00120"
+Chance = 5
+[[VRFW.Chain.Tile.Drop]]  # «Horn Train» (a move this team plays)
+Item = "whd00110"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Toughness Block» (a move this team plays)
+Item = "whk00110"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Wild Claw» (a move this team plays)
+Item = "whk00160"
+Chance = 15
+
+[[VRFW.Chain.Tile]]
+Id = "l04"
+Kind = "match"
+Pos = [2, 2]
+Links = ["l05"]
+Team = "VictoryRoadDeluxe.ie1_sonny_l04"
+Level = 50
+[[VRFW.Chain.Tile.Reward]]  # Triangle Z -> Triangle Z
+Item = 0x2F78EA0D
+[[VRFW.Chain.Tile.Drop]]  # «Triangle Z» (original drop)
+Item = "whs00260"
+Chance = 5
+[[VRFW.Chain.Tile.Drop]]  # «Clone Faker» (a usual drop of the same game)
+Item = "who00010"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Divine Arrows» (a usual drop of the same game)
+Item = "whs00310"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Photon Crash» (a usual drop of the same game)
+Item = "whd00290"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Heaven's Time» (a usual drop of the same game)
+Item = "who00200"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Dash Storm» (a usual drop of the same game)
+Item = "who00220"
+Chance = 15
+
+  # Lower #5: FF National Pick A (wiki: FF Zenkoku Senbatsu A, level 55-65, Win the match)
+[[VRFW.Chain.Tile]]
+Id = "l05"
+Kind = "match"
+Pos = [2, 3]
+Links = ["l06"]
+Team = "tm_cro_legend_ie1_12"
+Level = 55
+[[VRFW.Chain.Tile.Reward]]  # Dragon Tornado -> Dragon Tornado
+Item = 0x0597D3F9
+[[VRFW.Chain.Tile.Reward]]  # Eagle Buster -> Eagle Buster
+Item = 0x4DDFEDE2
+[[VRFW.Chain.Tile.Drop]]  # «Eagle Buster» (original drop)
+Item = "whs00720"
+Chance = 50
+[[VRFW.Chain.Tile.Drop]]  # «Dragon Tornado» (original drop)
+Item = "whs00350"
+Chance = 5
+[[VRFW.Chain.Tile.Drop]]  # «Tsunami Wall» (a move this team plays)
+Item = "whk00200"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Gigant Wall» (a move this team plays)
+Item = "whk00170"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Sumo Stomp» (a move this team plays)
+Item = "whd00100"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Colosseum Guard» (a move this team plays)
+Item = "whk00620"
+Chance = 15
+
+  # Lower #6: Benchers 3 (wiki: Benchers 3, level 60-62, Win the match)
+[[VRFW.Chain.Tile]]
+Id = "l06"
+Kind = "match"
+Pos = [3, 3]
+Links = ["l07"]
+Team = "VictoryRoadDeluxe.ie1_sonny_l06"
+Level = 60
+[[VRFW.Chain.Tile.Reward]]  # Inazuma Drop -> Inazuma Drop
+Item = 0x63BDA8A4
+[[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
+Item = "btl_re000003"
+Chance = 50
+[[VRFW.Chain.Tile.Drop]]  # «Inazuma Drop» (original drop)
+Item = "whs00010"
+Chance = 5
+[[VRFW.Chain.Tile.Drop]]  # «Rodeo Clown» (a move this team plays)
+Item = "who00090"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Whirlwind Twister» (a move this team plays)
+Item = "who00030"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Toughness Block» (a move this team plays)
+Item = "whk00110"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Gigant Wall» (a move this team plays)
+Item = "whk00170"
+Chance = 15
+
+  # Lower #7: The Mountains (wiki: The Mountains, level 55-65, players only)
+[[VRFW.Chain.Tile]]
+Id = "l07"
+Kind = "match"
+Pos = [4, 3]
+Links = ["l08"]
+Team = "VictoryRoadDeluxe.ie1_sonny_l07"
+Level = 65
+Challenge = "VictoryRoadDeluxe.OnlyFire"  # The Mountains (earth) beats fire: a squad of fire only
+[[VRFW.Chain.Tile.Reward]]  # Divine Stamp -> Divine Stamp
+Item = 0xB4757AB8
+[[VRFW.Chain.Tile.Reward]]  # Triple Defence -> Triple Defence
+Item = 0x5DFA931B
+[[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
+Item = "btl_re000003"
+Chance = 50
+[[VRFW.Chain.Tile.Drop]]  # «Divine Stamp» (original drop)
+Item = "whd00190"
+Chance = 30
+[[VRFW.Chain.Tile.Drop]]  # «Triple Defence» (original drop)
+Item = "whk00080"
+Chance = 5
+[[VRFW.Chain.Tile.Drop]]  # «Tsunami Wall» (a move this team plays)
+Item = "whk00200"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Gigant Wall» (a move this team plays)
+Item = "whk00170"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «The Wall» (a move this team plays)
+Item = "whd00010"
+Chance = 15
+
+  # Lower #8: Inazuma Town (wiki: Inazuma Towns, level 70-80, Win the match)
+[[VRFW.Chain.Tile]]
+Id = "l08"
+Kind = "match"
+Pos = [4, 2]
+Links = ["l09"]
+Team = "VictoryRoadDeluxe.ie1_sonny_l08"
+Level = 70
+[[VRFW.Chain.Tile.Reward]]  # Inazuma Break -> Inazuma Break
+Item = 0xB039ADB4
+[[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
+Item = "btl_re000003"
+Chance = 50
+[[VRFW.Chain.Tile.Drop]]  # «Inazuma Break» (original drop)
+Item = "whs00380"
+Chance = 5
+[[VRFW.Chain.Tile.Drop]]  # «Toughness Block» (a move this team plays)
+Item = "whk00110"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Wood Chopper» (a move this team plays)
+Item = "whk00130"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Blazing Knuckle» (a move this team plays)
+Item = "whk00210"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Sumo Stomp» (a move this team plays)
+Item = "whd00100"
+Chance = 15
+
+  # Lower #9: Inazuma 08 (wiki: Inazuma '08, level 75-85, Win the match)
+[[VRFW.Chain.Tile]]
+Id = "l09"
+Kind = "match"
+Pos = [4, 1]
+Links = ["l_new2"]
+Team = "VictoryRoadDeluxe.ie1_sonny_l09"
+Level = 75
+[[VRFW.Chain.Tile.Reward]]  # The Phoenix -> The Phoenix
+Item = 0x64B40078
+[[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
+Item = "btl_re000003"
+Chance = 50
+[[VRFW.Chain.Tile.Drop]]  # «Ghost Pull» (original drop)
+Item = "whd00150"
+Chance = 5
+[[VRFW.Chain.Tile.Drop]]  # «The Phoenix» (original drop)
+Item = "whs00410"
+Chance = 5
+[[VRFW.Chain.Tile.Drop]]  # «Shine Drive» (a usual drop of the same game)
+Item = "whs00300"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Ultra Moon» (a usual drop of the same game)
+Item = "who00630"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Flurry Dash» (a usual drop of the same game)
+Item = "who00020"
+Chance = 15
+
+  # Lower: the branch's double chest (wiki clear reward «Gold power pendant», S-clear reward «Dual Smash»)
+[[VRFW.Chain.Tile]]
+Id = "l_chest"
+Kind = "dchest"
+Pos = [3, 2]
+Links = ["l_new2"]
+[[VRFW.Chain.Tile.SReward]]  # Dual Smash (manual)
+Item = 0xF309624E
+
+  # a new lock before the chest u_chest: opens with a rival of another branch (l09)
+[[VRFW.Chain.Tile]]
+Id = "l_new1"
+Kind = "blocked"
+Pos = [5, 1]
+Links = ["u09", "u_chest"]
+[[VRFW.Chain.Tile.Requires]]
+Win = "VictoryRoadDeluxe.ie1_sonny_l09"
+
+  # a new lock before the chest l_chest: opens with a rival of another branch (u09)
+[[VRFW.Chain.Tile]]
+Id = "l_new2"
+Kind = "blocked"
+Pos = [3, 1]
+[[VRFW.Chain.Tile.Requires]]
+Win = "tm_cro_legend_ie1_09"
+
+[[VRFW.MatchChallenge]]
+Name = "VictoryRoadDeluxe.OnlyEarth"
+Title = "chronicle_deluxe_mc_only_earth"
+Scope = "squad"
+UntilFirstClear = true
+Difficulties = [4]
+[[VRFW.MatchChallenge.Require]]
+Every = { Element = "earth" }
+
+[[VRFW.MatchChallenge]]
+Name = "VictoryRoadDeluxe.OnlyWood"
+Title = "chronicle_deluxe_mc_only_wood"
+Scope = "squad"
+UntilFirstClear = true
+Difficulties = [4]
+[[VRFW.MatchChallenge.Require]]
+Every = { Element = "wood" }
+
+[[VRFW.MatchChallenge]]
+Name = "VictoryRoadDeluxe.OnlyWind"
+Title = "chronicle_deluxe_mc_only_wind"
+Scope = "squad"
+UntilFirstClear = true
+Difficulties = [4]
+[[VRFW.MatchChallenge.Require]]
+Every = { Element = "wind" }
+
+[[VRFW.MatchChallenge]]
+Name = "VictoryRoadDeluxe.OnlyFire"
+Title = "chronicle_deluxe_mc_only_fire"
+Scope = "squad"
+UntilFirstClear = true
+Difficulties = [4]
+[[VRFW.MatchChallenge.Require]]
+Every = { Element = "fire" }
+
+# the line-up this match plays when the club cannot field its challenge (docs/framework/match-challenge.md, supplied squad)
+[[VRFW.GameRival]]
+Game = "vrfw_chain_match_ie1_sonny_02"
+Difficulties = [1]
+OwnTeam = "VictoryRoadDeluxe.ct_wk_the_mountains"
+OwnLevel = 45
+
+# the line-up this match plays when the club cannot field its challenge (docs/framework/match-challenge.md, supplied squad)
+[[VRFW.GameRival]]
+Game = "vrfw_chain_match_ie1_sonny_07"
+Difficulties = [1]
+OwnTeam = "VictoryRoadDeluxe.ct_wk_the_woods"
+OwnLevel = 72
+
+# the line-up this match plays when the club cannot field its challenge (docs/framework/match-challenge.md, supplied squad)
+[[VRFW.GameRival]]
+Game = "vrfw_chain_match_ie1_sonny_11"
+Difficulties = [1]
+OwnTeam = "VictoryRoadDeluxe.ct_wk_the_windies"
+OwnLevel = 40
+
+# the line-up this match plays when the club cannot field its challenge (docs/framework/match-challenge.md, supplied squad)
+[[VRFW.GameRival]]
+Game = "vrfw_chain_match_ie1_sonny_16"
+Difficulties = [1]
+OwnTeam = "VictoryRoadDeluxe.ct_wk_the_fires"
+OwnLevel = 65
+
+# no in-match drops in this chain's matches (the rewards are the end-of-match win prizes above)
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_ie1_sonny_01"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_ie1_sonny_02"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_ie1_sonny_03"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_ie1_sonny_04"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_ie1_sonny_05"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_ie1_sonny_06"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_ie1_sonny_07"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_ie1_sonny_08"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_ie1_sonny_09"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_ie1_sonny_10"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_ie1_sonny_11"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_ie1_sonny_12"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_ie1_sonny_13"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_ie1_sonny_14"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_ie1_sonny_15"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_ie1_sonny_16"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_ie1_sonny_17"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_ie1_sonny_18"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"

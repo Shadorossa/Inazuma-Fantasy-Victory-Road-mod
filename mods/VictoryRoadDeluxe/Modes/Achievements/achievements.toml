@@ -1,0 +1,126 @@
+type = "VRFW.Achievement"
+# The achievements: each shows its SD figure (Characters/MenuPoses/Models/IESD/Models/Figures) on the pedestal of its difficulty (difficulties.toml).
+schema = 1
+
+[[add]]
+id = "legendary_battles"
+category = "evt_achievement_category_chronicle"
+order = 1
+title = "evt_achievement_legendary_battles_title"
+description = "evt_achievement_legendary_battles_description"
+progress = "evt_achievement_legendary_battles_progress"
+figure = "VictoryRoadDeluxe.sd490223200"
+difficulty = "sss"
+on = "script:signal:VRFW.match_result"
+outcome = "win"
+games = ["^fbtl_cro%d+_legend_IE%d_", "^fbtl_cro%d+_legend_GO%d_"]
+option = "VictoryRoadDeluxe.rival_difficulty"
+option_value = 5
+
+[[add]]
+id = "every_move_mastered"
+category = "evt_achievement_category_techniques"
+order = 75
+title = "evt_achievement_every_move_mastered_title"
+description = "evt_achievement_every_move_mastered_description"
+progress = "evt_achievement_every_move_mastered_progress"
+figure = "VictoryRoadDeluxe.sd490214800"
+difficulty = "ss"
+on = "script:signal:VictoryRoadDeluxe.learnable_moves_at_top"
+progress_state = "VictoryRoadDeluxe.learnable_moves_at_top"
+goal_state = "VictoryRoadDeluxe.learnable_moves"
+
+[[add]]
+id = "welcome_to_fantasy"
+category = "evt_achievement_category_club"
+order = 2
+title = "evt_achievement_welcome_to_fantasy_title"
+description = "evt_achievement_welcome_to_fantasy_description"
+progress = "evt_achievement_welcome_to_fantasy_progress"
+figure = "VictoryRoadDeluxe.sd490000100"
+difficulty = "e"
+on = "save:slot_load"
+
+# 2026-11-20 (owner order, agent achv6): six more achievements; the InazumaFantasy one is in
+# mods/InazumaFantasy/Achievements/achievements.toml.
+
+# A goal of the player's side in the last second of the last regular half, or in its added time (VRFW.match.period).
+[[add]]
+id = "last_second_goal"
+category = "evt_achievement_category_matches"
+order = 10
+title = "evt_achievement_last_second_goal_title"
+description = "evt_achievement_last_second_goal_description"
+figure = "VictoryRoadDeluxe.sd490204600"
+difficulty = "c"
+on = "match:goal:user"
+final_seconds = 1
+
+# Omega The Hand stops a shot on Mark Evans' birthday: the `birthday` of his own [[edit]] block (c01000010) in
+# Characters/Series/IE/, always read (the option row player_birthdays switches only the x2 stats).
+[[add]]
+id = "omega_hand_birthday"
+category = "evt_achievement_category_techniques"
+order = 80
+title = "evt_achievement_omega_hand_birthday_title"
+description = "evt_achievement_omega_hand_birthday_description"
+figure = "VictoryRoadDeluxe.sd490118200"
+difficulty = "d"
+on = "match:hissatsu_result:won"
+technique = "whk00690"
+day_of = { type = "VRFW.Character", rows = "edit", id = "c01000010", date = "birthday" }
+
+# Every Chronicle board match won once, any difficulty: the board pieces of soccer_game_info (fbtl_croNN_NNN_*, the
+# legend matches left out: legendary_battles counts them), one piece counted once whichever of its games was won. Read
+# from the board's clears in the save (source chronicle_board), so the wins from before this achievement count.
+[[add]]
+id = "every_chronicle_match"
+category = "evt_achievement_category_chronicle"
+order = 3
+title = "evt_achievement_every_chronicle_match_title"
+description = "evt_achievement_every_chronicle_match_description"
+progress = "evt_achievement_every_chronicle_match_progress"
+figure = "VictoryRoadDeluxe.sd490048500"
+difficulty = "s"
+on = "script:signal:VRFW.match_result"
+outcome = "win"
+games = ["^fbtl_cro%d+_%d+_%d+$"]
+games_group = "^(fbtl_cro%d+_%d+)_"
+source = "chronicle_board"
+
+# Every Chronicle board match won in the Deluxe battle (difficulty row 10, the Chronicle folders (`<kind>/Chronicle/`) options.toml HeroicaPlus)
+# with rank S or better (the route ranks of [defaults.match_rank]); the ranked win signal VRFW.match_rank, and the best
+# rank the save keeps per board row (source chronicle_board) for the wins from before this achievement. Its reward
+# (owner 2026-11-23): Byron Love's «Momento» card (Characters/Rarities/MomentCards/byron_love_chaos_break.toml), signed once.
+[[add]]
+id = "deluxe_battle_all_s"
+category = "evt_achievement_category_chronicle"
+order = 4
+title = "evt_achievement_deluxe_battle_all_s_title"
+description = "evt_achievement_deluxe_battle_all_s_description"
+progress = "evt_achievement_deluxe_battle_all_s_progress"
+figure = "VictoryRoadDeluxe.sd490208600"
+difficulty = "sss"
+on = "script:signal:VRFW.match_rank"
+outcome = "win"
+match_difficulties = [10]
+rank_at_least = "S"
+games = ["^fbtl_cro%d+_%d+_%d+$"]
+games_group = "^(fbtl_cro%d+_%d+)_"
+source = "chronicle_board"
+reward_cards = { c01001900_moment_card = 1 }                   # Byron Love (Momento, Chaos Break), at level 1
+
+# One Deluxe battle won with rank Z or better (also read from the best ranks the save keeps, source chronicle_board).
+[[add]]
+id = "deluxe_battle_rank_z"
+category = "evt_achievement_category_chronicle"
+order = 5
+title = "evt_achievement_deluxe_battle_rank_z_title"
+description = "evt_achievement_deluxe_battle_rank_z_description"
+figure = "VictoryRoadDeluxe.sd490218600"
+difficulty = "s"
+on = "script:signal:VRFW.match_rank"
+outcome = "win"
+match_difficulties = [10]
+rank_at_least = "Z"
+source = "chronicle_board"

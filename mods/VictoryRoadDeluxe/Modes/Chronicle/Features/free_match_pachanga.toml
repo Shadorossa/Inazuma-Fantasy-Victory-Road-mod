@@ -1,0 +1,13 @@
+type = "VRFW.Game.Code"
+read_order = "Chronicle"
+schema = 2
+
+# (free match game, class) -> { friendly, friendly_active_team, game, difficulty } of the declared pachanga (scripts\free_match_pachanga.lua)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_FREE_MATCH_PACHANGA_ARM"
+handler = "VictoryRoadDeluxe.FreeMatchPachangaArm"
+
+# (free match team id) -> the id of its five-a-side team, or nil (the [[VRFW.FormationFitTeams]] rule of content\teams, scripts\free_match_pachanga.lua)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_FREE_MATCH_PACHANGA_FIVE"
+handler = "VictoryRoadDeluxe.FreeMatchPachangaFive"

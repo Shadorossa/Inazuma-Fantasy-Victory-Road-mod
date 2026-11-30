@@ -1,0 +1,12 @@
+type = "VRFW.Shop"
+read_order = "SDSeries"
+schema = 2
+# Freeze Punch's manual in the Special Moves shop, like the other moves this mod adds (Shop/cat_flash.toml).
+
+[[edit]]
+id = "VictoryRoadDeluxe.technique_shop"
+
+[[edit.entry]]
+technique = "VictoryRoadDeluxe.freeze_punch"  # Despeje helado: punch, its base's top power (Despeje de fuego, 320 at the time of writing)
+price = 4  # the shop's power price curve at 320, between its anchors 300 -> 3 and 360 -> 6 (Items/Shops/Shop/shops.toml, [add.price.power])
+currency = "tk_bb000001"

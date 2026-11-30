@@ -1,0 +1,188 @@
+type = "VRFW.Image"
+# The trophy room's pieces (VictoryRoadDeluxe achievements, plan docs/plans/mods/victoryroaddeluxe-achievements-trophy-room.md §4),
+# cut from the owner-approved sketch f6f: no text, no figure and no pad glyph is painted (the screen writes them as layers).
+# Built assets, git-ignored and shipped as frozen assets (tools/VictoryRoadDeluxe/achievements_room_frozen_assets.tsv), made by the scratch repo's
+# research/scripts/achievements_room_art.py. Positions are the sketch's, in its hall box (1232 x 864).
+schema = 1
+
+# origin (0, 0) in the hall box
+[[VRFW.ImageTexture]]
+atlas = "#/menu/220_img/victoryroaddeluxe_trophy_room/victoryroaddeluxe_trophy_room.g4tx"
+id = "trophy_room_back_wall"
+png = "trophy_room_back_wall.png"
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/220_img/victoryroaddeluxe_trophy_room/victoryroaddeluxe_trophy_room.g4tx"
+id = "trophy_room_back_wall"
+texture = "trophy_room_back_wall"
+x = 0
+y = 0
+size = [1232, 460]
+
+# origin (0, 460) in the hall box
+[[VRFW.ImageTexture]]
+atlas = "#/menu/220_img/victoryroaddeluxe_trophy_room/victoryroaddeluxe_trophy_room.g4tx"
+id = "trophy_room_floor"
+png = "trophy_room_floor.png"
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/220_img/victoryroaddeluxe_trophy_room/victoryroaddeluxe_trophy_room.g4tx"
+id = "trophy_room_floor"
+texture = "trophy_room_floor"
+x = 0
+y = 0
+size = [1232, 404]
+
+# centred on a back-row place, sketch centre y 400 of the screen
+[[VRFW.ImageTexture]]
+atlas = "#/menu/220_img/victoryroaddeluxe_trophy_room/victoryroaddeluxe_trophy_room.g4tx"
+id = "trophy_room_wall_pool"
+png = "trophy_room_wall_pool.png"
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/220_img/victoryroaddeluxe_trophy_room/victoryroaddeluxe_trophy_room.g4tx"
+id = "trophy_room_wall_pool"
+texture = "trophy_room_wall_pool"
+x = 0
+y = 0
+size = [156, 384]
+
+# centred under a place on the floor (sketch: back row y 635, front row y 900, 0.22 strength)
+[[VRFW.ImageTexture]]
+atlas = "#/menu/220_img/victoryroaddeluxe_trophy_room/victoryroaddeluxe_trophy_room.g4tx"
+id = "trophy_room_floor_pool"
+png = "trophy_room_floor_pool.png"
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/220_img/victoryroaddeluxe_trophy_room/victoryroaddeluxe_trophy_room.g4tx"
+id = "trophy_room_floor_pool"
+texture = "trophy_room_floor_pool"
+x = 0
+y = 0
+size = [232, 68]
+
+# top centre at the ceiling (screen y 252), bottom on the back-row pedestal base; stretch it for the front row
+[[VRFW.ImageTexture]]
+atlas = "#/menu/220_img/victoryroaddeluxe_trophy_room/victoryroaddeluxe_trophy_room.g4tx"
+id = "trophy_room_light_cone"
+png = "trophy_room_light_cone.png"
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/220_img/victoryroaddeluxe_trophy_room/victoryroaddeluxe_trophy_room.g4tx"
+id = "trophy_room_light_cone"
+texture = "trophy_room_light_cone"
+x = 0
+y = 0
+size = [200, 388]
+
+# back row; the base sprite's bottom stands at pixel (103, 11) of this picture
+[[VRFW.ImageTexture]]
+atlas = "#/menu/220_img/victoryroaddeluxe_trophy_room/victoryroaddeluxe_trophy_room.g4tx"
+id = "trophy_room_pedestal_tall"
+png = "trophy_room_pedestal_tall.png"
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/220_img/victoryroaddeluxe_trophy_room/victoryroaddeluxe_trophy_room.g4tx"
+id = "trophy_room_pedestal_tall"
+texture = "trophy_room_pedestal_tall"
+x = 0
+y = 0
+size = [208, 200]
+
+# front row; the base sprite's bottom stands at pixel (130, 14) of this picture
+[[VRFW.ImageTexture]]
+atlas = "#/menu/220_img/victoryroaddeluxe_trophy_room/victoryroaddeluxe_trophy_room.g4tx"
+id = "trophy_room_pedestal_low"
+png = "trophy_room_pedestal_low.png"
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/220_img/victoryroaddeluxe_trophy_room/victoryroaddeluxe_trophy_room.g4tx"
+id = "trophy_room_pedestal_low"
+texture = "trophy_room_pedestal_low"
+x = 0
+y = 0
+size = [260, 132]
+
+# left doorway, origin (0, 164) in the hall box; flip it for the right one
+[[VRFW.ImageTexture]]
+atlas = "#/menu/220_img/victoryroaddeluxe_trophy_room/victoryroaddeluxe_trophy_room.g4tx"
+id = "trophy_room_door_lit"
+png = "trophy_room_door_lit.png"
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/220_img/victoryroaddeluxe_trophy_room/victoryroaddeluxe_trophy_room.g4tx"
+id = "trophy_room_door_lit"
+texture = "trophy_room_door_lit"
+x = 0
+y = 0
+size = [156, 348]
+
+# left doorway, origin (27, 201) in the hall box; flip it for the right one
+[[VRFW.ImageTexture]]
+atlas = "#/menu/220_img/victoryroaddeluxe_trophy_room/victoryroaddeluxe_trophy_room.g4tx"
+id = "trophy_room_door_dark"
+png = "trophy_room_door_dark.png"
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/220_img/victoryroaddeluxe_trophy_room/victoryroaddeluxe_trophy_room.g4tx"
+id = "trophy_room_door_dark"
+texture = "trophy_room_door_dark"
+x = 0
+y = 0
+size = [128, 264]
+
+# over the doorway, origin (40, 157) in the hall box (left door)
+[[VRFW.ImageTexture]]
+atlas = "#/menu/220_img/victoryroaddeluxe_trophy_room/victoryroaddeluxe_trophy_room.g4tx"
+id = "trophy_room_plaque_lit"
+png = "trophy_room_plaque_lit.png"
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/220_img/victoryroaddeluxe_trophy_room/victoryroaddeluxe_trophy_room.g4tx"
+id = "trophy_room_plaque_lit"
+texture = "trophy_room_plaque_lit"
+x = 0
+y = 0
+size = [104, 32]
+
+# over the doorway, origin (40, 157) in the hall box (left door)
+[[VRFW.ImageTexture]]
+atlas = "#/menu/220_img/victoryroaddeluxe_trophy_room/victoryroaddeluxe_trophy_room.g4tx"
+id = "trophy_room_plaque_dark"
+png = "trophy_room_plaque_dark.png"
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/220_img/victoryroaddeluxe_trophy_room/victoryroaddeluxe_trophy_room.g4tx"
+id = "trophy_room_plaque_dark"
+texture = "trophy_room_plaque_dark"
+x = 0
+y = 0
+size = [104, 32]
+
+# around the focused back-row place (the screen scales it for the front row)
+[[VRFW.ImageTexture]]
+atlas = "#/menu/220_img/victoryroaddeluxe_trophy_room/victoryroaddeluxe_trophy_room.g4tx"
+id = "trophy_room_focus_frame"
+png = "trophy_room_focus_frame.png"
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/220_img/victoryroaddeluxe_trophy_room/victoryroaddeluxe_trophy_room.g4tx"
+id = "trophy_room_focus_frame"
+texture = "trophy_room_focus_frame"
+x = 0
+y = 0
+size = [164, 340]
+
+# over the figure of a place with a claim waiting
+[[VRFW.ImageTexture]]
+atlas = "#/menu/220_img/victoryroaddeluxe_trophy_room/victoryroaddeluxe_trophy_room.g4tx"
+id = "trophy_room_claim_badge"
+png = "trophy_room_claim_badge.png"
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/220_img/victoryroaddeluxe_trophy_room/victoryroaddeluxe_trophy_room.g4tx"
+id = "trophy_room_claim_badge"
+texture = "trophy_room_claim_badge"
+x = 0
+y = 0
+size = [116, 28]

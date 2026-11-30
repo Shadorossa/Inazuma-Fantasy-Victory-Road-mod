@@ -1,0 +1,251 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 2
+
+language = "en"
+
+
+# Source: wiki_teams_build.py (old Inazuma Fantasy tool, removed 2026-11-12) The Mountains (IE, «Sonny Raimon's route» #7; report status: missing).
+[[add]]
+id = "ct_wk_the_mountains"
+key = "evt_ct_wk_the_mountains"
+based_on = "tm_cro_ie1_1320"
+kit = 0x57538E36  # Team Garcildo Kit: the closest Victory Road kit to the original Symmetry Wear (away) (research/build/taisen_route_kits.tsv).
+level = 55
+series = "IE3"
+roster = "exact"
+name.es = "Montañeros"
+name.en = "The Mountains"
+name.ja = "ザ・マウンテンズ"
+name.fr = "The Mountains"
+name.de = "The Mountains"
+name.it = "The Mountains"
+name.pt = "The Mountains"
+name.zh_hans = "The Mountains"
+name.zh_hant = "The Mountains"
+short.es = "Montañeros"
+short.en = "The Mountains"
+short.ja = "ザ・マウンテンズ"
+short.fr = "The Mountains"
+short.de = "The Mountains"
+short.it = "The Mountains"
+short.pt = "The Mountains"
+short.zh_hans = "The Mountains"
+short.zh_hant = "The Mountains"
+emblem = "VictoryRoadDeluxe.ct_wk_the_mountains"
+
+[[add.member]]
+slot = 0
+card = 0xCD8C35F3  # Talal Hamad
+rarity_step = 1
+number = 1
+moves = ["whk00560", "whk00100", "whk00140", "whd00630"]  # Storm Rider, Tornado Catch, Whirlwind, Power Charge
+
+[[add.member]]
+slot = 1
+card = 0xF297F4DE  # Mark Hillvalley
+rarity_step = 1
+number = 2
+moves = ["whd00320", "whd00180", "whd00040", "whk00230"]  # Supreme Spin, Harvest, Earthquake, Infinite Wall
+
+[[add.member]]
+slot = 2
+card = 0x7BD1DABC  # Walter Mountain
+rarity_step = 1
+number = 3
+moves = ["who00390", "who00110", "whd00570", "whd00680"]  # Mole Shuffle, Super Armadillo, Ground Quake, The Mountain
+
+[[add.member]]
+slot = 3
+card = 0x9A14F842  # Jamila Wali
+rarity_step = 1
+number = 4
+moves = ["whd00580", "whd00390", "who00210", "whs00210"]  # Desert Blast, Double Cyclone, Foul Offence, Cross Drive
+
+[[add.member]]
+slot = 4
+card = 0xBC14082E  # Homer Grower
+rarity_step = 1
+number = 5
+moves = ["who00170", "whd00220", "whd00580", "who00180"]  # Mole Fake, About Face, Desert Blast, Whirlwind Cut
+
+[[add.member]]
+slot = 5
+card = 0x47398A93  # Tom Walters
+rarity_step = 1
+number = 6
+captain = true
+moves = ["whs00250", "who00030", "whs00300", "who00490"]  # Run Ball Run, Whirlwind Twister, Shine Drive, Kangaroo Kick
+
+[[add.member]]
+slot = 6
+card = 0x959B463C  # Grengo
+rarity_step = 1
+number = 7
+moves = ["who00410", "whs00650"]  # Warp Drive, Gungnir
+
+[[add.member]]
+slot = 7
+card = 0x9F5BEEC7  # Derek Rabson
+rarity_step = 1
+number = 8
+moves = ["who00170", "whd00600", "whs00530"]  # Mole Fake, Gravestone, Kung Fu Fighting
+
+[[add.member]]
+slot = 8
+card = 0x8149775A  # Sung-Jin Noh
+rarity_step = 1
+number = 9
+moves = ["who00460", "who00030"]  # Flame Veil, Whirlwind Twister
+
+[[add.member]]
+slot = 9
+player = "c03030910"  # Phillip Owen
+rarity_step = 1
+number = 10
+moves = ["whs01140", "who00040", "who00370", "who00270"]  # Paladin Strike, Illusory Ball, Lightning Bolt, Gale Dash
+
+[[add.member]]
+slot = 10
+card = 0x5D99D53B  # Raffaele Generani
+rarity_step = 1
+number = 11
+moves = ["whs00200", "whd00050", "whs00280"]  # Freeze Shot, Quick Draw, Reflect Buster
+
+[[add.member]]
+slot = 11
+card = 0x58D6C3BE  # Indigo Lazuli
+rarity_step = 1
+number = 12
+moves = ["whk00120", "whk00410", "whd00460"]  # Full Power Shield, Wormhole, Road Roller
+
+[[add.member]]
+slot = 12
+card = 0x03B7BD8D  # Maurice Badgame
+rarity_step = 1
+number = 13
+moves = ["whd00010", "who00450", "whd00620", "whk00280"]  # The Wall, Big Fan, Iron Wall, Table-Turner
+
+[[add.member]]
+slot = 13
+card = 0x0E20385B  # Sean Snowfield
+rarity_step = 1
+number = 14
+moves = ["whd00220", "who00490", "whd00200"]  # About Face, Kangaroo Kick, Mega Quake
+
+[[add.member]]
+slot = 14
+card = 0x23C6A973  # Maston Color
+rarity_step = 1
+number = 15
+moves = ["who00240", "whd00360", "who00390"]  # Magic, Super Sumo Stomp, Mole Shuffle
+
+[[add.member]]
+slot = 15
+card = 0x0B31AB2F  # Theodor Ulrich
+rarity_step = 1
+number = 16
+moves = ["who00070", "whs01170", "whk00650", "whd00620"]  # Scorching Tackle, Gunshot, The Stinger, Iron Wall
+
+# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
+[[edit]]
+id = "ct_wk_the_mountains"
+card_moves = 4
+
+# Variant ie1_sonny_l07 of this team (joined from ie1_sonny_l07_The_Mountains.toml, 2026-11-29)
+# l07: DS PracticeGame1 record 70 «Montañeros» Lv 55 (IE1; the tile played the IE3 line-up of ct_wk_the_mountains before 2026-11-24)
+[[add]]
+id = "ie1_sonny_l07"
+based_on = "VictoryRoadDeluxe.ct_wk_the_mountains"
+same_as = "VictoryRoadDeluxe.ct_wk_the_mountains"
+roster = "exact"
+series = "IE1"
+kit = 0x57538E36  # Team Garcildo Kit: the closest Victory Road kit to the original Symmetry Wear (away) (research/build/taisen_route_kits.tsv).
+
+[[add.member]]
+slot = 0
+player = "c01001810"  # Paul Siddon
+number = 1
+captain = true
+level_offset = 10
+moves = ["whk00200", "whk00170", "whd00010", "whd00100"]  # Tsunami Wall, Gigant Wall, The Wall, Sumo Stomp
+levels = [1, 1, 1, 80]
+
+[[add.member]]
+slot = 1
+player = "c01001050"  # Spencer Gates
+number = 2
+moves = ["whs00270", "whd00080", "whd00040", "whk00070"]  # Utter Gutsiness Bat, Fake Ball, Earthquake, Sliding Goal
+levels = [1, 1, 30, 80]
+
+[[add.member]]
+slot = 2
+player = "c01000650"  # Leonard O'Shea
+number = 3
+level_offset = 3
+moves = ["who00110", "whd00110", "whk00060", "whs00250"]  # Super Armadillo, Horn Train, Counter Strike, Run Ball Run
+levels = [1, 1, 40, 66]
+
+[[add.member]]
+slot = 3
+player = "c01001420"  # Seward Hayseed
+number = 4
+level_offset = 4
+moves = ["whd00220", "whs00290", "who00030", "whs00250"]  # About Face, Kung Fu Header, Whirlwind Twister, Run Ball Run
+levels = [1, 37, 44, 73]
+
+[[add.member]]
+slot = 4
+player = "c01001440"  # Mark Hillvalley
+number = 5
+level_offset = 4
+moves = ["whd00180", "who00060", "whd00100", "whk00230"]  # Harvest, Rolling Hell, Sumo Stomp, Infinite Wall
+levels = [1, 39, 58, 99]
+
+[[add.member]]
+slot = 5
+player = "c01001490"  # Tom Walters
+number = 6
+level_offset = 4
+moves = ["whs00250", "who00030", "who00170", "whs00300"]  # Run Ball Run, Whirlwind Twister, Mole Fake, Shine Drive
+levels = [1, 1, 50, 75]
+
+[[add.member]]
+slot = 6
+player = "c01000510"  # Burt Wolf
+number = 7
+level_offset = 2
+moves = ["whs00090", "who00240", "who00120", "who00060"]  # Phantom Shot, Magic, Poison Fog, Rolling Hell
+levels = [1, 22, 38, 85]
+
+[[add.member]]
+slot = 7
+player = "c01001260"  # Phil Wingate
+number = 8
+moves = ["whd00060", "who00160", "who00180", "whd00120"]  # Spider Web, Afterimage, Whirlwind Cut, Hurricane Arrows
+levels = [1, 1, 37, 95]
+
+[[add.member]]
+slot = 8
+player = "c01003150"  # Rory Boomer
+number = 9
+level_offset = 4
+moves = ["whd00020", "who00070", "whd00220", "whs00280"]  # Killer Slide, Scorching Tackle, About Face, Reflect Buster
+levels = [9, 28, 35, 66]
+
+[[add.member]]
+slot = 9
+player = "c01001930"  # Gus Heeley
+number = 10
+level_offset = 10
+moves = ["who00100", "whd00210", "whd00190", "whs00310"]  # Black Magic, Blade Attack, Divine Stamp, Divine Arrows
+levels = [1, 1, 57, 68]
+
+[[add.member]]
+slot = 10
+player = "c01003680"  # Chunk Gorman
+number = 11
+moves = ["whd00100", "who00140", "whs00360", "whs00280"]  # Sumo Stomp, Bewildered, Dirt Ball, Reflect Buster
+levels = [8, 16, 30, 89]

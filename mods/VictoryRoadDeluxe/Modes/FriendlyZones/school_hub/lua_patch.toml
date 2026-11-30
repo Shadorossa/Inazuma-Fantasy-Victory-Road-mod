@@ -1,0 +1,13 @@
+type = "VRFW.Game.LuaPatch"
+# The pachangas in the BasicQOL school hub (Menus/Scenes/school_pachangas.toml): setting_top_menu asks who stands in
+# the school before the map loads (one player NPC per open friendly); the field HUD runs the talk to one of them (the
+# question, then his friendly's match).
+schema = 1
+
+[[add]]
+script = "setting_top_menu"
+folder = "setting_top_menu"
+
+[[add]]
+script = "rpg_info_window"
+folder = "rpg_info_window"

@@ -1,0 +1,201 @@
+type = "VRFW.Effect"
+schema = 1
+# Escudo matrix's cut-in (Full Power Shield's event ev63_00120_1 copied as ev63_86894_1): the shield object
+# ev63001200 in matrix green (ev630012ec), the keeper's body aura and the ball aura recoloured to match.
+
+[[VRFW.EffectEventCommand]]
+args = ["c00<TYPE><NO>_s00_p<VARIATION>", "body_aura_full_power_shield"]
+command = "CMD_C3FB5CC5"
+event = "ev63_86894_1"
+list = "eff"
+set = ["c00<TYPE><NO>_s00_p<VARIATION>", "body_aura_full_power_shield_matrix_shield"]
+
+[[VRFW.EffectEventCommand]]
+args = ["b000001_s00_p<VARIATION>", "ball_aura_out5_<BALL_AURA>"]
+command = "CMD_C3FB5CC5"
+event = "ev63_86894_1"
+list = "eff"
+set = ["b000001_s00_p<VARIATION>", "ball_aura_out5_matrix_shield_<BALL_AURA>"]
+
+[[VRFW.EffectEventCommand]]
+args = ["ev63001200"]
+command = "CMD_799A1EBA"
+event = "ev63_86894_1"
+list = "eff"
+set = ["ev63001200", "common/effect/event/ev63/ev630012ec/ev630012ec.objbin"]
+
+[[VRFW.EffectRecolor]]
+aura = "body_aura_full_power_shield"
+color = [[0.0, 0.9, 1.0, 0.9, 0.0]]
+colorize = 0.75
+copy = "body_aura_full_power_shield_matrix_shield"
+hue = 120.0
+mode = "set"
+rim = [[0.0, 1.0, 2.0, 1.0, 1.0]]
+
+[[VRFW.EffectRecolor]]
+aura = "ball_aura_out5_<BALL_AURA>"
+colorize = 0.75
+copy = "ball_aura_out5_matrix_shield_<BALL_AURA>"
+hue = 120.0
+mode = "set"
+
+[[VRFW.EffectRecolor]]
+colorize = 0.75
+copy = "ev630012ec"
+hue = 120.0
+mode = "set"
+object = "ev63001200"
+particles = true
+vertex_colors = "all"
+
+[[VRFW.EffectRecolor.tint]]
+material = "Effect_BallAura1_02"
+rgb = [1.0, 1.0, 1.0]
+
+[[VRFW.EffectRecolor.tint]]
+material = "Effect_BallAura1_03"
+rgb = [1.0, 1.0, 1.0]
+
+[[VRFW.EffectRecolor.tint]]
+material = "Effect_BallAura1_04"
+rgb = [1.0, 1.0, 1.0]
+
+[[VRFW.EffectRecolor.tint]]
+material = "Effect_BallAura1_07"
+rgb = [1.0, 1.0, 1.0]
+
+[[VRFW.EffectRecolor.tint]]
+material = "Effect_BallAura1_11"
+rgb = [1.0, 1.0, 1.0]
+
+[[VRFW.EffectRecolor.tint]]
+material = "Effect_BallAura1_12"
+rgb = [1.0, 1.0, 1.0]
+
+[[VRFW.EffectRecolor.tint]]
+material = "Effect_T1_33"
+rgb = [0.034, 0.445, 0.0]
+
+[[VRFW.EffectRecolor.tint]]
+material = "Effect_T3Threshold_11"
+rgb = [1.0, 1.0, 1.0]
+
+[[VRFW.EffectRecolor.tint]]
+material = "MA_mat_aura_4"
+rgb = [0.0, 0.0, 0.0]
+
+[[VRFW.EffectRecolor.tint]]
+material = "MA_mat_aura_9"
+rgb = [0.0, 0.0, 0.0]
+
+[VRFW.EffectRecolor.images]
+KeeperHit_03 = "matrix_shield/KeeperHit_03.png"
+KeeperHit_05 = "matrix_shield/KeeperHit_05.png"
+ev63001200_01 = "matrix_shield/ev63001200_01.png"
+ev63001200_02 = "matrix_shield/ev63001200_02.png"
+ev63001200_03 = "matrix_shield/ev63001200_03.png"
+ev63001200_05 = "matrix_shield/ev63001200_05.png"
+ev63001200_11 = "matrix_shield/ev63001200_11.png"
+ev63001200_16 = "matrix_shield/ev63001200_16.png"
+ev63001200_18 = "matrix_shield/ev63001200_18.png"
+ev63001200_28 = "matrix_shield/ev63001200_28.png"
+ev63001200_37 = "matrix_shield/ev63001200_37.png"
+ev63001200_38 = "matrix_shield/ev63001200_38.png"
+ev63001200_39 = "matrix_shield/ev63001200_39.png"
+ev63001200_41 = "matrix_shield/ev63001200_41.png"
+ev63001200_42 = "matrix_shield/ev63001200_42.png"
+ev63001200_44 = "matrix_shield/ev63001200_44.png"
+
+[VRFW.EffectRecolor.per_texture.BallAura_01]
+
+[VRFW.EffectRecolor.per_texture.BallAura_02]
+
+[VRFW.EffectRecolor.per_texture.BallAura_03]
+
+[VRFW.EffectRecolor.per_texture.BallAura_04]
+
+[VRFW.EffectRecolor.per_texture.BallAura_05]
+
+[VRFW.EffectRecolor.per_texture.Jump_01]
+
+[VRFW.EffectRecolor.per_texture.Jump_02]
+
+[VRFW.EffectRecolor.per_texture.Jump_03]
+
+[VRFW.EffectRecolor.per_texture.Jump_04]
+
+[VRFW.EffectRecolor.per_texture.Jump_05]
+
+[VRFW.EffectRecolor.per_texture.KeeperHit_01]
+
+[VRFW.EffectRecolor.per_texture.KeeperHit_02]
+
+[VRFW.EffectRecolor.per_texture.KeeperHit_03]
+
+[VRFW.EffectRecolor.per_texture.KeeperHit_05]
+colorize = 0.75
+hue = 120.0
+mode = "set"
+
+[VRFW.EffectRecolor.per_texture.KeeperHit_Fake_parColor]
+
+[VRFW.EffectRecolor.per_texture.KeeperHit_Fake_parPos]
+
+[VRFW.EffectRecolor.per_texture.ev63001200_02]
+
+[VRFW.EffectRecolor.per_texture.ev63001200_05]
+
+[VRFW.EffectRecolor.per_texture.ev63001200_09]
+
+[VRFW.EffectRecolor.per_texture.ev63001200_11]
+colorize = 0.75
+hue = 120.0
+mode = "set"
+
+[VRFW.EffectRecolor.per_texture.ev63001200_15]
+colorize = 0.75
+hue = 120.0
+mode = "set"
+
+[VRFW.EffectRecolor.per_texture.ev63001200_16]
+colorize = 0.75
+hue = 120.0
+mode = "set"
+
+[VRFW.EffectRecolor.per_texture.ev63001200_18]
+colorize = 0.75
+hue = 120.0
+mode = "set"
+
+[VRFW.EffectRecolor.per_texture.ev63001200_20]
+
+[VRFW.EffectRecolor.per_texture.ev63001200_26]
+gradient = [[0.0, 0.25, 0.02, 0.0], [0.45, 0.95, 0.25, 0.02], [0.8, 1.0, 0.75, 0.15], [1.0, 1.0, 1.0, 0.85]]
+
+[VRFW.EffectRecolor.per_texture.ev63001200_27]
+
+[VRFW.EffectRecolor.per_texture.ev63001200_28]
+contrast = 1.15
+saturation = 0.0
+
+[VRFW.EffectRecolor.per_texture.ev63001200_37]
+
+[VRFW.EffectRecolor.per_texture.ev63001200_38]
+contrast = 1.15
+hue = 180.0
+mode = "shift"
+saturation = 0.0
+value = 2.0
+
+[VRFW.EffectRecolor.per_texture.ev63001200_39]
+contrast = 1.15
+saturation = 0.0
+
+[VRFW.EffectRecolor.per_texture.ev63001200_40]
+
+[VRFW.EffectRecolor.per_texture.ev63001200_41]
+
+[VRFW.EffectRecolor.per_texture.ev63001200_43]
+
+[VRFW.EffectRecolor.per_texture.ev63001200_44]

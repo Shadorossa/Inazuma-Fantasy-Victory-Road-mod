@@ -1,0 +1,77 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 2
+
+language = "en"
+
+
+# 〇Megane〇 A (IE2, «Hakuren's Coach's route #3»).
+[[add]]
+id = "ct_wk_megane_a"
+key = "evt_ct_wk_megane_a"
+based_on = "tm_cro_legend_ie1_04"
+level = 40
+series = "IE2"
+roster = "exact"
+member = [
+  { card = 0xCDAD0BCD, slot = 0, number = 1, rarity_step = 1 }, # Tokunaga = Randolph Lords (GK)
+  { card = 0x7F577E58, slot = 1, number = 2, rarity_step = 1 }, # Ootsuki = Heath Planner (DF)
+  { card = 0xE72BF3EC, slot = 2, number = 3, rarity_step = 1 }, # Sejima Itsuki = Izzy Island (DF)
+  { card = 0x0DF1B192, slot = 3, number = 4, rarity_step = 1 }, # Kureno (scout character) = Clara Tompkins (DF)
+  { card = 0x269FC5EC, slot = 4, number = 5, rarity_step = 1 }, # Oobe Shin = Victor Kind (MF)
+  { card = 0xCD87EDA5, slot = 5, number = 6, rarity_step = 1 }, # Asakura = Swithin Sainte (MF)
+  { card = 0x055C719C, slot = 6, number = 7, rarity_step = 1, captain = true }, # Megane Kakeru = William Glass (FW)
+  { card = 0x17DFAA92, slot = 7, number = 8, rarity_step = 1 }, # Kaiou (scout character) = Bert Neptune (MF)
+  { card = 0xBADFCAC5, slot = 8, number = 9, rarity_step = 1 }, # Noberu Raito = Light Nobel (MF)
+  { card = 0xA245B60E, slot = 9, number = 10, rarity_step = 1 }, # Otomura Gakuya = Cadence Soundtown (MF)
+  { card = 0x9030F331, slot = 10, number = 11, rarity_step = 1 }, # Manga Moe = Mark Gambling (FW)
+]
+name.es = "Gafitas A"
+name.en = "Glasses A"
+name.ja = "〇メガネ〇Ａ"
+name.fr = "Glasses A"
+name.de = "Glasses A"
+name.it = "Glasses A"
+name.pt = "Glasses A"
+name.zh_hans = "Glasses A"
+name.zh_hant = "Glasses A"
+short.es = "Gafitas A"
+short.en = "Glasses A"
+short.ja = "〇メガネ〇Ａ"
+short.fr = "Glasses A"
+short.de = "Glasses A"
+short.it = "Glasses A"
+short.pt = "Glasses A"
+short.zh_hans = "Glasses A"
+short.zh_hant = "Glasses A"
+
+# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
+[[edit]]
+id = "ct_wk_megane_a"
+card_moves = 4
+
+# Variant ie2_rika_l05 of this team (joined from ie2_rika_l05_Glasses_A.toml, 2026-11-29)
+# l05: DS PracticeGame1B record 371 «Gafitas A» Lv 0 (no fixed level: the wiki's)
+[[add]]
+id = "ie2_rika_l05"
+based_on = "VictoryRoadDeluxe.ct_wk_megane_a"
+series = "IE2"
+same_as = "VictoryRoadDeluxe.ct_wk_megane_a"
+
+[[edit]]
+id = "ie2_rika_l05"
+member = [
+  { slot = 0, patch = true, moves = [0xE854ED56, 0x33ED6677, 0x3D4653B0, 0xB4757AB8], levels = [53, 71, 80, 93] },
+  { slot = 1, patch = true, moves = [0x55C71D2A, 0x3EC287DE, 0xF08DB620, 0xC7A9BB3A], levels = [58, 69, 76, 84] },
+  { slot = 2, patch = true, moves = [0x322F0C40, 0x245D62F1, 0x01DB04F5, 0x2B343D01], levels = [56, 72, 78, 90] },
+  { slot = 3, patch = true, moves = [0x6DD736DD, 0x01DB04F5, 0x27D9B69F, 0xB5B7108F], levels = [60, 66, 76, 83] },
+  { slot = 4, patch = true, moves = [0x01DB04F5, 0x520F1E48, 0x245D62F1, 0x4890FB67], levels = [41, 41, 66, 88] },
+  { slot = 5, patch = true, moves = [0x01DB04F5, 0x261BDCA8, 0xAC6D8A70, 0x2B343D01], levels = [57, 70, 83, 92] },
+  { slot = 6, patch = true, moves = [0x0F703132, 0x245D62F1, 0x7577A26A], levels = [70, 115, 139] },
+  { slot = 7, patch = true, moves = [0x1F0836D6, 0x261BDCA8, 0xDCF43422, 0xB4B4D106], levels = [54, 62, 71, 84] },
+  { slot = 8, patch = true, moves = [0x3663DB4C, 0xACAC21CE, 0x6B1CF436], levels = [41, 66, 77] },
+  { slot = 9, patch = true, moves = [0x7A67325B, 0x3EC287DE, 0x01DB04F5, 0xDD365E15], levels = [41, 73, 80, 90] },
+  { slot = 10, patch = true, moves = [0x6B1CF436, 0x3663DB4C, 0x33ED6677, 0x7EEA4EE9], levels = [41, 41, 61, 78] },
+]

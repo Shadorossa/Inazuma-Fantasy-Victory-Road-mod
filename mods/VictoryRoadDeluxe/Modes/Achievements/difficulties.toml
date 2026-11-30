@@ -1,0 +1,87 @@
+type = "VRFW.Achievement"
+# The difficulty grades of the achievements: E easiest to SSS hardest, each on its SD pedestal (Characters/MenuPoses/Models/IESD/Models/Pedestals); top = the built pedestal's height (0.1512 m: the models are built at scale 0.126, a figure taller than its cubby smaller).
+schema = 1
+# `reward`: what each achievement of the grade gives besides its figure (an achievement's own `reward` replaces it),
+# paid once per save slot (owner 2026-11-19; amounts to be tuned by the owner).
+# `colour`: the grade letter's colour on the trophy room screen (tab, detail panel, legend, the collector rank of the
+# same letter); C to SSS from the owner-approved sketch (2026-11-23), E grey, D the cyan of its retail base; owner
+# tunables, matched against the base renders of the plan's wave W1.
+
+# A locked achievement's figure shows dark: its texture is redirected to the black copy shipped beside it
+# (Characters/MenuPoses/Models/IESD/Models/Figures/<figure>/dark/, written by the scratch repo's write_dark_figures.py).
+[[silhouette]]
+id = "sd_figures"
+filter = "_waza/{name}/{name}.g4tx"
+key = "data/dx11/chr/_waza/{name}/dark/{name}.g4tx"
+
+[[difficulty]]
+id = "e"
+letter = "E"
+colour = [150, 150, 160]
+rank = 0
+pedestal = "VictoryRoadDeluxe.sd_pedestal_e"
+top = 0.1512
+reward = { tk_bb000001 = 20, tk_hr000008 = 5 }   # Passion Points, Friendship Points
+
+[[difficulty]]
+id = "d"
+letter = "D"
+colour = [40, 200, 210]
+rank = 1
+pedestal = "VictoryRoadDeluxe.sd_pedestal_d"
+top = 0.1512
+reward = { tk_bb000001 = 40, tk_hr000008 = 10 }   # Passion Points, Friendship Points
+
+[[difficulty]]
+id = "c"
+letter = "C"
+colour = [52, 176, 72]
+rank = 2
+pedestal = "VictoryRoadDeluxe.sd_pedestal_c"
+top = 0.1512
+reward = { tk_bb000001 = 80, tk_hr000008 = 20 }   # Passion Points, Friendship Points
+
+[[difficulty]]
+id = "b"
+letter = "B"
+colour = [40, 170, 224]
+rank = 3
+pedestal = "VictoryRoadDeluxe.sd_pedestal_b"
+top = 0.1512
+reward = { tk_bb000001 = 150, tk_hr000008 = 40 }   # Passion Points, Friendship Points
+
+[[difficulty]]
+id = "a"
+letter = "A"
+colour = [232, 200, 40]
+rank = 4
+pedestal = "VictoryRoadDeluxe.sd_pedestal_a"
+top = 0.1512
+reward = { tk_bb000001 = 300, tk_hr000008 = 80 }   # Passion Points, Friendship Points
+
+[[difficulty]]
+id = "s"
+letter = "S"
+colour = [70, 120, 240]
+rank = 5
+pedestal = "VictoryRoadDeluxe.sd_pedestal_s"
+top = 0.1512
+reward = { tk_bb000001 = 600, tk_hr000008 = 150 }   # Passion Points, Friendship Points
+
+[[difficulty]]
+id = "ss"
+letter = "SS"
+colour = [244, 134, 30]
+rank = 6
+pedestal = "VictoryRoadDeluxe.sd_pedestal_ss"
+top = 0.1512
+reward = { tk_bb000001 = 1200, tk_hr000008 = 300 }   # Passion Points, Friendship Points
+
+[[difficulty]]
+id = "sss"
+letter = "SSS"
+colour = [192, 76, 232]
+rank = 7
+pedestal = "VictoryRoadDeluxe.sd_pedestal_sss"
+top = 0.1512
+reward = { tk_bb000001 = 2500, tk_hr000008 = 600 }   # Passion Points, Friendship Points

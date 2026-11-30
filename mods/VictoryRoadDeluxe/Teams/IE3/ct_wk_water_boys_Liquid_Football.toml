@@ -1,0 +1,156 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 2
+
+language = "en"
+
+
+# Liquid Football (IE3 «Lucia's Ultimate Tournament», Team Ogre team 634): roster, kit and crest of the archived Chronicles Deluxe team.
+[[add]]
+id = "ct_wk_water_boys"
+key = "evt_ct_wk_water_boys"
+based_on = "tm_cro_ie3_1920"
+kit = 0x12758922  # Stormridge Kit: the closest Victory Road kit to the original Stream Wear (research/build/taisen_route_kits.tsv).
+level = 65
+series = "IE3"
+formation = 0xB8CD277B  # F-Ghost Dance (F-Danza Fantasma)
+roster = "exact"
+name.es = "Fútbol Líquido"
+name.en = "Liquid Football"
+name.it = "Gioco fluido"
+name.ja = "ウォーターボーイズ"
+name.fr = "Liquid Football"
+name.de = "Liquid Football"
+name.pt = "Liquid Football"
+name.zh_hans = "Liquid Football"
+name.zh_hant = "Liquid Football"
+short.es = "Fútbol Líquido"
+short.en = "Liquid Football"
+short.it = "Gioco fluido"
+short.ja = "ウォーターボーイズ"
+short.fr = "Liquid Football"
+short.de = "Liquid Football"
+short.pt = "Liquid Football"
+short.zh_hans = "Liquid Football"
+short.zh_hant = "Liquid Football"
+emblem = "VictoryRoadDeluxe.ct_wk_water_boys"
+
+[[add.member]]
+slot = 0
+card = 0xE3EE70B5  # Gene Whalon
+rarity_step = 1
+number = 1
+moves = ["whk00590", "whk00200", "who00490"]  # Barrier Reef, Tsunami Wall, Kangaroo Kick
+
+[[add.member]]
+slot = 1
+card = 0x5700BD47  # Hurley Kane
+rarity_step = 1
+number = 2
+moves = ["whs00460", "whd00490"]  # Tsunami Boost, Whale Guard
+
+[[add.member]]
+slot = 2
+card = 0x06EED112  # Wilson Fishman
+rarity_step = 1
+number = 3
+moves = ["whd00050", "whd00130", "whs00460", "who00470"]  # Quick Draw, Spinning Cut, Tsunami Boost, Water Veil
+
+[[add.member]]
+slot = 3
+card = 0xDB13629A  # Bill Mallard
+rarity_step = 1
+number = 4
+moves = ["who00320", "whd00240", "whs01130", "whd00490"]  # Bubble Gum, Land of Ice, Megalodon, Whale Guard
+
+[[add.member]]
+slot = 4
+card = 0xCAFA26E0  # Tommo Marrow
+rarity_step = 1
+number = 5
+moves = ["who00120", "whs00460", "whs01130", "who00610"]  # Poison Fog, Tsunami Boost, Megalodon, Dog Run
+
+[[add.member]]
+slot = 5
+card = 0xDF243851  # Gauge Diven
+rarity_step = 1
+number = 6
+moves = ["whd00080", "whs00460", "who00390", "whd00490"]  # Fake Ball, Tsunami Boost, Mole Shuffle, Whale Guard
+
+[[add.member]]
+slot = 6
+card = 0x5E16D903  # Algy Kelp
+rarity_step = 1
+number = 7
+moves = ["whs00460", "whd00090", "who00260", "who00470"]  # Tsunami Boost, Shadow Stitch, Invisible Fake, Water Veil
+
+[[add.member]]
+slot = 7
+card = 0xDE148BF4  # Fontaine Tapper
+rarity_step = 1
+number = 8
+moves = ["whs00150", "whs00140", "whs01130", "who00470"]  # Rolling Kick, Comet Shot, Megalodon, Water Veil
+
+[[add.member]]
+slot = 8
+card = 0x2B37FABD  # Dolph Hensen
+rarity_step = 1
+number = 9
+captain = true
+moves = ["whs01130", "whs00460", "whs01190"]  # Megalodon, Tsunami Boost, Mirage Shot
+
+[[add.member]]
+slot = 9
+card = 0xE525B25E  # Bryce Whitingale
+rarity_step = 1
+number = 10
+moves = ["whs00930", "who00200", "whs00850"]  # Northern Impact, Heaven's Time, Fire Blizzard
+
+[[add.member]]
+slot = 10
+card = 0x076444CE  # Jazzy Hedgeer
+rarity_step = 1
+number = 11
+moves = ["whs00460", "whd00340", "who00470"]  # Tsunami Boost, Volcano Cut, Water Veil
+
+[[add.member]]
+slot = 11
+card = 0x2A0FB7BB  # Pius Fisher
+rarity_step = 1
+number = 12
+moves = ["whk00590", "whd00070", "whk00200"]  # Barrier Reef, Cyclone, Tsunami Wall
+
+[[add.member]]
+slot = 12
+card = 0x1D20B8EE  # Blown
+rarity_step = 1
+number = 13
+moves = ["whs00500", "who00470", "who00290", "whs00930"]  # Astro Break, Water Veil, Aurora Dribble, Northern Impact
+
+[[add.member]]
+slot = 13
+card = 0x777D3499  # Alexis Watchorn
+rarity_step = 1
+number = 14
+moves = ["whs00460", "who00320", "whs00490", "whd00490"]  # Tsunami Boost, Bubble Gum, Rainbow Arc, Whale Guard
+
+[[add.member]]
+slot = 14
+card = 0x577843FE  # Norton Waters
+rarity_step = 1
+number = 15
+moves = ["whd00490", "whs00460", "whd00580"]  # Whale Guard, Tsunami Boost, Desert Blast
+
+[[add.member]]
+slot = 15
+card = 0xCBFF3D22  # Ace Breaker
+rarity_step = 1
+number = 16
+moves = ["whd00210", "who00140", "whs00460", "whs00990"]  # Blade Attack, Bewildered, Tsunami Boost, The Typhoon
+
+# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
+[[edit]]
+id = "ct_wk_water_boys"
+card_moves = 4

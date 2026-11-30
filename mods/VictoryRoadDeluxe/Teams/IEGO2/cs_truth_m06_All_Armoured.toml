@@ -1,0 +1,156 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 2
+
+language = "en"
+
+
+# Armadurizados (cs_05, 3DS team 12B95316; template tm_cro_legend_GO2_01)
+[[add]]
+id = "cs_truth_m06"
+key = "evt_cs_truth_m06"
+based_on = "tm_cro_legend_GO2_01"
+level = 119
+series = "GO2"
+kit = { home = "ARES_teikoku", flip = true }  # Royal Kit (Ares) worn with its away model: the closest Victory Road kit to the original Tanren Wear (research/build/taisen_route_kits.tsv).
+formation = 0xE9FA44E4  # F-Gar (F-Gar)
+roster = "exact"
+name.es = "Armadurizados"
+name.en = "All Armoured"
+name.fr = "All Armoured"
+name.de = "All Armoured"
+name.it = "All Armoured"
+name.pt = "All Armoured"
+name.ja = "オールアームズ"
+name.zh_hans = "All Armoured"
+name.zh_hant = "All Armoured"
+short.es = "Armadurizados"
+short.en = "All Armoured"
+short.fr = "All Armoured"
+short.de = "All Armoured"
+short.it = "All Armoured"
+short.pt = "All Armoured"
+short.ja = "オールアームズ"
+short.zh_hans = "All Armoured"
+short.zh_hant = "All Armoured"
+emblem = "VictoryRoadDeluxe.cs_truth_m06"
+
+[[add.member]]
+slot = 0
+player = "c05021010"  # Norimaru Gazen
+number = 1
+moves = ["whk01080", "whk01070"]  # Dust Devil, Jumping Whack
+rarity_step = 1
+captain = true  # the first player of the original line-up (the sources name no captain)
+
+[[add.member]]
+slot = 1
+player = "c05021830"  # Ayt Bee
+number = 2
+moves = ["whd01110", "whd00820", "who00680", "whd00980"]  # Acrobotics, Slice and Dice, Log Roll, Hyper-Swiper
+rarity_step = 1
+
+[[add.member]]
+slot = 2
+player = "c05020140"  # Goldie Lemmon
+number = 3
+moves = ["whd01060", "whs02240", "who00810"]  # Goopy Gloopy Goo, Dough Ray Me, Dance on Air
+rarity_step = 1
+
+[[add.member]]
+slot = 3
+player = "c04000030"  # Gabriel Garcia
+number = 4
+moves = ["whd00900", "who00430", "whd01020", "whd00720"]  # Mystic Mist, Southern Cross, Jungle Jam, Mystifying Mist
+rarity_step = 1
+
+[[add.member]]
+slot = 4
+player = "c05020460"  # Lima
+number = 5
+moves = ["who00940", "who00960", "whs01650"]  # Spin Out, Guided Collide, Sidewinder
+rarity_step = 1
+
+[[add.member]]
+slot = 5
+player = "c05023050"  # Yurkeh
+number = 6
+moves = ["who00740", "whs01070"]  # Easy Breezy, Odin Sword
+rarity_step = 1
+
+[[add.member]]
+slot = 6
+player = "c05023260"  # Katya Felis
+number = 7
+moves = ["who00980", "whd01070", "whs02060"]  # Eye of the Storm, Fire Drill, Cupid's Arrow
+rarity_step = 1
+
+[[add.member]]
+slot = 7
+player = "c05022710"  # Garreau
+number = 8
+moves = ["whs00650", "whd00820", "who00780"]  # Gungnir, Slice and Dice, Blast Mine
+rarity_step = 1
+
+[[add.member]]
+slot = 8
+player = "c05021910"  # Ough Cee
+number = 9
+moves = ["whs02120", "whs01470", "whs01510", "whs01180"]  # Twin Sun Smash, Doomsword Slash, Bouncing Bomb, Fireball Screw
+rarity_step = 1
+
+[[add.member]]
+slot = 9
+player = "c05023110"  # Yuh
+number = 10
+moves = ["whs00600", "who01070", "whd00240"]  # Legendary Wolf, Decoy Deploy, Land of Ice
+rarity_step = 1
+
+[[add.member]]
+slot = 10
+player = "c05023310"  # Kyon Canis
+number = 11
+moves = ["whs01400", "who00940", "whs01710"]  # Doom Spear, Spin Out, Snowstorm Leopard
+rarity_step = 1
+
+[[add.member]]
+slot = 11
+player = "c05022610"  # Feduhm
+number = 12
+moves = ["whk01130", "whk00830", "whk00020"]  # Rejection, Power Spike, Power Shield
+rarity_step = 1
+
+[[add.member]]
+slot = 12
+player = "c05022620"  # Tsync
+number = 13
+moves = ["whd00820", "who00670"]  # Slice and Dice, Pyrokinetic
+rarity_step = 1
+
+[[add.member]]
+slot = 13
+player = "c05023230"  # Djung Hamstah
+number = 14
+moves = ["whd01140", "whd01000", "who00960"]  # Particle Accelerator, Tesla Coil, Guided Collide
+rarity_step = 1
+
+[[add.member]]
+slot = 14
+player = "c05022860"  # Tzeikh
+number = 15
+moves = ["who01070", "whd00970", "who00870"]  # Decoy Deploy, Fractal Repeller, Acrobatic Keep
+rarity_step = 1
+
+[[add.member]]
+slot = 15
+player = "c05023100"  # Dekih
+number = 16
+moves = ["whs02330", "who00960"]  # Double Helix, Guided Collide
+rarity_step = 1
+
+# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
+[[edit]]
+id = "cs_truth_m06"
+card_moves = 4

@@ -1,0 +1,322 @@
+type = "VRFW.Team"
+read_order = "Chronicle"
+schema = 2
+language = "es"
+
+# The Victory Road saga's Taisen Route (owner 2026-11-25): the twelve retail legendary battles of the Victory Road
+# series (fbtl_cro09_legend_ORIGINAL_01-12, the game's own teams tm_cro_legend_ORIGINAL_01-12 at the games' level 99),
+# one match tile each, as the Ares and Orion legend boards. Play order (owner 2026-11-25: Solaria-Zeus last): the story
+# order of the schools whose players each team holds (West Manor, Northbright, Eastwind, Stormridge, Royal Academy,
+# Raimon; teams with no story player in the gaps), True Raimon Kings and Justicars, then Solaria-Zeus. Tile ids stay
+# mNN = legend game NN (the save: one character per tile in declaration order). The tiles' Taisen Route drops come
+# from the drops generator (taisen_route_drops_build.py).
+[[VRFW.RouteNode]]
+Name = "vr_chain_legend"
+Slot = 340  # extended slot (framework save, route-board.md §6)
+After = "fbtl_cro09_060_010"
+AfterWon = [1]  # its Cronica battle won (Raimon, the last match piece of the Victory Road saga)
+Beside = "fbtl_cro09_060_010"  # piece (10, 7): the pad by the riverside pitch
+Dir = "RD"  # a free side of the piece (move graph)
+Pos = [11.5, 5.5]  # on the Victory Road story map (routeMapType 2, tiles route_map_vRC): the town block right of Raimon's pad, checked on that art
+Fit = false  # the fit rule reads the main map's art only: this board is the Victory Road map
+Road = "none"  # the build draws roads on the main board only (route-board.md); the node stands on the map art
+Team = "tm_cro_victory_0600"
+TemplateGame = "fbtl_cro09_060_010"
+Difficulties = [4]  # cleared when every match of the chain is won
+Icon = "chain_vr_legend.png"  # Harper Evans (VR c11020010) gold bust (chain_icon_build.py --vr-bust c11020010 --era-kit)
+Chain = "vr_legend"
+Style = "chain"  # the chain nodes' placement rule (the part's options.toml)
+Title.es = "Leyendas de Victory Road"
+Title.en = "Victory Road Legends"
+Title.fr = "Légendes de Victory Road"
+Title.de = "Victory-Road-Legenden"
+Title.it = "Leggende di Victory Road"
+Title.pt = "Lendas de Victory Road"
+Title.ja = "ヴィクトリーロードの伝説の対戦"
+Title.zh_hans = "胜利之路传说"
+Title.zh_hant = "勝利之路傳說"
+
+# The chain's stadium as its board's background (owner 2026-11-21): the node's own match stadium (s01g001) seen from
+# above at its match's default light, the stands empty (chain_stadium_picture.py --map s01g001 --view 35,45,20,82).
+[VRFW.RouteNode.Walk]
+Game = "fbtl_cro09_060_010"  # the node's match: its stadium_map and its map_environment's hour
+Entry = [0.0, 0.0, -12.0, 0.0]  # 12 m into one half, facing the centre spot (facing 0 = +z)
+Point = [0.0, 0.0]  # the centre spot: the chain's host stands there
+Radius = 2.5  # the talk input works this close to him
+Npc = "c11020010"  # the chain icon's character, in his own clothes
+NpcFacing = 180  # toward the walker's entry
+Board = "overhead"  # the chain board over the stadium seen from above (the 2D board's angle)
+BoardSpacing = 7.0  # metres per column: every tile of the 7 x 3 hex board inside the visible area (chain_layout.rs overlay check; 8.0 and up put the bottom row out)
+View = [35.0, 45.0, 20.0, 82.0]  # the 2D board's angle from 82 m up
+Picture = "#/menu/220_img/chronicle_deluxe_chain/chronicle_deluxe_chain_stadium_vr_legend.g4tx:chronicle_deluxe_chain_stadium_vr_legend"  # that view as the board's background (Images/chain_stadium)
+Enter = false  # the node opens its chain board at once: the walk is only this picture
+
+[[VRFW.Chain]]
+Name = "vr_legend"
+TemplateGame = "fbtl_cro09_060_010"
+Difficulty = 4
+SingleRanked = true  # one difficulty per tile, the ranked one at the tile's level (owner 2026-11-20): the pieces show the rank hexagon alone
+RivalStats = "normal"
+Rules = "chronicle_deluxe_chain"
+FreeMatchTab = "chain"  # its beaten teams in the free match tab «Inazuma Eleven saga: Taisen Route»
+Title.es = "Leyendas de Victory Road"
+Title.en = "Victory Road Legends"
+Title.fr = "Légendes de Victory Road"
+Title.de = "Victory-Road-Legenden"
+Title.it = "Leggende di Victory Road"
+Title.pt = "Lendas de Victory Road"
+Title.ja = "ヴィクトリーロードの伝説の対戦"
+Title.zh_hans = "胜利之路传说"
+Title.zh_hant = "勝利之路傳說"
+[VRFW.Chain.Board]
+Layout = "hex"  # the GO boards' isometric lattice (owner rule 2026-11-25): every link joins neighbouring cells, one page
+Cols = 7
+Rows = 3
+
+[[VRFW.Chain.RankReward]]
+Rank = "A"
+Rival = "emblem"
+[[VRFW.Chain.RankReward]]
+Rank = "A"
+Item = "abl_000001"
+Text = "chronicle_deluxe_chain_prize_upgrade_book"
+
+# Layout (hex 7 x 3, the GO boards' lattice): the matches run from the start along the top row and back along the middle
+# one, Solaria-Zeus last; a lock under the turn and one after Solaria-Zeus each open one chest, the two chests far apart
+# (never side by side), every team leads on (no loose team); the bottom-left cell stays free.
+[[VRFW.Chain.Tile]]
+Id = "start"
+Kind = "start"
+Pos = [1, 1]
+Links = ["m04"]
+
+  # fbtl_cro09_legend_ORIGINAL_01: Lonewolf Outlaws (tm_cro_legend_ORIGINAL_01), no kit
+[[VRFW.Chain.Tile]]
+Id = "m01"
+Kind = "match"
+Pos = [6, 2]
+Links = ["m06"]
+Team = "tm_cro_legend_ORIGINAL_01"
+Level = 99
+
+  # fbtl_cro09_legend_ORIGINAL_02: Nippon Mythos (tm_cro_legend_ORIGINAL_02), no kit
+[[VRFW.Chain.Tile]]
+Id = "m02"
+Kind = "match"
+Pos = [7, 2]
+Links = ["m01", "l_new1"]
+Team = "tm_cro_legend_ORIGINAL_02"
+Level = 99
+
+  # fbtl_cro09_legend_ORIGINAL_03: Ocean Buddies (tm_cro_legend_ORIGINAL_03), no kit
+[[VRFW.Chain.Tile]]
+Id = "m03"
+Kind = "match"
+Pos = [6, 1]
+Links = ["m08"]
+Team = "tm_cro_legend_ORIGINAL_03"
+Level = 99
+
+  # fbtl_cro09_legend_ORIGINAL_04: Freshbreeze (tm_cro_legend_ORIGINAL_04), no kit
+[[VRFW.Chain.Tile]]
+Id = "m04"
+Kind = "match"
+Pos = [2, 1]
+Links = ["m11"]
+Team = "tm_cro_legend_ORIGINAL_04"
+Level = 99
+
+  # fbtl_cro09_legend_ORIGINAL_05: Brute Brawlers (tm_cro_legend_ORIGINAL_05), no kit
+[[VRFW.Chain.Tile]]
+Id = "m05"
+Kind = "match"
+Pos = [4, 1]
+Links = ["m09"]
+Team = "tm_cro_legend_ORIGINAL_05"
+Level = 99
+
+  # fbtl_cro09_legend_ORIGINAL_06: MonoChromes (tm_cro_legend_ORIGINAL_06), no kit
+[[VRFW.Chain.Tile]]
+Id = "m06"
+Kind = "match"
+Pos = [5, 2]
+Links = ["m10"]
+Team = "tm_cro_legend_ORIGINAL_06"
+Level = 99
+
+  # fbtl_cro09_legend_ORIGINAL_07: Solaria-Zeus (tm_cro_legend_ORIGINAL_07), own kit «Solaria-Zeus Kit»
+[[VRFW.Chain.Tile]]
+Id = "m07"
+Kind = "match"
+Pos = [2, 2]
+Links = ["l_new2"]
+Team = "tm_cro_legend_ORIGINAL_07"
+Level = 99
+[[VRFW.Chain.Tile.RankReward]]
+Rank = "A"
+Rival = "emblem"
+[[VRFW.Chain.Tile.RankReward]]
+Rank = "A"
+Rival = "kit"
+
+  # fbtl_cro09_legend_ORIGINAL_08: Cyber Synapse (tm_cro_legend_ORIGINAL_08), no kit
+[[VRFW.Chain.Tile]]
+Id = "m08"
+Kind = "match"
+Pos = [7, 1]
+Links = ["m02"]
+Team = "tm_cro_legend_ORIGINAL_08"
+Level = 99
+
+  # fbtl_cro09_legend_ORIGINAL_09: Food Feasters (tm_cro_legend_ORIGINAL_09), no kit
+[[VRFW.Chain.Tile]]
+Id = "m09"
+Kind = "match"
+Pos = [5, 1]
+Links = ["m03"]
+Team = "tm_cro_legend_ORIGINAL_09"
+Level = 99
+
+  # fbtl_cro09_legend_ORIGINAL_10: True Raimon Kings (tm_cro_legend_ORIGINAL_10), own kit «Raimon Kings Kit»
+[[VRFW.Chain.Tile]]
+Id = "m10"
+Kind = "match"
+Pos = [4, 2]
+Links = ["m12"]
+Team = "tm_cro_legend_ORIGINAL_10"
+Level = 99
+[[VRFW.Chain.Tile.RankReward]]
+Rank = "A"
+Rival = "emblem"
+[[VRFW.Chain.Tile.RankReward]]
+Rank = "A"
+Rival = "kit"
+
+  # fbtl_cro09_legend_ORIGINAL_11: Petal Parade (tm_cro_legend_ORIGINAL_11), no kit
+[[VRFW.Chain.Tile]]
+Id = "m11"
+Kind = "match"
+Pos = [3, 1]
+Links = ["m05"]
+Team = "tm_cro_legend_ORIGINAL_11"
+Level = 99
+
+  # fbtl_cro09_legend_ORIGINAL_12: Justicars (tm_cro_legend_ORIGINAL_12), no kit
+[[VRFW.Chain.Tile]]
+Id = "m12"
+Kind = "match"
+Pos = [3, 2]
+Links = ["m07"]
+Team = "tm_cro_legend_ORIGINAL_12"
+Level = 99
+
+  # a lock before the chest c_new1: opens once every earlier team is won with rank S (owner 2026-11-23)
+[[VRFW.Chain.Tile]]
+Id = "l_new1"
+Kind = "blocked"
+Pos = [7, 3]
+Links = ["m02", "c_new1"]
+[[VRFW.Chain.Tile.Requires]]
+PreviousRank = "S"
+
+  # a chest: supertechnique upgrade (an ability manual or a move VR lacks) (similar-value rule)
+[[VRFW.Chain.Tile]]
+Id = "c_new1"
+Kind = "chest"
+Pos = [6, 3]
+Links = ["l_new1"]
+[[VRFW.Chain.Tile.Reward]]  # supertechnique upgrade (an ability manual or a move VR lacks)
+Item = "abl_000001"
+
+  # a lock before the chest c_new2: opens once every earlier team is won with rank S (owner 2026-11-23)
+[[VRFW.Chain.Tile]]
+Id = "l_new2"
+Kind = "blocked"
+Pos = [2, 3]
+Links = ["m07", "c_new2"]
+[[VRFW.Chain.Tile.Requires]]
+PreviousRank = "S"
+
+  # a chest: Friendship and Passion Points (similar-value rule)
+[[VRFW.Chain.Tile]]
+Id = "c_new2"
+Kind = "chest"
+Pos = [3, 3]
+Links = ["l_new2"]
+[[VRFW.Chain.Tile.Reward]]
+Item = "tk_hr000008"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Items/Currencies/no_shop_collectibles.toml)
+[[VRFW.Chain.Tile.Reward]]
+Item = "tk_bb000001"
+
+# no in-match drops in this chain's matches (the rewards are the rank rewards above)
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_vr_legend_01"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_vr_legend_02"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_vr_legend_03"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_vr_legend_04"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_vr_legend_05"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_vr_legend_06"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_vr_legend_07"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_vr_legend_08"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_vr_legend_09"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_vr_legend_10"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_vr_legend_11"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_vr_legend_12"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"

@@ -1,0 +1,127 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 2
+
+language = "en"
+
+
+# Triple Amenaza (go_07, 3DS team E2C1C762; template tm_cro_legend_GO1_01)
+[[add]]
+id = "go_sonny_m01"
+key = "evt_go_sonny_m01"
+based_on = "tm_cro_legend_GO1_01"
+level = 69
+series = "GO1"
+kit = { home = "IE2_jukai_team", flip = true }  # Forest Team Kit worn with its away model: the closest Victory Road kit to the original Rabbit Wear (away) (research/build/taisen_route_kits.tsv).
+roster = "exact"
+name.es = "Triple Amenaza"
+name.en = "The Tri-Hards"
+name.fr = "The Tri-Hards"
+name.de = "The Tri-Hards"
+name.it = "The Tri-Hards"
+name.pt = "The Tri-Hards"
+name.ja = "▽トライフェイス△"
+name.zh_hans = "The Tri-Hards"
+name.zh_hant = "The Tri-Hards"
+short.es = "Triple Amenaza"
+short.en = "The Tri-Hards"
+short.fr = "The Tri-Hards"
+short.de = "The Tri-Hards"
+short.it = "The Tri-Hards"
+short.pt = "The Tri-Hards"
+short.ja = "▽トライフェイス△"
+short.zh_hans = "The Tri-Hards"
+short.zh_hant = "The Tri-Hards"
+emblem = "VictoryRoadDeluxe.go_sonny_m01"
+
+[[add.member]]
+slot = 0
+player = "c04012420"  # Ian Spike
+number = 1
+moves = ["whk00760", "whk00780", "whd00740"]  # Combustion Catch, Whip Crack, Runaway Train
+rarity_step = 1
+captain = true  # the first player of the original line-up (the sources name no captain)
+
+[[add.member]]
+slot = 1
+player = "c04010870"  # Lucan Thorpe
+number = 2
+moves = ["whd00740", "whd00850", "whd00780"]  # Runaway Train, Jumbo Sandwich, Cyclone Sprint
+rarity_step = 1
+
+[[add.member]]
+slot = 2
+player = "c04000140"  # Sven Johansson
+number = 3
+moves = ["who00710", "whd00790"]  # Future Eye, Ozone Flayer
+rarity_step = 1
+
+[[add.member]]
+slot = 3
+player = "c04013120"  # Fred Wheeler
+number = 4
+moves = ["who00720", "whd00780", "whd00800"]  # Dragster, Cyclone Sprint, Killer Whale
+rarity_step = 1
+
+[[add.member]]
+slot = 4
+player = "c04013930"  # Beat Baxter
+number = 5
+moves = ["whs01560", "whd00770", "whd00740"]  # Optimal Trajectory, Thief's Eye, Runaway Train
+rarity_step = 1
+
+[[add.member]]
+slot = 5
+player = "c04010150"  # Soren Uphigh
+number = 6
+moves = ["who00720", "whs01530"]  # Dragster, Warhead
+rarity_step = 1
+
+[[add.member]]
+slot = 6
+player = "c04013130"  # Capro Lynes
+number = 7
+moves = ["whk00760", "whd00850", "whd00890"]  # Combustion Catch, Jumbo Sandwich, Great Wall
+rarity_step = 1
+
+[[add.member]]
+slot = 7
+player = "c04012770"  # Phoenix Southers
+number = 8
+moves = ["whs01520", "who00670"]  # Headbanger, Pyrokinetic
+rarity_step = 1
+
+[[add.member]]
+slot = 8
+player = "c04012030"  # Manny Saboy
+number = 9
+moves = ["whs01610", "whs01650"]  # Sonic Shot, Sidewinder
+rarity_step = 1
+
+[[add.member]]
+slot = 9
+player = "c04011690"  # Isaac Celise
+number = 10
+moves = ["who00730", "whd00720"]  # Hey Presto, Mystifying Mist
+rarity_step = 1
+
+[[add.member]]
+slot = 10
+player = "c04014880"  # Len Grayves
+number = 11
+moves = ["whs01640", "whs01530"]  # Flying Fish, Warhead
+rarity_step = 1
+
+[[add.member]]
+slot = 11
+player = "c04012540"  # Ambrose Ericson
+number = 12
+moves = ["whk00780", "whd00740"]  # Whip Crack, Runaway Train
+rarity_step = 1
+
+# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
+[[edit]]
+id = "go_sonny_m01"
+card_moves = 4

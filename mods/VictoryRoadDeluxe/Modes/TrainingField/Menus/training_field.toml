@@ -1,0 +1,19 @@
+type = "VRFW.Menu.NodeMenu"
+read_order = "TrainingField"
+schema = 1
+
+[[add]]
+id = "training_field"
+handler = "VictoryRoadDeluxe.TrainingField.open_level"
+nodes = ["training_field"]
+# Each level is listed once its series' Chronicle match is won (difficulty 1); game = the level's final (X key rates).
+rows = [
+  { text = "victoryroaddeluxe_training_field_floor_1", unlock = "fbtl_cro01_040_010", game = "fbtl_cro01_130_010", levels = [1, 30] },     # IE1 Wild
+  { text = "victoryroaddeluxe_training_field_floor_2", unlock = "fbtl_cro02_090_010", game = "fbtl_cro02_200_010", levels = [31, 50] },    # IE2 Triple C (Osaka)
+  { text = "victoryroaddeluxe_training_field_floor_3", unlock = "fbtl_cro03_060_010", game = "fbtl_cro03_190_010", levels = [51, 70] },    # IE3 Knights of Queen
+  { text = "victoryroaddeluxe_training_field_floor_4", unlock = "fbtl_cro04_060_010", game = "fbtl_cro04_220_010", levels = [71, 90] },    # GO Royal Academy
+  { text = "victoryroaddeluxe_training_field_floor_5", unlock = "fbtl_cro05_230_010", game = "fbtl_cro05_240_010", levels = [91, 110] },   # CS Inazuma Japan Legend
+  { text = "victoryroaddeluxe_training_field_floor_6", unlock = "fbtl_cro06_070_010", game = "fbtl_cro06_160_010", levels = [111, 130] },  # Galaxy Storm Wolves
+  { text = "victoryroaddeluxe_training_field_floor_7", unlock = "fbtl_cro07_070_010", game = "fbtl_cro07_130_010", levels = [131, 150] },  # Ares Polaris
+  { text = "victoryroaddeluxe_training_field_floor_8", unlock = "fbtl_cro08_020_010", game = "fbtl_cro08_120_010", levels = [151, 200] },  # Orion Fallen Angels
+]

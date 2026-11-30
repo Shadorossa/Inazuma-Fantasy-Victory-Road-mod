@@ -1,0 +1,35 @@
+type = "VRFW.Hissatsu"
+read_order = "SDSeries"
+schema = 3
+# Koori no Yari (Halloween) (Inazuma Eleven SD, 氷の槍[ハロウィン], SD move 171127303): Lanza polar (whs02810, 氷の槍)
+# in the SD Halloween night (Effects/koori_no_yari_halloween.toml): violet ice, the SD purple space behind every shot
+# (the stadium is hidden through the whole cut-in, Animations/koori_no_yari_halloween.toml), a still full moon, clouds,
+# and bats in the first shot. Its numbers (power, TP, recast, growth) are its base's; its element is the SD Halloween
+# move's (wind, SD attribute 0, the base's own) and its series (Inazuma Eleven SD) its own. Nobody learns it: it is sold
+# in the Special Moves shop (Shop/koori_no_yari_halloween.toml).
+
+[[add]]
+id = "koori_no_yari_halloween"
+base = "whs02810"
+manual = true
+element = "wind"
+cells = { seriesIdCrc = { crc = "sd_chara_series" } }  # the Inazuma Eleven SD series row (Tables/chara_series_config.toml)
+event = "VictoryRoadDeluxe.koori_no_yari_halloween"
+name.en = "Polar Pike (Halloween)"
+name.es = "Lanza polar (Halloween)"
+name.fr = "Lance de glace (Halloween)"
+name.de = "Eisspeer (Halloween)"
+name.it = "Lancia Gelida (Halloween)"
+name.pt = "Lança Glacial (Halloween)"
+name.ja = "氷の槍[ハロウィン]"
+name.zh_hans = "冰之枪（万圣节）"
+name.zh_hant = "冰之槍（萬聖節）"
+description.en = "Freeze the ball in violet ice and fire it like a lance\nunder a Halloween full moon."
+description.es = "Congela el balón en hielo violeta y dispáralo como una lanza\nbajo la luna llena de Halloween."
+description.fr = "Gèle le ballon dans une glace violette et tire-le comme une lance\nsous la pleine lune d'Halloween."
+description.de = "Friere den Ball in violettes Eis ein und schieße ihn wie einen Speer\nunter dem Halloween-Vollmond."
+description.it = "Congela il pallone nel ghiaccio viola e scaglialo come una lancia\nsotto la luna piena di Halloween."
+description.pt = "Congela a bola em gelo violeta e dispara-a como uma lança\nsob a lua cheia do Halloween."
+description.ja = "ボールを紫の氷に閉じこめ、槍のように放つ！\nハロウィンの満月の下で。"
+description.zh_hans = "将球冻结在紫色的冰中，像长枪一样射出，\n在万圣节的满月之下。"
+description.zh_hant = "將球凍結在紫色的冰中，像長槍一樣射出，\n在萬聖節的滿月之下。"

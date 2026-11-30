@@ -1,0 +1,31 @@
+type = "VRFW.Effect"
+schema = 1
+# Tiro rotatorio rosa's cut-in (Swirly Shot's event ev60_10050 copied as ev60_86551): its effect object in pink
+# (ev601005bh).
+
+[[VRFW.EffectEventCommand]]
+args = ["ev60100500"]
+command = "CMD_799A1EBA"
+event = "ev60_86551"
+list = "eff"
+set = ["ev60100500", "common/effect/event/ev60/ev601005bh/ev601005bh.objbin"]
+
+[[VRFW.EffectRecolor]]
+copy = "ev601005bh"
+object = "ev60100500"
+
+[VRFW.EffectRecolor.images]
+ev60100500_01 = "pink_swirl_shot/ev60100500_01.png"
+ev60100500_04 = "pink_swirl_shot/ev60100500_04.png"
+ev60100500_06 = "pink_swirl_shot/ev60100500_06.png"
+ev60100500_09 = "pink_swirl_shot/ev60100500_09.png"
+ev60100500_14 = "pink_swirl_shot/ev60100500_14.png"
+ev60100500_19 = "pink_swirl_shot/ev60100500_19.png"
+
+[VRFW.EffectRecolor.per_texture.ev60100500_04]
+saturation = 2.0
+value = 2.0
+
+[VRFW.EffectRecolor.per_texture.ev60100500_06]
+saturation = 1.52
+value = 2.0

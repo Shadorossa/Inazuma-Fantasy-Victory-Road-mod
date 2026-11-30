@@ -1,0 +1,76 @@
+type = "VRFW.Game.Table"
+read_order = "Chronicle"
+schema = 1
+game_path = "gamedata/soccer/soccer_opponent_info"
+
+[[VRFW.Game.TableKeyed]]
+table = "soccer/soccer_opponent_info"
+key_columns = ["battleId"]
+
+[[VRFW.Game.TableKeyed.add]]  # Umbrella, after Inazuma Kids FC
+key = "vrfw_node_ie1_umbrella"
+from = "fbtl_cro01_020_010"
+after = "fbtl_cro01_020_010"
+
+[[VRFW.Game.TableKeyed.add]]  # Street Sally's, after Brain
+key = "vrfw_node_ie1_sallys"
+from = "fbtl_cro01_050_010"
+after = "fbtl_cro01_050_010"
+
+[[VRFW.Game.TableKeyed.add]]  # Mar de Árboles, a copy of Emperadores Oscuros's row
+key = "vrfw_node_ie2_forest"
+from = "fbtl_cro02_200_010"
+after = "fbtl_cro02_200_010"
+
+[[VRFW.Game.TableKeyed.set]]  # Jovenes Inazuma: listed once its route node ie2_young_inazuma is cleared (the list has no piece rule for this game)
+key = "fbtl_free_001"  # GetGlobalBitFlag(VictoryRoadDeluxe.NodeWin.ie2_young_inazuma) == 1: route node ie2_young_inazuma cleared (its WinFlag; until 2026-11-25 the stale crc of ChronicleDeluxe.ChainWin.ie2_marytimes.m01, never set)
+cells = { cond1 = "AAAAABgFNSo9RUMACgEoAAYCNOSu70AyAAAAAXg=", cond2 = "AAAAABgFNSo9RUMACgEoAAYCNOSu70AyAAAAAXg=", cond3 = "AAAAABgFNSo9RUMACgEoAAYCNOSu70AyAAAAAXg=", cond4 = "AAAAABgFNSo9RUMACgEoAAYCNOSu70AyAAAAAXg=" }
+
+[[VRFW.Game.TableKeyed.delete]]  # Royal Academy, the first match
+key = "fbtl_cro01_010_010"
+
+[[VRFW.Game.TableKeyed.delete]]
+key = "fbtl_cro02_140_010"  # (teams/90_rules/free_match.toml [[VRFW.FreeMatchRival]])
+
+[[VRFW.Game.TableKeyed.delete]]
+key = "fbtl_cro03_010_010"
+
+[[VRFW.Game.TableKeyed.delete]]  # IE3: Raimon equipo B
+key = "fbtl_cro03_190_010"
+
+[[VRFW.Game.TableKeyed.delete]]  # Victory Road: Tormenta cortante
+key = "fbtl_cro12_040_020"
+
+[[VRFW.Game.TableKeyed.delete]]  # Victory Road: Hojas espinosas
+key = "fbtl_cro12_050_020"
+
+[[VRFW.Game.TableKeyed.delete]]
+key = "fbtl_cro12_060_020"
+
+[[VRFW.Game.TableKeyed.delete]]  # Victory Road: Aplastarocas
+key = "fbtl_cro12_070_020"
+
+  # the IE2 tab keeps only the new Raimon at its top
+[[VRFW.Game.TableKeyed.delete]]  # IE2: Raimon (the retail game in the middle of the tab)
+key = "fbtl_cro02_170_010"
+
+[[VRFW.Game.TableKeyed.delete]]
+key = "fbtl_cro05_040_010"
+
+[[VRFW.Game.TableKeyed.delete]]
+key = "fbtl_cro05_070_010"
+
+[[VRFW.Game.TableKeyed.delete]]
+key = "fbtl_cro05_110_010"
+
+[[VRFW.Game.TableKeyed.delete]]
+key = "fbtl_cro05_140_010"
+
+[[VRFW.Game.TableKeyed.delete]]
+key = "fbtl_cro05_150_010"
+
+[[VRFW.Game.TableKeyed.delete]]
+key = "fbtl_cro06_010_010"
+
+[[VRFW.Game.TableKeyed.delete]]
+key = "fbtl_cro07_020_010"

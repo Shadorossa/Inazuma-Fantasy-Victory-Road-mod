@@ -1,0 +1,136 @@
+type = "VictoryRoadDeluxe.TrainingField.Maze"
+read_order = "TrainingField"
+# The maze of one Training Field level (schema Framework/DeclSchemas/mazes.toml).
+schema = 1
+
+[[VictoryRoadDeluxe.TrainingMaze]]
+level = 5
+first = "l5_reception"
+scout = "l5_r16"
+
+[[VictoryRoadDeluxe.TrainingMaze.cell]]
+id = "l5_reception"
+map = "mr22i05"
+kind = "reception"
+depth = -1
+doors = {  }
+ride = "l5_r13"
+
+[[VictoryRoadDeluxe.TrainingMaze.cell]]
+id = "l5_r01"
+map = "mr17d05"
+kind = "friendly"
+depth = 13
+doors = { E = "l5_r02", S = "l5_r05" }
+
+[[VictoryRoadDeluxe.TrainingMaze.cell]]
+id = "l5_r02"
+map = "mr17d05"
+kind = "friendly"
+depth = 14
+doors = { N = "l5_pitch", W = "l5_r01" }
+
+[[VictoryRoadDeluxe.TrainingMaze.cell]]
+id = "l5_r03"
+map = "mr17d05"
+kind = "friendly"
+depth = 7
+doors = { E = "l5_r04", S = "l5_r07" }
+
+[[VictoryRoadDeluxe.TrainingMaze.cell]]
+id = "l5_r04"
+map = "mr17d05"
+kind = "friendly"
+depth = 6
+doors = { S = "l5_r08", W = "l5_r03" }
+
+[[VictoryRoadDeluxe.TrainingMaze.cell]]
+id = "l5_r05"
+map = "mr17d05"
+kind = "friendly"
+depth = 12
+doors = { N = "l5_r01", S = "l5_r09" }
+
+[[VictoryRoadDeluxe.TrainingMaze.cell]]
+id = "l5_r06"
+map = "mr17d05"
+kind = "friendly"
+depth = 9
+doors = { E = "l5_r07", S = "l5_r10" }
+
+[[VictoryRoadDeluxe.TrainingMaze.cell]]
+id = "l5_r07"
+map = "mr17d05"
+kind = "friendly"
+depth = 8
+doors = { N = "l5_r03", W = "l5_r06" }
+
+[[VictoryRoadDeluxe.TrainingMaze.cell]]
+id = "l5_r08"
+map = "mr17d05"
+kind = "friendly"
+depth = 5
+doors = { N = "l5_r04", S = "l5_r12" }
+
+[[VictoryRoadDeluxe.TrainingMaze.cell]]
+id = "l5_r09"
+map = "mr17d05"
+kind = "friendly"
+depth = 11
+doors = { E = "l5_r10", N = "l5_r05" }
+
+[[VictoryRoadDeluxe.TrainingMaze.cell]]
+id = "l5_r10"
+map = "mr17d05"
+kind = "friendly"
+depth = 10
+doors = { N = "l5_r06", W = "l5_r09" }
+
+[[VictoryRoadDeluxe.TrainingMaze.cell]]
+id = "l5_r11"
+map = "mr17d05"
+kind = "friendly"
+depth = 3
+doors = { E = "l5_r12", S = "l5_r15" }
+
+[[VictoryRoadDeluxe.TrainingMaze.cell]]
+id = "l5_r12"
+map = "mr17d05"
+kind = "friendly"
+depth = 4
+doors = { N = "l5_r08", S = "l5_r16", W = "l5_r11" }
+
+[[VictoryRoadDeluxe.TrainingMaze.cell]]
+id = "l5_r13"
+map = "mr17d05"
+kind = "friendly"
+depth = 0
+doors = { E = "l5_r14" }
+
+[[VictoryRoadDeluxe.TrainingMaze.cell]]
+id = "l5_r14"
+map = "mr17d05"
+kind = "friendly"
+depth = 1
+doors = { E = "l5_r15", W = "l5_r13" }
+
+[[VictoryRoadDeluxe.TrainingMaze.cell]]
+id = "l5_r15"
+map = "mr17d05"
+kind = "friendly"
+depth = 2
+doors = { N = "l5_r11", W = "l5_r14" }
+
+[[VictoryRoadDeluxe.TrainingMaze.cell]]
+id = "l5_r16"
+map = "mr17d05"
+kind = "friendly"
+depth = 5
+doors = { N = "l5_r12" }
+
+[[VictoryRoadDeluxe.TrainingMaze.cell]]
+id = "l5_pitch"
+map = "mr17d11"
+kind = "final"
+depth = 15
+doors = {  }

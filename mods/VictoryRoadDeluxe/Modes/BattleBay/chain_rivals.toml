@@ -1,0 +1,216 @@
+type = "VRFW.Team"
+# Every rival of this mod's Chronicle chains (Taisen Routes) in the Battle Bay's «Equipos secundarios» tab, sorted there by season:
+# the teams of the built chains' match tiles, each at its tile's level, read by the team build (they follow the chain data);
+# the ones the grid already shows (same team, same starters or same name) are left out. docs/framework/bb-pages.md §2.6.
+schema = 2
+
+[[VRFW.BattleBayRivals]]
+Id = "chain_rivals"
+Source = "chains"
+OwnChains = true  # the Chronicle chains of this mod, not another mod's mode chains (Crazy Rules, Karma Tower)
+Category = "secondary"
+
+# The Taisen Route rivals below stay on their tiles but get no Battle Bay row (owner 2026-11-24, docs/plans/mods/chain-teams-audit-2026-11-24.md).
+# Each hide runs after the rule above has added the rows, so it drops the team's Estadio BB copy from the grid only.
+
+# The Benchers (Chupabanquillos) of the IE1 and IE2 routes.
+[[hide]]
+target = "VictoryRoadDeluxe.ie1_sonny_u03"  # This is Benchers 2 (Spanish: Chupabanquillos 2).
+lists = ["bb_stadium"]
+
+[[hide]]
+target = "VictoryRoadDeluxe.ie1_sonny_l03"  # This is Benchers 1 (Spanish: Chupabanquillos 1).
+lists = ["bb_stadium"]
+
+[[hide]]
+target = "VictoryRoadDeluxe.ie1_sonny_l06"  # This is Benchers 3 (Spanish: Chupabanquillos 3).
+lists = ["bb_stadium"]
+
+[[hide]]
+target = "VictoryRoadDeluxe.ie2_marytimes_benchers_4"  # This is Benchers 4 (Spanish: Chupabanquillos 4).
+lists = ["bb_stadium"]
+
+[[hide]]
+target = "VictoryRoadDeluxe.ie2_rika_u04"  # This is Benchers 5 (Spanish: Chupabanquillos 5).
+lists = ["bb_stadium"]
+
+[[hide]]
+target = "VictoryRoadDeluxe.ie2_rika_w_u04"  # This is Benchers 6 (Spanish: Chupabanquillos 6).
+lists = ["bb_stadium"]
+
+# The A and B line-ups of the IE2 coach routes.
+[[hide]]
+target = "VictoryRoadDeluxe.ie2_rika_u01"  # This is Masked Men A (Spanish: Enmascarados A).
+lists = ["bb_stadium"]
+
+[[hide]]
+target = "VictoryRoadDeluxe.ie2_marytimes_u02"  # This is Masked Men B (Spanish: Enmascarados B).
+lists = ["bb_stadium"]
+
+[[hide]]
+target = "VictoryRoadDeluxe.ie2_rika_w_u03"  # This is Strange Guys A (Spanish: Sospechosos A).
+lists = ["bb_stadium"]
+
+[[hide]]
+target = "VictoryRoadDeluxe.ie2_rika_u03"  # This is Strange Guys B (Spanish: Sospechosos B).
+lists = ["bb_stadium"]
+
+[[hide]]
+target = "VictoryRoadDeluxe.ie2_rika_l01"  # This is National Youth A (Spanish: Selección Juvenil A).
+lists = ["bb_stadium"]
+
+[[hide]]
+target = "VictoryRoadDeluxe.ie2_rika_u06"  # This is National Youth B (Spanish: Selección Juvenil B).
+lists = ["bb_stadium"]
+
+[[hide]]
+target = "VictoryRoadDeluxe.ie2_rika_l04"  # This is Cutesy A (Spanish: Chavalillas A).
+lists = ["bb_stadium"]
+
+[[hide]]
+target = "VictoryRoadDeluxe.ie2_rika_l05"  # This is Glasses A (Spanish: Gafitas A).
+lists = ["bb_stadium"]
+
+[[hide]]
+target = "VictoryRoadDeluxe.ie2_rika_w_u02"  # This is Glasses B (Spanish: Gafitas B).
+lists = ["bb_stadium"]
+
+[[hide]]
+target = "VictoryRoadDeluxe.ie2_marytimes_l04"  # This is Team Inazuma A (Spanish: Inazuma A).
+lists = ["bb_stadium"]
+
+[[hide]]
+target = "VictoryRoadDeluxe.ie2_rika_w_u05"  # This is Team Inazuma B (Spanish: Inazuma B).
+lists = ["bb_stadium"]
+
+# The numbered teams: Inazuma '08, '09 and '10 and El Dorado 01 to 03.
+[[hide]]
+target = "VictoryRoadDeluxe.ie1_sonny_l09"  # This is Inazuma '08 (Spanish: Ases de Inazuma).
+lists = ["bb_stadium"]
+
+[[hide]]
+target = "VictoryRoadDeluxe.ie2_marytimes_l08"  # This is Inazuma '09 (Spanish: Ases del Inazuma 2).
+lists = ["bb_stadium"]
+
+[[hide]]
+target = "VictoryRoadDeluxe.ie3_dream_m06"  # This is Inazuma 10 (Spanish: Ases de Inazuma 3).
+lists = ["bb_stadium"]
+
+[[hide]]
+target = "VictoryRoadDeluxe.cs_truth_m01"  # This is El Dorado 01 (Spanish: El Dorado Equipo 01).
+lists = ["bb_stadium"]
+
+[[hide]]
+target = "VictoryRoadDeluxe.cs_truth_m04"  # This is El Dorado 02 (Spanish: El Dorado Equipo 02).
+lists = ["bb_stadium"]
+
+[[hide]]
+target = "VictoryRoadDeluxe.cs_truth_m08"  # This is El Dorado 03 (Spanish: El Dorado Equipo 03).
+lists = ["bb_stadium"]
+
+# The lettered GO teams: Reserves Alpha to Delta, Noble Pick A and B and Jr High Pick B.
+[[hide]]
+target = "VictoryRoadDeluxe.go_maddie_m03"  # This is Reserves Alpha (Spanish: Reservas A).
+lists = ["bb_stadium"]
+
+[[hide]]
+target = "VictoryRoadDeluxe.go_gus_m02"  # This is Reserves Beta (Spanish: Reservas B).
+lists = ["bb_stadium"]
+
+[[hide]]
+target = "VictoryRoadDeluxe.go_sonny_m10"  # This is Reserves Gamma (Spanish: Reservas C).
+lists = ["bb_stadium"]
+
+[[hide]]
+target = "VictoryRoadDeluxe.go_maddie_m04"  # This is Reserves Delta (Spanish: Reservas D).
+lists = ["bb_stadium"]
+
+[[hide]]
+target = "VictoryRoadDeluxe.go_gus_m01"  # This is Noble Pick A (Spanish: Nobles A).
+lists = ["bb_stadium"]
+
+[[hide]]
+target = "VictoryRoadDeluxe.go_gus_m10"  # This is Noble Pick B (Spanish: Nobles B).
+lists = ["bb_stadium"]
+
+[[hide]]
+target = "VictoryRoadDeluxe.go_gus_m06"  # This is Jr High Pick B (Spanish: Secundaria B).
+lists = ["bb_stadium"]
+
+# The L and LL versions of the GO and Chrono Stone teams.
+[[hide]]
+target = "VictoryRoadDeluxe.go_archer_secret_m01"  # This is The Middlers L (Spanish: Medios L).
+lists = ["bb_stadium"]
+
+[[hide]]
+target = "VictoryRoadDeluxe.go_archer_secret_m03"  # This is The Top Glades L (Spanish: Forestos L).
+lists = ["bb_stadium"]
+
+[[hide]]
+target = "VictoryRoadDeluxe.go_archer_secret_m05"  # This is Supreme Guards L (Spanish: Tacos de Acero L).
+lists = ["bb_stadium"]
+
+[[hide]]
+target = "VictoryRoadDeluxe.go_gus_m09"  # This is Team Ignition L (Spanish: Ignición L).
+lists = ["bb_stadium"]
+
+[[hide]]
+target = "VictoryRoadDeluxe.go_sonny_m04"  # This is Solely Goalies L (Spanish: Porteros Delanteros L).
+lists = ["bb_stadium"]
+
+[[hide]]
+target = "VictoryRoadDeluxe.go_sonny_m07"  # This is Social Climbers L (Spanish: En la Cumbre L).
+lists = ["bb_stadium"]
+
+[[hide]]
+target = "VictoryRoadDeluxe.go_sonny_m09"  # This is Tough Tacklers L (Spanish: Tijeretas L).
+lists = ["bb_stadium"]
+
+[[hide]]
+target = "VictoryRoadDeluxe.cs_hidden_m01"  # This is The Flowing Locks W (Spanish: Melenudos LL).
+lists = ["bb_stadium"]
+
+[[hide]]
+target = "VictoryRoadDeluxe.cs_hidden_m03"  # Breezy on the Eyes W, «Ojo del Huracán LL» in the Spanish game text.
+lists = ["bb_stadium"]
+
+[[hide]]
+target = "VictoryRoadDeluxe.cs_lost_m01"  # This is The Lilliputians W (Spanish: Diminutienses LL).
+lists = ["bb_stadium"]
+
+[[hide]]
+target = "VictoryRoadDeluxe.cs_lost_m02"  # This is The Earbuddies W (Spanish: Multiorejas LL).
+lists = ["bb_stadium"]
+
+[[hide]]
+target = "VictoryRoadDeluxe.cs_lost_m04"  # This is The Ice Burns W (Spanish: Era Glacial LL).
+lists = ["bb_stadium"]
+
+[[hide]]
+target = "VictoryRoadDeluxe.cs_lost_m05"  # This is The Sundancers W (Spanish: Danza de Guerra LL).
+lists = ["bb_stadium"]
+
+# The Galaxy versions of teams the grid already shows by name: the GO and Chrono Stone team of the same name, or the game's own Rubios de Bote.
+[[hide]]
+target = "VictoryRoadDeluxe.gx_earth_space_m02"  # This is On Your Headers (Spanish: Fashionistas).
+lists = ["bb_stadium"]
+
+[[hide]]
+target = "VictoryRoadDeluxe.gx_earth_space_m07"  # This is The Bobcats (Spanish: Linces).
+lists = ["bb_stadium"]
+
+[[hide]]
+target = "VictoryRoadDeluxe.gx_earth_space_m01"  # This is The Infashionables (Spanish: A Nuestra Bola).
+lists = ["bb_stadium"]
+
+[[hide]]
+target = "VictoryRoadDeluxe.gx_earth_space_m03"  # This is The Specs (Spanish: Intelectuales).
+lists = ["bb_stadium"]
+
+[[hide]]
+target = "VictoryRoadDeluxe.gx_earth_space_m08"  # This is The Eyeshadows (Spanish: Ojos Velados).
+lists = ["bb_stadium"]
+
+[[hide]]
+target = "VictoryRoadDeluxe.gx_earth_space_m06"  # This is The Bottle Blondes (Spanish: Rubios de Bote).
+lists = ["bb_stadium"]

@@ -1,0 +1,14 @@
+type = "VRFW.Shop.Merge"
+read_order = "Chronicle"
+schema = 1
+# Frozen built output of the scratch repo's research/tools/ChronicleDeluxe/chronicle_deluxe_heroic_build.py from config.toml [heroic] store_kits: do not edit.
+# Kits of teams the player can only buy, as extra items of the store mod's shop merge (a price of their own): the
+# merge sorts them into the store by team.
+
+[[add]]
+id = "heroic_kits"
+merge = "VictoryRoadDeluxe.shops"
+extra_items = [
+  { item = "VictoryRoadDeluxe.kit_pltm_cro_ie7_02", price = 14, currency = "tk_bb000001" },       # pltm_cro_ie7_02 -> VictoryRoadDeluxe.general_store
+  { item = "VictoryRoadDeluxe.kit_tm_prc_050200", price = 14, currency = "tk_bb000001" },       # tm_prc_050200 -> VictoryRoadDeluxe.general_store
+]

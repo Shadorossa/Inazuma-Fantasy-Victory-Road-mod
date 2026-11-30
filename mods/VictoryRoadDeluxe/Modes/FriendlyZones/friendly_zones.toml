@@ -1,0 +1,29 @@
+type = "VRFW.Game.Code"
+# The friendly zones' commands (Scripts/friendly_zones.lua), asked by school_hub/*/friendly_zones.lua (the
+# pachanga NPCs of the BasicQOL school hub: one per open friendly).
+schema = 2
+
+# () -> every friendly: { { key, team, cards (goalkeeper first), after, after_won } } (each open one is a school NPC)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_FRIENDLY_PEOPLE"
+handler = "VictoryRoadDeluxe.FriendlyPeople"
+
+# (key) -> rival team id, level, stadium map id, match set id (0 = the game's music), team name, won
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_FRIENDLY_OF"
+handler = "VictoryRoadDeluxe.FriendlyOf"
+
+# (key) -> true: the next match is that friendly's (its won mark is kept when its result is judged)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_FRIENDLY_ARM"
+handler = "VictoryRoadDeluxe.FriendlyArm"
+
+# (team level) -> true: the base the friendly levels scale from (set before a friendly is offered)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_FRIENDLY_BASE"
+handler = "VictoryRoadDeluxe.FriendlyBase"
+
+# (key) -> the friendly's level now
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_FRIENDLY_LEVEL"
+handler = "VictoryRoadDeluxe.FriendlyLevel"

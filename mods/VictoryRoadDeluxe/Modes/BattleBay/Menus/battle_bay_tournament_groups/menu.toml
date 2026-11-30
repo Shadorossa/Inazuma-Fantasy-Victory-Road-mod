@@ -1,0 +1,504 @@
+type = "VRFW.Menu"
+schema = 2
+
+[[VRFW.MenuPatch]]
+menu = "bb_stadium_top_menu"
+resources = [
+    # the overlay's own drawings (connector line, crown): content\images\menu\220_img\victoryroaddeluxe_battle_bay_bracket.toml
+    "#/menu/220_img/victoryroaddeluxe_battle_bay_bracket/victoryroaddeluxe_battle_bay_bracket.g4tx",
+    # the score digits in an atlas of their own: a g4tx holds at most 255 sprites
+    "#/menu/220_img/vrfw_bracket_num/vrfw_bracket_num.g4tx",
+]
+
+[[VRFW.MenuPatch]]
+menu = "bb_stadium_top_menu"
+add_layer = { name = "vroad01_00_background", object = "vroad01_00_background", count = 1, align = [1, 8], scale = 0.20000000298023224, groups = [{ group = "bb_stadium_top_menu", flags = [0, 0, 0, 0, 1, 0] }] }
+
+[[VRFW.MenuPatch]]
+menu = "bb_stadium_top_menu"
+add_layer = { name = "vroad04_01_p1_bg", object = "vroad04_01_p1_bg", count = 1, align = [1, 8], scale = 0.20000000298023224, groups = [{ group = "bb_stadium_top_menu", flags = [0, 0, 0, 0, 1, 0] }] }
+
+[[VRFW.MenuPatch]]
+menu = "bb_stadium_top_menu"
+add_layer = { name = "victoryroaddeluxe_battle_bay_tournament_line", object = "victoryroaddeluxe_battle_bay_tournament_line", count = 330, align = [1, 8], scale = 0.20000000298023224, after = "vroad04_01_p1_bg", groups = [{ group = "bb_stadium_top_menu", flags = [0, 0, 0, 0, 1, 0], after = "vroad04_01_p1_bg" }] }
+
+[[VRFW.MenuPatch]]
+menu = "bb_stadium_top_menu"
+add_layer = { name = "victoryroaddeluxe_battle_bay_tournament_row_l", object = "victoryroaddeluxe_battle_bay_tournament_row_l", count = 33, align = [1, 8], scale = 0.20000000298023224, after = "victoryroaddeluxe_battle_bay_tournament_line", groups = [{ group = "bb_stadium_top_menu", flags = [0, 0, 0, 0, 1, 0], after = "victoryroaddeluxe_battle_bay_tournament_line" }] }
+
+[[VRFW.MenuPatch]]
+menu = "bb_stadium_top_menu"
+add_layer = { name = "victoryroaddeluxe_battle_bay_tournament_row_r", object = "victoryroaddeluxe_battle_bay_tournament_row_r", count = 32, align = [1, 8], scale = 0.20000000298023224, after = "victoryroaddeluxe_battle_bay_tournament_row_l", groups = [{ group = "bb_stadium_top_menu", flags = [0, 0, 0, 0, 1, 0], after = "victoryroaddeluxe_battle_bay_tournament_row_l" }] }
+
+[[VRFW.MenuPatch]]
+menu = "bb_stadium_top_menu"
+add_layer = { name = "victoryroaddeluxe_battle_bay_tournament_txt", object = "victoryroaddeluxe_battle_bay_tournament_txt", count = 4, align = [1, 8], scale = 0.20000000298023224, after = "victoryroaddeluxe_battle_bay_tournament_row_r", groups = [{ group = "bb_stadium_top_menu", flags = [0, 0, 0, 0, 1, 0], after = "victoryroaddeluxe_battle_bay_tournament_row_r" }] }
+
+[[VRFW.MenuPatch]]
+menu = "bb_stadium_top_menu"
+add_layer = { name = "victoryroaddeluxe_battle_bay_tournament_icon", object = "victoryroaddeluxe_battle_bay_tournament_icon", count = 1, align = [1, 8], scale = 0.20000000298023224, after = "victoryroaddeluxe_battle_bay_tournament_txt", groups = [{ group = "bb_stadium_top_menu", flags = [0, 0, 0, 0, 1, 0], after = "victoryroaddeluxe_battle_bay_tournament_txt" }] }
+
+[[VRFW.MenuPatch]]
+menu = "bb_stadium_top_menu"
+add_layer = { name = "victoryroaddeluxe_battle_bay_tournament_box", object = "victoryroaddeluxe_battle_bay_tournament_box", count = 36, align = [1, 8], scale = 0.20000000298023224, after = "victoryroaddeluxe_battle_bay_tournament_row_r", groups = [{ group = "bb_stadium_top_menu", flags = [0, 0, 0, 0, 1, 0], after = "victoryroaddeluxe_battle_bay_tournament_row_r" }] }
+
+# the input anchor (off screen, as the Draft's victoryroaddeluxe_battle_bay_draft_anchor): its own focus group, keys -> the graft
+[[VRFW.MenuPatch]]
+menu = "bb_stadium_top_menu"
+add_layer = { name = "victoryroaddeluxe_battle_bay_tournament_anchor", object = "cmn03_05_cmn_button_b_graphic_text", count = 1, groups = [{ group = "bb_stadium_top_menu", flags = [0, 0, 0, 0, 1, 0] }], focus = {} }
+
+[[VRFW.MenuPatch]]
+menu = "bb_stadium_top_menu"
+add_commands = [
+    { layer = "victoryroaddeluxe_battle_bay_tournament_anchor", input = "CMD_ENTER", command = "CMD_ENTER" },
+    { layer = "victoryroaddeluxe_battle_bay_tournament_anchor", input = "CMD_MOUSE_RIGHT_CLICK", command = "CMD_BACK" },
+    { layer = "victoryroaddeluxe_battle_bay_tournament_anchor", input = "CMD_BACK", command = "CMD_BACK" },
+    { layer = "victoryroaddeluxe_battle_bay_tournament_anchor", input = "CMD_FUNCL1", command = "CMD_FUNCTION", arg = 0xFF21828B },
+    { layer = "victoryroaddeluxe_battle_bay_tournament_anchor", input = "CMD_FUNCR1", command = "CMD_FUNCTION", arg = 0x8091F091 },
+    { layer = "victoryroaddeluxe_battle_bay_tournament_anchor", input = "CMD_LEFT", command = "CMD_FUNCTION", arg = 0xB0456789 },
+    { layer = "victoryroaddeluxe_battle_bay_tournament_anchor", input = "CMD_RIGHT", command = "CMD_FUNCTION", arg = 0x630D857A },
+    { layer = "victoryroaddeluxe_battle_bay_tournament_anchor", input = "CMD_UP", command = "CMD_FUNCTION", arg = 0xD3DFA332 },
+    { layer = "victoryroaddeluxe_battle_bay_tournament_anchor", input = "CMD_DOWN", command = "CMD_FUNCTION", arg = 0xD6DD10DA },
+    { layer = "victoryroaddeluxe_battle_bay_tournament_anchor", input = "CMD_VRFW_MOUSE_LEFT", command = "CMD_FUNCTION", arg = 0x6D31324E },
+    # the League hub's «Simular» (victoryroaddeluxe_battle_bay_league_sim): Y, as the career's next match
+    { layer = "victoryroaddeluxe_battle_bay_tournament_anchor", input = "CMD_FUNC3", command = "CMD_FUNCTION", arg = 0xB688A9E1 },
+]
+
+[[VRFW.MenuPatch]]
+menu = "sub_window"
+layer = "win05_08_sub_list_item_lr"
+count = 4  # the league's options panel has the most rows
+
+[[VRFW.MenuPatch]]
+menu = "sub_window"
+add_layer = { name = "victoryroaddeluxe_battle_bay_tournament_opts_locator", object = "victoryroaddeluxe_battle_bay_tournament_opts_locator", count = 1, scale = 1, after = "win05_17_sub_list_locator_lr", groups = [{ group = "sub_window_group", flags = [0, 0, 0, 0, 1, 0], after = "win05_17_sub_list_locator_lr" }] }
+
+[[VRFW.MenuPatch]]
+menu = "sub_window"
+add_layer = { name = "victoryroaddeluxe_battle_bay_tournament_opts4_locator", object = "victoryroaddeluxe_battle_bay_tournament_opts4_locator", count = 1, scale = 1, after = "victoryroaddeluxe_battle_bay_tournament_opts_locator", groups = [{ group = "sub_window_group", flags = [0, 0, 0, 0, 1, 0], after = "victoryroaddeluxe_battle_bay_tournament_opts_locator" }] }
+
+[[VRFW.MenuPatch]]
+menu = "enjoy_team_select_menu"
+add_layer = { name = "victoryroaddeluxe_battle_bay_mode_bg", object = "victoryroaddeluxe_battle_bay_mode_bg", count = 1, align = [1, 8], scale = 0.20000000298023224, groups = [{ group = "enjoy_team_select_menu_campaign", flags = [0, 0, 0, 0, 1, 0] }] }
+resources = ["#/menu/220_img/victoryroaddeluxe_battle_bay_mode_art/victoryroaddeluxe_battle_bay_mode_art.g4tx"]
+
+[[VRFW.MenuPatch]]
+menu = "enjoy_team_select_menu"
+add_layer = { name = "victoryroaddeluxe_battle_bay_mode_pill", object = "victoryroaddeluxe_battle_bay_mode_pill", count = 3, align = [1, 8], scale = 0.20000000298023224, after = "victoryroaddeluxe_battle_bay_mode_bg", groups = [{ group = "enjoy_team_select_menu_campaign", flags = [0, 0, 0, 0, 1, 0], after = "victoryroaddeluxe_battle_bay_mode_bg" }] }
+
+[[VRFW.MenuPatch]]
+menu = "enjoy_team_select_menu"
+add_layer = { name = "victoryroaddeluxe_battle_bay_mode_txt", object = "team00_40_change_page_guide", count = 4, after = "victoryroaddeluxe_battle_bay_mode_pill", groups = [{ group = "enjoy_team_select_menu_campaign", flags = [0, 0, 0, 0, 1, 0], after = "victoryroaddeluxe_battle_bay_mode_pill" }] }
+
+[[VRFW.MenuPatch]]
+menu = "enjoy_team_select_menu"
+add_layer = { name = "victoryroaddeluxe_battle_bay_pick_mark", object = "victoryroaddeluxe_battle_bay_pick_mark", count = 40, align = [1, 8], scale = 0.20000000298023224, after = "victoryroaddeluxe_battle_bay_mode_txt", groups = [{ group = "enjoy_team_select_menu_campaign", flags = [0, 0, 0, 0, 1, 0], after = "victoryroaddeluxe_battle_bay_mode_txt" }] }
+
+[[VRFW.MenuPatch]]
+menu = "enjoy_team_select_menu"
+add_layer = { name = "victoryroaddeluxe_battle_bay_pick_number", object = "team00_40_change_page_guide", count = 40, after = "victoryroaddeluxe_battle_bay_pick_mark", groups = [{ group = "enjoy_team_select_menu_campaign", flags = [0, 0, 0, 0, 1, 0], after = "victoryroaddeluxe_battle_bay_pick_mark" }] }
+
+[[VRFW.MenuPatch]]
+menu = "fade_menu_encount_campaign"
+layer = "vs11_02_next_enemy_telop_on_loading"
+object = "victoryroaddeluxe_battle_bay_encounter_telop"
+
+[[VRFW.MenuPatch]]
+menu = "fade_menu_encount_campaign"
+layer = "vs01_43_enjoy_team_select_emblem_icon"
+count = 12
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_battle_bay_tournament_row_l"
+from = "team06_02_emblem_list_item"
+remove_block = ["MenuCollisionSetting", "CMenuAttachLocator"]
+set = [{ parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team06/team06_02/team06_02.g4pkm" }, values = { 1 = "common/menu/102_team/team06/victoryroaddeluxe_battle_bay_tournament_row_l/victoryroaddeluxe_battle_bay_tournament_row_l.g4pkm" } }]
+add = [{ block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/102_team/team06/team06_02/team06_02.g4tx"] }]
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_battle_bay_tournament_row_r"
+from = "team06_02_emblem_list_item"
+remove_block = ["MenuCollisionSetting", "CMenuAttachLocator"]
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team06/team06_02/team06_02.g4pkm" }, values = { 1 = "common/menu/102_team/team06/victoryroaddeluxe_battle_bay_tournament_row_r/victoryroaddeluxe_battle_bay_tournament_row_r.g4pkm" } },
+    { parameter = "_text_list01_on", values = { 1 = 1670131169 } },
+    { parameter = "_text_list01_off", values = { 1 = -864663 } },
+]
+add = [{ block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/102_team/team06/team06_02/team06_02.g4tx"] }]
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_battle_bay_tournament_txt"
+from = "save01_02_list_item"
+remove_block = ["MenuCollisionSetting", "CMenuAttachLocator"]
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/51_save/save01/save01_02/save01_02.g4pkm" }, values = { 1 = "common/menu/51_save/save01/victoryroaddeluxe_battle_bay_tournament_txt/victoryroaddeluxe_battle_bay_tournament_txt.g4pkm" } },
+    { parameter = "m_drawPriority", match = { 1 = 551 }, values = { 1 = 553 } },
+]
+add = [{ block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/51_save/save01/save01_02/save01_02.g4tx"] }]
+
+# the connectors (a white quad of victoryroaddeluxe_battle_bay_bracket.g4tx, tinted): under the plates
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_battle_bay_tournament_line"
+from = "cmn01_10_new_icon"
+set = [{ parameter = "m_drawPriority", match = { 1 = 999 }, values = { 1 = 549 } }]
+
+# a score box at a plate's inner end (results rows): a tinted white quad over the plates (551), under the texts (553)
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_battle_bay_tournament_box"
+from = "cmn01_10_new_icon"
+set = [{ parameter = "m_drawPriority", match = { 1 = 999 }, values = { 1 = 552 } }]
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_battle_bay_tournament_card"
+from = "cmn01_10_new_icon"
+set = [{ parameter = "m_drawPriority", match = { 1 = 999 }, values = { 1 = 546 } }]
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_battle_bay_tournament_band"
+from = "cmn01_10_new_icon"
+set = [{ parameter = "m_drawPriority", match = { 1 = 999 }, values = { 1 = 547 } }]
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_battle_bay_tournament_mark"
+from = "cmn01_10_new_icon"
+set = [{ parameter = "m_drawPriority", match = { 1 = 999 }, values = { 1 = 548 } }]
+
+# the champion's crown: above the plates
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_battle_bay_tournament_icon"
+from = "cmn01_10_new_icon"
+set = [{ parameter = "m_drawPriority", match = { 1 = 999 }, values = { 1 = 554 } }]
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_battle_bay_tournament_face"
+from = "team00_01_chara_card_for_list"
+remove_block = ["MenuCollisionSetting", "CMenuAttachLocator"]
+priority = 552
+
+# win05_17 with a joint _list04 (row 3, 70 px under row 2, as rows 1-2).
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_battle_bay_tournament_opts_locator"
+from = "win05_17_sub_list_locator_lr"
+set = [{ parameter = "SkeletonAnime", match = { 1 = "common/menu/10_win/win05/win05_17/win05_17.g4pkm" }, values = { 1 = "common/menu/10_win/win05/victoryroaddeluxe_battle_bay_tournament_opts/victoryroaddeluxe_battle_bay_tournament_opts.g4pkm" } }]
+copy = [{ parameter = "NullLayerName", match = { 3 = -1380032499, 4 = 1 }, values = { 1 = -1906936314, 2 = 2003145093, 4 = 2 } }]
+
+# the league's options have FOUR rows (+ «Sin selecciones nacionales»): a 4-row copy of win05_17.
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_battle_bay_tournament_opts4_locator"
+from = "win05_17_sub_list_locator_lr"
+set = [{ parameter = "SkeletonAnime", match = { 1 = "common/menu/10_win/win05/win05_17/win05_17.g4pkm" }, values = { 1 = "common/menu/10_win/win05/victoryroaddeluxe_battle_bay_tournament_opts4/victoryroaddeluxe_battle_bay_tournament_opts4.g4pkm" } }]
+copy = [
+    { parameter = "NullLayerName", match = { 3 = -1380032499, 4 = 1 }, values = { 1 = -1906936314, 2 = 2003145093, 4 = 2 } },
+    { parameter = "NullLayerName", match = { 3 = -1380032499, 4 = 1 }, values = { 1 = -112114032, 2 = 6463763, 4 = 3 } },
+]
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_battle_bay_mode_bg"
+from = "cmn01_10_new_icon"
+set = [{ parameter = "m_drawPriority", match = { 1 = 999 }, values = { 1 = 695 } }]
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_battle_bay_mode_pill"
+from = "cmn01_10_new_icon"
+set = [{ parameter = "m_drawPriority", match = { 1 = 999 }, values = { 1 = 696 } }]
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_battle_bay_pick_mark"
+from = "cmn01_10_new_icon"
+set = [{ parameter = "m_drawPriority", match = { 1 = 999 }, values = { 1 = 690 } }]
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_battle_bay_encounter_telop"
+from = "vs11_02_next_enemy_telop_on_loading"
+set = [{ parameter = "SkeletonAnime", match = { 1 = "common/menu/107_vs/vs11/vs11_02/vs11_02.g4pkm" }, values = { 1 = "common/menu/107_vs/vs11/victoryroaddeluxe_battle_bay_vs11_02/victoryroaddeluxe_battle_bay_vs11_02.g4pkm" } }]
+add = [{ block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/107_vs/vs11/vs11_02/vs11_02.g4tx"] }]
+copy = [
+    { parameter = "NullLayerName", match = { 3 = 106197494, 4 = 6 }, values = { 1 = -1368342511, 2 = -1368342511, 4 = 7 } },
+    { parameter = "NullLayerName", match = { 3 = 106197494, 4 = 6 }, values = { 1 = -646451065, 2 = -646451065, 4 = 8 } },
+    { parameter = "NullLayerName", match = { 3 = 106197494, 4 = 6 }, values = { 1 = -1179616926, 2 = -1179616926, 4 = 9 } },
+    { parameter = "NullLayerName", match = { 3 = 106197494, 4 = 6 }, values = { 1 = -826848780, 2 = -826848780, 4 = 10 } },
+    { parameter = "NullLayerName", match = { 3 = 106197494, 4 = 6 }, values = { 1 = 1472075854, 2 = 1472075854, 4 = 11 } },
+]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team06/victoryroaddeluxe_battle_bay_tournament_row_l/victoryroaddeluxe_battle_bay_tournament_row_l.g4pkm"
+from = "common/menu/102_team/team06/team06_02/team06_02.g4pkm"
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team06/victoryroaddeluxe_battle_bay_tournament_row_l/victoryroaddeluxe_battle_bay_tournament_row_l.g4pkm"
+joint = "_list_base_xs01_on"
+translate = [0.0, 36.0, 0.0]
+scale = [520.0, 72.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team06/victoryroaddeluxe_battle_bay_tournament_row_l/victoryroaddeluxe_battle_bay_tournament_row_l.g4pkm"
+joint = "_list_base_xs01_off"
+translate = [0.0, 36.0, 0.0]
+scale = [520.0, 72.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team06/victoryroaddeluxe_battle_bay_tournament_row_l/victoryroaddeluxe_battle_bay_tournament_row_l.g4pkm"
+joint = "_list_base_xs01_ol"
+translate = [0.0, 36.0, 0.0]
+scale = [520.0, 72.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team06/victoryroaddeluxe_battle_bay_tournament_row_l/victoryroaddeluxe_battle_bay_tournament_row_l.g4pkm"
+joint = "_list_base_xs01_ok"
+translate = [0.0, 36.0, 0.0]
+scale = [520.0, 72.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team06/victoryroaddeluxe_battle_bay_tournament_row_l/victoryroaddeluxe_battle_bay_tournament_row_l.g4pkm"
+joint = "_icon_emblem_dmy01"
+translate = [22.0, 34.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team06/victoryroaddeluxe_battle_bay_tournament_row_l/victoryroaddeluxe_battle_bay_tournament_row_l.g4pkm"
+joint = "_text_list01_on"
+translate = [98.0, 27.0, 0.0]
+scale = [408.0, 54.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team06/victoryroaddeluxe_battle_bay_tournament_row_l/victoryroaddeluxe_battle_bay_tournament_row_l.g4pkm"
+joint = "_text_list01_off"
+translate = [98.0, 27.0, 0.0]
+scale = [408.0, 54.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team06/victoryroaddeluxe_battle_bay_tournament_row_l/victoryroaddeluxe_battle_bay_tournament_row_l.g4pkm"
+joint = "_icon_check01"
+scale = [0.0, 0.0, 1.0]
+
+# the mirrored row: the crest 22 px from the right edge, the name box left of it (right-aligned styles: the objects)
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team06/victoryroaddeluxe_battle_bay_tournament_row_r/victoryroaddeluxe_battle_bay_tournament_row_r.g4pkm"
+from = "common/menu/102_team/team06/team06_02/team06_02.g4pkm"
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team06/victoryroaddeluxe_battle_bay_tournament_row_r/victoryroaddeluxe_battle_bay_tournament_row_r.g4pkm"
+joint = "_list_base_xs01_on"
+translate = [0.0, 36.0, 0.0]
+scale = [520.0, 72.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team06/victoryroaddeluxe_battle_bay_tournament_row_r/victoryroaddeluxe_battle_bay_tournament_row_r.g4pkm"
+joint = "_list_base_xs01_off"
+translate = [0.0, 36.0, 0.0]
+scale = [520.0, 72.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team06/victoryroaddeluxe_battle_bay_tournament_row_r/victoryroaddeluxe_battle_bay_tournament_row_r.g4pkm"
+joint = "_list_base_xs01_ol"
+translate = [0.0, 36.0, 0.0]
+scale = [520.0, 72.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team06/victoryroaddeluxe_battle_bay_tournament_row_r/victoryroaddeluxe_battle_bay_tournament_row_r.g4pkm"
+joint = "_list_base_xs01_ok"
+translate = [0.0, 36.0, 0.0]
+scale = [520.0, 72.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team06/victoryroaddeluxe_battle_bay_tournament_row_r/victoryroaddeluxe_battle_bay_tournament_row_r.g4pkm"
+joint = "_icon_emblem_dmy01"
+translate = [430.0, 34.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team06/victoryroaddeluxe_battle_bay_tournament_row_r/victoryroaddeluxe_battle_bay_tournament_row_r.g4pkm"
+joint = "_text_list01_on"
+translate = [18.0, 27.0, 0.0]
+scale = [408.0, 54.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team06/victoryroaddeluxe_battle_bay_tournament_row_r/victoryroaddeluxe_battle_bay_tournament_row_r.g4pkm"
+joint = "_text_list01_off"
+translate = [18.0, 27.0, 0.0]
+scale = [408.0, 54.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team06/victoryroaddeluxe_battle_bay_tournament_row_r/victoryroaddeluxe_battle_bay_tournament_row_r.g4pkm"
+joint = "_icon_check01"
+scale = [0.0, 0.0, 1.0]
+
+# save01_02 (retail: name box 608 x 68 at x 226): the box centred on the origin, the plates / icon slots 0 x 0
+[[VRFW.MenuLayout]]
+file = "common/menu/51_save/save01/victoryroaddeluxe_battle_bay_tournament_txt/victoryroaddeluxe_battle_bay_tournament_txt.g4pkm"
+from = "common/menu/51_save/save01/save01_02/save01_02.g4pkm"
+
+[[VRFW.MenuLayout]]
+file = "common/menu/51_save/save01/victoryroaddeluxe_battle_bay_tournament_txt/victoryroaddeluxe_battle_bay_tournament_txt.g4pkm"
+joint = "_text_list01_on"
+translate = [-304.0, 34.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/51_save/save01/victoryroaddeluxe_battle_bay_tournament_txt/victoryroaddeluxe_battle_bay_tournament_txt.g4pkm"
+joint = "_text_list01_off"
+translate = [-304.0, 34.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/51_save/save01/victoryroaddeluxe_battle_bay_tournament_txt/victoryroaddeluxe_battle_bay_tournament_txt.g4pkm"
+joint = "_list_base_s01_on"
+scale = [0.0, 0.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/51_save/save01/victoryroaddeluxe_battle_bay_tournament_txt/victoryroaddeluxe_battle_bay_tournament_txt.g4pkm"
+joint = "_list_base_s01_off"
+scale = [0.0, 0.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/51_save/save01/victoryroaddeluxe_battle_bay_tournament_txt/victoryroaddeluxe_battle_bay_tournament_txt.g4pkm"
+joint = "_list_base_s01_ol"
+scale = [0.0, 0.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/51_save/save01/victoryroaddeluxe_battle_bay_tournament_txt/victoryroaddeluxe_battle_bay_tournament_txt.g4pkm"
+joint = "_list_base_s01_ok"
+scale = [0.0, 0.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/51_save/save01/victoryroaddeluxe_battle_bay_tournament_txt/victoryroaddeluxe_battle_bay_tournament_txt.g4pkm"
+joint = "_list_icon_dmy_s01_on"
+scale = [0.0, 0.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/51_save/save01/victoryroaddeluxe_battle_bay_tournament_txt/victoryroaddeluxe_battle_bay_tournament_txt.g4pkm"
+joint = "_list_icon_dmy_s01_off"
+scale = [0.0, 0.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/51_save/save01/victoryroaddeluxe_battle_bay_tournament_txt/victoryroaddeluxe_battle_bay_tournament_txt.g4pkm"
+joint = "_list_icon_dmy_s01_ok"
+scale = [0.0, 0.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/10_win/win05/victoryroaddeluxe_battle_bay_tournament_opts/victoryroaddeluxe_battle_bay_tournament_opts.g4pkm"
+from = "common/menu/10_win/win05/win05_17/win05_17.g4pkm"
+
+[[VRFW.MenuLayout]]
+file = "common/menu/10_win/win05/victoryroaddeluxe_battle_bay_tournament_opts/victoryroaddeluxe_battle_bay_tournament_opts.g4pkm"
+joint = "_list04"
+parent = "_pos_list_atc01"
+translate = [0.0, -140.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/10_win/win05/victoryroaddeluxe_battle_bay_tournament_opts/victoryroaddeluxe_battle_bay_tournament_opts.g4pkm"
+joint = "_pos_list_atc01"
+translate = [0.0, -194.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/10_win/win05/victoryroaddeluxe_battle_bay_tournament_opts/victoryroaddeluxe_battle_bay_tournament_opts.g4pkm"
+joint = "_list03"
+translate = [0.0, -260.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/10_win/win05/victoryroaddeluxe_battle_bay_tournament_opts/victoryroaddeluxe_battle_bay_tournament_opts.g4pkm"
+joint = "_list_base_lr01"
+scale = [768.0, 557.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/10_win/win05/victoryroaddeluxe_battle_bay_tournament_opts/victoryroaddeluxe_battle_bay_tournament_opts.g4pkm"
+joint = "_untouch01"
+scale = [728.0, 501.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/10_win/win05/victoryroaddeluxe_battle_bay_tournament_opts4/victoryroaddeluxe_battle_bay_tournament_opts4.g4pkm"
+from = "common/menu/10_win/win05/win05_17/win05_17.g4pkm"
+
+[[VRFW.MenuLayout]]
+file = "common/menu/10_win/win05/victoryroaddeluxe_battle_bay_tournament_opts4/victoryroaddeluxe_battle_bay_tournament_opts4.g4pkm"
+joint = "_list04"
+parent = "_pos_list_atc01"
+translate = [0.0, -140.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/10_win/win05/victoryroaddeluxe_battle_bay_tournament_opts4/victoryroaddeluxe_battle_bay_tournament_opts4.g4pkm"
+joint = "_list05"
+parent = "_pos_list_atc01"
+translate = [0.0, -210.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/10_win/win05/victoryroaddeluxe_battle_bay_tournament_opts4/victoryroaddeluxe_battle_bay_tournament_opts4.g4pkm"
+joint = "_pos_list_atc01"
+translate = [0.0, -196.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/10_win/win05/victoryroaddeluxe_battle_bay_tournament_opts4/victoryroaddeluxe_battle_bay_tournament_opts4.g4pkm"
+joint = "_list03"
+translate = [0.0, -349.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/10_win/win05/victoryroaddeluxe_battle_bay_tournament_opts4/victoryroaddeluxe_battle_bay_tournament_opts4.g4pkm"
+joint = "_list_base_lr01"
+translate = [-384.0, 40.0, 0.0]
+scale = [768.0, 718.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/10_win/win05/victoryroaddeluxe_battle_bay_tournament_opts4/victoryroaddeluxe_battle_bay_tournament_opts4.g4pkm"
+joint = "_untouch01"
+translate = [-364.0, 4.0, 0.0]
+scale = [728.0, 646.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/107_vs/vs11/victoryroaddeluxe_battle_bay_vs11_02/victoryroaddeluxe_battle_bay_vs11_02.g4pkm"
+from = "common/menu/107_vs/vs11/vs11_02/vs11_02.g4pkm"
+
+[[VRFW.MenuLayout]]
+file = "common/menu/107_vs/vs11/victoryroaddeluxe_battle_bay_vs11_02/victoryroaddeluxe_battle_bay_vs11_02.g4pkm"
+joint = "_atc_list08"
+parent = "_pos_list01"
+translate = [700.0, -55.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/107_vs/vs11/victoryroaddeluxe_battle_bay_vs11_02/victoryroaddeluxe_battle_bay_vs11_02.g4pkm"
+joint = "_atc_list09"
+parent = "_pos_list01"
+translate = [800.0, 0.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/107_vs/vs11/victoryroaddeluxe_battle_bay_vs11_02/victoryroaddeluxe_battle_bay_vs11_02.g4pkm"
+joint = "_atc_list10"
+parent = "_pos_list01"
+translate = [900.0, -55.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/107_vs/vs11/victoryroaddeluxe_battle_bay_vs11_02/victoryroaddeluxe_battle_bay_vs11_02.g4pkm"
+joint = "_atc_list11"
+parent = "_pos_list01"
+translate = [1000.0, 0.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/107_vs/vs11/victoryroaddeluxe_battle_bay_vs11_02/victoryroaddeluxe_battle_bay_vs11_02.g4pkm"
+joint = "_atc_list12"
+parent = "_pos_list01"
+translate = [1100.0, -55.0, 0.0]
+
+[[VRFW.MenuScreen]]
+name = "victoryroaddeluxe_battle_bay_groups_menu"
+like = "language_option_menu"
+set = { priority = 0 }
+base = "chara_model_only_view_menu"
+script = "victoryroaddeluxe_battle_bay_groups_menu.lua"
+
+[VRFW.MenuScreen.rows]
+layer = [
+    { layer = "victoryroaddeluxe_battle_bay_table_card", object = "victoryroaddeluxe_battle_bay_tournament_card", count = 16, align = [1, 8], scale = 0.20000000298023224 },
+    { layer = "victoryroaddeluxe_battle_bay_table_band", object = "victoryroaddeluxe_battle_bay_tournament_band", count = 50, align = [1, 8], scale = 0.20000000298023224 },
+    { layer = "victoryroaddeluxe_battle_bay_table_mark", object = "victoryroaddeluxe_battle_bay_tournament_mark", count = 190, align = [1, 8], scale = 0.20000000298023224 },
+    { layer = "victoryroaddeluxe_battle_bay_table_row", object = "victoryroaddeluxe_battle_bay_tournament_row_l", count = 64, align = [1, 8], scale = 0.20000000298023224 },
+    { layer = "victoryroaddeluxe_battle_bay_table_txt", object = "victoryroaddeluxe_battle_bay_tournament_txt", count = 322, align = [1, 8], scale = 0.20000000298023224 },
+    { layer = "victoryroaddeluxe_battle_bay_table_face", object = "victoryroaddeluxe_battle_bay_tournament_face", count = 12 },
+]
+resources = ["#/menu/220_img/victoryroaddeluxe_battle_bay_bracket/victoryroaddeluxe_battle_bay_bracket.g4tx", "#/menu/220_img/victoryroaddeluxe_battle_bay_league_art/victoryroaddeluxe_battle_bay_league_art.g4tx",
+    "#/menu/200_icon/16_icon_list_tab/icon_list_tab.g4tx", "#/menu/20_cmn/cmn03/cmn03_02/cmn03_02.g4tx",
+    "#/menu/107_vs/vs01/vs01_47/<LG>/vs01_47.g4tx"]
+group_base = [
+    { layer = "victoryroaddeluxe_battle_bay_table_card", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "victoryroaddeluxe_battle_bay_table_band", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "victoryroaddeluxe_battle_bay_table_mark", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "victoryroaddeluxe_battle_bay_table_row", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "victoryroaddeluxe_battle_bay_table_txt", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "victoryroaddeluxe_battle_bay_table_face", flags = [0, 1, 0, 0, 1, 0] },
+]
+group = [
+    { group = "victoryroaddeluxe_battle_bay_groups_menu", flags = [1], slice = [0, 6] },
+]

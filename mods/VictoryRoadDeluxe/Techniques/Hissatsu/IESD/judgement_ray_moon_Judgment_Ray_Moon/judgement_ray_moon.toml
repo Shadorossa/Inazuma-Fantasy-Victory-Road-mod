@@ -1,0 +1,34 @@
+type = "VRFW.Hissatsu"
+read_order = "SDSeries"
+schema = 3
+# Judgement Ray (Moon) (Inazuma Eleven SD, ジャッジメント・レイ[月], SD move 171312000): Rayos del juicio (whd01360,
+# ジャッジメント・レイ) on the SD Moon move's moonlit night (Effects/judgement_ray_moon.toml): its magic circles turn
+# gold, its rays moon orange, and a full moon with clouds hangs in the night sky of both shots. Its numbers (power, TP,
+# recast, growth) are its base's; its element is the SD Moon move's (fire, SD attribute 2, the base's own) and its series
+# (Inazuma Eleven SD) its own. Nobody learns it: it is sold in the Special Moves shop (Shop/judgement_ray_moon.toml).
+
+[[add]]
+id = "judgement_ray_moon"
+base = "whd01360"
+manual = true
+element = "fire"
+cells = { seriesIdCrc = { crc = "sd_chara_series" } }  # the Inazuma Eleven SD series row (Tables/chara_series_config.toml)
+event = "VictoryRoadDeluxe.judgement_ray_moon"
+name.en = "Judgment Ray (Moon)"
+name.es = "Rayos del juicio (Luna)"
+name.fr = "Rayon de la justice (Lune)"
+name.de = "Urteilsstrahlen (Mond)"
+name.it = "Raggio del Giudizio (Luna)"
+name.pt = "Raios do Julgamento (Lua)"
+name.ja = "ジャッジメント・レイ[月]"
+name.zh_hans = "审判光线（月）"
+name.zh_hant = "審判光線（月）"
+description.en = "Golden magic circles rise before a huge full moon\nand their rays of judgement stop the attacker cold."
+description.es = "Círculos mágicos dorados se alzan ante una enorme luna llena\ny sus rayos del juicio frenan en seco al rival."
+description.fr = "Des cercles magiques dorés s'élèvent devant une immense pleine lune\net leurs rayons de justice arrêtent net l'attaquant."
+description.de = "Goldene Zauberkreise steigen vor einem riesigen Vollmond auf\nund ihre Urteilsstrahlen stoppen den Angreifer."
+description.it = "Cerchi magici dorati si alzano davanti a un'enorme luna piena\ne i loro raggi del giudizio fermano l'attaccante."
+description.pt = "Círculos mágicos dourados surgem diante de uma enorme lua cheia\ne seus raios do julgamento detêm o atacante."
+description.ja = "満月の夜空に金色の魔法陣がうかび、\n裁きの光で相手を止める！"
+description.zh_hans = "金色魔法阵在巨大的满月前升起，\n审判之光将对手拦下。"
+description.zh_hant = "金色魔法陣在巨大的滿月前升起，\n審判之光將對手攔下。"

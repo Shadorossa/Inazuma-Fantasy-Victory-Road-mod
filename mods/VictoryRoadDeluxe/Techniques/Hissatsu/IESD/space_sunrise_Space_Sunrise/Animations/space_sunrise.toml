@@ -1,0 +1,53 @@
+type = "VRFW.Animation"
+read_order = "SDSeries"
+schema = 2
+owner = "match"
+# The cut-in of Space Sunrise: the SD move's three shots (171311700) on Photon Crash's event (ev62_00290), paced like a
+# Victory Road block cut-in (owner-approved preview, scratch side D:/agents/spacesunrise/sunrise_plan.py). Shot A is
+# the rival dribbling in on the lunar ground, shot B the user on the Moon with the Earth behind, shot C the sunrise
+# and the whiteout. Each shot plays a stretch of Photon Crash's motion slowed to its length; the cameras are the SD
+# shots' own (space_sunrise/cameras.glb beside this file, a built asset in
+# tools/VictoryRoadDeluxe/space_sunrise_frozen_assets.tsv). Photon Crash's object is hidden: the SD pieces play in
+# Effects/space_sunrise.toml.
+
+[[add]]
+id = "space_sunrise"
+base = "ev62_00290"
+game_id = "ev62_86029"
+# The move sound effect is Photon Crash's spliced to the three shots (Sounds/space_sunrise.toml).
+sound_cue = "ev62_86029_me"
+telop = "space_sunrise"
+cuts = [
+  { cut = "c0100", slot = "c0100", trim = [70, 84], warp = [[0, 0], [14, 89]], hide = ["ev62002900"] },
+  { cut = "c0100", slot = "c0100", trim = [150, 228], warp = [[0, 0], [78, 189]], hide = ["ev62002900", "s00"], map_visible = false },
+  { cut = "c0200", slot = "c0200", trim = [40, 104], warp = [[0, 0], [64, 86]], hide = ["ev62002900"] },
+]
+
+[[VRFW.AnimationCamera]]
+event = "VictoryRoadDeluxe.space_sunrise"
+cut = "c0010"
+glb = "space_sunrise/cameras.glb"
+action = "camera:c0010"
+
+[[VRFW.AnimationCamera]]
+event = "VictoryRoadDeluxe.space_sunrise"
+cut = "c0020"
+glb = "space_sunrise/cameras.glb"
+action = "camera:c0020"
+
+[[VRFW.AnimationCamera]]
+event = "VictoryRoadDeluxe.space_sunrise"
+cut = "c0030"
+glb = "space_sunrise/cameras.glb"
+action = "camera:c0030"
+
+# Shot A: the rival dribbles toward the user (ev62_00050 c0100, its rival s01: the steady stretch, frames 0-59, two full
+# step cycles, the root advancing all along; slowed evenly with the shot), centred on Photon Crash's rival spot.
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.space_sunrise"
+cut = "c0010"
+actor = "s01"
+source = { event = "ev62_00050", cut = "c0100", actor = "s01" }
+trim = [0, 59]
+warp = [[0, 0], [59, 89]]
+offset = [-0.12, 0.0, -5.69]

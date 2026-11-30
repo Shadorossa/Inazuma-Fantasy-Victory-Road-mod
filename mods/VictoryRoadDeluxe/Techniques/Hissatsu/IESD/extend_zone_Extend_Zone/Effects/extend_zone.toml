@@ -1,0 +1,171 @@
+type = "VRFW.Effect"
+read_order = "SDSeries"
+schema = 1
+# The effect object of Extend Zone (Hissatsu/extend_zone.toml): ev60861690, a copy of Estrella oscura's ev60016900
+# recoloured as the Inazuma Eleven SD fire move (171127103, clip 1127100) recolours the SD forest one (171107000, clip
+# 1107000): both SD moves share meshes and curves, only five textures, the aura-line texture and some material colours
+# differ. The game keeps those colours in the meshes' vertex colours (the SD port moved them into material colours), so
+# each mesh below takes the change of its SD renderer: the SD fire colour's hue, saturation and brightness scaled by the
+# SD fire / forest ratio. Coloured meshes the SD move does not recolour, and the textures only the game has, take the
+# change of the SD renderer whose forest colour is nearest; whites, greys and the ground's browns keep theirs. Each
+# number is read from the SD moves' material colours (owner-approved preview v4, D:/agents/extendzone/build_fire.py).
+
+# ---- The copy and its textures. The SD fire move's own textures (whs0027_ef_13 / 18 / 23 / 24 / 25, and the white
+# aura line ef_17_white for ef_17), scaled to the game textures' sizes; the game's own sky back, sky glow, rock rim and
+# particle glow (ef_41 / 39 / 32 / 42) in the SD dark red and crimson. Built pictures beside this file.
+[[VRFW.EffectRecolor]]
+object = "ev60016900"
+copy = "ev60861690"
+textures = "none"
+materials = "none"
+[VRFW.EffectRecolor.images]
+"whs0027_ef_13" = "extend_zone/whs0027_ef_13.png"
+"whs0027_ef_17" = "extend_zone/whs0027_ef_17.png"
+"whs0027_ef_18" = "extend_zone/whs0027_ef_18.png"
+"whs0027_ef_23" = "extend_zone/whs0027_ef_23.png"
+"whs0027_ef_24" = "extend_zone/whs0027_ef_24.png"
+"whs0027_ef_25" = "extend_zone/whs0027_ef_25.png"
+"whs0027_ef_32" = "extend_zone/whs0027_ef_32.png"
+"whs0027_ef_39" = "extend_zone/whs0027_ef_39.png"
+"whs0027_ef_41" = "extend_zone/whs0027_ef_41.png"
+"whs0027_ef_42" = "extend_zone/whs0027_ef_42.png"
+
+# ---- Vertex colours. Each block is one SD change; mask_saturation keeps whites and greys as they are.
+# SD c01_back_doom_a1 (0.159, 0, 0.203) -> (0.22, 0, 0): the dark purple backdrops become dark red.
+[[VRFW.EffectRecolor]]
+object = "ev60861690"
+textures = "none"
+materials = "none"
+mode = "set"
+hue = 0.0
+saturation = 1.0
+value = 1.0837
+mask_saturation = [0.1, 1.0]
+vertex_colors = ["_100_c01_back_doom_a1_new", "_292_c09_shoot_obi_aurap1", "_946_c31_purple_out"]
+
+# SD c22_shoot_obi_pink1 (1, 0, 1) -> (1, 0, 0): the magenta and pink glows become red.
+[[VRFW.EffectRecolor]]
+object = "ev60861690"
+textures = "none"
+materials = "none"
+mode = "set"
+hue = 0.0
+saturation = 1.0
+value = 1.0
+mask_saturation = [0.1, 1.0]
+vertex_colors = ["_103_d01_sky_pink_a3_new", "_147_c02_back_doom_t2_new", "_241_c08_doom_pink_a1_new1",
+  "_384_d11_ball_wave_a4_new", "_385_d11_ball_wave_a5_new", "_386_d11_ball_wave_a6_new", "_387_d11_ball_wave_a7_new",
+  "_478_c20_ball_ringaura_a1_new", "_570_c22_shoot_obi_pink1", "_617_c23_shoot_obi_aura6", "_899_z30_shoot_top_aura_a1_new"]
+
+# SD c09_ball_tama_pur1 and c03_doom_a1 (violet) -> (1, 0, 0.251): the ball's orbs and dome become crimson.
+[[VRFW.EffectRecolor]]
+object = "ev60861690"
+textures = "none"
+materials = "none"
+mode = "set"
+hue = 344.94
+saturation = 1.0
+value = 1.0
+mask_saturation = [0.1, 1.0]
+vertex_colors = ["_194_c03_doom_a1_new1", "_290_c09_ball_tama_pur1", "_291_c09_ball_tama_pur2", "_382_c11_ball_tama_p2"]
+
+# SD c11_ball_tama_p3 (0.578, 0, 1) -> (1, 0, 0.125).
+[[VRFW.EffectRecolor]]
+object = "ev60861690"
+textures = "none"
+materials = "none"
+mode = "set"
+hue = 352.5
+saturation = 1.0
+value = 1.0
+mask_saturation = [0.1, 1.0]
+vertex_colors = ["_383_c11_ball_tama_p3"]
+
+# SD c09_shoot_obi_pur1 (0.403, 0, 0.472) -> (0.502, 0, 0.376).
+[[VRFW.EffectRecolor]]
+object = "ev60861690"
+textures = "none"
+materials = "none"
+mode = "set"
+hue = 315.06
+saturation = 1.0
+value = 1.0636
+mask_saturation = [0.1, 1.0]
+vertex_colors = ["_291_c09_shoot_obi_pur1_new"]
+
+# SD c09_zanzou_a1 (0.097, 0, 0.159) -> (0.157, 0, 0.094).
+[[VRFW.EffectRecolor]]
+object = "ev60861690"
+textures = "none"
+materials = "none"
+mode = "set"
+hue = 324.08
+saturation = 1.0
+value = 0.9874
+mask_saturation = [0.1, 1.0]
+vertex_colors = ["_294_c09_zanzou_a1"]
+
+# SD c24_shoot_top_pur1 (0.584, 0, 0.685) -> (0.753, 0, 0.502).
+[[VRFW.EffectRecolor]]
+object = "ev60861690"
+textures = "none"
+materials = "none"
+mode = "set"
+hue = 320.0
+saturation = 1.0
+value = 1.0993
+mask_saturation = [0.1, 1.0]
+vertex_colors = ["_664_c24_shoot_top_pur1"]
+
+# SD c29_shoot_top_p1 (0.44, 0, 0.703) -> white.
+[[VRFW.EffectRecolor]]
+object = "ev60861690"
+textures = "none"
+materials = "none"
+mode = "set"
+hue = 0.0
+saturation = 0.0
+value = 1.4225
+mask_saturation = [0.1, 1.0]
+vertex_colors = ["_852_c29_shoot_top_p1"]
+
+# SD aura lines (r26_ball_auraline_*): white with the white line texture, alpha 1 -> 0.772. The game's purple edges
+# turn grey and every aura line's vertex alpha takes the SD ratio.
+[[VRFW.EffectRecolor]]
+object = "ev60861690"
+textures = "none"
+materials = "none"
+mode = "set"
+hue = 0.0
+saturation = 0.0
+value = 1.0
+mask_saturation = [0.1, 1.0]
+vertex_colors = ["auraline"]
+[[VRFW.EffectRecolor.fade]]
+meshes = "auraline"
+axis = "origin"
+stops = [[0.0, 0.772], [1.0, 0.772]]
+
+# SD c20_doom_pink_a1 (white, alpha 0.863) -> (1, 0, 0.251, alpha 0.541): the white dome takes the crimson, and its
+# vertex alpha the SD ratio.
+[[VRFW.EffectRecolor]]
+object = "ev60861690"
+textures = "none"
+materials = "none"
+mode = "set"
+hue = 344.94
+saturation = 1.0
+value = 1.0
+colorize = 1.0
+vertex_colors = ["_479_c20_doom_pink_a1_new1"]
+[[VRFW.EffectRecolor.fade]]
+meshes = "_479_c20_doom_pink_a1_new1"
+axis = "origin"
+stops = [[0.0, 0.6269], [1.0, 0.6269]]
+
+# The event loads the copy under the original actor name.
+[[VRFW.EffectEventCommand]]
+event = "ev60_86169"
+command = "CMD_799A1EBA"  # LOAD_ACTOR_RESOURCE
+args = ["ev60016900"]
+set = ["ev60016900", "common/effect/event/ev60/ev60861690/ev60861690.objbin"]

@@ -1,0 +1,212 @@
+type = "VRFW.Effect"
+schema = 1
+# Chut cerezado's cut-in (Katana Kick's event ev60_01500 copied as ev60_88453): the katana effect ev60015000 and the
+# shot glow ega0001 shifted to cherry pink (ev600150qt, ega00as), the ball aura recoloured to match, the night sky of
+# its first two cuts (moon, stars and moving cloud layers: five effect objects shipped whole beside this file, placed
+# as event actors) and the night lighting of those cuts (Techniques/Hissatsu/IEGO/cherry_blossom_kick_Cherry_Blossom_Kick/Tables/cherry_blossom_kick_moon_light).
+
+[[VRFW.Game.File]]
+folder = "cherry_blossom_kick/ev60884531"
+game_path = "effect/event/ev60/ev60884531"
+
+[[VRFW.Game.File]]
+folder = "cherry_blossom_kick/ev60884532"
+game_path = "effect/event/ev60/ev60884532"
+
+[[VRFW.Game.File]]
+folder = "cherry_blossom_kick/ev60884533"
+game_path = "effect/event/ev60/ev60884533"
+
+[[VRFW.Game.File]]
+folder = "cherry_blossom_kick/ev60884535"
+game_path = "effect/event/ev60/ev60884535"
+
+[[VRFW.Game.File]]
+folder = "cherry_blossom_kick/ev60884536"
+game_path = "effect/event/ev60/ev60884536"
+
+[[add]]
+base = "ega0001"
+id = "ega00as"
+object = "ega00as"
+
+[[VRFW.EffectEventCommand]]
+args = ["ega0001"]
+command = "CMD_36E5B708"
+event = "ev60_88453"
+list = "eff"
+set = ["ega00as"]
+
+[[VRFW.EffectEventCommand]]
+args = ["ev60015000"]
+command = "CMD_799A1EBA"
+event = "ev60_88453"
+list = "eff"
+set = ["ev60015000", "common/effect/event/ev60/ev600150qt/ev600150qt.objbin"]
+
+[[VRFW.EffectEventCommand]]
+args = ["b000001_s00_p<VARIATION>", "ball_aura_out5_01"]
+command = "CMD_C3FB5CC5"
+event = "ev60_88453"
+list = "eff"
+set = ["b000001_s00_p<VARIATION>", "ball_aura_out5_01_cherry_blossom_kick"]
+
+[[VRFW.EffectRecolor]]
+copy = "ega00as"
+effect = "ega0001"
+hue = -65.0
+mode = "shift"
+particles = true
+vertex_colors = "all"
+
+[[VRFW.EffectRecolor]]
+copy = "ev600150qt"
+hue = -65.0
+mode = "shift"
+object = "ev60015000"
+particles = true
+vertex_colors = "all"
+
+[VRFW.EffectRecolor.images]
+whs0008_ef_28 = "cherry_blossom_kick/whs0008_ef_28.png"
+
+[VRFW.EffectRecolor.per_texture.whs0008_ef_02]
+
+[VRFW.EffectRecolor.per_texture.whs0008_ef_04]
+
+[VRFW.EffectRecolor.per_texture.whs0008_ef_19]
+contrast = 1.15
+saturation = 0.0
+
+[VRFW.EffectRecolor.per_texture.whs0008_ef_28]
+alpha = 1.2
+brightness = 0.5
+colorize = 0.8
+contrast = 3.0
+gamma = 0.95
+hue = 284.0
+mode = "set"
+saturation = 2.0
+value = 2.0
+
+[VRFW.EffectRecolor.per_texture.whs0008_ef_33]
+
+[VRFW.EffectRecolor.per_texture.whs0008_ef_36]
+
+[VRFW.EffectRecolor.per_texture.whs0008_ef_51]
+
+[VRFW.EffectRecolor.per_texture.whs0008_ef_52]
+
+[[VRFW.EffectRecolor]]
+aura = "ball_aura_out5_01"
+color = [[0.0, 2.0, 1.0, 1.483, 0.0]]
+copy = "ball_aura_out5_01_cherry_blossom_kick"
+hue = -65.0
+mode = "shift"
+rim = [[0.0, 5.0, 1.5, 3.292, 1.0]]
+
+# Private map-only night tint; normal light settings in view 3.
+[[VRFW.EffectEventCommand]]
+event = "ev60_88453"
+list = "evt"
+command = "CMD_A8C45AA2"
+args = ["common\\event\\ev60/ev60_88453\\ev60_88453_light\\light_list.cfg.bin"]
+set = ["common/event/ev60/ev60_88453/ev60_88453_moon_light/light_list.cfg.bin"]
+
+# World-space sky, moon, stars and moving cloud layers.
+
+[[VRFW.EffectEventEffect]]
+event = "ev60_88453"
+object = "ev60884531"
+actor = "ev60884531_moon_background"
+cuts = ["c0010", "c0020"]
+clips = { c0010 = "c0100", c0020 = "c0200" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+[[VRFW.EffectEventEffect]]
+event = "ev60_88453"
+object = "ev60884532"
+actor = "ev60884532_moon_background"
+cuts = ["c0010", "c0020"]
+clips = { c0010 = "c0100", c0020 = "c0200" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+[[VRFW.EffectEventEffect]]
+event = "ev60_88453"
+object = "ev60884533"
+actor = "ev60884533_moon_background"
+cuts = ["c0010", "c0020"]
+clips = { c0010 = "c0100", c0020 = "c0200" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+[[VRFW.EffectEventEffect]]
+event = "ev60_88453"
+object = "ev60884535"
+actor = "ev60884535_moon_background"
+cuts = ["c0010", "c0020"]
+clips = { c0010 = "c0100", c0020 = "c0200" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+[[VRFW.EffectEventEffect]]
+event = "ev60_88453"
+object = "ev60884535"
+actor = "ev60884535_clouds_right"
+cuts = ["c0010", "c0020"]
+clips = { c0010 = "c0100", c0020 = "c0200" }
+attach = { point = "point_eff", locator = "evp_eff01", offset = [20.0, 2.0, -2.0] }
+
+[[VRFW.EffectEventEffect]]
+event = "ev60_88453"
+object = "ev60884535"
+actor = "ev60884535_clouds_upper"
+cuts = ["c0010", "c0020"]
+clips = { c0010 = "c0100", c0020 = "c0200" }
+attach = { point = "point_eff", locator = "evp_eff01", offset = [9.0, 8.0, -3.0] }
+
+[[VRFW.EffectEventEffect]]
+event = "ev60_88453"
+object = "ev60884535"
+actor = "ev60884535_clouds_high0"
+cuts = ["c0010", "c0020"]
+clips = { c0010 = "c0100", c0020 = "c0200" }
+attach = { point = "point_eff", locator = "evp_eff01", offset = [-18.0, 15.0, -3.0] }
+
+[[VRFW.EffectEventEffect]]
+event = "ev60_88453"
+object = "ev60884535"
+actor = "ev60884535_clouds_high1"
+cuts = ["c0010", "c0020"]
+clips = { c0010 = "c0100", c0020 = "c0200" }
+attach = { point = "point_eff", locator = "evp_eff01", offset = [0.0, 19.0, -5.0] }
+
+[[VRFW.EffectEventEffect]]
+event = "ev60_88453"
+object = "ev60884535"
+actor = "ev60884535_clouds_high2"
+cuts = ["c0010", "c0020"]
+clips = { c0010 = "c0100", c0020 = "c0200" }
+attach = { point = "point_eff", locator = "evp_eff01", offset = [20.0, 16.0, -2.0] }
+
+[[VRFW.EffectEventEffect]]
+event = "ev60_88453"
+object = "ev60884535"
+actor = "ev60884535_clouds_high3"
+cuts = ["c0010", "c0020"]
+clips = { c0010 = "c0100", c0020 = "c0200" }
+attach = { point = "point_eff", locator = "evp_eff01", offset = [10.0, 27.0, -6.0] }
+
+[[VRFW.EffectEventEffect]]
+event = "ev60_88453"
+object = "ev60884535"
+actor = "ev60884535_clouds_high4"
+cuts = ["c0010", "c0020"]
+clips = { c0010 = "c0100", c0020 = "c0200" }
+attach = { point = "point_eff", locator = "evp_eff01", offset = [-12.0, 30.0, -8.0] }
+
+[[VRFW.EffectEventEffect]]
+event = "ev60_88453"
+object = "ev60884536"
+actor = "ev60884536_lower_night_fade"
+cuts = ["c0010", "c0020"]
+clips = { c0010 = "c0100", c0020 = "c0200" }
+attach = { point = "point_eff", locator = "evp_eff01" }

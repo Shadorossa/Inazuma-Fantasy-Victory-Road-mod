@@ -1,0 +1,42 @@
+type = "VRFW.Character"
+read_order = "CrossSeries"
+schema = 2
+language = "en"
+
+[[add]]
+id = "move_model_inferno_penguin"  # Inferno Penguin's red penguins
+base = "ev60_00400"  # template: Emperor Penguin No. 2's penguins
+order = 68
+battle = false
+
+[add.base_row]
+id = 0xF7D4693C
+name = "ev60_95000"
+name_text = 0x6F7AB9BE  # The name text key name_ev60_95000, as in the IEVRCROSS mod.
+
+[add.new_model]
+id = 0xF6963F5C  # crc32 of mdl_ev60_95000, the game's model id form.
+from = 0xCB5105C3  # model of ev60_00400
+order = 11
+[add.new_model.cells]
+skeleton_path = "_waza/ev60_95000/ev60_95000.objbin"
+
+
+[[add]]
+id = "move_model_inferno_penguin_2"  # Inferno Penguin's second model
+base = "ev60_00400"
+order = 72
+battle = false
+
+[add.base_row]
+id = 0x80D359AA
+name = "ev60_95001"
+name_text = 0x187D8928  # The name text key name_ev60_95001, as in the IEVRCROSS mod.
+
+[add.new_model]
+id = 0x81910FCA  # crc32 of mdl_ev60_95001, the game's model id form.
+from = 0xCB5105C3  # model of ev60_00400
+order = 80
+[add.new_model.cells]
+skeleton_path = "_waza/ev60_95001/ev60_95001.objbin"
+

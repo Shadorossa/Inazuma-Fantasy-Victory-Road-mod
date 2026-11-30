@@ -1,0 +1,25 @@
+type = "VRFW.Script"
+read_order = "Chronicle"
+schema = 1
+
+[[add]]
+file = "free_match_shuffle.lua"
+
+# the first Players Universe pull reads the item, shop and skill tables once: a wider budget than the default
+[[add]]
+file = "universe_prizes.lua"
+budget = 2000000
+
+# the daily advanced cards of the Players Universe (window flags per constellation)
+[[add]]
+file = "universe_days.lua"
+
+# the rate-up orb of each constellation, kept in the save slot
+[[add]]
+file = "universe_orbs.lua"
+allow = ["save"]
+
+# the pachangas of the free match list: the armed game and the won ones, kept in the save slot
+[[add]]
+file = "free_match_pachanga.lua"
+allow = ["save"]

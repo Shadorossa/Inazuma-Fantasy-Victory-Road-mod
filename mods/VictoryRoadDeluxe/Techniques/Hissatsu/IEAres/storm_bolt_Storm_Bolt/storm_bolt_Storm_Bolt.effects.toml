@@ -1,0 +1,110 @@
+type = "VRFW.Effect"
+schema = 1
+# Rayo tormentoso's cut-in (Zigzag Zoom's event ev60_02970 copied as ev60_89103): its effect object (ev600297ok)
+# and the ball and body auras recoloured light blue.
+
+[[VRFW.EffectEventCommand]]
+args = ["b000001_s00_p<VARIATION>", "ball_aura_zigzag_strike"]
+command = "CMD_C3FB5CC5"
+event = "ev60_89103"
+list = "eff"
+set = ["b000001_s00_p<VARIATION>", "ball_aura_zigzag_strike_storm_bolt"]
+
+[[VRFW.EffectEventCommand]]
+args = ["c00<TYPE><NO>_s00_p<VARIATION>", "body_aura_zigzag_strike"]
+command = "CMD_C3FB5CC5"
+event = "ev60_89103"
+list = "eff"
+set = ["c00<TYPE><NO>_s00_p<VARIATION>", "body_aura_zigzag_strike_storm_bolt"]
+
+[[VRFW.EffectEventCommand]]
+args = ["ev60029700"]
+command = "CMD_799A1EBA"
+event = "ev60_89103"
+list = "eff"
+set = ["ev60029700", "common/effect/event/ev60/ev600297ok/ev600297ok.objbin"]
+
+[[VRFW.EffectRecolor]]
+aura = "ball_aura_zigzag_strike"
+color = [[0.0, 0.8, 1.029, 1.35, 0.0]]
+colorize = 0.8
+copy = "ball_aura_zigzag_strike_storm_bolt"
+hue = 215.0
+mode = "set"
+rim = [[0.0, 1.0, 1.583, 2.4, 1.0]]
+
+[[VRFW.EffectRecolor]]
+aura = "body_aura_zigzag_strike"
+color = [[0.0, 0.8, 1.029, 1.35, 0.0]]
+colorize = 0.8
+copy = "body_aura_zigzag_strike_storm_bolt"
+hue = 215.0
+mode = "set"
+rim = [[0.0, 1.0, 1.583, 2.4, 1.0]]
+
+[[VRFW.EffectRecolor]]
+copy = "ev600297ok"
+object = "ev60029700"
+
+[VRFW.EffectRecolor.per_texture.ev60029700_01]
+colorize = 1.0
+hue = 229.0
+mode = "set"
+
+[VRFW.EffectRecolor.per_texture.ev60029700_04]
+colorize = 1.0
+hue = 229.0
+mode = "set"
+
+[VRFW.EffectRecolor.per_texture.ev60029700_10]
+colorize = 1.0
+hue = 229.0
+mode = "set"
+
+[VRFW.EffectRecolor.per_texture.ev60029700_12]
+colorize = 1.0
+hue = 229.0
+mode = "set"
+
+[VRFW.EffectRecolor.per_texture.ev60029700_15]
+colorize = 1.0
+hue = 229.0
+mode = "set"
+
+[VRFW.EffectRecolor.per_texture.ev60029700_17]
+colorize = 0.8
+hue = 215.0
+mode = "set"
+value = 0.1
+
+[VRFW.EffectRecolor.per_texture.ev60029700_18]
+colorize = 1.0
+hue = 229.0
+mode = "set"
+
+[VRFW.EffectRecolor.per_texture.ev60029700_19]
+colorize = 1.0
+hue = 229.0
+mode = "set"
+
+[VRFW.EffectRecolor.per_texture.ev60029700_23]
+colorize = 1.0
+hue = 229.0
+mode = "set"
+
+[VRFW.EffectRecolor.per_texture.ev60029700_24]
+
+[VRFW.EffectRecolor.per_texture.ev60029700_25]
+colorize = 1.0
+hue = 229.0
+mode = "set"
+
+[VRFW.EffectRecolor.per_texture.ev60029700_26]
+colorize = 1.0
+hue = 229.0
+mode = "set"
+
+[VRFW.EffectRecolor.per_texture.ev60029700_28]
+colorize = 1.0
+hue = 229.0
+mode = "set"

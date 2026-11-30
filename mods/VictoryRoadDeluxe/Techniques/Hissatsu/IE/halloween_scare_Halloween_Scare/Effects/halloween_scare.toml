@@ -1,0 +1,47 @@
+type = "VRFW.Effect"
+schema = 1
+# Susto de Halloween's cut-in (Fake Ball's event ev62_00080 copied as ev62_83990): its effect object in Halloween
+# purple and orange (ev620008fg) and the fake ball prop replaced by a pumpkin (ev61_003sb, built at run time from the
+# .glb beside this file; row Characters/MoveModels/move_models.toml).
+
+[[VRFW.EffectEventCommand]]
+args = ["ev62000800"]
+command = "CMD_799A1EBA"
+event = "ev62_83990"
+list = "eff"
+set = ["ev62000800", "common/effect/event/ev62/ev620008fg/ev620008fg.objbin"]
+
+[[VRFW.EffectEventCommand]]
+args = ["ev61_00390_s00_p<VARIATION>"]
+command = "CMD_799A1EBA"
+event = "ev62_83990"
+list = "evt"
+set = ["ev61_00390_s00_p<VARIATION>", "ev61_003sb"]
+
+[[VRFW.EffectRecolor]]
+copy = "ev620008fg"
+object = "ev62000800"
+textures = "none"
+
+[VRFW.EffectRecolor.images]
+w102070_01 = "halloween_scare/w102070_01.png"
+w102070_04 = "halloween_scare/w102070_04.png"
+w102070_09 = "halloween_scare/w102070_09.png"
+w102070_10 = "halloween_scare/w102070_10.png"
+
+[VRFW.EffectRecolor.per_texture.w102070_05]
+gradient = [[0.0, 0.0, 0.0, 0.0], [0.6, 0.3, 0.05, 0.45], [1.0, 0.75, 0.45, 1.0]]
+
+[VRFW.EffectRecolor.per_texture.w102070_06]
+gradient = [[0.0, 0.0, 0.0, 0.0], [0.6, 0.3, 0.05, 0.45], [1.0, 0.75, 0.45, 1.0]]
+
+[[VRFW.EffectRecolor]]
+copy = "ev61_003sb"
+materials = "none"
+object = "data/common/chr/_waza/ev61_00390/ev61_00390.objbin"
+textures = "none"
+
+[VRFW.EffectRecolor.mesh]
+glb = "halloween_scare/ev61_00390.glb"
+scale = 1.2
+up = "z"

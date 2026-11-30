@@ -1,0 +1,91 @@
+type = "VRFW.Game.Code"
+schema = 2
+
+# The Estadio BB Campaign's native pieces, bound by their game profile names (Framework/Profiles/v7.2.1): the grid's Decide slot, the
+# functions the Campaign start calls, the enjoy-mode team table, the play data block and their layouts. Read by
+# scripts\battle_bay_campaign.lua, battle_bay_campaign_fields.lua and the library lib\battle_bay\grid.lua.
+
+# ------------------------------------------------------------------------------------------------ the grid's Decide
+
+# EnjoySelectTeamMenu::Decide (vtable slot 43): (menu, layer hash pointer, slot, unused) -> u64; every Battle Bay script of
+# the mod that keeps a job on a grid decide handles it.
+[[VRFW.Hook]]
+name = "BattleBayDecide"
+game = "BattleBay.EnjoyMenuCtorVtable"
+kind = "vtable"
+needs = ["BattleBayGridMenu", "BattleBayGridSlot"]
+
+# The game's own Decide (menu, layer hash pointer, slot): the Campaign start without the difficulty window calls it.
+[[VRFW.Function]]
+name = "BattleBay.EnjoyMenuDecide"
+game = "BattleBay.EnjoyMenuDecide"
+
+# Menu::FindChildByHash(menu, layer hash pointer, 0) -> the grid layer's child, whose cursor slot the Campaign start reads.
+[[VRFW.Function]]
+name = "BattleBay.FindChildByHash"
+game = "BattleBay.FindChildByHash"
+
+# EvalCondition(condition) -> whether an enjoy row's unlock condition holds (the grid constructor's evaluator).
+[[VRFW.Function]]
+name = "BattleBay.EvalCondition"
+game = "BattleBay.EvalCondition"
+
+# ------------------------------------------------------------------------------------------------ globals
+
+# [[g_gameRoot] + Game.RootEnjoyTeams]: the enjoy-mode team table.
+[[VRFW.Global]]
+name = "battle_bay_enjoy_table"
+base = "game_root"
+chain = ["Game.RootEnjoyTeams"]
+
+# [[g_gameRoot] + Game.RootPlayData]: the play data block that holds the Campaign's session fields.
+[[VRFW.Global]]
+name = "battle_bay_session"
+base = "game_root"
+chain = ["ROOT_PLAY_DATA"]
+
+# ------------------------------------------------------------------------------------------------ structs
+
+[[VRFW.Struct]]
+name = "BattleBayEnjoyTable"
+game = "EnjoyTable"
+
+[[VRFW.Struct]]
+name = "BattleBayEnjoyRow"
+game = "EnjoyRow"
+
+[[VRFW.Struct]]
+name = "BattleBayGridMenu"
+game = "GridMenu"
+
+[[VRFW.Struct]]
+name = "BattleBayGridSlot"
+game = "GridSlot"
+
+[[VRFW.Struct]]
+name = "BattleBayGridChild"
+game = "GridChild"
+
+[[VRFW.Struct]]
+name = "BattleBaySession"
+game = "Session"
+
+# ------------------------------------------------------------------------------------------------ commands
+
+# -> the difficulty index (0-3) an active mod owns, -1 = none (the player picks it in the difficulty window).
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_DIFFICULTY_OWNED"
+handler = "VictoryRoadDeluxe.BattleBayOwnedDifficulty"
+
+# -> true when the Campaign started without the difficulty window, false when nothing started.
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_DIFFICULTY_START"
+handler = "VictoryRoadDeluxe.BattleBayStartWithoutDifficulty"
+needs = ["BattleBay.EnjoyMenuDecide", "BattleBay.FindChildByHash", "battle_bay_enjoy_table", "battle_bay_session", "BattleBayEnjoyTable", "BattleBayEnjoyRow", "BattleBayGridMenu", "BattleBayGridSlot", "BattleBayGridChild", "BattleBaySession"]
+
+# ------------------------------------------------------------------------------------------------ match requests
+
+# The request of Match.StartRequest: the two teams it names and its stadium (the Campaign's fields write it).
+[[VRFW.Struct]]
+name = "BattleBayMatchRequest"
+game = "MatchStartRequest"

@@ -1,0 +1,155 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 2
+
+language = "en"
+
+
+# Reservas A (go_02, 3DS team 5127AF2C; template tm_cro_legend_GO1_01)
+[[add]]
+id = "go_maddie_m03"
+key = "evt_go_maddie_m03"
+based_on = "tm_cro_legend_GO1_01"
+level = 23
+series = "GO1"
+kit = 0x109C8240  # Tearing Tempest Kit: the closest Victory Road kit to the original Active Wear (away) (research/build/taisen_route_kits.tsv).
+roster = "exact"
+name.es = "Reservas A"
+name.en = "Reserves Alpha"
+name.fr = "Reserves Alpha"
+name.de = "Reserves Alpha"
+name.it = "Reserves Alpha"
+name.pt = "Reserves Alpha"
+name.ja = "リザーブスα"
+name.zh_hans = "Reserves Alpha"
+name.zh_hant = "Reserves Alpha"
+short.es = "Reservas A"
+short.en = "Reserves Alpha"
+short.fr = "Reserves Alpha"
+short.de = "Reserves Alpha"
+short.it = "Reserves Alpha"
+short.pt = "Reserves Alpha"
+short.ja = "リザーブスα"
+short.zh_hans = "Reserves Alpha"
+short.zh_hant = "Reserves Alpha"
+emblem = "VictoryRoadDeluxe.go_maddie_m03"
+
+[[add.member]]
+slot = 0
+player = "c04001320"  # Fred Featherstonhaugh
+number = 1
+moves = ["whk00780"]  # Whip Crack
+rarity_step = 1
+captain = true  # the first player of the original line-up (the sources name no captain)
+
+[[add.member]]
+slot = 1
+player = "c04001550"  # Frank Drake
+number = 2
+moves = ["whd00750", "whd00890"]  # Whirlpool, Great Wall
+rarity_step = 1
+
+[[add.member]]
+slot = 2
+player = "c04001160"  # Myriad Arcadia
+number = 3
+moves = ["whd00770", "who00760"]  # Thief's Eye, Boomerang Bluff
+rarity_step = 1
+
+[[add.member]]
+slot = 3
+player = "c04000930"  # Sithri Peon
+number = 4
+moves = ["whd00770"]  # Thief's Eye
+rarity_step = 1
+
+[[add.member]]
+slot = 4
+player = "c04001360"  # Yorick York
+number = 5
+moves = ["who00790"]  # Criss-Cross
+rarity_step = 1
+
+[[add.member]]
+slot = 5
+player = "c04001140"  # Perpetuo Xanadu
+number = 6
+moves = ["who00760"]  # Boomerang Bluff
+rarity_step = 1
+
+[[add.member]]
+slot = 6
+player = "c04001150"  # Sempiterno Bliss
+number = 7
+moves = ["who00760"]  # Boomerang Bluff
+rarity_step = 1
+
+[[add.member]]
+slot = 7
+player = "c04000950"  # Carl Rissian
+number = 8
+moves = ["who00700", "whd00890"]  # Grand Slam, Great Wall
+rarity_step = 1
+
+[[add.member]]
+slot = 8
+player = "c04000960"  # Robert Affett
+number = 9
+moves = ["whs01520", "who00700"]  # Headbanger, Grand Slam
+rarity_step = 1
+
+[[add.member]]
+slot = 9
+player = "c04001130"  # Pearl Gates
+number = 10
+moves = ["whs01510", "who00670"]  # Bouncing Bomb, Pyrokinetic
+rarity_step = 1
+
+[[add.member]]
+slot = 10
+player = "c04001350"  # Wenceslas Wales
+number = 11
+moves = ["whs01470", "whs01510"]  # Doomsword Slash, Bouncing Bomb
+rarity_step = 1
+
+[[add.member]]
+slot = 11
+player = "c04001520"  # Nick Tofobia
+number = 12
+moves = ["whk00820", "whk00740"]  # Ultrasonic, Anchors Aweigh
+rarity_step = 1
+
+[[add.member]]
+slot = 12
+player = "c04001340"  # Stuart St John
+number = 13
+moves = ["whd00720"]  # Mystifying Mist
+rarity_step = 1
+
+[[add.member]]
+slot = 13
+player = "c04001540"  # Bart Black
+number = 14
+moves = ["whd00750", "who00700"]  # Whirlpool, Grand Slam
+rarity_step = 1
+
+[[add.member]]
+slot = 14
+player = "c04000940"  # Isaac Binks
+number = 15
+moves = ["whd00770"]  # Thief's Eye
+rarity_step = 1
+
+[[add.member]]
+slot = 15
+player = "c04001560"  # Barnabas Rossa
+number = 16
+moves = ["whs01640", "who00760"]  # Flying Fish, Boomerang Bluff
+rarity_step = 1
+
+# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
+[[edit]]
+id = "go_maddie_m03"
+card_moves = 4

@@ -1,0 +1,66 @@
+type = "VictoryRoadDeluxe.TrainingField.Maze"
+read_order = "TrainingField"
+# The maze of one Training Field level (schema Framework/DeclSchemas/mazes.toml).
+schema = 1
+
+[[VictoryRoadDeluxe.TrainingMaze]]
+level = 2
+first = "l2_reception"
+scout = "l2_r05"
+
+[[VictoryRoadDeluxe.TrainingMaze.cell]]
+id = "l2_reception"
+map = "mr22i05"
+kind = "reception"
+depth = -1
+doors = {  }
+ride = "l2_r04"
+
+[[VictoryRoadDeluxe.TrainingMaze.cell]]
+id = "l2_r01"
+map = "mr17d02"
+kind = "friendly"
+depth = 1
+doors = { E = "l2_r02", S = "l2_r04" }
+
+[[VictoryRoadDeluxe.TrainingMaze.cell]]
+id = "l2_r02"
+map = "mr17d02"
+kind = "friendly"
+depth = 2
+doors = { E = "l2_r03", W = "l2_r01" }
+
+[[VictoryRoadDeluxe.TrainingMaze.cell]]
+id = "l2_r03"
+map = "mr17d02"
+kind = "friendly"
+depth = 3
+doors = { N = "l2_pitch", S = "l2_r06", W = "l2_r02" }
+
+[[VictoryRoadDeluxe.TrainingMaze.cell]]
+id = "l2_r04"
+map = "mr17d02"
+kind = "friendly"
+depth = 0
+doors = { N = "l2_r01" }
+
+[[VictoryRoadDeluxe.TrainingMaze.cell]]
+id = "l2_r05"
+map = "mr17d02"
+kind = "friendly"
+depth = 5
+doors = { E = "l2_r06" }
+
+[[VictoryRoadDeluxe.TrainingMaze.cell]]
+id = "l2_r06"
+map = "mr17d02"
+kind = "friendly"
+depth = 4
+doors = { N = "l2_r03", W = "l2_r05" }
+
+[[VictoryRoadDeluxe.TrainingMaze.cell]]
+id = "l2_pitch"
+map = "mr17d08"
+kind = "final"
+depth = 4
+doors = {  }

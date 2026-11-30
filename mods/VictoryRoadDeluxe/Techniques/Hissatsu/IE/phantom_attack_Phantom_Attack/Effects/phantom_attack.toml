@@ -1,0 +1,53 @@
+type = "VRFW.Effect"
+schema = 1
+# Ataque fantasma's cut-in (Black Magic's event ev61_00100 copied as ev61_82974): its effect object ev61001000 as the
+# grey, ghostly copy ev610010lu (three textures replaced, the others drained of colour). The copy's material package
+# ev610010lu.g4pkm is the author's own (a hand-made material override shipped whole beside this file, as in the original mod).
+
+[[VRFW.Game.File]]
+folder = "phantom_attack/ev610010lu"
+game_path = "effect/event/ev61/ev610010lu"
+
+[[VRFW.EffectEventCommand]]
+args = ["ev61001000"]
+command = "CMD_799A1EBA"
+event = "ev61_82974"
+list = "eff"
+set = ["ev61001000", "common/effect/event/ev61/ev610010lu/ev610010lu.objbin"]
+
+[[VRFW.EffectRecolor]]
+copy = "ev610010lu"
+object = "ev61001000"
+textures = "none"
+
+[VRFW.EffectRecolor.images]
+ev61001000_01 = "phantom_attack/ev61001000_01.png"
+ev61001000_05 = "phantom_attack/ev61001000_05.png"
+ev61001000_09 = "phantom_attack/ev61001000_09.png"
+
+[VRFW.EffectRecolor.per_texture.ev61001000_01]
+contrast = 1.15
+hue = 0.0
+mode = "set"
+saturation = 0.65
+value = 2.0
+
+[VRFW.EffectRecolor.per_texture.ev61001000_07]
+contrast = 1.15
+saturation = 0.0
+value = 0.3
+
+[VRFW.EffectRecolor.per_texture.ev61001000_09]
+value = 0.0
+
+[VRFW.EffectRecolor.per_texture.ev61001000_11]
+contrast = 1.15
+saturation = 0.0
+value = 2.0
+
+[VRFW.EffectRecolor.per_texture.ev61001000_12]
+contrast = 1.15
+hue = 180.0
+mode = "shift"
+saturation = 0.0
+value = 0.0

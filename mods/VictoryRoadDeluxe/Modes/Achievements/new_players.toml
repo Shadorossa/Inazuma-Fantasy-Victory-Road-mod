@@ -1,0 +1,73 @@
+type = "VRFW.Achievement"
+# The achievements of the «Inazuma Eleven SD» players (owner 2026-11-20; docs/plans/mods/victoryroaddeluxe-new-players.md): each
+# shows the player's SD «Valentine café» figure (Characters/MenuPoses/Models/IESD/Models/Figures/cafe_figures.toml) and gives her card
+# (Characters/NewPlayers) and her outfit (Items/Outfits/figure_outfits.toml), which no shop sells. Texts:
+# Texts/new_players.toml. `reward_cards` is VRFW.Achievement's player card reward (merged with achv6's work).
+schema = 1
+
+# Isabelle Trick: win 250 matches of any mode.
+[[add]]
+id = "isabelle_trick_cafe"
+category = "evt_achievement_category_matches"
+order = 21
+title = "evt_achievement_isabelle_trick_cafe_title"
+description = "evt_achievement_isabelle_trick_cafe_description"
+progress = "evt_achievement_isabelle_trick_cafe_progress"
+figure = "VictoryRoadDeluxe.sd490188700"
+difficulty = "a"
+on = "script:signal:VRFW.match_result"
+outcome = "win"
+count = 250
+reward = { "VictoryRoadDeluxe.cafe_waitress_bellatrix" = 1 }   # the blue café outfit
+reward_cards = { c90021500_card = 1 }                          # Isabelle Trick, at level 1
+
+# Beta: 1000 armours put on over a summoned keshin (the player's own: an armour started while his keshin was out),
+# counted over the save slot, in every mode.
+[[add]]
+id = "beta_cafe"
+category = "evt_achievement_category_techniques"
+order = 81
+title = "evt_achievement_beta_cafe_title"
+description = "evt_achievement_beta_cafe_description"
+progress = "evt_achievement_beta_cafe_progress"
+figure = "VictoryRoadDeluxe.sd490188500"
+difficulty = "a"
+on = "match:aura_change"
+arg = "armour:keshin"
+count = 1000
+reward = { "VictoryRoadDeluxe.cafe_waitress_beta" = 1 }        # the purple café outfit
+reward_cards = { c90020700_card = 1 }                          # Beta, at level 1
+
+# Sue Hartland: 1000 miximax made with the create-miximax option (the Spirit folders (`<kind>/Spirit/`): each fusion stored by the create screen).
+[[add]]
+id = "sue_hartland_chef"
+category = "evt_achievement_category_club"
+order = 21
+title = "evt_achievement_sue_hartland_chef_title"
+description = "evt_achievement_sue_hartland_chef_description"
+progress = "evt_achievement_sue_hartland_chef_progress"
+figure = "VictoryRoadDeluxe.sd490188400"
+difficulty = "a"
+on = "script:signal:VictoryRoadDeluxe.miximax_created"
+count = 1000
+reward = { "VictoryRoadDeluxe.cafe_chef_sue" = 1 }             # the pastry chef outfit
+reward_cards = { c90024500_card = 1 }                          # Sue Hartland, at level 1
+
+# Arion Sherwind's «Momento» card with Matei Gryphon (Characters/Rarities/MomentCards/arion_sherwind_gryphon.toml): every match
+# tile of every GO, Chrono Stone and Galaxy Taisen Route (Teams/Chronicle/chain_go_*, chain_cs_*, chain_gx_*: the
+# boards whose readable names start with the series prefix) won with rank S or better (owner 2026-11-23). Measured from
+# the save slot's chain progress at every chain win, so a slot that already holds the ranks earns it. His SD figure 490016400 (Raimon
+# GO kit) stands on the pedestal.
+[[add]]
+id = "arion_moment_gryphon"
+category = "evt_achievement_category_chronicle"
+order = 6
+title = "evt_achievement_arion_moment_gryphon_title"
+description = "evt_achievement_arion_moment_gryphon_description"
+progress = "evt_achievement_deluxe_battle_all_s_progress"   # the counted matches at rank S (Texts/achievement_progress.toml)
+figure = "VictoryRoadDeluxe.sd490016400"
+difficulty = "a"
+on = "script:signal:VRFW.chain_win"
+chains = ["VictoryRoadDeluxe.go_*", "VictoryRoadDeluxe.cs_*", "VictoryRoadDeluxe.gx_*"]
+rank_at_least = "S"
+reward_cards = { c04000080_moment_card = 1 }                   # Arion Sherwind (Momento), at level 1

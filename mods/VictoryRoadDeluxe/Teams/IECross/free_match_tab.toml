@@ -1,0 +1,24 @@
+type = "VRFW.Team"
+read_order = "CrossSeries"
+schema = 2
+
+[[VRFW.FreeMatchTab]]
+Id = "cross"
+Series = "cross_chara_series"
+Text = "VictoryRoadDeluxe.CrossSeries"
+Icon = "#/menu/200_icon/16_icon_list_tab/<LG>/icon_list_tab.g4tx:icon_list_tab_series10"
+IconOff = "#/menu/200_icon/16_icon_list_tab/<LG>/icon_list_tab.g4tx:icon_list_tab_series10_off"
+Order = 100
+Pieces = ["cross_piece"]
+VRFW.Difficulties = [
+  { Difficulty = 6, Level = 7 },
+  { Difficulty = 7, Level = 31 },
+  { Difficulty = 8, Level = 55 },
+  { Difficulty = 9 },
+]
+
+[[VRFW.Season]]
+Id = "series_10"
+Text = "VictoryRoadDeluxe.CrossSeries"
+Icon = "#/menu/200_icon/16_icon_list_tab/icon_list_tab.g4tx:icon_list_tab_series10"
+Order = 100  # after Victory Road (series_09 = 90)

@@ -1,0 +1,20 @@
+type = "VRFW.Game.Text"
+schema = 2
+table = "menu_text"
+# Chronicle season gates (folded from Parts/ChronicleGates, 2026-11-28): read only while the hidden row chronicle_gates
+# of options.toml is on (off: the gates come in a later release), after the mod's other files (read_order).
+if_option = "chronicle_gates"
+read_order = "ChronicleGates"
+
+# The message of a piece a season gate keeps locked (side_nodes_season_gates.toml of this folder, `GatesTextKey`).
+[[add]]
+id = "VictoryRoadDeluxe.SeasonGateLocked"
+text.en = "Win the gate match to unlock the next route."
+text.es = "Vence el partido de la puerta para desbloquear la siguiente ruta."
+text.fr = "Remporte le match de la porte pour débloquer la route suivante."
+text.de = "Gewinne das Portalspiel, um die nächste Route freizuschalten."
+text.it = "Vinci la partita del portale per sbloccare il percorso successivo."
+text.pt = "Vence o jogo do portão para desbloquear a rota seguinte."
+text.ja = "ゲート戦に勝利すると次のルートが解放されます。"
+text.zh_hans = "赢得关卡战即可解锁下一条路线。"
+text.zh_hant = "贏得關卡戰即可解鎖下一條路線。"

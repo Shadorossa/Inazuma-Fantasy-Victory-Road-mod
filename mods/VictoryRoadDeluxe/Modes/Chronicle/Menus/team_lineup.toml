@@ -1,0 +1,45 @@
+type = "VRFW.Menu"
+read_order = "Chronicle"
+schema = 2
+
+# the pitch: the retail formation field without the attach rows of the VS screen's card layers
+[[VRFW.MenuObject]]
+name = "chronicle_deluxe_lineup_pitch"
+from = "vsroute02_06_enemy_formation_base"
+remove_block = ["CMenuAttachLocator"]
+
+[[VRFW.MenuObject]]
+name = "chronicle_deluxe_lineup_card"
+from = "team00_01_chara_card_for_vsroute"
+if_not_mod = "BasicQOL"
+keep_name = true
+remove_block = ["MenuCollisionSetting", "CMenuAttachLocator"]
+
+[[VRFW.MenuPatch]]
+menu = "vs_route_town_command_select_menu"
+add_layer = { name = "chronicle_deluxe_lineup_pitch", object = "chronicle_deluxe_lineup_pitch", count = 1, after = "vsroute01_18_legend_telop", groups = [{ group = "vs_route_town_command_select_menu", flags = [0, 0, 0, 0, 1, 0], after = "vsroute01_18_legend_telop" }] }
+
+[[VRFW.MenuPatch]]
+menu = "vs_route_town_command_select_menu"
+add_layer = { name = "chronicle_deluxe_lineup_card", object = "chronicle_deluxe_lineup_card", count = 11, after = "chronicle_deluxe_lineup_pitch", groups = [{ group = "vs_route_town_command_select_menu", flags = [0, 0, 0, 0, 1, 0], after = "chronicle_deluxe_lineup_pitch" }] }
+
+# the texts: the formation name, the team dock button and the Deluxe fold's key glyph (chronicle_command_hooks.lua)
+[[VRFW.MenuPatch]]
+menu = "vs_route_town_command_select_menu"
+add_layer = { name = "chronicle_deluxe_lineup_text", object = "vrfw_mp_label", count = 3, after = "chronicle_deluxe_lineup_card", groups = [{ group = "vs_route_town_command_select_menu", flags = [0, 0, 0, 0, 1, 0], after = "chronicle_deluxe_lineup_card" }] }
+
+[[VRFW.MenuPatch]]
+menu = "vs_route_town_command_select_menu"
+add_layer = { name = "chronicle_deluxe_lineup_mark", object = "cmn01_10_new_icon", count = 11, after = "chronicle_deluxe_lineup_text", groups = [{ group = "vs_route_town_command_select_menu", flags = [0, 0, 0, 0, 1, 0], after = "chronicle_deluxe_lineup_text" }] }
+
+[[VRFW.MenuPatch]]
+menu = "vs_route_town_command_select_menu"
+resources = ["#/menu/200_icon/100_num/num_menu02.g4tx", { path = "ega1400a_1", kind = 1 }, { path = "ega1400a_2", kind = 1 },
+       { path = "ega1450a_1", kind = 1 }, { path = "ega1450a_3", kind = 1 }]
+
+# Y on the battle list: the team dock
+[[VRFW.MenuPatch]]
+menu = "vs_route_town_command_select_menu"
+add_commands = [
+    { layer = "vsroute01_16_sub_list", input = "CMD_FUNC3", command = "CMD_FUNCTION", arg = 1238658383, flag = 1 },
+]

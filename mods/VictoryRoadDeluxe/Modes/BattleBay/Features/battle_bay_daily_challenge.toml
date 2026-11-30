@@ -1,0 +1,36 @@
+type = "VRFW.Game.Code"
+schema = 2
+
+# The Estadio BB daily challenge's commands (Scripts/battle_bay_daily_challenge.lua, graft
+# victoryroaddeluxe_battle_bay_daily_challenge). The enjoy table and the session block are the Campaign's
+# (Features/battle_bay_campaign.toml).
+
+# (date YYYYMMDD) -> { ok, why, team, rivals, matches, k, results, loaded, done, best, attempts, last }: the day's plan and run
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_DAILY_INFO"
+handler = "VictoryRoadDeluxe.BattleBayDailyInfo"
+needs = ["battle_bay_session", "BattleBaySession", "battle_bay_enjoy_table", "BattleBayEnjoyTable", "BattleBayEnjoyRow"]
+
+# (date YYYYMMDD) -> { ok, why, k }: the run's next match written into the Campaign's fields (lent)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_DAILY_PREPARE"
+handler = "VictoryRoadDeluxe.BattleBayDailyPrepare"
+needs = ["battle_bay_session", "BattleBaySession", "battle_bay_enjoy_table", "BattleBayEnjoyTable", "BattleBayEnjoyRow"]
+
+# -> true: the Campaign's fields back without a match (its request failed)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_DAILY_UNLOAD"
+handler = "VictoryRoadDeluxe.BattleBayDailyUnload"
+needs = ["battle_bay_session", "BattleBaySession"]
+
+# -> { event = "none" | "won" | "completed" | "lost", gf, ga, k }: the top menu sync after a run's match (the Campaign's
+# fields back, the result recorded when its signal was not seen)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_DAILY_SYNC"
+handler = "VictoryRoadDeluxe.BattleBayDailySync"
+needs = ["battle_bay_session", "BattleBaySession", "battle_bay_enjoy_table", "BattleBayEnjoyTable", "BattleBayEnjoyRow"]
+
+# -> true while a run's match holds the Campaign's fields (the Campaign end window sends the player back to the top menu)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_DAILY_LOADED"
+handler = "VictoryRoadDeluxe.BattleBayDailyLoaded"

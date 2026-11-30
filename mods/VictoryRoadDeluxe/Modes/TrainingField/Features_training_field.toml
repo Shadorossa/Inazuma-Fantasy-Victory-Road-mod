@@ -1,0 +1,39 @@
+type = "VRFW.Game.Code"
+read_order = "TrainingField"
+schema = 2
+# The Training Field part's commands, answered by Scripts/training_field.lua.
+
+# (room id) -> the room's table with the saved spot ("" = where the player is, else the first room)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_TRAINING_FIELD_ROOM"
+handler = "VictoryRoadDeluxe.TrainingField.CommandRoom"
+
+# (room id, x, y, direction) -> true: the player's spot, kept in the mod's save data
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_TRAINING_FIELD_SPOT"
+handler = "VictoryRoadDeluxe.TrainingField.CommandSpot"
+
+# () -> true: the player left the training field: the next visit starts at the first room's start
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_TRAINING_FIELD_LEAVE"
+handler = "VictoryRoadDeluxe.TrainingField.CommandLeave"
+
+# (level, lowest, highest rival level) -> true: the level the board node's menu picked, kept in the mod's save data
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_TRAINING_FIELD_LEVEL"
+handler = "VictoryRoadDeluxe.TrainingField.CommandLevel"
+
+# () -> true: the reception's robot was paid, its door is open for this visit
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_TRAINING_FIELD_PAY"
+handler = "VictoryRoadDeluxe.TrainingField.CommandPay"
+
+# (1 | 0) -> true: arm or disarm the walkable room's way back to the board after its match; () -> true once when armed (taken)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_TRAINING_FIELD_WALK_BACK"
+handler = "VictoryRoadDeluxe.TrainingField.CommandWalkBack"
+
+# ("friendly" | "final" | "scout") -> true: what the next match is; a won match marks its room, run or scout beaten
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_TRAINING_FIELD_FIGHT"
+handler = "VictoryRoadDeluxe.TrainingField.CommandFight"

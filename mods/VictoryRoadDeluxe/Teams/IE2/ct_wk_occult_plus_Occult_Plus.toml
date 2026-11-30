@@ -1,0 +1,78 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 2
+
+language = "en"
+
+
+[[add]]
+id = "ct_wk_occult_plus"
+key = "evt_ct_wk_occult_plus"
+based_on = "tm_cro_ie1_0300"
+level = 45
+series = "IE2"
+roster = "exact"
+member = [
+  { card = 0x375C67FE, slot = 0, number = 1, rarity_step = 1 }, # Nathan Jones (GK)
+  { card = 0x1C71343D, slot = 1, number = 2, rarity_step = 1 }, # Russell Walk (DF)
+  { card = 0x056A057C, slot = 2, number = 3, rarity_step = 1 }, # Jason Jones (DF)
+  { card = 0x4A2B93BB, slot = 3, number = 4, rarity_step = 1 }, # Ken Furan (DF)
+  { card = 0x5330A2FA, slot = 4, number = 5, rarity_step = 1 }, # Jerry Fulton (DF)
+  { card = 0x781DF139, slot = 5, number = 6, rarity_step = 1 }, # Ray Mannings (MF)
+  { card = 0x6106C078, slot = 6, number = 7, rarity_step = 1 }, # Robert Mayer (MF)
+  { card = 0xE69EDCB7, slot = 7, number = 8, rarity_step = 1 }, # Alexander Brave (MF)
+  { card = 0xFF85EDF6, slot = 8, number = 9, rarity_step = 1, captain = true }, # Johan Tassman (FW)
+  { card = 0x2F853C88, slot = 9, number = 10, rarity_step = 1 }, # Troy Moon (MF)
+  { card = 0x369E0DC9, slot = 10, number = 11, rarity_step = 1 }, # Burt Wolf (MF)
+]
+name.en = "Occult Plus"
+name.ja = "オカルト改"
+name.es = "Occult Plus"
+name.fr = "Occult Plus"
+name.de = "Occult Plus"
+name.it = "Occult Plus"
+name.pt = "Occult Plus"
+name.zh_hans = "Occult Plus"
+name.zh_hant = "Occult Plus"
+short.en = "Occult Plus"
+short.ja = "オカルト改"
+short.es = "Occult Plus"
+short.fr = "Occult Plus"
+short.de = "Occult Plus"
+short.it = "Occult Plus"
+short.pt = "Occult Plus"
+short.zh_hans = "Occult Plus"
+short.zh_hant = "Occult Plus"
+emblem = "VictoryRoadDeluxe.ct_wk_occult_plus"
+
+# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
+[[edit]]
+id = "ct_wk_occult_plus"
+card_moves = 4
+
+# Variant ie2_marytimes_l02 of this team (joined from ie2_marytimes_l02_Occult_Plus.toml, 2026-11-29)
+# l02: DS PracticeGame3B record 380 «Occult Plus» Lv 45
+[[add]]
+id = "ie2_marytimes_l02"
+based_on = "VictoryRoadDeluxe.ct_wk_occult_plus"
+series = "IE2"
+kit = { home = 0xB590F066, flip = true }  # Occult Kit worn with its away model: the closest Victory Road kit to the original Occult Wear (away) (research/build/taisen_route_kits.tsv).
+same_as = "VictoryRoadDeluxe.ct_wk_occult_plus"
+
+[[edit]]
+id = "ie2_marytimes_l02"
+member = [
+  { slot = 0, patch = true, level_offset = 0, moves = [0x4523C86D, 0xE854ED56, 0x47657634], levels = [41, 41, 90] },
+  { slot = 1, patch = true, level_offset = 0, moves = [0x18C035B4, 0x4B142F09, 0x0F703132, 0xAB6422AC], levels = [41, 55, 70, 76] },
+  { slot = 2, patch = true, level_offset = 0, moves = [0x33ED6677, 0x695A4A6F, 0x18C035B4, 0xACAC21CE], levels = [41, 50, 61, 89] },
+  { slot = 3, patch = true, level_offset = 0, moves = [0xBE0E4AD0, 0xE9968761, 0x8FBCFC3C, 0xC379BE95], levels = [50, 70, 82, 96] },
+  { slot = 4, patch = true, level_offset = 0, moves = [0x33ED6677, 0xAB6422AC, 0x0F703132, 0xB5B7108F], levels = [41, 52, 84, 90] },
+  { slot = 5, patch = true, level_offset = 0, moves = [0x18C035B4, 0x0F703132, 0x55C71D2A, 0xB5B7108F], levels = [41, 49, 68, 79] },
+  { slot = 6, patch = true, level_offset = 0, moves = [0x18C035B4, 0x3D4653B0, 0x322F0C40, 0xE854ED56], levels = [41, 63, 75, 84] },
+  { slot = 7, patch = true, level_offset = 0, moves = [0x0F703132, 0xB5B7108F, 0xAB6422AC, 0xC7A9BB3A], levels = [41, 76, 80, 91] },
+  { slot = 8, patch = true, level_offset = 0, moves = [0x4B142F09, 0xAB6422AC, 0x79224D8B, 0x61FB16FD], levels = [41, 41, 66, 93] },
+  { slot = 9, patch = true, level_offset = 0, moves = [0x695A4A6F, 0xAB6422AC, 0x261BDCA8, 0x4890FB67], levels = [41, 41, 80, 88] },
+  { slot = 10, patch = true, level_offset = 0, moves = [0xAB6422AC, 0x695A4A6F, 0x3D4653B0], levels = [41, 57, 78] },
+]

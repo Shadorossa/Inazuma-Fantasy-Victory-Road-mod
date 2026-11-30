@@ -1,0 +1,40 @@
+type = "VRFW.Hissatsu"
+schema = 3
+# Rayo tormentoso / Storm Bolt (owner 2026-11-23, by LegendaryAd, from the community mod NeuvasTecnicas): a shot move on
+# whs02970, so its power, TP, recast, growth and category are its base's; its cut-in is a copy of the base's event
+# with the effects of Effects/storm_bolt.toml. Nobody learns it: its manual is sold in the Special Moves shop
+# (Items/Shops/new_techniques.toml). Docs: docs/plans/mods/victoryroaddeluxe-hissatsu-port.md (New techniques, 2026-11-23).
+
+[[add]]
+id = "storm_bolt"
+base = "whs02970"
+manual = true
+name.en = "Storm Bolt"
+name.es = "Rayo tormentoso"
+name.fr = "Éclair d'orage"
+name.de = "Sturmblitz"
+name.it = "Fulmine di tempesta"
+name.pt = "Raio Tempestuoso"
+name.ja = "ストームボルト"
+name.zh_hans = "暴风雷霆"
+name.zh_hant = "暴風雷霆"
+description.en = "Zigzag like a bolt of storm lightning\nand fire a crackling shot."
+description.es = "Zigzaguea como un rayo de tormenta\ny suelta un disparo eléctrico."
+description.fr = "Zigzague comme un éclair d'orage\net décoche un tir crépitant."
+description.de = "Zack im Zickzack wie ein Gewitterblitz\nund feuere einen knisternden Schuss ab."
+description.it = "Scatta a zigzag come un fulmine\ne scaglia un tiro crepitante."
+description.pt = "Ziguezagueie como um raio de tempestade\ne solte um chute elétrico."
+description.ja = "嵐の稲妻のようにジグザグに駆け\n電撃のシュートを放つ！"
+description.zh_hans = "如暴风中的闪电般折线疾驰，\n射出雷光四溅的一球。"
+description.zh_hant = "如暴風中的閃電般折線疾馳，\n射出雷光四濺的一球。"
+
+[add.animation]
+telop = "storm_bolt"
+cuts = [
+  "c0100",
+  "c0200",
+  "c0300",
+  "c0400",
+]
+from = "ev60_02970"
+id = "ev60_89103"

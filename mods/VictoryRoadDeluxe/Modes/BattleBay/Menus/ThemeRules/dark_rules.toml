@@ -1,0 +1,21 @@
+type = "VRFW.Menu.ThemeRule"
+schema = 1
+theme = "dark"
+
+# The passives page's blue strip plate is a surface, as the game's plate it is made from.
+[[VRFW.Menu.ThemeRuleSprite]]
+match = "victoryroaddeluxe_page_card_blue"
+class = "surface"
+file = "victoryroaddeluxe_own/victoryroaddeluxe_soccer11_20"
+
+# The «Game modes» scene's cards are pictures and keep their colours whatever the theme (owner 2026-11-19 and 2026-11-20),
+# in every group and from every mod: a card's atlas is a folder of the art folder 220_img ending in `_card`
+# (docs/framework/modes-hub.md, «The card's picture»). The filter is that glob: the bare part `_card/` also took every
+# other atlas folder ending in `_card` (the equipment item card, the own passive card) and kept their plates white in
+# the dark theme (owner 2026-11-28, the set-tier boxes). EVERY sprite of such an atlas is kept, not only `*_card_on` / `*_card_off`: the column cards of the Battle
+# Bay page (`*_column_on` / `*_column_off`) and any other sprite of the atlas were left to the safe default of a mod's
+# atlas and came out recoloured. Their bodies are cut from the game's save card, so a named class would be a surface.
+[[VRFW.Menu.ThemeRuleSprite]]
+match = "*"
+class = "keep"
+file = "*/220_img/*_card/*"

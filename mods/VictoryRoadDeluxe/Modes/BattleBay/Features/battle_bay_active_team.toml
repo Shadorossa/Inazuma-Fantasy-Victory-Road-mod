@@ -1,0 +1,129 @@
+type = "VRFW.Game.Code"
+schema = 2
+
+# The Estadio BB Active team and Personal Teams tiles' native pieces (Scripts\battle_bay_active_team.lua, graft
+# victoryroaddeluxe_battle_bay_active_team): a match request whose player's team is a tile plays the player's own team set,
+# and the match team set takes the mirrored team's name.
+
+# ------------------------------------------------------------------------------------------------ globals
+
+# [[g_gameRoot] + Game.RootParty]: the party block that holds the active VS team set (Party.ActiveTeamSet).
+[[VRFW.Global]]
+name = "battle_bay_party"
+base = "game_root"
+chain = ["Game.RootParty"]
+
+# ------------------------------------------------------------------------------------------------ state keys
+
+# The address of the native block the match request answers mark a tile request in (set by the script).
+[[VRFW.State]]
+key = "VictoryRoadDeluxe.battle_bay_active_team.request_mark"
+
+# The address of the native block that keeps the tile a request names (the answers below turn it into 0).
+[[VRFW.State]]
+key = "VictoryRoadDeluxe.battle_bay_active_team.request_tile"
+
+# ------------------------------------------------------------------------------------------------ the match team set's name
+
+# TeamLookBuild(out, team record, …): a team the BattleBayTeamName table names plays under that name (out +0x60). The Draft
+# team takes the active team's name this way.
+[[VRFW.Hook]]
+name = "BattleBayTeamLook"
+game = "Team.LookBuild"
+kind = "function"
+
+[[VRFW.Hook.answer]]
+phase = "post"
+when = [
+  { value = "args[1]", not = 0 },
+  { value = "args[2]", not = 0 },
+  { value = "[args[2]]:u32", in_table = "VictoryRoadDeluxe.BattleBayTeamName" },
+]
+value = "lookup(VictoryRoadDeluxe.BattleBayTeamName, [args[2]]:u32)"
+write = "[args[1] + 0x60]:u64"
+
+# ------------------------------------------------------------------------------------------------ the tile's match request
+
+# Match.StartRequest(scene, request): a Battle Bay request (+0xA0 ExplicitTeams = 1) whose player's team (+0xA4) is a tile
+# plays team 0, the player's own team, from the tile's team set (+0xC0); the script's handler logs it.
+[[VRFW.Hook]]
+name = "BattleBayActiveTeamRequest"
+game = "Match.StartRequest"
+kind = "function"
+
+[[VRFW.Hook.answer]]
+phase = "pre"
+when = [
+  { value = "[args[2] + 0xA0]:u8", equals = 1 },
+  { value = "[args[2] + 0xA4]:u32", in_table = "VictoryRoadDeluxe.BattleBayActiveTeam" },
+]
+value = "args[2]"
+write = "[state(VictoryRoadDeluxe.battle_bay_active_team.request_mark)]:u64"
+
+[[VRFW.Hook.answer]]
+phase = "pre"
+value = "0"
+write = "[state(VictoryRoadDeluxe.battle_bay_active_team.request_mark)]:u64"
+
+[[VRFW.Hook.answer]]
+phase = "pre"
+when = [
+  { value = "[args[2] + 0xA0]:u8", equals = 1 },
+  { value = "[args[2] + 0xA4]:u32", in_table = "VictoryRoadDeluxe.BattleBayActiveTeam" },
+]
+value = "[args[2] + 0xA4]:u32"
+write = "[state(VictoryRoadDeluxe.battle_bay_active_team.request_tile)]:u64"
+
+[[VRFW.Hook.answer]]
+phase = "pre"
+when = [
+  { value = "[args[2] + 0xA0]:u8", equals = 1 },
+  { value = "[args[2] + 0xA4]:u32", in_table = "VictoryRoadDeluxe.BattleBayActiveTeam" },
+]
+value = "lookup(VictoryRoadDeluxe.BattleBayActiveSet, [args[2] + 0xA4]:u32)"
+write = "[args[2] + 0xC0]:u8"
+
+[[VRFW.Hook.answer]]
+phase = "pre"
+when = [
+  { value = "[args[2] + 0xA0]:u8", equals = 1 },
+  { value = "[args[2] + 0xA4]:u32", in_table = "VictoryRoadDeluxe.BattleBayActiveTeam" },
+]
+value = "0"
+write = "[args[2] + 0xA4]:u32"
+
+# ------------------------------------------------------------------------------------------------ commands
+
+# (captain, line-up "position:chara_param,…", team set, emblem, kit, name[, Personal Teams tile]) -> ok, note: the team
+# mirrored onto the Active team tile (or the Personal Teams tile), the active team's kit and name onto the Draft team.
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_ACTIVE_TEAM_MIRROR"
+handler = "VictoryRoadDeluxe.BattleBayActiveTeamMirror"
+needs = ["battle_bay_enjoy_table", "BattleBayEnjoyTable", "BattleBayEnjoyRow"]
+
+# -> "team:dock,…" of the Personal Teams tiles, the Active team tile's team id.
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_PERSONAL_DOCKS"
+handler = "VictoryRoadDeluxe.BattleBayPersonalDocks"
+
+# (team, 1 = the tile's team has 11 starters) -> ok
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_PERSONAL_DOCK_READY"
+handler = "VictoryRoadDeluxe.BattleBayPersonalDockReady"
+
+# -> team, template a saved Campaign plays with a Personal Teams tile; nil when none does.
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_TILE_RUN"
+handler = "VictoryRoadDeluxe.BattleBayTileRun"
+needs = ["battle_bay_session", "BattleBaySession"]
+
+# (team, team set, template) -> true: the Personal Teams tile's matches play that team set, kept for its saved Campaign.
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_TILE_PLAYS"
+handler = "VictoryRoadDeluxe.BattleBayTilePlays"
+
+# -> true: a saved Campaign of a team the grid no longer holds, or of a Personal Teams tile without 11 starters, is ended.
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_ACTIVE_TEAM_SYNC"
+handler = "VictoryRoadDeluxe.BattleBayActiveTeamSync"
+needs = ["battle_bay_session", "BattleBaySession", "battle_bay_enjoy_table", "BattleBayEnjoyTable", "BattleBayEnjoyRow"]

@@ -1,0 +1,148 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 2
+
+language = "en"
+
+
+# Reservas Ragnarok (cs_04, 3DS team E9736986; template bb_10_team_omega_2.0)
+[[add]]
+id = "cs_showdown_m02"
+key = "evt_cs_showdown_m02"
+based_on = "bb_10_team_omega_2.0"
+level = 112
+series = "GO2"
+kit = { home = 0x3C571A4D, flip = true }  # Devil Army Z Kit worn with its away model: the closest Victory Road kit to the original Big Star Wear (away) (research/build/taisen_route_kits.tsv).
+roster = "exact"
+name.es = "Reservas Ragnarok"
+name.en = "Ragnarok Reserves"
+name.fr = "Ragnarok Reserves"
+name.de = "Ragnarok Reserves"
+name.it = "Ragnarok Reserves"
+name.pt = "Ragnarok Reserves"
+name.ja = "ＯＰＦリザーブス"
+name.zh_hans = "Ragnarok Reserves"
+name.zh_hant = "Ragnarok Reserves"
+short.es = "Reservas Ragnarok"
+short.en = "Ragnarok Reserves"
+short.fr = "Ragnarok Reserves"
+short.de = "Ragnarok Reserves"
+short.it = "Ragnarok Reserves"
+short.pt = "Ragnarok Reserves"
+short.ja = "ＯＰＦリザーブス"
+short.zh_hans = "Ragnarok Reserves"
+short.zh_hant = "Ragnarok Reserves"
+emblem = "VictoryRoadDeluxe.cs_showdown_m02"
+
+[[add.member]]
+slot = 0
+player = "c05021520"  # Sata
+number = 1
+moves = ["whk01060", "whk00820"]  # Rotary Sander, Ultrasonic
+rarity_step = 1
+captain = true  # the first player of the original line-up (the sources name no captain)
+
+[[add.member]]
+slot = 1
+player = "c05021530"  # Sahasra
+number = 2
+moves = ["whd01070", "who00990", "whk01060"]  # Fire Drill, Bungee Ball Burst, Rotary Sander
+rarity_step = 1
+
+[[add.member]]
+slot = 2
+player = "c05021930"  # Faiv Ess
+number = 3
+moves = ["whd00820", "whs00270", "who00700"]  # Slice and Dice, Utter Gutsiness Bat, Grand Slam
+rarity_step = 1
+
+[[add.member]]
+slot = 3
+player = "c05021540"  # Ayuta
+number = 4
+moves = ["who00990", "whd00500", "whs01970"]  # Bungee Ball Burst, Whirlwind Force, Plasma Ball
+rarity_step = 1
+
+[[add.member]]
+slot = 4
+player = "c05021940"  # Tu Eigh
+number = 5
+moves = ["who01050", "whd00730", "whd00720"]  # In-Line Stampede, Hunter's Net, Mystifying Mist
+rarity_step = 1
+
+[[add.member]]
+slot = 5
+player = "c05021560"  # Niyuta
+number = 6
+moves = ["whs02110", "who00990", "whs01590"]  # Falling Planet, Bungee Ball Burst, Will-o'-the-Wisp Shot
+rarity_step = 1
+
+[[add.member]]
+slot = 6
+player = "c05020550"  # X-Ray
+number = 7
+moves = ["whs01950", "whd01000", "who00940"]  # Spin Meister, Tesla Coil, Spin Out
+rarity_step = 1
+
+[[add.member]]
+slot = 7
+player = "c05021960"  # Ji Tenn
+number = 8
+moves = ["whs00440", "whs01610", "whd00980"]  # Eternal Blizzard, Sonic Shot, Hyper-Swiper
+rarity_step = 1
+
+[[add.member]]
+slot = 8
+player = "c05021550"  # Laksha
+number = 9
+moves = ["whs02110", "whs01510", "whd01070"]  # Falling Planet, Bouncing Bomb, Fire Drill
+rarity_step = 1
+
+[[add.member]]
+slot = 9
+player = "c05021950"  # Aye Nort
+number = 10
+moves = ["whs00500", "whs01610", "whs02120"]  # Astro Break, Sonic Shot, Twin Sun Smash
+rarity_step = 1
+
+[[add.member]]
+slot = 10
+player = "c05020560"  # Delta
+number = 11
+moves = ["whs01950", "whd00830"]  # Spin Meister, Pincer Pinch
+rarity_step = 1
+
+[[add.member]]
+slot = 11
+player = "c05020520"  # Uniform
+number = 12
+moves = ["whk00990", "whk00040", "whk00410", "whk01060"]  # Stomper Stopper, Shot Pocket, Wormhole, Rotary Sander
+rarity_step = 1
+
+[[add.member]]
+slot = 12
+player = "c05021920"  # Jay Yuu
+number = 13
+moves = ["whk00410", "whk01050", "whk00760"]  # Wormhole, Fist Beam, Combustion Catch
+rarity_step = 1
+
+[[add.member]]
+slot = 13
+player = "c05020530"  # Tango
+number = 14
+moves = ["whd01000", "who00940"]  # Tesla Coil, Spin Out
+rarity_step = 1
+
+[[add.member]]
+slot = 14
+player = "c05020540"  # Zulu
+number = 15
+moves = ["who00940", "whd01000"]  # Spin Out, Tesla Coil
+rarity_step = 1
+
+# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
+[[edit]]
+id = "cs_showdown_m02"
+card_moves = 4

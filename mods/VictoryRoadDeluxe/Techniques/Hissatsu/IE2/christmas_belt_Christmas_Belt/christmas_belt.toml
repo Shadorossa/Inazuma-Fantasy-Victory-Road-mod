@@ -1,0 +1,43 @@
+type = "VRFW.Hissatsu"
+schema = 3
+# Cinto navideño / Christmas Belt (owner 2026-11-23, by LegendaryAd, from the community mod NeuvasTecnicas): a defence move on
+# whd00420, so its power, TP, recast, growth and category are its base's; its cut-in is a copy of the base's event
+# with the effects of Effects/christmas_belt.toml. Nobody learns it: its manual is sold in the Special Moves shop
+# (Items/Shops/new_techniques.toml). Docs: docs/plans/mods/victoryroaddeluxe-hissatsu-port.md (New techniques, 2026-11-23).
+
+[[add]]
+id = "christmas_belt"
+base = "whd00420"
+manual = true
+name.en = "Christmas Belt"
+name.es = "Cinto navideño"
+name.fr = "Ceinture de Noël"
+name.de = "Weihnachtsgürtel"
+name.it = "Cintura natalizia"
+name.pt = "Cinturão Natalino"
+name.ja = "クリスマスベルト"
+name.zh_hans = "圣诞环带"
+name.zh_hant = "聖誕環帶"
+description.en = "Surround the rival with Christmas candy canes\nand take the ball away."
+description.es = "Rodea al rival con bastones de caramelo\nnavideños y quítale el balón."
+description.fr = "Encercle l'adversaire de sucres d'orge\nde Noël et vole-lui le ballon."
+description.de = "Umzingle den Gegner mit Zuckerstangen\nund schnapp dir den Ball."
+description.it = "Circonda l'avversario di bastoncini di zucchero\nnatalizi e rubagli il pallone."
+description.pt = "Cerque o rival com bengalas doces de Natal\ne roube a bola dele."
+description.ja = "クリスマスのキャンディケインで\n相手を囲み ボールを奪う！"
+description.zh_hans = "用圣诞拐杖糖包围对手，\n趁机夺走足球。"
+description.zh_hant = "用聖誕拐杖糖包圍對手，\n趁機奪走足球。"
+
+[add.animation]
+telop = "christmas_belt"
+cuts = [
+  "c0010",
+  "c0020",
+  "c0030",
+  "c0041",
+  "c0050",
+  "c0060",
+  "c0071",
+]
+from = "ev62_00420_1"
+id = "ev62_87949_1"

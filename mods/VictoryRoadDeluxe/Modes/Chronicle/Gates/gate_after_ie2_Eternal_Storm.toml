@@ -1,0 +1,109 @@
+type = "VRFW.Team"
+schema = 2
+language = "en"
+# Chronicle season gates (folded from Parts/ChronicleGates, 2026-11-28): read only while the hidden row chronicle_gates
+# of options.toml is on (off: the gates come in a later release), after the mod's other files (read_order).
+if_option = "chronicle_gates"
+read_order = "ChronicleGates"
+# The rival of the season gate after IE2 (node gate_after_ie2, side_nodes_season_gates.toml of this folder): «Tormenta eterna»
+# (owner 2026-11-25), the IE2 saga's own all-stars: their IE2 characters, in F-Thousand (keeper, two defenders, two
+# central and two wide midfielders, two forwards with a wing on each side), Aquilina Schiller manager, Nelly Raimon on
+# the coach slot, no bench. Kit and crest of Alpine (tm_cro_ie2_0400, `based_on`), the school of Eternal Blizzard.
+# The gate's level and keys live in the node declarations.
+
+[[add]]
+id = "gate_after_ie2"
+based_on = "tm_cro_ie2_0400"  # Alpine: kit, crest
+formation = 0x45A8B3C5  # F-Thousand
+roster = "exact"
+name.es = "Tormenta eterna"
+name.en = "Eternal Storm"
+name.fr = "Tempête éternelle"
+name.de = "Ewiger Sturm"
+name.it = "Tempesta eterna"
+name.pt = "Tempestade eterna"
+name.ja = "永遠の嵐"
+name.zh_hans = "永恒风暴"
+name.zh_hant = "永恆風暴"
+
+# Members. The `moves` of every player are generated (owner 2026-11-25): up to four techniques the player shouts in
+# his own retail voice bank, then the strongest techniques of the four best players of every IE2 story rival for his
+# place. Tool and policy: research/scripts/team_move_sets.py / .toml (scratch repo, [[team]] eternal_storm); it
+# rewrites only the `moves` lines.
+
+[[add.member]]
+player = "c01000010"  # Mark Evans · GK
+slot = 0
+number = 1
+captain = true
+moves = ["whk00690", "whk00550", "whk00540", "whk00220", "whk00230", "whs01220"]  # Omega Hand, God Catch, Fiend Hand, Majin the Hand, Infinite Wall, Jet Stream
+
+[[add.member]]
+player = "c02024720"  # Thor Stoutberg · DF
+slot = 1
+number = 2
+moves = ["whd00540", "whd00470", "whd00360", "whd00210", "who00200", "whs01010"]  # Diabolical Cut, Sleeping Dust, Super Sumo Stomp, Blade Attack, Heaven's Time, Thunder Beast
+
+[[add.member]]
+player = "c02024080"  # Dora Delight · DF
+slot = 2
+number = 3
+moves = ["whd00410", "whd00540", "whd00470", "whd00420", "who00570", "whs02290"]  # Flame Dance, Diabolical Cut, Sleeping Dust, Asteroid Belt, Echo Ball, Werewolf Howl
+
+[[add.member]]
+player = "c02029290"  # Tom Skipper · central MF
+slot = 3
+number = 4
+moves = ["who00200", "who00530", "who00820", "whd00420", "whd00620", "whs02290"]  # Heaven's Time, Wind God's Dance, Warp Step, Asteroid Belt, Iron Wall, Werewolf Howl
+
+[[add.member]]
+player = "c02024710"  # Syon Blaze · central MF
+slot = 4
+number = 5
+moves = ["who00820", "who00420", "who00070", "whd00410", "whd00620", "whs00450"]  # Warp Step, Meteor Shower, Scorching Tackle, Flame Dance, Iron Wall, Fireball Storm
+
+[[add.member]]
+player = "c02025170"  # Eugene Conwell · left MF
+slot = 5
+number = 6
+moves = ["who00630", "who00430", "who00650", "whd00710", "whd00300", "whs00570"]  # Ultra Moon, Southern Cross, Devil Ball, Duskfall, Gravitation, Heel Kick
+
+[[add.member]]
+player = "c02028900"  # Harpo Kendrick · right MF
+slot = 6
+number = 7
+moves = ["who00420", "who00270", "who00370", "whd00300", "whd00200", "whs01310"]  # Meteor Shower, Gale Dash, Lightning Bolt, Gravitation, Mega Quake, Emperor Penguin X
+
+[[add.member]]
+player = "c02023370"  # Shawn Froste (IE2 forward) · FW
+slot = 7
+number = 9
+moves = ["whs01100", "whs01120", "whs00840", "whs00600", "who00530", "who00220"]  # The Dawn, The Hurricane, Wyvern Blizzard, Legendary Wolf, Wind God's Dance, Dash Storm
+
+[[add.member]]
+player = "c01000100"  # Axel Blaze · FW
+slot = 8
+number = 10
+moves = ["whs01230", "whs01380", "whs01220", "whs01180", "who00270", "who00370"]  # Grand Fire, Prime Legend, Jet Stream, Fireball Screw, Gale Dash, Lightning Bolt
+
+[[add.member]]
+player = "c02020890"  # Gazelle · left wing
+slot = 9
+number = 11
+moves = ["whs01250", "whs00850", "whs00900", "whs00930", "who00220", "who00290"]  # Chaos Break, Fire Blizzard, God Break, Northern Impact, Dash Storm, Aurora Dribble
+
+[[add.member]]
+player = "c02020900"  # Torch · right wing
+slot = 10
+number = 8
+moves = ["whs01250", "whs01310", "whs00850", "whs00790", "who00630", "who00460"]  # Chaos Break, Emperor Penguin X, Fire Blizzard, Atomic Flare, Ultra Moon, Flame Veil
+
+[[add.member]]
+player = "c02029500"  # Aquilina Schiller · manager
+slot = 16
+number = 0
+
+[[add.member]]
+player = "c02024730"  # Nelly Raimon · coach slot
+slot = 19
+number = 0

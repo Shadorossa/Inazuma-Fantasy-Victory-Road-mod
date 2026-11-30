@@ -1,0 +1,120 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 2
+
+language = "en"
+
+
+# Goleadores de Sengoku (gx_04, 3DS team 33E4C406; template tm_cro_legend_GO2_01)
+[[add]]
+id = "gx_earth_space_m11"
+key = "evt_gx_earth_space_m11"
+based_on = "tm_cro_legend_GO2_01"
+level = 94
+series = "GO3"
+kit = "ORION_arab"  # Arabian Firebirds Kit: the closest Victory Road kit to the original unknown wear (research/build/taisen_route_kits.tsv).
+roster = "exact"
+name.es = "Goleadores de Sengoku"
+name.en = "Sengoku Shuukyuu Dan"
+name.fr = "Sengoku Shuukyuu Dan"
+name.de = "Sengoku Shuukyuu Dan"
+name.it = "Sengoku Shuukyuu Dan"
+name.pt = "Sengoku Shuukyuu Dan"
+name.ja = "戦国蹴球団"
+name.zh_hans = "Sengoku Shuukyuu Dan"
+name.zh_hant = "Sengoku Shuukyuu Dan"
+short.es = "Goleadores de Sengoku"
+short.en = "Sengoku Shuukyuu Dan"
+short.fr = "Sengoku Shuukyuu Dan"
+short.de = "Sengoku Shuukyuu Dan"
+short.it = "Sengoku Shuukyuu Dan"
+short.pt = "Sengoku Shuukyuu Dan"
+short.ja = "戦国蹴球団"
+short.zh_hans = "Sengoku Shuukyuu Dan"
+short.zh_hant = "Sengoku Shuukyuu Dan"
+emblem = "VictoryRoadDeluxe.gx_earth_space_m11"
+
+[[add.member]]
+slot = 0
+player = "c05027240"  # Jetaime Horitara
+number = 1
+moves = ["whk00760", "whk00830"]  # Combustion Catch, Power Spike
+rarity_step = 1
+captain = true  # the first player of the original line-up (the sources name no captain)
+
+[[add.member]]
+slot = 1
+player = "c05027200"  # Haname Sasakure
+number = 2
+moves = ["whk00820", "whd00720"]  # Ultrasonic, Mystifying Mist
+rarity_step = 1
+
+[[add.member]]
+slot = 2
+player = "c05026930"  # Ori Gami
+number = 3
+moves = ["who00140", "whd01080", "who00170"]  # Bewildered, Overnight Fortress, Mole Fake
+rarity_step = 1
+
+[[add.member]]
+slot = 3
+player = "c05027160"  # Sayo Nakamise
+number = 4
+moves = ["whd00980", "who00680"]  # Hyper-Swiper, Log Roll
+rarity_step = 1
+
+[[add.member]]
+slot = 4
+player = "c05027180"  # An Tafuri
+number = 5
+moves = ["whd00010", "whd00970"]  # The Wall, Fractal Repeller
+rarity_step = 1
+
+[[add.member]]
+slot = 5
+player = "c05027190"  # Konomi Kodawara
+number = 6
+moves = ["who00700", "whd01080"]  # Grand Slam, Overnight Fortress
+rarity_step = 1
+
+[[add.member]]
+slot = 6
+player = "c05027250"  # Souta Hayari
+number = 7
+moves = ["who00700", "who00670"]  # Grand Slam, Pyrokinetic
+rarity_step = 1
+
+[[add.member]]
+slot = 7
+player = "c05027230"  # Susuru Hanawa
+number = 8
+moves = ["whs01560", "whs01940"]  # Optimal Trajectory, Bouncing Bunny
+rarity_step = 1
+
+[[add.member]]
+slot = 8
+player = "c05027210"  # Masaichi Motoyoshi
+number = 9
+moves = ["whs01460", "whs00990"]  # Zephyr Shot, The Typhoon
+rarity_step = 1
+
+[[add.member]]
+slot = 9
+player = "c05027290"  # Utamaro Kusuri
+number = 10
+moves = ["whs01650", "who00170"]  # Sidewinder, Mole Fake
+rarity_step = 1
+
+[[add.member]]
+slot = 10
+player = "c05027300"  # Nirasane Nebuka
+number = 11
+moves = ["who01150", "whs01610"]  # Menacing Glare, Sonic Shot
+rarity_step = 1
+
+# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
+[[edit]]
+id = "gx_earth_space_m11"
+card_moves = 4

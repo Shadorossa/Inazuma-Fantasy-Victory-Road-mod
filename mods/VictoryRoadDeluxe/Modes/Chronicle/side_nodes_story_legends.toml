@@ -1,0 +1,133 @@
+type = "VRFW.Team"
+read_order = "Chronicle"
+schema = 2
+language = "en"
+
+# Retail legendary battle teams as plain Chronicle pieces of their saga (owner 2026-11-25; the Victory Road legend
+# teams are a Taisen Route instead, Teams/chain_vr_legend): each one a side node at its saga's story point, the game's
+# own team at the saga's Chronicle level curve there, its retail legend battle's drops; the IE3 ones are match nodes
+# exactly like Sally's and Umbrella (side_nodes.toml: the piece's own game as template, its field, its road). The reason for each place is the comment above its node. Plan:
+# docs/plans/mods/chronicle-legend-nodes.md.
+
+# Brocken Brigade (FFI group B; the lowest original level of the three, 43): after Knights of Queen, the first main-tournament match.
+[[VRFW.RouteNode]]
+Name = "ie3_brocken_brigade"
+WonFlags = ["VictoryRoadDeluxe.ChainWin.ie3_david.dv_brocken_briga"]  # its former Taisen Route tile: a save that won it there has this node won
+Slot = 341  # extended slot (framework save, route-board.md §6)
+After = "fbtl_cro03_060_010"
+Dir = "RU"  # a free side of the piece
+Team = "tm_cro_legend_IE3_06"  # Brocken Brigade
+Difficulties = [1, 4]
+DropsFrom = "fbtl_cro03_legend_IE3_06"  # its retail legend battle
+Scripts = false  # no per-game match scripts
+Title.es = "¡Partido contra Brocken Brigade!"
+Title.en = "Match against Brocken Brigade!"
+Title.fr = "Match contre Brocken Bogue !"
+Title.de = "Spiel gegen Brocken Brigade!"
+Title.it = "Partita contro Brigata Brocken!"
+Title.pt = "Jogo contra Brigada de Brocken!"
+Title.ja = "ブロッケンボーグと対決！"
+Title.zh_hans = "对决布罗肯堡！"
+Title.zh_hant = "對決布洛肯要塞！"
+[VRFW.RouteNode.Cronica]
+Level = 102
+OwnTeam = "cro_ie3_own_fbtl_cro03_060_010"  # the Inazuma Japan line-up of the piece before it
+OwnLevel = 101  # its VictoryRoadDeluxe level there
+
+# Rose Griffons (FFI group B, original level 45): after Team K.
+[[VRFW.RouteNode]]
+Name = "ie3_rose_griffons"
+WonFlags = ["VictoryRoadDeluxe.ChainWin.ie3_ultimate_2.sn_m02"]  # its former Taisen Route tile: a save that won it there has this node won
+Slot = 342  # extended slot (framework save, route-board.md §6)
+After = "fbtl_cro03_070_010"
+Dir = "RU"  # a free side of the piece
+Team = "tm_cro_legend_IE3_05"  # Rose Griffons
+Difficulties = [1, 4]
+DropsFrom = "fbtl_cro03_legend_IE3_05"  # its retail legend battle
+Scripts = false  # no per-game match scripts
+Title.es = "¡Partido contra Grifos de Rosa!"
+Title.en = "Match against Rose Griffons!"
+Title.fr = "Match contre Roses Griffons !"
+Title.de = "Spiel gegen Rosane Greifen!"
+Title.it = "Partita contro Grifoni della Rosa!"
+Title.pt = "Jogo contra Grifo das Rosas!"
+Title.ja = "ローズグリフォンと対決！"
+Title.zh_hans = "对决玫瑰狮鹫！"
+Title.zh_hant = "對決玫瑰葛利芬！"
+[VRFW.RouteNode.Cronica]
+Level = 105
+OwnTeam = "cro_ie3_own_fbtl_cro03_070_010"  # the Inazuma Japan line-up of the piece before it
+OwnLevel = 104  # its VictoryRoadDeluxe level there
+
+# Cape Crusaders (FFI group B, original level 52): after Unicorn.
+[[VRFW.RouteNode]]
+Name = "ie3_cape_crusaders"
+WonFlags = ["VictoryRoadDeluxe.ChainWin.ie3_david.dv_cape_crusader"]  # its former Taisen Route tile: a save that won it there has this node won
+Slot = 343  # extended slot (framework save, route-board.md §6)
+After = "fbtl_cro03_090_010"
+Dir = "RU"  # a free side of the piece
+Team = "tm_cro_legend_IE3_07"  # The Cape Crusaders
+Difficulties = [1, 4]
+DropsFrom = "fbtl_cro03_legend_IE3_07"  # its retail legend battle
+Scripts = false  # no per-game match scripts
+Title.es = "¡Partido contra Caimanes del Cabo!"
+Title.en = "Match against The Cape Crusaders!"
+Title.fr = "Match contre Antilopes !"
+Title.de = "Spiel gegen Cape Crusaders!"
+Title.it = "Partita contro The Great Horn!"
+Title.pt = "Jogo contra O Grande Chifre!"
+Title.ja = "ザ・グレイトホーンと対決！"
+Title.zh_hans = "对决蛮角巨兽！"
+Title.zh_hant = "對決雄偉巨角！"
+[VRFW.RouteNode.Cronica]
+Level = 112
+OwnTeam = "cro_ie3_own_fbtl_cro03_090_010"  # the Inazuma Japan line-up of the piece before it
+OwnLevel = 113  # its VictoryRoadDeluxe level there
+
+# Young Inazuma (the tutorial team, owner 2026-11-25): an IE2 node that opens with IE2 itself, beside IE2's first match,
+# one level under it. It hangs where the retail Chronicle map opens IE2: on the win of Zeus, the IE1 final. While the
+# season gates are on (Modes/Chronicle/Gates, row chronicle_gates), the season gate gate_after_ie1 («Partido de la puerta: hacia IE2») gates this node
+# with IE2's start and first match (its `Gates`), so the node then opens from the gate's win (route-board.md §2).
+[[VRFW.RouteNode]]
+Name = "ie2_young_inazuma"
+WonFlags = ["VictoryRoadDeluxe.ChainWin.ie3_david.dv_young_inazuma", "VictoryRoadDeluxe.ChainWin.ie2_coach_routes.m01"]  # its former Taisen Route tiles (David Evans's board, the coaches' board): a save that won one of them has this node won
+WinFlag = "VictoryRoadDeluxe.NodeWin.ie2_young_inazuma"  # set once the node is cleared: the free match fbtl_free_001 waits for it (Tables/soccer_opponent_info.toml)
+Slot = 344  # extended slot (framework save, route-board.md §6)
+After = "fbtl_cro01_120_010"  # Zeus (the IE1 final): the win that opens IE2 on the retail map
+Beside = "fbtl_cro02_010_010"  # Gemini Storm, IE2's first match
+Dir = "RU"  # a free side of the piece
+Team = "tm_tutorial_002"  # Young Inazuma
+TemplateGame = "fbtl_cro02_010_010"  # rows, AI, rewards, stadium
+Difficulties = [1, 4]
+Scripts = false  # no per-game match scripts
+Field = "fbtl_cro02_010_010"
+Title.es = "¡Partido contra Jóvenes Inazuma!"
+Title.en = "Match against Young Inazuma!"
+Title.fr = "Match contre Jeunes Inazuma !"
+Title.de = "Spiel gegen Inazuma-Jugend!"
+Title.it = "Partita contro Giovani Inazuma!"
+Title.pt = "Jogo contra Jovens Super Onze!"
+Title.ja = "ヤングイナズマと対決！"
+Title.zh_hans = "对决少年闪电！"
+Title.zh_hant = "對決少年閃電！"
+[VRFW.RouteNode.Cronica]
+Level = 44  # Gemini Storm (45) - 1
+OwnTeam = "cro_ie2_own_fbtl_cro02_010_010"  # the Raimon line-up of the Gemini Storm match
+OwnLevel = 41  # its VictoryRoadDeluxe level there
+
+# Player spirits: the rival roster only (no extra players).
+[[VRFW.GameDrops]]
+Game = "vrfw_node_ie3_brocken_brigade"
+SpiritChara = "0"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_node_ie3_rose_griffons"
+SpiritChara = "0"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_node_ie3_cape_crusaders"
+SpiritChara = "0"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_node_ie2_young_inazuma"
+SpiritChara = "0"

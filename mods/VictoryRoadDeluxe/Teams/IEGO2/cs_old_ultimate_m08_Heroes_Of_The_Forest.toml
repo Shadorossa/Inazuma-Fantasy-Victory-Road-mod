@@ -1,0 +1,156 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 2
+
+language = "en"
+
+
+# Heroes of the Forest (cs_07, 3DS team DCCF7730; template tm_cro_legend_GO2_01)
+[[add]]
+id = "cs_old_ultimate_m08"
+key = "evt_cs_old_ultimate_m08"
+based_on = "tm_cro_legend_GO2_01"
+level = 133
+series = "GO2"
+kit = 0xFE9DD443  # Verdant Kit: the closest Victory Road kit to the original Midori no Wear (away) (research/build/taisen_route_kits.tsv).
+formation = 0xF78CB1BC  # F-Gamma (F-Gamma)
+roster = "exact"
+name.es = "Héroes del Bosque"
+name.en = "Heroes of the Forest"
+name.fr = "Heroes of the Forest"
+name.de = "Heroes of the Forest"
+name.it = "Heroes of the Forest"
+name.pt = "Heroes of the Forest"
+name.ja = "林の英雄たち"
+name.zh_hans = "Heroes of the Forest"
+name.zh_hant = "Heroes of the Forest"
+short.es = "Héroes del Bosque"
+short.en = "Heroes of the Forest"
+short.fr = "Heroes of the Forest"
+short.de = "Heroes of the Forest"
+short.it = "Heroes of the Forest"
+short.pt = "Heroes of the Forest"
+short.ja = "林の英雄たち"
+short.zh_hans = "Heroes of the Forest"
+short.zh_hant = "Heroes of the Forest"
+emblem = "VictoryRoadDeluxe.cs_old_ultimate_m08"
+
+[[add.member]]
+slot = 0
+player = "c03034010"  # Anorel
+number = 1
+moves = ["whd01000", "whk00870", "whk01020"]  # Tesla Coil, Snakebite, Negative Feedback
+rarity_step = 1
+captain = true  # the first player of the original line-up (the sources name no captain)
+
+[[add.member]]
+slot = 1
+player = "c05026540"  # Camellia Travis
+number = 2
+moves = ["whd00980", "whd01060", "whd01090"]  # Hyper-Swiper, Goopy Gloopy Goo, Floral Fiesta
+rarity_step = 1
+
+[[add.member]]
+slot = 2
+player = "c03034240"  # Behemoth
+number = 3
+moves = ["who00670", "whd00740", "whd00820", "whd00830"]  # Pyrokinetic, Runaway Train, Slice and Dice, Pincer Pinch
+rarity_step = 1
+
+[[add.member]]
+slot = 3
+player = "c02024240"  # Jim Wraith
+number = 4
+moves = ["whd00720", "whd00970", "whk00800"]  # Mystifying Mist, Fractal Repeller, Shadow Catch
+rarity_step = 1
+
+[[add.member]]
+slot = 4
+player = "c02021480"  # Ark
+number = 5
+moves = ["who00430", "whs01460", "who00020"]  # Southern Cross, Zephyr Shot, Flurry Dash
+rarity_step = 1
+
+[[add.member]]
+slot = 5
+player = "c01001880"  # Wesley Knox
+number = 6
+moves = ["who00740", "who00530", "whd00840", "whs01620"]  # Easy Breezy, Wind God's Dance, Spatial Portal, Entropic Arrows
+rarity_step = 1
+
+[[add.member]]
+slot = 6
+player = "c05026610"  # Jordan Greenway
+number = 7
+moves = ["whs00500", "who00940", "whs02200"]  # Astro Break, Spin Out, Atomic Spin
+rarity_step = 1
+
+[[add.member]]
+slot = 7
+player = "c03031490"  # Mark Krueger
+number = 8
+moves = ["who00790", "whs01710", "whs02190"]  # Criss-Cross, Snowstorm Leopard, Splitting Hares
+rarity_step = 1
+
+[[add.member]]
+slot = 8
+player = "c03034110"  # Sanctus
+number = 9
+moves = ["who00200", "whs02030", "whs02110", "whs01680"]  # Heaven's Time, Gaussian Goal, Falling Planet, Zero Magnum
+rarity_step = 1
+
+[[add.member]]
+slot = 9
+player = "c02024310"  # Kevin Dragonfly
+number = 10
+moves = ["whs01750", "who00840", "whs01630"]  # Dragon's Tail, Rising Dragon, Brimstone Rain
+rarity_step = 1
+
+[[add.member]]
+slot = 10
+player = "c11902320"  # Suzette Hartland
+number = 11
+moves = ["whs01570", "whs02060", "whs02240"]  # Fortissimo, Cupid's Arrow, Dough Ray Me
+rarity_step = 1
+
+[[add.member]]
+slot = 11
+player = "c02026430"  # Odette Musetta
+number = 12
+moves = ["whk01050", "whk00800"]  # Fist Beam, Shadow Catch
+rarity_step = 1
+
+[[add.member]]
+slot = 12
+player = "c01003980"  # Francis Paine
+number = 13
+moves = ["who00680", "who00700", "who00300"]  # Log Roll, Grand Slam, Double Touch
+rarity_step = 1
+
+[[add.member]]
+slot = 13
+player = "c03033640"  # Oni Triumvir
+number = 14
+moves = ["who00700", "who00860", "whd01030", "whs00650"]  # Grand Slam, Seal Matrix, Magnetism, Gungnir
+rarity_step = 1
+
+[[add.member]]
+slot = 14
+player = "c03036610"  # Sunniffa Scentgood
+number = 15
+moves = ["whs01490", "who00740", "whs00990", "whs01750"]  # Jumping Jack , Easy Breezy, The Typhoon, Dragon's Tail
+rarity_step = 1
+
+[[add.member]]
+slot = 15
+player = "c02023710"  # David Samford
+number = 16
+moves = ["whs00400", "whs01480", "who01020"]  # Emperor Penguin No. 2, Emperor Penguin 7, Black Tide Ride
+rarity_step = 1
+
+# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
+[[edit]]
+id = "cs_old_ultimate_m08"
+card_moves = 4

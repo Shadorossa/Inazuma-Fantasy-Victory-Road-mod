@@ -1,0 +1,14 @@
+type = "VRFW.Rule"
+read_order = "Chronicle"
+schema = 1
+
+# The Chronicle Deluxe rulebook: every Taisen Route match (each chain's Rules) and every Deluxe battle (the match
+# difficulty HeroicaPlus's Rules, options.toml). The advance win (the match ends at half time) needs 5 first-half goals
+# instead of the game's 4 (owner 2026-11-23; docs/research/advance-win.md); every other mode keeps the game's 4.
+
+[[add]]
+id = "chronicle_deluxe_chain"
+name = "Victory Road Deluxe Chronicle match (Taisen Route and Deluxe battle)"
+
+[add.end]
+advance_win_goals = 5

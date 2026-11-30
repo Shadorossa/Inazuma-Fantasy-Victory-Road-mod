@@ -1,0 +1,27 @@
+type = "VRFW.Menu.Scene"
+# The pachangas live in the BasicQOL school hub (docs/plans/mods/school-walk-all-maps.md, section 4.1): every open
+# friendly (its zone's Chronicle game won) is one player NPC of its rival team, in that team's kit, never the same
+# friendly twice. They stand on the retail battle challengers' places first (the spots of role pachanga), then on the
+# standing retail NPC places of the map (spot_fallback), spread over every walk map of the hub. Inside the South Cirrus
+# school (the area of its grounds w10: the building, the rooftop, the club rooms) your own players dominate; outside
+# it (the town, Raimon, Odaiba) the pachangas outnumber them: the shares below of each map's people cap (BasicQOL's
+# «People on screen in walk modes»), the team and the bank fill the rest. Talking to one (facing him, the talk input:
+# pad A, keyboard E, as a retail NPC talk) asks whether to play his pachanga; walking past him asks nothing. Needs
+# BasicQOL (its scene); without it nobody stands anywhere.
+# The functions: Modes/FriendlyZones/school_hub (setting_top_menu: people, rpg_info_window: talk).
+schema = 1
+
+[[VRFW.Menu.ScenePeopleSource]]
+id = "pachangas"
+of_mod = "BasicQOL"
+scene = "school_hub"
+people = "VictoryRoadDeluxe.FriendlySchool.people"
+talk = "VictoryRoadDeluxe.FriendlySchool.talk"
+# the question only on the talk input facing him (VRFW.MenuScene.Talk), never on approach
+talk_on = "talk"
+# the challengers' places first (school_hub_spots_<map>.toml role = "pachanga"), then the standing places
+spot_role = "pachanga"
+spot_fallback = "stand"
+# at most 60 % of a map's people outside the school, 20 % inside it (the school grounds' area)
+share = 0.6
+area_share = { w10 = 0.2 }

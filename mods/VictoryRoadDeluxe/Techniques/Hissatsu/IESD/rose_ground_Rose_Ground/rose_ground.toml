@@ -1,0 +1,33 @@
+type = "VRFW.Hissatsu"
+read_order = "SDSeries"
+schema = 3
+# Rose Ground (Inazuma Eleven SD, ローズグランド, SD move 171311600): Paisaje helado (whd00240, アイスグランド) with the
+# SD move's roses in place of the ice (Effects/rose_ground.toml). Its numbers (power, TP, recast, growth) are its
+# base's; its element is the SD move's (forest, SD attribute 1; the base is wind) and its series (Inazuma Eleven SD) its
+# own. Nobody learns it: it is sold in the Special Moves shop (Shop/rose_ground.toml).
+
+[[add]]
+id = "rose_ground"
+base = "whd00240"
+manual = true
+element = "forest"
+cells = { seriesIdCrc = { crc = "sd_chara_series" } }  # the Inazuma Eleven SD series row (Tables/chara_series_config.toml)
+event = "VictoryRoadDeluxe.rose_ground"
+name.en = "Rose Ground"
+name.es = "Paisaje de rosas"
+name.fr = "Roseraie"
+name.de = "Rosenblock"
+name.it = "Difesa di Rose"
+name.pt = "Chão de Rosas"
+name.ja = "ローズグランド"
+name.zh_hans = "玫瑰大地"
+name.zh_hant = "玫瑰大地"
+description.en = "Roses sprout across the pitch and swirl around the rival\nwhile you take the ball away."
+description.es = "Brotan rosas por el campo y giran alrededor del rival\nmientras le quitas el balón."
+description.fr = "Des roses éclosent sur le terrain et tourbillonnent autour\nde l'adversaire pendant que tu lui prends le ballon."
+description.de = "Rosen sprießen über das Feld und wirbeln um den Gegner,\nwährend du ihm den Ball abnimmst."
+description.it = "Le rose sbocciano sul campo e turbinano attorno all'avversario\nmentre gli porti via la palla."
+description.pt = "Rosas brotam pelo campo e rodopiam à volta do rival\nenquanto lhe tiras a bola."
+description.ja = "フィールドにバラが咲きみだれ、\n相手をつつむ間にボールをうばう！"
+description.zh_hans = "球场上玫瑰绽放，环绕对手飞舞，\n趁机抢下球。"
+description.zh_hant = "球場上玫瑰綻放，環繞對手飛舞，\n趁機搶下球。"

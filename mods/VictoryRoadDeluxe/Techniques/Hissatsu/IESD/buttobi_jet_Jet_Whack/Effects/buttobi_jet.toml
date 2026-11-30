@@ -1,0 +1,29 @@
+type = "VRFW.Effect"
+read_order = "SDSeries"
+schema = 1
+# The effect object of Buttobi Jet (Hissatsu/buttobi_jet.toml): ev63810700, Parada en plancha's ev63010700 with the
+# Inazuma Eleven SD Buttobi Jet (171411200, clip 1411200, against the SD base move Buttobi Punch 171407800), a frozen
+# built asset beside this file listed in tools/VictoryRoadDeluxe/buttobi_jet_frozen_assets.tsv (scratch side:
+# D:/agents/bluestardust/buttobi/build_jet.py and make_object.py, owner-approved preview v3). Parada en plancha's
+# meshes, clips and timing are kept. Textures: the dust clouds take the SD Jet's white smoke pictures, the tan dust blob
+# and the yellow jump flame the SD colour changes (dust to smoke, jump flame to blue jet light); every texture and the
+# particle textures under own names. Added, as SD meshes, pictures, colours, blends and curves: the two SD foot
+# thrusters (glows, blue flames pointing away from the keeper's motion, the blue burst at the punch) on the keeper's
+# feet from his run to the end of the punch shot, and the SD blue aura trailing the cleared ball with its glows.
+
+[[VRFW.Game.File]]
+folder = "buttobi_jet/ev63810700"
+game_path = "effect/event/ev63/ev63810700"
+
+# Both events load it in place of Parada en plancha's object.
+[[VRFW.EffectEventCommand]]
+event = "ev63_81070"
+command = "CMD_799A1EBA"  # LOAD_ACTOR_RESOURCE
+args = ["ev63010700"]
+set = ["ev63010700", "common/effect/event/ev63/ev63810700/ev63810700.objbin"]
+
+[[VRFW.EffectEventCommand]]
+event = "ev63_81071"
+command = "CMD_799A1EBA"  # LOAD_ACTOR_RESOURCE
+args = ["ev63010700"]
+set = ["ev63010700", "common/effect/event/ev63/ev63810700/ev63810700.objbin"]

@@ -1,0 +1,40 @@
+type = "VRFW.Hissatsu"
+schema = 3
+# Chut cerezado / Cherry Blossom Kick (owner 2026-11-23, by LegendaryAd, from the community mod NeuvasTecnicas): a shot move on
+# whs01500, so its power, TP, recast, growth and category are its base's; its cut-in is a copy of the base's event
+# with the effects of Effects/cherry_blossom_kick.toml. Nobody learns it: its manual is sold in the Special Moves shop
+# (Items/Shops/new_techniques.toml). Docs: docs/plans/mods/victoryroaddeluxe-hissatsu-port.md (New techniques, 2026-11-23).
+
+[[add]]
+id = "cherry_blossom_kick"
+base = "whs01500"
+manual = true
+element = "fire"
+name.en = "Cherry Blossom Kick"
+name.es = "Chut cerezado"
+name.fr = "Tir cerisier"
+name.de = "Kirschblütenschuss"
+name.it = "Tiro dei ciliegi"
+name.pt = "Chute Cerejeira"
+name.ja = "チェリーブロッサムキック"
+name.zh_hans = "樱花射门"
+name.zh_hant = "櫻花射門"
+description.en = "Draw the ancestral blade under the full moon\nand cut the night with a cherry blossom shot."
+description.es = "Desenvaina el sable ancestral bajo la luna llena\ny corta la noche con un tiro de flor de cerezo."
+description.fr = "Dégaine le sabre ancestral sous la pleine lune\net tranche la nuit d'un tir en fleurs de cerisier."
+description.de = "Zieh das Ahnenschwert unter dem Vollmond\nund zerschneide die Nacht mit Kirschblüten."
+description.it = "Sfodera la spada ancestrale sotto la luna piena\ne fendi la notte con un tiro di fiori di ciliegio."
+description.pt = "Desembainhe a espada ancestral sob a lua cheia\ne corte a noite com um chute de flor de cerejeira."
+description.ja = "満月の下で伝来の刀を抜き\n桜の一撃で夜を切り裂く！"
+description.zh_hans = "在满月下拔出传承宝刀，\n以樱花之击斩开夜空。"
+description.zh_hant = "在滿月下拔出傳承寶刀，\n以櫻花之擊斬開夜空。"
+
+[add.animation]
+telop = "cherry_blossom_kick"
+cuts = [
+  { cut = "c0100", map_visible = true },
+  { cut = "c0200", map_visible = true },
+  { cut = "c0300", map_visible = true },
+]
+from = "ev60_01500"
+id = "ev60_88453"

@@ -1,0 +1,40 @@
+type = "VRFW.Hissatsu"
+schema = 3
+# Surfeo sobre olas / Wave Surf (owner 2026-11-23, by LegendaryAd, from the community mod NeuvasTecnicas): a dribble move on
+# who01180, so its power, TP, recast, growth and category are its base's; its cut-in is a copy of the base's event
+# with the effects of Effects/wave_surf.toml. Nobody learns it: its manual is sold in the Special Moves shop
+# (Items/Shops/new_techniques.toml). Docs: docs/plans/mods/victoryroaddeluxe-hissatsu-port.md (New techniques, 2026-11-23).
+
+[[add]]
+id = "wave_surf"
+base = "who01180"
+manual = true
+element = "wind"
+name.en = "Wave Surf"
+name.es = "Surfeo sobre olas"
+name.fr = "Surf sur les vagues"
+name.de = "Wellenritt"
+name.it = "Surf sulle onde"
+name.pt = "Surfe nas Ondas"
+name.ja = "ウェーブサーフ"
+name.zh_hans = "逐浪冲浪"
+name.zh_hant = "逐浪衝浪"
+description.en = "Ride a rolling wave across the pitch\nand surf straight past the rival."
+description.es = "Cabalga una ola por el campo\ny pasa al rival surfeando."
+description.fr = "Chevauche une vague sur le terrain\net dépasse l'adversaire en surfant."
+description.de = "Reite eine Welle übers Feld\nund surf am Gegner vorbei."
+description.it = "Cavalca un'onda sul campo\ne supera l'avversario surfando."
+description.pt = "Pegue uma onda pelo campo\ne passe pelo rival surfando."
+description.ja = "大波に乗ってフィールドを駆け\n相手をすり抜ける！"
+description.zh_hans = "乘着浪潮驰骋球场，\n冲浪般越过对手。"
+description.zh_hant = "乘著浪潮馳騁球場，\n衝浪般越過對手。"
+
+[add.animation]
+telop = "wave_surf"
+cuts = [
+  "c0010",
+  "c0020",
+  "c0030",
+]
+from = "ev61_01180"
+id = "ev61_82785"

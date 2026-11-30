@@ -1,0 +1,108 @@
+type = "VRFW.Effect"
+schema = 1
+# Tornado marrón's cut-in (Dark Tornado's event with a new opening from ev60_03020, copied as ev60_83884): the tornado (ev600043o2),
+# the opening's effect object ev60030200 (ev600302fd) and the shot glow (ega00mq) in earth brown.
+
+[[add]]
+base = "ega0001"
+id = "ega00mq"
+object = "ega00mq"
+
+[[VRFW.EffectEventCommand]]
+args = ["ega0001"]
+command = "CMD_36E5B708"
+event = "ev60_83884"
+list = "eff"
+set = ["ega00mq"]
+
+[[VRFW.EffectEventCommand]]
+args = ["ev60004300"]
+command = "CMD_799A1EBA"
+event = "ev60_83884"
+list = "eff"
+set = ["ev60004300", "common/effect/event/ev60/ev600043o2/ev600043o2.objbin"]
+
+[[VRFW.EffectEventCommand]]
+args = ["ev60030200"]
+command = "CMD_799A1EBA"
+event = "ev60_83884"
+list = "eff"
+set = ["ev60030200", "common/effect/event/ev60/ev600302fd/ev600302fd.objbin"]
+
+[[VRFW.EffectRecolor]]
+colorize = 0.05
+copy = "ega00mq"
+effect = "ega0001"
+hue = 17.0
+keep_whites = 0.97
+mode = "set"
+particles = true
+value = 0.85
+vertex_colors = "all"
+
+[[VRFW.EffectRecolor]]
+colorize = 0.05
+copy = "ev600043o2"
+hue = 17.0
+keep_whites = 0.97
+mode = "set"
+object = "ev60004300"
+particles = true
+value = 0.85
+vertex_colors = "all"
+
+[[VRFW.EffectRecolor.tint]]
+material = "MA_c00_aura_tamaY_02"
+rgb = [0.274, 0.131, 0.036]
+
+[[VRFW.EffectRecolor.tint]]
+material = "MA_c00_ball_abi_03"
+rgb = [0.072, 0.033, 0.0]
+
+[[VRFW.EffectRecolor.tint]]
+material = "MA_c00_ball_abi_05"
+rgb = [0.266, 0.133, 0.039]
+
+[VRFW.EffectRecolor.images]
+whs0099_ef_01 = "brown_tornado/whs0099_ef_01.png"
+whs0099_ef_14 = "brown_tornado/whs0099_ef_14.png"
+whs0099_ef_15 = "brown_tornado/whs0099_ef_15.png"
+whs0099_ef_17 = "brown_tornado/whs0099_ef_17.png"
+whs0099_ef_18 = "brown_tornado/whs0099_ef_18.png"
+
+[VRFW.EffectRecolor.per_texture.whs0099_ef_17]
+saturation = 1.15
+value = 1.05
+
+[[VRFW.EffectRecolor]]
+copy = "ev600302fd"
+object = "ev60030200"
+textures = "none"
+
+[VRFW.EffectRecolor.images]
+ev60030200_03 = "brown_tornado/ev60030200_03.png"
+ev60030200_06 = "brown_tornado/ev60030200_06.png"
+ev60030200_07 = "brown_tornado/ev60030200_07.png"
+ev60030200_11 = "brown_tornado/ev60030200_11.png"
+ev60030200_23 = "brown_tornado/ev60030200_23.png"
+ev60030200_25 = "brown_tornado/ev60030200_25.png"
+ev60030200_26 = "brown_tornado/ev60030200_26.png"
+ev60030200_51 = "brown_tornado/ev60030200_51.png"
+ev60030200_53 = "brown_tornado/ev60030200_53.png"
+
+[VRFW.EffectRecolor.per_texture.ev60030200_06]
+contrast = 1.15
+saturation = 0.0
+
+[VRFW.EffectRecolor.per_texture.ev60030200_51]
+colorize = 0.8
+hue = 2.0
+mode = "set"
+value = 1.65
+
+[VRFW.EffectRecolor.per_texture.ev60030200_53]
+colorize = 0.05
+hue = 17.0
+keep_whites = 0.97
+mode = "set"
+value = 0.8

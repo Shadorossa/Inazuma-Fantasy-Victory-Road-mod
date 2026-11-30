@@ -1,0 +1,21 @@
+type = "VRFW.Shop.Merge"
+read_order = "Chronicle"
+schema = 1
+
+# The Chronicle part's items in the unified shops (VictoryRoadDeluxe.shops): the merge prices them by its own rule and
+# sorts them into its General Store by team; the items this mod gives as battle rewards are not sold there.
+# The World Selection and Women's Team crests are the StrikersSeries teams' emblems (Shop/Merges/strikers_crests.toml).
+
+[[add]]
+id = "chronicle_deluxe"
+merge = "VictoryRoadDeluxe.shops"
+extra_items = ["VictoryRoadDeluxe.kit_mary_times_v", "VictoryRoadDeluxe.kit_pirates_cove_v",
+               "VictoryRoadDeluxe.kit_inazuma_japan_v", "VictoryRoadDeluxe.kit_silica_eleven_alt",
+               "VictoryRoadDeluxe.kit_naiadi_eleven_alt"]
+# This mod's outfits with a price are rows of the General Store (content/items/story_outfits.toml).
+mod_outfits = true
+
+[[add.rewarded_by]]
+prize_tables = ":Modes/Chronicle/Tables/soccer_prize_config.toml"
+kinds = ["FASHION", "EMBLEM"]
+chains = [":Teams/Chronicle/chain_*/team.toml"]

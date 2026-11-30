@@ -1,0 +1,34 @@
+type = "VRFW.Hissatsu"
+read_order = "SDSeries"
+schema = 3
+# Buttobi Jet (Inazuma Eleven SD, ぶっとびジェット, SD move 171411200): Parada en plancha (whk01070, ぶっとびパンチ) with
+# the SD Jet's blue foot thrusters and the blue aura on the cleared ball (Effects/buttobi_jet.toml). Its numbers (power,
+# TP, recast, growth) are its base's; its element is the SD move's (wind, SD attribute 0) and its series (Inazuma
+# Eleven SD) its own. Nobody learns it: it is sold in the Special Moves shop (Shop/buttobi_jet.toml).
+
+[[add]]
+id = "buttobi_jet"
+base = "whk01070"
+manual = true
+element = "wind"
+cells = { seriesIdCrc = { crc = "sd_chara_series" } }  # the Inazuma Eleven SD series row (Tables/chara_series_config.toml)
+event = "VictoryRoadDeluxe.buttobi_jet"
+fail_event = "VictoryRoadDeluxe.buttobi_jet_fail"
+name.en = "Jet Whack"
+name.es = "Plancha a reacción"
+name.fr = "Poing propulsé"
+name.de = "Düsenfaust"
+name.it = "Pugno a reazione"
+name.pt = "Soco a jato"
+name.ja = "ぶっとびジェット"
+name.zh_hans = "冲天喷射拳"
+name.zh_hant = "衝天噴射拳"
+description.en = "Blast off on blue foot jets\nand punch the ball clear in a blue streak."
+description.es = "Despega con propulsores azules en los pies\ny despeja el balón de un puñetazo entre estelas azules."
+description.fr = "Décolle grâce à des réacteurs bleus aux pieds\net dégage le ballon d'un coup de poing dans un éclair bleu."
+description.de = "Starte mit blauen Düsen an den Füßen\nund fauste den Ball in einem blauen Strahl weg."
+description.it = "Decolla con propulsori blu ai piedi\ne respingi il pallone di pugno in una scia blu."
+description.pt = "Decola com propulsores azuis nos pés\ne afasta a bola com um soco num rasto azul."
+description.ja = "足のジェットで一気に飛び出し、\n青い軌跡とともにボールをパンチではじき返す！"
+description.zh_hans = "脚下蓝色喷射一飞冲天，\n一拳把球击出蓝色轨迹。"
+description.zh_hant = "腳下藍色噴射一飛衝天，\n一拳把球擊出藍色軌跡。"

@@ -1,0 +1,21 @@
+type = "VRFW.Effect"
+read_order = "SDSeries"
+schema = 1
+# The effect object of Sunlit Stream (Hissatsu/taiga.toml): ev62860300, the Inazuma Eleven SD Taiga pieces (171304900:
+# the mountains, the sky, the sun, the river and the skyline streaks, with their own SD materials and curves; the
+# mountain, sky and river pieces mirrored sideways and the sun scaled to fill the wide screen) with one clip per shot, a
+# frozen built asset beside this file listed in tools/VictoryRoadDeluxe/taiga_frozen_assets.tsv (scratch side:
+# D:/agents/taiga/build/build_sunrise.py, make_object.py and D:/agents/taiga/widescreen.json, owner-approved preview).
+# Photon Crash's own object is hidden in every shot.
+
+[[VRFW.Game.File]]
+folder = "taiga/ev62860300"
+game_path = "effect/event/ev62/ev62860300"
+
+# It plays in the three shots, attached like Photon Crash's object.
+[[VRFW.EffectEventEffect]]
+event = "ev62_86030"
+object = "effect/event/ev62/ev62860300/ev62860300.objbin"
+actor = "ev62860300"
+cuts = ["c0010", "c0020", "c0030"]
+attach = { point = "point_eff", locator = "evp_eff01" }

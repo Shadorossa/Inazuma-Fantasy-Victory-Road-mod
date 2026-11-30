@@ -1,0 +1,42 @@
+type = "VRFW.Mode"
+# The Career Mode placeholder card of the «Game modes» scene's Variety tab (locked_modes.toml has the others): locked
+# ([add.unlock] locked_until) with its update's name as the lock line. Read only while the row «career_mode» is off (owner
+# 2026-11-29): with the row on, the mode (Modes/CareerMode) shows its own card instead.
+if_option_off = "career_mode"
+schema = 3
+
+[[add]]
+id = "career_mode_locked"
+icon = "#/menu/200_icon/16_icon_list_tab/icon_list_tab.g4tx:icon_list_tab_vroad01"
+name.en = "Career Mode"
+name.es = "Modo carrera"
+name.fr = "Mode Carrière"
+name.de = "Karrieremodus"
+name.it = "Modalità carriera"
+name.pt = "Modo carreira"
+name.ja = "キャリアモード"
+name.zh_hans = "生涯模式"
+name.zh_hant = "生涯模式"
+description.en = "Lead a club through the SuperLiga, the leagues and the Football Frontier."
+description.es = "Lleva un club por la SuperLiga, las ligas y el Fútbol Frontier."
+description.fr = "Mène un club à travers la SuperLigue, les ligues et le Football Frontier."
+description.de = "Führe einen Verein durch die SuperLiga, die Ligen und den Football Frontier."
+description.it = "Guida un club tra SuperLega, campionati e Football Frontier."
+description.pt = "Leva um clube pela SuperLiga, pelas ligas e pelo Futebol Frontier."
+description.ja = "クラブを率いてスーパーリーグ、各リーグ、フットボールフロンティアを戦おう。"
+description.zh_hans = "率领俱乐部征战超级联赛、各联赛与足球边境大赛。"
+description.zh_hant = "率領俱樂部征戰超級聯賽、各聯賽與足球邊境大賽。"
+
+[[add.entry]]
+host = "VictoryRoadDeluxe.variety"
+order = 190
+
+[add.card]
+wide_image = "#/menu/220_img/victoryroaddeluxe_mode_wide_card/victoryroaddeluxe_mode_wide_card.g4tx:victoryroaddeluxe_career_locked_wide"   # the card's picture: the landscape card of the modes hub's slanted row
+
+[add.unlock]
+locked_until = "0.5.0"
+reason = "VictoryRoadDeluxe.ModesHub.UpdateSoon"
+
+[add.flow]
+start = { root_menu = "victoryroaddeluxe_modes_hub_menu" }

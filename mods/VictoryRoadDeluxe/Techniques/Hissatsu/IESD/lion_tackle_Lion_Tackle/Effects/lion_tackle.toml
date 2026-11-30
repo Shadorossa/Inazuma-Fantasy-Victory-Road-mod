@@ -1,0 +1,22 @@
+type = "VRFW.Effect"
+read_order = "SDSeries"
+schema = 1
+# The effect object of Lion Tackle (Hissatsu/lion_tackle.toml): ev61860070, Entrada de llamas's ev61000700 with the
+# Inazuma Eleven SD Lion Tackle pieces added (171210800, clip 1210800), a frozen built asset beside this file listed in
+# tools/VictoryRoadDeluxe/lion_tackle_frozen_assets.tsv (scratch side: D:/agents/liontackle/build_lion.py and
+# make_object.py, owner-approved preview v2). Entrada de llamas's meshes, clips and timing are kept. Added: the SD fire
+# lion (its skinned mesh as one rigid piece per bone, with its mane and back flames and glow) on the player's fire
+# swirl, rising in the first shot and pouncing in the last; and the SD flame fangs fixed to the event camera in the
+# shot where the player faces the rival, biting shut as in the SD. The SD materials keep their own shader family
+# (threshold gradation) and curves. The particle file stays Entrada de llamas's (ev61000700.ptlb).
+
+[[VRFW.Game.File]]
+folder = "lion_tackle/ev61860070"
+game_path = "effect/event/ev61/ev61860070"
+
+# The event loads it in place of Entrada de llamas's object.
+[[VRFW.EffectEventCommand]]
+event = "ev61_86007"
+command = "CMD_799A1EBA"  # LOAD_ACTOR_RESOURCE
+args = ["ev61000700"]
+set = ["ev61000700", "common/effect/event/ev61/ev61860070/ev61860070.objbin"]

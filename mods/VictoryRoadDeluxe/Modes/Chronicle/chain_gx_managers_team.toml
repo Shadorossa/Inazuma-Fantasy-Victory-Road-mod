@@ -1,0 +1,378 @@
+type = "VRFW.Team"
+read_order = "Chronicle"
+schema = 2
+language = "en"
+
+# Nelly and Silvia's Routes: the original chains gx_13, gx_15 (plan docs/plans/mods/vrd-chronicle-ie-chains.md), rivals in their original order.
+[[VRFW.RouteNode]]
+Name = "gx_chain_managers"
+Slot = 326
+After = "fbtl_cro06_160_010"  # WHEN: Space Rankers, the anchor of its own series: its win opens the node
+Beside = "fbtl_cro06_160_010"  # WHERE: the Galaxy post-game, beside «Space Rankers», the last Galaxy match (the level-99 routes open after the story; 2026-11-20, was the IE1 «Instituto Raimon original»)
+Dir = "RU"
+Pos = [7.5, -44.5]
+Team = "tm_cro_legend_GO3_03"  # only gives the piece a game (never played)
+TemplateGame = "fbtl_cro06_160_010"
+Difficulties = [4]  # cleared when every match of the chain is won
+Icon = "chain_gx_managers.png"  # Nelly Raimon (VR c02024730) gold bust (chain_icon_build.py --vr-bust c02024730 --era-kit)
+Chain = "gx_managers"
+Style = "chain"  # the chain nodes' placement rule (the part's options.toml)
+Title.es = "Rutas de las mánagers"
+Title.en = "Managers' Routes"
+Title.fr = "Routes des managers"
+Title.de = "Routen der Managerinnen"
+Title.it = "Percorsi delle manager"
+Title.pt = "Rotas das managers"
+Title.ja = "マネージャーの対戦ルート"
+Title.zh_hans = "经理的对战路线"
+Title.zh_hant = "經理的對戰路線"
+
+# The chain's stadium as its board's background (owner 2026-11-21): a static picture of the stadium of the node's own
+# match seen from above (Picture); Accept opens the chain board at once with that picture behind it, never a walk into
+# the stadium (Enter = false: no map load, no field mode). The other keys are the view the picture was rendered with.
+[VRFW.RouteNode.Walk]
+Game = "fbtl_cro06_160_010"  # the node's match: its stadium_map and its map_environment's hour
+Entry = [0.0, 0.0, -12.0, 0.0]  # 12 m into one half, facing the centre spot (facing 0 = +z)
+Point = [0.0, 0.0]  # the centre spot: the chain's host stands there
+Radius = 2.5  # the talk input works this close to him
+Npc = "c02024730"  # the chain icon's character, in his own clothes
+NpcFacing = 180  # toward the walker's entry
+Board = "overhead"  # the chain board over the stadium seen from above (the 2D board's angle)
+BoardSpacing = 8.0  # metres per column: the board's pages on screen inside a 16:10 screen, above the team card
+View = [35.0, 45.0, 20.0, 82.0]  # the 2D board's angle from 82 m up
+Picture = "#/menu/220_img/chronicle_deluxe_chain/chronicle_deluxe_chain_stadium_gx_managers.g4tx:chronicle_deluxe_chain_stadium_gx_managers"  # that view as the board's background (Images/chain_stadium)
+Enter = false  # the node opens its chain board at once: the walk is only this picture
+
+[[VRFW.Chain]]
+Name = "gx_managers"
+TemplateGame = "fbtl_cro06_160_010"
+Difficulty = 4
+SingleRanked = true  # one difficulty per tile, the ranked one at the tile's level (owner 2026-11-20): the pieces show the rank hexagon alone
+RivalStats = "normal"
+Rules = "chronicle_deluxe_chain"
+FreeMatchTab = "chain"  # its beaten teams in the free match tab «Inazuma Eleven saga: Taisen Route»
+Title.es = "Rutas de las mánagers"
+Title.en = "Managers' Routes"
+Title.fr = "Routes des managers"
+Title.de = "Routen der Managerinnen"
+Title.it = "Percorsi delle manager"
+Title.pt = "Rotas das managers"
+Title.ja = "マネージャーの対戦ルート"
+Title.zh_hans = "经理的对战路线"
+Title.zh_hant = "經理的對戰路線"
+[VRFW.Chain.Board]
+Layout = "hex"  # the honeycomb: every link joins neighbouring cells, one page, no filler cells (owner rule 2026-11-21)
+Cols = 9
+Rows = 4
+
+[[VRFW.Chain.RankReward]]
+Rank = "A"
+Rival = "emblem"
+[[VRFW.Chain.RankReward]]
+Rank = "S"
+Item = "abl_000001"
+Text = "chronicle_deluxe_chain_prize_upgrade_book"
+
+[[VRFW.Chain.Tile]]
+Id = "start"
+Kind = "start"
+Pos = [5, 3]
+
+  # 1: Equipo de Niños (gx_15, original level 99; vanilla team)
+[[VRFW.Chain.Tile]]
+Id = "m01"
+Kind = "match"
+Pos = [6, 2]
+Links = ["m02", "start"]
+Team = "tm_cro_legend_GO3_03"
+Level = 200
+[[VRFW.Chain.Tile.Drop]]  # «Overnight Fortress» (original drop)
+Item = "whd01080"
+Chance = 30
+[[VRFW.Chain.Tile.Drop]]  # «Easy Breezy Kid» (original drop)
+Item = "who01060"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «La Flamme» (drop of a team not on the board)
+Item = "whd01050"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Black Tide Ride» (drop of a team not on the board)
+Item = "who01020"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Bewildered» (a move this team plays)
+Item = "who00140"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Wind God's Dance» (a move this team plays)
+Item = "who00530"
+Chance = 15
+
+  # 2: Equipo de Damas (gx_15, original level 99; vanilla team)
+[[VRFW.Chain.Tile]]
+Id = "m02"
+Kind = "match"
+Pos = [7, 3]
+Links = ["m03"]
+Team = "tm_cro_legend_GO3_04"
+Level = 200
+[[VRFW.Chain.Tile.Drop]]  # «Floral Fiesta» (original drop)
+Item = "whd01090"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Butterfly Trance» (original drop)
+Item = "whs00730"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Song of the Three Kingdoms» (drop of a team not on the board)
+Item = "whk01100"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Oglitteration» (drop of a team not on the board)
+Item = "whd01010"
+Chance = 10
+[[VRFW.Chain.Tile.Drop]]  # «God Hand» (a move this team plays)
+Item = "whk00010"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Blazing Knuckle» (a move this team plays)
+Item = "whk00210"
+Chance = 15
+
+  # 3: Equipo Hermanado (gx_15, original level 99; vanilla team)
+[[VRFW.Chain.Tile]]
+Id = "m03"
+Kind = "match"
+Pos = [8, 3]
+Links = ["m04"]
+Team = "tm_cro_legend_GO3_01"
+Level = 200
+[[VRFW.Chain.Tile.Drop]]  # «Bridge to Nowhere» (original drop)
+Item = "whk00890"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Cross pendant» (original drop)
+Item = "eq_ac9611604"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Psychlone» (original drop)
+Item = "whk01040"
+Chance = 10
+[[VRFW.Chain.Tile.Drop]]  # «Ultimate Eleven Assault» (drop of a team not on the board)
+Item = "whs02350"
+Chance = 10
+[[VRFW.Chain.Tile.Drop]]  # «<MNT:TENMAS> Boots» (drop of a team not on the board)
+Item = "eq_sh050201"
+Chance = 25
+[[VRFW.Chain.Tile.Drop]]  # «Hey Presto» (a move this team plays)
+Item = "who00730"
+Chance = 15
+
+  # 4: Equipo Paterno (gx_15, original level 99; vanilla team)
+[[VRFW.Chain.Tile]]
+Id = "m04"
+Kind = "match"
+Pos = [9, 3]
+Team = "tm_cro_legend_GO3_09"
+Level = 200
+[[VRFW.Chain.Tile.Drop]]  # «Athena's Anthem» (original drop)
+Item = "who00850"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Sherwind gloves» (drop of a team not on the board)
+Item = "eq_mi9754844"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Breath Taker» (drop of a team not on the board)
+Item = "whk01000"
+Chance = 45
+[[VRFW.Chain.Tile.Drop]]  # «Shot Stopper» (a move this team plays)
+Item = "whk00840"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Gravity Point» (a move this team plays)
+Item = "whk00900"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Full Power Shield» (a move this team plays)
+Item = "whk00120"
+Chance = 15
+
+  # 5: Resistencia Mítica (gx_15, original level 99; vanilla team)
+[[VRFW.Chain.Tile]]
+Id = "m05"
+Kind = "match"
+Pos = [4, 3]
+Links = ["start"]
+Team = "tm_cro_legend_GO3_02"
+Level = 200
+[[VRFW.Chain.Tile.Drop]]  # «Fire Tornado DD» (original drop)
+Item = "whs01760"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Heaven's Time» (original drop)
+Item = "who00200"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Protective Pendant» (original drop)
+Item = "eq_ac0100401"
+Chance = 10
+[[VRFW.Chain.Tile.Drop]]  # «Bouncing Bunny» (drop of a team not on the board)
+Item = "whs01940"
+Chance = 40
+[[VRFW.Chain.Tile.Drop]]  # «National boots» (drop of a team not on the board)
+Item = "eq_sh9207318"
+Chance = 25
+[[VRFW.Chain.Tile.Drop]]  # «God Hand» (a move this team plays)
+Item = "whk00480"
+Chance = 15
+
+  # 6: Corporación Imperial (gx_15, original level 99; vanilla team)
+[[VRFW.Chain.Tile]]
+Id = "m06"
+Kind = "match"
+Pos = [8, 1]
+Links = ["m07"]
+Team = "tm_cro_legend_GO3_10"
+Level = 200
+[[VRFW.Chain.Tile.Drop]]  # «Gravity Point» (original drop)
+Item = "whk00900"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Final Death Zone» (original drop)
+Item = "whs02010"
+Chance = 10
+[[VRFW.Chain.Tile.Drop]]  # «National gloves» (drop of a team not on the board)
+Item = "eq_mi9535266"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Double God Hand» (drop of a team not on the board)
+Item = "whk01090"
+Chance = 10
+[[VRFW.Chain.Tile.Drop]]  # «God Hand» (a move this team plays)
+Item = "whk00010"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «God Hand V» (a move this team plays)
+Item = "whk00850"
+Chance = 15
+
+  # 7: Equipo Blade (gx_15, original level 99; new team)
+[[VRFW.Chain.Tile]]
+Id = "m07"
+Kind = "match"
+Pos = [7, 2]
+Team = "VictoryRoadDeluxe.gx_managers_m07"
+Level = 200
+[[VRFW.Chain.Tile.Drop]]  # «Supernatural Strike» (original drop)
+Item = "whs01660"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Great Blaster» (original drop)
+Item = "whs02180"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Fire Tornado DD» (original drop)
+Item = "whs01760"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Fire Tornado TC» (drop of a team not on the board)
+Item = "whs02160"
+Chance = 10
+[[VRFW.Chain.Tile.Drop]]  # «Twister Tornado» (drop of a team not on the board)
+Item = "whs02680"
+Chance = 10
+[[VRFW.Chain.Tile.Drop]]  # «Bicycle Slash» (a move this team plays)
+Item = "whs02480"
+Chance = 15
+
+  # 8: Compañerismos (gx_15, original level 99; new team)
+[[VRFW.Chain.Tile]]
+Id = "m08"
+Kind = "match"
+Pos = [5, 2]
+Team = "VictoryRoadDeluxe.gx_managers_m08"
+Level = 200
+[[VRFW.Chain.Tile.Drop]]  # «Card Shark» (original drop)
+Item = "whd00760"
+Chance = 40
+[[VRFW.Chain.Tile.Drop]]  # «Master Stroke» (original drop)
+Item = "whd00860"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Skytree Hop» (original drop)
+Item = "whd01120"
+Chance = 20
+[[VRFW.Chain.Tile.Drop]]  # «Inazuma pendant» (original drop)
+Item = "eq_ac9363502"
+Chance = 15
+[[VRFW.Chain.Tile.Drop]]  # «Triple Threat» (drop of a team not on the board)
+Item = "whs01700"
+Chance = 10
+[[VRFW.Chain.Tile.Drop]]  # «Dough Ray Me» (drop of a team not on the board)
+Item = "whs02240"
+Chance = 15
+
+# The original board's chests and locks (research/scripts/vrd_chain_original_shapes.py; appended: the
+# progress is one character per tile in declaration order).
+
+[[VRFW.Chain.Tile]]
+Id = "c02"
+Kind = "chest"
+Pos = [4, 1]
+Links = ["m08"]
+[[VRFW.Chain.Tile.Reward]]
+Item = 0x85712286  # manual of the VR skill of the same name
+
+[[VRFW.Chain.Tile]]
+Id = "c05"
+Kind = "chest"
+Pos = [6, 1]
+Links = ["m07", "m08"]
+[[VRFW.Chain.Tile.Reward]]
+Item = "abl_000001"  # stand-in for «cuaderno de supertécnica / habilidad»
+
+[[VRFW.Chain.Tile]]
+Id = "c10"
+Kind = "chest"
+Pos = [9, 2]
+Links = ["m04", "m06"]
+[[VRFW.Chain.Tile.Reward]]
+Item = 0xAD53B378  # manual of the VR skill of the same name
+
+[[VRFW.Chain.Tile]]
+Id = "c21"
+Kind = "chest"
+Pos = [3, 3]
+Links = ["m05"]
+[[VRFW.Chain.Tile.Reward]]
+Item = 0xE0549BE6  # manual of the VR skill of the same name
+
+
+# no in-match drops in this chain's matches (the rewards are the rank rewards above)
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_gx_managers_01"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_gx_managers_02"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_gx_managers_03"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_gx_managers_04"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_gx_managers_05"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_gx_managers_06"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_gx_managers_07"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_chain_match_gx_managers_08"
+ItemDrop = "0x399B2472"
+SpiritDrop = "0xE523407A"
+SpiritDrop2 = "0xE523407A"

@@ -1,0 +1,155 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 2
+
+language = "en"
+
+
+# The Bolting Beaus (IE3 «Lucia's Ultimate Tournament», Team Ogre team 639): roster, kit and crest of the archived Chronicles Deluxe team.
+[[add]]
+id = "ct_wk_ikemen_sparks"
+key = "evt_ct_wk_ikemen_sparks"
+based_on = "tm_cro_ie3_1920"
+kit = { home = "IE3_orpheus", flip = true }  # Orpheus Kit worn with its away model: the closest Victory Road kit to the original Orpheus Wear (away) (research/build/taisen_route_kits.tsv).
+level = 59
+series = "IE3"
+roster = "exact"
+name.es = "Galanes Electrizantes"
+name.en = "The Bolting Beaus"
+name.it = "Dandy folgoranti"
+name.ja = "イケメンスパークス"
+name.fr = "The Bolting Beaus"
+name.de = "The Bolting Beaus"
+name.pt = "The Bolting Beaus"
+name.zh_hans = "The Bolting Beaus"
+name.zh_hant = "The Bolting Beaus"
+short.es = "Galanes Electrizantes"
+short.en = "The Bolting Beaus"
+short.it = "Dandy folgoranti"
+short.ja = "イケメンスパークス"
+short.fr = "The Bolting Beaus"
+short.de = "The Bolting Beaus"
+short.pt = "The Bolting Beaus"
+short.zh_hans = "The Bolting Beaus"
+short.zh_hant = "The Bolting Beaus"
+emblem = "VictoryRoadDeluxe.ct_wk_ikemen_sparks"
+
+[[add.member]]
+slot = 0
+card = 0x630881CA  # Keenan DiFortune
+rarity_step = 1
+number = 1
+moves = ["whk00220", "whk00530", "whk00240"]  # Majin the Hand, God Hand X, Mugen the Hand
+
+[[add.member]]
+slot = 1
+card = 0x10835FE9  # Finn Attick
+rarity_step = 1
+number = 2
+moves = ["whd00240", "who00180", "whd00230"]  # Land of Ice, Whirlwind Cut, Shooting Star
+
+[[add.member]]
+slot = 2
+card = 0x7E51436F  # Guile Crocket
+rarity_step = 1
+number = 3
+moves = ["whd00330", "whd00410", "whd00340"]  # Fake Bomber, Flame Dance, Volcano Cut
+
+[[add.member]]
+slot = 3
+card = 0x3061ADF3  # Nev Puffer
+rarity_step = 1
+number = 4
+moves = ["who00230", "whk00650", "whs01070"]  # Moonsault, The Stinger, Odin Sword
+
+[[add.member]]
+slot = 4
+card = 0x38377A08  # Marco Maserati
+rarity_step = 1
+number = 5
+moves = ["whd00260", "who00230", "who00570"]  # Circus Block, Moonsault, Echo Ball
+
+[[add.member]]
+slot = 5
+card = 0x7B992557  # Cham Lion
+rarity_step = 1
+number = 6
+moves = ["whd00050", "who00260", "whs01190"]  # Quick Draw, Invisible Fake, Mirage Shot
+
+[[add.member]]
+slot = 6
+card = 0x9E1C180E  # Leonardo Almeida
+rarity_step = 1
+number = 7
+moves = ["whs00780", "who00560", "who00430"]  # Double Tornado, Super Elastico, Southern Cross
+
+[[add.member]]
+slot = 7
+card = 0x1B30630A  # Julien Rousseau
+rarity_step = 1
+number = 8
+moves = ["whs00620", "whd00290", "whs00680"]  # Bed of Roses, Photon Crash, Tri-Pegasus
+
+[[add.member]]
+slot = 8
+card = 0x4482E47A  # Paolo Bianchi
+rarity_step = 1
+number = 9
+moves = ["whs01070", "who00300", "whs00310"]  # Odin Sword, Double Touch, Divine Arrows
+
+[[add.member]]
+slot = 9
+card = 0x2B37FABD  # Dolph Hensen
+rarity_step = 1
+number = 10
+moves = ["whs01130", "whs00460", "whs01190"]  # Megalodon, Tsunami Boost, Mirage Shot
+
+[[add.member]]
+slot = 10
+card = 0xF6A0AE15  # Edgar Partinus
+rarity_step = 1
+number = 11
+captain = true
+moves = ["whs00970", "whs01140", "who00630"]  # Excalibur, Paladin Strike, Ultra Moon
+
+[[add.member]]
+slot = 11
+card = 0x3F350A82  # Ace Slider
+rarity_step = 1
+number = 12
+moves = ["who00020", "whk00120", "whd00230"]  # Flurry Dash, Full Power Shield, Shooting Star
+
+[[add.member]]
+slot = 12
+card = 0xA0E7ABDF  # Pete LeGume
+rarity_step = 1
+number = 13
+moves = ["whd00340", "who00290", "whd00260"]  # Volcano Cut, Aurora Dribble, Circus Block
+
+[[add.member]]
+slot = 13
+card = 0xD50BEB74  # Roy Daring
+rarity_step = 1
+number = 14
+moves = ["whs00160", "whd00590"]  # Clone Shot, Am-Bush
+
+[[add.member]]
+slot = 14
+card = 0xC42CEAEE  # Phil Wingate
+rarity_step = 1
+number = 15
+moves = ["whd00060", "whd00120", "whs01000"]  # Spider Web, Hurricane Arrows, Whirlwind Drop
+
+[[add.member]]
+slot = 15
+card = 0x3A2F41A0  # Heat
+rarity_step = 1
+number = 16
+moves = ["who00420", "whk00300", "whs00770"]  # Meteor Shower, Beast Fang, Twin Boost F
+
+# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
+[[edit]]
+id = "ct_wk_ikemen_sparks"
+card_moves = 4

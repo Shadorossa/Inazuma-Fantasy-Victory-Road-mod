@@ -1,0 +1,3503 @@
+type = "VictoryRoadDeluxe.FriendlyZone"
+# The friendly zones: 50 zones of 511 5v5 friendlies («pachangas») against the teams of Teams/zone_teams.toml (each
+# friendly names its team: the players and the name come from it), the music of each saga and how the levels scale.
+# Each friendly is one pachanga NPC of the BasicQOL school hub once its zone's `after` Chronicle game is won at one of
+# the `after_won` difficulties (the rule of the board points they had until 2026-11-20). Read by Scripts/friendly_zones.lua; schema Framework/DeclSchemas/friendly_zone.toml.
+schema = 1
+
+[VictoryRoadDeluxe.FriendlyLevel]
+scale = "data"
+min = 1
+max = 200
+
+# The match music of each saga's friendlies: the own match set (cue_set, cue = victoryroaddeluxe_<track id>) of a track of
+# Sounds/friendly_music/sound.toml; a saga without one keeps the friendly game's music.
+[[VictoryRoadDeluxe.FriendlyMusic]]
+game = "ie1"
+set = "victoryroaddeluxe_football_battle_set"
+
+[[VictoryRoadDeluxe.FriendlyMusic]]
+game = "ie2"
+set = "victoryroaddeluxe_go_raimon_set"
+
+[[VictoryRoadDeluxe.FriendlyMusic]]
+game = "ie3"
+set = "victoryroaddeluxe_champions_of_the_world_set"
+
+[[VictoryRoadDeluxe.FriendlyMusic]]
+game = "go"
+set = "victoryroaddeluxe_football_battle_go_set"
+
+[[VictoryRoadDeluxe.FriendlyMusic]]
+game = "cs"
+set = "victoryroaddeluxe_bring_back_football_set"
+
+[[VictoryRoadDeluxe.FriendlyMusic]]
+game = "galaxy"
+set = "victoryroaddeluxe_galactic_battle_set"
+
+[[VictoryRoadDeluxe.FriendlyZone]]
+id = "ie1_raimon"
+game = "ie1"
+after = "fbtl_cro01_010_010"
+after_won = [1]
+title = "friendly_zone_name_ie1_raimon"
+stadium = "s10g001"
+
+[[VictoryRoadDeluxe.FriendlyZone]]
+id = "ie2_inazuma_town"
+game = "ie2"
+after = "fbtl_cro02_010_010"
+after_won = [1]
+title = "friendly_zone_name_ie2_inazuma_town"
+stadium = "s42g001"
+
+[[VictoryRoadDeluxe.FriendlyZone]]
+id = "ie2_fuji_forest"
+game = "ie2"
+after = "fbtl_cro02_190_010"
+after_won = [1]
+title = "friendly_zone_name_ie2_fuji_forest"
+stadium = "s13g001"
+
+[[VictoryRoadDeluxe.FriendlyZone]]
+id = "ie2_osaka"
+game = "ie2"
+after = "fbtl_cro02_090_010"
+after_won = [1]
+title = "friendly_zone_name_ie2_osaka"
+stadium = "s49g001"
+
+[[VictoryRoadDeluxe.FriendlyZone]]
+id = "ie2_fukuoka"
+game = "ie2"
+after = "fbtl_cro02_110_010"
+after_won = [1]
+title = "friendly_zone_name_ie2_fukuoka"
+stadium = "s51g001"
+
+[[VictoryRoadDeluxe.FriendlyZone]]
+id = "ie2_hokkaido"
+game = "ie2"
+after = "fbtl_cro02_040_010"
+after_won = [1]
+title = "friendly_zone_name_ie2_hokkaido"
+stadium = "s30g001"
+
+[[VictoryRoadDeluxe.FriendlyZone]]
+id = "ie2_ehime"
+game = "ie2"
+after = "fbtl_cro02_080_010"
+after_won = [1]
+title = "friendly_zone_name_ie2_ehime"
+stadium = "s48g001"
+
+[[VictoryRoadDeluxe.FriendlyZone]]
+id = "ie2_okinawa"
+game = "ie2"
+after = "fbtl_cro02_130_010"
+after_won = [1]
+title = "friendly_zone_name_ie2_okinawa"
+stadium = "s52g001"
+
+[[VictoryRoadDeluxe.FriendlyZone]]
+id = "ie2_kyoto"
+game = "ie2"
+after = "fbtl_cro02_060_010"
+after_won = [1]
+title = "friendly_zone_name_ie2_kyoto"
+stadium = "s47g001"
+
+[[VictoryRoadDeluxe.FriendlyZone]]
+id = "ie2_redux_ship"
+game = "ie2"
+after = "fbtl_cro02_080_010"
+after_won = [1]
+title = "friendly_zone_name_ie2_redux_ship"
+stadium = "s48g001"
+
+[[VictoryRoadDeluxe.FriendlyZone]]
+id = "ie2_nara"
+game = "ie2"
+after = "fbtl_cro02_020_010"
+after_won = [1]
+title = "friendly_zone_name_ie2_nara"
+stadium = "s40g001"
+
+[[VictoryRoadDeluxe.FriendlyZone]]
+id = "ie3_japan"
+game = "ie3"
+after = "fbtl_cro03_010_010"
+after_won = [1]
+title = "friendly_zone_name_ie3_japan"
+stadium = "s42g001"
+
+[[VictoryRoadDeluxe.FriendlyZone]]
+id = "ie3_liocott_japan"
+game = "ie3"
+after = "fbtl_cro03_100_010"
+after_won = [1]
+title = "friendly_zone_name_ie3_liocott_japan"
+stadium = "s57g001"
+
+[[VictoryRoadDeluxe.FriendlyZone]]
+id = "ie3_liocott_south_america"
+game = "ie3"
+after = "fbtl_cro03_150_010"
+after_won = [1]
+title = "friendly_zone_name_ie3_liocott_south_america"
+stadium = "s61g001"
+
+[[VictoryRoadDeluxe.FriendlyZone]]
+id = "ie3_liocott_cotarl"
+game = "ie3"
+after = "fbtl_cro03_160_010"
+after_won = [1]
+title = "friendly_zone_name_ie3_liocott_cotarl"
+stadium = "s62g001"
+
+[[VictoryRoadDeluxe.FriendlyZone]]
+id = "ie3_liocott_usa"
+game = "ie3"
+after = "fbtl_cro03_090_010"
+after_won = [1]
+title = "friendly_zone_name_ie3_liocott_usa"
+stadium = "s56g001"
+
+[[VictoryRoadDeluxe.FriendlyZone]]
+id = "ie3_liocott_europe"
+game = "ie3"
+after = "fbtl_cro03_070_010"
+after_won = [1]
+title = "friendly_zone_name_ie3_liocott_europe"
+stadium = "s54g001b"
+
+[[VictoryRoadDeluxe.FriendlyZone]]
+id = "ie3_liocott_roads"
+game = "ie3"
+after = "fbtl_cro03_060_010"
+after_won = [1]
+title = "friendly_zone_name_ie3_liocott_roads"
+stadium = "s53g001"
+
+[[VictoryRoadDeluxe.FriendlyZone]]
+id = "go_raimon"
+game = "go"
+after = "fbtl_cro04_010_010"
+after_won = [1]
+title = "friendly_zone_name_go_raimon"
+stadium = "s22g001"
+
+[[VictoryRoadDeluxe.FriendlyZone]]
+id = "go_inazuma_town"
+game = "go"
+after = "fbtl_cro04_020_010"
+after_won = [1]
+title = "friendly_zone_name_go_inazuma_town"
+stadium = "s26g001"
+
+[[VictoryRoadDeluxe.FriendlyZone]]
+id = "go_prodigy_grammar"
+game = "go"
+after = "fbtl_cro04_030_010"
+after_won = [1]
+title = "friendly_zone_name_go_prodigy_grammar"
+stadium = "s27g001b"
+
+[[VictoryRoadDeluxe.FriendlyZone]]
+id = "go_milky_way"
+game = "go"
+after = "fbtl_cro04_040_010"
+after_won = [1]
+title = "friendly_zone_name_go_milky_way"
+stadium = "s63g001b"
+
+[[VictoryRoadDeluxe.FriendlyZone]]
+id = "go_almighty_faith"
+game = "go"
+after = "fbtl_cro04_050_010"
+after_won = [1]
+title = "friendly_zone_name_go_almighty_faith"
+stadium = "s64g001b"
+
+[[VictoryRoadDeluxe.FriendlyZone]]
+id = "go_royal_academy"
+game = "go"
+after = "fbtl_cro04_060_010"
+after_won = [1]
+title = "friendly_zone_name_go_royal_academy"
+stadium = "s65g001"
+
+[[VictoryRoadDeluxe.FriendlyZone]]
+id = "go_imperial_road"
+game = "go"
+after = "fbtl_cro04_070_010"
+after_won = [1]
+title = "friendly_zone_name_go_imperial_road"
+stadium = "s17g001b"
+
+[[VictoryRoadDeluxe.FriendlyZone]]
+id = "go_turbine"
+game = "go"
+after = "fbtl_cro04_090_010"
+after_won = [1]
+title = "friendly_zone_name_go_turbine"
+stadium = "s34g001"
+
+[[VictoryRoadDeluxe.FriendlyZone]]
+id = "go_iceberg"
+game = "go"
+after = "fbtl_cro04_100_010"
+after_won = [1]
+title = "friendly_zone_name_go_iceberg"
+stadium = "s35g001b"
+
+[[VictoryRoadDeluxe.FriendlyZone]]
+id = "go_raft"
+game = "go"
+after = "fbtl_cro04_110_010"
+after_won = [1]
+title = "friendly_zone_name_go_raft"
+stadium = "s36g001"
+
+[[VictoryRoadDeluxe.FriendlyZone]]
+id = "go_god_eden"
+game = "go"
+after = "fbtl_cro04_140_010"
+after_won = [1]
+title = "friendly_zone_name_go_god_eden"
+stadium = "s68g001"
+
+[[VictoryRoadDeluxe.FriendlyZone]]
+id = "go_pinball"
+game = "go"
+after = "fbtl_cro04_150_010"
+after_won = [1]
+title = "friendly_zone_name_go_pinball"
+stadium = "s37g001"
+
+[[VictoryRoadDeluxe.FriendlyZone]]
+id = "go_desert"
+game = "go"
+after = "fbtl_cro04_170_010"
+after_won = [1]
+title = "friendly_zone_name_go_desert"
+stadium = "s38g001"
+
+[[VictoryRoadDeluxe.FriendlyZone]]
+id = "go_zenith"
+game = "go"
+after = "fbtl_cro04_180_010"
+after_won = [1]
+title = "friendly_zone_name_go_zenith"
+stadium = "s18g001"
+
+[[VictoryRoadDeluxe.FriendlyZone]]
+id = "cs_raimon"
+game = "cs"
+after = "fbtl_cro05_030_010"
+after_won = [1]
+title = "friendly_zone_name_cs_raimon"
+stadium = "s22g001c"
+
+[[VictoryRoadDeluxe.FriendlyZone]]
+id = "cs_inazuma_town"
+game = "cs"
+after = "fbtl_cro05_020_010"
+after_won = [1]
+title = "friendly_zone_name_cs_inazuma_town"
+stadium = "s26g001"
+
+[[VictoryRoadDeluxe.FriendlyZone]]
+id = "cs_god_eden"
+game = "cs"
+after = "fbtl_cro05_040_010"
+after_won = [1]
+title = "friendly_zone_name_cs_god_eden"
+stadium = "s68g001"
+
+[[VictoryRoadDeluxe.FriendlyZone]]
+id = "cs_okinawa"
+game = "cs"
+after = "fbtl_cro05_010_010"
+after_won = [1]
+title = "friendly_zone_name_cs_okinawa"
+stadium = "s39g001"
+
+[[VictoryRoadDeluxe.FriendlyZone]]
+id = "cs_tonghana"
+game = "cs"
+after = "fbtl_cro05_050_010"
+after_won = [1]
+title = "friendly_zone_name_cs_tonghana"
+stadium = "s31g001"
+
+[[VictoryRoadDeluxe.FriendlyZone]]
+id = "cs_nobunaga"
+game = "cs"
+after = "fbtl_cro05_060_010"
+after_won = [1]
+title = "friendly_zone_name_cs_nobunaga"
+stadium = "s69g001b"
+
+[[VictoryRoadDeluxe.FriendlyZone]]
+id = "cs_france"
+game = "cs"
+after = "fbtl_cro05_080_010"
+after_won = [1]
+title = "friendly_zone_name_cs_france"
+stadium = "s28g001b"
+
+[[VictoryRoadDeluxe.FriendlyZone]]
+id = "cs_three_kingdoms"
+game = "cs"
+after = "fbtl_cro05_090_010"
+after_won = [1]
+title = "friendly_zone_name_cs_three_kingdoms"
+stadium = "s71g001"
+
+[[VictoryRoadDeluxe.FriendlyZone]]
+id = "cs_edo_kyoto"
+game = "cs"
+after = "fbtl_cro05_110_010"
+after_won = [1]
+title = "friendly_zone_name_cs_edo_kyoto"
+stadium = "s29g001"
+
+[[VictoryRoadDeluxe.FriendlyZone]]
+id = "cs_camelot"
+game = "cs"
+after = "fbtl_cro05_140_010"
+after_won = [1]
+title = "friendly_zone_name_cs_camelot"
+stadium = "s74g001"
+
+[[VictoryRoadDeluxe.FriendlyZone]]
+id = "cs_el_dorado"
+game = "cs"
+after = "fbtl_cro05_150_010"
+after_won = [1]
+title = "friendly_zone_name_cs_el_dorado"
+stadium = "s19g001"
+
+[[VictoryRoadDeluxe.FriendlyZone]]
+id = "cs_ragnarok"
+game = "cs"
+after = "fbtl_cro05_160_010"
+after_won = [1]
+title = "friendly_zone_name_cs_ragnarok"
+stadium = "s19g001"
+
+[[VictoryRoadDeluxe.FriendlyZone]]
+id = "galaxy_silice"
+game = "galaxy"
+after = "fbtl_cro06_080_010"
+after_won = [1]
+title = "friendly_zone_name_galaxy_silice"
+stadium = "s20g001"
+
+[[VictoryRoadDeluxe.FriendlyZone]]
+id = "galaxy_naiadi"
+game = "galaxy"
+after = "fbtl_cro06_090_010"
+after_won = [1]
+title = "friendly_zone_name_galaxy_naiadi"
+stadium = "s20g001b"
+
+[[VictoryRoadDeluxe.FriendlyZone]]
+id = "galaxy_magmavis"
+game = "galaxy"
+after = "fbtl_cro06_100_010"
+after_won = [1]
+title = "friendly_zone_name_galaxy_magmavis"
+stadium = "s20g001c"
+
+[[VictoryRoadDeluxe.FriendlyZone]]
+id = "galaxy_fertilia"
+game = "galaxy"
+after = "fbtl_cro06_110_010"
+after_won = [1]
+title = "friendly_zone_name_galaxy_fertilia"
+stadium = "s20g001d"
+
+[[VictoryRoadDeluxe.FriendlyZone]]
+id = "galaxy_falam_orbius"
+game = "galaxy"
+after = "fbtl_cro06_120_010"
+after_won = [1]
+title = "friendly_zone_name_galaxy_falam_orbius"
+stadium = "s21g001"
+
+[[VictoryRoadDeluxe.FriendlyZone]]
+id = "galaxy_lost_nebula"
+game = "galaxy"
+after = "fbtl_cro06_160_010"
+after_won = [1]
+title = "friendly_zone_name_galaxy_lost_nebula"
+stadium = "s32g001"
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_002"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_002"
+level = 5
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_003"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_003"
+level = 5
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_004"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_004"
+level = 5
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_009"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_009"
+level = 5
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_029"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_029"
+level = 5
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_034"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_034"
+level = 5
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_044"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_044"
+level = 5
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_044_2"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_044_2"
+level = 5
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_054"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_054"
+level = 5
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_059"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_059"
+level = 5
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_089"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_089"
+level = 5
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_006"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_006"
+level = 5
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_015"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_015"
+level = 5
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_020"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_020"
+level = 5
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_025"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_025"
+level = 5
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_030"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_030"
+level = 5
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_030_2"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_030_2"
+level = 5
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_045"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_045"
+level = 5
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_050"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_050"
+level = 6
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_060"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_060"
+level = 6
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_075"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_075"
+level = 6
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_075_2"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_075_2"
+level = 6
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_085"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_085"
+level = 6
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_001"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_001"
+level = 6
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_007"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_007"
+level = 6
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_035"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_035"
+level = 6
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_040"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_040"
+level = 6
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_046"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_046"
+level = 6
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_055"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_055"
+level = 6
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_065"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_065"
+level = 6
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_070"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_070"
+level = 6
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_036"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_036"
+level = 6
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_061"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_061"
+level = 6
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_066"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_066"
+level = 6
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_076"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_076"
+level = 6
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_081"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_081"
+level = 6
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_086"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_086"
+level = 6
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_026"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_026"
+level = 6
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_031"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_031"
+level = 6
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_041"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_041"
+level = 6
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_051"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_051"
+level = 6
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_071"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_071"
+level = 6
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_022"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_022"
+level = 6
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_077"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_077"
+level = 6
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_082"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_082"
+level = 6
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_027"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_027"
+level = 6
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_042"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_042"
+level = 6
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_052"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_052"
+level = 6
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_083"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_083"
+level = 6
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_023"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_023"
+level = 6
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_023_2"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_023_2"
+level = 6
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_063"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_063"
+level = 6
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_073"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_073"
+level = 6
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_078"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_078"
+level = 7
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_078_2"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_078_2"
+level = 7
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_024"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_024"
+level = 7
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_028"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_028"
+level = 7
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_033"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_033"
+level = 7
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_043"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_043"
+level = 7
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_053"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_053"
+level = 7
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_058"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_058"
+level = 7
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_064"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_064"
+level = 7
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_064_2"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_064_2"
+level = 7
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_019"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_019"
+level = 7
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_039"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_039"
+level = 7
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_049"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_049"
+level = 7
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_069"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_069"
+level = 7
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_074"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_074"
+level = 7
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_074_2"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_074_2"
+level = 7
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_079"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_079"
+level = 7
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie1_084"
+zone = "ie1_raimon"
+team = "friendly_zone_team_ie1_084"
+level = 7
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_010"
+zone = "ie2_inazuma_town"
+team = "friendly_zone_team_ie2_010"
+level = 11
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_012"
+zone = "ie2_inazuma_town"
+team = "friendly_zone_team_ie2_012"
+level = 11
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_015"
+zone = "ie2_inazuma_town"
+team = "friendly_zone_team_ie2_015"
+level = 11
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_018"
+zone = "ie2_inazuma_town"
+team = "friendly_zone_team_ie2_018"
+level = 11
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_019"
+zone = "ie2_inazuma_town"
+team = "friendly_zone_team_ie2_019"
+level = 11
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_020"
+zone = "ie2_inazuma_town"
+team = "friendly_zone_team_ie2_020"
+level = 11
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_021"
+zone = "ie2_inazuma_town"
+team = "friendly_zone_team_ie2_021"
+level = 11
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_022"
+zone = "ie2_inazuma_town"
+team = "friendly_zone_team_ie2_022"
+level = 11
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_023"
+zone = "ie2_inazuma_town"
+team = "friendly_zone_team_ie2_023"
+level = 11
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_024"
+zone = "ie2_inazuma_town"
+team = "friendly_zone_team_ie2_024"
+level = 11
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_025"
+zone = "ie2_inazuma_town"
+team = "friendly_zone_team_ie2_025"
+level = 11
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_035"
+zone = "ie2_inazuma_town"
+team = "friendly_zone_team_ie2_035"
+level = 11
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_036"
+zone = "ie2_inazuma_town"
+team = "friendly_zone_team_ie2_036"
+level = 11
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_037"
+zone = "ie2_inazuma_town"
+team = "friendly_zone_team_ie2_037"
+level = 11
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_038"
+zone = "ie2_inazuma_town"
+team = "friendly_zone_team_ie2_038"
+level = 11
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_041"
+zone = "ie2_inazuma_town"
+team = "friendly_zone_team_ie2_041"
+level = 11
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_042"
+zone = "ie2_inazuma_town"
+team = "friendly_zone_team_ie2_042"
+level = 11
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_011"
+zone = "ie2_inazuma_town"
+team = "friendly_zone_team_ie2_011"
+level = 12
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_011_2"
+zone = "ie2_inazuma_town"
+team = "friendly_zone_team_ie2_011_2"
+level = 12
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_013"
+zone = "ie2_inazuma_town"
+team = "friendly_zone_team_ie2_013"
+level = 12
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_014"
+zone = "ie2_inazuma_town"
+team = "friendly_zone_team_ie2_014"
+level = 12
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_016"
+zone = "ie2_inazuma_town"
+team = "friendly_zone_team_ie2_016"
+level = 12
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_028"
+zone = "ie2_inazuma_town"
+team = "friendly_zone_team_ie2_028"
+level = 12
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_028_2"
+zone = "ie2_inazuma_town"
+team = "friendly_zone_team_ie2_028_2"
+level = 12
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_030"
+zone = "ie2_inazuma_town"
+team = "friendly_zone_team_ie2_030"
+level = 12
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_031"
+zone = "ie2_inazuma_town"
+team = "friendly_zone_team_ie2_031"
+level = 12
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_032"
+zone = "ie2_inazuma_town"
+team = "friendly_zone_team_ie2_032"
+level = 12
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_026"
+zone = "ie2_inazuma_town"
+team = "friendly_zone_team_ie2_026"
+level = 12
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_165"
+zone = "ie2_fuji_forest"
+team = "friendly_zone_team_ie2_165"
+level = 33
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_166"
+zone = "ie2_fuji_forest"
+team = "friendly_zone_team_ie2_166"
+level = 33
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_167"
+zone = "ie2_fuji_forest"
+team = "friendly_zone_team_ie2_167"
+level = 33
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_167_2"
+zone = "ie2_fuji_forest"
+team = "friendly_zone_team_ie2_167_2"
+level = 33
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_168"
+zone = "ie2_fuji_forest"
+team = "friendly_zone_team_ie2_168"
+level = 33
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_169"
+zone = "ie2_fuji_forest"
+team = "friendly_zone_team_ie2_169"
+level = 33
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_170"
+zone = "ie2_fuji_forest"
+team = "friendly_zone_team_ie2_170"
+level = 33
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_171"
+zone = "ie2_fuji_forest"
+team = "friendly_zone_team_ie2_171"
+level = 33
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_177"
+zone = "ie2_fuji_forest"
+team = "friendly_zone_team_ie2_177"
+level = 33
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_177_2"
+zone = "ie2_fuji_forest"
+team = "friendly_zone_team_ie2_177_2"
+level = 33
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_046"
+zone = "ie2_fuji_forest"
+team = "friendly_zone_team_ie2_046"
+level = 33
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_121"
+zone = "ie2_fuji_forest"
+team = "friendly_zone_team_ie2_121"
+level = 34
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_122"
+zone = "ie2_fuji_forest"
+team = "friendly_zone_team_ie2_122"
+level = 34
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_124"
+zone = "ie2_fuji_forest"
+team = "friendly_zone_team_ie2_124"
+level = 34
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_125"
+zone = "ie2_fuji_forest"
+team = "friendly_zone_team_ie2_125"
+level = 34
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_126"
+zone = "ie2_fuji_forest"
+team = "friendly_zone_team_ie2_126"
+level = 34
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_172"
+zone = "ie2_fuji_forest"
+team = "friendly_zone_team_ie2_172"
+level = 34
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_055"
+zone = "ie2_fuji_forest"
+team = "friendly_zone_team_ie2_055"
+level = 34
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_056"
+zone = "ie2_fuji_forest"
+team = "friendly_zone_team_ie2_056"
+level = 34
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_083"
+zone = "ie2_fuji_forest"
+team = "friendly_zone_team_ie2_083"
+level = 34
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_089"
+zone = "ie2_fuji_forest"
+team = "friendly_zone_team_ie2_089"
+level = 34
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_090"
+zone = "ie2_fuji_forest"
+team = "friendly_zone_team_ie2_090"
+level = 34
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_173"
+zone = "ie2_fuji_forest"
+team = "friendly_zone_team_ie2_173"
+level = 34
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_111"
+zone = "ie2_osaka"
+team = "friendly_zone_team_ie2_111"
+level = 24
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_112"
+zone = "ie2_osaka"
+team = "friendly_zone_team_ie2_112"
+level = 24
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_113"
+zone = "ie2_osaka"
+team = "friendly_zone_team_ie2_113"
+level = 24
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_114"
+zone = "ie2_osaka"
+team = "friendly_zone_team_ie2_114"
+level = 24
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_115"
+zone = "ie2_osaka"
+team = "friendly_zone_team_ie2_115"
+level = 25
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_117"
+zone = "ie2_osaka"
+team = "friendly_zone_team_ie2_117"
+level = 25
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_118"
+zone = "ie2_osaka"
+team = "friendly_zone_team_ie2_118"
+level = 25
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_118_2"
+zone = "ie2_osaka"
+team = "friendly_zone_team_ie2_118_2"
+level = 25
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_119"
+zone = "ie2_osaka"
+team = "friendly_zone_team_ie2_119"
+level = 25
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_120"
+zone = "ie2_osaka"
+team = "friendly_zone_team_ie2_120"
+level = 25
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_127"
+zone = "ie2_osaka"
+team = "friendly_zone_team_ie2_127"
+level = 25
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_128"
+zone = "ie2_osaka"
+team = "friendly_zone_team_ie2_128"
+level = 25
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_129"
+zone = "ie2_osaka"
+team = "friendly_zone_team_ie2_129"
+level = 26
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_130"
+zone = "ie2_osaka"
+team = "friendly_zone_team_ie2_130"
+level = 26
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_131"
+zone = "ie2_osaka"
+team = "friendly_zone_team_ie2_131"
+level = 26
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_131_2"
+zone = "ie2_osaka"
+team = "friendly_zone_team_ie2_131_2"
+level = 26
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_132"
+zone = "ie2_osaka"
+team = "friendly_zone_team_ie2_132"
+level = 26
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_134"
+zone = "ie2_fukuoka"
+team = "friendly_zone_team_ie2_134"
+level = 27
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_135"
+zone = "ie2_fukuoka"
+team = "friendly_zone_team_ie2_135"
+level = 27
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_136"
+zone = "ie2_fukuoka"
+team = "friendly_zone_team_ie2_136"
+level = 27
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_137"
+zone = "ie2_fukuoka"
+team = "friendly_zone_team_ie2_137"
+level = 27
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_137_2"
+zone = "ie2_fukuoka"
+team = "friendly_zone_team_ie2_137_2"
+level = 27
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_138"
+zone = "ie2_fukuoka"
+team = "friendly_zone_team_ie2_138"
+level = 28
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_139"
+zone = "ie2_fukuoka"
+team = "friendly_zone_team_ie2_139"
+level = 28
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_140"
+zone = "ie2_fukuoka"
+team = "friendly_zone_team_ie2_140"
+level = 28
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_140_2"
+zone = "ie2_fukuoka"
+team = "friendly_zone_team_ie2_140_2"
+level = 28
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_141"
+zone = "ie2_fukuoka"
+team = "friendly_zone_team_ie2_141"
+level = 28
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_142"
+zone = "ie2_fukuoka"
+team = "friendly_zone_team_ie2_142"
+level = 28
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_143"
+zone = "ie2_fukuoka"
+team = "friendly_zone_team_ie2_143"
+level = 28
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_144"
+zone = "ie2_fukuoka"
+team = "friendly_zone_team_ie2_144"
+level = 28
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_145"
+zone = "ie2_fukuoka"
+team = "friendly_zone_team_ie2_145"
+level = 29
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_146"
+zone = "ie2_fukuoka"
+team = "friendly_zone_team_ie2_146"
+level = 29
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_146_2"
+zone = "ie2_fukuoka"
+team = "friendly_zone_team_ie2_146_2"
+level = 29
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_147"
+zone = "ie2_fukuoka"
+team = "friendly_zone_team_ie2_147"
+level = 29
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_149"
+zone = "ie2_fukuoka"
+team = "friendly_zone_team_ie2_149"
+level = 29
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_058"
+zone = "ie2_hokkaido"
+team = "friendly_zone_team_ie2_058"
+level = 13
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_059"
+zone = "ie2_hokkaido"
+team = "friendly_zone_team_ie2_059"
+level = 13
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_059_2"
+zone = "ie2_hokkaido"
+team = "friendly_zone_team_ie2_059_2"
+level = 13
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_061"
+zone = "ie2_hokkaido"
+team = "friendly_zone_team_ie2_061"
+level = 13
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_062"
+zone = "ie2_hokkaido"
+team = "friendly_zone_team_ie2_062"
+level = 13
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_063"
+zone = "ie2_hokkaido"
+team = "friendly_zone_team_ie2_063"
+level = 14
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_063_2"
+zone = "ie2_hokkaido"
+team = "friendly_zone_team_ie2_063_2"
+level = 14
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_064"
+zone = "ie2_hokkaido"
+team = "friendly_zone_team_ie2_064"
+level = 14
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_065"
+zone = "ie2_hokkaido"
+team = "friendly_zone_team_ie2_065"
+level = 14
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_066"
+zone = "ie2_hokkaido"
+team = "friendly_zone_team_ie2_066"
+level = 14
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_067"
+zone = "ie2_hokkaido"
+team = "friendly_zone_team_ie2_067"
+level = 14
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_068"
+zone = "ie2_hokkaido"
+team = "friendly_zone_team_ie2_068"
+level = 14
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_069"
+zone = "ie2_hokkaido"
+team = "friendly_zone_team_ie2_069"
+level = 14
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_069_2"
+zone = "ie2_hokkaido"
+team = "friendly_zone_team_ie2_069_2"
+level = 14
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_070"
+zone = "ie2_hokkaido"
+team = "friendly_zone_team_ie2_070"
+level = 14
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_070_2"
+zone = "ie2_hokkaido"
+team = "friendly_zone_team_ie2_070_2"
+level = 15
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_071"
+zone = "ie2_hokkaido"
+team = "friendly_zone_team_ie2_071"
+level = 15
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_072"
+zone = "ie2_hokkaido"
+team = "friendly_zone_team_ie2_072"
+level = 15
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_073"
+zone = "ie2_hokkaido"
+team = "friendly_zone_team_ie2_073"
+level = 15
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_073_2"
+zone = "ie2_hokkaido"
+team = "friendly_zone_team_ie2_073_2"
+level = 15
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_093"
+zone = "ie2_ehime"
+team = "friendly_zone_team_ie2_093"
+level = 19
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_093_2"
+zone = "ie2_ehime"
+team = "friendly_zone_team_ie2_093_2"
+level = 19
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_094"
+zone = "ie2_ehime"
+team = "friendly_zone_team_ie2_094"
+level = 19
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_095"
+zone = "ie2_ehime"
+team = "friendly_zone_team_ie2_095"
+level = 19
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_095_2"
+zone = "ie2_ehime"
+team = "friendly_zone_team_ie2_095_2"
+level = 19
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_096"
+zone = "ie2_ehime"
+team = "friendly_zone_team_ie2_096"
+level = 20
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_096_2"
+zone = "ie2_ehime"
+team = "friendly_zone_team_ie2_096_2"
+level = 20
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_097"
+zone = "ie2_ehime"
+team = "friendly_zone_team_ie2_097"
+level = 20
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_098"
+zone = "ie2_ehime"
+team = "friendly_zone_team_ie2_098"
+level = 20
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_099"
+zone = "ie2_ehime"
+team = "friendly_zone_team_ie2_099"
+level = 20
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_100"
+zone = "ie2_ehime"
+team = "friendly_zone_team_ie2_100"
+level = 20
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_101"
+zone = "ie2_ehime"
+team = "friendly_zone_team_ie2_101"
+level = 20
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_102"
+zone = "ie2_ehime"
+team = "friendly_zone_team_ie2_102"
+level = 20
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_102_2"
+zone = "ie2_ehime"
+team = "friendly_zone_team_ie2_102_2"
+level = 20
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_103"
+zone = "ie2_ehime"
+team = "friendly_zone_team_ie2_103"
+level = 21
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_103_2"
+zone = "ie2_ehime"
+team = "friendly_zone_team_ie2_103_2"
+level = 21
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_104"
+zone = "ie2_ehime"
+team = "friendly_zone_team_ie2_104"
+level = 21
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_105"
+zone = "ie2_ehime"
+team = "friendly_zone_team_ie2_105"
+level = 21
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_106"
+zone = "ie2_ehime"
+team = "friendly_zone_team_ie2_106"
+level = 21
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_150"
+zone = "ie2_okinawa"
+team = "friendly_zone_team_ie2_150"
+level = 30
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_151"
+zone = "ie2_okinawa"
+team = "friendly_zone_team_ie2_151"
+level = 30
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_152"
+zone = "ie2_okinawa"
+team = "friendly_zone_team_ie2_152"
+level = 30
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_153"
+zone = "ie2_okinawa"
+team = "friendly_zone_team_ie2_153"
+level = 30
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_154"
+zone = "ie2_okinawa"
+team = "friendly_zone_team_ie2_154"
+level = 31
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_155"
+zone = "ie2_okinawa"
+team = "friendly_zone_team_ie2_155"
+level = 31
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_156"
+zone = "ie2_okinawa"
+team = "friendly_zone_team_ie2_156"
+level = 31
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_157"
+zone = "ie2_okinawa"
+team = "friendly_zone_team_ie2_157"
+level = 31
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_158"
+zone = "ie2_okinawa"
+team = "friendly_zone_team_ie2_158"
+level = 31
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_159"
+zone = "ie2_okinawa"
+team = "friendly_zone_team_ie2_159"
+level = 31
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_159_2"
+zone = "ie2_okinawa"
+team = "friendly_zone_team_ie2_159_2"
+level = 31
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_160"
+zone = "ie2_okinawa"
+team = "friendly_zone_team_ie2_160"
+level = 31
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_161"
+zone = "ie2_okinawa"
+team = "friendly_zone_team_ie2_161"
+level = 32
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_163"
+zone = "ie2_okinawa"
+team = "friendly_zone_team_ie2_163"
+level = 32
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_164"
+zone = "ie2_okinawa"
+team = "friendly_zone_team_ie2_164"
+level = 32
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_178"
+zone = "ie2_okinawa"
+team = "friendly_zone_team_ie2_178"
+level = 32
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_074"
+zone = "ie2_kyoto"
+team = "friendly_zone_team_ie2_074"
+level = 16
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_075"
+zone = "ie2_kyoto"
+team = "friendly_zone_team_ie2_075"
+level = 16
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_075_2"
+zone = "ie2_kyoto"
+team = "friendly_zone_team_ie2_075_2"
+level = 16
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_076"
+zone = "ie2_kyoto"
+team = "friendly_zone_team_ie2_076"
+level = 16
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_078"
+zone = "ie2_kyoto"
+team = "friendly_zone_team_ie2_078"
+level = 16
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_079"
+zone = "ie2_kyoto"
+team = "friendly_zone_team_ie2_079"
+level = 17
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_080"
+zone = "ie2_kyoto"
+team = "friendly_zone_team_ie2_080"
+level = 17
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_080_2"
+zone = "ie2_kyoto"
+team = "friendly_zone_team_ie2_080_2"
+level = 17
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_081"
+zone = "ie2_kyoto"
+team = "friendly_zone_team_ie2_081"
+level = 17
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_081_2"
+zone = "ie2_kyoto"
+team = "friendly_zone_team_ie2_081_2"
+level = 17
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_082"
+zone = "ie2_kyoto"
+team = "friendly_zone_team_ie2_082"
+level = 17
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_084"
+zone = "ie2_kyoto"
+team = "friendly_zone_team_ie2_084"
+level = 17
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_085"
+zone = "ie2_kyoto"
+team = "friendly_zone_team_ie2_085"
+level = 17
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_085_2"
+zone = "ie2_kyoto"
+team = "friendly_zone_team_ie2_085_2"
+level = 18
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_087"
+zone = "ie2_kyoto"
+team = "friendly_zone_team_ie2_087"
+level = 18
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_088"
+zone = "ie2_kyoto"
+team = "friendly_zone_team_ie2_088"
+level = 18
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_091"
+zone = "ie2_kyoto"
+team = "friendly_zone_team_ie2_091"
+level = 18
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_092"
+zone = "ie2_kyoto"
+team = "friendly_zone_team_ie2_092"
+level = 18
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_047"
+zone = "ie2_redux_ship"
+team = "friendly_zone_team_ie2_047"
+level = 22
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_050"
+zone = "ie2_redux_ship"
+team = "friendly_zone_team_ie2_050"
+level = 22
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_050_2"
+zone = "ie2_redux_ship"
+team = "friendly_zone_team_ie2_050_2"
+level = 22
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_051"
+zone = "ie2_redux_ship"
+team = "friendly_zone_team_ie2_051"
+level = 22
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_051_2"
+zone = "ie2_redux_ship"
+team = "friendly_zone_team_ie2_051_2"
+level = 22
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_053"
+zone = "ie2_redux_ship"
+team = "friendly_zone_team_ie2_053"
+level = 22
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_054"
+zone = "ie2_redux_ship"
+team = "friendly_zone_team_ie2_054"
+level = 23
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_108"
+zone = "ie2_redux_ship"
+team = "friendly_zone_team_ie2_108"
+level = 23
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_109"
+zone = "ie2_redux_ship"
+team = "friendly_zone_team_ie2_109"
+level = 23
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_133"
+zone = "ie2_redux_ship"
+team = "friendly_zone_team_ie2_133"
+level = 23
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_148"
+zone = "ie2_redux_ship"
+team = "friendly_zone_team_ie2_148"
+level = 23
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_175"
+zone = "ie2_redux_ship"
+team = "friendly_zone_team_ie2_175"
+level = 23
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_176"
+zone = "ie2_redux_ship"
+team = "friendly_zone_team_ie2_176"
+level = 23
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_033"
+zone = "ie2_nara"
+team = "friendly_zone_team_ie2_033"
+level = 8
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_034"
+zone = "ie2_nara"
+team = "friendly_zone_team_ie2_034"
+level = 8
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_040"
+zone = "ie2_nara"
+team = "friendly_zone_team_ie2_040"
+level = 8
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_044"
+zone = "ie2_nara"
+team = "friendly_zone_team_ie2_044"
+level = 9
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_045"
+zone = "ie2_nara"
+team = "friendly_zone_team_ie2_045"
+level = 9
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_045_2"
+zone = "ie2_nara"
+team = "friendly_zone_team_ie2_045_2"
+level = 9
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_048"
+zone = "ie2_nara"
+team = "friendly_zone_team_ie2_048"
+level = 9
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_048_2"
+zone = "ie2_nara"
+team = "friendly_zone_team_ie2_048_2"
+level = 9
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_049"
+zone = "ie2_nara"
+team = "friendly_zone_team_ie2_049"
+level = 9
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_052"
+zone = "ie2_nara"
+team = "friendly_zone_team_ie2_052"
+level = 10
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_052_2"
+zone = "ie2_nara"
+team = "friendly_zone_team_ie2_052_2"
+level = 10
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie2_057"
+zone = "ie2_nara"
+team = "friendly_zone_team_ie2_057"
+level = 10
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_213"
+zone = "ie3_japan"
+team = "friendly_zone_team_ie3_213"
+level = 35
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_221"
+zone = "ie3_japan"
+team = "friendly_zone_team_ie3_221"
+level = 35
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_081"
+zone = "ie3_japan"
+team = "friendly_zone_team_ie3_081"
+level = 35
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_082"
+zone = "ie3_japan"
+team = "friendly_zone_team_ie3_082"
+level = 35
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_085"
+zone = "ie3_japan"
+team = "friendly_zone_team_ie3_085"
+level = 35
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_091"
+zone = "ie3_japan"
+team = "friendly_zone_team_ie3_091"
+level = 35
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_095"
+zone = "ie3_japan"
+team = "friendly_zone_team_ie3_095"
+level = 35
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_074"
+zone = "ie3_japan"
+team = "friendly_zone_team_ie3_074"
+level = 36
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_079"
+zone = "ie3_japan"
+team = "friendly_zone_team_ie3_079"
+level = 36
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_187"
+zone = "ie3_japan"
+team = "friendly_zone_team_ie3_187"
+level = 36
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_089"
+zone = "ie3_japan"
+team = "friendly_zone_team_ie3_089"
+level = 36
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_090"
+zone = "ie3_japan"
+team = "friendly_zone_team_ie3_090"
+level = 36
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_067"
+zone = "ie3_japan"
+team = "friendly_zone_team_ie3_067"
+level = 36
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_269"
+zone = "ie3_japan"
+team = "friendly_zone_team_ie3_269"
+level = 36
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_098"
+zone = "ie3_japan"
+team = "friendly_zone_team_ie3_098"
+level = 36
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_216"
+zone = "ie3_japan"
+team = "friendly_zone_team_ie3_216"
+level = 36
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_275"
+zone = "ie3_japan"
+team = "friendly_zone_team_ie3_275"
+level = 36
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_276"
+zone = "ie3_japan"
+team = "friendly_zone_team_ie3_276"
+level = 36
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_156"
+zone = "ie3_japan"
+team = "friendly_zone_team_ie3_156"
+level = 36
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_109"
+zone = "ie3_japan"
+team = "friendly_zone_team_ie3_109"
+level = 37
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_114"
+zone = "ie3_japan"
+team = "friendly_zone_team_ie3_114"
+level = 37
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_170"
+zone = "ie3_japan"
+team = "friendly_zone_team_ie3_170"
+level = 37
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_203"
+zone = "ie3_japan"
+team = "friendly_zone_team_ie3_203"
+level = 37
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_147"
+zone = "ie3_japan"
+team = "friendly_zone_team_ie3_147"
+level = 37
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_150"
+zone = "ie3_japan"
+team = "friendly_zone_team_ie3_150"
+level = 37
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_190"
+zone = "ie3_japan"
+team = "friendly_zone_team_ie3_190"
+level = 37
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_164"
+zone = "ie3_liocott_japan"
+team = "friendly_zone_team_ie3_164"
+level = 46
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_207"
+zone = "ie3_liocott_japan"
+team = "friendly_zone_team_ie3_207"
+level = 47
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_219"
+zone = "ie3_liocott_japan"
+team = "friendly_zone_team_ie3_219"
+level = 48
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_023"
+zone = "ie3_liocott_south_america"
+team = "friendly_zone_team_ie3_023"
+level = 49
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_024"
+zone = "ie3_liocott_south_america"
+team = "friendly_zone_team_ie3_024"
+level = 49
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_131"
+zone = "ie3_liocott_south_america"
+team = "friendly_zone_team_ie3_131"
+level = 51
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_171"
+zone = "ie3_liocott_south_america"
+team = "friendly_zone_team_ie3_171"
+level = 51
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_172"
+zone = "ie3_liocott_south_america"
+team = "friendly_zone_team_ie3_172"
+level = 51
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_177"
+zone = "ie3_liocott_south_america"
+team = "friendly_zone_team_ie3_177"
+level = 51
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_178"
+zone = "ie3_liocott_south_america"
+team = "friendly_zone_team_ie3_178"
+level = 51
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_127"
+zone = "ie3_liocott_cotarl"
+team = "friendly_zone_team_ie3_127"
+level = 52
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_129"
+zone = "ie3_liocott_cotarl"
+team = "friendly_zone_team_ie3_129"
+level = 52
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_130"
+zone = "ie3_liocott_cotarl"
+team = "friendly_zone_team_ie3_130"
+level = 53
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_132"
+zone = "ie3_liocott_cotarl"
+team = "friendly_zone_team_ie3_132"
+level = 53
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_278"
+zone = "ie3_liocott_cotarl"
+team = "friendly_zone_team_ie3_278"
+level = 54
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_278_2"
+zone = "ie3_liocott_cotarl"
+team = "friendly_zone_team_ie3_278_2"
+level = 54
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_010"
+zone = "ie3_liocott_usa"
+team = "friendly_zone_team_ie3_010"
+level = 44
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_015"
+zone = "ie3_liocott_usa"
+team = "friendly_zone_team_ie3_015"
+level = 45
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_016"
+zone = "ie3_liocott_usa"
+team = "friendly_zone_team_ie3_016"
+level = 45
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_266"
+zone = "ie3_liocott_europe"
+team = "friendly_zone_team_ie3_266"
+level = 41
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_039"
+zone = "ie3_liocott_europe"
+team = "friendly_zone_team_ie3_039"
+level = 42
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_038"
+zone = "ie3_liocott_europe"
+team = "friendly_zone_team_ie3_038"
+level = 43
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_107"
+zone = "ie3_liocott_roads"
+team = "friendly_zone_team_ie3_107"
+level = 38
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_201"
+zone = "ie3_liocott_roads"
+team = "friendly_zone_team_ie3_201"
+level = 39
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_214"
+zone = "ie3_liocott_roads"
+team = "friendly_zone_team_ie3_214"
+level = 39
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_220"
+zone = "ie3_liocott_roads"
+team = "friendly_zone_team_ie3_220"
+level = 39
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_283"
+zone = "ie3_liocott_roads"
+team = "friendly_zone_team_ie3_283"
+level = 39
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_284"
+zone = "ie3_liocott_roads"
+team = "friendly_zone_team_ie3_284"
+level = 39
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_059"
+zone = "ie3_liocott_roads"
+team = "friendly_zone_team_ie3_059"
+level = 39
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_060"
+zone = "ie3_liocott_roads"
+team = "friendly_zone_team_ie3_060"
+level = 39
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_195"
+zone = "ie3_liocott_roads"
+team = "friendly_zone_team_ie3_195"
+level = 39
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_196"
+zone = "ie3_liocott_roads"
+team = "friendly_zone_team_ie3_196"
+level = 39
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_197"
+zone = "ie3_liocott_roads"
+team = "friendly_zone_team_ie3_197"
+level = 39
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_282"
+zone = "ie3_liocott_roads"
+team = "friendly_zone_team_ie3_282"
+level = 39
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_117"
+zone = "ie3_liocott_roads"
+team = "friendly_zone_team_ie3_117"
+level = 39
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_122"
+zone = "ie3_liocott_roads"
+team = "friendly_zone_team_ie3_122"
+level = 39
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_123"
+zone = "ie3_liocott_roads"
+team = "friendly_zone_team_ie3_123"
+level = 39
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_124"
+zone = "ie3_liocott_roads"
+team = "friendly_zone_team_ie3_124"
+level = 40
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_206"
+zone = "ie3_liocott_roads"
+team = "friendly_zone_team_ie3_206"
+level = 40
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_141"
+zone = "ie3_liocott_roads"
+team = "friendly_zone_team_ie3_141"
+level = 40
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_142"
+zone = "ie3_liocott_roads"
+team = "friendly_zone_team_ie3_142"
+level = 40
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_218"
+zone = "ie3_liocott_roads"
+team = "friendly_zone_team_ie3_218"
+level = 40
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_279"
+zone = "ie3_liocott_roads"
+team = "friendly_zone_team_ie3_279"
+level = 40
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_048"
+zone = "ie3_liocott_roads"
+team = "friendly_zone_team_ie3_048"
+level = 40
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_049"
+zone = "ie3_liocott_roads"
+team = "friendly_zone_team_ie3_049"
+level = 40
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "ie3_050"
+zone = "ie3_liocott_roads"
+team = "friendly_zone_team_ie3_050"
+level = 40
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_001"
+zone = "go_raimon"
+team = "friendly_zone_team_go_001"
+level = 55
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_002"
+zone = "go_raimon"
+team = "friendly_zone_team_go_002"
+level = 55
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_003"
+zone = "go_raimon"
+team = "friendly_zone_team_go_003"
+level = 55
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_014"
+zone = "go_raimon"
+team = "friendly_zone_team_go_014"
+level = 55
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_015"
+zone = "go_raimon"
+team = "friendly_zone_team_go_015"
+level = 55
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_004"
+zone = "go_raimon"
+team = "friendly_zone_team_go_004"
+level = 55
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_009"
+zone = "go_raimon"
+team = "friendly_zone_team_go_009"
+level = 55
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_005"
+zone = "go_raimon"
+team = "friendly_zone_team_go_005"
+level = 55
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_011"
+zone = "go_raimon"
+team = "friendly_zone_team_go_011"
+level = 55
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_006"
+zone = "go_raimon"
+team = "friendly_zone_team_go_006"
+level = 56
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_007"
+zone = "go_raimon"
+team = "friendly_zone_team_go_007"
+level = 56
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_008"
+zone = "go_raimon"
+team = "friendly_zone_team_go_008"
+level = 56
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_012"
+zone = "go_raimon"
+team = "friendly_zone_team_go_012"
+level = 56
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_013"
+zone = "go_raimon"
+team = "friendly_zone_team_go_013"
+level = 56
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_016"
+zone = "go_inazuma_town"
+team = "friendly_zone_team_go_016"
+level = 57
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_017"
+zone = "go_inazuma_town"
+team = "friendly_zone_team_go_017"
+level = 57
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_019"
+zone = "go_inazuma_town"
+team = "friendly_zone_team_go_019"
+level = 57
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_020"
+zone = "go_inazuma_town"
+team = "friendly_zone_team_go_020"
+level = 57
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_025"
+zone = "go_inazuma_town"
+team = "friendly_zone_team_go_025"
+level = 57
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_026"
+zone = "go_inazuma_town"
+team = "friendly_zone_team_go_026"
+level = 57
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_027"
+zone = "go_inazuma_town"
+team = "friendly_zone_team_go_027"
+level = 57
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_028"
+zone = "go_inazuma_town"
+team = "friendly_zone_team_go_028"
+level = 58
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_030"
+zone = "go_inazuma_town"
+team = "friendly_zone_team_go_030"
+level = 58
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_031"
+zone = "go_inazuma_town"
+team = "friendly_zone_team_go_031"
+level = 58
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_035"
+zone = "go_inazuma_town"
+team = "friendly_zone_team_go_035"
+level = 58
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_038"
+zone = "go_inazuma_town"
+team = "friendly_zone_team_go_038"
+level = 58
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_039"
+zone = "go_inazuma_town"
+team = "friendly_zone_team_go_039"
+level = 58
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_021"
+zone = "go_inazuma_town"
+team = "friendly_zone_team_go_021"
+level = 58
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_029"
+zone = "go_inazuma_town"
+team = "friendly_zone_team_go_029"
+level = 58
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_032"
+zone = "go_inazuma_town"
+team = "friendly_zone_team_go_032"
+level = 58
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_033"
+zone = "go_inazuma_town"
+team = "friendly_zone_team_go_033"
+level = 58
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_037"
+zone = "go_inazuma_town"
+team = "friendly_zone_team_go_037"
+level = 58
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_040"
+zone = "go_inazuma_town"
+team = "friendly_zone_team_go_040"
+level = 58
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_034"
+zone = "go_inazuma_town"
+team = "friendly_zone_team_go_034"
+level = 58
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_024"
+zone = "go_inazuma_town"
+team = "friendly_zone_team_go_024"
+level = 58
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_018"
+zone = "go_inazuma_town"
+team = "friendly_zone_team_go_018"
+level = 59
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_041"
+zone = "go_prodigy_grammar"
+team = "friendly_zone_team_go_041"
+level = 60
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_042"
+zone = "go_prodigy_grammar"
+team = "friendly_zone_team_go_042"
+level = 60
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_043"
+zone = "go_prodigy_grammar"
+team = "friendly_zone_team_go_043"
+level = 62
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_044"
+zone = "go_milky_way"
+team = "friendly_zone_team_go_044"
+level = 63
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_045"
+zone = "go_milky_way"
+team = "friendly_zone_team_go_045"
+level = 65
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_046"
+zone = "go_milky_way"
+team = "friendly_zone_team_go_046"
+level = 65
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_047"
+zone = "go_almighty_faith"
+team = "friendly_zone_team_go_047"
+level = 66
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_048"
+zone = "go_almighty_faith"
+team = "friendly_zone_team_go_048"
+level = 66
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_049"
+zone = "go_almighty_faith"
+team = "friendly_zone_team_go_049"
+level = 67
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_050"
+zone = "go_almighty_faith"
+team = "friendly_zone_team_go_050"
+level = 67
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_051"
+zone = "go_almighty_faith"
+team = "friendly_zone_team_go_051"
+level = 67
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_052"
+zone = "go_royal_academy"
+team = "friendly_zone_team_go_052"
+level = 68
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_053"
+zone = "go_royal_academy"
+team = "friendly_zone_team_go_053"
+level = 68
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_055"
+zone = "go_royal_academy"
+team = "friendly_zone_team_go_055"
+level = 69
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_054"
+zone = "go_royal_academy"
+team = "friendly_zone_team_go_054"
+level = 70
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_056"
+zone = "go_imperial_road"
+team = "friendly_zone_team_go_056"
+level = 71
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_057"
+zone = "go_imperial_road"
+team = "friendly_zone_team_go_057"
+level = 71
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_058"
+zone = "go_imperial_road"
+team = "friendly_zone_team_go_058"
+level = 73
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_059"
+zone = "go_imperial_road"
+team = "friendly_zone_team_go_059"
+level = 73
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_060"
+zone = "go_turbine"
+team = "friendly_zone_team_go_060"
+level = 74
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_062"
+zone = "go_turbine"
+team = "friendly_zone_team_go_062"
+level = 74
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_063"
+zone = "go_turbine"
+team = "friendly_zone_team_go_063"
+level = 74
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_061"
+zone = "go_turbine"
+team = "friendly_zone_team_go_061"
+level = 76
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_064"
+zone = "go_turbine"
+team = "friendly_zone_team_go_064"
+level = 76
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_065"
+zone = "go_iceberg"
+team = "friendly_zone_team_go_065"
+level = 77
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_066"
+zone = "go_iceberg"
+team = "friendly_zone_team_go_066"
+level = 77
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_067"
+zone = "go_iceberg"
+team = "friendly_zone_team_go_067"
+level = 78
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_069"
+zone = "go_iceberg"
+team = "friendly_zone_team_go_069"
+level = 78
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_070"
+zone = "go_raft"
+team = "friendly_zone_team_go_070"
+level = 79
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_072"
+zone = "go_raft"
+team = "friendly_zone_team_go_072"
+level = 81
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_073"
+zone = "go_raft"
+team = "friendly_zone_team_go_073"
+level = 81
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_074"
+zone = "go_raft"
+team = "friendly_zone_team_go_074"
+level = 81
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_075"
+zone = "go_raft"
+team = "friendly_zone_team_go_075"
+level = 81
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_076"
+zone = "go_raft"
+team = "friendly_zone_team_go_076"
+level = 81
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_090"
+zone = "go_god_eden"
+team = "friendly_zone_team_go_090"
+level = 90
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_091"
+zone = "go_god_eden"
+team = "friendly_zone_team_go_091"
+level = 91
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_092"
+zone = "go_god_eden"
+team = "friendly_zone_team_go_092"
+level = 92
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_077"
+zone = "go_pinball"
+team = "friendly_zone_team_go_077"
+level = 82
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_078"
+zone = "go_pinball"
+team = "friendly_zone_team_go_078"
+level = 84
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_080"
+zone = "go_pinball"
+team = "friendly_zone_team_go_080"
+level = 84
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_082"
+zone = "go_desert"
+team = "friendly_zone_team_go_082"
+level = 85
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_083"
+zone = "go_desert"
+team = "friendly_zone_team_go_083"
+level = 86
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_085"
+zone = "go_desert"
+team = "friendly_zone_team_go_085"
+level = 87
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_087"
+zone = "go_zenith"
+team = "friendly_zone_team_go_087"
+level = 88
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_088"
+zone = "go_zenith"
+team = "friendly_zone_team_go_088"
+level = 89
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "go_089"
+zone = "go_zenith"
+team = "friendly_zone_team_go_089"
+level = 89
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_003"
+zone = "cs_raimon"
+team = "friendly_zone_team_cs_003"
+level = 99
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_004"
+zone = "cs_raimon"
+team = "friendly_zone_team_cs_004"
+level = 100
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_013"
+zone = "cs_raimon"
+team = "friendly_zone_team_cs_013"
+level = 100
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_034"
+zone = "cs_inazuma_town"
+team = "friendly_zone_team_cs_034"
+level = 96
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_035"
+zone = "cs_inazuma_town"
+team = "friendly_zone_team_cs_035"
+level = 96
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_036"
+zone = "cs_inazuma_town"
+team = "friendly_zone_team_cs_036"
+level = 97
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_037"
+zone = "cs_inazuma_town"
+team = "friendly_zone_team_cs_037"
+level = 97
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_049"
+zone = "cs_inazuma_town"
+team = "friendly_zone_team_cs_049"
+level = 97
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_022"
+zone = "cs_inazuma_town"
+team = "friendly_zone_team_cs_022"
+level = 97
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_053"
+zone = "cs_inazuma_town"
+team = "friendly_zone_team_cs_053"
+level = 98
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_082"
+zone = "cs_inazuma_town"
+team = "friendly_zone_team_cs_082"
+level = 98
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_056"
+zone = "cs_god_eden"
+team = "friendly_zone_team_cs_056"
+level = 101
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_058"
+zone = "cs_god_eden"
+team = "friendly_zone_team_cs_058"
+level = 101
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_060"
+zone = "cs_god_eden"
+team = "friendly_zone_team_cs_060"
+level = 102
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_062"
+zone = "cs_god_eden"
+team = "friendly_zone_team_cs_062"
+level = 102
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_064"
+zone = "cs_god_eden"
+team = "friendly_zone_team_cs_064"
+level = 103
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_065"
+zone = "cs_god_eden"
+team = "friendly_zone_team_cs_065"
+level = 103
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_071"
+zone = "cs_okinawa"
+team = "friendly_zone_team_cs_071"
+level = 93
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_072"
+zone = "cs_okinawa"
+team = "friendly_zone_team_cs_072"
+level = 94
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_073"
+zone = "cs_okinawa"
+team = "friendly_zone_team_cs_073"
+level = 95
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_079"
+zone = "cs_tonghana"
+team = "friendly_zone_team_cs_079"
+level = 104
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_080"
+zone = "cs_tonghana"
+team = "friendly_zone_team_cs_080"
+level = 105
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_081"
+zone = "cs_tonghana"
+team = "friendly_zone_team_cs_081"
+level = 106
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_096"
+zone = "cs_nobunaga"
+team = "friendly_zone_team_cs_096"
+level = 107
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_097"
+zone = "cs_nobunaga"
+team = "friendly_zone_team_cs_097"
+level = 108
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_098"
+zone = "cs_nobunaga"
+team = "friendly_zone_team_cs_098"
+level = 108
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_099"
+zone = "cs_nobunaga"
+team = "friendly_zone_team_cs_099"
+level = 109
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_104"
+zone = "cs_nobunaga"
+team = "friendly_zone_team_cs_104"
+level = 109
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_109"
+zone = "cs_france"
+team = "friendly_zone_team_cs_109"
+level = 110
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_116"
+zone = "cs_france"
+team = "friendly_zone_team_cs_116"
+level = 110
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_117"
+zone = "cs_france"
+team = "friendly_zone_team_cs_117"
+level = 111
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_121"
+zone = "cs_france"
+team = "friendly_zone_team_cs_121"
+level = 111
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_127"
+zone = "cs_three_kingdoms"
+team = "friendly_zone_team_cs_127"
+level = 112
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_128"
+zone = "cs_three_kingdoms"
+team = "friendly_zone_team_cs_128"
+level = 113
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_130"
+zone = "cs_three_kingdoms"
+team = "friendly_zone_team_cs_130"
+level = 113
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_136"
+zone = "cs_three_kingdoms"
+team = "friendly_zone_team_cs_136"
+level = 114
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_140"
+zone = "cs_edo_kyoto"
+team = "friendly_zone_team_cs_140"
+level = 115
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_141"
+zone = "cs_edo_kyoto"
+team = "friendly_zone_team_cs_141"
+level = 115
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_144"
+zone = "cs_edo_kyoto"
+team = "friendly_zone_team_cs_144"
+level = 115
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_145"
+zone = "cs_edo_kyoto"
+team = "friendly_zone_team_cs_145"
+level = 116
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_146"
+zone = "cs_edo_kyoto"
+team = "friendly_zone_team_cs_146"
+level = 116
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_148"
+zone = "cs_edo_kyoto"
+team = "friendly_zone_team_cs_148"
+level = 116
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_150"
+zone = "cs_edo_kyoto"
+team = "friendly_zone_team_cs_150"
+level = 116
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_151"
+zone = "cs_edo_kyoto"
+team = "friendly_zone_team_cs_151"
+level = 117
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_152"
+zone = "cs_edo_kyoto"
+team = "friendly_zone_team_cs_152"
+level = 117
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_153"
+zone = "cs_edo_kyoto"
+team = "friendly_zone_team_cs_153"
+level = 117
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_160"
+zone = "cs_camelot"
+team = "friendly_zone_team_cs_160"
+level = 118
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_166"
+zone = "cs_camelot"
+team = "friendly_zone_team_cs_166"
+level = 118
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_175"
+zone = "cs_camelot"
+team = "friendly_zone_team_cs_175"
+level = 119
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_177"
+zone = "cs_camelot"
+team = "friendly_zone_team_cs_177"
+level = 119
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_178"
+zone = "cs_camelot"
+team = "friendly_zone_team_cs_178"
+level = 119
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_179"
+zone = "cs_camelot"
+team = "friendly_zone_team_cs_179"
+level = 119
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_182"
+zone = "cs_camelot"
+team = "friendly_zone_team_cs_182"
+level = 119
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_184"
+zone = "cs_camelot"
+team = "friendly_zone_team_cs_184"
+level = 120
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_186"
+zone = "cs_camelot"
+team = "friendly_zone_team_cs_186"
+level = 120
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_188"
+zone = "cs_camelot"
+team = "friendly_zone_team_cs_188"
+level = 120
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_190"
+zone = "cs_el_dorado"
+team = "friendly_zone_team_cs_190"
+level = 121
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_191"
+zone = "cs_el_dorado"
+team = "friendly_zone_team_cs_191"
+level = 122
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_192"
+zone = "cs_el_dorado"
+team = "friendly_zone_team_cs_192"
+level = 122
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_193"
+zone = "cs_ragnarok"
+team = "friendly_zone_team_cs_193"
+level = 123
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_198"
+zone = "cs_ragnarok"
+team = "friendly_zone_team_cs_198"
+level = 124
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_199"
+zone = "cs_ragnarok"
+team = "friendly_zone_team_cs_199"
+level = 124
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_200"
+zone = "cs_ragnarok"
+team = "friendly_zone_team_cs_200"
+level = 125
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "cs_201"
+zone = "cs_ragnarok"
+team = "friendly_zone_team_cs_201"
+level = 125
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "galaxy_115"
+zone = "galaxy_silice"
+team = "friendly_zone_team_galaxy_115"
+level = 126
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "galaxy_129"
+zone = "galaxy_silice"
+team = "friendly_zone_team_galaxy_129"
+level = 126
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "galaxy_118"
+zone = "galaxy_silice"
+team = "friendly_zone_team_galaxy_118"
+level = 127
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "galaxy_117"
+zone = "galaxy_silice"
+team = "friendly_zone_team_galaxy_117"
+level = 127
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "galaxy_119"
+zone = "galaxy_silice"
+team = "friendly_zone_team_galaxy_119"
+level = 127
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "galaxy_116"
+zone = "galaxy_silice"
+team = "friendly_zone_team_galaxy_116"
+level = 127
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "galaxy_120"
+zone = "galaxy_silice"
+team = "friendly_zone_team_galaxy_120"
+level = 128
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "galaxy_126"
+zone = "galaxy_silice"
+team = "friendly_zone_team_galaxy_126"
+level = 128
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "galaxy_127"
+zone = "galaxy_silice"
+team = "friendly_zone_team_galaxy_127"
+level = 128
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "galaxy_133"
+zone = "galaxy_naiadi"
+team = "friendly_zone_team_galaxy_133"
+level = 129
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "galaxy_136"
+zone = "galaxy_naiadi"
+team = "friendly_zone_team_galaxy_136"
+level = 130
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "galaxy_140"
+zone = "galaxy_naiadi"
+team = "friendly_zone_team_galaxy_140"
+level = 130
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "galaxy_132"
+zone = "galaxy_naiadi"
+team = "friendly_zone_team_galaxy_132"
+level = 130
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "galaxy_131"
+zone = "galaxy_naiadi"
+team = "friendly_zone_team_galaxy_131"
+level = 131
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "galaxy_130"
+zone = "galaxy_naiadi"
+team = "friendly_zone_team_galaxy_130"
+level = 131
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "galaxy_150"
+zone = "galaxy_magmavis"
+team = "friendly_zone_team_galaxy_150"
+level = 132
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "galaxy_147"
+zone = "galaxy_magmavis"
+team = "friendly_zone_team_galaxy_147"
+level = 132
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "galaxy_148"
+zone = "galaxy_magmavis"
+team = "friendly_zone_team_galaxy_148"
+level = 132
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "galaxy_149"
+zone = "galaxy_magmavis"
+team = "friendly_zone_team_galaxy_149"
+level = 132
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "galaxy_152"
+zone = "galaxy_magmavis"
+team = "friendly_zone_team_galaxy_152"
+level = 133
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "galaxy_153"
+zone = "galaxy_magmavis"
+team = "friendly_zone_team_galaxy_153"
+level = 133
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "galaxy_151"
+zone = "galaxy_magmavis"
+team = "friendly_zone_team_galaxy_151"
+level = 133
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "galaxy_146"
+zone = "galaxy_magmavis"
+team = "friendly_zone_team_galaxy_146"
+level = 133
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "galaxy_158"
+zone = "galaxy_fertilia"
+team = "friendly_zone_team_galaxy_158"
+level = 134
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "galaxy_160"
+zone = "galaxy_fertilia"
+team = "friendly_zone_team_galaxy_160"
+level = 134
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "galaxy_161"
+zone = "galaxy_fertilia"
+team = "friendly_zone_team_galaxy_161"
+level = 135
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "galaxy_159"
+zone = "galaxy_fertilia"
+team = "friendly_zone_team_galaxy_159"
+level = 135
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "galaxy_162"
+zone = "galaxy_fertilia"
+team = "friendly_zone_team_galaxy_162"
+level = 136
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "galaxy_163"
+zone = "galaxy_fertilia"
+team = "friendly_zone_team_galaxy_163"
+level = 136
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "galaxy_164"
+zone = "galaxy_fertilia"
+team = "friendly_zone_team_galaxy_164"
+level = 136
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "galaxy_168"
+zone = "galaxy_falam_orbius"
+team = "friendly_zone_team_galaxy_168"
+level = 137
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "galaxy_166"
+zone = "galaxy_falam_orbius"
+team = "friendly_zone_team_galaxy_166"
+level = 138
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "galaxy_167"
+zone = "galaxy_falam_orbius"
+team = "friendly_zone_team_galaxy_167"
+level = 139
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "galaxy_169"
+zone = "galaxy_lost_nebula"
+team = "friendly_zone_team_galaxy_169"
+level = 140
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "galaxy_175"
+zone = "galaxy_lost_nebula"
+team = "friendly_zone_team_galaxy_175"
+level = 141
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "galaxy_173"
+zone = "galaxy_lost_nebula"
+team = "friendly_zone_team_galaxy_173"
+level = 150
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "galaxy_170"
+zone = "galaxy_lost_nebula"
+team = "friendly_zone_team_galaxy_170"
+level = 151
+
+[[VictoryRoadDeluxe.Friendly]]
+id = "galaxy_177"
+zone = "galaxy_lost_nebula"
+team = "friendly_zone_team_galaxy_177"
+level = 152

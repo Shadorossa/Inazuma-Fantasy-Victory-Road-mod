@@ -1,0 +1,41 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 2
+
+language = "en"
+
+
+
+
+[[VRFW.RouteNode]]
+Name = "galaxy_kizuna_gacha"
+Slot = 304
+After = "fbtl_cro06_080_010"
+AfterWon = [1]
+Dir = "RD"
+Pos = [6.3, -23.4]
+Via = [[6.85, -22.85]]  # map-right (RD) first, then map-left (LD)
+Team = "VictoryRoadDeluxe.gacha_no_rival"
+                                       # drop-rate list's players are only the pool's (the spirit table of [[VRFW.GameDrops]])
+TemplateGame = "fbtl_cro06_080_010"
+Difficulties = [1]  # never played: the gacha answers the piece
+Scripts = false
+Icon = "gacha_kizuna_coin.png"
+Title.es = "Gacha de Estrellas de vínculo"
+Title.en = "Bond Star Gacha"
+Title.fr = "Gacha des Étoiles de lien"
+Title.de = "Bindungsstern-Gacha"
+Title.it = "Gacha delle Stelle Legame"
+Title.pt = "Gacha de Estrelas de Vínculo"
+Title.ja = "キズナスターガチャ"
+Title.zh_hans = "友情辉星扭蛋"
+Title.zh_hant = "閃緣之星扭蛋"
+
+[[VRFW.GameDrops]]
+Game = "vrfw_node_galaxy_kizuna_gacha"
+SpiritChara = "0xFB0DB9DF"
+SpiritDrop = "0xE4231C6F"
+SpiritDrop2 = "0xE523407A"  # the game's empty spirit table
+ItemDrop = "0x399B2472"

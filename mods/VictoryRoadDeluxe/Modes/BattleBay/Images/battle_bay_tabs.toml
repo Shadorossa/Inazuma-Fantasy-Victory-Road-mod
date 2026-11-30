@@ -1,0 +1,29 @@
+type = "VRFW.Image"
+# The glyph of the «Personal teams» tab of the Estadio BB grid (Teams/BattleBayLayouts): the game's own person icon fitted in
+# a 96 x 96 cell like the other tabs of the grid. Made at the first start from the player's own game files.
+schema = 1
+
+[[VRFW.ImageTexture]]
+atlas = "#/menu/107_vs/victoryroaddeluxe_battle_bay_tabs/victoryroaddeluxe_battle_bay_tabs.g4tx"
+id = "victoryroaddeluxe_battle_bay_tabs"
+size = [96, 96]
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/107_vs/victoryroaddeluxe_battle_bay_tabs/victoryroaddeluxe_battle_bay_tabs.g4tx"
+id = "victoryroaddeluxe_battle_bay_tab_personal"
+texture = "victoryroaddeluxe_battle_bay_tabs"
+x = 0
+y = 0
+size = [96, 96]
+recipe = "glyph_personal"
+
+[[VRFW.ImageRecipe]]
+id = "person_icon"
+game = "dx11/menu/200_icon/16_icon_list_tab/icon_list_tab.g4tx"
+sprite = "icon_list_tab_datafile05"
+ops = [{ op = "alpha_crop" }, { op = "fit", box = [80, 80] }]
+
+[[VRFW.ImageRecipe]]
+id = "glyph_personal"
+canvas = [96, 96]
+ops = [{ op = "paste", image = "person_icon", centre = [48.0, 48.0] }]

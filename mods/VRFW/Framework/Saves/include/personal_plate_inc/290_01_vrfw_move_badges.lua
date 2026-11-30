@@ -18,14 +18,23 @@ local function wrap_when_hosted(name, make, spec)
 end
 
 -- The retail plate shows and hides its move rows by page; the badges' own slot layers follow their rows each time.
+-- The three functions nest (SetVisiblePersonalPlateLayerAll -> SetVisibleStatusBaseChildLayerAll ->
+-- SetVisibleSkillItemLayer), so the slots follow once, when the outermost call returns: one sweep per visibility pass
+-- instead of one per level (owner census 2026-11-30, personal_plate_inc 290_01:26).
+local visibility_depth = 0
 for _, name in ipairs({"SetVisibleSkillItemLayer", "SetVisiblePersonalPlateLayerAll", "SetVisibleStatusBaseChildLayerAll"}) do
   wrap_when_hosted(name, function(game_visibility)
     return function(...)
-      local r = table.pack(game_visibility(...))
-      if VRFW.move_badges ~= nil and VRFW.move_badges.follow_rows ~= nil then
+      visibility_depth = visibility_depth + 1
+      local r = table.pack(pcall(game_visibility, ...))
+      visibility_depth = visibility_depth - 1
+      if not r[1] then
+        error(r[2], 0)
+      end
+      if visibility_depth == 0 and VRFW.move_badges ~= nil and VRFW.move_badges.follow_rows ~= nil then
         pcall(VRFW.move_badges.follow_rows)
       end
-      return table.unpack(r, 1, r.n)
+      return table.unpack(r, 2, r.n)
     end
   end, { id = "VRFW.move_badges.visibility." .. name })
 end

@@ -58,20 +58,43 @@ local function on_command(next_command, id, layer, a, b, ...)
     return next_command(id, layer, a, b, ...)
   end
   local results = table.pack(next_command(id, layer, a, b, ...))
-  if b == true then
+  if b == true and not guide.closed[a or 0] then
     restyle(a)
   end
   return table.unpack(results, 1, results.n)
 end
 
-local function on_layer(layer, index)
+-- Instances of the guide layer a script closed: the team dock closes it in its own OnSetupLayer when the screen sets no
+-- entry text; restyling the closed instance went with a close / setup loop of that layer every frame (owner log).
+guide.closed = {}
+
+-- Records which instances of the guide layer a script closes or opens.
+local function on_open_close(next_command, id, layer, index, ...)
   if layer == guide.LAYER then
+    guide.closed[index or 0] = id == 1273612389 or nil
+  end
+  return next_command(id, layer, index, ...)
+end
+
+-- OnSetupLayer: restyles the instance unless the screen's own setup just closed it.
+local function on_setup_layer(layer, index)
+  if layer == guide.LAYER and not guide.closed[index or 0] then
+    restyle(index)
+  end
+end
+
+-- OnOpenLayer: the instance is open again, whoever opened it.
+local function on_open_layer(layer, index)
+  if layer == guide.LAYER then
+    guide.closed[index or 0] = nil
     restyle(index)
   end
 end
 
 VRFW.host.hook_command({3405944500, 711242136, 1083631230}, on_command,
   "BasicQOL.team_param_guide", {menu = true, priority = VRFW.host.INNERMOST})
+VRFW.host.hook_command({1273612389, 629267548}, on_open_close,
+  "BasicQOL.team_param_guide.open_close", {menu = true, priority = VRFW.host.INNERMOST})
 
 --- Wraps global `name` once for `owner` with `parts`: `before` and `after` run in a pcall with the same arguments, `around(previous, ...)` makes the call; answers true, or false, why.
 local function Wrap(owner, name, parts)
@@ -109,6 +132,6 @@ end
 local function WrapAfter(owner, name, after, on_error)
   return Wrap(owner, name, { after = after, on_error = on_error })
 end
-WrapAfter("BasicQOL.team_param_guide", "OnSetupLayer", on_layer)
-WrapAfter("BasicQOL.team_param_guide", "OnOpenLayer", on_layer)
+WrapAfter("BasicQOL.team_param_guide", "OnSetupLayer", on_setup_layer)
+WrapAfter("BasicQOL.team_param_guide", "OnOpenLayer", on_open_layer)
 -- ===== EVT basicqol team_param_guide END =====

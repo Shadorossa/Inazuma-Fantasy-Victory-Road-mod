@@ -127,11 +127,14 @@
     return G.FORMS.fallback_glyph
   end
 
+  -- Hides the badge once: G.fbHidden stays set until the badge is shown or one of its layers opens (G.fb_opened), so
+  -- the layout passes off the form pages ask the game nothing about it (owner census 2026-11-30, 975_03:3782 bursts).
   function G.fb_hide()
     G.fbKey, G.fbBox, G.fbShown = nil, nil, nil
-    if G.FORMS == nil then
+    if G.FORMS == nil or G.fbHidden then
       return
     end
+    G.fbHidden = true
     local F = G.FORMS
     for i = 0, F.key_plate_instance do
       if Exists(F.badge) and Cmd(C.IS_OPEN, F.badge, i) == true then
@@ -140,6 +143,13 @@
     end
     if Exists(F.key_glyph) and Cmd(C.IS_OPEN, F.key_glyph, 0) == true then
       Cmd(C.VIS, F.key_glyph, 0, false)
+    end
+  end
+
+  -- A badge layer instance opened (OnOpenLayer): it may show, so the next G.fb_hide hides again.
+  function G.fb_opened(layer)
+    if G.FORMS ~= nil and (layer == G.FORMS.badge or layer == G.FORMS.key_glyph) then
+      G.fbHidden = false
     end
   end
 
@@ -189,6 +199,7 @@
     end
     G.gauge_copy_count(L)
     G.gaugeCopyCounts[L] = F.key_plate_instance + 1
+    G.fbHidden = false                         -- the badge opens and shows from here on
     local n = #glyphs
     for i = 0, n - 1 do
       if not Ready(L, i) then

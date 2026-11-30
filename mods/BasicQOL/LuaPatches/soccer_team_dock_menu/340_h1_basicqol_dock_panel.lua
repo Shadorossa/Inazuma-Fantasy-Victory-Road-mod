@@ -1937,9 +1937,9 @@ VRFW.host.on(Panel.STEM, "OnFunction", {id = "BasicQOL.dock_panel_OnFunction", p
 -- The team settings (kind 12) and formation (kind 0) rows leave the dock list: the panel holds them.
 VRFW.team_dock.half_rows.add({id = "BasicQOL.dock_rows", remove = {12, 0}})
 
--- The retail guide's entries of the keys the header draws now: V (set as active team) and Z / C (change team dock).
--- The keys keep working. Menu text rows of the dock's guide and of the lineup screen's.
-for index, text in ipairs({1605894123, 3079965689, 1696084397, 3829800651, 4121350871}) do
+-- The retail guide's entries of the keys the header draws now: Z / C (change team dock). Menu text rows of the dock's
+-- guide and of the lineup screen's. «Set as active team» (V / Y) keeps its guide entry (owner 2026-11-30).
+for index, text in ipairs({1605894123, 3079965689, 1696084397, 4121350871}) do
   VRFW.footer_prompts.hide({name = "BasicQOL.dock_guide_" .. index, text = text})
 end
 -- The L1 half of the change-dock pair has no text of its own (its label is the R1 entry's, hidden above): hidden by glyph.

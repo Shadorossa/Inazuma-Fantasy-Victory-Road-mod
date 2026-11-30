@@ -53,8 +53,18 @@ if VRFW.menu.presence == nil then
       deaf = true                    -- no news reaches this script: every answer is asked fresh
       return
     end
-    -- the per-frame entry: Step, or PostStep in a script with no Step (VRFW.host remaps it); never created
-    VRFW.host.on(HERE, "Step", { id = OWNER .. ".tick", phase = "before", fn = function() tick = tick + 1 end })
+    -- the per-frame entry: Step, or PostStep in a script with no Step (VRFW.host remaps it); never created. A wrap, not
+    -- VRFW.host.on: a stem without a framework host never runs host.on handlers, so the frames were never counted there
+    -- and every answer was asked again on every call (equip_menu_select's player page, 2026-11-30 census)
+    local counting = VRFW.host.wrap("Step", function(orig)
+      return function(...)
+        tick = tick + 1
+        return orig(...)
+      end
+    end, { stem = HERE, id = OWNER .. ".tick" })
+    if not counting then
+      deaf = true                    -- no per-frame entry to count settle frames with: every answer is asked fresh
+    end
   end
 
   --- VRFW.menu.presence.ask(id, menu): funcLuaCommand(id, menu) == true for a command about menu `menu` (CMND_IS_EXIST_MENU, CMND_IS_OPEN_MENU_OBJECT, CMND_IS_CLOSING_MENU_OBJECT, CMND_IS_CLOSE_MENU_OBJECT...: commands the game sends with funcLuaCommand; a menu command such as CMND_IS_EXIST_MENU_OBJECT never answers true here), asked again only after a menu opened or closed somewhere. Call only from OnInit, Step or another callback.

@@ -203,6 +203,10 @@ capture_pause_probe = false
 # the match unit probe's log lines (docs/framework/match-unit-probe.md): install lines and live unit dumps
 unit_probe = false
 command_hooks = false
+# the menu flow trace (VRFW.menu_flow, docs/framework/debug-flags.md): one `VRFW menu_flow` line per layer group change,
+# Back and FinalizeMenu of the equipment screens and per suspend / resume / open of the lineup screen; on until the
+# owner's «Equipamiento» blank after Back (2026-11-30) is understood
+menu_flow = true
 # the command caller census (docs/framework/debug-flags.md): every menu script counts its commands by command and
 # calling Lua line and logs the most counted in one `command census:` line per window; on while the card menus' lag is
 # measured (owner 2026-11-25), off once they are smooth
@@ -249,12 +253,23 @@ focus_stuck_s = 60
 # the most watchdog lines one session writes; past it one line a minute sums the held ones and keeps the worst
 max_lines = 300
 
-# the save load write watch (docs/framework/diagnostics.md «Write watch»): from the game's read of a slot's save file until
-# Save.ApplyLoadedData returns, the processor's debug registers watch the first word (the vtable pointer) of these save
-# block objects on every game thread; each write is logged with the writer's stack (loader.log, and the crash report of a
-# crash in the load). Never armed in an online session or while one of anti_cheat_modules is loaded. Off: nothing runs. On by default (owner 2026-11-30: every player logs it until the shop-block writer is found).
-[config.diagnostics.write_watch]
+# the save block word check (docs/framework/diagnostics.md «Block word check»): the first word (the vtable pointer) of
+# the save blocks of [config.diagnostics.write_watch] blocks is read at each slot read and compared at moments that happen
+# anyway (the save engine's Steam file reads, async read completions and writes, Save.ApplyLoadedData entry and return,
+# save:before, each menu open); the first difference is logged once per session, and a file read whose destination
+# buffer covers the word is logged once with the word before and after the read. No register, no thread, no polling.
+[config.diagnostics.block_check]
 enabled = true
+
+# the save block write watch (docs/framework/diagnostics.md «Write watch»): switched by the option row
+# mod_options.write_watch (on by default so every player's log names the writer, owner 2026-11-30; applies at the next start). From the game's read of a slot's
+# save file, the processor's debug registers watch the first word (the vtable pointer) of these save block objects on
+# every game thread, the ones that start later included; each write is logged with the writer's stack (loader.log, and
+# the crash report of a crash while armed), every thread left without the registers is named, and at each save:before
+# the bytes around each word are logged beside the arming's (a kernel-mode write, which the registers cannot trap,
+# still shows its shape). Never armed in an online session or while one of anti_cheat_modules is loaded; it never ends
+# the game. Its `blocks` are also the words the block check reads.
+[config.diagnostics.write_watch]
 # "session": armed from a slot's load until the next slot read (the game played and its saves; a player's crash of
 # 2026-11-30 02:50 found the word overwritten between the load and a save); "load": only while the slot loads
 scope = "session"
@@ -823,6 +838,8 @@ early_build_max = 64
 # variant folders kept per theme (one per accent colour built; each is a whole recoloured copy of the menus, ~3.5 GB):
 # one by default (owner 2026-11-24), so going back to an older accent colour builds it again
 kept_variants = 1
+# the menu atlases recoloured while the game draws them (docs/internal/types/theme.md §5.1); off = built and served
+tint = false
 
 [config.image]
 bc7 = "fast"
@@ -7058,6 +7075,27 @@ help.zh_hans = "开：特写镜头中显示从画面边缘射出的白色集中�
 help.zh_hant = "開：特寫鏡頭中顯示從畫面邊緣射出的白色集中線。關：隱藏。"
 default = 1
 order = 114
+owner = "mod_options"
+
+# The save block write watch (docs/framework/diagnostics.md «Write watch»), a diagnostic: on by default (owner
+# 2026-11-30, every player's report names the writer of the save crash); on, it watches the words of [config.diagnostics.write_watch] blocks from a slot's load on; applies at the next start.
+[[add]]
+id = "write_watch"
+category_key = "mod_options.category_general"
+restart = true
+kind = "toggle"
+label = "write_watch"
+help.en = "For bug reports: watches save data the game could crash on and writes what it sees to the log. Applies at the next start."
+help.es = "Para informes de errores: vigila datos del guardado que pueden cerrar el juego y anota lo que ve en el log. Se aplica en el próximo inicio."
+help.fr = "Pour les rapports de bug : surveille des données de sauvegarde qui peuvent fermer le jeu et note ce qu'il voit dans le journal. Au prochain lancement."
+help.de = "Für Fehlerberichte: überwacht Speicherdaten, an denen das Spiel abstürzen kann, und schreibt es ins Log. Ab dem nächsten Start."
+help.it = "Per le segnalazioni di errori: controlla dati del salvataggio che possono chiudere il gioco e annota ciò che vede nel log. Vale dal prossimo avvio."
+help.pt = "Para relatórios de erros: vigia dados do jogo guardado que podem fechar o jogo e anota o que vê no registo. Aplica-se no próximo início."
+help.ja = "不具合報告用：ゲームが落ちる原因になり得るセーブデータを監視し、ログに記録します。次回の起動から反映されます。"
+help.zh_hans = "用于错误报告：监视可能导致游戏崩溃的存档数据，并写入日志。下次启动时生效。"
+help.zh_hant = "用於錯誤回報：監視可能導致遊戲當機的存檔資料，並寫入日誌。下次啟動時生效。"
+default = 1
+order = 130
 owner = "mod_options"
 
 # Theme engine setting (Mods options tab); stored in mod_options/theme_engine.json.

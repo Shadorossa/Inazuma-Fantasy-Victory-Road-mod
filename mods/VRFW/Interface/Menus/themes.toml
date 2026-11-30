@@ -648,3 +648,13 @@ color = "accent_hi"
 [fade]
 # Colour of the game's white fade transitions while the theme is served (palette / accent key).
 white = "bg"
+
+# The draw-time tint of the menu atlases (docs/internal/types/theme.md §5.1).
+[tint]
+# The sprite table of the game's atlases under these rules (vrfw theme-table, docs/tools/theme-table.md).
+table = "theme_tables/dark.vrtt"
+# The game's pixel programs that draw the menus bind this constant buffer and read their atlas at t0.
+cbuffer = "CBUSE_UB_MENU_RENDER_IDX"
+texture_slot = 0
+# The slot the sprite table takes in those programs (they use t0 to t2).
+table_slot = 13

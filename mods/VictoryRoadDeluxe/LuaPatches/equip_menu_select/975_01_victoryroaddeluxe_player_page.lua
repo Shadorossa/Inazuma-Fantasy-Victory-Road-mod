@@ -641,9 +641,15 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     OnOpenLayer = true, OnBack = true, FuncOnBack = true, PostStep = true, [G.H.frame_hook or "Step"] = true} or nil
   -- The functions the screen runs every frame; any other wrapped function of the host marks the layout due.
   local PER_FRAME = {PostStep = true, Step = true, PreStep = true}
-  local function PlayerPageWrap(name, make)
+  -- `create`: a layer event the screen's script lacks is defined (doing nothing) before the wrap, so the engine calls it
+  -- (it looks the callback up by name at every call); VRFW.paint makes the same events only when the host settles,
+  -- after this block's load, so a plain wrap found nothing there
+  local function PlayerPageWrap(name, make, create)
     if item_only_points ~= nil and not item_only_points[name] then
       return false
+    end
+    if create and type(rawget(_ENV, name)) ~= "function" then
+      rawset(_ENV, name, function() end)
     end
     if PER_FRAME[name] or name == G.H.frame_hook then
       return VRFW.host.wrap(name, make, {level = 2})
@@ -1448,8 +1454,14 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     return true
   end
 
+  -- frame-calls: reads the direction keys only while the moves page is shown (G.ptype and G.pageShown follow the page
+  -- events); on every other page, and while the plate is hidden under another screen, it asks the game nothing
   function G.moves_nav()
     local S = G.nav
+    if G.ptype ~= 1 or G.pageShown ~= true then
+      S.index, S.pending, S.handled, S.lastDir, S.expect, S.ghost = nil, nil, false, nil, nil, nil
+      return
+    end
     if S.ghost ~= nil then
       local g = S.ghost
       g[2] = g[2] - 1
@@ -3775,11 +3787,14 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     return G.FORMS.fallback_glyph
   end
 
+  -- Hides the badge once: G.fbHidden stays set until the badge is shown or one of its layers opens (G.fb_opened), so
+  -- the layout passes off the form pages ask the game nothing about it (owner census 2026-11-30, 975_03:3782 bursts).
   function G.fb_hide()
     G.fbKey, G.fbBox, G.fbShown = nil, nil, nil
-    if G.FORMS == nil then
+    if G.FORMS == nil or G.fbHidden then
       return
     end
+    G.fbHidden = true
     local F = G.FORMS
     for i = 0, F.key_plate_instance do
       if Exists(F.badge) and Cmd(C.IS_OPEN, F.badge, i) == true then
@@ -3788,6 +3803,13 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     end
     if Exists(F.key_glyph) and Cmd(C.IS_OPEN, F.key_glyph, 0) == true then
       Cmd(C.VIS, F.key_glyph, 0, false)
+    end
+  end
+
+  -- A badge layer instance opened (OnOpenLayer): it may show, so the next G.fb_hide hides again.
+  function G.fb_opened(layer)
+    if G.FORMS ~= nil and (layer == G.FORMS.badge or layer == G.FORMS.key_glyph) then
+      G.fbHidden = false
     end
   end
 
@@ -3837,6 +3859,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     end
     G.gauge_copy_count(L)
     G.gaugeCopyCounts[L] = F.key_plate_instance + 1
+    G.fbHidden = false                         -- the badge opens and shows from here on
     local n = #glyphs
     for i = 0, n - 1 do
       if not Ready(L, i) then
@@ -4240,13 +4263,15 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     G.closingAsk = false
     return G.host_closing()
   end
-  -- CMND_CLOSE_LAYER(layer, instance) closes one instance (default 0)
+  -- CMND_CLOSE_LAYER(layer, instance) closes one instance (default 0). Only the instances a layer has are asked
+  -- (VRFW.host.layers.count, read before the first close): probing 64 per layer sent ~20 k commands in one frame
+  -- (owner census 2026-11-30, 975_03:4247), each close dropping the kept layer answers.
   function G.host_close_ours(why)
     local n, inst = 0, 0
     for _, l in ipairs(G.HOST_LAYERS) do
       if Exists(l) then
         local open = false
-        for k = 0, 63 do
+        for k = 0, VRFW.host.layers.count(l) - 1 do
           if Cmd(C.IS_OPEN, l, k) == true then
             Cmd(C.VIS, l, k, false)
             Cmd(1273612389 --[[CMND_CLOSE_LAYER]], l, k)
@@ -4446,6 +4471,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
         pcall(G.moves)
       end
       pcall(G.forget_gauge_copy, a1, a2)
+      pcall(G.fb_opened, a1)
       if G.item_card_layer ~= nil and a1 == G.item_card_layer then
         G.itemCardPending = true             -- laid out by the next frame (the layer is open by then)
       end
@@ -5902,7 +5928,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
 
       return table.unpack(r, 1, r.n)
     end
-  end)
+  end, true)   -- equip_menu_select has no OnCloseLayer: without it the host's close was never seen (blank screen)
 
   if G.H.pages then
     function G.dock_offset(l, i)

@@ -221,8 +221,14 @@
     return true
   end
 
+  -- frame-calls: reads the direction keys only while the moves page is shown (G.ptype and G.pageShown follow the page
+  -- events); on every other page, and while the plate is hidden under another screen, it asks the game nothing
   function G.moves_nav()
     local S = G.nav
+    if G.ptype ~= 1 or G.pageShown ~= true then
+      S.index, S.pending, S.handled, S.lastDir, S.expect, S.ghost = nil, nil, false, nil, nil, nil
+      return
+    end
     if S.ghost ~= nil then
       local g = S.ghost
       g[2] = g[2] - 1

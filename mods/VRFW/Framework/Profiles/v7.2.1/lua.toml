@@ -1182,10 +1182,28 @@ fingerprint = "fnv1a64:2890811a80665ee4"
 source = ["wraps:vrfw_bb_pages"]
 
 [[lua_function]]
+name = "equip_menu_list.CallBackSort"
+stem = "equip_menu_list"
+fingerprint = "fnv1a64:7cdcbb9cfa172463"
+source = ["host:equip_menu_list"]
+
+[[lua_function]]
 name = "equip_menu_list.CreateEquipTypeTable"
 stem = "equip_menu_list"
 fingerprint = "fnv1a64:65b11fcd3f3c64f8"
 source = ["wraps:vrfw_outfit"]
+
+[[lua_function]]
+name = "equip_menu_list.OnBack"
+stem = "equip_menu_list"
+fingerprint = "fnv1a64:07dfc85c80c5f857"
+source = ["host:equip_menu_list"]
+
+[[lua_function]]
+name = "equip_menu_list.OnChangeFocus"
+stem = "equip_menu_list"
+fingerprint = "fnv1a64:88c82de38a7cfc92"
+source = ["host:equip_menu_list"]
 
 [[lua_function]]
 name = "equip_menu_list.OnChangeLayerGroup"
@@ -1206,16 +1224,58 @@ fingerprint = "fnv1a64:2a2db01a972f64ff"
 source = ["wraps:vrfw_outfit", "wraps:vrfw_item_xform"]
 
 [[lua_function]]
+name = "equip_menu_list.OnInit"
+stem = "equip_menu_list"
+fingerprint = "fnv1a64:a01f79a8d1c626be"
+source = ["host:equip_menu_list"]
+
+[[lua_function]]
+name = "equip_menu_list.OnOpenEndLayer"
+stem = "equip_menu_list"
+fingerprint = "fnv1a64:393b4023f662e018"
+source = ["host:equip_menu_list"]
+
+[[lua_function]]
+name = "equip_menu_list.OnOpenLayer"
+stem = "equip_menu_list"
+fingerprint = "fnv1a64:2dd067de5a22abf9"
+source = ["host:equip_menu_list"]
+
+[[lua_function]]
+name = "equip_menu_list.OnSetupLayer"
+stem = "equip_menu_list"
+fingerprint = "fnv1a64:5ac2ade6f12e519c"
+source = ["host:equip_menu_list"]
+
+[[lua_function]]
 name = "equip_menu_list.OpenFirstChangeCostumeCautionMessage"
 stem = "equip_menu_list"
 fingerprint = "fnv1a64:429ebbf157901814"
 source = ["wraps:vrfw_outfit"]
 
 [[lua_function]]
+name = "equip_menu_list.OpenSortSubWindow"
+stem = "equip_menu_list"
+fingerprint = "fnv1a64:79cd860dbc2085ce"
+source = ["host:equip_menu_list"]
+
+[[lua_function]]
 name = "equip_menu_list.SetStartMenu"
 stem = "equip_menu_list"
 fingerprint = "fnv1a64:5121f8a45710b38e"
 source = ["wraps:vrfw_item_xform"]
+
+[[lua_function]]
+name = "equip_menu_list.UpdateEquipInfoWIn"
+stem = "equip_menu_list"
+fingerprint = "fnv1a64:3d23c81a34339758"
+source = ["host:equip_menu_list"]
+
+[[lua_function]]
+name = "equip_menu_list.UpdateItemEquipLine"
+stem = "equip_menu_list"
+fingerprint = "fnv1a64:1adf7624a8294ac1"
+source = ["host:equip_menu_list"]
 
 [[lua_function]]
 name = "equip_menu_list.UpdateItemEquipMenu"
@@ -1245,13 +1305,13 @@ source = ["wraps:vrfw_outfit", "promotes:vrfw_outfit", "promotes:vrfw_item_xform
 name = "equip_menu_select.CreateIndexTableFullMember"
 stem = "equip_menu_select"
 fingerprint = "fnv1a64:7d3ac57cd5d04e36"
-source = ["promotes:vrfw_outfit", "promotes:vrfw_item_xform"]
+source = ["promotes:vrfw_outfit", "promotes:vrfw_item_xform", "host:equip_menu_select"]
 
 [[lua_function]]
 name = "equip_menu_select.CreateMemverCharaHdlTable"
 stem = "equip_menu_select"
 fingerprint = "fnv1a64:5bb13fdf923b97c6"
-source = ["promotes:vrfw_outfit", "promotes:vrfw_item_xform"]
+source = ["promotes:vrfw_outfit", "promotes:vrfw_item_xform", "host:equip_menu_select"]
 
 [[lua_function]]
 name = "equip_menu_select.GetCharaIndexBySortIndex"
@@ -1278,6 +1338,12 @@ fingerprint = "fnv1a64:0b46a9bdeb264dbe"
 source = ["promotes:vrfw_outfit", "promotes:vrfw_item_xform"]
 
 [[lua_function]]
+name = "equip_menu_select.GetEquipListItemInfo"
+stem = "equip_menu_select"
+fingerprint = "fnv1a64:26b4f3cbebd48374"
+source = ["host:equip_menu_select"]
+
+[[lua_function]]
 name = "equip_menu_select.GetEquipTitleID"
 stem = "equip_menu_select"
 fingerprint = "fnv1a64:15fd2af3a18d3eb7"
@@ -1287,7 +1353,7 @@ source = ["promotes:vrfw_outfit", "promotes:vrfw_item_xform"]
 name = "equip_menu_select.GetEquipType"
 stem = "equip_menu_select"
 fingerprint = "fnv1a64:469a084a1f7d4d33"
-source = ["promotes:vrfw_outfit", "promotes:vrfw_item_xform"]
+source = ["promotes:vrfw_outfit", "promotes:vrfw_item_xform", "host:equip_menu_select"]
 
 [[lua_function]]
 name = "equip_menu_select.GetEquipTypeNum"
@@ -1311,13 +1377,13 @@ source = ["promotes:vrfw_outfit", "promotes:vrfw_item_xform"]
 name = "equip_menu_select.OnChangeFocus"
 stem = "equip_menu_select"
 fingerprint = "fnv1a64:ac71cdf4d4d537b2"
-source = ["promotes:vrfw_outfit", "promotes:vrfw_item_xform"]
+source = ["promotes:vrfw_outfit", "promotes:vrfw_item_xform", "host:equip_menu_select"]
 
 [[lua_function]]
 name = "equip_menu_select.OnChangeLayerGroup"
 stem = "equip_menu_select"
 fingerprint = "fnv1a64:b4e8b8fd1423d23e"
-source = ["wraps:vrfw_item_xform", "promotes:vrfw_outfit", "promotes:vrfw_item_xform"]
+source = ["wraps:vrfw_item_xform", "promotes:vrfw_outfit", "promotes:vrfw_item_xform", "host:equip_menu_select"]
 
 [[lua_function]]
 name = "equip_menu_select.OnDecideFocus"
@@ -1335,7 +1401,7 @@ source = ["wraps:vrfw_outfit", "promotes:vrfw_outfit", "promotes:vrfw_item_xform
 name = "equip_menu_select.OnEquipOptimalItemConfirm"
 stem = "equip_menu_select"
 fingerprint = "fnv1a64:37119e75715ecada"
-source = ["promotes:vrfw_outfit", "promotes:vrfw_item_xform"]
+source = ["promotes:vrfw_outfit", "promotes:vrfw_item_xform", "host:equip_menu_select"]
 
 [[lua_function]]
 name = "equip_menu_select.OnEquipOptimalItemDone"
@@ -1353,7 +1419,13 @@ source = ["wraps:vrfw_outfit", "wraps:vrfw_item_xform", "promotes:vrfw_outfit", 
 name = "equip_menu_select.OnInit"
 stem = "equip_menu_select"
 fingerprint = "fnv1a64:55767cfc6003767b"
-source = ["promotes:vrfw_outfit", "promotes:vrfw_item_xform"]
+source = ["promotes:vrfw_outfit", "promotes:vrfw_item_xform", "host:equip_menu_select"]
+
+[[lua_function]]
+name = "equip_menu_select.OnMouseMove"
+stem = "equip_menu_select"
+fingerprint = "fnv1a64:e979be69300a475a"
+source = ["host:equip_menu_select"]
 
 [[lua_function]]
 name = "equip_menu_select.OnOpenLayer"
@@ -1365,7 +1437,7 @@ source = ["promotes:vrfw_outfit", "promotes:vrfw_item_xform"]
 name = "equip_menu_select.OnSetupLayer"
 stem = "equip_menu_select"
 fingerprint = "fnv1a64:eeaeccef041171c1"
-source = ["promotes:vrfw_outfit", "promotes:vrfw_item_xform"]
+source = ["promotes:vrfw_outfit", "promotes:vrfw_item_xform", "host:equip_menu_select"]
 
 [[lua_function]]
 name = "equip_menu_select.SearchCharaSortIndexBySelectIndex"
@@ -1380,10 +1452,16 @@ fingerprint = "fnv1a64:652b15cd5914d198"
 source = ["wraps:vrfw_item_xform", "point:vrfw_outfit", "redefines:vrfw_outfit", "redefines:vrfw_item_xform"]
 
 [[lua_function]]
+name = "equip_menu_select.SwapPersonalPlateTexture"
+stem = "equip_menu_select"
+fingerprint = "fnv1a64:f5d869c53a4924dc"
+source = ["host:equip_menu_select"]
+
+[[lua_function]]
 name = "equip_menu_select.UpdateCharaCard"
 stem = "equip_menu_select"
 fingerprint = "fnv1a64:2e56ad5e870994d0"
-source = ["wraps:vrfw_item_xform", "promotes:vrfw_outfit", "promotes:vrfw_item_xform"]
+source = ["wraps:vrfw_item_xform", "promotes:vrfw_outfit", "promotes:vrfw_item_xform", "host:equip_menu_select"]
 
 [[lua_function]]
 name = "equip_menu_select.UpdateCharaStatus"
@@ -1401,7 +1479,7 @@ source = ["wraps:vrfw_item_xform", "promotes:vrfw_outfit", "promotes:vrfw_item_x
 name = "equip_menu_select.UpdateEquipItemInfo"
 stem = "equip_menu_select"
 fingerprint = "fnv1a64:4f2b77f9eddbbc3b"
-source = ["promotes:vrfw_outfit", "promotes:vrfw_item_xform"]
+source = ["promotes:vrfw_outfit", "promotes:vrfw_item_xform", "host:equip_menu_select"]
 
 [[lua_function]]
 name = "equip_menu_select.UpdateEquipListItem"
@@ -4151,6 +4229,71 @@ locals.t3 = { function = "SetupLayerItem", upvalue = 1, upvalues = 3, type = "ta
 locals.t4 = { function = "SetupLayerItem", upvalue = 2, upvalues = 3, type = "table" }
 locals.t5 = { function = "SetVoicePersonalityType", upvalue = 1, upvalues = 2, type = "table" }
 locals.t6 = { function = "SetVoiceType", upvalue = 1, upvalues = 2, type = "table" }
+
+[[host]]
+name = "equip_menu_list.Host"
+stem = "equip_menu_list"
+source = ["global:CallBackSort", "global:OnBack", "global:OnChangeFocus", "global:OnInit", "global:OnOpenEndLayer", "global:OnOpenLayer", "global:OnSetupLayer", "global:OpenSortSubWindow", "global:UpdateEquipInfoWIn", "global:UpdateItemEquipLine"]
+locals.flag = { function = "OnChangeFocus", upvalue = 6, upvalues = 9, type = "boolean" }
+locals.flag2 = { function = "OnOpenEndLayer", upvalue = 1, upvalues = 1, type = "boolean" }
+locals.flag3 = { function = "OnChangeFocus", upvalue = 8, upvalues = 9, type = "boolean" }
+locals.flag4 = { function = "OnSetupLayer", upvalue = 2, upvalues = 5, type = "boolean" }
+locals.flag5 = { function = "OnSetupLayer", upvalue = 3, upvalues = 5, type = "boolean" }
+locals.flag6 = { function = "UpdateItemEquipLine", upvalue = 5, upvalues = 6, type = "boolean" }
+locals.flag7 = { function = "OnSetupLayer", upvalue = 5, upvalues = 5, type = "boolean" }
+locals.n = { function = "OnChangeFocus", upvalue = 5, upvalues = 9, type = "number" }
+locals.n2 = { function = "OnChangeFocus", upvalue = 1, upvalues = 9, type = "number" }
+locals.n3 = { function = "OnChangeFocus", upvalue = 7, upvalues = 9, type = "number" }
+locals.n4 = { function = "OnChangeFocus", upvalue = 3, upvalues = 9, type = "number" }
+locals.n5 = { function = "OnChangeFocus", upvalue = 4, upvalues = 9, type = "number" }
+locals.n6 = { function = "OnBack", upvalue = 6, upvalues = 7, type = "number" }
+locals.n7 = { function = "OnInit", upvalue = 3, upvalues = 3, type = "number" }
+locals.t = { function = "UpdateEquipInfoWIn", upvalue = 5, upvalues = 6, type = "table" }
+locals.t2 = { function = "OnInit", upvalue = 2, upvalues = 3, type = "table" }
+locals.t3 = { function = "OnOpenLayer", upvalue = 2, upvalues = 3, type = "table" }
+locals.t4 = { function = "UpdateItemEquipLine", upvalue = 6, upvalues = 6, type = "table" }
+locals.t5 = { function = "OpenSortSubWindow", upvalue = 1, upvalues = 3, type = "table" }
+locals.t6 = { function = "CallBackSort", upvalue = 2, upvalues = 3, type = "table" }
+
+[[host]]
+name = "equip_menu_select.Host"
+stem = "equip_menu_select"
+source = ["global:CreateIndexTableFullMember", "global:CreateMemverCharaHdlTable", "global:GetEquipListItemInfo", "global:GetEquipType", "global:OnChangeFocus", "global:OnChangeLayerGroup", "global:OnEquipOptimalItemConfirm", "global:OnInit", "global:OnMouseMove", "global:OnSetupLayer", "global:SwapPersonalPlateTexture", "global:UpdateCharaCard", "global:UpdateEquipItemInfo"]
+locals.flag = { function = "UpdateCharaCard", upvalue = 5, upvalues = 12, type = "boolean" }
+locals.flag2 = { function = "OnEquipOptimalItemConfirm", upvalue = 4, upvalues = 4, type = "boolean" }
+locals.flag3 = { function = "OnSetupLayer", upvalue = 11, upvalues = 18, type = "boolean" }
+locals.flag4 = { function = "OnSetupLayer", upvalue = 13, upvalues = 18, type = "boolean" }
+locals.flag5 = { function = "OnInit", upvalue = 4, upvalues = 11, type = "boolean" }
+locals.flag6 = { function = "OnInit", upvalue = 5, upvalues = 11, type = "boolean" }
+locals.flag7 = { function = "OnInit", upvalue = 7, upvalues = 11, type = "boolean" }
+locals.flag8 = { function = "OnInit", upvalue = 8, upvalues = 11, type = "boolean" }
+locals.flag9 = { function = "OnMouseMove", upvalue = 1, upvalues = 2, type = "boolean" }
+locals.n = { function = "OnSetupLayer", upvalue = 5, upvalues = 18, type = "number" }
+locals.n10 = { function = "OnChangeLayerGroup", upvalue = 4, upvalues = 6, type = "number" }
+locals.n11 = { function = "OnInit", upvalue = 6, upvalues = 11, type = "number" }
+locals.n12 = { function = "OnInit", upvalue = 3, upvalues = 11, type = "number" }
+locals.n13 = { function = "OnEquipOptimalItemConfirm", upvalue = 3, upvalues = 4, type = "number" }
+locals.n14 = { function = "OnChangeFocus", upvalue = 2, upvalues = 2, type = "number" }
+locals.n15 = { function = "OnInit", upvalue = 10, upvalues = 11, type = "number" }
+locals.n16 = { function = "OnSetupLayer", upvalue = 4, upvalues = 18, type = "number" }
+locals.n17 = { function = "OnInit", upvalue = 2, upvalues = 11, type = "number" }
+locals.n2 = { function = "OnSetupLayer", upvalue = 9, upvalues = 18, type = "number" }
+locals.n3 = { function = "OnInit", upvalue = 9, upvalues = 11, type = "number" }
+locals.n4 = { function = "OnSetupLayer", upvalue = 6, upvalues = 18, type = "number" }
+locals.n5 = { function = "OnSetupLayer", upvalue = 10, upvalues = 18, type = "number" }
+locals.n6 = { function = "OnSetupLayer", upvalue = 7, upvalues = 18, type = "number" }
+locals.n7 = { function = "UpdateCharaCard", upvalue = 8, upvalues = 12, type = "number" }
+locals.n8 = { function = "UpdateEquipItemInfo", upvalue = 2, upvalues = 6, type = "number" }
+locals.n9 = { function = "OnChangeLayerGroup", upvalue = 3, upvalues = 6, type = "number" }
+locals.t = { function = "GetEquipType", upvalue = 2, upvalues = 2, type = "table" }
+locals.t2 = { function = "OnSetupLayer", upvalue = 17, upvalues = 18, type = "table" }
+locals.t3 = { function = "GetEquipListItemInfo", upvalue = 1, upvalues = 1, type = "table" }
+locals.t4 = { function = "OnInit", upvalue = 11, upvalues = 11, type = "table" }
+locals.t5 = { function = "CreateMemverCharaHdlTable", upvalue = 5, upvalues = 5, type = "table" }
+locals.t6 = { function = "CreateIndexTableFullMember", upvalue = 4, upvalues = 4, type = "table" }
+locals.t7 = { function = "SwapPersonalPlateTexture", upvalue = 3, upvalues = 3, type = "table" }
+locals.t8 = { function = "SwapPersonalPlateTexture", upvalue = 2, upvalues = 3, type = "table" }
+locals.t9 = { function = "CreateIndexTableFullMember", upvalue = 2, upvalues = 4, type = "table" }
 
 [[host]]
 name = "equip_synergy_menu_list.Host"

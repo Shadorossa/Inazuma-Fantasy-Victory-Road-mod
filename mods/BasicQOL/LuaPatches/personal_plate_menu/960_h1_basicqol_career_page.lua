@@ -182,8 +182,9 @@ function BasicQOL.career_page.exists(layer)
   return VRFW.host.layer_exists(layer)
 end
 
+-- The page's layers are this menu's own: their open state comes from the menu's kept layer answers (VRFW.host.layers).
 function BasicQOL.career_page.is_open(layer, k)
-  return funcLuaMenuCommand(BasicQOL.career_page.C.IS_OPEN_LAYER, layer, k) == true
+  return VRFW.host.layers.open(layer, k)
 end
 
 function BasicQOL.career_page.ex(chara, group)
@@ -636,10 +637,16 @@ function BasicQOL.career_page.show_logged(ch)
   end
 end
 
+-- Hides the page's layers only when it placed them since the last hide (`visible`): every other page change of the
+-- plate swept every instance of the seven layers (owner census 2026-11-30, 960_h1:186 under the page change). Layers
+-- the plate opens by itself are hidden by the guard, which its layer callbacks mark due.
 function BasicQOL.career_page.hide()
   BasicQOL.career_page.shown = false
   BasicQOL.career_page.plan = nil
-  BasicQOL.career_page.hide_all(nil)
+  if BasicQOL.career_page.visible then
+    BasicQOL.career_page.visible = false
+    BasicQOL.career_page.hide_all(nil)
+  end
 end
 
 function BasicQOL.career_page.mine(ptype)

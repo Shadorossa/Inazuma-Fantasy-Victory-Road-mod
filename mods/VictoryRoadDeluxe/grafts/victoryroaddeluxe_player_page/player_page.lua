@@ -42,9 +42,15 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     OnOpenLayer = true, OnBack = true, FuncOnBack = true, PostStep = true, [G.H.frame_hook or "Step"] = true} or nil
   -- The functions the screen runs every frame; any other wrapped function of the host marks the layout due.
   local PER_FRAME = {PostStep = true, Step = true, PreStep = true}
-  local function PlayerPageWrap(name, make)
+  -- `create`: a layer event the screen's script lacks is defined (doing nothing) before the wrap, so the engine calls it
+  -- (it looks the callback up by name at every call); VRFW.paint makes the same events only when the host settles,
+  -- after this block's load, so a plain wrap found nothing there
+  local function PlayerPageWrap(name, make, create)
     if item_only_points ~= nil and not item_only_points[name] then
       return false
+    end
+    if create and type(rawget(_ENV, name)) ~= "function" then
+      rawset(_ENV, name, function() end)
     end
     if PER_FRAME[name] or name == G.H.frame_hook then
       return VRFW.host.wrap(name, make, {level = 2})
@@ -420,13 +426,15 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     G.closingAsk = false
     return G.host_closing()
   end
-  -- CMND_CLOSE_LAYER(layer, instance) closes one instance (default 0)
+  -- CMND_CLOSE_LAYER(layer, instance) closes one instance (default 0). Only the instances a layer has are asked
+  -- (VRFW.host.layers.count, read before the first close): probing 64 per layer sent ~20 k commands in one frame
+  -- (owner census 2026-11-30, 975_03:4247), each close dropping the kept layer answers.
   function G.host_close_ours(why)
     local n, inst = 0, 0
     for _, l in ipairs(G.HOST_LAYERS) do
       if Exists(l) then
         local open = false
-        for k = 0, 63 do
+        for k = 0, VRFW.host.layers.count(l) - 1 do
           if Cmd(C.IS_OPEN, l, k) == true then
             Cmd(C.VIS, l, k, false)
             Cmd(@crc:CMND_CLOSE_LAYER@ --[[CMND_CLOSE_LAYER]], l, k)
@@ -626,6 +634,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
         pcall(G.moves)
       end
       pcall(G.forget_gauge_copy, a1, a2)
+      pcall(G.fb_opened, a1)
       if G.item_card_layer ~= nil and a1 == G.item_card_layer then
         G.itemCardPending = true             -- laid out by the next frame (the layer is open by then)
       end
@@ -695,7 +704,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
 
       return table.unpack(r, 1, r.n)
     end
-  end)
+  end, true)   -- equip_menu_select has no OnCloseLayer: without it the host's close was never seen (blank screen)
 
   if G.H.pages then
     function G.dock_offset(l, i)

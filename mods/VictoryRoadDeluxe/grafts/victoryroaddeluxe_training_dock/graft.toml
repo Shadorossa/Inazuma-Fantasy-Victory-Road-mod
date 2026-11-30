@@ -1,0 +1,14 @@
+# The «Training» row of the team dock's team command list (soccer_team_dock_menu): it opens victoryroaddeluxe_training_menu
+# on the selected dock and hides the bean rows. Shown while the loader answers. Hook file on the framework's host.
+name = "victoryroaddeluxe_training_dock"
+mod = "VictoryRoadDeluxe"
+order = 300
+module = "lua_bridge"
+requires = []
+conflicts = []
+wraps = ["OpenSelectTeamMemberControlSubWindowSoccerTeamDock", "CallbackCloseCondTeamCommandSubWinSoccerTeamDock"]
+description = "VictoryRoadDeluxe training: «Training» row in the team dock command list"
+
+[[hooks]]
+stem = "soccer_team_dock_menu"
+source = "training_dock_hooks.lua"

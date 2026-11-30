@@ -1,0 +1,16 @@
+type = "VRFW.Shop.Merge"
+read_order = "Spirit"
+schema = 1
+# The manuals of the four Devoramentes commands (Hissatsu/devoramentes.toml) in the unified shops, one of each. Their sub-kind is the Plasma Shadow manuals', so they
+# list in the Training Shop's section of keshin, miximax and soul moves (Items/Shops/Shop/shops.toml), beside the mode changes (owner 2026-11-24).
+# Like the mode changes they cost that section's minimum price: `price` is below its `min_price`, so the merge charges `min_price` (docs/framework/shop-merge.md section 3).
+
+[[add]]
+id = "devoramentes"
+merge = "VictoryRoadDeluxe.shops"
+extra_items = [
+    { item = "wks_devoramentes_fw", price = 1 },
+    { item = "wko_devoramentes_mf", price = 1 },
+    { item = "wkd_devoramentes_df", price = 1 },
+    { item = "wkk_devoramentes_gk", price = 1 },
+]

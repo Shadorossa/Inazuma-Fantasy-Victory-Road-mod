@@ -1,0 +1,9 @@
+type = "VRFW.Rule.Behaviour"
+read_order = "Talents"
+schema = 1
+
+[[add]]
+id = "talent_anti_critical_chance"
+on = "match:crit_check"
+when = { rival = { carries = ["VictoryRoadDeluxe.anti_critical"] } }
+do = { crit_chance = "${config.talents.critical.rival_chance_points}" }

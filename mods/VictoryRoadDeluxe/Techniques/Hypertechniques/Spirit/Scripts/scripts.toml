@@ -1,0 +1,15 @@
+type = "VRFW.Script"
+read_order = "Spirit"
+# The scripts of the Spirit and Mix slots (docs/plans/mods/victoryroaddeluxe-spirit-port.md).
+# spirit.lua loads the slot, pairing, change and miximax scripts into one VM, since they call each other's tables.
+schema = 1
+
+[settings]
+# The create row's check and the partner bank walk every saved card (thousands of players) in one call: the widest budget.
+budget = 5000000
+
+[[add]]
+file = "spirit.lua"
+
+[[add]]
+file = "totems.lua"

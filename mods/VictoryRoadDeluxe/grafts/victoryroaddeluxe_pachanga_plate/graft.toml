@@ -1,0 +1,19 @@
+# VictoryRoadDeluxe part Football, the friendlies.
+# «Plantilla de equipo» in «Tipo: Pachanga»: the player plate looks up the focused card in the same team as the pitch
+# (team 1 in Pachanga). The dock sends menu event VictoryRoadDeluxe.plate_kind (kind, dock) to the open plate (docs/game/ui/pachanga-templates.md §3.4).
+name = "victoryroaddeluxe_pachanga_plate"
+mod = "VictoryRoadDeluxe"
+order = 318
+module = ""
+requires = []
+conflicts = []
+wraps = []
+description = "Pachanga templates: the player plate follows the dock's team kind"
+
+[[files]]
+stem = "personal_plate_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "pachanga_plate.lua"
+  marker = "pachanga plate"

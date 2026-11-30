@@ -1,0 +1,16 @@
+# Victory Road Deluxe, Chronicle part: the one-time «Master's Seal obtained» notice on the Chronicle board after the win that
+# makes the key item owned (the Destructores gate battle) (docs/plans/mods/victoryroaddeluxe-chronicle-port.md). A HOOK file of
+# VRFW's board script (graft route_board, docs/framework/route-board.md section 3); nothing runs at chunk load but definitions
+# and VRFW.host registrations. What the Seal does is data (Framework/UnlimitedCopies/Chronicle/master_seal.toml, VRFW.copies).
+name = "victory_road_deluxe_master_seal"
+mod = "VictoryRoadDeluxe"
+order = 156
+module = ""
+requires = []
+conflicts = []
+wraps = []
+description = "Victory Road Deluxe, Chronicle part: the one-time «Master's Seal obtained» notice on the Chronicle board"
+
+[[hooks]]
+stem = "vs_route_town_menu"
+source = "chronicle_master_seal_notice.lua"

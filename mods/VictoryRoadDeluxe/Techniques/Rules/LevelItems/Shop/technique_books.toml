@@ -1,0 +1,9 @@
+type = "VRFW.Shop.Merge"
+schema = 1
+# The special move level items in the unified shops (owner 2026-11-16: sold in the Special Moves shop). The raise item
+# takes its category's median price; the Ultimate Evolution Manual costs what it cost in the general store before.
+
+[[add]]
+id = "technique_books"
+merge = "VictoryRoadDeluxe.shops"
+extra_items = ["abl_000001", { item = "VictoryRoadDeluxe.ultimate_evolution_manual", price = 20 }]

@@ -1,0 +1,25 @@
+type = "VRFW.Game.SpriteRedirect"
+read_order = "Spirit"
+# The partner plates and the card corner status badges of the Mix pairs are served from the part's own atlases
+# (Images/partner_badges, Images/partner_status): the Lua asks the retail plate and card atlases for them by name.
+schema = 1
+
+[[add]]
+id = "partner_badges"
+atlas = "#/menu/102_team/team11/team11_05/team11_05.g4tx"
+own_atlas = "#/menu/102_team/victoryroaddeluxe_own/victoryroaddeluxe_partner_badges.g4tx"
+sprites = [
+    "victoryroaddeluxe_miximax_partner_badge",
+    "victoryroaddeluxe_change_partner_badge",
+]
+
+[[add]]
+id = "partner_status"
+atlas = "#/menu/102_team/team00/team00_01/<LG>/team00_01.g4tx"
+own_atlas = "#/menu/102_team/victoryroaddeluxe_own/victoryroaddeluxe_partner_status.g4tx"
+sprites = [
+    "victoryroaddeluxe_status_miximax",
+    "victoryroaddeluxe_status_miximax_team",
+    "victoryroaddeluxe_status_change",
+    "victoryroaddeluxe_status_change_team",
+]

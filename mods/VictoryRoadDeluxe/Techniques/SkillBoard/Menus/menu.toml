@@ -1,0 +1,495 @@
+type = "VRFW.Menu"
+schema = 2
+
+# victoryroaddeluxe_skill_board_menu is the skill board screen: the move rows, their move plates, the retail detail windows and one footer button.
+# The screen's Lua is the graft victoryroaddeluxe_skill_board (its detail layout: skill_board_layout.toml).
+# List row 0 is the Spirit / Mix row and list rows 1-6 are the six move rows. A move row's detail is the move panel: the
+# move as a move row (victoryroaddeluxe_skill_board_move_panel_row) beside the tags of the retail move window.
+
+# victoryroaddeluxe_skill_board_move_detail.g4pkm is a copy of the retail move detail window with its joints moved; on a
+# move row only its tags show (the AI use, shot kind, long shot and override marks, placed in the card beside the move
+# panel's row), the rest is hidden by the board.
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team02/victoryroaddeluxe_skill_board_move_detail/victoryroaddeluxe_skill_board_move_detail.g4pkm"
+from = "common/menu/102_team/team02/team02_02/team02_02.g4pkm"
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team02/victoryroaddeluxe_skill_board_move_detail/victoryroaddeluxe_skill_board_move_detail.g4pkm"
+joint = "_sp_win_base01"
+translate = [-250.0, 235.0, 0.0]
+scale = [1.0, 1.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team02/victoryroaddeluxe_skill_board_move_detail/victoryroaddeluxe_skill_board_move_detail.g4pkm"
+joint = "_item_win_line01"
+translate = [-248.0, -4.0, 0.0]
+scale = [8.0, 168.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team02/victoryroaddeluxe_skill_board_move_detail/victoryroaddeluxe_skill_board_move_detail.g4pkm"
+joint = "_sp_base01"
+translate = [-275.0, 200.0, 0.0]
+scale = [525.0, 128.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team02/victoryroaddeluxe_skill_board_move_detail/victoryroaddeluxe_skill_board_move_detail.g4pkm"
+joint = "_wlv_base01"
+translate = [-275.0, 200.0, 0.0]
+scale = [525.0, 128.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team02/victoryroaddeluxe_skill_board_move_detail/victoryroaddeluxe_skill_board_move_detail.g4pkm"
+joint = "_pos_area01"
+translate = [-261.0, 122.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team02/victoryroaddeluxe_skill_board_move_detail/victoryroaddeluxe_skill_board_move_detail.g4pkm"
+joint = "_icon_sp_area_dmy01"
+translate = [78.0, 214.0, 0.0]
+scale = [170.0, 170.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team02/victoryroaddeluxe_skill_board_move_detail/victoryroaddeluxe_skill_board_move_detail.g4pkm"
+joint = "_icon_sp_area01_off"
+translate = [-249.0, 190.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team02/victoryroaddeluxe_skill_board_move_detail/victoryroaddeluxe_skill_board_move_detail.g4pkm"
+joint = "_icon_sp_sub_dmy01"
+translate = [-242.0, 146.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team02/victoryroaddeluxe_skill_board_move_detail/victoryroaddeluxe_skill_board_move_detail.g4pkm"
+joint = "_gtxt_longshoot01"
+translate = [-192.0, 145.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team02/victoryroaddeluxe_skill_board_move_detail/victoryroaddeluxe_skill_board_move_detail.g4pkm"
+joint = "_gtxt_override01"
+translate = [-59.0, 156.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team02/victoryroaddeluxe_skill_board_move_detail/victoryroaddeluxe_skill_board_move_detail.g4pkm"
+joint = "_ai_use01"
+translate = [-233.0, 16.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team02/victoryroaddeluxe_skill_board_move_detail/victoryroaddeluxe_skill_board_move_detail.g4pkm"
+joint = "_pos_tension01"
+translate = [-28.0, 41.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team02/victoryroaddeluxe_skill_board_move_detail/victoryroaddeluxe_skill_board_move_detail.g4pkm"
+joint = "_gtxt_cmd_at01"
+translate = [-40.0, 110.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team02/victoryroaddeluxe_skill_board_move_detail/victoryroaddeluxe_skill_board_move_detail.g4pkm"
+joint = "_num_at01"
+translate = [244.0, 128.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team02/victoryroaddeluxe_skill_board_move_detail/victoryroaddeluxe_skill_board_move_detail.g4pkm"
+joint = "_text_name01"
+translate = [-261.0, 176.0, 0.0]
+scale = [497.0, 36.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team02/victoryroaddeluxe_skill_board_move_detail/victoryroaddeluxe_skill_board_move_detail.g4pkm"
+joint = "_text_area01"
+translate = [-236.0, 122.0, 0.0]
+scale = [200.0, 40.0, 1.0]
+
+[[VRFW.MenuLayout]]  # the plain card's description sits under the banner, card wide
+file = "common/menu/102_team/team02/victoryroaddeluxe_skill_board_move_detail/victoryroaddeluxe_skill_board_move_detail.g4pkm"
+joint = "_text_flavor01"
+translate = [-335.0, 96.0, 0.0]
+scale = [911.0, 112.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team02/victoryroaddeluxe_skill_board_move_detail/victoryroaddeluxe_skill_board_move_detail.g4pkm"
+joint = "_pos_atc_check01"
+translate = [-215.0, -22.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team02/victoryroaddeluxe_skill_board_move_detail/victoryroaddeluxe_skill_board_move_detail.g4pkm"
+joint = "_pos_atc_check02"
+translate = [-215.0, -36.0, 0.0]
+
+# victoryroaddeluxe_skill_board_row_plate.g4pkm is the retail move plate moved 9 px right, centred in the row's focus frame.
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/victoryroaddeluxe_skill_board_row_plate/victoryroaddeluxe_skill_board_row_plate.g4pkm"
+from = "common/menu/00_soccer/soccer11/soccer11_09/soccer11_09.g4pkm"
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/victoryroaddeluxe_skill_board_row_plate/victoryroaddeluxe_skill_board_row_plate.g4pkm"
+joint = "_pos_base01"
+translate = [9.0, 0.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/victoryroaddeluxe_skill_board_row_plate/victoryroaddeluxe_skill_board_row_plate.g4pkm"
+joint = "_pos_base02"
+translate = [9.0, 0.0, 0.0]
+
+# The screen has 33 layers on the retail base equip_menu.
+[[VRFW.MenuScreen]]
+name = "victoryroaddeluxe_skill_board_menu"
+like = "network_room_match_offer"
+base = "equip_menu"
+script = "victoryroaddeluxe_skill_board_menu.lua"   # the graft's whole script, placed here by vrfw build
+
+[VRFW.MenuScreen.rows]
+layer = [
+    { layer = "soccer11_04_chara_status" },
+    { layer = "soccer11_05_equip_status_base" },
+    { layer = "soccer11_06_status_graph_base" },
+    { layer = "soccer11_06_p1_formation_status_graph_param_num" },
+    { layer = "soccer11_07_status_graph" },
+    { layer = "team05_02_equip_info_easy" },
+    { layer = "cmn05_01_cursor" },
+    { layer = "mainmenu90_05_content_guide_line01" },
+    { layer = "team11_01_personal_plate" },
+    { layer = "soccer11_16_rpg_attack_defense_param" },
+    { layer = "team11_03_seasonal_player_plate" },
+    { layer = "team05_01_equip_base", object = "victoryroaddeluxe_skill_board_base" },  # the board base that carries the attach locators of the rows, the button and the detail windows
+    { layer = "team00_01_chara_card" },  # the base equip_menu's player card
+    { layer = "team00_02_chara_card" },
+    { layer = "soccer11_08_equip_list_item", object = "victoryroaddeluxe_skill_board_row", count = 7 },  # the retail list row with the move plate attach; row 0 is the Spirit / Mix row
+    { layer = "mainmenu01_08_chara_3d_shadow" },
+    { layer = "cmn03_07_cmn_button_equip", object = "victoryroaddeluxe_skill_board_footer_button" },  # the footer button on the retail button locator
+    { layer = "team02_02_skill_detail_info", from = "ability_learning_board_menu", object = "victoryroaddeluxe_skill_board_move_detail" },  # the move detail window
+    { layer = "team13_26b_open_level_lock", from = "ability_learning_board_menu" },
+    { layer = "team00_25_p1_build_name", from = "ability_learning_board_menu" },
+    { layer = "team00_30_aura_keshin_detail_info", from = "ability_learning_board_menu", object = "victoryroaddeluxe_skill_board_aura_keshin_detail" },
+    { layer = "team00_30_aura_keshin_armed_detail_info", from = "ability_learning_board_menu", object = "victoryroaddeluxe_skill_board_aura_keshin_armed_detail" },
+    { layer = "team00_30_aura_mixi_max_detail_info", from = "ability_learning_board_menu", object = "victoryroaddeluxe_skill_board_aura_mixi_max_detail" },
+    { layer = "team00_30_aura_soul_detail_info", from = "ability_learning_board_menu", object = "victoryroaddeluxe_skill_board_aura_soul_detail" },
+    { layer = "team00_30_aura_kizuna_trans_detail_info", from = "ability_learning_board_menu", object = "victoryroaddeluxe_skill_board_aura_kizuna_trans_detail" },
+    { layer = "team00_30_aura_awakening_power_detail_info", from = "ability_learning_board_menu", object = "victoryroaddeluxe_skill_board_aura_awakening_power_detail" },
+    { layer = "team00_30_aura_mode_change_detail_info", from = "ability_learning_board_menu", object = "victoryroaddeluxe_skill_board_aura_mode_change_detail" },
+    { layer = "victoryroaddeluxe_skill_board_row_plate", object = "victoryroaddeluxe_skill_board_row_plate", count = 7, align = [1, 8], scale = 0.20000000298023224 },  # the move plate on each list row, attached by the row's NullLayerIndexName
+    { layer = "victoryroaddeluxe_skill_board_use_bar", object = "team13_16_beans_gauge", count = 8, align = [3, 8], scale = 0.20000000298023224 },  # the use bar of the move detail window: the retail training gauge, stacked for the grade colour fade
+    { layer = "victoryroaddeluxe_skill_board_use_label", object = "vrfw_mp_label", count = 3 },  # the use bar's grade marks and its «Max.» text
+    { layer = "victoryroaddeluxe_skill_board_mix_lock", object = "victoryroaddeluxe_skill_board_mix_lock", align = [1, 8], scale = 0.20000000298023224 },  # the Mix half's level lock: a row plate on list row 0, drawn as its padlock alone
+    { layer = "victoryroaddeluxe_skill_board_move_panel", object = "victoryroaddeluxe_skill_board_move_panel", count = 2 },  # a move row's detail and the Spirit card's move: the move panel on the detail windows' locator; instance 1 is the Spirit's pool gauge
+    { layer = "victoryroaddeluxe_skill_board_move_panel_row", object = "cr_ph_move_row", align = [3, 8], scale = 0.20000000298023224 },  # the move panel's move row, on its _atc_cr_move01
+]
+commands = [
+    { layer = "soccer11_08_equip_list_item", input = "CMD_UP", command = "CMD_FCS_BACK" },
+    { layer = "soccer11_08_equip_list_item", input = "CMD_DOWN", command = "CMD_FCS_NEXT" },
+    { layer = "soccer11_08_equip_list_item", input = "CMD_ENTER", command = "CMD_ENTER" },
+    { layer = "soccer11_08_equip_list_item", input = "CMD_BACK", command = "CMD_BACK" },
+    { layer = "soccer11_08_equip_list_item", input = "CMD_FUNCL1", command = "CMD_FUNCTION", arg = 0x7342DAD0 },
+    { layer = "soccer11_08_equip_list_item", input = "CMD_FUNCR1", command = "CMD_FUNCTION", arg = 0x2AFF2704 },
+    { layer = "soccer11_08_equip_list_item", input = "CMD_MOUSE_RIGHT_CLICK", command = "CMD_BACK" },
+    { layer = "soccer11_08_equip_list_item", input = "CMD_FUNC4", command = "CMD_FUNCTION", arg = 0x440FDBD6 },
+    { layer = "soccer11_08_equip_list_item", input = "CMD_FUNC1", command = "CMD_FUNCTION", arg = 0xE990E9B8 },
+    { layer = "soccer11_08_equip_list_item", input = "CMD_FUNC3", command = "CMD_FUNCTION", arg = 0xC4DDB2BB },  # VictoryRoadDeluxe.board_reset (Y; Select has no binding here)
+    { layer = "soccer11_08_equip_list_item", input = "CMD_LEFT", command = "CMD_FUNCTION", arg = 0xC2E6FFFF },  # VictoryRoadDeluxe.board_half_left
+    { layer = "soccer11_08_equip_list_item", input = "CMD_RIGHT", command = "CMD_FUNCTION", arg = 0xDA19F2EB },  # VictoryRoadDeluxe.board_half_right
+    { layer = "cmn03_07_cmn_button_equip", input = "CMD_ENTER", command = "CMD_ENTER" },
+    { layer = "cmn03_07_cmn_button_equip", input = "CMD_UP", command = "CMD_FCS_BACK" },
+    { layer = "cmn03_07_cmn_button_equip", input = "CMD_RIGHT", command = "CMD_FCS_NEXT" },  # to the «Player sets» button
+    { layer = "cmn03_07_cmn_button_equip", input = "CMD_BACK", command = "CMD_BACK" },
+    { layer = "cmn03_07_cmn_button_equip", input = "CMD_FUNCL1", command = "CMD_FUNCTION", arg = 0x7342DAD0 },
+    { layer = "cmn03_07_cmn_button_equip", input = "CMD_FUNCR1", command = "CMD_FUNCTION", arg = 0x2AFF2704 },
+    { layer = "cmn03_07_cmn_button_equip", input = "CMD_FUNC1", command = "CMD_FUNCTION", arg = 0xE990E9B8 },
+    { layer = "cmn03_07_cmn_button_equip", input = "CMD_FUNC4", command = "CMD_FUNCTION", arg = 0x440FDBD6 },
+]
+resources = [
+    "#/menu/200_icon/100_num/num_menu01.g4tx",
+    "#/menu/200_icon/100_num/num_menu02.g4tx",
+    "#/menu/200_icon/16_icon_list_tab/<LG>/icon_list_tab.g4tx",
+    "#/menu/100_mainmenu/mainmenu01/mainmenu01_08/mainmenu01_08.g4tx",
+    "#/menu/200_icon/05_icon_rarity/<LG>/icon_rarity.g4tx",
+    "#/menu/200_icon/15_icon_common/icon_common.g4tx",
+    "#/menu/200_icon/15_icon_common2/<LG>/icon_common2.g4tx",
+    "#/menu/00_soccer/soccer11/soccer11_20/soccer11_20.g4tx",
+    "#/menu/200_icon/08_icon_teambuff/<LG>/icon_teambuff.g4tx",
+    "#/menu/200_icon/18_icon_abilearboard/<LG>/icon_abilearboard.g4tx",
+    "#/menu/102_team/team13/team13_05c/team13_05c.g4tx",
+    "#/menu/102_team/team13/team13_16/team13_16.g4tx",
+    "#/menu/200_icon/02_icon_item/icon_item01.g4tx",
+    "#/menu/200_icon/100_num/num_at.g4tx",
+    "#/menu/200_icon/100_num/num_alb.g4tx",
+    "#/menu/200_icon/15_icon_common/<LG>/icon_common.g4tx",
+    "#/menu/00_soccer/soccer11/victoryroaddeluxe_skill_board_halves/victoryroaddeluxe_skill_board_halves.g4tx",  # the Spirit / Mix half plates (Techniques/SkillBoard/Images/skill_board_half_plates)
+    { path = "menu_chara_model_comp", kind = 2 },
+]
+group_base = [
+    { layer = "soccer11_04_chara_status", flags = [0, 1, 1, 0, 1, 0] },
+    { layer = "soccer11_05_equip_status_base", flags = [0, 1, 1, 0, 1, 0] },
+    { layer = "soccer11_06_status_graph_base", flags = [0, 1, 1, 0, 1, 0] },
+    { layer = "soccer11_06_p1_formation_status_graph_param_num", flags = [0, 1, 1, 0, 1, 0] },
+    { layer = "soccer11_07_status_graph", flags = [0, 1, 1, 0, 1, 0] },
+    { layer = "team05_02_equip_info_easy", flags = [0, 1, 1, 0, 1, 0] },
+    { layer = "cmn05_01_cursor", flags = [0, 1, 1, 0, 1, 0] },
+    { layer = "mainmenu90_05_content_guide_line01", flags = [0, 1, 1, 0, 1, 0] },
+    { layer = "team11_01_personal_plate", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "soccer11_16_rpg_attack_defense_param", flags = [0, 0, 0, 0, 1, 0] },
+    { layer = "team11_03_seasonal_player_plate", flags = [0, 1, 1, 0, 1, 0] },
+    { layer = "team05_01_equip_base", flags = [0, 1, 1, 0, 1, 0] },
+    { layer = "team00_01_chara_card", flags = [0, 1, 1, 0, 1, 0] },
+    { layer = "team00_02_chara_card", flags = [0, 1, 1, 0, 1, 0] },
+    { layer = "soccer11_08_equip_list_item", flags = [1, 1, 1, 0, 1, 0] },  # the list rows take the first focus
+    { layer = "mainmenu01_08_chara_3d_shadow", flags = [0, 0, 0, 0, 1, 0] },
+    { layer = "cmn03_07_cmn_button_equip", flags = [0, 1, 1, 0, 1, 0] },
+    { layer = "team02_02_skill_detail_info", flags = [0, 1, 1, 0, 1, 0] },
+    { layer = "team13_26b_open_level_lock", flags = [0, 1, 1, 0, 1, 0] },
+    { layer = "team00_25_p1_build_name", flags = [0, 0, 1, 0, 1, 0] },
+    { layer = "team00_30_aura_keshin_detail_info", flags = [0, 0, 1, 0, 1, 0] },
+    { layer = "team00_30_aura_keshin_armed_detail_info", flags = [0, 0, 1, 0, 1, 0] },
+    { layer = "team00_30_aura_mixi_max_detail_info", flags = [0, 0, 1, 0, 1, 0] },
+    { layer = "team00_30_aura_soul_detail_info", flags = [0, 0, 1, 0, 1, 0] },
+    { layer = "team00_30_aura_kizuna_trans_detail_info", flags = [0, 0, 1, 0, 1, 0] },
+    { layer = "team00_30_aura_awakening_power_detail_info", flags = [0, 0, 1, 0, 1, 0] },
+    { layer = "team00_30_aura_mode_change_detail_info", flags = [0, 0, 1, 0, 1, 0] },
+    { layer = "victoryroaddeluxe_skill_board_row_plate", flags = [0, 0, 1, 0, 1, 0] },
+    { layer = "victoryroaddeluxe_skill_board_use_bar", flags = [0, 0, 1, 0, 1, 0] },
+    { layer = "victoryroaddeluxe_skill_board_use_label", flags = [0, 0, 1, 0, 1, 0] },
+    { layer = "victoryroaddeluxe_skill_board_mix_lock", flags = [0, 0, 1, 0, 1, 0] },
+    { layer = "victoryroaddeluxe_skill_board_move_panel", flags = [0, 0, 1, 0, 1, 0] },
+    { layer = "victoryroaddeluxe_skill_board_move_panel_row", flags = [0, 0, 1, 0, 1, 0] },
+]
+group = [
+    { group = "common", flags = [0, 0], slice = [0, 11] },  # group_base rows 0-10
+    { group = "victoryroaddeluxe_skill_board_menu", flags = [1, 0], slice = [11, 22] },  # group_base rows 11-32
+]
+# The focus: the rows, the footer button and the «Player sets» button beside it, the role medal above the player card
+# (those two layers come from Techniques/SkillBoard/Menus/player_sets.toml), as CharacterReforged's skill table.
+focus_base = [
+    [0x3A06AC3D, 0, 0],  # button
+    [0x3A06AC3D, 0, 0],  # button
+    [0x3A06AC3D, 0, 0],  # button (the «Player sets» button)
+    [0x3A06AC3D, 0, 0],  # button (the role medal)
+]
+focus_group = [
+    { layer = "soccer11_08_equip_list_item", flags = [0, 0, 0], slice = [0, 1] },
+    { layer = "cmn03_07_cmn_button_equip", flags = [0, 0, 0], slice = [1, 1] },
+    { layer = "victoryroaddeluxe_player_sets_button", flags = [0, 0, 0], slice = [2, 1] },
+    { layer = "victoryroaddeluxe_role_medal", flags = [0, 0, 0], slice = [3, 1] },
+]
+shift_base = [
+    ["CMD_FCS_BACK", 0, 0x6540AD8D, 0],  # the first row, Up: the role medal (victoryroaddeluxe_role_medal)
+    ["CMD_FCS_NEXT", -1, 0x1E057607, 0],  # the last move row, Down: the footer button (cmn03_07_cmn_button_equip)
+    ["CMD_FCS_BACK", 0, 0xFD6BC152, -1],  # the footer button, Up: the last list row (soccer11_08_equip_list_item)
+    ["CMD_FCS_NEXT", -1, 0x7A49EB25, 0],  # the footer button, Right: the «Player sets» button (victoryroaddeluxe_player_sets_button)
+    ["CMD_FCS_BACK", 0, 0x1E057607, 0],  # the «Player sets» button, Left: the footer button
+    ["CMD_FCS_MTX_UP", 0, 0xFD6BC152, -1],  # the «Player sets» button, Up: the last list row
+    ["CMD_FCS_NEXT", -1, 0xFD6BC152, 0],  # the role medal, Down: the first row
+    ["CMD_FCS_BACK", 0, 0x1E057607, 0],  # the role medal, Up: the footer button
+]
+shift = [
+    { layer = "soccer11_08_equip_list_item", slice = [0, 2] },
+    { layer = "cmn03_07_cmn_button_equip", slice = [2, 2] },
+    { layer = "victoryroaddeluxe_player_sets_button", slice = [4, 2] },
+    { layer = "victoryroaddeluxe_role_medal", slice = [6, 2] },
+]
+
+# The board base: the retail equipment base on the frozen layout cr_team05_01_skill, with the seven row locators
+# renamed and the detail windows (the move window, the level tab, the move panel and the aura windows) attached after
+# the retail footer button locator.
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_skill_board_base"
+from = "team05_01_equip_base"
+keep_name = true
+remove = [
+    { parameter = "NullLayerName", match = { 1 = 0x107E632D, 2 = 0x5B2BC278, 3 = 0xFD6BC152, 4 = 2 } },
+    { parameter = "NullLayerName", match = { 1 = 0xA25EBF3D, 2 = 0xE90B1E68, 3 = 0xFD6BC152, 4 = 3 } },
+    { parameter = "NullLayerName", match = { 1 = 0x9F3E968D, 2 = 0xD46B37D8, 3 = 0xFD6BC152, 4 = 4 } },
+    { parameter = "NullLayerName", match = { 1 = 0xD89EEC5D, 2 = 0x93CB4D08, 3 = 0xFD6BC152, 4 = 5 } },
+    { parameter = "NullLayerName", match = { 1 = 0x1CBC96E4, 2 = 0x5C3B5618, 3 = 0x119DCCF8, 4 = 0 } },
+]
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team05/team05_01/team05_01.g4pkm" }, values = { 1 = "common/menu/102_team/team05/cr_team05_01_skill/cr_team05_01_skill.g4pkm" } },
+    { parameter = "NullLayerName", match = { 1 = 0x29E9EBF7, 2 = 0x070F650A, 3 = 0xFD6BC152, 4 = 0 }, values = { 1 = 0xB22CDF8C } },
+    { parameter = "NullLayerName", match = { 1 = 0xB0E0BA4D, 2 = 0x9E0634B0, 3 = 0xFD6BC152, 4 = 1 }, values = { 1 = 0xC52BEF1A, 2 = 0x21EB9118 } },
+    { parameter = "NullLayerName", match = { 1 = 0xC7E78ADB, 2 = 0xE9010426, 3 = 0xFD6BC152, 4 = 2 }, values = { 1 = 0x5C22BEA0, 2 = 0x664BEBC8 } },
+    { parameter = "NullLayerName", match = { 1 = 0x59831F78, 2 = 0x77659185, 3 = 0xFD6BC152, 4 = 3 }, values = { 1 = 0x2B258E36, 2 = 0x5B2BC278 } },
+    { parameter = "NullLayerName", match = { 1 = 0x2E842FEE, 2 = 0x0062A113, 3 = 0xFD6BC152, 4 = 4 }, values = { 1 = 0xB5411B95, 2 = 0xE90B1E68 } },
+    { parameter = "NullLayerName", match = { 1 = 0x6ABE304D, 2 = 0x21EB9118, 3 = 0xFD6BC152, 4 = 0 }, values = { 1 = 0xC2462B03, 2 = 0xD46B37D8, 4 = 5 } },
+    { parameter = "NullLayerName", match = { 1 = 0x2D1E4A9D, 2 = 0x664BEBC8, 3 = 0xFD6BC152, 4 = 1 }, values = { 1 = 0x5B4F7AB9, 2 = 0x93CB4D08, 4 = 6 } },
+]
+add = [
+    # the move detail window (team02_02_skill_detail_info) follows the retail footer button locator
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0xCD53FAFA, 0x99189B59, 0x9CA4CC78, 0], after = { parameter = "NullLayerName", match = { 1 = 0x3928F14D, 2 = 0x9711F132, 3 = 0x1E057607, 4 = 0 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0xA7C23368, 0xE11412FB, 0xD9D41C4E, 0], after = { parameter = "NullLayerName", match = { 1 = 0xCD53FAFA, 2 = 0x99189B59, 3 = 0x9CA4CC78, 4 = 0 } } },
+    # the move panel (both instances) shares the detail window joint
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_move_panel01" }, { crc = "_pos_cr_detail01" }, { crc = "victoryroaddeluxe_skill_board_move_panel" }, 0], after = { parameter = "NullLayerName", match = { 1 = 0xA7C23368, 2 = 0xE11412FB, 3 = 0xD9D41C4E, 4 = 0 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_move_panel02" }, { crc = "_pos_cr_detail01" }, { crc = "victoryroaddeluxe_skill_board_move_panel" }, 1], after = { parameter = "NullLayerName", match = { 1 = 0xFF412B67, 2 = 0x99189B59, 3 = 0x93749D72, 4 = 0 } } },
+    # the seven aura detail windows share the detail window joint
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x10B6D2C3, 0x99189B59, 0x9E0726C7, 0], after = { parameter = "NullLayerName", match = { 1 = 0xFF412B67, 2 = 0x99189B59, 3 = 0x93749D72, 4 = 0 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x67B1E255, 0x99189B59, 0x1797F0F4, 0], after = { parameter = "NullLayerName", match = { 1 = 0x10B6D2C3, 2 = 0x99189B59, 3 = 0x9E0726C7, 4 = 0 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0xFEB8B3EF, 0x99189B59, 0xDB4D653F, 0], after = { parameter = "NullLayerName", match = { 1 = 0x67B1E255, 2 = 0x99189B59, 3 = 0x1797F0F4, 4 = 0 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x89BF8379, 0x99189B59, 0x22554BD3, 0], after = { parameter = "NullLayerName", match = { 1 = 0xFEB8B3EF, 2 = 0x99189B59, 3 = 0xDB4D653F, 4 = 0 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x17DB16DA, 0x99189B59, 0xD8B1BB19, 0], after = { parameter = "NullLayerName", match = { 1 = 0x89BF8379, 2 = 0x99189B59, 3 = 0x22554BD3, 4 = 0 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x60DC264C, 0x99189B59, 0x4DD12975, 0], after = { parameter = "NullLayerName", match = { 1 = 0x17DB16DA, 2 = 0x99189B59, 3 = 0xD8B1BB19, 4 = 0 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0xF9D577F6, 0x99189B59, 0xBAA5B8E9, 0], after = { parameter = "NullLayerName", match = { 1 = 0x60DC264C, 2 = 0x99189B59, 3 = 0x4DD12975, 4 = 0 } } },
+]
+
+# The list row is the retail row; instance i carries instance i of the row plate layer and of the Mix half's lock layer
+# on _pos_base01.
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_skill_board_row"
+from = "soccer11_08_equip_list_item"
+add = [
+    { block = "CMenuAttachLocator", parameter = "NullLayerIndexName", values = [0x5A709C12, 0x5A709C12, 0xEB949731], after = { parameter = "NullLayerName", match = { 1 = 0xC57F6A8E, 2 = 0x10D35175, 3 = 0x88DFC83C, 4 = 0 } } },  # 0xEB949731 is the layer victoryroaddeluxe_skill_board_row_plate
+    { block = "CMenuAttachLocator", parameter = "NullLayerIndexName", values = [0x5A709C12, 0x5A709C12, { crc = "victoryroaddeluxe_skill_board_mix_lock" }], after = { parameter = "NullLayerName", match = { 1 = 0xC57F6A8E, 2 = 0x10D35175, 3 = 0x88DFC83C, 4 = 0 } } },
+]
+
+# The move plate of each list row is the retail move plate without its attach and touch blocks.
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_skill_board_row_plate"
+from = "soccer11_09_formation_chara_skill"
+remove_block = [
+    "CMenuAttachLocator",
+    "MenuCollisionSetting",
+]
+set = [
+    { parameter = "DispMaxValue", match = { 1 = 0x8AE3CF4E }, values = { 2 = 999 } },  # the unlock level beside the padlock can be above 99
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/00_soccer/soccer11/soccer11_09/soccer11_09.g4pkm" }, values = { 1 = "common/menu/00_soccer/soccer11/victoryroaddeluxe_skill_board_row_plate/victoryroaddeluxe_skill_board_row_plate.g4pkm" } },
+]
+
+# The Mix half's level lock is its own copy of the move plate, so what other parts hang on the move plates (the shout
+# badge of the BasicQOL part) never reaches the padlock.
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_skill_board_mix_lock"
+from = "soccer11_09_formation_chara_skill"
+remove_block = [
+    "CMenuAttachLocator",
+    "MenuCollisionSetting",
+]
+set = [
+    { parameter = "DispMaxValue", match = { 1 = 0x8AE3CF4E }, values = { 2 = 999 } },  # the unlock level beside the padlock can be above 99
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/00_soccer/soccer11/soccer11_09/soccer11_09.g4pkm" }, values = { 1 = "common/menu/00_soccer/soccer11/victoryroaddeluxe_skill_board_row_plate/victoryroaddeluxe_skill_board_row_plate.g4pkm" } },
+]
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_skill_board_move_detail"
+from = "team02_02_skill_detail_info"
+keep_name = true
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team02/team02_02/team02_02.g4pkm" }, values = { 1 = "common/menu/102_team/team02/victoryroaddeluxe_skill_board_move_detail/victoryroaddeluxe_skill_board_move_detail.g4pkm" } },
+]
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_skill_board_aura_awakening_power_detail"
+from = "team00_30_aura_awakening_power_detail_info"
+keep_name = true
+remove_block = [
+    "CMenuAttachLocator",
+]
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team00/team00_30/team00_30.g4pkm" }, values = { 1 = "common/menu/102_team/team00/cr_team00_30_detail/cr_team00_30_detail.g4pkm" } },
+]
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_skill_board_aura_keshin_armed_detail"
+from = "team00_30_aura_keshin_armed_detail_info"
+keep_name = true
+remove_block = [
+    "CMenuAttachLocator",
+    "MenuListViewArmedChara",
+]
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team00/team00_30/team00_30.g4pkm" }, values = { 1 = "common/menu/102_team/team00/cr_team00_30_detail/cr_team00_30_detail.g4pkm" } },
+]
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_skill_board_aura_keshin_detail"
+from = "team00_30_aura_keshin_detail_info"
+keep_name = true
+remove_block = [
+    "CMenuAttachLocator",
+    "MenuListViewArmedChara",
+]
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team00/team00_30/team00_30.g4pkm" }, values = { 1 = "common/menu/102_team/team00/cr_team00_30_detail/cr_team00_30_detail.g4pkm" } },
+]
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_skill_board_aura_kizuna_trans_detail"
+from = "team00_30_aura_kizuna_trans_detail_info"
+keep_name = true
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team00/team00_30/team00_30.g4pkm" }, values = { 1 = "common/menu/102_team/team00/cr_team00_30_detail/cr_team00_30_detail.g4pkm" } },
+]
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_skill_board_aura_mixi_max_detail"
+from = "team00_30_aura_mixi_max_detail_info"
+keep_name = true
+remove_block = [
+    "CMenuAttachLocator",
+    "MenuListViewArmedChara",
+]
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team00/team00_30/team00_30.g4pkm" }, values = { 1 = "common/menu/102_team/team00/cr_team00_30_detail/cr_team00_30_detail.g4pkm" } },
+]
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_skill_board_aura_mode_change_detail"
+from = "team00_30_aura_mode_change_detail_info"
+keep_name = true
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team00/team00_30/team00_30.g4pkm" }, values = { 1 = "common/menu/102_team/team00/cr_team00_30_detail/cr_team00_30_detail.g4pkm" } },
+]
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_skill_board_aura_soul_detail"
+from = "team00_30_aura_soul_detail_info"
+keep_name = true
+remove_block = [
+    "CMenuAttachLocator",
+]
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team00/team00_30/team00_30.g4pkm" }, values = { 1 = "common/menu/102_team/team00/cr_team00_30_detail/cr_team00_30_detail.g4pkm" } },
+]
+
+# The move panel: the retail move window on the frozen layout cr_ss_hiper_detail (CharacterReforged's skill table), its
+# move row hung on _atc_cr_move01.
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_skill_board_move_panel"
+from = "team02_02_skill_detail_info"
+keep_name = true
+add_block = [
+    { block = "CMenuAttachLocator", after = "CSetupMeshVisible" },
+]
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team02/team02_02/team02_02.g4pkm" }, values = { 1 = "common/menu/102_team/team02/cr_ss_hiper_detail/cr_ss_hiper_detail.g4pkm" } },
+]
+add = [
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_move_panel_row01" }, { crc = "_atc_cr_move01" }, { crc = "victoryroaddeluxe_skill_board_move_panel_row" }, 0] },
+]
+
+# The footer button is the retail equip button on the frozen layout cr_cmn03_07_btn_train, with its own command text:
+# 278 px wide, so it and the «Player sets» button (same object) fill the rows' 564 px span with an 8 px gap, as
+# CharacterReforged's bottom buttons did; the base's _pos_btn_atc01 (x 183) and _pos_btn_atc05 (x 469) centre them.
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_skill_board_footer_button"
+from = "cmn03_07_cmn_button_equip"
+keep_name = true
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/20_cmn/cmn03/cmn03_07/cmn03_07.g4pkm" }, values = { 1 = "common/menu/20_cmn/cmn03/cr_cmn03_07_btn_train/cr_cmn03_07_btn_train.g4pkm" } },
+    { parameter = "_text_cmd01", match = { 1 = 0x21187163 }, values = { 1 = 0x17CA5988 } },
+]
+add = [
+    { block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/20_cmn/cmn03/cmn03_07/cmn03_07.g4tx"], after = { parameter = "SkeletonAnime", match = { 1 = "common/menu/20_cmn/cmn03/cr_cmn03_07_btn_train/cr_cmn03_07_btn_train.g4pkm" } } },
+]
+
+# The frozen built layouts beside this file.
+[[VRFW.Game.File]]
+folder = "cr_team05_01_skill"
+game_path = "menu/102_team/team05/cr_team05_01_skill"
+
+[[VRFW.Game.File]]
+folder = "cr_team00_30_detail"
+game_path = "menu/102_team/team00/cr_team00_30_detail"
+
+[[VRFW.Game.File]]
+folder = "cr_cmn03_07_btn_train"
+game_path = "menu/20_cmn/cmn03/cr_cmn03_07_btn_train"
+
+[[VRFW.Game.File]]
+folder = "cr_ss_hiper_detail"
+game_path = "menu/102_team/team02/cr_ss_hiper_detail"

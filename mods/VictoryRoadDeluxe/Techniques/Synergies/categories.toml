@@ -1,0 +1,98 @@
+type = "VRFW.Synergy"
+schema = 1
+# Synergy categories: each slot takes any category, never two of one (docs/framework/synergy.md §10).
+# Each category is a tab of the synergy screen showing its plate (tab_icon; its _off sprite when unfocused).
+# The two test rows (sf01000010, sf01000020) are in no category; Special is declared empty for now.
+
+[[VRFW.SynergyRules]]
+equip = "distinct_category"
+
+[[VRFW.SynergyCategory]]
+id = "zone"
+order = 1
+name = "VictoryRoadDeluxe.SynergyCategoryZone"
+description = "VictoryRoadDeluxe.SynergyCategoryZoneInfo"
+colour = "#3FAE5A"
+sheet = "#/menu/200_icon/30_icon_synergy/icon_synergy.g4tx"
+plate = "synergy_category_zone"
+plate_active = "synergy_category_zone_active"
+plate_off = "synergy_category_zone_off"
+tab_icon = "synergy_category_zone_tab"
+synergies = [
+    "sp02001", "sp08001", "sf02001", "sf04001", "sf04002", "sf04003", "sf05001", "sf06001",
+    "sf07001", "sf07002", "sf07003", "sf08001", "sf09002", "sf11006", "sp11003", "sf11008", "sf11012",
+]
+
+[[VRFW.SynergyCategory]]
+id = "duel"
+order = 2
+name = "VictoryRoadDeluxe.SynergyCategoryDuel"
+description = "VictoryRoadDeluxe.SynergyCategoryDuelInfo"
+colour = "#D0563F"
+sheet = "#/menu/200_icon/30_icon_synergy/icon_synergy.g4tx"
+plate = "synergy_category_duel"
+plate_active = "synergy_category_duel_active"
+plate_off = "synergy_category_duel_off"
+tab_icon = "synergy_category_duel_tab"
+synergies = [
+    "sp01002", "sp01003", "sp03001", "sp04001", "sp09001", "sp09003", "sf01001", "sf03001",
+    "sf09003", "sf11001", "sf11002", "sf11004", "sp11001", "sp11002", "sp11004",
+]
+
+[[VRFW.SynergyCategory]]
+id = "archetype"
+order = 3
+name = "VictoryRoadDeluxe.SynergyCategoryArchetype"
+description = "VictoryRoadDeluxe.SynergyCategoryArchetypeInfo"
+colour = "#8A5CD0"
+sheet = "#/menu/200_icon/30_icon_synergy/icon_synergy.g4tx"
+plate = "synergy_category_archetype"
+plate_active = "synergy_category_archetype_active"
+plate_off = "synergy_category_archetype_off"
+tab_icon = "synergy_category_archetype_tab"
+synergies = [
+    "sf09001", "sf02002", "sp11005", "sf11003", "sp09002",
+]
+
+[[VRFW.SynergyCategory]]
+id = "resource"
+order = 4
+name = "VictoryRoadDeluxe.SynergyCategoryResource"
+description = "VictoryRoadDeluxe.SynergyCategoryResourceInfo"
+colour = "#E0A526"
+sheet = "#/menu/200_icon/30_icon_synergy/icon_synergy.g4tx"
+plate = "synergy_category_resource"
+plate_active = "synergy_category_resource_active"
+plate_off = "synergy_category_resource_off"
+tab_icon = "synergy_category_resource_tab"
+synergies = [
+    "sp03003", "sp04003", "sp03002", "sp06001", "sp07001",
+]
+
+[[VRFW.SynergyCategory]]
+id = "mixed"
+order = 5
+name = "VictoryRoadDeluxe.SynergyCategoryMixed"
+description = "VictoryRoadDeluxe.SynergyCategoryMixedInfo"
+colour = "#2EA3A8"
+sheet = "#/menu/200_icon/30_icon_synergy/icon_synergy.g4tx"
+plate = "synergy_category_mixed"
+plate_active = "synergy_category_mixed_active"
+plate_off = "synergy_category_mixed_off"
+tab_icon = "synergy_category_mixed_tab"
+synergies = [
+    "sp01001", "sp04002", "sp05001", "sf08002", "sf11007", "sf11009", "sf11010", "sf10001", "sf11005", "sf11011",
+]
+
+[[VRFW.SynergyCategory]]
+id = "special"
+order = 6
+name = "VictoryRoadDeluxe.SynergyCategorySpecial"
+description = "VictoryRoadDeluxe.SynergyCategorySpecialInfo"
+colour = "#D64F9A"
+sheet = "#/menu/200_icon/30_icon_synergy/icon_synergy.g4tx"
+plate = "synergy_category_special"
+plate_active = "synergy_category_special_active"
+plate_off = "synergy_category_special_off"
+tab_icon = "synergy_category_special_tab"
+synergies = []

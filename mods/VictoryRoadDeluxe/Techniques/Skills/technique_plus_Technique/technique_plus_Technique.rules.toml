@@ -1,0 +1,11 @@
+type = "VRFW.Rule.Behaviour"
+read_order = "Talents"
+schema = 1
+
+# Técnica+
+[[add]]
+id = "talent_technique_plus"
+on = "match:actor_tick"
+once_per_match = true
+when = { carries = ["VictoryRoadDeluxe.technique_plus"] }
+do = { set_stat = { stat = "technique", mult = "${config.talents.stat_books.mult}" } }

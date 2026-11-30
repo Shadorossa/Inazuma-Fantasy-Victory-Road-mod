@@ -1,0 +1,11 @@
+# The player page model's form cycle (player_model.lua, op key `tables`): the forms CMND_VRFW_FORM_LIST answers are
+# 0 Normal, 1 Miximax, 2 armour, 3 the miximax's own armour, 4 the Spirit slot's armour with the miximax.
+[forms]
+armour = { 2 = true, 3 = true, 4 = true }   # forms whose model id goes on the menu entry before the chara
+fused = { 1 = true, 3 = true, 4 = true }    # forms that wear the miximax
+slots = { 1 = ["mix"], 2 = ["aura"], 3 = ["mix"], 4 = ["aura", "mix"] }   # the slots a form needs open (level lock)
+switch_sound = { crc = "sy0009" }           # a form change
+cannot_sound = { crc = "sy0003" }           # a press with only level-locked forms
+repeat_frames = 8                           # frames before the key acts again
+# Without a «Cambiar forma» declaration for this menu (BasicQOL off) the key is the screen's R3 row, relayed by the player
+# page block (VictoryRoadDeluxe.on_plate_key, VictoryRoadDeluxe.PLATE_KEY_R3).

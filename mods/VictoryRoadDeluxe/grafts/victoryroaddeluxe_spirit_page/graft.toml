@@ -1,0 +1,29 @@
+# The Spirit page of the player plate (page type 5): the player's Spirit (else his Mix) as one card with its band,
+# portrait, own move, gauges and armour badge; L3 or the chosen form switches between the halves. The page is declared by
+# the Spirit part (mods/VictoryRoadDeluxe/Techniques/Hypertechniques/Spirit/spirit_page), so it exists only while that part is on.
+# Layers: Interface/Menus/Spirit/spirit_page.toml; layout and policy: spirit_page_layout.toml (op key `tables`); the card
+# pieces are the match HUD's (victoryroaddeluxe_spirit_hud/spirit_card.lua). Runs after the player page block (order).
+name = "victoryroaddeluxe_spirit_page"
+mod = "VictoryRoadDeluxe"
+order = 980
+module = "lua_bridge"
+requires = []
+conflicts = []
+wraps = []
+description = "VictoryRoadDeluxe Spirit: the Spirit page of the player plate"
+
+[[files]]
+stem = "personal_plate_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "spirit_page.lua"
+  marker = "victoryroaddeluxe_spirit_page plate"
+  tables = { "@LAYOUT@" = "spirit_page_layout.toml" }
+
+    [files.ops.include]
+    "@SPIRIT_CARD@" = "../victoryroaddeluxe_spirit_hud/spirit_card.lua"
+    "@SPIRIT_PAGE_SLOTS@" = "slots.lua"
+    "@SPIRIT_PAGE_CARD@" = "card.lua"
+    "@SPIRIT_PAGE_WINDOWS@" = "windows.lua"
+    "@SPIRIT_PAGE_FORMS@" = "forms.lua"

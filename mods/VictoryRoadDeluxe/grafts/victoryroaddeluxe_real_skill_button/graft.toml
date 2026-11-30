@@ -1,0 +1,29 @@
+# The real skill draw's card in the two command action menus of a match: in a focus duel a card under «Pase» in its look
+# (owner sketch B, 2026-11-28; caption «Técnica», owner 2026-11-30, the chord RB over A as a column of the active device's glyphs where the retail
+# icon stands; the extra slot VictoryRoadDeluxe.real_skill_draw, Techniques/RealSkill/real_skill_draw.toml), greyed while
+# it cannot be used, with the retail recast gauge filling at its top edge while the team's cooldown runs.
+# Layers: mods/VictoryRoadDeluxe/Techniques/RealSkill/real_skill_button.toml; places and sizes: options.toml [config.real_skill_button].
+name = "victoryroaddeluxe_real_skill_button"
+mod = "VictoryRoadDeluxe"
+order = 110
+module = "lua_bridge"
+requires = []
+conflicts = []
+wraps = ["OnSetupLayer", "SetupBaseCmdInfo", "ResetBaseCmdInfo", "PostStep"]
+description = "VictoryRoadDeluxe: the real skill draw's card «Técnica» under «Pase» in a focus duel"
+
+[[files]]
+stem = "soccer_command_action_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "real_skill_button.lua"
+  marker = "victoryroaddeluxe_real_skill_button"
+
+[[files]]
+stem = "soccer_battle_command_action_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "real_skill_button.lua"
+  marker = "victoryroaddeluxe_real_skill_button"

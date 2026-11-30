@@ -1,0 +1,15 @@
+type = "VRFW.Game.Code"
+read_order = "MoveCard"
+# The move card's data commands (Scripts/move_card.lua), called by the graft victoryroaddeluxe_move_card.
+schema = 2
+
+# (move) -> { count, [i] = { key, text, icon, count, moves = { move id, ... } } }: the technique families that hold the move
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_MOVE_FAMILIES"
+handler = "VictoryRoadDeluxe.MoveCard.Families"
+
+# (move) -> { count, [i] = sentence }: the texts of the technique passive rules that name the move (none while the
+# option row «technique_passives» is off: its rule files are not read)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_MOVE_RULE_TEXTS"
+handler = "VictoryRoadDeluxe.MoveCard.RuleTexts"

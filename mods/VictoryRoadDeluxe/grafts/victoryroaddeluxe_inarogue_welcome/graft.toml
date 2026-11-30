@@ -1,0 +1,20 @@
+# InaRogue › the welcome gacha of the first INAROGUE entry (docs/mods/victoryroaddeluxe-game-modes.md): the retail
+# scene overlay it borrows, inert unless InaRogue's welcome state (CMND_VICTORYROADDELUXE_INAROGUE_WELCOME_STATE, the NUMBER 1) says so.
+#   chara_pack_open_event_menu (the scene overlay): while InaRogue's gold scene ev74_10091 plays (state 1) the orbs are
+#       the drawn players' (GetBustupIconRarityType = the digit of their stars) and the bust-ups the best of them
+name = "victoryroaddeluxe_inarogue_welcome"
+mod = "VictoryRoadDeluxe"
+order = 345
+module = "lua_bridge"
+requires = []
+conflicts = []
+wraps = ["OnInit", "GetBustupIconRarityType", "SetBustupIconCharaId"]
+description = "INAROGUE: the welcome gacha's orbs and bust-ups on the retail scene overlay"
+
+[[files]]
+stem = "chara_pack_open_event_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "irw_scene.lua"
+  marker = "inarogue welcome scene"

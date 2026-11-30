@@ -1,0 +1,33 @@
+type = "VRFW.Rule.Behaviour"
+read_order = "Talents"
+schema = 1
+
+[[add]]
+id = "talent_elemental_charge_wind"
+on = "match:move_power"
+when = { carries = ["VictoryRoadDeluxe.elemental_charge"], element = "wind", move_element = "wind" }
+do = { power_mult = "${config.talents.elemental_charge.power_mult}" }
+
+[[add]]
+id = "talent_elemental_charge_fire"
+on = "match:move_power"
+when = { carries = ["VictoryRoadDeluxe.elemental_charge"], element = "fire", move_element = "fire" }
+do = { power_mult = "${config.talents.elemental_charge.power_mult}" }
+
+[[add]]
+id = "talent_elemental_charge_forest"
+on = "match:move_power"
+when = { carries = ["VictoryRoadDeluxe.elemental_charge"], element = "forest", move_element = "forest" }
+do = { power_mult = "${config.talents.elemental_charge.power_mult}" }
+
+[[add]]
+id = "talent_elemental_charge_mountain"
+on = "match:move_power"
+when = { carries = ["VictoryRoadDeluxe.elemental_charge"], element = "mountain", move_element = "mountain" }
+do = { power_mult = "${config.talents.elemental_charge.power_mult}" }
+
+[[add]]
+id = "talent_elemental_charge_void"
+on = "match:move_power"
+when = { carries = ["VictoryRoadDeluxe.elemental_charge"], element = "void", move_element = "void" }
+do = { power_mult = "${config.talents.elemental_charge.power_mult}" }

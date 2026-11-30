@@ -1,0 +1,67 @@
+# The points HUD's geometry and looks (points_hud.lua; the aura buff row's bars read [frame], [thin_bar] and
+# [looks] too: ../victoryroaddeluxe_points_buff_bar). Lengths are layout units of the 1920 x 1080 screen (y up); times
+# are frames.
+# Layers: mods/VictoryRoadDeluxe/Match/Resources/Menus/points_hud.toml and buff_bar.toml.
+
+# The retail gauge frame _hp_base01 of btl06_13_stamina_gauge at scale 1: its centre, size, visible rows and fill rectangle.
+[frame]
+centre_x = 332
+centre_y = -838
+width = 476
+height = 44
+visible_height = 28
+visible_centre_y = -832
+fill_x = 100
+fill_y = -820
+fill_width = 448
+fill_height = 24
+
+# The thin bar drawn under a player's face: the retail gauge without its label, shrunk to this size, one bar under
+# another every stack_pitch (centre to centre). The bubble bars and the aura buff row's bars share it.
+[thin_bar]
+width = 56
+height = 9
+stack_pitch = 11
+
+# The bars under the controlled player's face bubble.
+[bubble]
+face_scale = 0.82            # the face bubble's scale while the PE part is on (1 = retail)
+face_radius = 56             # the bubble's radius at scale 1
+face_tail = 112              # the length of the bubble's pointer at scale 1
+gap = 4                      # between the bubble's bottom and the first bar's frame
+shine_frames = 40            # frames of one gloss sweep of the PE bar, left to right
+shine_pause = 25             # frames between two sweeps
+shine_alpha = 1
+shine_min = 0.03             # no gloss below this fill
+shine_multiplier = 1.0001    # the PE bar shines while its drain multiplier is above this value
+gloss_frames = 48            # the gloss sprites of the image declaration
+gloss_start = -0.10          # the gloss centre at the first sprite, in shares of the fill
+gloss_end = 1.10             # the gloss centre at the last sprite, in shares of the fill
+sprint_min = 0.004           # no sprint segment shorter than this share of the fill
+rate_step = 0.0005           # the smallest fill change sent to a layer
+parts_asks = 600             # frames the parts command is asked before the PE part counts as off
+
+# The two facing PEG bars of an aura duel (CMND_VRFW_AURA_DUEL_BARS), labelled, at the screen centre.
+[duel]
+bar_width = 300
+bar_height = 20
+gap = 140                    # between the two facing bars (the rival's tag sits in it)
+y = 430                      # the bars' centre above the screen centre
+tag_gap = 2                  # between a tag and its bar's frame
+
+# The looks of the bars: the fill sprite (none keeps the retail fill), the tag sprite and the tag's width over its height.
+# The bubble bars draw no tag; the aura buff row draws the tag as each bar's resource icon on its left
+# (../victoryroaddeluxe_points_buff_bar), one stack slot tall.
+[looks.pe]
+tag = "victoryroaddeluxe_points_pe_tag01"
+tag_aspect = 2.0
+
+[looks.peg]
+fill = "victoryroaddeluxe_points_peg_fill01"
+tag = "victoryroaddeluxe_points_peg_tag01"
+tag_aspect = 2.4285714
+
+[looks.sp]
+fill = "victoryroaddeluxe_points_sp_fill01"
+tag = "victoryroaddeluxe_points_sp_tag01"
+tag_aspect = 2.4285714

@@ -1,0 +1,34 @@
+# Legendary AI of Victory Road Deluxe on the match HUD: the rival difficulty icon above the
+# dash of the scoreboard «0 - 0», the Victory Road mark in the colour of the level (docs/mods/victoryroaddeluxe-legendary-ai.md).
+# The layer victoryroaddeluxe_rival_difficulty_icon (Match/Ai/rival_difficulty_icon.toml) shows the
+# sprite named by the level's value name (CMND_VRFW_OPTION_VALUE_NAME of the row VictoryRoadDeluxe.rival_difficulty,
+# no answer while its switch legendary_ai does not act in the match); hidden online and while the scoreboard is hidden. Place, size,
+# atlas and sprite prefix: [config.rival_difficulty_icon] of VictoryRoadDeluxe's options.toml. Wrapper only (the HUD frame
+# hook, every frame from StepSoccerConstantMenu); nothing at chunk load but globals.
+name = "victoryroaddeluxe_rival_difficulty_icon"
+mod = "VictoryRoadDeluxe"
+order = 330
+module = "lua_bridge"
+requires = []
+conflicts = []
+wraps = ["UpdateScoreboardKeeperHp"]
+description = "Legendary AI: the rival difficulty icon above the scoreboard"
+
+[[files]]
+stem = "soccer_constant_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "rival_difficulty_icon.lua"
+  include = { "@HUD_FRAME@" = "../library/vrfw_hud_frame.lua" }
+  marker = "VictoryRoadDeluxe rival difficulty icon"
+
+# 5v5 / pachanga / battle matches: their HUD is soccer_battle_constant_menu (own script, same include).
+[[files]]
+stem = "soccer_battle_constant_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "rival_difficulty_icon.lua"
+  include = { "@HUD_FRAME@" = "../library/vrfw_hud_frame.lua" }
+  marker = "VictoryRoadDeluxe rival difficulty icon"

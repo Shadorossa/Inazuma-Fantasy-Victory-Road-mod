@@ -1,0 +1,25 @@
+# Victory Road Deluxe move card («Habilidades» list, ability_list_menu): Q / E (pad LT / RT) turn the card between its
+# pages: the description; the passive page (the move's ball / shot / keeper mini-effects from CMND_VRFW_TECHNIQUE_BALL_EFFECT
+# and CMND_VRFW_TECHNIQUE_MINI_FX, and the sentences of the technique passive rules from CMND_VICTORYROADDELUXE_MOVE_RULE_TEXTS);
+# one page per technique family of the move (CMND_VICTORYROADDELUXE_MOVE_FAMILIES; the right stick scrolls a long list).
+# The «Q • • E» row shows one dot per page. With the option row «technique_passives» off the passive data is not read, so
+# the passive page and its dot are gone (owner 2026-11-16); the family pages stay. A screen that draws the card's text
+# itself calls VRFW.ui_plates.hide_card_pages (BasicQOL's «Habilidades» B2): the pages, their dots and the card's quote
+# bar stay off there.
+# Layers and texts: the MoveCard folders (`<kind>/MoveCard/`). Wrappers only (retail runs first); no engine call at load.
+name = "victoryroaddeluxe_move_card"
+mod = "VictoryRoadDeluxe"
+order = 220
+module = ""
+requires = []
+conflicts = []
+wraps = ["UpdateSkillDetailWindow", "OnBack", "OnFunction", "OnChangeFocus", "OnAfterReceiveFilterParam", "CallBackSort"]
+description = "Move card: Q / E (LT / RT) turn its pages: description, ball / shot / keeper mini-effects and technique effects, one page per technique family (right stick scrolls), with page dots"
+
+[[files]]
+stem = "ability_list_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "move_card.lua"
+  marker = "victoryroaddeluxe move card"

@@ -1,0 +1,34 @@
+# Policy of the graft victoryroaddeluxe_direct_candidate_pick: which chapter 4 tryout scenes are not played and what
+# runs in their place. Names are the game's own (events of common/event_cfg/evt, trigger functions of
+# common/gamedata/phase/c04/c04_trigger); docs/plans/mods/victoryroaddeluxe-direct-candidate-pick.md.
+[pick]
+# The VictoryRoadDeluxe row that switches it (options.toml).
+option = "VictoryRoadDeluxe.direct_candidate_pick"
+
+# Cut-scenes marked as seen instead of played, as the game's own event skip does: the interviews (phase 40070), the
+# trial verdict and the walk back (end of phase 40075).
+events = ["ev04_01800", "ev04_01900", "ev04_02000"]
+
+# One-line monologues of the glue event npc_talk_with_only_event_text that are not shown: «Which group should I start
+# with?» (phase 40075) and «Should I decide now, or talk to them again?» (phase 40080).
+texts = ["ev04_01830", "ev04_02100"]
+
+# The cut-scene whose skip stands for the whole tryout.
+tryout_event = "ev04_01800"
+
+# The chapter's own trigger commands of the entry trials, run when the tryout is skipped: one per candidate passed in
+# a trial (the 15 RPG battle results of phase 40075), then the end of each of the three groups' trials.
+trial_triggers = [
+  "RunCmd_Phase22", "RunCmd_Phase23", "RunCmd_Phase24", "RunCmd_Phase25", "RunCmd_Phase26",
+  "RunCmd_Phase27", "RunCmd_Phase28", "RunCmd_Phase29", "RunCmd_Phase30", "RunCmd_Phase31",
+  "RunCmd_Phase32", "RunCmd_Phase33", "RunCmd_Phase34", "RunCmd_Phase35", "RunCmd_Phase36",
+  "RunCmd_Phase39", "RunCmd_Phase43", "RunCmd_Phase47",
+]
+
+# The 15 candidates' presentations (the pick menu's appeal events, phase 40080): marked as seen with the tryout, so
+# the field guide and the pick list show them as watched.
+presentations = [
+  "ev04_02110", "ev04_02115", "ev04_02120", "ev04_02125", "ev04_02130",
+  "ev04_02135", "ev04_02140", "ev04_02145", "ev04_02150", "ev04_02155",
+  "ev04_02160", "ev04_02165", "ev04_02170", "ev04_02175", "ev04_02180",
+]

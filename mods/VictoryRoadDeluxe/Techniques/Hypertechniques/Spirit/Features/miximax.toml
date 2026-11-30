@@ -1,0 +1,64 @@
+type = "VRFW.Game.Code"
+read_order = "Spirit"
+# The miximax pair store and the match fusion queries (Scripts/miximax.lua).
+schema = 2
+
+# (base, partner, move1, move2) -> code (0 = stored and put in the Mix slot; else Scripts/miximax.lua refusal words)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_MIXIMAX_SET"
+handler = "VictoryRoadDeluxe.Miximax.Set"
+
+# (base[, partner]) -> code (0 = that pair, or some saved card when partner is 0, may be stored)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_MIXIMAX_CHECK"
+handler = "VictoryRoadDeluxe.Miximax.Check"
+
+# (base) -> partnerHdl, partnerChara (0 = no miximax)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_MIXIMAX_GET"
+handler = "VictoryRoadDeluxe.Miximax.Get"
+
+# (base): forgets the base's pair
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_MIXIMAX_CLEAR"
+handler = "VictoryRoadDeluxe.Miximax.Clear"
+
+# (card) -> exists, partnerParam, move1, move2, partnerChara, bestMatch, partnerHdl, offText, inactiveLabel, partnerInTeamText, partnerElement: the card's fusion
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_MIXIMAX_FUSION_GET"
+handler = "VictoryRoadDeluxe.Miximax.FusionGet"
+
+# (card) -> ok, favouredMask, g0 .. g8, kind, pe, peFavoured: the stats the running fusion adds
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_MIXIMAX_GAINS"
+handler = "VictoryRoadDeluxe.Miximax.Gains"
+
+# (base, partner, move) -> ok, favouredMask, g0 ..: the stats a new pair would add
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_MIXIMAX_PREVIEW"
+handler = "VictoryRoadDeluxe.Miximax.Preview"
+
+# (base) -> ok, event, map, partnerHdl, finalEvent, effectsOk | false, why: the scene's lists filled with the pair
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_MIXIMAX_SCENE"
+handler = "VictoryRoadDeluxe.Miximax.Scene"
+
+# () -> pending, base, seconds
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_MIXIMAX_SCENE_STATE"
+handler = "VictoryRoadDeluxe.Miximax.SceneState"
+
+# (why)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_MIXIMAX_SCENE_END"
+handler = "VictoryRoadDeluxe.Miximax.SceneEnd"
+
+# (base) -> code, n, allowed, refused: the partner bank pick in one answer (code 0 = some card allowed, else the Set code; the allowed handles and the refused ones with a text of their own packed as 8 hex digits, Pairing.Pick)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_MIXIMAX_CANDIDATES"
+handler = "VictoryRoadDeluxe.Miximax.Candidates"
+
+# (base, partner) -> n, n x (move, allowed): the partner's board rows in row order (empty: 0, 0) and whether the base may learn each by a miximax (the partner bank's move step)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_MIXIMAX_PARTNER_MOVES"
+handler = "VictoryRoadDeluxe.Miximax.PartnerMoves"

@@ -1,0 +1,43 @@
+# INAROGUE: the retail team dock ("Plantilla de equipo") IS the squad screen in the INAROGUE save, INAROGUE's slot
+# (docs/mods/victoryroaddeluxe-game-modes.md §16). Each part inlines ird_common.lua at @COMMON@; active only while INAROGUE's slot is the
+# loaded game. Its wraps go through VRFW.host.wrap (IRD.wrap): around handlers on the framework host, inner to the
+# others, so a later root that redefines the retail functions (Pachangas' dock patch) does not drop them. OnInit
+# claims the dock (VRFW.team_dock.claim "InaRogue"): other mods' dock pages (BasicQOL's team banks) stay off there. Sources mirrored in the scratch repo (the scratch repo's rogue_dock_build.py is the
+# pre-assembler patcher, no longer used).
+name = "victoryroaddeluxe_inarogue_dock"
+mod = "VictoryRoadDeluxe"
+order = 320
+module = "lua_bridge"
+# VRFW.friendly_match = the VRFW's graft pachanga_core (another mod: no build `requires`; the framework's Lua root
+# runs after IF's lua_early root in every menu, and VRFW.friendly_match is only called inside menu callbacks / coroutines).
+requires = []
+conflicts = []
+wraps = []
+description = "INAROGUE squad = retail team dock in INAROGUE's slot: no team switching, INAROGUE players only, points budget before the run"
+
+[[files]]
+stem = "team_dock_formation_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "ird_formation.lua"
+  marker = "inarogue dock"
+  include = { "@COMMON@" = "ird_common.lua" }
+
+[[files]]
+stem = "soccer_team_dock_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "ird_dock.lua"
+  marker = "inarogue dock"
+  include = { "@COMMON@" = "ird_common.lua" }
+
+[[files]]
+stem = "chara_bank_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "ird_bank.lua"
+  marker = "inarogue dock"
+  include = { "@COMMON@" = "ird_common.lua" }

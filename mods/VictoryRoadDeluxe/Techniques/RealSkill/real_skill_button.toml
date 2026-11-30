@@ -1,0 +1,32 @@
+type = "VRFW.Menu"
+read_order = "RealSkill"
+# The real skill draw's button in the match HUD (graft victoryroaddeluxe_real_skill_button; the extra slot
+# Techniques/RealSkill/real_skill_draw.toml), in the look of the retail card «Pase» (owner sketch B, 2026-11-28): a copy of
+# the retail action plate with «Pase»'s plate sprites, the retail recast gauge at its top edge, the caption «Técnica» and the
+# chord as a column of button glyphs (two layers of the Spirit plates' name text object, the retail move-plate font).
+# Places and sizes: options.toml [config.real_skill_button].
+schema = 2
+
+[[VRFW.MenuObject]]
+name = "vrd_real_skill_cmd"
+from = "soccer08_08_focus_battle_base_cmd"
+
+[[VRFW.MenuObject]]
+name = "vrd_real_skill_recast_gauge"
+from = "soccer08_10_p3_recast_gauge"
+
+[[VRFW.MenuPatch]]
+menu = "soccer_command_action_menu"
+add_layer = { name = "vrd_real_skill_cmd", object = "vrd_real_skill_cmd", count = 1, after = "soccer08_08_cmd_act_base_cmd", groups = [{ group = "soccer_command_action_menu", after = "soccer08_17_cancel_guide" }, { group = "soccer_battle_command_action_menu", after = "soccer08_17_cancel_guide" }] }
+
+[[VRFW.MenuPatch]]
+menu = "soccer_command_action_menu"
+add_layer = { name = "vrd_real_skill_recast_gauge", object = "vrd_real_skill_recast_gauge", count = 1, after = "vrd_real_skill_cmd", groups = [{ group = "soccer_command_action_menu", after = "soccer08_17_cancel_guide" }, { group = "soccer_battle_command_action_menu", after = "soccer08_17_cancel_guide" }] }
+
+[[VRFW.MenuPatch]]
+menu = "soccer_command_action_menu"
+add_layer = { name = "vrd_real_skill_caption", object = "cr_transform_name", count = 1, after = "vrd_real_skill_recast_gauge", groups = [{ group = "soccer_command_action_menu", after = "soccer08_17_cancel_guide" }, { group = "soccer_battle_command_action_menu", after = "soccer08_17_cancel_guide" }] }
+
+[[VRFW.MenuPatch]]
+menu = "soccer_command_action_menu"
+add_layer = { name = "vrd_real_skill_glyphs", object = "cr_transform_name", count = 1, after = "vrd_real_skill_caption", groups = [{ group = "soccer_command_action_menu", after = "soccer08_17_cancel_guide" }, { group = "soccer_battle_command_action_menu", after = "soccer08_17_cancel_guide" }] }

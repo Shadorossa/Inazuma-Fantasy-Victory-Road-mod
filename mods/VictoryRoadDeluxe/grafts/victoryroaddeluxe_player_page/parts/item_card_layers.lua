@@ -1,0 +1,251 @@
+-- Player page block (player_page.lua): the item card's added layers, the body, the icon instances and the pager.
+    G.EQ_ICON = @crc:victoryroaddeluxe_item_card_icons@
+    table.insert(G.HOST_LAYERS, G.EQ_ICON)
+    G.icReady = {}
+    G.icRgb = {}                                           -- layer:instance:node -> the forced text colour (nil = none)
+
+    -- The served theme's palette colour `key` as 0xRRGGBB, nil without a served theme.
+    function G.item_card_theme_rgb(key)
+      if key == nil then
+        return nil
+      end
+      local r, g, b = VRFW.host.command(@crc:CMND_VRFW_THEME_COLOR@, key)
+      if type(r) ~= "number" or type(g) ~= "number" or type(b) ~= "number" then
+        return nil
+      end
+      return r * 65536 + g * 256 + b
+    end
+    -- The ready-key of a layer instance.
+    local function ReadyKey(l, k)
+      return l .. ":" .. k
+    end
+
+    G.EQ_ICON_MESHES = {@crc:_win_item01@, @crc:_win_item_base01@, @crc:_icon_item_dmy01@, @crc:_icon_item_dmy02@,
+      @crc:_icon_position_dmy01@, @crc:_icon_position_dmy02@, @crc:_base_equip01@, @crc:_gtxt_equip01@,
+      @crc:_num_equip_dmy01@, @crc:_base_have01@, @crc:_icon_have01@, @crc:_num_have_dmy01@, @crc:_item_chr_base01@,
+      @crc:_item_chr_dmy01@}
+    G.EQ_ICON_TEXTS = {@crc:_text_item01@, @crc:_text_parameter01@}
+    G.EQ_ICON_PRIMS = {3974820126, 3334923667}           -- the card's E / stock numbers
+    local M_SLOT, M_ITEM = @crc:_win_item_base01@, @crc:_icon_item_dmy01@
+
+    -- Shows icon instance `k` at (x, y) as a text, a sprite, a position badge, a slot icon or an item icon.
+    local function IconSlot(k, x, y, kind, value, worn, scale)
+      scale = scale or 1
+      local L, S = G.EQ_ICON, IC.set_icons
+      if not Ready(L, k) then
+        G.icReady[ReadyKey(L, k)] = nil
+        return false
+      end
+      if not G.icReady[ReadyKey(L, k)] then
+        G.icReady[ReadyKey(L, k)] = true
+        for _, m in ipairs(G.EQ_ICON_MESHES) do
+          Cmd(C.MESH, L, m, false, k)
+        end
+        for _, t in ipairs(G.EQ_ICON_TEXTS) do
+          Cmd(C.TEXT_VIS, L, t, false, k)
+          G.icRgb[ReadyKey(L, k) .. ":" .. t] = nil        -- a fresh instance wears its style's own colour
+        end
+        for _, p in ipairs(G.EQ_ICON_PRIMS) do
+          Cmd(VRFW.commands.PRIM_VISIBLE, L, k, p, false)
+        end
+        Cmd(C.NODE_POS, L, k, IC.base, 0, 0)
+        Cmd(C.NODE_POS, L, k, IC.base, 1, 0)
+      end
+      Cmd(C.MESH, L, M_SLOT, false, k)
+      Cmd(C.MESH, L, M_ITEM, false, k)
+      for _, t in ipairs(G.EQ_ICON_TEXTS) do
+        Cmd(C.TEXT_VIS, L, t, false, k)
+      end
+      local E = IC.effect
+      local under, over = E.prio_under, E.prio_over
+      if G.icPrioBase ~= nil then
+        under, over = G.icPrioBase + 2, G.icPrioBase + 4
+      end
+      Cmd(@crc:CMND_SET_DRAW_PRIORITY@, L, k, (type(value) == "table" and value.under) and under or over, true)
+      if kind == "text" then
+        -- The text centred vertically on y.
+        local st = E.styles[value.style] or E.styles.white
+        local sc = value.scale or 1
+        Cmd(C.SCALE, L, sc, sc, 1, k)
+        local top = y - st.box_h * sc / 2 + (st.dy or 0) * sc
+        Cmd(C.POS, L, x - st.at[1] * sc, -top - st.at[2] * sc, 0, k)
+        Cmd(C.SET_TEXT, L, st.node, value.text, k)
+        -- value.rgb (0xRRGGBB): the whole text's colour; nil = the style's own (set again only when it changes)
+        local ck = ReadyKey(L, k) .. ":" .. st.node
+        if G.icRgb[ck] ~= value.rgb then
+          G.icRgb[ck] = value.rgb
+          Cmd(VRFW.commands.TEXT_COLOUR, L, k, st.node, value.rgb ~= nil, value.rgb or 0)
+        end
+        Cmd(C.TEXT_VIS, L, st.node, true, k)
+        Cmd(C.VIS, L, k, true)
+        return true
+      end
+      Cmd(C.SCALE, L, 1, 1, 1, k)
+      Cmd(C.POS, L, x, -y, 0, k)
+      if kind == "sprite" then
+        Cmd(VRFW.commands.SET_SPRITE, L, value[1], value[2], S.slot_swap, 0, k)
+        Cmd(C.NODE_POS, L, k, M_SLOT, 0, 0)
+        Cmd(C.NODE_POS, L, k, M_SLOT, 1, 0)
+        Cmd(C.NODE_SCALE, L, k, M_SLOT, value[3], value[4])
+        Cmd(C.MESH, L, M_SLOT, true, k)
+        Cmd(C.VIS, L, k, true)
+        return true
+      end
+      if kind == "slot" then
+        local atlas, sprite = S.slot_atlas, S.slot_sprites[value]
+        if worn then
+          atlas, sprite = S.worn_atlas, S.slot_worn_sprites[value]
+        end
+        Cmd(VRFW.commands.SET_SPRITE, L, atlas, sprite, S.slot_swap, 0, k)
+        Cmd(C.NODE_POS, L, k, M_SLOT, 0, 0)
+        Cmd(C.NODE_POS, L, k, M_SLOT, 1, 0)
+        Cmd(C.NODE_SCALE, L, k, M_SLOT, S.slot_size[1] * scale, S.slot_size[2] * scale)
+        Cmd(C.MESH, L, M_SLOT, true, k)
+      else
+        local n = S.size * scale
+        VRFW.host.menu_command(IC.commands.item_icon, L, k, M_ITEM, @crc:icon_item_dmy01@, value)
+        Cmd(C.NODE_POS, L, k, M_ITEM, 0, 0)
+        Cmd(C.NODE_POS, L, k, M_ITEM, 1, 0)
+        Cmd(C.NODE_SCALE, L, k, M_ITEM, n, n)
+        Cmd(C.MESH, L, M_ITEM, true, k)
+      end
+      Cmd(C.VIS, L, k, true)
+      return true
+    end
+    G.item_card_icon_slot = IconSlot
+
+    -- The pager's layers: the page dots and, on the item-only screens, the page guide pill.
+    G.EQ_DOTS = @crc:victoryroaddeluxe_item_card_dots@
+    table.insert(G.HOST_LAYERS, G.EQ_DOTS)
+    G.EQ_YPAGE = @crc:victoryroaddeluxe_item_card_page_guide@
+    if IC.pager ~= nil and IC.pager.style == "ycycle" then
+      table.insert(G.HOST_LAYERS, G.EQ_YPAGE)
+    end
+    PlayerPageWrap("OnSetupLayer", function(orig)
+      return function(a1, a2, ...)
+        local r = Pack(orig(a1, a2, ...))
+        if a1 == G.EQ_ICON or a1 == G.EQ_DOTS or a1 == G.EQ_YPAGE then
+          Cmd(C.VIS, a1, a2 or 0, false)
+          G.icReady[ReadyKey(a1, a2 or 0)] = nil   -- a new instance (a group opened again): its meshes set up again
+        end
+        return table.unpack(r, 1, r.n)
+      end
+    end)
+
+    -- Shows the pager for `n` pages (hidden below two); false while its layers load.
+    function G.item_card_pager(n)
+      if G.icPager == nil and type(VRFW.pager) == "table" and type(VRFW.pager.new) == "function" then
+        G.icPager = VRFW.pager.new({layer = G.EQ_DOTS, name = "item card", style = IC.pager.style, guide = G.EQ_YPAGE,
+          prio = G.icPrioBase ~= nil and G.icPrioBase + 6 or nil, reopen = function()
+            return not G.hostShut
+          end})
+      end
+      local R = G.icPager
+      if R == nil then
+        return true
+      end
+      if n == nil or n < 2 then
+        R:hide()
+        return true
+      end
+      local nextPage = G.icPage % n + 1
+      local placed = R:show(n, G.icPage, IC.pager.at[1], -IC.pager.at[2], G.icPageNames ~= nil and G.icPageNames[nextPage] or nil)
+      -- A card placed elsewhere than the object's layout moves the guide pill with it.
+      if placed and IC.pager.pill_shift ~= nil then
+        Cmd(C.POS, G.EQ_YPAGE, IC.pager.pill_shift[1], IC.pager.pill_shift[2], 0, 0)
+        if G.icPrioBase ~= nil then
+          Cmd(@crc:CMND_SET_DRAW_PRIORITY@, G.EQ_YPAGE, 0, G.icPrioBase + 6, true)
+        end
+      end
+      return placed
+    end
+
+    -- The set page's slot icons and pieces, left to right and centred, from icon instance `used` on.
+    local function SetIcons(used, done)
+      local S = IC.set_icons
+      local rect = G.item_card_rect()
+      local groups, width = {}, 0
+      for slot = 1, #S.slot_sprites do
+        local pieces = G.icSet.rows[slot]
+        if pieces ~= nil and #pieces > 0 then
+          groups[#groups + 1] = {slot = slot, pieces = pieces}
+          width = width + S.slot_size[1] + #pieces * (S.gap + S.size)
+        end
+      end
+      width = width + math.max(0, #groups - 1) * S.group_gap
+      local room = (rect[3] - rect[1]) - 2 * S.margin
+      local f = width > 0 and math.min(1, room / width) or 1
+      local x = rect[1] + ((rect[3] - rect[1]) - width * f) / 2
+      local P = IC.paged
+      local cy = rect[2] + (S.row_cy or ((P.first_row + (P.first_row + (P.max_rows - 1) * P.row_pitch)) / 2))
+      local top = cy - S.size * f / 2
+      local limit = S.page_instances or S.instances
+      for _, grp in ipairs(groups) do
+        if used < limit then
+          done = IconSlot(used, x, top, "slot", grp.slot, G.icSet.worn[grp.slot] == true, f) and done
+          used = used + 1
+        end
+        x = x + S.slot_size[1] * f
+        for _, it in ipairs(grp.pieces) do
+          x = x + S.gap * f
+          if used < limit then
+            done = IconSlot(used, x, top, "item", it[1], it[2], f) and done
+            used = used + 1
+          end
+          x = x + S.size * f
+        end
+        x = x + S.group_gap * f
+      end
+      return used, done
+    end
+
+    -- Draws the shown page's icons (texts, the effect chips, the set grid) and the pager; false while a layer loads.
+    function G.item_card_page_icons()
+      if G.hostShut then
+        return true                            -- the host menu closes: nothing of ours opens again
+      end
+      local L, S = G.EQ_ICON, IC.set_icons
+      if not Exists(L) then
+        return true
+      end
+      local limit = S.page_instances or S.instances
+      local used, done = 0, true
+      local shown = G.item_card_on() and #G.icPages > 0 and Exists(IC.layer) and Cmd(C.IS_VIS, IC.layer, 0) == true
+      local function Draw(items)
+        for _, it in ipairs(items or {}) do
+          if used < limit then
+            done = IconSlot(used, it.x, it.y, it.kind, it.value) and done
+            used = used + 1
+          end
+        end
+      end
+      if shown and (IC.text_on_icons or G.icStatPage ~= nil) then
+        local okT, items = pcall(G.item_card_text_items, G.item_card_rect())
+        Draw(okT and items or nil)
+      end
+      if shown and G.icEffect ~= nil and G.icEffectPage ~= nil and G.icPage == G.icEffectPage then
+        local okI, items = pcall(G.item_card_effect_items, G.item_card_rect())
+        Draw(okI and items or nil)
+      end
+      if shown and G.icSetPage ~= nil and G.icPage == G.icSetPage and type(G.icSet) == "table" then
+        used, done = SetIcons(used, done)
+      end
+      for k = used, limit - 1 do
+        if Cmd(C.IS_OPEN, L, k) == true then
+          Cmd(C.VIS, L, k, false)
+        end
+      end
+      if not G.item_card_pager(shown and #G.icPages or nil) then
+        done = false
+      end
+      if not done then
+        G.itemCardPending = true
+      end
+      return done
+    end
+
+    -- The width in px of `text` in the card's bonus box (CMND_GET_MENU_TEXT_RECT_SIZE), nil without an answer.
+    function G.item_card_text_width(text)
+      local w = tonumber((VRFW.host.menu_command(@crc:CMND_GET_MENU_TEXT_RECT_SIZE@, IC.layer, 0, @crc:_text_parameter01@, text)))
+      return (w ~= nil and w > 0) and w or nil
+    end

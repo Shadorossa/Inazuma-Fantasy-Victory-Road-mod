@@ -1,0 +1,11 @@
+type = "VRFW.Rule.Behaviour"
+read_order = "Talents"
+schema = 1
+
+# Defensa+
+[[add]]
+id = "talent_block_plus"
+on = "match:actor_tick"
+once_per_match = true
+when = { carries = ["VictoryRoadDeluxe.block_plus"] }
+do = { set_stat = { stat = "pressure", mult = "${config.talents.stat_books.mult}" } }

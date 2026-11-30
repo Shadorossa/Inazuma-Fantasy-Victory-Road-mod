@@ -1,0 +1,12 @@
+type = "VRFW.Rule.Behaviour"
+read_order = "Talents"
+if_option = "stamina_points"
+schema = 1
+
+# PE+
+[[add]]
+id = "talent_max_pe_plus"
+on = "match:actor_tick"
+cooldown_s = 1
+when = { carries = ["VictoryRoadDeluxe.max_pe_plus"] }
+do = { resource_max = { key = "VRFW.stamina", mult = "${config.talents.stat_books.mult}" } }

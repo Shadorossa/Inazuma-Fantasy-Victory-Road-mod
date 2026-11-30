@@ -1,0 +1,79 @@
+# VictoryRoadDeluxe's skill board victoryroaddeluxe_skill_board_menu (a new screen; its layers are Interface/Menus/SkillBoard/menu.toml,
+# its texts Framework/Texts/SkillBoard/skill_board.toml, its runtime the CMND_VICTORYROADDELUXE_BOARD_* commands). Every opener of the
+# retail board reaches it through the redirect of Interface/Menus/Redirects/skill_board.toml. Nothing at chunk load but definitions.
+name = "victoryroaddeluxe_skill_board"
+mod = "VictoryRoadDeluxe"
+order = 100
+module = "lua_bridge"
+requires = []
+conflicts = []
+wraps = []
+description = "VictoryRoadDeluxe skill board: the screen victoryroaddeluxe_skill_board_menu"
+
+[[files]]
+path = "common/script/lua/menu/victoryroaddeluxe_skill_board_menu.lua.bin"
+
+  [[files.ops]]
+  type = "new_file"
+  source = "skill_board_menu.lua"
+  crc = "at"          # @crc:VictoryRoadDeluxe.SkillBoard*@ = menu_text rows of Framework/Texts/SkillBoard/skill_board.toml
+  # The detail layout, and the slot kinds of the Spirit / Mix halves (the Spirit page's own table).
+  tables = { "@SKILL_BOARD_LAYOUT@" = "skill_board_layout.toml", "@PLAYER_SETS_LAYOUT@" = "player_sets_layout.toml", "@TRAINING_MODE_LAYOUT@" = "training_mode_layout.toml", "@STATUS_HIDDEN@" = "skill_board_layout.toml#status", "@BASE_HIDDEN@" = "skill_board_layout.toml#base", "@HEADER@" = "skill_board_layout.toml#header", "@SPIRIT_SLOT_KINDS@" = "../victoryroaddeluxe_spirit_page/spirit_page_layout.toml#slot_kinds" }
+  # The screen's parts, spliced in the order the frame names them.
+  [files.ops.include]
+  "@PART_DETAIL@" = "parts/detail.lua"
+  "@PART_BOARD@" = "parts/board.lua"
+  "@PART_HOST@" = "parts/host.lua"
+  "@PART_SPIRIT@" = "parts/spirit.lua"
+  "@PART_MIXIMAX_SCENE@" = "parts/miximax_scene.lua"
+  "@PART_SPIRIT_ROW@" = "parts/spirit_row.lua"
+  "@PART_SPIRIT_PANEL@" = "parts/spirit_panel.lua"
+  "@PART_SET_LIST@" = "parts/set_list.lua"
+  "@PART_PLAYER_SETS@" = "parts/player_sets.lua"
+  "@PART_SET_PREVIEW@" = "parts/set_preview.lua"
+  "@PART_ROLE_MEDAL@" = "parts/role_medal.lua"
+  "@PART_KEY_HINTS@" = "parts/key_hints.lua"
+  "@PART_CARD_SKIN_BUTTON@" = "parts/card_skin_button.lua"
+  "@PART_TRAINING_MODE@" = "parts/training_mode.lua"
+  "@SPIRIT_CARD@" = "../victoryroaddeluxe_spirit_hud/spirit_card.lua"
+
+# The screen's fingerprint: the loader finds the screen's VM by the global function the frame defines, so the
+# screen's patch files run in that VM whatever other script is read beside it. The hook file declares the screen as a
+# framework host.
+[[hooks]]
+stem = "victoryroaddeluxe_skill_board_menu"
+source = "host_declaration.lua"
+require = ["VictoryRoadDeluxe_skill_board_menu_screen"]
+
+# The right page: the player page block (graft victoryroaddeluxe_player_page) with this screen as its host, a hook file
+# of the screen's VM since the screen has no retail original; the block's include pieces after it (its own placeholders).
+[[hooks]]
+stem = "victoryroaddeluxe_skill_board_menu"
+source = "player_page_hook.lua"
+require = ["VictoryRoadDeluxe_skill_board_menu_screen"]
+tables = { "@PLAYER_PAGE_HOST@" = "skill_board_layout.toml#player_page", "@RADAR@" = "skill_board_layout.toml#radar", "@CHART_NUMBERS@" = "../victoryroaddeluxe_player_page/player_page_layout.toml#chart_numbers" }
+
+  [hooks.include]
+  "@PLAYER_PAGE@" = "../victoryroaddeluxe_player_page/player_page.lua"
+  "@COMMON@" = "../victoryroaddeluxe_player_page/player_page_common.lua"
+  "@HOST@" = "host_player_page.lua"
+  "@PP_BAND@" = "../victoryroaddeluxe_player_page/parts/band.lua"
+  "@PP_DOTS@" = "../victoryroaddeluxe_player_page/parts/dots.lua"
+  "@PP_MOVES@" = "../victoryroaddeluxe_player_page/parts/moves.lua"
+  "@PP_MOD_PAGES@" = "../victoryroaddeluxe_player_page/parts/mod_pages.lua"
+  "@PP_PASSIVES@" = "../victoryroaddeluxe_player_page/parts/passives.lua"
+  "@PP_HOST_CHART@" = "../victoryroaddeluxe_player_page/parts/host_chart.lua"
+  "@PP_EMPTY_EQUIPMENT@" = "../victoryroaddeluxe_player_page/parts/empty_equipment.lua"
+  "@PP_STAT_ROWS@" = "../victoryroaddeluxe_player_page/parts/stat_rows.lua"
+  "@PP_DECOR@" = "../victoryroaddeluxe_player_page/parts/decor.lua"
+  "@PP_GAUGE_COPIES@" = "../victoryroaddeluxe_player_page/parts/gauge_copies.lua"
+  "@PP_POINTER@" = "../victoryroaddeluxe_player_page/parts/pointer.lua"
+  "@PP_FORMS@" = "../victoryroaddeluxe_player_page/parts/forms.lua"
+  "@PP_STAT_RADAR@" = "../victoryroaddeluxe_player_page/parts/stat_radar.lua"
+  "@PP_OWN_PASSIVE_CARD@" = "../victoryroaddeluxe_player_page/parts/own_passive_card.lua"
+  "@PP_OWN_PASSIVE_LEVELS@" = "../victoryroaddeluxe_player_page/parts/own_passive_levels.lua"
+  "@PP_ITEM_CARD@" = "../victoryroaddeluxe_player_page/parts/item_card.lua"
+  "@PP_ITEM_CARD_LAYERS@" = "../victoryroaddeluxe_player_page/parts/item_card_layers.lua"
+  "@PP_ITEM_CARD_EFFECT@" = "../victoryroaddeluxe_player_page/parts/item_card_effect.lua"
+  "@PP_ITEM_CARD_STAT_ROWS@" = "../victoryroaddeluxe_player_page/parts/item_card_stat_rows.lua"
+  "@PP_ITEM_CARD_SHOW@" = "../victoryroaddeluxe_player_page/parts/item_card_show.lua"

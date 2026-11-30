@@ -1,0 +1,26 @@
+type = "VRFW.Image"
+read_order = "Spirit"
+# The partner plates of the Mix pairs on the bank cards (Menus/partner_badge.toml): the miximax plate and the change mode
+# plate, each the size of the retail kizuna plate quad (built pictures: tools/VictoryRoadDeluxe/spirit_frozen_assets.tsv).
+schema = 1
+
+[[VRFW.ImageTexture]]
+atlas = "#/menu/102_team/victoryroaddeluxe_own/victoryroaddeluxe_partner_badges.g4tx"
+id = "victoryroaddeluxe_partner_badges"
+size = [160, 108]
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/102_team/victoryroaddeluxe_own/victoryroaddeluxe_partner_badges.g4tx"
+id = "victoryroaddeluxe_miximax_partner_badge"
+texture = "victoryroaddeluxe_partner_badges"
+x = 0
+y = 0
+png = "victoryroaddeluxe_miximax_partner_badge.png"
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/102_team/victoryroaddeluxe_own/victoryroaddeluxe_partner_badges.g4tx"
+id = "victoryroaddeluxe_change_partner_badge"
+texture = "victoryroaddeluxe_partner_badges"
+x = 0
+y = 56
+png = "victoryroaddeluxe_change_partner_badge.png"

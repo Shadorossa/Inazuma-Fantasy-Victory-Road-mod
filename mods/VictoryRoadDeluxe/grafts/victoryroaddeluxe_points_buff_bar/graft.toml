@@ -1,0 +1,25 @@
+# Victory Road Deluxe points HUD, aura buff row: hung under the player icon of each aura entry
+# (soccer_team_buff_icon_list_menu), stacked, the PE bar while his miximax runs (CMND_VICTORYROADDELUXE_POINTS_STAMINA)
+# and the PEG bar while his PEG pool runs (keshin or armour; the SP look for a totem; CMND_VICTORYROADDELUXE_POINTS_PEG),
+# each with the icon of its resource (PE, PEG or SP) on its left, icon and bar as wide as the face plate; while the PEG
+# or SP bar shows, the entry's aura ring on the icon's corner is hidden. A pool not running, or its part off (the command
+# answers false), draws nothing. Layers: mods/VictoryRoadDeluxe/Match/Resources/Menus/buff_bar.toml; data: buff_bar.toml
+# and the points HUD looks.
+name = "victoryroaddeluxe_points_buff_bar"
+mod = "VictoryRoadDeluxe"
+order = 870
+module = "lua_bridge"
+requires = []
+conflicts = []
+wraps = ["Step"]
+description = "Victory Road Deluxe points: the PE (miximax) and PEG bars, each with its resource icon, under each aura entry of the buff row"
+
+[[files]]
+stem = "soccer_team_buff_icon_list_menu"
+
+  [[files.ops]]
+  type = "bytecode_child"
+  source = "buff_bar.lua"
+  marker = "victoryroaddeluxe points buff bar"
+  include = { "@UPV@" = "../library/vrfw_upvalues.lua" }
+  tables = { "@BAR@" = "buff_bar.toml#bar", "@FRAME@" = "../victoryroaddeluxe_points_hud/points_hud.toml#frame", "@THIN@" = "../victoryroaddeluxe_points_hud/points_hud.toml#thin_bar", "@LOOKS@" = "../victoryroaddeluxe_points_hud/points_hud.toml#looks" }

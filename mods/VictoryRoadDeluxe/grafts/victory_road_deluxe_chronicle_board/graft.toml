@@ -1,0 +1,51 @@
+# Victory Road Deluxe, Chronicle part: the Chronicle board keeps only the Chronicle battle and the Heroic battle of each team
+# (docs/plans/mods/victoryroaddeluxe-chronicle-port.md). HOOK files of VRFW's two board scripts (graft route_board,
+# docs/framework/route-board.md section 3) and one block appended to the team list script (wrappers of three retail globals);
+# nothing runs at chunk load but definitions, wrapper assignments and VRFW.host registrations.
+#   chronicle_board_hooks.lua    vs_route_town_menu: a Chronicle win of a normal piece also counts as its route-unlock clear
+#                                (difficulty 2: story trigger 506, neighbours, gate keys, trigger 507), the Heroic battle (4)
+#                                opens with it, old saves get the Heroic battle of every piece whose Chronicle battle they won,
+#                                the board's clear dots show only the difficulties that exist (an orb bar, chronicle_orb_bar.lua)
+#   chronicle_command_hooks.lua  vs_route_town_command_select_menu: the battle-kind rows that exist (normal piece: Chronicle,
+#                                Heroic; gate piece: its gate battle), the Deluxe battle folded into the Heroic row or the
+#                                gate battle's row (the [config.deluxe_fold] toggle key swaps it once that battle is won;
+#                                the row opens on the Deluxe battle once that is won), each ranked row's hexagon, the «MY TEAM» panel cut to
+#                                those rows, under them the active team's line-up and the team dock row
+#                                (chronicle_lineup.lua, Interface/Menus/team_lineup.toml)
+#   chronicle_list_menu.lua      vs_route_town_list_menu (no framework host there: wrappers appended to the script): each team
+#                                row's orb bar, the info window's battle-kind rows (the Deluxe battle folded) and its height
+#   chronicle_orb_bar.lua        the orb bar (shared by the board, the team list and the command menu, included in all three)
+#                                and the fold badge of every normal piece, won or not, the mods' route nodes too: one pill
+#                                under the Chronicle orb and one rank hexagon (the Heroic battle's best rank, the Deluxe
+#                                battle's once it is won; VRFW.route_rank, [config.board_node_badge]); a chain node shows its
+#                                chain's average rank in one hexagon instead
+#   chronicle_lineup.lua         the team line-up band of the command menu (included in chronicle_command_hooks.lua)
+# Which difficulties exist is the part's data ([defaults.match_difficulty] of options.toml, read through
+# VRFW.match_difficulty); levels, rewards and the heroic player rules are team data (Teams/Chronicle/heroic.toml).
+name = "victory_road_deluxe_chronicle_board"
+mod = "VictoryRoadDeluxe"
+order = 155
+module = ""
+requires = []
+conflicts = []
+wraps = ["UpdateItem", "SetInfoWindowClassName", "OpenCloseInfoWindow"]
+description = "Victory Road Deluxe, Chronicle part: only the Chronicle and Heroic battles on the Chronicle board (the Chronicle win opens the route)"
+
+[[hooks]]
+stem = "vs_route_town_menu"
+source = "chronicle_board_hooks.lua"
+include = { "@ORB_BAR@" = "chronicle_orb_bar.lua" }
+
+[[hooks]]
+stem = "vs_route_town_command_select_menu"
+source = "chronicle_command_hooks.lua"
+include = { "@LINEUP@" = "chronicle_lineup.lua", "@ORB_BAR@" = "chronicle_orb_bar.lua" }
+
+[[files]]
+stem = "vs_route_town_list_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "chronicle_list_menu.lua"
+  marker = "chronicle_deluxe_list"
+  include = { "@ORB_BAR@" = "chronicle_orb_bar.lua" }

@@ -1,0 +1,36 @@
+type = "VRFW.Image"
+read_order = "Spirit"
+# The sprites of the totem reel's carousel (Menus/totem_reel): the card plate (light grey with a white rim, tinted with the
+# totem's element colour) and the level diamonds that count and that do not (built picture:
+# tools/VictoryRoadDeluxe/spirit_frozen_assets.tsv).
+schema = 1
+
+[[VRFW.ImageTexture]]
+atlas = "#/menu/02_btl/victoryroaddeluxe_totem_reel/victoryroaddeluxe_totem_reel.g4tx"
+id = "victoryroaddeluxe_totem_reel"
+size = [512, 256]
+png = "totem_reel.png"
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/02_btl/victoryroaddeluxe_totem_reel/victoryroaddeluxe_totem_reel.g4tx"
+id = "victoryroaddeluxe_totem_reel_plate"
+texture = "victoryroaddeluxe_totem_reel"
+x = 4
+y = 4
+size = [448, 120]
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/02_btl/victoryroaddeluxe_totem_reel/victoryroaddeluxe_totem_reel.g4tx"
+id = "victoryroaddeluxe_totem_reel_level_on"
+texture = "victoryroaddeluxe_totem_reel"
+x = 460
+y = 4
+size = [32, 32]
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/02_btl/victoryroaddeluxe_totem_reel/victoryroaddeluxe_totem_reel.g4tx"
+id = "victoryroaddeluxe_totem_reel_level_off"
+texture = "victoryroaddeluxe_totem_reel"
+x = 460
+y = 40
+size = [32, 32]

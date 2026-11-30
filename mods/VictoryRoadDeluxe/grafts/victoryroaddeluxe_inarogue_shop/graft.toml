@@ -1,0 +1,29 @@
+# INAROGUE «Tienda» and Rogue points (docs/mods/victoryroaddeluxe-game-modes.md): the new menu inarogue_shop_menu (screen
+# menus\rogue_shop.toml of VictoryRoadDeluxe; art the scratch repo's rogue_shop_build.py; avatar catalogue rogue\avatars.toml
+# from the scratch repo's rogue_avatars_build.py) and, appended to inarogue_menu, the hook of its «Tienda» tile
+# (VictoryRoadDeluxe.InaRogue.shop_extra.shop) and the hand-over of the run's Rogue points to the INAROGUE save's bag (VictoryRoadDeluxe.InaRogue.rewards_flush before the
+# map / after a match / when the shop opens).
+name = "victoryroaddeluxe_inarogue_shop"
+mod = "VictoryRoadDeluxe"
+order = 310
+module = "lua_bridge"
+requires = ["victoryroaddeluxe_inarogue"]
+conflicts = []
+wraps = []
+description = "INAROGUE «Tienda» (inarogue_shop_menu: tabs, avatars hex panel) + Rogue points hand-over"
+
+[[files]]
+path = "common/script/lua/menu/inarogue_shop_menu.lua.bin"
+
+  [[files.ops]]
+  type = "new_file"
+  source = "inarogue_shop_menu.lua"
+  vars = { "@MENU_FILE@" = "inarogue_shop_menu" }   # --@lib vrfw_menu_kit.lua#StartCo
+
+[[files]]
+path = "common/script/lua/menu/inarogue_menu.lua.bin"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "irm_shop.lua"
+  marker = "rogue_shop"

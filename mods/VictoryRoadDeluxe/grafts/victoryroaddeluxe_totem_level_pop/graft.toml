@@ -1,0 +1,24 @@
+# Victory Road Deluxe totem level-up pop on the match play HUD (docs/plans/mods/victoryroaddeluxe-spirit-port.md, P5): each
+# time a totem gains a level, a small speech bubble in the colours of the aura type with «+Nv.» pops over that player's
+# head (its tail pointing down to the head) and follows him. Framework/Scripts/Spirit/totems.lua queues it;
+# CMND_VICTORYROADDELUXE_TOTEM_LEVEL_POP hands the text, the type's bubble sprites, timing and sizes of
+# [config.totem_level_pop]. Layer victoryroaddeluxe_totem_level_pop (Interface/Menus/Spirit/totem_level_pop.toml), its sprites
+# Interface/Images/Spirit/totem_level_pop. Both teams' players. Wrapper of PostStep only. Order 320: after the points HUD (300).
+name = "victoryroaddeluxe_totem_level_pop"
+mod = "VictoryRoadDeluxe"
+order = 320
+module = ""
+requires = []
+conflicts = []
+wraps = ["PostStep"]
+description = "Victory Road Deluxe totems: the «+Nv.» speech bubble over a player's head when his totem gains a level"
+
+# The include of soccer_inplay_menu and its twins (battle, training, zigzag dribble) defines PostStep.
+[[files]]
+stem = "soccer_inplay_menu_inc"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "totem_level_pop.lua"
+  marker = "victoryroaddeluxe totem level pop"
+  include = { "@EARLY_WRAP@" = "../library/vrfw_early_wrap.lua" }

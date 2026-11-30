@@ -1,0 +1,38 @@
+type = "VRFW.Transform"
+read_order = "Spirit"
+# The four Chrono Stone players the story fuses with a shadow (S Gene, W Gene, V Gene, Black Rose) are a perfect miximax with
+# any of the Sombras Terribles: the partner is any character of their belong team (Chronicle's belong_team_config row), and
+# the fused look is the player's own retail miximax form (the variant of his retail miximax row).
+schema = 2
+
+# the belong team of the Sombras Terribles (Modes/Chronicle/Tables/belong_team_config.toml): its one source is that row
+[defaults.miximax]
+source = { partner_team = 0xDBFBB253 }
+
+[[add]]
+id = "simeon_x_shadows"
+kind = "miximax"
+command = "wmm_evt"
+users = { characters = ["c05023300"] }  # Simeon Ayp
+look = { character = "c05028620" }  # his S Gene form (retail wmm00180)
+
+[[add]]
+id = "wolfram_x_shadows"
+kind = "miximax"
+command = "wmm_evt"
+users = { characters = ["c05023500"] }  # Wolfram Vulpeen
+look = { character = "c05028630" }  # his W Gene form (retail wmm00290)
+
+[[add]]
+id = "desmodus_x_shadows"
+kind = "miximax"
+command = "wmm_evt"
+users = { characters = ["c05023690"] }  # Desmodus Drakul
+look = { character = "c05028640" }  # his V Gene form (retail wmm00300)
+
+[[add]]
+id = "flora_x_shadows"
+kind = "miximax"
+command = "wmm_evt"
+users = { characters = ["c05024920"] }  # Flora
+look = { character = "c05028610" }  # her Black Rose form (retail wmm00310)

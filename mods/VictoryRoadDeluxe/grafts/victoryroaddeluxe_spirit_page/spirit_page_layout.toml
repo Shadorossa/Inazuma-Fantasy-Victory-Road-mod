@@ -1,0 +1,126 @@
+# The Spirit page's layout and policy (graft victoryroaddeluxe_spirit_page, op key `tables` = @LAYOUT@): its layers, the
+# card's geometry in the frozen cr_ph_detail layout, the PEG / SP gauge, the retail windows of the fallback
+# drawing and the timings. Layers: mods/VictoryRoadDeluxe/Techniques/Hypertechniques/Spirit/Menus/spirit_page.toml.
+
+[layers]
+status = { crc = "soccer11_05_formation_status_base" }      # holds the attach rows of the windows
+card = { crc = "cr_ph_skill_detail_info" }
+row = { crc = "cr_ph_move_row" }
+face = { crc = "cr_ph_face" }
+tension = { crc = "cr_ph_tension" }
+armour_tag = { crc = "cr_ph_armour_tag" }
+peg_pool = { crc = "victoryroaddeluxe_spirit_peg_pool" }
+detail = { crc = "team02_02_skill_detail_info" }            # the retail move window (the fallback drawing)
+page_guide = { crc = "team00_40_change_page_guide" }       # the aura windows' page guide
+
+[atlases]
+team00_30 = { crc = "#/menu/102_team/team00/team00_30/<LG>/team00_30.g4tx" }
+team02_02 = { crc = "#/menu/102_team/team02/team02_02/<LG>/team02_02.g4tx" }
+
+# The card in the face layer's frame (the frozen cr_ph_detail joints): the band's left, top, width and height, the move
+# gauge's retail place, the joint of the spare tension layer the pool gauge hangs from and the spare rows' pitch.
+[card]
+band_left = -473
+band_top = 160
+band_width = 930
+band_height = 88
+tension_x = 225
+tension_joint = [225, -175]
+spare_row_pitch = 205
+# How far the whole card (band, move row, gauges, badges) sits under its attach point (y up): the band's top on the
+# lower panel's top edge, the move row and gauges inside the panel above the page dots (owner 2026-11-18).
+page_dy = -150
+# The band inside the lower panel with an inset at both ends (it was as wide as the panel and stuck out on the left):
+# the header moves this far right and its band quad is this much narrower; the move row and gauges stay put.
+band_dx = 32
+band_trim = 17
+badge_priority = 580                # the armour badge and the pill, over the card
+spare_faces_min_gap = 300           # face joints 1 and 3 this far apart: the built layout has the spare rows
+spare_tension_min_gap = 100         # tension joint 2 this far under face joint 1: the spare tension gauges exist
+
+# The keshin's PEG (the totem's SP) as a second gauge right of the move's own, both scaled down to fit the card.
+[pool_gauge]
+scale = 0.72
+gap = 14
+right_margin = 6
+dy = 0
+width = 227
+
+# The aura kind after the move's name, by aura type (CMND_GET_SOCCER_SKILL_INFO field 13): the part's texts, and the game's
+# own menu texts for armour (1), bond transform (4) and awakening (7).
+[kind_texts]
+0 = { crc = "VictoryRoadDeluxe.spirit_page_kind_keshin" }
+1 = 1189211136
+2 = { crc = "VictoryRoadDeluxe.spirit_page_kind_miximax" }
+3 = { crc = "VictoryRoadDeluxe.spirit_page_kind_totem" }
+4 = 233210732
+5 = { crc = "VictoryRoadDeluxe.spirit_page_kind_awakening_power" }
+6 = { crc = "VictoryRoadDeluxe.spirit_page_kind_mode_change" }
+7 = 3823808964
+
+[texts]
+empty_name = { crc = "VictoryRoadDeluxe.spirit_page_empty_name" }
+
+# The slot kinds CMND_VICTORYROADDELUXE_SLOT_OF answers (0 Spirit, 1 Mix, 2 armour) that fill each half, and the carrier
+# code of the miximax carrier (1 fusion).
+[slot_kinds]
+spirit = [0, 2]
+mix = [1]
+fusion_carrier = 1
+
+# The fallback drawing: the retail aura window of each aura type and the character lists of those windows.
+[windows]
+aura = [
+    { crc = "team00_30_aura_keshin_detail_info" },
+    { crc = "team00_30_aura_keshin_armed_detail_info" },
+    { crc = "team00_30_aura_mixi_max_detail_info" },
+    { crc = "team00_30_aura_soul_detail_info" },
+    { crc = "team00_30_aura_kizuna_trans_detail_info" },
+    { crc = "team00_30_aura_awakening_power_detail_info" },
+    { crc = "team00_30_aura_mode_change_detail_info" },
+]
+chara_lists = [3305013191, 469529772, 2518547969]
+
+# The windows' attach rows on the status base: the retail row, its rpg twin and the Spirit page's own row (built into
+# Framework/GameFiles/PlayerPage cr_soccer11_05_formation_status_base); `by_plate` = the retail rows follow the plate type.
+[[attach]]
+layer = { crc = "team02_02_skill_detail_info" }
+rows = [3582151293, 469331039, 3794660660]
+by_plate = true
+
+[[attach]]
+layer = { crc = "team00_30_aura_keshin_detail_info" }
+rows = [100208928, 292829657, 2066005134]
+
+[[attach]]
+layer = { crc = "team00_30_aura_keshin_armed_detail_info" }
+rows = [3614520464, 2835829491, 203656216]
+
+[[attach]]
+layer = { crc = "team00_30_aura_mixi_max_detail_info" }
+rows = [156154064, 3817422277, 2454133179]
+
+[[attach]]
+layer = { crc = "team00_30_aura_soul_detail_info" }
+rows = [2010198621, 1367082907, 3846187309]
+
+[[attach]]
+layer = { crc = "team00_30_aura_kizuna_trans_detail_info" }
+rows = [1317134987, 980681138, 2085189783]
+
+[[attach]]
+layer = { crc = "team00_30_aura_awakening_power_detail_info" }
+rows = [2809849850, 3248645642, 189679617]
+
+[[attach]]
+layer = { crc = "team00_30_aura_mode_change_detail_info" }
+rows = [3719784747, 2053488477, 2616284560]
+
+# L3 (the screen's L3 row, relayed by the player page block: VictoryRoadDeluxe.on_plate_key) switches the card between
+# the Spirit and the Mix move when the player has both.
+[switch]
+sound = 2500047763                  # the plate's cursor sound
+
+[show]
+retry_frames = 30                   # frames a card that did not show yet is drawn again
+rpg_plate_type = 2                  # SetPersonalPlateType: the rpg locator set

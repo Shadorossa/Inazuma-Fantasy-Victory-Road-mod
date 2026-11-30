@@ -1,0 +1,19 @@
+# VictoryRoadDeluxe's Tower of Karma screen: the new screen victoryroaddeluxe_karma_tower_menu (src victoryroaddeluxe_karma_tower_menu.lua),
+# the root of the mode's own scene (Modes/KarmaTower/karma_tower.toml); the mode's helpers
+# (Modes/KarmaTower/all_scripts/karma_tower.lua) give it the towers' state and play its floors. Its layers
+# are Modes/KarmaTower/Menus/karma_tower.toml (docs/mods/victoryroaddeluxe-game-modes.md).
+# Nothing at chunk load but definitions.
+name = "victoryroaddeluxe_karma_tower"
+order = 342
+mod = "VictoryRoadDeluxe"
+requires = []
+conflicts = []
+wraps = []
+description = "Tower of Karma screen (victoryroaddeluxe_karma_tower_menu)"
+
+[[files]]
+path = "common/script/lua/menu/victoryroaddeluxe_karma_tower_menu.lua.bin"
+
+  [[files.ops]]
+  type = "new_file"
+  source = "victoryroaddeluxe_karma_tower_menu.lua"

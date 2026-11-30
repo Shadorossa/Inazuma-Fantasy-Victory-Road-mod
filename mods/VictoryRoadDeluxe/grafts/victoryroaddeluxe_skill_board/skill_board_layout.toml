@@ -1,0 +1,181 @@
+# The skill board's detail layout (graft victoryroaddeluxe_skill_board, op key `tables`): where the detail windows sit
+# for each view, the move panel that shows a move as a move row, the parts each view hides and the Spirit / Mix row's
+# level locks. Layers: mods/VictoryRoadDeluxe/Techniques/SkillBoard/Menus/menu.toml. The values are CharacterReforged's skill
+# table (the board is its port).
+
+[layers]
+base = { crc = "team05_01_equip_base" }                    # holds the detail windows' locators
+detail = { crc = "team02_02_skill_detail_info" }            # the retail move window: only its tags show
+level_lock = { crc = "team13_26b_open_level_lock" }         # the learn level tab
+panel = { crc = "victoryroaddeluxe_skill_board_move_panel" }    # the move panel (frozen layout cr_ss_hiper_detail)
+panel_row = { crc = "victoryroaddeluxe_skill_board_move_panel_row" }    # the move row on the panel's _atc_cr_move01
+mix_lock = { crc = "victoryroaddeluxe_skill_board_mix_lock" }   # the Mix half's level lock (a row plate on list row 0)
+
+# The stat radar's layers: hidden on the board, shown by the training mode (parts/training_mode.lua) with its trade.
+[radar]
+graph = { crc = "soccer11_07_status_graph" }
+base = { crc = "soccer11_06_status_graph_base" }
+numbers = { crc = "soccer11_06_p1_formation_status_graph_param_num" }
+stat_box = { crc = "soccer11_16_rpg_attack_defense_param" }       # the dark attack / defence box beside the radar
+
+# The retail status base's page title meshes, hidden when the layer is set up, because this screen draws its own header
+# row: the «Equipamiento» label and the other pages' titles (_gtxt_parameters01 / 02, _gtxt_teampassives01,
+# _gtxt_sixthsense01, the four the player page hides) and the RPG layout's copies of the first two
+# (_gtxt_parameters01_rpg / 02_rpg). Every refresh of the player plate shows the page's locator again
+# (ChangePersonalPlatePageByCharaHdl, page 0 = equipment), the _rpg one on the main menu's RPG layout; until 2026-11-25
+# only the four were hidden, so «Equipamiento» showed over the training mode's Posición row there.
+[status]
+hidden_meshes = [254458604, 2518936406, 301770119, 1621221814, 2986517796, 4121092084]
+
+# The board base's own title row, hidden when the layer is set up: the base is the retail equipment screen's
+# (team05_01_equip_base on the frozen layout cr_team05_01_skill), whose layout carries the «Equipamiento» title
+# _gtxt_equipment01 and its bar marker _line_base01 above the list, at the place of the training mode's Posición row.
+# Nothing on the board ever hid them: the status base fixes above (2026-11-24, 11-25) hid the status base's titles, and
+# the base's own «Equipamiento» stayed behind the Posición row (owner 2026-11-28). The board's title is in the header.
+[base]
+hidden_meshes = [{ crc = "_gtxt_equipment01" }, { crc = "_line_base01" }]
+
+# The screen's title in the hub's header, set the way retail's team dock screens set theirs (soccer_team_dock_menu and
+# team_dock_formation_menu, SwapHeaderText): only the text of the header type the hub already shows changes, on the top
+# menu that runs, so the hub keeps its own mode art and icons and its own «back» call restores its title. The full
+# header swap the board made before drew the soccer top menu's default art (mode_base03, ball and boots) with the type's
+# gold team dock icon over the main menu hub's header. `top_menus` is retail's SearchRunnningTopMenu order.
+# Every retail header of type 5 shows the team dock icon (`icon_header_teamdock01` on `_icon_header_main_dmy01`) behind
+# its title; on this screen it stood out as a stray card behind the title (owner 2026-11-28), so the board hides it on
+# open and shows it again on close (`icon_call`, a function of the top menu's header include, called in its VM).
+# `title` is the board's own text (Framework/Texts/skill_board.toml, «Tabla de habilidades»; owner 2026-11-28: until then it was
+# retail's «Equipamiento», text 1947742101); the role picker titles the same header and gives it back (Board.header_title).
+[header]
+title = { crc = "VictoryRoadDeluxe.SkillBoardTitle" }
+type = 5
+text_call = "SwapSoccerTopCommonHeaderTextByHeaderType"
+icon_call = "SetVisibleSoccerTopCommonHeaderMainIconTexture"
+top_menus = [
+  { crc = "chronicle_mode_top_menu" },
+  { crc = "kizuna_town_top_menu" },
+  { crc = "team_dock_common_top_menu" },
+  { crc = "soccer_top_menu" },
+  { crc = "kizuna_town_mainmenu" },
+  { crc = "victory_road_top_menu" },
+]
+
+# The base's locators of the detail windows, for each view: [x, y] (y up). `move` is a move row's view, `compact` the
+# Spirit / Mix row's view and an empty row's, `builds` the Builds screen's summary (under the player plate, 400 up).
+[places]
+detail_locator = { crc = "_pos_cr_detail01" }
+level_locator = { crc = "_pos_cr_detail_lv01" }
+detail = { move = [1235, -794], compact = [1235, -838], builds = [1235, -438] }
+level = { move = [1279, -796], compact = [1279, -840], builds = [1279, -440] }
+# The learn level tab's width and its gap to the AI use tag: where a part drawn after the tab starts when the tab is hidden.
+level_span = 115
+# The learn level tab is drawn smaller on a move row's view (the row's height over the tab's).
+level_scale = { move = 0.6923076923076923, compact = 1.0, builds = 1.0 }
+# The aura windows' _pos_base01 on the Spirit / Mix row's view: the banner's left edge on the card's.
+aura_node = { crc = "_pos_base01" }
+aura_shift = [25, -20]
+
+# The retail move window on a move row's view: its tags stay (AI use, shot kind, long shot, override). Its description,
+# type pill, icons, quote line and card frame never show; its band, name, AT and tension hide under the move panel's
+# row. The parts a fill hid are shown again before the next fill.
+[detail]
+ai_tag = { crc = "_ai_use01" }    # hidden on a locked row: it plays nothing
+
+[detail.always_hidden]
+hidden_meshes = [
+    { crc = "_sp_win_base01" }, { crc = "_icon_sp_area_dmy01" }, { crc = "_icon_sp_area01_off" },
+    { crc = "_item_win_line01" }, { crc = "_area_base01" },
+]
+hidden_texts = [{ crc = "_text_flavor01" }, { crc = "_text_area01" }]
+hidden_locators = [{ crc = "_pos_area01" }]
+hidden_numbers = []
+
+[detail.under_panel]
+hidden_meshes = [{ crc = "_sp_base01" }, { crc = "_wlv_base01" }, { crc = "_gtxt_cmd_at01" }]
+hidden_texts = [{ crc = "_text_name01" }]
+hidden_locators = [{ crc = "_pos_tension01" }, { crc = "_pos_at01" }]
+hidden_numbers = [
+    2223127589,    # the AT power number
+    3424269865,    # the tension cost number
+]
+
+# The move panel: the retail move window re-laid out (cr_ss_hiper_detail), every part hidden but the tension gauge, with
+# the move row hung on its _atc_cr_move01.
+[panel]
+hidden_meshes = [
+    { crc = "_sp_win_base01" }, { crc = "_sp_base01" }, { crc = "_icon_sp_area01_off" }, { crc = "_wlv_base01" },
+    { crc = "_ai_use01" }, { crc = "_icon_sp_sub_dmy01" }, { crc = "_gtxt_longshoot01" }, { crc = "_gtxt_override01" },
+    { crc = "_gtxt_cmd_at01" }, { crc = "_icon_sp_area_dmy01" }, { crc = "_area_base01" }, { crc = "_item_win_line01" },
+]
+hidden_texts = [{ crc = "_text_name01" }, { crc = "_text_flavor01" }, { crc = "_text_area01" }]
+hidden_locators = [{ crc = "_pos_at01" }, { crc = "_pos_atc_check01" }, { crc = "_pos_atc_check02" }, { crc = "_pos_area01" }]
+hidden_numbers = [2223127589]    # the AT power number
+cost_field = 11                  # CMND_GET_SOCCER_SKILL_INFO field: the move's tension cost
+priority = 657                   # over the move window (656) and the level tab
+row_priority = 658
+
+# The Spirit / Mix row's card (CharacterReforged's Hiper panel): the retail aura window of the move's type keeps its
+# band, type icon, name and portrait; everything of its other pages, its power line, its description page and its
+# card frame never show. The Spirit's own move is the move panel's row, its gauge the panel's tension.
+[aura_card]
+hidden_meshes = [
+    { crc = "_fsp_base01" }, { crc = "_icon_fsp_area_dmy01" }, { crc = "_gtxt_cmd_at01" }, { crc = "_area_base01" },
+    { crc = "_gtxt_armed01" }, { crc = "_ai_use01" }, { crc = "_win_pw_cube01" }, { crc = "_fs_win_line01" },
+    { crc = "_fs_win_line01_02" }, { crc = "_fs_win_line01_04" }, { crc = "_fs_win_line01_05" }, { crc = "_fs_win_line02" },
+    { crc = "_passive_teambuff_base01" }, { crc = "_passive_teambuff_icon_dmy01" }, { crc = "_scr_line01" },
+    { crc = "_scr_obj01" }, { crc = "_list01_01_on" }, { crc = "_list01_02_on" }, { crc = "_list01_03_on" },
+    { crc = "_list01_01_off" }, { crc = "_list01_02_off" }, { crc = "_list01_03_off" }, { crc = "_list02_01_on" },
+    { crc = "_list02_02_on" }, { crc = "_list02_03_on" }, { crc = "_list02_04_on" }, { crc = "_list02_01_off" },
+    { crc = "_list02_02_off" }, { crc = "_list02_03_off" }, { crc = "_list02_04_off" },
+    443104220,     # the card frame and its shadow
+]
+hidden_texts = [
+    { crc = "_text_fsp01" }, { crc = "_text_flavor01" }, { crc = "_text_flavor02" }, { crc = "_text_flavor05" },
+    { crc = "_text_area01" }, { crc = "_text_page_title01" }, { crc = "_text_page_title02" },
+    { crc = "_text_page_title04" }, { crc = "_text_page_title05" }, { crc = "_text_scr_btn01" }, { crc = "_text_power01" },
+]
+hidden_locators = [
+    { crc = "_pos_page01" }, { crc = "_pos_page02" }, { crc = "_pos_page03" }, { crc = "_pos_page04" },
+    { crc = "_pos_page05" }, { crc = "_pos_list01" }, { crc = "_pos_list02" }, { crc = "_pos_power01" },
+]
+hidden_numbers = [2223127589]    # the power number
+# A miximax's card: the Mix-Max window (aura type 2), its band by the passed move's element.
+fusion_type = 2
+element_field = 7                # CMND_GET_SOCCER_SKILL_INFO field: the move's element (1-5)
+aura_type_field = 13
+# The Best Match tag of a miximax on the panel's _text_area01, left of the portrait.
+best_text = { crc = "_text_area01" }
+best_locator = { crc = "_pos_area01" }
+
+# The Spirit's PEG / SP pool as a second gauge on instance 1 of the move panel, right of the move's own gauge (both
+# scaled down); without a pool the move's gauge stays at its layout place.
+[pool]
+instance = 1
+node = { crc = "_pos_tension01" }
+x = 423
+y = 70
+scale = 0.75
+move_x = 289
+pool_x = 478
+
+# The Spirit / Mix row's level locks: the move rows' padlock over each half's portrait (row units from the plate's
+# origin), the Mix half one half-width further right.
+[half_lock]
+badge = [-50, -6]
+card_field = 4                   # VRFW.commands.CHARA_STATUS field: the card (chara_param)
+
+# The right page: the player page block (graft victoryroaddeluxe_player_page) on this screen as a host without pages
+# (host_player_page.lua, the hook file player_page_hook.lua): the header row and the white card under the detail windows,
+# as CharacterReforged's skill table showed them. No chart: the retail radar ([radar]) is the training mode's and the
+# set preview's.
+[player_page]
+name = "skill_board"
+plate = { crc = "soccer11_04_chara_status" }
+status = { crc = "soccer11_05_equip_status_base" }
+pages = false
+fixed = 9                                   # the page type whose look a host without pages takes
+menu = { crc = "victoryroaddeluxe_skill_board_menu" }   # its close state shuts the block's layers
+chart = false
+frame_hook = "Step"                         # the screen has no PostStep: the page's frame runs after its Step
+# The white card (screen x0, y0, x1, y1): `detail` while a row's detail or the training mode shows (one card for a
+# move, the Spirit / Mix row and an empty row), `idle` while a button or the role medal holds the focus.
+cards = { detail = [985, 640, 1920, 880], idle = [985, 625, 1920, 955] }

@@ -1,0 +1,50 @@
+type = "VRFW.Passive.Block"
+read_order = "Spirit"
+# The blocks of the totem reel results (Passives/totem_reel.toml); value_by_level = skill levels 1-3 of
+# Characters/Souls/totem_skills.toml.
+schema = 1
+
+[[VRFW.TechniquePower]]
+id = "totem_reel_shoot_power"
+kinds = ["shoot"]
+value = 10
+value_by_level = [10, 15, 25]
+
+[[VRFW.TechniquePower]]
+id = "totem_reel_dribble_power"
+kinds = ["dribble"]
+value = 10
+value_by_level = [10, 15, 25]
+
+[[VRFW.TechniquePower]]
+id = "totem_reel_block_power"
+kinds = ["block"]
+value = 10
+value_by_level = [10, 15, 25]
+
+[[VRFW.TechniquePower]]
+id = "totem_reel_catch_power"
+kinds = ["catch"]
+value = 10
+value_by_level = [10, 15, 25]
+
+[[VRFW.PoolCost]]
+id = "totem_reel_pool_cost_saving"
+percent = -20
+value_by_level = [-20, -35, -50]
+
+[[VRFW.KeeperShotPower]]
+id = "totem_reel_keeper_shot_shooter"
+side = "shooter"
+percent = 4
+value_by_level = [4, 7, 10]
+
+[[VRFW.KeeperShotPower]]
+id = "totem_reel_keeper_shot_keeper"
+side = "keeper"
+percent = -4
+value_by_level = [-4, -7, -10]
+
+[[VRFW.MoveSpeed]]
+id = "totem_reel_move_speed"
+percent = 20

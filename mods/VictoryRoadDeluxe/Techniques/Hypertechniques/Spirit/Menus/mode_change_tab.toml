@@ -1,0 +1,19 @@
+type = "VRFW.Menu.SkillTab"
+read_order = "Spirit"
+# The mode change tab of the move lists, as CharacterReforged drew it: the game's list has no tab of category 106 (aura
+# type 6), so the mode changes get their own tab right after Mix-Max, in the skill board's Mix window. Its rows are
+# «Crear nuevo cambio» first (in the Mix picker) and the mode changes, a premade one of another character greyed.
+# The plate is the game's totem one with the mode change icon on it (Images/mode_change_tab).
+schema = 1
+
+[[add]]
+category = "mode_change"
+# right after the Mix-Max tab (57), so the Mix window of the skill board takes awakening, Mix-Max and this tab
+order = 58
+group = "mix"
+icon = 40
+icon_image = "VictoryRoadDeluxe.mode_change_tab"
+text = "VictoryRoadDeluxe.mode_change_tab"
+# the filter window and the saved filter group of the game's aura tabs
+filter = 12
+filter_group = 4

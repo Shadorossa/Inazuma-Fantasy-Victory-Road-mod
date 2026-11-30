@@ -1,0 +1,15 @@
+type = "VRFW.Rule.Behaviour"
+read_order = "Talents"
+schema = 1
+
+[[add]]
+id = "talent_femme_fatale_duel"
+on = "match:duel_power"
+when = { carries = ["VictoryRoadDeluxe.femme_fatale"], rival = { gender = "male" } }
+do = { power_mult = "${config.talents.femme_fatale.power_mult}" }
+
+[[add]]
+id = "talent_femme_fatale_moves"
+on = "match:move_power"
+when = { carries = ["VictoryRoadDeluxe.femme_fatale"], move_kind = ["dribble", "block"], rival = { gender = "male" } }
+do = { power_mult = "${config.talents.femme_fatale.power_mult}" }

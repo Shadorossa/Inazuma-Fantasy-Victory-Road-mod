@@ -1,0 +1,20 @@
+# The player training window victoryroaddeluxe_training_menu (a new screen; its layers are VictoryRoadDeluxe's
+# Interface/Menus/training_window/menu.toml, its texts Framework/Texts/Training/training.toml). Commands CMND_VICTORYROADDELUXE_TRAINING_*.
+# Nothing at chunk load but globals.
+name = "victoryroaddeluxe_training_menu"
+mod = "VictoryRoadDeluxe"
+order = 100
+module = "lua_bridge"
+requires = []
+conflicts = []
+wraps = []
+description = "VictoryRoadDeluxe training: the training window victoryroaddeluxe_training_menu"
+
+[[files]]
+path = "common/script/lua/menu/victoryroaddeluxe_training_menu.lua.bin"
+
+  [[files.ops]]
+  type = "new_file"
+  source = "victoryroaddeluxe_training_menu.lua"
+  crc = "at"          # @crc:VictoryRoadDeluxe.Training*@ = menu_text rows of Framework/Texts/Training/training.toml
+

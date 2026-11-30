@@ -1,0 +1,265 @@
+# The skill board's player sets and role medal (graft victoryroaddeluxe_skill_board, op key `tables`): the layers of
+# the set list and the medal (mods/VictoryRoadDeluxe/Techniques/SkillBoard/Menus/player_sets.toml), their draw order, the list's
+# geometry and keys, and the medal's placement over the player card. The values are CharacterReforged's skill table's.
+
+[layers]
+back = { crc = "victoryroaddeluxe_player_sets_back" }
+list = { crc = "victoryroaddeluxe_player_sets_list" }
+row = { crc = "victoryroaddeluxe_player_sets_row" }
+file_button = { crc = "victoryroaddeluxe_player_sets_file_button" }
+cell = { crc = "victoryroaddeluxe_player_sets_cell" }
+build_plate = { crc = "victoryroaddeluxe_player_sets_build_plate" }
+button = { crc = "victoryroaddeluxe_player_sets_button" }
+medal = { crc = "victoryroaddeluxe_role_medal" }
+key_hint = { crc = "victoryroaddeluxe_skill_board_key_hint" }
+medal_key = { crc = "victoryroaddeluxe_skill_board_medal_key" }
+skin_key = { crc = "victoryroaddeluxe_skill_board_skin_key" }
+skin_label = { crc = "victoryroaddeluxe_skill_board_skin_label" }
+skin_card = { crc = "victoryroaddeluxe_skill_board_skin_card" }
+card = { crc = "team00_01_chara_card" }
+detail = { crc = "team02_02_skill_detail_info" }
+guide = { crc = "mainmenu90_05_content_guide_line01" }
+shadow = { crc = "mainmenu01_08_chara_3d_shadow" }
+model = { crc = "soccer11_05_equip_status_base" }
+
+# Draw priorities: the medal over the player card (652), the list over the board's rows and plates (553).
+[priority]
+medal = 660
+key_hint = 661
+skin_card = 661
+button = 560
+back = 880
+list = 881
+row = 882
+file_button = 883
+cell = 883
+build_plate = 884
+
+# The list: rows on screen, the sixth row is the export / import pair, the sets a page holds at most; the Builds
+# screen's dock cells stand `columns` a row on `cell_rows` rows (layer cell, instance = row * columns + column), on
+# list anchors 2-6 (Menus/player_sets.toml): the first anchor's row is left to the player card above the grid, and
+# export / import are footer keys there (owner 2026-11-29, design A).
+[list]
+rows = 6
+file_row = 5
+cell_rows = 5
+columns = 2
+# The touch box of a row, an export / import button and a cell (each is a team08_02 list row, whose box is this
+# joint): the engine answers whether the pointer is on it (VRFW.commands.POINTER_ON_TOUCH).
+touch = { crc = "_touch_list01" }
+back_atlas = { crc = "#/menu/20_cmn/cmn02/cmn02_01/cmn02_01.g4tx" }
+back_sprite = { crc = "bg_blue01" }
+back_slot = { crc = "bg_black00" }
+back_alpha = 1.0                              # the backdrop is opaque: nothing of the board shows through it
+plate_on = { crc = "_list_base_xs01_on" }
+plate_off = { crc = "_list_base_xs01_off" }
+text_on = { crc = "_text_list01_on" }
+text_off = { crc = "_text_list01_off" }
+hidden_meshes = [{ crc = "_list_base_xs01_ol" }, { crc = "_list_base_xs01_ok" }, { crc = "_icon_cmd_type_base01" }, { crc = "_icon_cmd_type_dmy01" }]
+hidden_locators = [{ crc = "_pos_equip01" }, { crc = "_pos_have01" }]
+hidden_numbers = [{ crc = "num_have01" }, { crc = "num_equip01" }]
+icon_mesh = { crc = "_icon_sp_area_dmy01" }
+icon_slot = { crc = "icon_sp_area_dmy01" }
+small_icon_mesh = { crc = "_icon_sixth_dmy01" }
+check_mesh = { crc = "_icon_check01" }
+frame_hidden_locators = [{ crc = "_pos_scr_base01" }, { crc = "_pos_scr_obj01" }]
+cursor = { crc = "cursor" }
+grey = "[CGRAYOUT04]"
+grey_end = "[C]"
+# A row that cannot be chosen in the game's own look (the retail SetupGrayout of team08_02 rows): its texts shaded by
+# disabled_shade, its gray_out material at disabled_color.
+disabled_shade = 0.5
+disabled_color = 0.5
+gray_material = { crc = "gray_out" }
+
+# The export (cloud up) and import (cloud down) icons (Interface/Images/player_set_icons), lit on the focused button.
+[file_icons]
+atlas = { crc = "#/menu/200_icon/victoryroaddeluxe_player_sets/victoryroaddeluxe_player_sets.g4tx" }
+export_lit = { crc = "victoryroaddeluxe_player_set_export_lit" }
+export_dark = { crc = "victoryroaddeluxe_player_set_export_dark" }
+import_lit = { crc = "victoryroaddeluxe_player_set_import_lit" }
+import_dark = { crc = "victoryroaddeluxe_player_set_import_dark" }
+
+# The crest of a dock cell (VRFW.team.crest): the cell's icon quad and its texture slot. A crest is the cell's paint
+# (VRFW.paint): asked for once per cell while it stays the same, when the cell instance is built and after every new
+# build of it; the slots are released when the list closes, as the game's team lists load emblems.
+[cell_crest]
+mesh = { crc = "_icon_sp_area_dmy01" }
+texture = { crc = "icon_sp_area_dmy01" }
+
+# The set preview's move plates inside the detail window, under its page title (layer build_plate): how many show at
+# once, the first one's centre and the step to the next, in the layer's local pixels (y grows upward; local y 194 is the
+# screen's top edge, so a plate centred 740 px below the top is y = -546), and the plate's scale. A locked move greys as
+# [list] grey. The Builds screen's summary places the same plates by [summary].
+[build_plates]
+shown = 4
+first = [1250.0, -546.0]
+pitch = -62.0
+scale = 1.0
+
+# The detail window as a plain card: the set's name and summary, its first move's category icon.
+[panel]
+name = { crc = "_text_name01" }
+text = { crc = "_text_flavor01" }
+icon = { crc = "_icon_sp_area_dmy01" }
+hidden_meshes = [{ crc = "_sp_win_base01" }, { crc = "_item_win_line01" }, { crc = "_ai_use01" }, { crc = "_area_base01" }]
+hidden_locators = [{ crc = "_pos_tension01" }, { crc = "_pos_at01" }, { crc = "_pos_area01" }]
+hidden_texts = [{ crc = "_text_area01" }]
+line_units = 40
+
+# The keys a list reads (menu control inputs) and their footer glyphs.
+[keys]
+controls = [{ crc = "MENU_CTRL" }, { crc = "MENU_CTRL_WITH_ANALOG_MOVE_FOCUS" }]
+enter = { crc = "CMD_ENTER" }
+click = { crc = "CMD_ENTER_CLICK" }
+back = { crc = "CMD_BACK" }
+right_click = { crc = "CMD_MOUSE_RIGHT_CLICK" }
+up = { crc = "CMD_UP" }
+down = { crc = "CMD_DOWN" }
+left = { crc = "CMD_LEFT" }
+right = { crc = "CMD_RIGHT" }
+func1 = { crc = "CMD_FUNC1" }
+func2 = { crc = "CMD_FUNC2" }
+func3 = { crc = "CMD_FUNC3" }
+func4 = { crc = "CMD_FUNC4" }
+previous_page = { crc = "CMD_FUNCL1" }
+next_page = { crc = "CMD_FUNCR1" }
+preview_previous = { crc = "CMD_FUNCL2" }   # the set preview's pages (Left / Right turn them too)
+preview_next = { crc = "CMD_FUNCR2" }
+mouse_left = { crc = "CMD_VRFW_MOUSE_LEFT" }     # the left button alone (CMD_ENTER_CLICK also fires on Enter / A)
+wheel_up = { crc = "CMD_VRFW_WHEEL_UP" }       # the mouse wheel (VRFW Interface/Menus/Inputs/pointer.toml)
+wheel_down = { crc = "CMD_VRFW_WHEEL_DOWN" }
+open_role = { crc = "VictoryRoadDeluxe.board_role_picker" }     # CMD_FUNCL2 on the board: the role picker (Interface/Menus/SkillBoard/player_sets.toml)
+open_footer = { crc = "VictoryRoadDeluxe.board_footer_button" }   # CMD_FUNCR2 on the board: the footer button's action
+glyph_enter = 2750714971
+glyph_func1 = 203473330
+glyph_func2 = 2387151820
+glyph_func3 = 3794706590
+glyph_func4 = 2085238077
+glyph_step = 18
+page_word = 80343219         # the game's «Page» word of the page count
+save_text = 2306442081       # the game's «Save»
+accept_text = 1847312674     # the game's «Accept»
+select_text = 2563379934     # the game's «Select»
+
+# The Builds screen's summary of the focused build (parts/set_preview.lua Board.sets_summary_show; owner 2026-11-29,
+# design A of research/build/previews/owner/builds_screen_sketch.png in the scratch repo): the detail window moves to
+# skill_board_layout.toml [places] view `detail_view` (up, under the player plate) and writes the build's name, then its
+# lines (worn now, used in, passives, custom passive, equipment, role); under them the build plates draw its six moves
+# in `columns` columns and its Spirit and Mix in the row after (`spirit_dy` more below), in the layer's local pixels as
+# [build_plates] (y up, local y 194 = the screen's top edge): `first` the first plate's centre, `column_dx` the step to
+# the next column, `pitch` the step to the next row, `scale` the plates' scale. The plates are the board's move plates
+# (name, category icon, grade), so a move reads as on the board.
+[summary]
+detail_view = "builds"
+columns = 2
+first = [1216.0, -366.0]
+column_dx = 446.0
+pitch = -53.0
+spirit_dy = -14.0
+scale = 0.85
+
+# The set preview (parts/set_preview.lua): its pages are those of the player page, in its order (owner 2026-11-23):
+# each player page (its VRFW.player_pages declaration name) and the preview kinds that draw it; when the screen's
+# VRFW.player_pages lists every one of them they take its order, else this one. last_pages follow (used_in: the teams that
+# hold the same build, only for a team's build). Also the passives a passives page holds, its keys' glyphs, and the retail
+# passive text's tags (CMND_TEXT_CONVERT) with their replacements, as CharacterReforged converts them.
+[preview]
+player_pages = [
+  { page = "VRFW.Moves", kinds = ["moves"] },
+  { page = "VictoryRoadDeluxe.Spirit", kinds = ["spirit"] },
+  { page = "VRFW.Equipment", kinds = ["equipment"] },
+  { page = "VRFW.TeamPassives", kinds = ["passives", "custom_passive"] },
+]
+last_pages = ["used_in"]
+passives_per_page = 2
+text_lines = 4                                   # the lines a text page shows at once
+page_glyphs = "<CMD_FUNCL2> <CMD_FUNCR2>"       # the guide line's key glyphs of the page keys
+passive_tags = [{ tag = 1140121255, text = "[CPASSIVE01]" }, { tag = 2769827636, text = "" }]
+
+# The key glyphs beside the board's targets (parts/key_hints.lua), on the game's page change guide (team00_40): its glyph
+# node's centre from the layer origin, the nodes hidden, and per instance its glyph and the gap to its target.
+[key_hints]
+glyph_node = { crc = "_text_btn01" }
+glyph_centre = [-209, 0]        # _text_btn01: 52 px square at x -235, y 26 from the origin
+glyph_half = 26
+hidden_meshes = [{ crc = "_win_guide_base01" }]
+hidden_texts = [{ crc = "_text_guide01" }]
+# The L2 glyph left of the role medal's plate (layer medal_key, hung on the card with the medal: the card's pixels).
+medal = { glyph = "<CMD_FUNCL2>", gap = 8 }
+# The R2 glyph on the footer button's own key slot (the retail button's _text_btn01), clear of the guide line.
+footer = { glyph = "<CMD_FUNCR2>", key_node = { crc = "_text_btn01" } }
+# The focused move row's hints (parts/key_hints.lua), in the board's layer pixels as every key hint (the 1920 x 1080
+# screen, origin at its top left corner, y grows upward, so a point 423 px below the top is y = -423). rows: the move
+# rows' left and right edges, the first move row's (row 1) centre and the step to the next row (negative: the rows go
+# down the screen). level_icon: the next grade's evolution mark, centred dx from the row's left edge; level_key: the
+# level-up key glyph (the row action's key) on the icon's bottom edge (dy from its centre, negative = below); reset: the
+# reset hint as the game's button guide (the key glyph in the glyph node, the game's Reset text in the words node, the
+# guide's pill plate_mesh shown behind them), its key glyph's centre dx right of the row's right edge (the pill starts
+# about 6 px right of the row).
+# text_centre: the layer's text node centre from the layer origin (_text_guide01).
+rows = { left = 69, right = 584, first_y = -423, pitch = -72 }
+text_centre = [-104, 0]
+words_node = { crc = "_text_guide01" }
+reset_text = 108624977          # the game's «Reset» text row (the training mode's footer uses it too)
+level_icon = { instance = 0, dx = -34, dy = 0 }
+level_key = { instance = 1, dx = -34, dy = -24, glyph = "<CMD_FUNC1>" }
+reset = { instance = 2, dx = 46, glyph = "<CMD_FUNC3>", plate_mesh = { crc = "_win_guide_base01" } }
+
+# The card skin button right of the role medal (parts/card_skin_button.lua; VRFW card skins, docs/framework/card-skins.md),
+# in the board's layer pixels (y grows upward): the open key's glyph on key hint instance glyph.instance, a small card of
+# the player in the look he wears, and VRFW's «Card look» text (label.text) on key hint instance label.instance under the
+# card. gap = from the medal plate's right edge to the glyph; glyph_w = the glyph's width; card_gap = from the glyph to
+# the card; card_size = the card's height (the player card of layer skin_card), card_w = its width; label_dy = the label's middle from
+# the medal's (negative = below); label_scale = the label's text scale.
+[card_skin_button]
+# The key glyph (layer skin_key), the label (layer skin_label) and the small card, hung on the card with the medal: the
+# places are in the card's pixels from its free attach point (y up).
+label_text = { crc = "vrfw_card_skin_title" }
+gap = 56
+glyph_w = 52
+card_gap = 10
+card_size = 64
+card_w = 90
+label_dy = -52
+label_scale = 0.6
+
+# The game keyboard (keyboard_input_menu), as the save slot screen's rename opens it.
+[keyboard]
+force_end = 3351189333       # (text): closes an open keyboard
+cancelled = 1447363287       # () -> whether the keyboard was cancelled
+only_spaces = 2431241294     # (text) -> whether the text is only spaces
+max_length = 20
+open_tries = 2
+open_wait_frames = 10
+name_cut = 26                # the characters a set name keeps when it is written
+
+# The role medal: the ability board's coach / manager slot, drawn at 62 % above the player card's frame.
+[medal]
+scale = 0.62
+plate_half = 68
+gap = -4
+# The medal hangs on the large card's free attach point _pos_atc_free01 (the card's origin; Interface/Menus/SkillBoard/player_sets.toml):
+# its plate (_set_icon_badge01, centred on the medal layer's origin) stands gap px above the card frame's top, the highest
+# of these frame nodes the card's layout has, read in the card's own pixels (team00_01: _icon_chr_focus_l01, 216 x 132
+# at -108, 66; a mod's card layout may give another).
+card_top_nodes = [{ crc = "_icon_chr_focus_l01" }, { crc = "_icon_chr_focus_s01" }]   # the large and the small frame (not the face dummies: the face rises above the frame)
+plate_atlas = { crc = "#/menu/102_team/team13/team13_05c/team13_05c.g4tx" }
+plate_target = { crc = "set_icon_badge01_off" }
+plate = [{ crc = "set_icon_badge01_ok" }, { crc = "set_icon_badge01_on" }, { crc = "set_icon_badge02_on" }]   # none, coach, manager
+medal_atlas = { crc = "#/menu/200_icon/02_icon_item/icon_item01.g4tx" }
+medal_target = { crc = "icon_badge_dmy01" }
+medal_mesh = 731693558
+hidden_locators = [{ crc = "_pos_buff01" }, { crc = "_pos_type01" }, { crc = "_pos_orb_base02" }]
+shown_locator = { crc = "_pos_orb_base01" }
+hidden_text = { crc = "_text_wlv01" }
+cursor = { crc = "cursor" }
+
+# The role items: the coach and manager badges (abl_000002, abl_000003), roles 1 and 2.
+[roles]
+items = [{ crc = "abl_000002" }, { crc = "abl_000003" }]
+# The role names, descriptions and effects (Framework/Texts/SkillBoard/player_sets.toml), roles 0, 1, 2.
+names = [{ crc = "VictoryRoadDeluxe.RoleNone" }, { crc = "VictoryRoadDeluxe.RoleCoach" }, { crc = "VictoryRoadDeluxe.RoleManager" }]
+descriptions = [{ crc = "VictoryRoadDeluxe.RoleNoneDescription" }, { crc = "VictoryRoadDeluxe.RoleCoachDescription" }, { crc = "VictoryRoadDeluxe.RoleManagerDescription" }]
+effects = [{ crc = "VictoryRoadDeluxe.RoleNoneEffect" }, { crc = "VictoryRoadDeluxe.RoleCoachEffect" }, { crc = "VictoryRoadDeluxe.RoleManagerEffect" }]
+last = 2

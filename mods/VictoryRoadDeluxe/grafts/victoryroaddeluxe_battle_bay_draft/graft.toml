@@ -1,0 +1,173 @@
+# VictoryRoadDeluxe part BattleBay: the Estadio BB Draft. The Draft tile opens the Draft screen (Campaign grid and free
+# match grid): a pool filter panel, the formation choice, then 16 places filled one at a time from five candidates dealt
+# as a card pack, the kit (L1 / R1, the kits the player owns) and the special tactics drafted from packs of their own
+# beside the pitch (screen_loadout.lua); the drafted squad plays the Campaign or the free match. Also the squad viewer
+# (Y on a grid tile), the draft sync on the top menus, the difficulty a mod owns (no difficulty window) and the Estadio
+# BB header over an open grid (the logo at 90 %, no mode title, as Battle Bay Deluxe) and the Modes hub's Draft card
+# deciding the Draft tile (card.lua). Script: mods/VictoryRoadDeluxe/Modes/BattleBay/Scripts/battle_bay_draft.lua
+# (commands CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_*, Framework/Features/battle_bay_draft.toml); the difficulty commands are the
+# Campaign's (Framework/Features/battle_bay_campaign.toml).
+name = "victoryroaddeluxe_battle_bay_draft"
+mod = "VictoryRoadDeluxe"
+order = 345
+module = "lua_bridge"
+requires = []
+conflicts = []
+wraps = ["OnInit", "OnSetupLayer", "OnOpenLayer", "OnDecideFocus", "OnBack", "OnFunction", "OnCloseEndLayer", "Step", "SetupEmblemIcon", "UpdateFormation", "UpdateTacticsLayer", "UpdateButtonGuide", "OnChangeFocus", "GetSelectDifficultyIdx", "OnEnter", "OpenWindow"]
+description = "Battle Bay: the Draft screen, the squad viewer and the owned AI difficulty"
+
+# first: the innermost OnDecideFocus wrapper
+[[files]]
+stem = "enjoy_team_select_menu_campaign"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "difficulty_common.lua"
+  marker = "victoryroaddeluxe_battle_bay_draft difficulty common"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "difficulty_campaign.lua"
+  marker = "victoryroaddeluxe_battle_bay_draft difficulty campaign"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "screen.lua"
+  marker = "victoryroaddeluxe_battle_bay_draft screen"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "screen_pitch.lua"
+  marker = "victoryroaddeluxe_battle_bay_draft pitch"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "screen_flow.lua"
+  marker = "victoryroaddeluxe_battle_bay_draft flow"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "screen_formation.lua"
+  marker = "victoryroaddeluxe_battle_bay_draft formation"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "screen_pack.lua"
+  marker = "victoryroaddeluxe_battle_bay_draft pack"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "screen_loadout.lua"
+  marker = "victoryroaddeluxe_battle_bay_draft loadout"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "screen_wraps.lua"
+  marker = "victoryroaddeluxe_battle_bay_draft wraps"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "panel.lua"
+  marker = "victoryroaddeluxe_battle_bay_draft panel"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "filters.lua"
+  marker = "victoryroaddeluxe_battle_bay_draft filters"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "roster.lua"
+  marker = "victoryroaddeluxe_battle_bay_draft roster"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "difficulty_cursor.lua"
+  marker = "victoryroaddeluxe_battle_bay_draft difficulty cursor"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "card.lua"
+  marker = "victoryroaddeluxe_battle_bay_draft card"
+
+[[files]]
+stem = "enjoy_team_select_menu_offline"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "difficulty_common.lua"
+  marker = "victoryroaddeluxe_battle_bay_draft difficulty common"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "difficulty_free.lua"
+  marker = "victoryroaddeluxe_battle_bay_draft difficulty free"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "offline.lua"
+  marker = "victoryroaddeluxe_battle_bay_draft offline"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "screen.lua"
+  marker = "victoryroaddeluxe_battle_bay_draft screen"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "screen_pitch.lua"
+  marker = "victoryroaddeluxe_battle_bay_draft pitch"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "screen_flow.lua"
+  marker = "victoryroaddeluxe_battle_bay_draft flow"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "screen_formation.lua"
+  marker = "victoryroaddeluxe_battle_bay_draft formation"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "screen_pack.lua"
+  marker = "victoryroaddeluxe_battle_bay_draft pack"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "screen_loadout.lua"
+  marker = "victoryroaddeluxe_battle_bay_draft loadout"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "screen_wraps.lua"
+  marker = "victoryroaddeluxe_battle_bay_draft wraps"
+
+[[files]]
+stem = "sub_window_group"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "sub_window.lua"
+  marker = "victoryroaddeluxe_battle_bay_draft sub window"
+
+[[files]]
+stem = "bb_stadium_top_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "top.lua"
+  marker = "victoryroaddeluxe_battle_bay_draft top"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "header.lua"
+  marker = "victoryroaddeluxe_battle_bay_draft header"
+
+[[files]]
+stem = "soccer_top_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "top.lua"
+  marker = "victoryroaddeluxe_battle_bay_draft top"

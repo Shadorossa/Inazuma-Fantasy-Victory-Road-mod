@@ -1,0 +1,10 @@
+type = "VRFW.Rule.Behaviour"
+read_order = "Talents"
+schema = 1
+
+# Vacío+
+[[add]]
+id = "talent_void_plus_power"
+on = "match:move_power"
+when = { carries = ["VictoryRoadDeluxe.void_plus"], move_element = "void" }
+do = { power_mult = 1.15 }

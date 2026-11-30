@@ -1,0 +1,16 @@
+type = "VRFW.Transform"
+read_order = "Spirit"
+# The match rules of the Spirit and Mix auras: how many run at once per team, and the waits between them.
+schema = 2
+
+[rules]
+# how many players of a team may run an aura at once (the game allows 2)
+team_aura_max = 3
+# seconds of match time between two auras of one team
+team_aura_cooldown_s = 10
+# Awakenings (power 5, change 7): owner rule 2026-11-16 is 60 s active, then 60 s of wait counted from its end. One wait
+# per player: with an awakening in each slot he uses one at a time and waits the whole wait before the other.
+aura_time_s = { 5 = 60.0 }
+player_aura_cooldown_s = 60
+player_aura_cooldown_types = [5, 7]
+player_aura_cooldown_from = "end"

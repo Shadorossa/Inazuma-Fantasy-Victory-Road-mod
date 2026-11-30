@@ -1,0 +1,84 @@
+-- A piece of the player page block (player_page.lua).
+  local G = VictoryRoadDeluxe.player_page   -- the page table of the block this piece joins
+  --@lib vrfw_menu_kit.lua#Pointer
+  G.PTR_DOT = {x0 = 1321, dx = 28, y = 895, h = 50}
+  G.PTR_Q, G.PTR_E = {1258, 893, 62, 54}, {1551, 893, 56, 54}
+  G.BANKS = {@crc:chara_bank_menu_for_search@, @crc:chara_bank_menu@}
+  -- The screens that open the plate over their own page list: team_dock_formation_menu, soccer_formation_menu, soccer_team_dock_menu.
+  G.PARENTS = {@crc:team_dock_formation_menu@, @crc:soccer_formation_menu@, @crc:soccer_team_dock_menu@}
+  function G.ptr_go(target, dir)
+    local Lc = VRFW.host.command
+    if type(target) == "number" then
+      G.gotoT = 3                          -- the plate's own step too (a bank in its list view steps the plate)
+      if VRFW.player_pages ~= nil then
+        VRFW.player_pages.go_to(target)
+      end
+    end
+    -- the first open bank steps the pages, else the first open parent menu (it listens: pointer_listen.lua)
+    local handler = nil
+    for pass = 1, 2 do
+      for _, m in ipairs(pass == 1 and G.BANKS or G.PARENTS) do
+        if handler == nil and Lc(@crc:CMND_IS_EXIST_MENU@, m) == true then
+          handler = m
+        end
+      end
+    end
+    if handler ~= nil and VRFW.menu_event.emit(VictoryRoadDeluxe.POINTER_PAGE_EVENT, target, dir, handler) > 0 then
+      Log("PlayerPage pointer page", string.format("%08X", handler), tostring(target), dir)
+      return
+    end
+    pcall(dir > 0 and SetPersonalPlateNextPage or SetPersonalPlatePrevPage)
+  end
+  function G.pointer()
+    if G.gotoT ~= nil then
+      G.gotoT = G.gotoT - 1
+      if G.gotoT <= 0 then
+        G.gotoT = nil
+        if VRFW.player_pages ~= nil then
+          VRFW.player_pages.go_to(nil)
+        end
+      end
+    end
+    local up = On() and G.ptype ~= nil and Exists(G.STATUS) and Cmd(C.IS_VIS, G.STATUS, 0) == true
+    if not up then
+      G.ptrUp = false
+      return
+    end
+    G.ptr = G.ptr or VRFW.pointer.new()
+    local P = G.ptr
+    if not G.ptrUp then
+      G.ptrUp = true
+      P.reset()
+    end
+    P.begin()
+    local D = G.PTR_DOT
+    local pages = G.slot_pages()
+    for s = 1, G.DOTS_MAX do
+      if pages[s] ~= nil then
+        P.rect(D.x0 + D.dx * (s - 1) + 2, D.y, D.dx, D.h, s)
+      end
+    end
+    P.rect(G.PTR_Q[1], G.PTR_Q[2], G.PTR_Q[3], G.PTR_Q[4], "q")
+    P.rect(G.PTR_E[1], G.PTR_E[2], G.PTR_E[3], G.PTR_E[4], "e")
+    G.try("passive_pointer_rects", P, D)
+    G.try("form_pointer_rects", P)          -- the form badge (parts/forms.lua)
+    local ev = P.poll()
+    local c = ev.click
+    if c == nil then
+      return
+    end
+    G.layoutDue = true                       -- a click changes the page, the form or a passive sub-page
+    if type(c) == "number" then
+      local cur = G.slot(G.ptype)
+      local target = pages[c]
+      if cur ~= nil and c ~= cur and target ~= nil then
+        G.ptr_go(target, c > cur and 1 or -1)
+      end
+    elseif c == "q" or c == "e" then
+      G.ptr_go(nil, c == "e" and 1 or -1)
+    elseif c == "form" then
+      G.try("form_press", "click")
+    else
+      G.try("passive_pointer_click", c)
+    end
+  end

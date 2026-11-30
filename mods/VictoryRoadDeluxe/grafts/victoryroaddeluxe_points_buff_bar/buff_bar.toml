@@ -1,0 +1,38 @@
+# The PE and PEG bars of the aura buff row (buff_bar.lua): names and layout, written into the Lua by graft.toml (op key
+# `tables`; `{ crc = "<name>" }` is the CRC-32 of the name, docs/internal/graft-compiler.md). Lengths are layout units
+# of the 1920 x 1080 screen; the layers: mods/VictoryRoadDeluxe/Match/Resources/Menus/buff_bar.toml. The PEG / SP fill
+# and the resource icon of each bar are the points HUD's looks (../victoryroaddeluxe_points_hud/points_hud.toml [looks]).
+[bar]
+# the PEG / SP bar (its pool runs) and the PE bar above it (his miximax runs), one instance per aura entry
+layer = { crc = "victoryroaddeluxe_points_buff_bar" }
+pe_layer = { crc = "victoryroaddeluxe_points_buff_pe_bar" }
+# the resource icon (PEG / SP, PE) left of each bar, one instance per aura entry
+resource_layer = { crc = "victoryroaddeluxe_points_buff_resource" }
+pe_resource_layer = { crc = "victoryroaddeluxe_points_buff_pe_resource" }
+# the aura entry's player icon (one instance per entry, as the bar; it carries the bars and icons on its joint _atc_points_bar01)
+portrait_layer = { crc = "soccer00_53_aura_buff_chara_icon" }
+# the aura ring on the icon's corner (the retail recast gauge and its aura type icon), hidden while the entry's PEG or SP bar shows
+ring_layer = { crc = "soccer00_54_aura_recast_gauge" }
+# the retail gauge's meshes, rates and sprite slots (btl06_13_stamina_gauge), and the points HUD atlas (PEG / SP fills, resource icons)
+atlas = { crc = "#/menu/02_btl/victoryroaddeluxe_points_hud/<LG>/victoryroaddeluxe_points_hud.g4tx" }
+# the PE fill: the yellow retail sprite the player header's PE bar draws (the StaminaPoints folders (`<kind>/StaminaPoints/`) pe_plate.lua)
+pe_atlas = { crc = "#/menu/02_btl/btl06/btl06_13/<LG>/btl06_13.g4tx" }
+fill_pe = { crc = "hp_bar02" }
+slot_fill = { crc = "hp_bar02" }
+slot_frame = { crc = "hp_base01" }
+rate_bar = { crc = "hp_bar" }
+rate_trail = { crc = "hp_bar_red" }
+hidden_meshes = [{ crc = "_gtxt_stamina01" }, { crc = "_hp_empty01" }]
+# a resource icon shows only the frame mesh, which carries the icon sprite
+resource_hidden_meshes = [{ crc = "_hp_bar02" }]
+# The face plate (owner 2026-11-29: icon + bar as wide as the face icon, flush with its left edge): the rounded plate
+# _teambuff_base04 of soccer00_53.g4pkm, 72 units square around the icon's origin (the face picture's quad
+# _icon_chr_aura_dmy01 is 120 wide but mostly clear; retail steps aura icons 68 apart). The joint _atc_points_bar01 sits
+# at the plate's bottom-left corner (mods/VictoryRoadDeluxe/Match/Resources/Menus/buff_bar.toml). The resource icons are
+# one stack slot tall; the bars start the widest icon plus `resource_gap` right of the plate's left edge and end at its
+# right edge. The first row's visible top is `gap` under the plate; the retail gauge frame, the bar's height and the stack
+# pitch are the points HUD's (../victoryroaddeluxe_points_hud/points_hud.toml [frame], [thin_bar]).
+face_width = 72
+resource_gap = 2
+gap = 4
+rate_step = 0.0005

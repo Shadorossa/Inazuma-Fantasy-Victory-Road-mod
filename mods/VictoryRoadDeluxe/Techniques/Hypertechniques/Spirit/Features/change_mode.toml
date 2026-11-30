@@ -1,0 +1,34 @@
+type = "VRFW.Game.Code"
+read_order = "Spirit"
+# The change mode pair store of the Mix slot (Scripts/change_mode.lua).
+schema = 2
+
+# () -> cooldown s, create row id, carrier id
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_CHANGE_ON"
+handler = "VictoryRoadDeluxe.ChangeMode.On"
+
+# (base) -> code, n, allowed, refused: the change partner bank pick in one answer (Pairing.Pick: packed handles)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_CHANGE_CANDIDATES"
+handler = "VictoryRoadDeluxe.ChangeMode.Candidates"
+
+# (base, partner) -> code (0 = stored and put in the Mix slot)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_CHANGE_CREATE"
+handler = "VictoryRoadDeluxe.ChangeMode.Create"
+
+# (base) -> ok: forgets the change
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_CHANGE_CLEAR"
+handler = "VictoryRoadDeluxe.ChangeMode.Clear"
+
+# (base) -> exists, partnerParam, partnerChara, partnerHdl, inactive label, partner-in-team reason
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_CHANGE_GET"
+handler = "VictoryRoadDeluxe.ChangeMode.Get"
+
+# (base, partner) -> ok, code
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_CHANGE_PARTNER_OK"
+handler = "VictoryRoadDeluxe.ChangeMode.PartnerOk"

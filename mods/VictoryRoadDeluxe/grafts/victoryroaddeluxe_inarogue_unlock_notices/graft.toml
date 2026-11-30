@@ -1,0 +1,19 @@
+# InaRogue › the unlock notices (docs/mods/victoryroaddeluxe-game-modes.md): «¡Desbloqueado: X!» inside inarogue_menu
+# before the route map opens again and after a match, for the cards INAROGUE unlocked for the office of InazumaFantasy
+# (CMND_VICTORYROADDELUXE_INAROGUE_RU_NEWS; the office page that signs them is IF's graft rogue_unlocks). Split from rogue_unlocks on
+# 2026-10-14 (a graft cannot patch another mod's graft). Wraps IRM.OpenMap / IRM.AfterMatch of graft inarogue.
+name = "victoryroaddeluxe_inarogue_unlock_notices"
+mod = "VictoryRoadDeluxe"
+order = 320
+module = "lua_bridge"
+requires = ["victoryroaddeluxe_inarogue"]
+conflicts = []
+wraps = []
+description = "INAROGUE: the «¡Desbloqueado!» notices of the office unlocks inside the INAROGUE menu"
+
+[[files]]
+path = "common/script/lua/menu/inarogue_menu.lua.bin"
+  [[files.ops]]
+  type = "append_block"
+  source = "iru_inarogue.lua"
+  marker = "rogue_unlocks"

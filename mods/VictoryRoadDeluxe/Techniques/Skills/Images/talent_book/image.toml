@@ -1,0 +1,18 @@
+type = "VRFW.Image"
+read_order = "Talents"
+# The Talent book: the Talents' own technique book, the owner's purple book with the Talents star on its cover (a
+# built picture, research/scripts/talent_book_icon.py of the scratch repo; tools/VictoryRoadDeluxe/talents_frozen_assets.tsv).
+# The item icon of the Talents' manuals, at the 128 px of the technique book items (the move list rows show the Talent
+# type icon: TechniqueLooks/talents.toml).
+schema = 1
+
+[[VRFW.ImageRecipe]]
+id = "talent_book"
+png = "talent_book.png"
+ops = [{ op = "resize", size = [128, 128] }]
+
+[[VRFW.ImageTexture]]
+atlas = "#/menu/200_icon/victoryroaddeluxe_own/victoryroaddeluxe_talent_book.g4tx"
+id = "victoryroaddeluxe_talent_book"
+recipe = "talent_book"
+size = [128, 128]

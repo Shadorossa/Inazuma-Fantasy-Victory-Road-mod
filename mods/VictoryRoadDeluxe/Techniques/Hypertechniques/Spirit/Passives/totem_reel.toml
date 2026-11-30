@@ -1,0 +1,52 @@
+type = "VRFW.Passive"
+read_order = "Spirit"
+# The totem reel results as passives: a skill family of Characters/Souls/totem_skills.toml with effect "passive" names one
+# of these; Scripts/totems.lua grants it (grant = true: the rule flag of VRFW.passives.grant_flag = the skill level) for
+# its seconds or while the totem is out. `icon` is the own passive icon (the OwnPassives folders (`<kind>/OwnPassives/`)) the match HUD draws for it
+# (BasicQOL, CMND_VRFW_PASSIVE_GRANTED); the two numbness results have no icon of their own and show the HUD's default.
+schema = 1
+
+[[add]]
+id = "totem_reel_shoot_up"
+icon = "VictoryRoadDeluxe.passive_shoot_self"
+blocks = ["totem_reel_shoot_power"]
+grant = true
+
+[[add]]
+id = "totem_reel_dribble_up"
+icon = "VictoryRoadDeluxe.passive_dribble_self_present"
+blocks = ["totem_reel_dribble_power"]
+grant = true
+
+[[add]]
+id = "totem_reel_block_up"
+icon = "VictoryRoadDeluxe.passive_block_self_present"
+blocks = ["totem_reel_block_power"]
+grant = true
+
+[[add]]
+id = "totem_reel_catch_up"
+icon = "VictoryRoadDeluxe.passive_catch_self"
+blocks = ["totem_reel_catch_power"]
+grant = true
+
+[[add]]
+id = "totem_reel_sp_saving"
+icon = "VictoryRoadDeluxe.passive_tension_cost_self_present"
+blocks = ["totem_reel_pool_cost_saving"]
+grant = true
+
+[[add]]
+id = "totem_reel_numbness_plus"
+blocks = ["totem_reel_keeper_shot_shooter"]
+grant = true
+
+[[add]]
+id = "totem_reel_numbness_minus"
+blocks = ["totem_reel_keeper_shot_keeper"]
+grant = true
+
+[[add]]
+id = "totem_reel_super_dash"
+blocks = ["totem_reel_move_speed"]
+grant = true

@@ -1,0 +1,20 @@
+# The pick mode of the move list ability_list_menu for the VictoryRoadDeluxe skill board (victoryroaddeluxe_skill_board_menu):
+# rows the board refuses (CMND_VICTORYROADDELUXE_BOARD_CAN_PLACE) are greyed, Accept hands the move back through VRFW.param,
+# the skill tab window shows the board half's tabs and a create entry's row hides its count boxes and its detail card its partner and move. No engine call at chunk load.
+name = "victoryroaddeluxe_skill_board_pick"
+mod = "VictoryRoadDeluxe"
+order = 975
+module = "lua_bridge"
+requires = []
+conflicts = []
+wraps = ["OnInit", "Step", "UpdateListItem", "UpdateSkillDetailWindow", "UpdateAuraSkillDetailInfo", "OnChangeFocus", "OnAfterReceiveFilterParam", "OnEnter",
+         "OnDecideFocus", "OnBack", "OpenFilter", "OpenSortSubWindow", "UpdateButtonGuide"]
+description = "Skill board: the move list's pick mode (greyed refused rows, Accept returns the move, the half's tabs)"
+
+[[files]]
+stem = "ability_list_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "board_pick.lua"
+  marker = "victoryroaddeluxe_skill_board_pick"

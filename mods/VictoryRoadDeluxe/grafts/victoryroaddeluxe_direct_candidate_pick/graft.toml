@@ -1,0 +1,26 @@
+# Direct candidate pick (VictoryRoadDeluxe row direct_candidate_pick, section Story mode): the chapter 4 tryout goes
+# straight to the pick of 5 of the 15 candidates. The story's phase triggers (c04_trigger) call prog_common's RunEvent
+# and RunEvent_TextOverWrite; this graft wraps both. While the row is on, the scenes listed in
+# direct_candidate_pick.toml are marked as seen with the flag the game's own WaitEvent sets (the retail event skip of
+# RunEvent does the same), and the skip of the interviews runs the chapter's own trial commands, so every flag, the
+# phase chain 40070 -> 40075 -> 40080 and the pick menu stay the game's. prog_common is an INCLUDE, whose patches run
+# before the VM's VRFW host exists: the wraps go through the library's early wrap (queued until the host loads), and
+# nothing at chunk load touches the host or the engine. docs/plans/mods/victoryroaddeluxe-direct-candidate-pick.md.
+name = "victoryroaddeluxe_direct_candidate_pick"
+mod = "VictoryRoadDeluxe"
+order = 330
+module = "lua_bridge"
+requires = []
+conflicts = []
+wraps = ["RunEvent", "RunEvent_TextOverWrite"]
+description = "Direct candidate pick: the chapter 4 tryout scenes are skipped and the story goes straight to the pick of 5 of 15"
+
+[[files]]
+stem = "prog_common"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "direct_candidate_pick.lua"
+  marker = "VictoryRoadDeluxe direct candidate pick"
+  include = { "@EARLY_WRAP@" = "../library/vrfw_early_wrap.lua" }
+  tables = { "@PICK_POLICY@" = "direct_candidate_pick.toml#pick" }

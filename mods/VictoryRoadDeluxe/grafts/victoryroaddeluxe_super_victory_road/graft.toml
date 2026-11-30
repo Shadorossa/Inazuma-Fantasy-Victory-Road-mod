@@ -1,0 +1,19 @@
+# VictoryRoadDeluxe's Super Victory Road rounds screen: the new screen victoryroaddeluxe_super_victory_road_menu
+# (src victoryroaddeluxe_super_victory_road_menu.lua), the root of the mode's own scene
+# (Modes/SuperVictoryRoad/super_victory_road.toml); the mode's helpers (Modes/SuperVictoryRoad/all_scripts/super_victory_road.lua)
+# give it the levels' runs and play their matches. Its layers are Modes/SuperVictoryRoad/Menus/super_victory_road.toml
+# (docs/mods/victoryroaddeluxe-game-modes.md). Nothing at chunk load but definitions.
+name = "victoryroaddeluxe_super_victory_road"
+order = 343
+mod = "VictoryRoadDeluxe"
+requires = []
+conflicts = []
+wraps = []
+description = "Super Victory Road rounds screen (victoryroaddeluxe_super_victory_road_menu)"
+
+[[files]]
+path = "common/script/lua/menu/victoryroaddeluxe_super_victory_road_menu.lua.bin"
+
+  [[files.ops]]
+  type = "new_file"
+  source = "victoryroaddeluxe_super_victory_road_menu.lua"

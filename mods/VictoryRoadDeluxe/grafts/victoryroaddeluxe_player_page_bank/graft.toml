@@ -1,0 +1,63 @@
+# The player page's part in the two character banks: the common block, their page table and the bank lineup hide.
+name = "victoryroaddeluxe_player_page_bank"
+mod = "VictoryRoadDeluxe"
+order = 975
+module = "lua_bridge"
+requires = []
+conflicts = []
+wraps = ["PostStep", "OnCloseLayer", "ChangeActiveUI", "OpenPersonalPlate", "ClosePersonalPlate", "SetNameSearchInputEnabled",
+         "SetPersonalPlateType", "SetupPersonalPlateCharaSkillItem", "UpdateSkillDetailInfoWindow", "OnChangeFocusCommon",
+         "OnFunctionCommon", "OnEnterCommon", "OnFunction"]
+description = "Player page: the pages in the two character banks"
+
+[[files]]
+stem = "chara_bank_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "../victoryroaddeluxe_player_page/player_page_common.lua"
+  marker = "victoryroaddeluxe_player_page common"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "../victoryroaddeluxe_player_page/pointer_listen.lua"
+  marker = "victoryroaddeluxe_player_page pointer"
+  vars = { "@POINTER_MENU@" = "chara_bank_menu", "@POINTER_BANK@" = "true" }
+
+  # The retail page table local of the chunk (t2) is still in scope at the end of the file.
+  [[files.ops]]
+  type = "append_block"
+  source = "page_table.lua"
+  marker = "victoryroaddeluxe_player_page page table"
+  vars = { "@PAGE_TABLE@" = "t2" }
+
+  [[files.ops]]
+  type = "append_block"
+  source = "bank_lineup.lua"
+  marker = "victoryroaddeluxe_player_page bank"
+
+[[files]]
+stem = "chara_bank_menu_for_search"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "../victoryroaddeluxe_player_page/player_page_common.lua"
+  marker = "victoryroaddeluxe_player_page common"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "../victoryroaddeluxe_player_page/pointer_listen.lua"
+  marker = "victoryroaddeluxe_player_page pointer"
+  vars = { "@POINTER_MENU@" = "chara_bank_menu_for_search", "@POINTER_BANK@" = "true" }
+
+  # The retail page table local of the chunk (t3) is still in scope at the end of the file.
+  [[files.ops]]
+  type = "append_block"
+  source = "page_table.lua"
+  marker = "victoryroaddeluxe_player_page page table"
+  vars = { "@PAGE_TABLE@" = "t3" }
+
+  [[files.ops]]
+  type = "append_block"
+  source = "bank_lineup.lua"
+  marker = "victoryroaddeluxe_player_page bank"

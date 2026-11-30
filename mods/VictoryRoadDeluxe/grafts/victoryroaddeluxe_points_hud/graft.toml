@@ -1,0 +1,26 @@
+# Victory Road Deluxe points HUD: under the controlled player's face bubble, the PE bar while the PE part answers and
+# the PEG bar (keshin or armour) or SP bar (totem) while he has that spirit out; nothing for an idle pool. While the PE
+# part is on the bubble is drawn smaller and the team dash ring is hidden. Each bar asks its command every frame
+# (CMND_VICTORYROADDELUXE_POINTS_STAMINA, CMND_VICTORYROADDELUXE_POINTS_PEG) and disappears when it answers false, so a
+# switched-off part leaves the retail HUD. The bubble bars are the aura buff row's thin bars (no tag), centred under the
+# bubble; the aura duel's facing bars keep their tags. Layers: mods/VictoryRoadDeluxe/Match/Resources/Menus/points_hud.toml;
+# geometry and looks: points_hud.toml.
+name = "victoryroaddeluxe_points_hud"
+mod = "VictoryRoadDeluxe"
+order = 300
+module = ""
+requires = []
+conflicts = []
+wraps = ["UpdateScreenOutCtrlCharaIcon", "UpdateDashRecastMeter", "PostStep"]
+description = "Victory Road Deluxe points: the PE, PEG and SP bars of the pools in use under the controlled player's face bubble"
+
+# The include of soccer_inplay_menu and its twins (battle, training, zigzag dribble) defines every wrapped function.
+[[files]]
+stem = "soccer_inplay_menu_inc"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "points_hud.lua"
+  marker = "victoryroaddeluxe points hud"
+  include = { "@EARLY_WRAP@" = "../library/vrfw_early_wrap.lua" }
+  tables = { "@FRAME@" = "points_hud.toml#frame", "@THIN@" = "points_hud.toml#thin_bar", "@BUBBLE@" = "points_hud.toml#bubble", "@DUEL@" = "points_hud.toml#duel", "@LOOKS@" = "points_hud.toml#looks" }

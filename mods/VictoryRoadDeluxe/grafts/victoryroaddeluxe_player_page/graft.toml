@@ -1,0 +1,277 @@
+# The paged player page (PERFIL with the 3D model, ATRIBUTOS gauges, SUPERTECNICAS) declared to VRFW.player_pages, with the header band as a 2D copy.
+# Layout and art: mods/VictoryRoadDeluxe/Characters/PlayerPage/Menus and Interface/Images/PlayerPage; docs/plans/mods/victoryroaddeluxe-player-pages.md.
+# The hosts' layer names and layout and the item card's layout and policy: player_page_layout.toml (op key `tables`).
+# The page's form state, form badge and ATRIBUTOS' Miximax chart: parts/forms.lua and parts/stat_radar.lua.
+# The same block draws the equipment item card (stats panel of the equipment screen, the effect and set pages, and the
+# card of the inventory, the shops and the received item lists): layers, art and texts in the Equipment folders (`<kind>/Equipment/`);
+# docs/plans/mods/victoryroaddeluxe-equipment-port.md.
+name = "victoryroaddeluxe_player_page"
+mod = "VictoryRoadDeluxe"
+order = 975
+module = "lua_bridge"
+requires = []
+conflicts = []
+wraps = ["ChangePersonalPlatePageByCharaHdl", "ChangePersonalPlatePageByCharaParamId", "UpdateCharaParameterGraphByCharaStHdl",
+         "UpdateCharaStatusPlateInfoByCharaStHdl", "PostStep", "OnOpenLayer", "OnCloseLayer", "OnChangeFocus", "SetSkillCollisionEnable",
+         "UpdateSkillItemHitCollision", "SetPersonalPlateType", "OnSetupPersonalPlateLayer", "OnSetupStatusBaseLayer", "SetupPersonalPlateCharaSkillItem",
+         "UpdateSkillDetailInfoWindow", "OnChangeFocusCommon", "OnFunctionCommon", "OnEnterCommon",
+         "OnBack", "FuncOnBack", "OnSetupLayer", "OnInit", "OnChangeLayerGroup", "Step", "PreStep", "EquipItem",
+         "SetupEquipInfoWindow", "GetEquipParamText", "GetEquipParamTextOneLine", "SetVisibleEquipInfoWindow",
+         "SetupItemPositionIcon", "ClearItemPositionIcon"]
+description = "Player page: PERFIL / ATRIBUTOS (gauges) / SUPERTECNICAS pages, header band as a 2D copy; the equipment item card"
+
+[[files]]
+stem = "personal_plate_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "player_page.lua"
+  marker = "victoryroaddeluxe_player_page plate"
+  tables = { "@PLATE_HOST@" = "player_page_layout.toml#plate", "@CHART_NUMBERS@" = "player_page_layout.toml#chart_numbers" }
+
+    [files.ops.include]   # the block's pieces (parts/*.lua) after the host's
+    "@COMMON@" = "player_page_common.lua"
+    "@HOST@" = "host_plate.lua"
+    "@PP_BAND@" = "parts/band.lua"
+    "@PP_DOTS@" = "parts/dots.lua"
+    "@PP_MOVES@" = "parts/moves.lua"
+    "@PP_MOD_PAGES@" = "parts/mod_pages.lua"
+    "@PP_PASSIVES@" = "parts/passives.lua"
+    "@PP_OWN_PASSIVE_CARD@" = "parts/own_passive_card.lua"
+    "@PP_OWN_PASSIVE_LEVELS@" = "parts/own_passive_levels.lua"
+    "@PP_HOST_CHART@" = "parts/host_chart.lua"
+    "@PP_EMPTY_EQUIPMENT@" = "parts/empty_equipment.lua"
+    "@PP_STAT_ROWS@" = "parts/stat_rows.lua"
+    "@PP_DECOR@" = "parts/decor.lua"
+    "@PP_GAUGE_COPIES@" = "parts/gauge_copies.lua"
+    "@PP_POINTER@" = "parts/pointer.lua"
+    "@PP_FORMS@" = "parts/forms.lua"
+    "@PP_STAT_RADAR@" = "parts/stat_radar.lua"
+    "@PP_ITEM_CARD@" = "parts/item_card.lua"
+    "@PP_ITEM_CARD_LAYERS@" = "parts/item_card_layers.lua"
+    "@PP_ITEM_CARD_EFFECT@" = "parts/item_card_effect.lua"
+    "@PP_ITEM_CARD_STAT_ROWS@" = "parts/item_card_stat_rows.lua"
+    "@PP_ITEM_CARD_SHOW@" = "parts/item_card_show.lua"
+
+# The equipment screen's own copy of the plate: the stats panel and the item card of the focused or hovered item.
+[[files]]
+stem = "equip_menu_select"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "player_page.lua"
+  marker = "victoryroaddeluxe_player_page plate"
+  tables = { "@EQUIP_HOST@" = "player_page_layout.toml#equip", "@ITEM_CARD_SPEC@" = "player_page_layout.toml#item_card", "@CHART_NUMBERS@" = "player_page_layout.toml#chart_numbers" }
+
+    [files.ops.include]
+    "@COMMON@" = "player_page_common.lua"
+    "@HOST@" = "host_equip.lua"
+    "@ITEMSPEC@" = "item_card_spec.lua"
+    "@PP_BAND@" = "parts/band.lua"
+    "@PP_DOTS@" = "parts/dots.lua"
+    "@PP_MOVES@" = "parts/moves.lua"
+    "@PP_MOD_PAGES@" = "parts/mod_pages.lua"
+    "@PP_PASSIVES@" = "parts/passives.lua"
+    "@PP_OWN_PASSIVE_CARD@" = "parts/own_passive_card.lua"
+    "@PP_OWN_PASSIVE_LEVELS@" = "parts/own_passive_levels.lua"
+    "@PP_HOST_CHART@" = "parts/host_chart.lua"
+    "@PP_EMPTY_EQUIPMENT@" = "parts/empty_equipment.lua"
+    "@PP_STAT_ROWS@" = "parts/stat_rows.lua"
+    "@PP_DECOR@" = "parts/decor.lua"
+    "@PP_GAUGE_COPIES@" = "parts/gauge_copies.lua"
+    "@PP_POINTER@" = "parts/pointer.lua"
+    "@PP_FORMS@" = "parts/forms.lua"
+    "@PP_STAT_RADAR@" = "parts/stat_radar.lua"
+    "@PP_ITEM_CARD@" = "parts/item_card.lua"
+    "@PP_ITEM_CARD_LAYERS@" = "parts/item_card_layers.lua"
+    "@PP_ITEM_CARD_EFFECT@" = "parts/item_card_effect.lua"
+    "@PP_ITEM_CARD_STAT_ROWS@" = "parts/item_card_stat_rows.lua"
+    "@PP_ITEM_CARD_SHOW@" = "parts/item_card_show.lua"
+
+# The item picker (its own script): tells the equipment screen's card the hovered item and its L2 / R2.
+[[files]]
+stem = "equip_menu_list"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "item_card_list.lua"
+  marker = "victoryroaddeluxe_player_page item card list"
+
+# The item card on the screens without a player (host_item_detail.lua: only the item card part runs): the inventory
+# "Objetos" (its menu name from the screen's own GetItemMenuName) and the shops' buy list.
+[[files]]
+stem = "item_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "player_page.lua"
+  marker = "victoryroaddeluxe_player_page plate"
+  vars = { "@MENU@" = "GetItemMenuName" }
+  tables = { "@ITEM_DETAIL_HOST@" = "player_page_layout.toml#item_detail", "@CARD_PLACE@" = "player_page_layout.toml#item_detail_places.inventory", "@ITEM_CARD_SPEC@" = "player_page_layout.toml#item_card", "@CHART_NUMBERS@" = "player_page_layout.toml#chart_numbers" }
+
+    [files.ops.include]
+    "@COMMON@" = "player_page_common.lua"
+    "@HOST@" = "host_item_detail.lua"
+    "@ITEMSPEC@" = "item_card_spec.lua"
+    "@PP_BAND@" = "parts/band.lua"
+    "@PP_DOTS@" = "parts/dots.lua"
+    "@PP_MOVES@" = "parts/moves.lua"
+    "@PP_MOD_PAGES@" = "parts/mod_pages.lua"
+    "@PP_PASSIVES@" = "parts/passives.lua"
+    "@PP_OWN_PASSIVE_CARD@" = "parts/own_passive_card.lua"
+    "@PP_OWN_PASSIVE_LEVELS@" = "parts/own_passive_levels.lua"
+    "@PP_HOST_CHART@" = "parts/host_chart.lua"
+    "@PP_EMPTY_EQUIPMENT@" = "parts/empty_equipment.lua"
+    "@PP_STAT_ROWS@" = "parts/stat_rows.lua"
+    "@PP_DECOR@" = "parts/decor.lua"
+    "@PP_GAUGE_COPIES@" = "parts/gauge_copies.lua"
+    "@PP_POINTER@" = "parts/pointer.lua"
+    "@PP_FORMS@" = "parts/forms.lua"
+    "@PP_STAT_RADAR@" = "parts/stat_radar.lua"
+    "@PP_ITEM_CARD@" = "parts/item_card.lua"
+    "@PP_ITEM_CARD_LAYERS@" = "parts/item_card_layers.lua"
+    "@PP_ITEM_CARD_EFFECT@" = "parts/item_card_effect.lua"
+    "@PP_ITEM_CARD_STAT_ROWS@" = "parts/item_card_stat_rows.lua"
+    "@PP_ITEM_CARD_SHOW@" = "parts/item_card_show.lua"
+
+[[files]]
+stem = "shop_menu_buy"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "player_page.lua"
+  marker = "victoryroaddeluxe_player_page plate"
+  vars = { "@MENU@" = "@crc:shop_menu@" }
+  tables = { "@ITEM_DETAIL_HOST@" = "player_page_layout.toml#item_detail", "@CARD_PLACE@" = "player_page_layout.toml#item_detail_places.inventory", "@ITEM_CARD_SPEC@" = "player_page_layout.toml#item_card", "@CHART_NUMBERS@" = "player_page_layout.toml#chart_numbers" }
+
+    [files.ops.include]
+    "@COMMON@" = "player_page_common.lua"
+    "@HOST@" = "host_item_detail.lua"
+    "@ITEMSPEC@" = "item_card_spec.lua"
+    "@PP_BAND@" = "parts/band.lua"
+    "@PP_DOTS@" = "parts/dots.lua"
+    "@PP_MOVES@" = "parts/moves.lua"
+    "@PP_MOD_PAGES@" = "parts/mod_pages.lua"
+    "@PP_PASSIVES@" = "parts/passives.lua"
+    "@PP_OWN_PASSIVE_CARD@" = "parts/own_passive_card.lua"
+    "@PP_OWN_PASSIVE_LEVELS@" = "parts/own_passive_levels.lua"
+    "@PP_HOST_CHART@" = "parts/host_chart.lua"
+    "@PP_EMPTY_EQUIPMENT@" = "parts/empty_equipment.lua"
+    "@PP_STAT_ROWS@" = "parts/stat_rows.lua"
+    "@PP_DECOR@" = "parts/decor.lua"
+    "@PP_GAUGE_COPIES@" = "parts/gauge_copies.lua"
+    "@PP_POINTER@" = "parts/pointer.lua"
+    "@PP_FORMS@" = "parts/forms.lua"
+    "@PP_STAT_RADAR@" = "parts/stat_radar.lua"
+    "@PP_ITEM_CARD@" = "parts/item_card.lua"
+    "@PP_ITEM_CARD_LAYERS@" = "parts/item_card_layers.lua"
+    "@PP_ITEM_CARD_EFFECT@" = "parts/item_card_effect.lua"
+    "@PP_ITEM_CARD_STAT_ROWS@" = "parts/item_card_stat_rows.lua"
+    "@PP_ITEM_CARD_SHOW@" = "parts/item_card_show.lua"
+
+# The received item lists (the same SetupItemPositionIcon / ClearItemPositionIcon calls): the card centred, its body
+# under the band at x 520..1398, y 751..881.
+[[files]]
+stem = "use_victory_box_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "player_page.lua"
+  marker = "victoryroaddeluxe_player_page plate"
+  vars = { "@MENU@" = "@crc:use_victory_box_menu@" }
+  tables = { "@ITEM_DETAIL_HOST@" = "player_page_layout.toml#item_detail", "@CARD_PLACE@" = "player_page_layout.toml#item_detail_places.received", "@ITEM_CARD_SPEC@" = "player_page_layout.toml#item_card", "@CHART_NUMBERS@" = "player_page_layout.toml#chart_numbers" }
+
+    [files.ops.include]
+    "@COMMON@" = "player_page_common.lua"
+    "@HOST@" = "host_item_detail.lua"
+    "@ITEMSPEC@" = "item_card_spec.lua"
+    "@PP_BAND@" = "parts/band.lua"
+    "@PP_DOTS@" = "parts/dots.lua"
+    "@PP_MOVES@" = "parts/moves.lua"
+    "@PP_MOD_PAGES@" = "parts/mod_pages.lua"
+    "@PP_PASSIVES@" = "parts/passives.lua"
+    "@PP_OWN_PASSIVE_CARD@" = "parts/own_passive_card.lua"
+    "@PP_OWN_PASSIVE_LEVELS@" = "parts/own_passive_levels.lua"
+    "@PP_HOST_CHART@" = "parts/host_chart.lua"
+    "@PP_EMPTY_EQUIPMENT@" = "parts/empty_equipment.lua"
+    "@PP_STAT_ROWS@" = "parts/stat_rows.lua"
+    "@PP_DECOR@" = "parts/decor.lua"
+    "@PP_GAUGE_COPIES@" = "parts/gauge_copies.lua"
+    "@PP_POINTER@" = "parts/pointer.lua"
+    "@PP_FORMS@" = "parts/forms.lua"
+    "@PP_STAT_RADAR@" = "parts/stat_radar.lua"
+    "@PP_ITEM_CARD@" = "parts/item_card.lua"
+    "@PP_ITEM_CARD_LAYERS@" = "parts/item_card_layers.lua"
+    "@PP_ITEM_CARD_EFFECT@" = "parts/item_card_effect.lua"
+    "@PP_ITEM_CARD_STAT_ROWS@" = "parts/item_card_stat_rows.lua"
+    "@PP_ITEM_CARD_SHOW@" = "parts/item_card_show.lua"
+
+[[files]]
+stem = "common_recive_item_list_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "player_page.lua"
+  marker = "victoryroaddeluxe_player_page plate"
+  vars = { "@MENU@" = "@crc:common_recive_item_list_menu@" }
+  tables = { "@ITEM_DETAIL_HOST@" = "player_page_layout.toml#item_detail", "@CARD_PLACE@" = "player_page_layout.toml#item_detail_places.received", "@ITEM_CARD_SPEC@" = "player_page_layout.toml#item_card", "@CHART_NUMBERS@" = "player_page_layout.toml#chart_numbers" }
+
+    [files.ops.include]
+    "@COMMON@" = "player_page_common.lua"
+    "@HOST@" = "host_item_detail.lua"
+    "@ITEMSPEC@" = "item_card_spec.lua"
+    "@PP_BAND@" = "parts/band.lua"
+    "@PP_DOTS@" = "parts/dots.lua"
+    "@PP_MOVES@" = "parts/moves.lua"
+    "@PP_MOD_PAGES@" = "parts/mod_pages.lua"
+    "@PP_PASSIVES@" = "parts/passives.lua"
+    "@PP_OWN_PASSIVE_CARD@" = "parts/own_passive_card.lua"
+    "@PP_OWN_PASSIVE_LEVELS@" = "parts/own_passive_levels.lua"
+    "@PP_HOST_CHART@" = "parts/host_chart.lua"
+    "@PP_EMPTY_EQUIPMENT@" = "parts/empty_equipment.lua"
+    "@PP_STAT_ROWS@" = "parts/stat_rows.lua"
+    "@PP_DECOR@" = "parts/decor.lua"
+    "@PP_GAUGE_COPIES@" = "parts/gauge_copies.lua"
+    "@PP_POINTER@" = "parts/pointer.lua"
+    "@PP_FORMS@" = "parts/forms.lua"
+    "@PP_STAT_RADAR@" = "parts/stat_radar.lua"
+    "@PP_ITEM_CARD@" = "parts/item_card.lua"
+    "@PP_ITEM_CARD_LAYERS@" = "parts/item_card_layers.lua"
+    "@PP_ITEM_CARD_EFFECT@" = "parts/item_card_effect.lua"
+    "@PP_ITEM_CARD_STAT_ROWS@" = "parts/item_card_stat_rows.lua"
+    "@PP_ITEM_CARD_SHOW@" = "parts/item_card_show.lua"
+
+[[files]]
+stem = "information_top_menu_group_delivery_result"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "player_page.lua"
+  marker = "victoryroaddeluxe_player_page plate"
+  vars = { "@MENU@" = "@crc:information_top_menu@" }
+  tables = { "@ITEM_DETAIL_HOST@" = "player_page_layout.toml#item_detail", "@CARD_PLACE@" = "player_page_layout.toml#item_detail_places.received", "@ITEM_CARD_SPEC@" = "player_page_layout.toml#item_card", "@CHART_NUMBERS@" = "player_page_layout.toml#chart_numbers" }
+
+    [files.ops.include]
+    "@COMMON@" = "player_page_common.lua"
+    "@HOST@" = "host_item_detail.lua"
+    "@ITEMSPEC@" = "item_card_spec.lua"
+    "@PP_BAND@" = "parts/band.lua"
+    "@PP_DOTS@" = "parts/dots.lua"
+    "@PP_MOVES@" = "parts/moves.lua"
+    "@PP_MOD_PAGES@" = "parts/mod_pages.lua"
+    "@PP_PASSIVES@" = "parts/passives.lua"
+    "@PP_OWN_PASSIVE_CARD@" = "parts/own_passive_card.lua"
+    "@PP_OWN_PASSIVE_LEVELS@" = "parts/own_passive_levels.lua"
+    "@PP_HOST_CHART@" = "parts/host_chart.lua"
+    "@PP_EMPTY_EQUIPMENT@" = "parts/empty_equipment.lua"
+    "@PP_STAT_ROWS@" = "parts/stat_rows.lua"
+    "@PP_DECOR@" = "parts/decor.lua"
+    "@PP_GAUGE_COPIES@" = "parts/gauge_copies.lua"
+    "@PP_POINTER@" = "parts/pointer.lua"
+    "@PP_FORMS@" = "parts/forms.lua"
+    "@PP_STAT_RADAR@" = "parts/stat_radar.lua"
+    "@PP_ITEM_CARD@" = "parts/item_card.lua"
+    "@PP_ITEM_CARD_LAYERS@" = "parts/item_card_layers.lua"
+    "@PP_ITEM_CARD_EFFECT@" = "parts/item_card_effect.lua"
+    "@PP_ITEM_CARD_STAT_ROWS@" = "parts/item_card_stat_rows.lua"
+    "@PP_ITEM_CARD_SHOW@" = "parts/item_card_show.lua"

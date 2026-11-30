@@ -1,0 +1,67 @@
+type = "VRFW.Game.Code"
+schema = 2
+# The engine entries of the special move levels: move use, the skill list build, the match install, the board's
+# "may this item go here" check, the move banner, and the commands the menus call.
+
+[[VRFW.Function]]
+name = "VictoryRoadDeluxe.OpenSkillTelop"
+game = "Technique.OpenSkillTelop"
+
+# [g_gameRoot] + Game.RootSkillTable = the skill table SkillInfoFind takes.
+[[VRFW.Global]]
+name = "VictoryRoadDeluxe.skill_table"
+base = "game_root"
+chain = ["Game.RootSkillTable"]
+
+# [g_gameRoot] + Game.RootMatch = the match info (MatchInfo.UserTeam is the user's side).
+[[VRFW.Global]]
+name = "VictoryRoadDeluxe.match_info"
+base = "game_root"
+chain = ["Game.RootMatch"]
+
+# BuildSkillListFromBoard(CharaObject* obj, SkillListView* list, u8, u8).
+[[VRFW.Hook]]
+name = "VictoryRoadDeluxe.BuildSkillList"
+game = "Technique.BuildSkillListFromBoard"
+kind = "function"
+
+# bool MatchSkillInstall(MatchUnit* unit, u8 slot, const u32* skill, const InstallArgs* args).
+[[VRFW.Hook]]
+name = "VictoryRoadDeluxe.MatchSkillInstall"
+game = "Technique.MatchSkillInstall"
+kind = "function"
+post_when = { value = "mask(ret, 0xFF)", not = 0 }
+
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_HISSATSU_USES"  # (chara, move) -> uses, grade, uses for the next grade
+handler = "VictoryRoadDeluxe.HissatsuLevels.Uses"
+
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_HISSATSU_BANNER"  # (move) -> pending, grade: the level-up banner of a move, taken once
+handler = "VictoryRoadDeluxe.HissatsuLevels.Banner"
+
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_ITEMS"  # () -> raise item, last grade item, last grade by use, last grade, retired raise item
+handler = "VictoryRoadDeluxe.HissatsuLevels.Items"
+
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_ITEM"  # (chara, move, item, apply) -> result, old grade, new grade
+handler = "VictoryRoadDeluxe.HissatsuLevels.UseItem"
+
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_ITEM_AT"  # (item, grade) -> result, new grade: what the item does to a move at that grade
+handler = "VictoryRoadDeluxe.HissatsuLevels.ItemAt"
+
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_HISSATSU_GRADE_COLOR"  # (grade) -> r, g, b 0..255, nil when none is declared
+handler = "VictoryRoadDeluxe.HissatsuLevels.GradeColor"
+
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_EFFECTS"  # (move) -> { count, [i] = { level 0..5 (the grade), kind, value, text, shown } }
+handler = "VictoryRoadDeluxe.HissatsuLevels.LevelEffects"
+
+[[VRFW.CommandFilter]]
+name = "VictoryRoadDeluxe.SetSkillGrade"
+command = "CMND_SET_SKILL"
+handler = "VictoryRoadDeluxe.HissatsuLevels.AfterSetSkill"
+phase = "after"

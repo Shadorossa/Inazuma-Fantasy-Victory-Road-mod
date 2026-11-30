@@ -1,0 +1,29 @@
+# The transformation cross (or the aura list) of the Spirit and Mix slots in the two command action menus of a match (the ring and the
+# plates of the direct entries while RB is held). Layers: mods/VictoryRoadDeluxe/Techniques/Hypertechniques/Spirit/Menus/spirit_hud.toml;
+# places: options.toml [config.aura_list] (the RB aura list) and [config.transform_cross]; the card pieces (spirit_card.lua) are shared with the Spirit page.
+name = "victoryroaddeluxe_spirit_hud"
+mod = "VictoryRoadDeluxe"
+order = 100
+module = "lua_bridge"
+requires = []
+conflicts = []
+wraps = ["OnInit", "OnSetupLayer", "PostStep", "UpdateVisibleAttachButtonGuide", "UpdateAnimeMoveOffsetCmdBase", "OnUpdateCtrlCharaBaseCommandActionInfo"]
+description = "VictoryRoadDeluxe Spirit: the aura list (or the transformation cross) of the Spirit and Mix slots in the match HUD"
+
+[[files]]
+stem = "soccer_command_action_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "spirit_hud.lua"
+  marker = "victoryroaddeluxe_spirit_hud"
+  include = { "@SPIRIT_CARD@" = "spirit_card.lua" }
+
+[[files]]
+stem = "soccer_battle_command_action_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "spirit_hud.lua"
+  marker = "victoryroaddeluxe_spirit_hud"
+  include = { "@SPIRIT_CARD@" = "spirit_card.lua" }

@@ -1,0 +1,128 @@
+# VictoryRoadDeluxe part BattleBay: the Estadio BB Tournament (knockout, or groups then knockout) and League (round robin)
+# on the Campaign's matches (one Modes hub card each, no mode selector), the bracket / groups / table overlays, the League hub, the
+# options panels on the Campaign grid, the round results after a match, the encounter telop and the end and game over
+# windows of a run. top.lua and its top_*.lua parts form one chunk with shared locals; order 346 runs after
+# victoryroaddeluxe_battle_bay_draft (345), whose options panel and sub window it reuses. Script:
+# mods/VictoryRoadDeluxe/Modes/BattleBay/Scripts/battle_bay_tournament.lua (commands
+# CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_* and _LEAGUE_*, Framework/Features/battle_bay_tournament.toml).
+name = "victoryroaddeluxe_battle_bay_tournament"
+mod = "VictoryRoadDeluxe"
+order = 346
+module = "lua_bridge"
+requires = ["victoryroaddeluxe_battle_bay_draft"]
+conflicts = []
+wraps = ["OnInit", "OnDecideFocus", "OnBack", "OnFunction", "Step", "OnEnter", "OnSetupLayer", "SetupParam", "funcLuaMenuCommand", "funcLuaCommand", "SetupListItemTexture", "OpenWindow", "SetupWindowParams", "OnOpenLayer"]
+description = "Battle Bay: the Tournament and League modes on the Campaign matches"
+
+[[files]]
+stem = "bb_stadium_top_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "common.lua"
+  marker = "victoryroaddeluxe_battle_bay_tournament common"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "top.lua"
+  marker = "victoryroaddeluxe_battle_bay_tournament top"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "top_overlay.lua"
+  marker = "victoryroaddeluxe_battle_bay_tournament top overlay"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "top_advance.lua"
+  marker = "victoryroaddeluxe_battle_bay_tournament top advance"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "top_league_hub.lua"
+  marker = "victoryroaddeluxe_battle_bay_tournament top league hub"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "top_entry.lua"
+  marker = "victoryroaddeluxe_battle_bay_tournament top entry"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "top_mode_selector.lua"
+  marker = "victoryroaddeluxe_battle_bay_tournament top mode selector"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "top_wraps.lua"
+  marker = "victoryroaddeluxe_battle_bay_tournament top wraps"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "mode.lua"
+  marker = "victoryroaddeluxe_battle_bay_tournament mode"
+
+[[files]]
+stem = "enjoy_team_select_menu_campaign"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "common.lua"
+  marker = "victoryroaddeluxe_battle_bay_tournament common"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "grid.lua"
+  marker = "victoryroaddeluxe_battle_bay_tournament grid"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "mode.lua"
+  marker = "victoryroaddeluxe_battle_bay_tournament mode"
+
+[[files]]
+stem = "bb_stadium_campaign_end_window"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "common.lua"
+  marker = "victoryroaddeluxe_battle_bay_tournament common"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "campaign_end.lua"
+  marker = "victoryroaddeluxe_battle_bay_tournament campaign end"
+
+[[files]]
+stem = "fade_menu_encount"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "common.lua"
+  marker = "victoryroaddeluxe_battle_bay_tournament common"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "encounter.lua"
+  marker = "victoryroaddeluxe_battle_bay_tournament encounter"
+
+[[files]]
+stem = "sub_window_group"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "common.lua"
+  marker = "victoryroaddeluxe_battle_bay_tournament common"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "sub_window.lua"
+  marker = "victoryroaddeluxe_battle_bay_tournament sub window"
+
+[[files]]
+stem = "game_over_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "game_over.lua"
+  marker = "victoryroaddeluxe_battle_bay_tournament game over"

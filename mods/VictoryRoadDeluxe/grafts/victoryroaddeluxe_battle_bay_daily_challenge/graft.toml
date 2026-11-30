@@ -1,0 +1,31 @@
+# VictoryRoadDeluxe part BattleBay: the Estadio BB daily challenge, a run of up to 3 matches drawn from the UTC day (the
+# same for every player) and played on the Campaign's lent fields. The Campaign row's window gets a «Daily challenge» row
+# (top.lua), the Campaign end window of a run's match goes back to the top menu (campaign_end.lua), and the Modes hub's
+# Daily challenge, Draft and Campaign cards are told apart by their mark. Order 349: its wraps run before those of
+# victoryroaddeluxe_battle_bay_tournament (346), whose helpers (script commands, choice windows, host, run state) it
+# uses. Script: mods/VictoryRoadDeluxe/Modes/BattleBay/Scripts/battle_bay_daily_challenge.lua (commands
+# CMND_VICTORYROADDELUXE_BATTLE_BAY_DAILY_*, Framework/Features/battle_bay_daily_challenge.toml).
+name = "victoryroaddeluxe_battle_bay_daily_challenge"
+mod = "VictoryRoadDeluxe"
+order = 349
+module = "lua_bridge"
+requires = ["victoryroaddeluxe_battle_bay_tournament"]
+conflicts = []
+wraps = ["OnInit", "OnDecideFocus", "OnBack", "WaitExecOtherMenu", "Step"]
+description = "Battle Bay: the daily challenge in the Campaign row's window, a seeded daily run of 3 matches"
+
+[[files]]
+stem = "bb_stadium_top_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "top.lua"
+  marker = "victoryroaddeluxe_battle_bay_daily_challenge top"
+
+[[files]]
+stem = "bb_stadium_campaign_end_window"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "campaign_end.lua"
+  marker = "victoryroaddeluxe_battle_bay_daily_challenge end"

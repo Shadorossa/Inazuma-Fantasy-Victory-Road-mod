@@ -1,0 +1,52 @@
+type = "VRFW.Game.Code"
+read_order = "Spirit"
+# Partner locks (Scripts/partner_lock.lua): a card that is the partner of a Mix slot pair stays in the player bank and wears its system's badge.
+schema = 2
+
+# () -> number of the oldest «Mix partner left the club» notice (0 = none), its text, base card, partner character,
+# system (1 miximax, 2 change mode) (Scripts/partner_gone.lua; the pending side of VRFW.pending_notice)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_MIX_NOTICE"
+handler = "VictoryRoadDeluxe.PartnerGone.Pending"
+
+# (number) -> true once, for the one menu that shows that notice (it leaves the store)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_MIX_NOTICE_TAKE"
+handler = "VictoryRoadDeluxe.PartnerGone.Take"
+
+# () -> { { card, base, sprite, textId, text }, ... }
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_PARTNER_LOCKS"
+handler = "VictoryRoadDeluxe.PartnerLock.List"
+
+# () -> { { card, statusSprite, order, isPartner, system, statusSpriteInTeam }, ... }
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_PARTNER_USES"
+handler = "VictoryRoadDeluxe.PartnerLock.Uses"
+
+# (card) -> statusSprite, statusSpriteInTeam of its Mix slot system
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_MIX_BADGE"
+handler = "VictoryRoadDeluxe.PartnerLock.MixBadge"
+
+# (card) -> base (0 = free), sprite, textId, text
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_PARTNER_LOCK"
+handler = "VictoryRoadDeluxe.PartnerLock.Get"
+
+# (card) -> base (0 = free), text id of its system's lock notice (the sentence the team dock's bank shows on a press)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_PARTNER_LOCK_NOTICE"
+handler = "VictoryRoadDeluxe.PartnerLock.Notice"
+
+# the retail place check of the team editor (handle, to set, position, from set, team): a locked partner is refused
+[[VRFW.CommandFilter]]
+name = "VictoryRoadDeluxe.PartnerPlaceCheck"
+command = 1730898405
+handler = "VictoryRoadDeluxe.PartnerLock.PlaceCheck"
+
+# the retail move of the team editor (to set, position, from set, handle): a locked partner is not moved
+[[VRFW.CommandFilter]]
+name = "VictoryRoadDeluxe.PartnerMoveChara"
+command = 193693077
+handler = "VictoryRoadDeluxe.PartnerLock.MoveChara"

@@ -1,0 +1,21 @@
+type = "VRFW.Rule.Behaviour"
+read_order = "Talents"
+if_option = "stamina_points"
+schema = 1
+
+# Every special move of its carrier has 25 % more power.
+[[add]]
+id = "talent_better_guarantee_power"
+on = "match:move_power"
+when = { carries = ["VictoryRoadDeluxe.better_guarantee"] }
+do = { power_mult = 1.25 }
+
+# He spends PE 50 % faster: the drain multiplier and the spend multiplier of the PE resource (every live second, the
+# keshin end charge, the pe_sacrifice payments), asserted again every second so a PE run that starts after the rule
+# fired still takes it.
+[[add]]
+id = "talent_better_guarantee_drain"
+on = "match:actor_tick"
+cooldown_s = 1
+when = { carries = ["VictoryRoadDeluxe.better_guarantee"] }
+do = { resource_mult = { key = "VRFW.stamina", mult = 1.5 } }

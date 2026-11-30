@@ -1,0 +1,10 @@
+type = "VRFW.Menu"
+if_mod = "BasicQOL"
+read_order = "4BasicQOL"
+schema = 2
+# Basic QOL's small bank card carries the Spirit part's partner plate (Techniques/Hypertechniques/Spirit/Menus/partner_badge.toml): the
+# check mark's attach row copied for the plate layer, as on the retail bank card.
+
+[[VRFW.MenuObjectSet]]
+object = "team00_01_chara_card_for_list_bui_fcg"
+copy = [{ parameter = "NullLayerIndexName", match = { 3 = 0x01D1DDB0 }, values = { 1 = 0x0D438292, 3 = 0x0D438292 } }]   # team00_01_p4_check_mark -> victoryroaddeluxe_partner_badge

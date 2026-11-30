@@ -1,0 +1,22 @@
+# The menus' part of the miximax creation scene the skill board plays (tools/VRFW/grafts/victoryroaddeluxe_skill_board/parts/miximax_scene.lua):
+# A skips the scene and the partner's model is kept loaded in the one-model view (the top menus' header bars are hidden
+# by VRFW.menu_bars).
+# The skill board calls these functions in the other menus through the retail cross-menu call.
+name = "victoryroaddeluxe_spirit_scene"
+mod = "VictoryRoadDeluxe"
+order = 975
+module = "lua_bridge"
+requires = []
+conflicts = []
+wraps = []
+description = "VictoryRoadDeluxe Spirit: the miximax scene's menu parts (A skips it, the partner's model kept loaded)"
+
+# A skips the scene while it plays.
+[[hooks]]
+stem = "event_menu"
+source = "scene_skip.lua"
+
+# The partner's 3D model kept loaded in the one-model view menu.
+[[hooks]]
+stem = "chara_model_only_view_menu"
+source = "scene_model.lua"

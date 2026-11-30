@@ -1,0 +1,21 @@
+type = "VRFW.Menu"
+if_mod = "BasicQOL"
+read_order = "4BasicQOL"
+# Basic QOL's combo partner picker on the skill board: X on a move row whose move needs partners opens the partner list
+# (the function is Basic QOL's hook file of the screen, graft basicqol_combo_partners, basicqol_cp_skill_board.lua; the
+# guide entry is Basic QOL's text «Compañeros»), and the move detail entry that draws the move's performer faces. The
+# layers are combo_partners_board.toml.
+schema = 2
+
+[[add]]
+host = "VictoryRoadDeluxe.skill_board.x_action"
+id = "basicqol_combo_partners"
+text = "BasicQOL.cp_btn"
+order = 100
+action = { lua = "BasicQOL.combo_partners.skill_board_action" }
+
+[[add]]
+host = "VictoryRoadDeluxe.skill_board.move_detail"
+id = "basicqol_combo_partners_faces"
+order = 100
+action = { lua = "BasicQOL.combo_partners.skill_board_move_detail" }

@@ -1,0 +1,392 @@
+# The skill board's training mode (graft victoryroaddeluxe_skill_board, op key `tables`; parts/training_mode.lua): its
+# layers (mods/VictoryRoadDeluxe/Techniques/SkillBoard/Menus/training_mode.toml), draw order, row and gauge geometry, the detail
+# card it draws, its keys and texts. The values are CharacterReforged's skill table training mode's.
+
+[layers]
+panel = { crc = "victoryroaddeluxe_training_panel" }
+row = { crc = "victoryroaddeluxe_training_row" }
+gauge = { crc = "victoryroaddeluxe_training_gauge" }
+talent = { crc = "victoryroaddeluxe_training_talent" }
+cell = { crc = "victoryroaddeluxe_training_cell" }
+arrow = { crc = "victoryroaddeluxe_training_arrow" }
+keys = { crc = "victoryroaddeluxe_training_keys" }
+card = { crc = "victoryroaddeluxe_training_card" }
+head = { crc = "victoryroaddeluxe_training_head" }
+use_line = { crc = "victoryroaddeluxe_training_use_line" }
+
+# Instances: row and gauge 0 are the position row (gauge 0 draws the column's backing instead), 1-8 the stat rows; an
+# arrow instance k is the raise of row k, arrow_rows + k its drain.
+[counts]
+rows = 9
+cells = 1          # the band's total
+arrow_rows = 9
+keys = 2
+stat_rows = 8
+
+# Draw order: the panel and the rows over the board's left column (450), the gauge over its row's plate, the backing
+# under both, the white card under the detail card (656), the total cell, the split bar and the use boxes over it.
+[priority]
+panel = 499
+backing = 501
+row = 502
+gauge = 503
+talent = 504       # the talent part over its gauge's fill
+arrow = 504
+keys = 505
+card = 655
+cell = 670
+head = 671
+use = 671          # the use lines ([uses])
+
+# The stats (CMND_VICTORYROADDELUXE_TRAINING_STAT slots, engine order): their names, the slots a stat row shows when
+# the runtime can not answer (the retired slot 7 left out; otherwise the rows are the slots that have a counterpart).
+[stats]
+slots = 9
+names = [
+    493890773, 3206121007, 3492422219, 3740714941, 2851206955, 2895498128, 3773956166,   # the game's seven stat names
+    { crc = "VictoryRoadDeluxe.TrainingSpeed" }, { crc = "VictoryRoadDeluxe.TrainingLuck" },
+]
+fallback_rows = [0, 1, 2, 3, 4, 5, 6, 8]
+# The radar: its seven axes are stats 0-6 (CHARA_STATUS field status_field + stat, without beans), its eighth entry is 0.
+radar_axes = 7
+radar_entries = 8
+status_field = 14
+
+# The training position codes (1 GK, 2 FW, 3 MF, 4 DF) and their short names, as CharacterReforged showed them.
+[positions]
+names = [
+    { crc = "VictoryRoadDeluxe.TrainingPositionShortGK" }, { crc = "VictoryRoadDeluxe.TrainingPositionShortFW" },
+    { crc = "VictoryRoadDeluxe.TrainingPositionShortMF" }, { crc = "VictoryRoadDeluxe.TrainingPositionShortDF" },
+]
+
+# The mod's own atlas (Images/training_mode): the column backing, the dark stat icons and the purple band.
+[atlas]
+own = { crc = "#/menu/102_team/victoryroaddeluxe_training/victoryroaddeluxe_training.g4tx" }
+
+# The bar scale shared by the eight rows: the highest value plus headroom, rounded up to a step, never under floor; it
+# only grows while a player is shown.
+[scale]
+floor = 100
+headroom = 1.15
+step = 50
+
+# A stat row: the retail equipment plate cut to the name, the retail focus frame on the focused row exactly over that
+# cut plate (owner 2026-11-28: the frame kept the full retail plate's size, 572 wide, and spanned over the value and
+# the +1 key), rows that are neither the focused stat nor its counterpart dimmed.
+[row]
+list_locators = [{ crc = "_pos_list01" }, { crc = "_pos_list02" }, { crc = "_pos_list03" }]   # only the first shows
+hidden_meshes = [{ crc = "_icon_equip01" }, { crc = "_gtxt_item01" }, { crc = "_icon_item_dmy01" }]
+focus = { crc = "_item_list_focus01" }
+text = { crc = "_text_item01" }
+style = { crc = "fs_32_k_lc_2d2_001" }    # grey with a white outline (the dark theme drops it: Themes/dark.toml [fonts] outline)
+plate = { crc = "_item_list_base01" }
+# The row card: the plate's box (x, top, width, height in row units, y up; x and top the retail plate's own place in
+# soccer11_08), cut to the name. The plate and the focus frame both take it.
+plate_box = [-283, 36, 303, 80]
+dim_alpha = 0.45
+
+# The position row: «Position: ← [badge] →» centred over the stat column (row units), the badge the game's position
+# sprite in a gap of spaces, the arrows only when the position can be switched; `space_width` / `char_width` the
+# widths used when the engine measures none.
+[position_row]
+centre_x = 0
+text_x = -214
+line_dy = 0
+key_gap = 30
+dim_alpha = 0.6
+icon_size = [56, 40]
+icon_pad = 8
+space_width = 9
+char_width = 17
+arrow_left = "←"
+arrow_right = "→"
+icon_mesh = { crc = "_icon_item_dmy01" }
+icon_slot = { crc = "icon_item_dmy01" }
+
+# The touch boxes the engine tests the pointer against (VRFW.commands.POINTER_ON_TOUCH): a row's (the retail
+# equipment plate's _touch_list01) and a key ring's (its plate _btn_bar_base01); Menus/SkillBoard/training_mode.toml
+# gives both objects their MenuCollisionSetting.
+[touch]
+row = { crc = "_touch_list01" }
+key_ring = { crc = "_btn_bar_base01" }
+
+# A stat gauge (the retail bean gauge, team13_16): its numbers, its two bar rates, its icon. Gauge units: gauge x =
+# (row x - origin_x) / scale, same y as the row.
+[gauge]
+number_current = 3484572139
+number_next = 1455097937
+number_max = 1533119290
+rate = { crc = "gauge01" }
+rate_lowered = { crc = "gauge01_red" }
+rate_group = { crc = "bar" }
+icon_mesh = { crc = "_icon_parameter_dmy01" }
+icon_slot = { crc = "icon_parameter_dmy01" }
+icon_atlas = { crc = "#/menu/200_icon/15_icon_common/<LG>/icon_common.g4tx" }
+origin = { crc = "_pos_base01" }
+origin_x = 160
+scale = 0.78
+# The bar: the retail track (176 x 16 at -64, -13) stretched to bar_x and bar_height, its top bar_top under the row's centre.
+bar = { crc = "_pos_bar01" }
+track_size = [176, 16]
+track_at = [-64, -13]
+bar_x = [-69, 141]
+bar_height = 20
+bar_top = -10
+slash = { crc = "_beans_bar_slash01" }
+pill = { crc = "_beans_param_base01" }
+pill_slot = { crc = "beans_param_base01" }    # the pill's texture slot (the backing and the white card wear their sprite there)
+# The nodes moved per row: the icon inside the row's plate (icon_pad from its left edge), the numbers above the bar.
+icon_pad = 8
+icon_y = 28
+moves = [
+    { node = { crc = "_pos_num_param01" }, at = [53, 32] },
+    { node = { crc = "_beans_bar_slash01" }, at = [53, 28] },
+    { node = { crc = "_pos_num_param02" }, at = [75, 26] },
+]
+
+# The carried Talents' part of a stat bar (owner 2026-11-28): the points the static stats add (VRFW static stats, the
+# player page's G.values piece) at the bar's end, on the talent layer's instance of the row (a bean gauge on the gauge's
+# own locator, the same bar node): only its track quad shows, in the player page atlas's talent sprite (one colour for
+# every panel: Characters/PlayerPage/Images/image.toml, recipe victoryroaddeluxe_page_gauge_talent; the atlas is loaded
+# on this screen by Menus/player_page.toml). The gauge's fill shows the final value, the part covers its last points.
+# fill_at / fill_w: the masked fill's joint in the bar node (team13_16 _beans_bar01); height in the track's units
+# (16 = the bar's whole height), centred on it.
+[talent]
+atlas = { crc = "#/menu/102_team/team11/victoryroaddeluxe_page/victoryroaddeluxe_page.g4tx" }
+sprite = { crc = "victoryroaddeluxe_page_gauge_talent" }
+quad = { crc = "_beans_bar_base01" }
+slot = { crc = "beans_bar_base01" }
+hidden = [{ crc = "_beans_param_base01" }, { crc = "_icon_parameter_dmy01" }, { crc = "_beans_bar_slash01" }, { crc = "_beans_bar01" }]
+fill_at = [-59, -13]
+fill_w = 166
+height = 16
+
+# The column's backing: gauge instance 0's navy pill, its sprite the mod's translucent panel (Images/training_mode),
+# stretched from row x x0 to x1 over the eight stat rows.
+[backing]
+x0 = 86
+x1 = 294
+sprite = { crc = "victoryroaddeluxe_training_column_backing" }
+parked_x = -5000    # the backing instance's bar is parked off screen
+
+# The dark copies of the retail stat icons icon_parameter01-07 (Images/training_mode): sprite prefix + retail name.
+[icons]
+retail_count = 7
+retail_format = "icon_parameter%02d"
+dark_prefix = "victoryroaddeluxe_training_"
+
+# The focused row's -1 / +1 key rings (the long-press button: ring + key glyph), placed from the row's gauge origin.
+[key_rings]
+scale = 0.5
+text = { crc = "_text_btn01" }
+rate = { crc = "bar" }
+left_dx = -80
+right_dx = 140
+dy = 0
+glyph_left = 539198717     # <CMD_LEFT>
+glyph_right = 2378766013   # <CMD_RIGHT>
+
+# The trade arrows: the retail radar number layer with only one stack of chevrons shown, the raise green, the drain red.
+[arrows]
+up = { crc = "_pos_arrow_l_u01" }
+down = { crc = "_pos_arrow_l_d01" }
+sides = [{ crc = "_pos_arrow_l01" }, { crc = "_pos_arrow_r01" }]
+number = { crc = "_num_parameter01" }
+number_styles = [2612831244, 45479350, 563832214, 1261127012, 601742287, 1231944509]
+atlas = { crc = "#/menu/00_soccer/soccer11/soccer11_06_p1/soccer11_06_p1.g4tx" }
+up_sprite = [{ crc = "arrow_u02" }, { crc = "arrow_u01" }]      # [sprite, slot]
+down_sprite = [{ crc = "arrow_d02" }, { crc = "arrow_d01" }]
+
+# The total cell on the header's right end (owner design 2026-11-28): «Total» small over the stat's current value (base +
+# its trained points, as its row shows it; owner: never + Freedom) big,
+# at its panel locator (screen units): the header sits [card] box_below px over the box (owner 2026-11-29 option B: the
+# stat title is a header above the box, not inside it; header about y 544..632 over the box 640..852, x 985..1920), a
+# cell is 150 wide (its text boxes -75..75, right-aligned styles) and 79 tall (label top +43, value bottom -36), so it
+# ends at the card's x1 - pad (1908), centred on the header (676 when the header was the box's top: 676 - box_below).
+[cells]
+label = { crc = "_text_bonus01" }
+value = { crc = "_text_exp01" }
+label_style = { crc = "fs_24_w_rc_2d0_001" }
+value_style = { crc = "fs_42_w_rc_2d0_001" }
+places = [
+    { node = { crc = "_atc_trncell00" }, at = [1833, -580] },   # the header's right end, its middle
+]
+
+# The card's texts (owner design 2026-11-28, «Sí, hazlo así»), in styles without an outline (`_2d0_`), the same in
+# every theme. Two grounds, one palette each: the header (the mod's purple header sprite) and the box under it (the
+# white card: the player page's band body, the host's or [card] white_card_*). Header (the stat's name keeps the
+# window's own style): `header_secondary` Freedom and «Total», `header_value` the total. Box (owner
+# 2026-11-29: «Tiro» and «Regate» not readable, white on the white card): `box_primary` a use's name, `box_secondary`
+# its factor, `box_value` its amount; base / trained / talent the bar's numbers, the colours of its parts (their
+# sprites: Characters/Training/Images/training_mode.toml training_bar_base / training_bar_trained,
+# Characters/PlayerPage/Images/image.toml victoryroaddeluxe_page_gauge_talent), darkened to read on white.
+[card_text]
+header_secondary = 0xD6CEF0
+header_value = 0x96E1FF
+box_primary = 0x283450
+box_secondary = 0x6E7A93
+box_value = 0x1496D2
+base = 0x2F6FE0
+trained = 0x23A047
+talent = 0x8A4FD0
+
+# The bar under the header (layer victoryroaddeluxe_training_head, a copy of the retail equipment plate on its own
+# layout, Techniques/SkillBoard/Menus/training_mode.toml): one bar across the page split into the final value's three
+# parts in proportion: the untrained base (blue), the trained points (green) and the carried Talents' points (purple,
+# VRFW static stats); under it «Base N», «Trained N» and «Talent +N» in their colours, one third of its width each.
+# `at` = the bar's top-left from the box's top-left (screen px, y down); `bar` = its width and height (the layout's).
+[head]
+at = [12, 16]
+bar = [911, 14]
+parts = [{ crc = "_item_list_base01" }, { crc = "_title_list_base01" }, { crc = "_item_list_base_outfit01" }]
+slots = [{ crc = "item_list_base01" }, { crc = "title_list_base01" }, { crc = "item_list_base_outfit01" }]
+atlases = [
+    { crc = "#/menu/102_team/victoryroaddeluxe_training/victoryroaddeluxe_training.g4tx" },
+    { crc = "#/menu/102_team/victoryroaddeluxe_training/victoryroaddeluxe_training.g4tx" },
+    { crc = "#/menu/102_team/team11/victoryroaddeluxe_page/victoryroaddeluxe_page.g4tx" },
+]
+sprites = [
+    { crc = "victoryroaddeluxe_training_bar_base" }, { crc = "victoryroaddeluxe_training_bar_trained" },
+    { crc = "victoryroaddeluxe_page_gauge_talent" },
+]
+texts = [{ crc = "_text_item01" }, { crc = "_text_item02" }, { crc = "_text_item03" }]
+style = { crc = "fs_24_w_lc_2d0_001" }
+shown_locators = [{ crc = "_pos_list01" }, { crc = "_pos_list02" }, { crc = "_pos_list03" }]
+hidden_meshes = [
+    { crc = "_icon_equip01" }, { crc = "_gtxt_item01" }, { crc = "_icon_item_dmy01" }, { crc = "_item_list_focus01" },
+    { crc = "_item_list_focus02" }, { crc = "_icon_title01" }, { crc = "_item_list_focus03" }, { crc = "_icon_item_dmy02" },
+]
+
+# The focused stat's uses under the bar (VRFW.Character.StatUse declarations of every mod, CMND_VRFW_STAT_USE; owner
+# design 2026-11-28): one line each, no box: the use's icon, its name, its factor small and grey («×0.5», the use's rule
+# text) and the amount it adds at the stat's final value (factor x value) right-aligned ([card_text] box_*).
+# `columns` lines a row, `column_w` apart (a thin line on the left edge of the second and later columns), `row_h` apart
+# down from `top` under the box's top (screen px); 10 fit in the box, more go on in more rows (never cut: the layer
+# holds `capacity` lines, Techniques/SkillBoard/Menus/training_mode.toml count). A line: the retail equipment plate on
+# its own layout (same file) with fixed columns: the name in a `name_w` box (that layout's _text_item01 width), the
+# factor and the amount in theirs. A name wider than its box is cut to whole characters + `ellipsis` (owner
+# 2026-11-29: «Aguantar segada» ran under «×1 +20»); its width is the engine's measure of the name node, `char_width`
+# per character when the engine measures none.
+[uses]
+pad = 12
+top = 68
+columns = 2
+column_w = 455
+row_h = 28
+name_w = 210
+char_width = 13
+ellipsis = "…"
+capacity = 18
+line_mesh = { crc = "_title_list_base01" }
+line_slot = { crc = "title_list_base01" }
+line_sprite = { crc = "victoryroaddeluxe_training_use_line" }
+icon_mesh = { crc = "_icon_item_dmy01" }
+icon_slot = { crc = "icon_item_dmy01" }
+name_text = { crc = "_text_item01" }
+rule_text = { crc = "_text_item02" }
+amount_text = { crc = "_text_item03" }
+name_style = { crc = "fs_24_w_lc_2d0_001" }
+rule_style = { crc = "fs_24_w_lc_2d0_001" }
+amount_style = { crc = "fs_24_w_rc_2d0_001" }
+shown_locators = [{ crc = "_pos_list01" }, { crc = "_pos_list02" }, { crc = "_pos_list03" }]
+hidden_meshes = [
+    { crc = "_item_list_base01" }, { crc = "_icon_equip01" }, { crc = "_gtxt_item01" }, { crc = "_item_list_base_outfit01" },
+    { crc = "_item_list_focus01" }, { crc = "_item_list_focus02" }, { crc = "_item_list_focus03" }, { crc = "_icon_title01" },
+    { crc = "_icon_item_dmy02" },
+]
+figure_format = "%g"
+decimals = 2      # figures and amounts: rounded to two decimals, no trailing zeros (0.5, +499.5, +19.98 %)
+
+# The detail card of the focused stat (owner design 2026-11-28; owner 2026-11-29 option B: the header right above the
+# box, outside it): the move window's band is the purple header over the white box (the page's width, top corners
+# rounded: the mod's header sprite), its top `box_below` px over the box's top; the stat icon on its left, the name big
+# beside it, «Freedom N» on its right before the total cell ([cells]). The box keeps the bar, its parts and the uses. A text node does not move by node translation, so the detail locator
+# is placed so the name lands right of the icon and the band / icon are placed back from it. Screen px, y down for the
+# card; layout units, y up, for the nodes.
+[card]
+x0 = 985
+x1 = 1920
+pad = 12
+icon = 56
+gap = 10
+name_x = -261
+box_below = 96     # the box's top under the header's top (screen px); band_y, icon_y, name_at, freedom_at are 96 higher
+band_y = 284
+band_height = 72
+icon_y = 276
+# The header: the mod's purple header sprite (Characters/Training/Images/training_mode.toml, a nine-slice).
+band_sprite = { crc = "victoryroaddeluxe_training_header" }
+band_slot = { crc = "sp_base01" }
+bands = [{ crc = "_sp_base01" }, { crc = "_wlv_base01" }]
+icon_mesh = { crc = "_icon_sp_area_dmy01" }
+icon_slot = { crc = "icon_sp_area_dmy01" }
+name = { crc = "_text_name01" }
+name_at = [-261, 278, 480, 36]    # right of the icon, up to «Freedom N» (the window's own name style)
+flavor = { crc = "_text_flavor01" }
+# «Freedom N» on the header's right, before the total cell (screen x 1560..1740), on the window's flavour text (its own
+# style). Its glyphs draw 45 units under the name's at the same y (owner shot 2026-11-29: y 144 drew at screen 765, the
+# name's 182 at 682), so it takes the name's y + 45.
+freedom_at = [236, 323, 180, 26]
+# The window's own joints (Menus/SkillBoard/menu.toml, victoryroaddeluxe_skill_board_move_detail), set back on exit.
+band_default = [-275, 200, 525, 128]
+icon_default = [78, 214, 170, 170]
+name_default = [-261, 176, 497, 36]
+flavor_default = [-335, 96, 911, 112]
+# The host's white card under the stat card (CharacterReforged's EVT_PPG_HOST.card, screen 985..1920 x 640..852): the
+# card instance's pill wears the player page's content band body, from the band's top-left over the card's width.
+white_card_atlas = { crc = "#/menu/102_team/team11/team11_01/team11_01.g4tx" }
+white_card_sprite = { crc = "victoryroaddeluxe_page_band_body" }
+white_card_height = 212
+# The move parts the card leaves out (shown again on exit).
+hidden_locators = [{ crc = "_pos_area01" }, { crc = "_pos_tension01" }, { crc = "_pos_at01" }]
+hidden_meshes = [
+    { crc = "_gtxt_cmd_at01" }, { crc = "_ai_use01" }, { crc = "_icon_sp_sub_dmy01" }, { crc = "_gtxt_longshoot01" },
+    { crc = "_gtxt_override01" }, { crc = "_icon_sp_area01_off" }, { crc = "_sp_win_base01" }, { crc = "_area_base01" },
+    { crc = "_item_win_line01" },
+]
+hidden_texts = [{ crc = "_text_area01" }]
+hidden_numbers = [2223127589, 3424269865]    # the AT power and the tension cost
+tension_format = "_tension_on%02d"
+tension_count = 10
+
+# Keys: a held Left / Right (no more than hold_gap frames apart) steps big_step points after hold_repeats repeats;
+# the mode waits at most open_wait frames for its gauges to open.
+[keys]
+open_wait = 30
+hold_gap = 14
+hold_repeats = 6
+big_step = 10
+back_glyph = 1582778933   # <CMD_BACK>
+back_text = 430212020      # the game's «Back»
+
+[sounds]
+cursor = 2500047763       # sy0005
+
+# The runtime's answer while the training is off (CMND_VICTORYROADDELUXE_TRAINING_INFO).
+[runtime]
+off_reason = "training off"
+pool_rule = "pool"
+
+[texts]
+guide = { crc = "VictoryRoadDeluxe.TrainingModeGuide" }
+freedom_label = { crc = "VictoryRoadDeluxe.TrainingFreedomLabel" }
+base_label = { crc = "VictoryRoadDeluxe.TrainingBaseLabel" }
+talent_label = { crc = "VictoryRoadDeluxe.TrainingTalentLabel" }
+trained_label = { crc = "VictoryRoadDeluxe.TrainingTrainedLabel" }
+total_label = { crc = "VictoryRoadDeluxe.TrainingTotalLabel" }
+no_trade = { crc = "VictoryRoadDeluxe.TrainingNoTrade" }
+floor_base = { crc = "VictoryRoadDeluxe.TrainingFloorBase" }
+floor = { crc = "VictoryRoadDeluxe.TrainingFloor" }
+cap = { crc = "VictoryRoadDeluxe.TrainingCap" }
+pool_empty = { crc = "VictoryRoadDeluxe.TrainingPoolEmpty" }
+position_label = { crc = "VictoryRoadDeluxe.TrainingPositionLabel" }
+position_guide = { crc = "VictoryRoadDeluxe.TrainingPositionGuide" }
+position_single = { crc = "VictoryRoadDeluxe.TrainingPositionSingle" }
+ask_position = { crc = "VictoryRoadDeluxe.TrainingAskPosition" }
+ask_discard = { crc = "VictoryRoadDeluxe.TrainingAskDiscard" }
+ask_switch = { crc = "VictoryRoadDeluxe.TrainingAskSwitch" }
+ask_reset = { crc = "VictoryRoadDeluxe.TrainingAskReset" }
+save_failed = { crc = "VictoryRoadDeluxe.TrainingSaveFailed" }
+saved = { crc = "VictoryRoadDeluxe.TrainingSaved" }
+no_loader = { crc = "VictoryRoadDeluxe.TrainingNoLoader" }
+no_data = { crc = "VictoryRoadDeluxe.TrainingNoData" }

@@ -1,0 +1,27 @@
+# VictoryRoadDeluxe's «Game modes» scene: the new screen victoryroaddeluxe_modes_hub_menu (src modes_hub_menu.lua), the
+# root menu the main menu's «Game modes» button resets into (docs/framework/modes-hub.md). It shows the modes on mode
+# host modes_hub as pages of three cards (the slot screen's cards) and starts the chosen one with VRFW.mode.start. Its
+# layers are Interface/Menus/ModesHub/menu.toml. Nothing at chunk load but definitions.
+name = "victoryroaddeluxe_modes_hub"
+order = 124
+mod = "VictoryRoadDeluxe"
+requires = []
+conflicts = []
+wraps = []
+description = "VictoryRoadDeluxe game modes scene (victoryroaddeluxe_modes_hub_menu)"
+
+[[files]]
+path = "common/script/lua/menu/victoryroaddeluxe_modes_hub_menu.lua.bin"
+
+  [[files.ops]]
+  type = "new_file"
+  source = "modes_hub_menu.lua"
+
+# The screen's fingerprint: the loader finds the screen's VM by the global function the frame defines, so the
+# framework's patch files run in that VM whatever other script is read beside it (the field HUD's activity_telop_menu
+# took them on 2026-11-24). The hook file declares the screen as a framework host, so the services that hook every menu
+# with VRFW.host.on (a root menu over a menu scene, its actors, the hand-over landing) run in it.
+[[hooks]]
+stem = "victoryroaddeluxe_modes_hub_menu"
+source = "host_declaration.lua"
+require = ["VictoryRoadDeluxe_modes_hub_menu_screen"]

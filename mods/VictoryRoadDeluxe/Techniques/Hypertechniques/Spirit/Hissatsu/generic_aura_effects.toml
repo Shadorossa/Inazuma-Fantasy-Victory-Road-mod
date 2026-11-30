@@ -1,0 +1,24 @@
+type = "VRFW.Hissatsu"
+read_order = "Spirit"
+schema = 3
+# The generic effects of the aura types (owner 2026-11-25): no keshin, armour, miximax or totem keeps the effects every
+# command of its type shares in the game (its AURA_CMD_EFFECT rows: AT, DF and the other stat boosts of the form); a
+# command's own effects (its unique effects, the spirit passives) stay. The generic effects of Victory Road Deluxe are
+# behaviour rules: an armour makes its wearer's special moves cost less tension (Rules/Behaviours/armour_tension.toml),
+# a miximax makes the player faster (Rules/Behaviours/miximax_speed.toml); a keshin and a totem have none.
+
+[[VRFW.HissatsuAuraEvery]]
+aura_type = "keshin"
+effects = []
+
+[[VRFW.HissatsuAuraEvery]]
+aura_type = "armour"
+effects = []
+
+[[VRFW.HissatsuAuraEvery]]
+aura_type = "miximax"
+effects = []
+
+[[VRFW.HissatsuAuraEvery]]
+aura_type = "totem"
+effects = []

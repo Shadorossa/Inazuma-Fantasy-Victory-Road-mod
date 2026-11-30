@@ -1,0 +1,65 @@
+# VictoryRoadDeluxe part BattleBay: the Estadio BB «Active team» and «Personal Teams» tiles. The Active team tile previews and
+# plays the player's active team, mirrored onto the tile at each top menu opening and panel draw; the Personal Teams tiles show
+# and play the player's team docks, or the saved team templates of VRFW.team_templates when a mod offers them (one grid page
+# per tile count). Script: mods/VictoryRoadDeluxe/Modes/BattleBay/Scripts/battle_bay_active_team.lua (commands
+# CMND_VICTORYROADDELUXE_BATTLE_BAY_*, Framework/Features/battle_bay_active_team.toml).
+name = "victoryroaddeluxe_battle_bay_active_team"
+mod = "VictoryRoadDeluxe"
+order = 348
+module = "lua_bridge"
+requires = []
+conflicts = []
+wraps = ["UpdateFormation", "UpdateTacticsLayer", "UpdateBackgroundIcon", "UpdateTeamNameText", "SetupEmblemIcon", "OnInit", "OnDecideFocus"]
+description = "Battle Bay: the Active team and Personal Teams tiles preview and play the player's own teams"
+
+[[files]]
+stem = "enjoy_team_select_menu_campaign"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "active_team_common.lua"
+  marker = "victoryroaddeluxe_battle_bay_active_team common"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "active_team.lua"
+  marker = "victoryroaddeluxe_battle_bay_active_team"
+
+[[files]]
+stem = "enjoy_team_select_menu_offline"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "active_team_common.lua"
+  marker = "victoryroaddeluxe_battle_bay_active_team common"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "active_team.lua"
+  marker = "victoryroaddeluxe_battle_bay_active_team"
+
+[[files]]
+stem = "bb_stadium_top_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "active_team_common.lua"
+  marker = "victoryroaddeluxe_battle_bay_active_team common"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "active_team_top.lua"
+  marker = "victoryroaddeluxe_battle_bay_active_team top"
+
+[[files]]
+stem = "soccer_top_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "active_team_common.lua"
+  marker = "victoryroaddeluxe_battle_bay_active_team common"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "active_team_top.lua"
+  marker = "victoryroaddeluxe_battle_bay_active_team top"

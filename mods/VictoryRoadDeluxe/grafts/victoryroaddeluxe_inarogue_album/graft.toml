@@ -1,0 +1,19 @@
+# INAROGUE album book (the scratch repo's rogue_album_book_build.py; docs/mods/victoryroaddeluxe-game-modes.md §14.5): the new menu
+# inarogue_album_menu = the scratch repo with its @crc / @num / @GEOM@
+# placeholders filled (written by the build script). Registry row: rogue_album_build.py; setting / layouts / texture /
+# texts: rogue_album_book_build.py.
+name = "victoryroaddeluxe_inarogue_album"
+mod = "VictoryRoadDeluxe"
+order = 101
+module = "lua_bridge"
+requires = []
+conflicts = []
+wraps = []
+description = "INAROGUE album book menu (inarogue_album_menu)"
+
+[[files]]
+path = "common/script/lua/menu/inarogue_album_menu.lua.bin"
+
+  [[files.ops]]
+  type = "new_file"
+  source = "inarogue_album_menu.lua"

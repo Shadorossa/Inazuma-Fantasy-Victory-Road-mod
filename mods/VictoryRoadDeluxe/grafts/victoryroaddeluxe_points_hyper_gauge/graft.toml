@@ -1,0 +1,42 @@
+# Victory Road Deluxe points HUD: the retail hyper gauge (own and rival) hidden while the PE, PEG and SP pools pay every
+# cost it paid, and on each side so hidden the kizuna % plate moved up right under the TENSION bar (the old
+# CharacterReforged layout). The points script names the layers (CMND_VICTORYROADDELUXE_POINTS_HUD_HIDDEN_LAYERS, the Points folders of Characters/ExtraSlots/Points, Framework/Features/Points, Framework/Scripts/Points
+# [config.hud_hidden_layers]); it answers false while any of the three parts is off, and the HUD stays retail.
+# Each named layer is kept hidden through the framework's KeepLayerHidden (library vrfw_block_helpers.lua#HiddenLayer).
+name = "victoryroaddeluxe_points_hyper_gauge"
+mod = "VictoryRoadDeluxe"
+order = 320
+module = ""
+requires = []
+conflicts = []
+wraps = ["UpdateHyperdimensionalPowerGauge", "UpdateEnemyHyperdimensionalPowerGauge", "PostStep"]
+description = "Victory Road Deluxe points: hyper gauge hidden and kizuna plate under TENSION while the pools replace it"
+
+# The include of soccer_menu and soccer_battle_menu (the 5 v 5 match HUD) defines both gauge updates.
+[[files]]
+stem = "soccer_menu_inc"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "hyper_gauge.lua"
+  marker = "victoryroaddeluxe points hyper gauge"
+  include = { "@EARLY_WRAP@" = "../library/vrfw_early_wrap.lua" }
+
+# The kizuna plate move runs in the menus' own PostStep (the match HUD and the 5 v 5 one).
+[[files]]
+stem = "soccer_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "kizuna_under_tension.lua"
+  tables = { "@MESHES@" = "kizuna_under_tension.toml#meshes", "@SIDES@" = "kizuna_under_tension.toml#sides" }
+  marker = "victoryroaddeluxe kizuna under tension"
+
+[[files]]
+stem = "soccer_battle_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "kizuna_under_tension.lua"
+  tables = { "@MESHES@" = "kizuna_under_tension.toml#meshes", "@SIDES@" = "kizuna_under_tension.toml#sides" }
+  marker = "victoryroaddeluxe kizuna under tension"

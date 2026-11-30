@@ -1,0 +1,367 @@
+-- A piece of the player page block (player_page.lua).
+  local G = VictoryRoadDeluxe.player_page   -- the page table of the block this piece joins
+  G.ROW_X0 = {[0] = 993 - 1435, 1445 - 1435}                       -- column left edges
+  G.ROW_Y = {[0] = 746 - 740, 746 - 785, 746 - 830, 746 - 875}     -- row centres
+  local ROWS = G.CHART_NUMBERS.rows                                -- player_page_layout.toml [chart_numbers.rows]
+  G.GAUGE = {X = ROWS.gauge_x, W = ROWS.gauge_w, H = ROWS.gauge_h}  -- track: x from the column's left, width, height
+  -- team13_16 layout.
+  G.GG = {NODE = 3407907417 --[[_pos_bar01]], TRACK_X = -64, TRACK_Y = -13, TRACK_W = 176, TRACK_H = 16,
+    FILL_X = -59, FILL_W = 166,
+    HIDE = {156590433 --[[_num_param_dmy01]], 2421960923 --[[_num_param_dmy02]],
+      501779097 --[[_beans_bar01: the masked fill]]},             -- the icon node shows the stat's icon (RowIcon)
+    PRIMS = {3484572139, 1455097937, 1533119290},
+    TRACK_QUAD = 3904782638 --[[_beans_param_base01]], GAIN_QUAD = 3341153111 --[[_beans_bar_slash01]],
+    FILL_QUAD = 720708095 --[[_beans_bar_base01]],
+    -- sprite slots of those three meshes and the retail track sprite (team13_16 atlas)
+    SLOT_TRACK_QUAD = 1215825632 --[[beans_param_base01]], SLOT_GAIN_QUAD = 192955831 --[[beans_bar_slash01]],
+    SLOT_FILL_QUAD = 2201244747 --[[beans_bar_base01]], SP_TRACK = 2201244747 --[[beans_bar_base01]],
+    TX_GAUGE = 995892987 --[[#/menu/102_team/team13/team13_16/team13_16.g4tx]],
+    MIN_W = 0.5,                                                   -- narrower quads are hidden (gauge units)
+    PRIM_VIS = 1233047821}
+
+  local function BarsVisible(on)
+    if not Exists(G.BAR) then
+      return
+    end
+    for k = 0, 7 do
+      if Cmd(C.IS_OPEN, G.BAR, k) == true then
+        Cmd(C.VIS, G.BAR, k, on)
+      end
+    end
+  end
+  G.bars_visible = BarsVisible
+
+  G.SP_GAIN = @crc:victoryroaddeluxe_page_gauge_gain@
+  G.SP_BOOST = @crc:victoryroaddeluxe_page_gauge_birthday@   -- a temporary boost's fill (host page_stat_boost)
+  G.TALENT = ROWS.talent                                      -- the carried Talents' part ([chart_numbers.rows] talent)
+  G.boostOn = G.boostOn or {}                                 -- bar instance -> the sprite its gain quad shows instead
+  function G.row_mark(k)
+    local R = type(G.H.item_card) == "table" and G.H.item_card.row_mark or nil
+    if R == nil or G.rowFrame == nil then
+      return nil, R
+    end
+    for g = 1, 8 do
+      if G.GROUP_ROW[g] == k and G.rowFrame[g] ~= nil then
+        return G.rowFrame[g], R
+      end
+    end
+    return nil, R
+  end
+  -- Returns the gain quad's sprite and its atlas.
+  function G.gain_sprite(k)
+    local mark, R = G.row_mark(k)
+    if mark ~= nil then
+      return R.sprite[mark], R.atlas or G.TX_OWN
+    end
+    if G.boostOn[k] ~= nil then
+      return G.boostOn[k], G.TX_OWN
+    end
+    return G.SP_GAIN, G.TX_OWN
+  end
+
+  -- The boost points of row g in the values on show (G.values' own table only), 0 while the row shows a training gain.
+  function G.boost(g, gain)
+    if gain ~= 0 or G.boosts == nil or G.vals ~= G.boostVals then
+      return 0
+    end
+    return G.boosts[g] or 0
+  end
+
+  -- The points the carried Talents add to row g in the values on show (G.values' own table only), 0 while the row
+  -- shows a training gain.
+  function G.talent(g, gain)
+    if gain ~= 0 or G.talents == nil or G.vals ~= G.boostVals then
+      return 0
+    end
+    return G.talents[g] or 0
+  end
+
+  -- Gives bar instance k sprite `sprite` (a boost's or the talents' fill) on its gain quad, the gain's again with nil.
+  function G.boost_sprite(k, sprite)
+    if G.boostOn[k] == sprite then
+      return
+    end
+    G.boostOn[k] = sprite
+    local gs, ga = G.gain_sprite(k)
+    Cmd(VRFW.commands.SET_SPRITE, G.BAR, ga, gs, G.GG.SLOT_GAIN_QUAD, 0, k)
+  end
+  function G.gain(g)
+    local t = G.gains
+    local IC = G.H.item_card
+    if type(IC) == "table" and IC.rows ~= false then
+      return 0
+    end
+    return t ~= nil and (tonumber(t[G.STAT[g] + 1]) or 0) or 0
+  end
+
+  function G.read_tops(hdl)
+    G.tops = nil
+    local page = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe.page or nil
+    if type(hdl) ~= "number" or type(page) ~= "table" or type(page.stat_top) ~= "function" then
+      return
+    end
+    local t = {}
+    for g = 1, 8 do
+      local top = page.stat_top(hdl, G.STAT[g])
+      if top == nil then
+        return
+      end
+      t[g] = top
+    end
+    G.tops = t
+  end
+
+  -- The stat icon of bar instance k (group g) left of the row's name: the item card's icon of the stat
+  -- ([chart_numbers.stats]); a stat without one (Luck) shows none. Bar units: the origin is the track's top-left.
+  local function RowIcon(k, g)
+    local S, R = G.CHART_NUMBERS.stats, ROWS
+    local word = S.words[G.STAT[g] + 1]
+    local n = word ~= nil and S.icons[word] or nil
+    Cmd(C.MESH, G.BAR, R.icon_mesh, n ~= nil, k)
+    if n == nil then
+      return
+    end
+    Cmd(VRFW.commands.SET_SPRITE, G.BAR, S.icon_atlas, CALC_CRC(string.format(S.icon_sprite, n)), R.icon_slot, 0, k)
+    Cmd(C.NODE_POS, G.BAR, k, R.icon_mesh, 0, R.icon_x - G.GAUGE.X)
+    Cmd(C.NODE_POS, G.BAR, k, R.icon_mesh, 1, (R.icon_size - G.GAUGE.H) / 2)
+    Cmd(C.NODE_SCALE, G.BAR, k, R.icon_mesh, R.icon_size, R.icon_size)
+  end
+
+  -- `gain_h`: the gain quad's height (nil: the track's), centred on the track.
+  function G.bar_quads(k, r, r2, sx, sy, gain_h)
+    local GG = G.GG
+    for _, m in ipairs(GG.HIDE) do
+      Cmd(C.MESH, G.BAR, m, false, k)
+    end
+    Cmd(C.NODE_POS, G.BAR, k, GG.TRACK_QUAD, 0, 0)
+    Cmd(C.NODE_POS, G.BAR, k, GG.TRACK_QUAD, 1, 0)
+    Cmd(C.NODE_SCALE, G.BAR, k, GG.TRACK_QUAD, GG.TRACK_W * sx, GG.TRACK_H * sy)
+    Cmd(C.MESH, G.BAR, GG.TRACK_QUAD, true, k)
+    local gain_w = GG.FILL_W * r2 * sx
+    Cmd(C.NODE_POS, G.BAR, k, GG.GAIN_QUAD, 0, (GG.FILL_X - GG.TRACK_X) * sx)
+    local track_h = GG.TRACK_H * sy
+    gain_h = gain_h or track_h
+    Cmd(C.NODE_POS, G.BAR, k, GG.GAIN_QUAD, 1, -(track_h - gain_h) / 2)
+    Cmd(C.NODE_SCALE, G.BAR, k, GG.GAIN_QUAD, math.max(gain_w, GG.MIN_W), gain_h)
+    Cmd(C.MESH, G.BAR, GG.GAIN_QUAD, r2 > r and gain_w >= GG.MIN_W, k)
+    local mark, R = G.row_mark(k)
+    if mark ~= nil then
+      local m, Q = R.margin or 0, G.GAUGE
+      Cmd(C.NODE_POS, G.BAR, k, GG.GAIN_QUAD, 0, -m)
+      Cmd(C.NODE_POS, G.BAR, k, GG.GAIN_QUAD, 1, m)
+      Cmd(C.NODE_SCALE, G.BAR, k, GG.GAIN_QUAD, Q.W + 2 * m, Q.H + 2 * m)
+      Cmd(C.MESH, G.BAR, GG.GAIN_QUAD, true, k)
+    end
+    local fill_w = GG.FILL_W * r
+    Cmd(C.NODE_POS, G.BAR, k, GG.FILL_QUAD, 0, GG.FILL_X)
+    Cmd(C.NODE_POS, G.BAR, k, GG.FILL_QUAD, 1, GG.TRACK_Y)
+    Cmd(C.NODE_SCALE, G.BAR, k, GG.FILL_QUAD, math.max(fill_w, GG.MIN_W), GG.TRACK_H)
+    Cmd(C.MESH, G.BAR, GG.FILL_QUAD, fill_w * sx >= GG.MIN_W, k)
+  end
+
+  -- The equipment item preview hooks that a host sets on the page table (nil: no preview). row_state(g, value) answers
+  -- the old value, the new value and the change of row g; the others draw the change segments, labels, boxes and marks.
+  G.row_state, G.delta_segment, G.item_card_delta_labels = G.row_state, G.delta_segment, G.item_card_delta_labels
+  G.item_card_stat_boxes, G.item_card_row_marks = G.item_card_stat_boxes, G.item_card_row_marks
+
+  function G.bars()
+    if not On() or not Exists(G.BAR) or not Exists(G.GRAPH) then
+      return
+    end
+    local up = G.vals ~= nil and G.ptype == VictoryRoadDeluxe.PLAYER_PAGE_STATS_TYPE and Cmd(C.IS_VIS, G.GRAPH, 0) == true
+    if not up then
+      BarsVisible(false)
+      if G.delta_segment ~= nil then
+        pcall(G.delta_segment, nil)
+      end
+      if G.item_card_delta_labels ~= nil then
+        pcall(G.item_card_delta_labels, nil)
+      end
+      if G.item_card_stat_boxes ~= nil then
+        pcall(G.item_card_stat_boxes, nil)
+      end
+      G.rowMarkKey = {}
+      return
+    end
+    local all = true
+    for k = 0, 7 do
+      -- an instance set up and still open draws whatever else this menu loads (a window over it)
+      if not (G.ready[G.BAR * 16 + k] and not G.hostShut and Cmd(C.IS_OPEN, G.BAR, k) == true) and not Ready(G.BAR, k) then
+        all = false
+      end
+    end
+    if not all then
+      G.rowMarkKey = {}
+      return
+    end
+    -- Reads each row's state under the focused equipment item (G.row_state).
+    local other, change, shown = {}, nil, nil
+    if G.row_state ~= nil then
+      local frame = nil
+      for g = 1, 8 do
+        local old, new, c = G.row_state(g, G.vals[g] or 0)
+        if c ~= nil then
+          other[g] = G.rowOwn and old or new
+          change, shown, frame = change or {}, shown or {}, frame or {}
+          change[g], shown[g], frame[g] = c, new, c > 0 and "raise" or "lower"
+        end
+      end
+      G.rowFrame, G.rowShown = frame, shown
+    end
+    -- Handles the case with no training data.
+    local scale = 0
+    for g = 1, 8 do
+      scale = math.max(scale, (G.vals[g] or 0) + G.gain(g), other[g] or 0)
+    end
+    scale = math.max(100, math.ceil(scale * 1.15 / 50) * 50)
+    local GG, Q = G.GG, G.GAUGE
+    local sx, sy = Q.W / GG.TRACK_W, Q.H / GG.TRACK_H
+    local segs = nil
+    for g = 1, 8 do
+      local k = G.GROUP_ROW[g]
+      if not G.ready[G.BAR * 16 + k] then
+        G.ready[G.BAR * 16 + k] = true
+        Cmd(C.TRACE, G.GRAPH, 0, G.TRACE[k], true)
+        for _, m in ipairs(GG.HIDE) do
+          Cmd(C.MESH, G.BAR, m, false, k)
+        end
+        for _, p in ipairs(GG.PRIMS) do
+          Cmd(GG.PRIM_VIS, G.BAR, k, p, false)
+        end
+        Cmd(VRFW.commands.SET_SPRITE, G.BAR, GG.TX_GAUGE, GG.SP_TRACK, GG.SLOT_TRACK_QUAD, 0, k)
+        Cmd(VRFW.commands.SET_SPRITE, G.BAR, G.TX_OWN, CALC_CRC("victoryroaddeluxe_page_gauge_" .. G.STAT_FILL[g]), GG.SLOT_FILL_QUAD, 0, k)
+        local gs, ga = G.gain_sprite(k)
+        Cmd(VRFW.commands.SET_SPRITE, G.BAR, ga, gs, GG.SLOT_GAIN_QUAD, 0, k)
+        Cmd(C.SCALE, G.BAR, 1, 1, 1, k)
+        -- the bar node scaled to the row's track size, the track's top-left on the layer's origin
+        Cmd(C.NODE_POS, G.BAR, k, GG.NODE, 0, -GG.TRACK_X * sx)
+        Cmd(C.NODE_POS, G.BAR, k, GG.NODE, 1, -GG.TRACK_Y * sy)
+        Cmd(C.NODE_SCALE, G.BAR, k, GG.NODE, sx, sy)
+        RowIcon(k, g)
+      end
+      local col, row = math.floor(k / 4), k % 4
+      Cmd(C.POS, G.BAR, G.ROW_X0[col] + Q.X, G.ROW_Y[row] + Q.H / 2, 0, k)
+      local gain = G.gain(g)
+      local top = math.max((G.tops ~= nil and G.tops[g] or scale) + gain, 1)
+      local v = G.vals[g] or 0
+      local r = math.max(0, math.min(1, v / top))
+      local r2 = math.max(0, math.min(1, (v + gain) / top))
+      -- a row with Talent points: the fill ends at the value without them, the gain quad shows them up to the value in
+      -- the talents' colour and height (owner 2026-11-28); else a boosted row: the same with the boost's points
+      local talent, boost = G.talent(g, gain), G.boost(g, gain)
+      local part, sprite, gain_h = talent > 0 and talent or boost, nil, nil
+      if talent > 0 then
+        sprite, gain_h = G.TALENT.sprite, G.TALENT.height
+      elseif boost > 0 then
+        sprite = G.SP_BOOST
+      end
+      if part > 0 then
+        r = math.max(0, math.min(1, (v - part) / top))
+        r2 = math.max(0, math.min(1, v / top))
+      end
+      G.boost_sprite(k, sprite)
+      -- Handles a row with a change.
+      local lo, hi = nil, nil
+      if other[g] ~= nil and change ~= nil and change[g] ~= nil and G.delta_segment ~= nil then
+        local D = G.H.item_card.row_mark.delta
+        local ro = math.max(0, math.min(1, other[g] / top))
+        local width = D.min_width / (GG.FILL_W * sx)
+        lo, hi = math.min(r, ro), math.max(r, ro)
+        if hi - lo < width then
+          if change[g] > 0 then
+            hi = math.min(1, lo + width)
+            lo = math.max(0, hi - width)
+          else
+            lo = math.max(0, hi - width)
+            hi = math.min(1, lo + width)
+          end
+        end
+        r = math.max(0, lo - D.gap / (GG.FILL_W * sx))
+        r2 = r
+      end
+      G.bar_quads(k, r, r2, sx, sy, lo == nil and gain_h or nil)
+      Cmd(C.VIS, G.BAR, k, true)
+      -- Draws a host's delta segment (the focused equipment item's change, G.row_state) as a screen rect over the bar.
+      if lo ~= nil then
+        -- The bars hang on the chart's base, placed at G.CHART_AT.
+        local fx = G.CHART_AT[1] + G.ROW_X0[col] + Q.X + (GG.FILL_X - GG.TRACK_X) * sx
+        local ty = G.CHART_AT[2] - (G.ROW_Y[row] + Q.H / 2)
+        segs = segs or {}
+        segs[#segs + 1] = {fx + GG.FILL_W * sx * lo, ty, GG.FILL_W * sx * (hi - lo), Q.H, change[g] > 0}
+      end
+    end
+    if G.delta_segment ~= nil then
+      pcall(G.delta_segment, segs)
+    end
+    if G.item_card_delta_labels ~= nil then
+      pcall(G.item_card_delta_labels, change)
+    end
+    if G.item_card_stat_boxes ~= nil then
+      pcall(G.item_card_stat_boxes, G.rowTotal)
+    end
+    if G.item_card_row_marks ~= nil then
+      pcall(G.item_card_row_marks, change, shown)
+    end
+  end
+
+  G.TRACE = {}
+  for k = 0, 7 do
+    G.TRACE[k] = nil
+  end
+  G.TRACE[0], G.TRACE[1], G.TRACE[2], G.TRACE[3] = @crc:victoryroaddeluxe_page_stat_bar0@, @crc:victoryroaddeluxe_page_stat_bar1@,
+    @crc:victoryroaddeluxe_page_stat_bar2@, @crc:victoryroaddeluxe_page_stat_bar3@
+  G.TRACE[4], G.TRACE[5], G.TRACE[6], G.TRACE[7] = @crc:victoryroaddeluxe_page_stat_bar4@, @crc:victoryroaddeluxe_page_stat_bar5@,
+    @crc:victoryroaddeluxe_page_stat_bar6@, @crc:victoryroaddeluxe_page_stat_bar7@
+
+  -- The eight gauge values of status handle `hdl` in group order: a provider's stat, else the game's, plus the boost
+  -- host's points (G.boosts, by group); Luck from the page's Luck reading of the unboosted stats.
+  local function GameValues(hdl, l5)
+    local page = VictoryRoadDeluxe.page
+    local byStat, boostByStat = {}, {}
+    for si = 0, 6 do
+      local val = page.stat(hdl, si)
+      if val == nil then
+        local x = VRFW.host.command(VRFW.commands.CHARA_STATUS, hdl, 14 + si, true, l5)
+        val = type(x) == "number" and x or 0
+      end
+      byStat[si + 1] = val
+      boostByStat[si + 1] = page.stat_boost ~= nil and page.stat_boost(hdl, si, val) or 0
+    end
+    local luck = page.stat(hdl, 8)
+    byStat[9] = luck ~= nil and luck or page.luck(hdl, byStat)
+    local v, boosts = {}, {}
+    for g = 1, 8 do
+      local si = G.STAT[g] + 1
+      boosts[g] = boostByStat[si] or 0
+      v[g] = (byStat[si] or 0) + boosts[g]
+    end
+    G.boosts, G.boostVals = boosts, v
+    return v
+  end
+
+  -- The rows' values; a host whose item card marks its rows (the equipment screen's stats panel) shows the stats the match
+  -- uses: the page_stat_bonus points (the equipment's affinity and sets) added.
+  function G.values(hdl, l5)
+    local v = GameValues(hdl, l5)
+    local IC = type(G.H.item_card) == "table" and G.H.item_card or nil
+    local page = VictoryRoadDeluxe.page
+    if IC ~= nil and IC.row_mark ~= nil and G.signed_stat ~= nil and type(page) == "table" and page.stat_bonus ~= nil then
+      local bonus = page.stat_bonus(hdl)
+      for g = 1, 8 do
+        v[g] = (v[g] or 0) + G.signed_stat(bonus[G.STAT[g] + 1])
+      end
+    end
+    -- the unconditional Talents of the moves he carries go into the final value (owner 2026-11-28; never into the
+    -- equipment total « / +N»): the same rules the match applies, through the static stats service
+    -- (the points they add per row: G.talents, the bars' talent part)
+    G.talents = {}
+    if type(page) == "table" and page.static_stat ~= nil and type(hdl) == "number" then
+      local moves = page.carried_moves(hdl)
+      for g = 1, #G.STAT do
+        local before = v[g]
+        v[g] = page.static_stat(G.STAT[g], v[g], moves)
+        G.talents[g] = v[g] - (before or 0)
+      end
+    end
+    return v
+  end

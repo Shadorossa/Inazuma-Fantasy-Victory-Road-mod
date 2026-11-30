@@ -1,0 +1,60 @@
+# The summon menu without rarities (owner 2026-11-28): the spirit sub window lists no upgrade options («Mejorar a un
+# personaje», «Mejorar con repetidos»: the fusion and the rarity upgrade) and the button guide has no «Canjear judías»
+# (the bean trade; the beans are out of the game). The spirit menu those options and the team dock's «Mejorar» row
+# open is then reached from nowhere (the dock row is gone: Characters/Rarities/Scripts/rarity_upgrades_closed.lua).
+# Plan: docs/plans/mods/victoryroaddeluxe-no-rarities-port.md.
+name = "victoryroaddeluxe_no_rarities_menus"
+mod = "VictoryRoadDeluxe"
+order = 350
+module = "lua_bridge"
+requires = []
+conflicts = []
+wraps = []
+description = "VictoryRoadDeluxe no rarities: no upgrade options and no bean trade in the summon menu"
+
+[[files]]
+stem = "soccer_summon_menu"
+
+  # The sub window's options without the two upgrades (retail rows 4 and 5 of six).
+  [[files.ops]]
+  type = "replace"
+  point = "soccer_summon_menu.OpenSpiritSubWindow.NoRarities"
+  text = '''
+  local l10 = {t3[1], t3[2], t3[3], t3[6]} -- no upgrade options
+  local t24 = {l5, l6, l7, 1}
+'''
+
+  # The fourth shown option is the retail sixth (the lock).
+  [[files.ops]]
+  type = "insert_after"
+  point = "soccer_summon_menu.CallBackSpirit.NoRarities"
+  text = '''
+  if a1 == 3 then
+    a1 = 5 -- the list has no upgrade options
+  end
+'''
+
+  [[files.ops]]
+  type = "insert_after"
+  point = "soccer_summon_menu.CallBackChangeFocusSpirit.NoRarities"
+  text = '''
+  if a1 == 3 then
+    a1 = 5 -- the list has no upgrade options
+  end
+'''
+
+  # No «Canjear judías» entry in the button guide.
+  [[files.ops]]
+  type = "replace"
+  point = "soccer_summon_menu.UpdateButtonGuide.NoRarities"
+  text = '''
+  -- no «Canjear judías»: the beans are out of the game
+'''
+
+  # Its key opens nothing.
+  [[files.ops]]
+  type = "replace"
+  point = "soccer_summon_menu.OnFunction.NoRarities"
+  text = '''
+  elseif a1 == 1672656690 then
+'''

@@ -1,0 +1,42 @@
+type = "VRFW.Animation"
+read_order = "Spirit"
+schema = 2
+owner = "match"
+# The cut-ins of the four Devoramentes techniques (Hissatsu/devoramentes.toml): copies of the cut-ins of four dark keshin
+# techniques (owner-approved preview 2026-11-23) whose keshin is Devoramentes. The keshin of a keshin cut-in is the
+# performer's own (an <ASSIGN> actor); `assigned` lists me000010 with the base's keshin, so me000010 takes that keshin's
+# packs as its template and plays its motion on its own skeleton, joint by name (docs/internal/types/anim.md `assigned`).
+
+# The FW technique (devoramentes_abyss): the cut-in of Dark Reaver (whs01930), the keshin k000540.
+[[add]]
+id = "devoramentes_abyss"
+base = "ev60_01930"
+telop = "devoramentes_abyss"
+assigned = ["me000010", "k000540"]
+
+# The MF technique (devoramentes_tendrils): the cut-in of Black Briars (who00890), the keshin k000150.
+[[add]]
+id = "devoramentes_tendrils"
+base = "ev61_00890"
+telop = "devoramentes_tendrils"
+assigned = ["me000010", "k000150"]
+
+# The DF technique (devoramentes_eclipse): the cut-in of Dark Space (whd00960), the keshin k000200.
+[[add]]
+id = "devoramentes_eclipse"
+base = "ev62_00960"
+telop = "devoramentes_eclipse"
+assigned = ["me000010", "k000200"]
+
+# The GK technique (devoramentes_jaws): the cut-ins of Inferno Fist (whk00950), the keshin k000260; save and miss.
+[[add]]
+id = "devoramentes_jaws"
+base = "ev63_00950_1"
+telop = "devoramentes_jaws"
+assigned = ["me000010", "k000260"]
+
+[[add]]
+id = "devoramentes_jaws_fail"
+base = "ev63_00950_2"
+telop = "devoramentes_jaws"
+assigned = ["me000010", "k000260"]

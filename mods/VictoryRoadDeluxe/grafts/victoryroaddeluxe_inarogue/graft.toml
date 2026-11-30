@@ -1,0 +1,89 @@
+# INAROGUE (docs/mods/victoryroaddeluxe-game-modes.md, inarogue-own-scene-plan.md): entered only from the slot screen; loading INAROGUE's slot
+# opens the new menu inarogue_menu as its menu scene's root ([[VRFW.SaveSlot]] root_menu; no title button since
+# 2026-10-31). The menu (src/inarogue_menu.lua + the dock flow
+# inarogue_dock.lua; the debug probe block inarogue_probes.lua and its «Pruebas (debug)» row are no longer
+# merged, 2026-09-28); INAROGUE's slot hosts only INAROGUE (inarogue_title_rogue_slot.lua, OnOpenLayer wrapper). Screen (§30):
+# Continuar-Empezar + the Nueva partida icon (§28) / tiles Álbum (§14.5), Plantilla de equipo (§21), Tienda (hook
+# VictoryRoadDeluxe.InaRogue.shop_extra.shop) / Ayuda (§30.3). The menu Lua is edited in place (the src mirror is no longer regenerated into it;
+# texts: rogue_play_text_build.py). The rogue_probes test mod is discarded (decision 2026-09-26). Registry / setting /
+# objbin stay in the script. Until 2026-10-13 the button was the 9th button of graft mm_entry (tables t3 / t5-t12,
+# list index 12); that graft is gone.
+name = "victoryroaddeluxe_inarogue"
+mod = "VictoryRoadDeluxe"
+order = 300
+module = "lua_bridge"
+requires = []
+conflicts = []
+wraps = []
+description = "INAROGUE: inarogue_menu + INAROGUE's slot's title kept empty"
+
+[[files]]
+stem = "title_menu_2"
+
+  # INAROGUE's slot's title (inarogue_title_1.lua): the framework forwards it straight into inarogue_menu (graft
+  # save_slots); meanwhile none of its layers shows and none of the base game's own popups opens
+  [[files.ops]]
+  type = "insert_before"
+  point = "title_menu_2.OnInit.Inarogue"
+  source = "inarogue_title_1.lua"
+
+  [[files.ops]]
+  type = "insert_before"
+  point = "title_menu_2.OnInit.InarogueBefore"
+  text = '''
+  VictoryRoadDeluxe.InaRogue.slot_changed() -- EVT INAROGUE: INAROGUE's slot asked again by this title instance
+'''
+
+  [[files.ops]]
+  type = "append_block"
+  text = '''
+
+-- EVT INAROGUE: in INAROGUE's slot (the INAROGUE save) the title's mode list is never shown, not even for one frame
+do
+  local inarogue_ir_open_layer = OnOpenLayer
+  function OnOpenLayer(a1, a2)
+    local r = table.pack(inarogue_ir_open_layer(a1, a2))
+    if VictoryRoadDeluxe.InaRogue.in_rogue_slot() then
+      VictoryRoadDeluxe.InaRogue.hide_layer(a1)
+    end
+    return table.unpack(r, 1, r.n)
+  end
+  for _, name in ipairs({"OpenVroadNoticeWindow", "OpenTournamentDeliveryUpdate", "UpdateTitleMenuFirstOpen",
+                         "CheckInviteReceive"}) do
+    VictoryRoadDeluxe.InaRogue.block_in_rogue_slot(name)
+  end
+end
+'''
+
+[[files]]
+path = "common/script/lua/menu/inarogue_menu.lua.bin"
+
+  # The menu is one chunk assembled from its feature files: the main screen (inarogue_menu.lua) with the squad /
+  # team builder, the story-complete and Chronicle unlock, the run flow (start, offers, map, VS preview, match, loot)
+  # and the welcome gacha in at their placeholders, in this order (shared top-level locals: one chunk, as before)
+  [[files.ops]]
+  type = "new_file"
+  source = "inarogue_menu.lua"
+  include = { "@IR_SQUAD@" = "ir_squad.lua", "@IR_PROGRESS@" = "ir_progress.lua", "@IR_RUN@" = "ir_run.lua", "@IR_WELCOME@" = "ir_welcome.lua" }
+  vars = { "@MENU_FILE@" = "inarogue_menu" }   # --@lib vrfw_menu_kit.lua#StartCo
+
+# §28 (a WHITE flash while «Plantilla de equipo» loads from INAROGUE): the title's mode transition uses
+# the retail bright (white) fade 4011714927; INAROGUE leaves the screen black (609722083). In the INAROGUE save (its own slot)
+# the title fades with the black one instead, so the dock (and any other slot-4 request) loads under black; the dock
+# block (rogue_dock) fades the black away once the dock is open.
+[[files]]
+stem = "title_main"
+
+  [[files.ops]]
+  type = "replace"
+  point = "title_main.SwitchCaseTitleFade.Inarogue"
+  text = '''
+  local inarogue_ir_rs, inarogue_ir_act = nil, nil -- EVT INAROGUE: INAROGUE's slot = black fade (no white flash)
+  pcall(function() inarogue_ir_rs, inarogue_ir_act = funcLuaCommand(@crc:CMND_VICTORYROADDELUXE_INAROGUE_SLOT@) end)
+  if type(inarogue_ir_rs) == "number" and inarogue_ir_rs == inarogue_ir_act then
+    funcLuaCommand(609722083, 1, 0.3)
+  else
+    funcLuaCommand(4011714927, 1, 0.3)
+  end
+  n16 = 9
+'''

@@ -1,0 +1,83 @@
+type = "VRFW.Item"
+schema = 2
+# The special move level items: the raise item (the retail upgrade, edited) and the last grade item.
+language = "es"
+
+[[edit]]
+id = "abl_000001"
+name.es = "Mejora de supertécnica"
+name.en = "Technique Upgrade"
+name.fr = "Amélioration de technique"
+name.de = "Technik-Verbesserung"
+name.it = "Potenziamento tecnica"
+name.pt = "Melhoria de técnica"
+name.ja = "必殺技強化"
+name.zh_hans = "必杀技强化"
+name.zh_hant = "必殺技強化"
+description.es = "Sube un nivel una supertécnica de un jugador.\nNo llega al último nivel: para eso hace falta\nel Cuaderno de evolución definitiva."
+description.en = "Raises one special move of one player by one level.\nIt can't reach the final level: that takes\nan Ultimate Evolution Manual."
+description.fr = "Fait monter d'un niveau une supertechnique d'un joueur.\nN'atteint pas le dernier niveau : il faut pour cela\nle Livre d'évolution ultime."
+description.de = "Hebt eine Spezialtechnik eines Spielers um eine Stufe an.\nDie letzte Stufe erreicht sie damit nicht:\ndafür braucht es das Buch der ultimativen Evolution."
+description.it = "Fa salire di un livello una supertecnica di un giocatore.\nNon arriva all'ultimo livello: per quello serve\nil Libro dell'evoluzione suprema."
+description.pt = "Sobe um nível uma supertécnica de um jogador.\nNão chega ao último nível: para isso é preciso\no Livro da evolução suprema."
+description.ja = "選手1人の必殺技1つを1段階進化させる。\n最終段階にはできない。\n最終段階には究極進化の書が必要。"
+description.zh_hans = "让一名球员的一个必杀技进化一个阶段。\n无法进化到最终阶段：\n那需要究极进化之书。"
+description.zh_hant = "讓一名球員的一個必殺技進化一個階段。\n無法進化到最終階段：\n那需要究極進化之書。"
+
+# Kept although nothing gives it now: 0.3.1 saves hold its stock (item_catalog of save_ids.json); the level-up
+# banner graft (tools/VRFW/grafts/victoryroaddeluxe_hissatsu_level_banner) turns that stock into the raise item.
+[[add]]
+id = "technique_upgrade_book"
+base = "abl_000001"
+category = "consumable"
+key_id = true
+icon_key = "abl_ub000001"
+rarity = 2
+max_stack = 999
+name.es = "Libro de mejora de supertécnica"
+name.en = "Special Move Upgrade Book"
+name.fr = "Livre d'amélioration de technique"
+name.de = "Technik-Verbesserungsbuch"
+name.it = "Libro potenziamento tecnica"
+name.pt = "Livro de melhoria de técnica"
+name.ja = "必殺技強化の書"
+name.zh_hans = "必杀技强化之书"
+name.zh_hant = "必殺技強化之書"
+description.es = "Sube un nivel una supertécnica de un jugador.\nNo llega al último nivel: para eso hace falta\nel Cuaderno de evolución definitiva."
+description.en = "Raises one special move of one player by one level.\nIt can't reach the final level: that takes\nan Ultimate Evolution Manual."
+description.fr = "Fait monter d'un niveau une supertechnique d'un joueur.\nN'atteint pas le dernier niveau : il faut pour cela\nle Livre d'évolution ultime."
+description.de = "Hebt eine Spezialtechnik eines Spielers um eine Stufe an.\nDie letzte Stufe erreicht sie damit nicht:\ndafür braucht es das Buch der ultimativen Evolution."
+description.it = "Fa salire di un livello una supertecnica di un giocatore.\nNon arriva all'ultimo livello: per quello serve\nil Libro dell'evoluzione suprema."
+description.pt = "Sobe um nível uma supertécnica de um jogador.\nNão chega ao último nível: para isso é preciso\no Livro da evolução suprema."
+description.ja = "選手1人の必殺技1つを1段階進化させる。\n最終段階にはできない。\n最終段階には究極進化の書が必要。"
+description.zh_hans = "让一名球员的一个必杀技进化一个阶段。\n无法进化到最终阶段：\n那需要究极进化之书。"
+description.zh_hant = "讓一名球員的一個必殺技進化一個階段。\n無法進化到最終階段：\n那需要究極進化之書。"
+
+[[add]]
+id = "ultimate_evolution_manual"
+base = "abl_000001"
+category = "consumable"
+key_id = true
+# its icon: texture abl_ue000001 (Techniques/Rules/LevelItems/Images/ultimate_evolution_manual), served from the abl_ sheet icon_item01 by
+# Techniques/Rules/LevelItems/hissatsu_level_item_icons.toml
+icon_key = "abl_ue000001"
+rarity = 2  # the game's plates are 1-2
+max_stack = 999
+name.es = "Cuaderno de evolución definitiva"
+name.en = "Ultimate Evolution Manual"
+name.fr = "Livre d'évolution ultime"
+name.de = "Buch der ultimativen Evolution"
+name.it = "Libro dell'evoluzione suprema"
+name.pt = "Livro da evolução suprema"
+name.ja = "究極進化の書"
+name.zh_hans = "究极进化之书"
+name.zh_hant = "究極進化之書"
+description.es = "Lleva una supertécnica de un jugador de su penúltimo\nnivel al último (G5 → GO, 超 → 神...).\nSolo funciona con técnicas en su penúltimo nivel."
+description.en = "Takes one special move of one player from its second-to-last\nlevel to the final one (G5 → GO, 超 → 神...).\nOnly works on moves at their second-to-last level."
+description.fr = "Fait passer une supertechnique d'un joueur de son avant-dernier\nniveau au dernier (G5 → GO, 超 → 神...).\nNe marche que sur une technique à son avant-dernier niveau."
+description.de = "Bringt eine Spezialtechnik eines Spielers von der vorletzten\nzur letzten Stufe (G5 → GO, 超 → 神...).\nWirkt nur bei Techniken auf der vorletzten Stufe."
+description.it = "Porta una supertecnica di un giocatore dal penultimo\nlivello all'ultimo (G5 → GO, 超 → 神...).\nFunziona solo con tecniche al penultimo livello."
+description.pt = "Leva uma supertécnica de um jogador do penúltimo\nnível ao último (G5 → GO, 超 → 神...).\nSó funciona com técnicas no penúltimo nível."
+description.ja = "選手1人の必殺技1つを最終段階の1つ手前から\n最終段階へ進化させる（G5 → GO、超 → 神…）。\n最終段階の1つ手前の必殺技にだけ使える。"
+description.zh_hans = "让一名球员的一个必杀技从倒数第二阶段\n进化到最终阶段（G5 → GO、超 → 神…）。\n只能用于处于倒数第二阶段的必杀技。"
+description.zh_hant = "讓一名球員的一個必殺技從倒數第二階段\n進化到最終階段（G5 → GO、超 → 神…）。\n只能用於處於倒數第二階段的必殺技。"

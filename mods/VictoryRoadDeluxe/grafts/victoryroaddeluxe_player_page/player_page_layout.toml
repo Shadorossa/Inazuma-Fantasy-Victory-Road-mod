@@ -1,0 +1,377 @@
+# The player page graft's data: its hosts' layer names and layout, and the equipment item card's layout and policy.
+# graft.toml writes each table into the Lua as a table constructor (op key `tables`); `{ crc = "<name>" }` is the
+# CRC-32 of the name (docs/internal/graft-compiler.md, «Data tables»). Screen coordinates are 1920 x 1080 pixels.
+
+# ---- the paged player page of personal_plate_menu
+[plate]
+name = "personal_plate_menu"
+plate = 1844915256                          # the plate layer
+status = 730911947                          # the status base
+graph = 1572892955                          # the radar base
+radar = 3868632847                          # the radar polygon layer
+pages = true
+universe = true                             # its formation include defines IsUniverseCharaMode (the players-universe temp chara)
+menu = { crc = "personal_plate_menu" }      # its close state stops the page's drawing
+# The Luck label layer's attach rows on the status base, which the retail OnSetupStatusBaseLayer never sets: they are set
+# like the radar base's rows it does set (the rpg pair on plate type rpg_plate_type, the soccer pair on any other type),
+# so Suerte's label and number sit on the same row baseline as its gauge and the other seven rows.
+luck_rows = { soccer = [0xF13F3031, 0xE4D73483], rpg = [0x36CCBEC4, 0x73CB000E] }   # on _atc_parameter01 / 02 (and their _rpg)
+rpg_plate_type = 2                          # SetPersonalPlateType: the rpg locator set
+
+# The team passives page (type 2): its five rows as whole strips on two sub-pages, stepped with the screen's R3 row
+# (relayed by pointer_listen.lua, VictoryRoadDeluxe.PLATE_KEY_R3) or the sub-page dots.
+[plate.passives]
+sub_pages = [[0, 1, 2], [3, 4]]             # the rows of each sub-page
+rows_y = [[815], [770, 862], [742, 808, 874]]   # the strips' centre rows (screen y), by strip count
+scale = [1.0, 1.0, 0.7]                     # the strips' scale, by strip count
+wide = [0, 0, 790]                          # the strips' plate width in screen px (0 = the game's), by strip count
+centre_x = 1452                             # the strips' centre (screen x)
+attach = { x0 = 1495, pitch = 140, y = 880 }    # row i's attach point (screen x0 + pitch * i, y), from the _atc_passive layout
+key_glyph = "<CMD_FUNC6>"                   # the glyph of the screen's R3 row (CMD_FUNC6) beside the sub-page dots
+sound = 2500047763                          # the sub-page step sound
+dot_x = [1622, 1650]                        # the sub-page dots' left edge (screen x), one per sub-page
+key_rect = [1708, 893, 44, 54]              # the pointer's rect of the key glyph (x, y, width, height)
+
+# The page's one form state (parts/forms.lua): the model graft's chosen form, cycled by the form key or a click on the
+# form badge on the form pages; the 3D model, the badge and ATRIBUTOS' Miximax chart follow it across pages.
+[plate.forms]
+pages = [0, 1, 3, 5, 6]                     # page types with the form key besides PERFIL and ATRIBUTOS (Pasivas keeps R3)
+miximax_forms = [1, 3]                      # the forms whose ATRIBUTOS chart is the Miximax one
+badge = { crc = "victoryroaddeluxe_page_form_badge" }   # gauge copies: instances 0 / 1 the glyph tiles, 2 the key's plate
+badge_traces = [{ crc = "victoryroaddeluxe_page_form_badge0" }, { crc = "victoryroaddeluxe_page_form_badge1" }, { crc = "victoryroaddeluxe_page_form_badge2" }]
+key_plate_instance = 2
+key_plate = { crc = "victoryroaddeluxe_page_form_key" }   # the key's light plate sprite
+key_glyph = { crc = "victoryroaddeluxe_page_form_key_glyph" }   # the key glyph's layer (a page change guide copy)
+key_nodes = { glyph = { crc = "_text_btn01" }, text = { crc = "_text_guide01" }, plate = { crc = "_win_guide_base01" } }
+key_text_x = 102                            # the guide text's offset right of the key's centre, at scale 1
+fallback_glyph = "<CMD_FUNC6>"              # the key glyph while no «Cambiar forma» declaration covers the page
+# The glyph tiles of each form (0 Normal, 1 Miximax, 2 armour, 3 the miximax's armour, 4 the Spirit slot's armour + miximax).
+glyphs = { 0 = [{ crc = "victoryroaddeluxe_page_form_player" }], 1 = [{ crc = "victoryroaddeluxe_page_form_miximax" }], 2 = [{ crc = "victoryroaddeluxe_page_form_armour" }], 3 = [{ crc = "victoryroaddeluxe_page_form_mxarmour" }, { crc = "victoryroaddeluxe_page_form_miximax" }], 4 = [{ crc = "victoryroaddeluxe_page_form_armour" }, { crc = "victoryroaddeluxe_page_form_miximax" }] }
+# The Spirit and Mix slots' glyphs by aura type (0 keshin, 1 armour, 2 miximax, 3 totem, 6 change mode): lit, dim.
+slot_glyphs = { 0 = [{ crc = "victoryroaddeluxe_page_form_keshin" }, { crc = "victoryroaddeluxe_page_form_keshin_dim" }], 1 = [{ crc = "victoryroaddeluxe_page_form_armour" }, { crc = "victoryroaddeluxe_page_form_armour_dim" }], 2 = [{ crc = "victoryroaddeluxe_page_form_miximax" }, { crc = "victoryroaddeluxe_page_form_miximax_dim" }], 3 = [{ crc = "victoryroaddeluxe_page_form_totem" }, { crc = "victoryroaddeluxe_page_form_totem_dim" }], 6 = [{ crc = "victoryroaddeluxe_page_form_mode" }, { crc = "victoryroaddeluxe_page_form_mode_dim" }] }
+at = [1700, 262]                            # the badge row's centre (screen px)
+tile = 40                                   # tile and key plate side (screen px)
+gap = 6                                     # gap between them (screen px)
+key_scale = 0.7                             # the key glyph's scale
+key_offset = [0, 0]                         # the key glyph's nudge in its plate (screen px; y < 0 = up)
+
+# The own passive card on the sixth sense page (parts/own_passive_card.lua; layers and art in the OwnPassives part of
+# VictoryRoadDeluxe). Window units: x right, y up from the window's local origin; screen units: 1920 x 1080 px, y down.
+[plate.own_passive_card]
+page_type = 3                               # the game's sixth sense page
+origin = [1260, 922]                        # the window's local origin on screen: the card at 985..1920 x 712..907
+top_left = [-275, 210]                      # the card's top-left in window units
+panel_off = -4000                           # the game's panel moved this far down while the card shows
+face_at = [84, 104]                         # the face's centre from the card's top-left (screen px)
+face_size = 182                             # the face's side: the bust on the card's bottom edge, the card's full height
+elements = 4                                # elements with a band of their own (1 wind .. 4 mountain); any other the neutral band 0
+default_frame = 1                           # the card face drawn when the atlas has no face for a card frame
+crest_alpha = 1.0                           # the crest's opacity
+min_priority = 322                          # the window's lowest draw priority
+over_page = 2                               # the window this far over the page; the face one more
+value_at = [257, 30]                        # the value line's centre (window units): under the effect text (y 130..34)
+value_cell_centre = [0, 30]                 # the line's text centre in its cell's units
+value_over_window = 1                       # the value line this far over the window
+value_colour = "[CWG]"                      # the value line's grey (font colour WG)
+lineup_slots = 29                           # the slots a team set holds
+last_starter = 10                           # positions 0..10 are the players on the pitch
+# The effect text: one flow re-wrapped into two balanced lines across the box (width px, _text_flavor01); min_squeeze is
+# the most the game may squeeze a line horizontally, past it the font shrinks through `sizes` (largest first). Every
+# card takes one style family: blue ink, centred, squeezed to the box; [Cxx] tags colour values.
+fit = { width = 540, min_squeeze = 0.8, base_size = 32, unit_px = 16, style = "fs_28_b_cc_2d0_001_sclw", sizes = [{ px = 28, style = "fs_28_b_cc_2d0_001_sclw" }, { px = 22, style = "fs_22_b_cc_2d0_001_sclw" }] }
+
+# The level panel of a levels passive on the card (parts/own_passive_levels.lua; owner mockup 2026-11-25): screen px of a
+# 1920 x 1080 screen, y down; the content right of the face, the card being 985..1920 x 712..907.
+[plate.own_passive_card.levels]
+left = 1175                                 # the content's left and right edges
+right = 1905
+max_rows = 3                                # the rows each column shows at most
+over_window = 1                             # the tiles this far over the window, their icons one more, the texts two more
+# header: the icon tile (left, top, side) and the icon's inset in it; the name's box (left, centre y, width); the line
+# under the name (left, top, width, height)
+header = { icon = [1175, 714, 36], icon_inset = 2, name = [1219, 732, 686], underline = [1219, 752, 686, 4] }
+# the bars: top and height, the gap between two; the icon's side and its centre's offset from the bar's centre; the
+# count's box width and its centre's offset from the bar's centre
+bars = { top = 760, height = 34, gap = 18, icon = 24, icon_dx = -22, count_w = 70, count_dx = 16 }
+effect_y = 810                              # the effects' centre row under the bars
+# the columns: the gap between them, the titles' and the first row's centre rows, the row pitch, the result box's width
+# at each column's right end, the conditions' left padding
+columns = { gap = 20, title_y = 836, row_y = 862, row_pitch = 22, result_w = 100, pad = 6 }
+# the game's text styles (fs_<px>_<colour>_<align>...; colour b blue, k black, w white; align lc left, cc centre)
+styles = { name = "fs_28_b_lc_2d0_001", count = "fs_28_w_cc_2d0_001_sclw", effect = "fs_22_b_cc_2d0_001_sclw", title = "fs_22_b_cc_2d0_001_sclw", condition = "fs_22_k_lc_2d0_001_nr_sclw", result = "fs_22_b_cc_2d0_001_sclw" }
+# font colour tags: an effect that holds / does not, a count of a level not reached, the ways up and down
+colours = { effect_on = "[CG]", effect_off = "[CWG]", count_off = "[CWG]", up = "[CG]", down = "[CR]" }
+# the text cell (the value line's layout, Interface/Menus/own_passive_card.toml: _text_bonus01): its box's left and top (cell
+# units, y up) and the box height the panel gives it
+cell = { left = -75, top = 43, height = 30 }
+
+# ATRIBUTOS' Miximax chart (parts/stat_radar.lua): the stats the running miximax adds (host page_stat_gain) shown as
+# totals in the raised number style and past the gauge fill; L3 toggles it while the player has a miximax.
+[plate.stat_radar]
+styles = [2612831244, 45479350, 563832214, 1261127012]   # every value primitive of the chart's numbers
+compare_style = 45479350                    # the same while the game compares (its sixth argument)
+arrow_nodes = [1597519943, 1233172029]      # the number's change arrows, hidden under the Miximax chart
+node_visible = 2158717427                   # (layer, node, on, instance): a node of the number layer
+number_anim_off = 551395392                 # (layer, instance, false): the number's count animation off
+hint_flag = { crc = "victoryroaddeluxe_stat_radar_miximax_hint" }   # UI flag: 1 while L3 can toggle (the parent menu's guide)
+
+# ---- the equipment screen (equip_menu_select): its own plate copy, the stats panel and the item card
+[equip]
+name = "equip"
+plate = { crc = "soccer11_04_chara_status" }
+status = 2917320188
+graph = 32151736
+radar = 2334590304
+pages = false
+fixed = 9                                   # the page type whose look a host without pages takes
+menu = { crc = "equip_menu" }               # its close state shuts the added layers
+card = [985, 535, 1920, 940]                # the stats panel at the layout's place (rows 740..875)
+
+# The game's item detail card (team05_02_equip_info_easy, traced by the status base on _atc_equip01) as one card.
+[equip.item_card]
+layer = { crc = "team05_02_equip_info_easy" }
+root = [1222, 734]                          # the layer's origin on screen (soccer11_05 _atc_equip01)
+base = { crc = "_pos_base01" }
+rect = [985, 535, 1920, 705]                # the card's left, top, right, bottom (on the stats panel's top)
+card_h = 170                                # one height on every page: the band and a two-row body (535..705)
+effect_at = { stat_row = 82 }
+anchor = [285, 15]                          # the base (_pos_base01) sits at this card point
+body_mesh = { crc = "_win_item01" }
+# The card's nodes at their card place: node, x, y[, width, height]; `body` stretches to the card's height.
+nodes = [
+    { node = { crc = "_win_item01" }, at = [0, 0], size = [935, 214], body = true },
+    { node = { crc = "_win_item_base01" }, at = [-12, -2], size = [959, 50] },
+    { node = { crc = "_icon_item_dmy01" }, at = [6, 4], size = [42, 42] },
+    { node = { crc = "_icon_item_dmy02" }, at = [6, 4], size = [42, 42] },
+    { node = { crc = "_icon_position_dmy01" }, at = [555, 12], size = [48, 27] },
+    { node = { crc = "_icon_position_dmy02" }, at = [605, 12], size = [48, 27] },
+    { node = { crc = "_pos_equip01" }, at = [659, 8], size = [0.85, 0.85] },
+    { node = { crc = "_pos_have01" }, at = [793, 8], size = [0.85, 0.85] },
+    { node = 2336812131, at = [850, 60] },
+    { node = 3174025408, at = [300, 150] },
+]
+# The item picker's hovered item and its L2 / R2 (item_card_list.lua).
+picker_event = "VictoryRoadDeluxe.ItemCardHover"
+picker_owner = "equip_menu_select"
+picker_page_event = "VictoryRoadDeluxe.ItemCardPage"
+menu = { crc = "equip_menu" }
+select_group = { crc = "equip_menu_select" }   # this screen's layer group (back from the picker)
+text_x = 56
+paged = { first_row = 99, row_pitch = 54, bottom = 30, max_rows = 3 }   # 468 + 99 + 2 x 54 + 30 = 705
+pager = { at = [1452, 912] }                # under the stats panel, centred on the panel
+# The dark tabs over the card's top edge: the icon and signed total of each stat the focused item changes, on the
+# icon layer instances first..first+count-1, three per box (plate under, stat icon and number over). The number is
+# the white text style alone, no green / red tag (owner 2026-11-29).
+stat_boxes = { first = 68, count = 24, align = "left", margin = 14, h = 44, overlap = 6, pad = 10, icon = 30, gap = 6, spacing = 6, char_px = 17, text_scale = 0.62 }
+# The tabs' plate: the game's dark number box of this card (team05_02 base_have01, the stock box of the header).
+stat_box_plate = { atlas = { crc = "#/menu/102_team/team05/team05_02/team05_02.g4tx" }, sprite = { crc = "base_have01" } }
+
+# The stats panel rows the focused item raises or lowers.
+[equip.item_card.row_mark]
+sprite = { raise = { crc = "victoryroaddeluxe_item_card_row_raise" }, lower = { crc = "victoryroaddeluxe_item_card_row_lower" } }
+atlas = { crc = "#/menu/102_team/team05/victoryroaddeluxe_item_card/victoryroaddeluxe_item_card.g4tx" }
+margin = 2
+colour = { raise = [0.2, 0.75, 0.3], lower = [0.9, 0.2, 0.2] }   # unchanged rows keep the number's own colour
+# The delta segments over the gauges (screen pixels).
+delta = { first = 60, count = 8, band = [0.3125, 0.375], raise = "victoryroaddeluxe_item_card_delta_up", lower = "victoryroaddeluxe_item_card_delta_down", min_width = 6, gap = 3 }
+# « / +N» after a row's change = the points its active bonuses add (owner 2026-11-30), its own text instance
+# `equip_gap` px after the change: `equip_colour` = the served theme's palette key (the contrast colour's light tone,
+# readable on the dark rows); without a theme the game's ink tag `equip`. Labels take two instances a row
+# (set_icons.page_instances .. delta.first - 1 = 16).
+label = { dx = 338, dy = -22, scale = 0.42, plus = "[CG]", minus = "[CR]", equip = "[CB]", equip_colour = "accent_hi", equip_gap = 10 }
+
+# ---- the chart's numbers on every host and the Luck axis, the eighth row the game's chart code never draws
+[chart_numbers]
+style = 2612831244                          # the value primitive of the chart's numbers
+gain_style = 563832214                      # the value primitive of a number raised by a form (the Miximax chart)
+luck = 7                                    # the Luck row's number instance
+# The Luck number's change arrows (nothing compares Luck, so they stay hidden).
+luck_arrows = [1180371782, 3746716412, 2824170090, 1539293697, 3266745275, 3048317741, 2576032421, 8549151, 2005222281, 2221927394, 493271640, 1784777422]
+label_group = { crc = "parameter_name_gtxt" }   # the labels' colour group of the chart layers
+# The game's chart code tints the labels this dark blue (soccer_common UpdateCharaParameterGraph: MATERIAL_COLOR of
+# parameter_name_gtxt) and its numbers are dark blue too: with a served theme both take the theme's `ink` colour
+# instead (host_chart.lua G.chart_ink, after every chart fill; owner 2026-11-28: unreadable on the dark rows).
+label_colour = [0.0784313725490196, 0.29411764705882354, 0.5098039215686274]
+ink = "text"
+
+# The stats, one source for every host (the item card, the stats grid): the stat keys of the equip parameter indices
+# 0..6 (CMND_GET_EQUIP_PARAM order), their icons (the item card atlas's victoryroaddeluxe_item_card_stat01..07, the
+# game's icon_btl02_parameter01..07 numbered as the game numbers them; coloured, the same in every theme).
+[chart_numbers.stats]
+words = ["kick", "control", "technique", "pressure", "physical", "intelligence", "agility"]
+icons = { kick = "01", control = "02", technique = "03", intelligence = "04", pressure = "05", physical = "06", agility = "07" }
+icon_atlas = { crc = "#/menu/102_team/team05/victoryroaddeluxe_item_card/victoryroaddeluxe_item_card.g4tx" }
+icon_sprite = "victoryroaddeluxe_item_card_stat%s"
+
+# The stats grid's rows (two columns of four, stat_rows.lua), x from the column's left edge (screen px): each stat's
+# icon left of its name (owner 2026-11-28), on the row bar's own icon node; the name starts after it (the names' joints
+# in Characters/PlayerPage/Menus/layout.toml, 28 to the right of the column edge), then the gauge track.
+[chart_numbers.rows]
+icon_x = 0
+icon_size = 24
+gauge_x = 148
+gauge_w = 156
+gauge_h = 28
+icon_mesh = { crc = "_icon_parameter_dmy01" }
+icon_slot = { crc = "icon_parameter_dmy01" }
+# The carried Talents' part of a bar (owner 2026-11-28): the points the static stats add (VRFW static stats) drawn at
+# the bar's end with the page atlas's talent sprite (its colour: Characters/PlayerPage/Images/image.toml, recipe
+# victoryroaddeluxe_page_gauge_talent) at `height` px, centred on the gauge; the number shows the final value.
+[chart_numbers.rows.talent]
+sprite = { crc = "victoryroaddeluxe_page_gauge_talent" }
+height = 28
+
+# ---- a screen that shows an item without a player (inventory, shops, received item lists); its menu is a vars
+# placeholder of graft.toml, its card place one of [item_detail_places]
+[item_detail]
+name = "item_detail"
+pages = false
+item_only = true
+fixed = 9
+frame_hook = "Step"
+chart = false
+
+[item_detail.item_card]
+# The game's item cards of these screens (the one the screen fills is the one shown).
+layers = [{ crc = "team00_20_item_detail_l" }, { crc = "team00_21b_item_detail" }, { crc = "shop01_05_item_info" }]
+no_player = true
+relayout = false                            # the card stays as the game draws it
+rows = false
+text_on_icons = true                        # the pages' texts on the icon layer; the card's own text line off
+stat_page = true                            # first page: the stat changes ([icon] name +N / -N)
+prio_above_card = true                      # the icon layer's draw priority from the card's own
+base = { crc = "_pos_base01" }
+card_h = 130
+text_x = 56
+paged = { first_row = 30, row_pitch = 50, bottom = 20, max_rows = 2 }
+effect_at = { row1 = 30, row2 = 86, left = 20, split = 440, right = 858, passive_w = 270, affinity_w = 240 }
+set_icons_at = { instances = 44, page_instances = 44, row_cy = 82, margin = 30 }
+
+# The card's place per screen kind: its layer, its rect, the page dots at the body's bottom, the guide pill's shift and
+# whether its body is dark (the pages' texts in the light style).
+[item_detail_places.inventory]
+layer = { crc = "team00_20_item_detail_l" }
+rect = [984, 739, 1862, 869]
+pager = { at = [1423, 858], style = "ycycle" }
+light_text = false
+
+[item_detail_places.received]
+layer = { crc = "team00_21b_item_detail" }
+rect = [520, 751, 1398, 881]
+pager = { at = [959, 870], style = "ycycle", pill_shift = [-464, -12] }
+light_text = true
+
+# ---- the item card's shared spec
+[item_card]
+page_command = { crc = "CMND_VICTORYROADDELUXE_ITEM_PAGE" }   # (item, charaStHdl) -> {passive, affinity, tiers, page_names}
+set_command = { crc = "CMND_VICTORYROADDELUXE_ITEM_SET" }     # (item, charaStHdl) -> {name, count, members, worn, also, title, title_any}
+icon_instances_max = 92                     # the most instances an added item card layer has (equip_menu's icon layer)
+stat_change_max = 9999                      # a stat change read beyond this is a bad read, shown as none
+item_param_category = 2                     # the category field of CMND_GET_ITEM_PARAM
+plus_colour = "[CG]"                        # font colour tags of a raise / a lowering ([C] ends them)
+minus_colour = "[CR]"
+bonus_gap = "   "                           # between two bonuses of the game's bonus row
+# Retail menu commands with no known name: an item's icon on a mesh (layer, instance, mesh, swap node, item) and a
+# number primitive's colour (layer, instance, primitive) -> r, g, b.
+commands = { item_icon = 3508889864, prim_color_get = 3648327470 }
+
+# The position badges of the effect page (the game's icon_param2_position01..04 of icon_common2).
+[item_card.badges]
+atlas = { crc = "#/menu/200_icon/15_icon_common2/<LG>/icon_common2.g4tx" }
+space_px = 9                                # a space's width when the card cannot measure one
+
+# The set page's icons on the icon layer (`instances` copies of the item card object).
+[item_card.set_icons]
+instances = 68
+size = 34
+gap = 6
+group_gap = 20
+margin = 40
+row_cy = 140                                # under the title row (96)
+page_instances = 44
+slot_atlas = { crc = "#/menu/00_soccer/soccer11/soccer11_08/<LG>/soccer11_08.g4tx" }
+slot_swap = { crc = "win_item_base01" }     # the icon instance's _win_item_base01 slot
+worn_atlas = { crc = "#/menu/102_team/team05/victoryroaddeluxe_item_card/victoryroaddeluxe_item_card.g4tx" }
+# The slot icons where a piece of the set is worn (the item card atlas), then the game's: boots, bracelet, pendant, special.
+slot_worn_sprites = [{ crc = "victoryroaddeluxe_item_card_slot01_worn" }, { crc = "victoryroaddeluxe_item_card_slot02_worn" }, { crc = "victoryroaddeluxe_item_card_slot03_worn" }, { crc = "victoryroaddeluxe_item_card_slot04_worn" }]
+slot_size = [40, 44]
+slot_sprites = [{ crc = "icon_equip01" }, { crc = "icon_equip02" }, { crc = "icon_equip03" }, { crc = "icon_equip04" }]
+slot_of_category = { 30 = 1, 40 = 2, 50 = 3, 60 = 4 }   # the equip slot of an item category
+
+[item_card.effect]
+atlas = { crc = "#/menu/102_team/team05/victoryroaddeluxe_item_card/victoryroaddeluxe_item_card.g4tx" }
+row1 = 82
+row2 = 134
+left = 24
+split = 478
+right = 911
+section = 28
+sep = [4, 28]
+sep_gap = 8
+gap = 6
+icon = 22
+check = 14
+badge = [42, 24]
+slot = [22, 24]
+chip_h = 30
+chip_pad = 10
+tier_min = 60
+tier_gap = 12
+bar_h = 4
+bar_gap = 5
+bar_pad = 12
+text_scale = 0.6
+plus = "+"
+# The layout of a card without a player (inventory, shop).
+stat_row = 40
+stat_gap = 34
+stat_scale = 0.7
+title_y = 30
+title_scale = 0.62
+passive_w = 300                             # the chips' smallest widths
+affinity_w = 270
+# The tier chips.
+tier_h = 36
+tier_scale = 0.5
+tier_scale_min = 0.36
+reward_dy = -5
+bar_dy = 9
+# The game's text ids of the stat names, equip parameter order (each text is "<name> +").
+stat_texts = [3905596903, 1084668705, 1047492482, 2352972234, 2604963209, 614355554, 2718198818, 1241387599]
+# The draw order inside the icon layer (CMND_SET_DRAW_PRIORITY per instance).
+prio_under = 552
+prio_over = 556
+# The game's icon orders.
+elements = { wind = 1, forest = 2, fire = 3, mountain = 4 }
+# The game's text ids of the element names.
+element_texts = { wind = 450194284, forest = 1565306319, fire = 1660958301, mountain = 191660811 }
+positions = { FW = 1, MF = 2, DF = 3, GK = 4 }
+# The game's GK badge is dark letters on a near-white plate (bare text on the white card).
+position_own = { GK = "victoryroaddeluxe_item_card_pos04_on" }
+
+[item_card.effect.styles]
+white = { node = { crc = "_text_item01" }, at = [-221, 15], box_h = 50, char_px = 18, dy = 2 }
+ink = { node = { crc = "_text_parameter01" }, at = [-229, -59], box_h = 50, char_px = 17 }
+
+# The section icons on a card with a dark body (a place's light_text).
+[item_card.effect.sprites_on_dark]
+bond = "victoryroaddeluxe_item_card_bond_light"
+emblem = "victoryroaddeluxe_item_card_emblem_light"
+equip = "victoryroaddeluxe_item_card_equip_light"
+
+[item_card.effect.sprites]
+bond = "victoryroaddeluxe_item_card_bond"
+emblem = "victoryroaddeluxe_item_card_emblem"
+equip = "victoryroaddeluxe_item_card_equip"
+sep = "victoryroaddeluxe_item_card_sep"
+check = "victoryroaddeluxe_item_card_check"
+chip_on = "victoryroaddeluxe_item_card_chip_green"
+chip_blue = "victoryroaddeluxe_item_card_chip_blue"
+chip_off = "victoryroaddeluxe_item_card_chip_off"
+bar_on = "victoryroaddeluxe_item_card_bar_on"
+bar_off = "victoryroaddeluxe_item_card_bar_off"
+bar_white = "victoryroaddeluxe_item_card_bar_white"
+element = "victoryroaddeluxe_item_card_el%02d"
+element_off = "victoryroaddeluxe_item_card_el%02d_off"
+position = "icon_param2_position%02d"
+position_off = "victoryroaddeluxe_item_card_pos%02d_off"

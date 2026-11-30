@@ -1,0 +1,19 @@
+# INAROGUE route map (the scratch repo's rogue_map_build.py build_lua(emblems); docs/mods/victoryroaddeluxe-game-modes.md): the new
+# menu inarogue_map_menu: the snippet is the committed output of the scratch repo; the rival crests
+# come from InaRogue's CMND_VICTORYROADDELUXE_INAROGUE_RL_EMBLEM (content/rogue/board_emblems.toml + the VRFW game catalogue).
+name = "victoryroaddeluxe_inarogue_map"
+mod = "VictoryRoadDeluxe"
+order = 100
+module = "lua_bridge"
+requires = []
+conflicts = []
+wraps = []
+description = "INAROGUE route map menu (inarogue_map_menu)"
+
+[[files]]
+path = "common/script/lua/menu/inarogue_map_menu.lua.bin"
+
+  [[files.ops]]
+  type = "new_file"
+  source = "inarogue_map_menu.lua"
+  vars = { "@MENU_FILE@" = "inarogue_map_menu" }   # --@lib vrfw_menu_kit.lua#StartCo

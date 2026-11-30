@@ -1,0 +1,18 @@
+# The kizuna plate move of the Victory Road Deluxe points HUD (kizuna_under_tension.lua): mesh and layer names, written
+# into the Lua by graft.toml (op key `tables`; `{ crc = "<name>" }` is the CRC-32 of the name,
+# docs/internal/graft-compiler.md). Sizes and limits: mods/VictoryRoadDeluxe/options.toml [config.hud_hidden_layers].
+
+[meshes]
+tension_bar = { crc = "_tension_bar_base01" }
+kizuna_plate = { crc = "_kizuna_base01" }
+
+# Each side: the hyper gauge base whose hiding moves the plate, its TENSION layer and its kizuna layer.
+[[sides]]
+hyper = { crc = "soccer08_26_hyperdimensional_power_gauge_base" }
+tension = { crc = "soccer08_03_tension_meter" }
+kizuna = { crc = "soccer08_04_kizuna_power" }
+
+[[sides]]
+hyper = { crc = "soccer08_26_hyperdimensional_power_gauge_base_enemy" }
+tension = { crc = "soccer08_03_tension_meter_enemy" }
+kizuna = { crc = "soccer08_04_kizuna_power_enemy" }

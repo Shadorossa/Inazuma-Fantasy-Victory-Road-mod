@@ -1,0 +1,72 @@
+type = "VRFW.Menu"
+read_order = "MoveCard"
+# The move card's layers: the page dots, the card with its trace locators, the family plates and the page guide.
+schema = 2
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_move_card_dots"
+from = "soccer11_05_formation_status_base"
+remove = [
+    { parameter = "NullLayerName" },
+    { parameter = "_touch_arw01_l" },
+    { parameter = "_touch_arw01_r" },
+]
+
+# NullLayerName values: [the CRC-32 of the trace name victoryroaddeluxe_move_card_dots<i> / _plate<i>, the card's
+# locator node, the CRC-32 of the layer victoryroaddeluxe_move_card_dots / _plate, the instance]
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_move_card_card"
+from = "team02_02_skill_detail_info"
+keep_name = true
+add_block = [{ block = "CMenuAttachLocator", values = [], after = "CMenuIconSwapComponent" }]
+add = [
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x91142390, 0x5A709C12, 0x7F257758, 0] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0xE6131306, 0x5A709C12, 0x7F257758, 1] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x7F1A42BC, 0x5A709C12, 0x7F257758, 2] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x081D722A, 0x5A709C12, 0x7F257758, 3] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x9679E789, 0x5A709C12, 0x7F257758, 4] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0xE17ED71F, 0x5A709C12, 0x7F257758, 5] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x787786A5, 0x5A709C12, 0x7F257758, 6] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x0F70B633, 0x5A709C12, 0x7F257758, 7] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x7EE67A22, 0x5A709C12, 0x586CEF1B, 0] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x09E14AB4, 0x5A709C12, 0x586CEF1B, 1] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x90E81B0E, 0x5A709C12, 0x586CEF1B, 2] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0xE7EF2B98, 0x5A709C12, 0x586CEF1B, 3] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x798BBE3B, 0x5A709C12, 0x586CEF1B, 4] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x0E8C8EAD, 0x5A709C12, 0x586CEF1B, 5] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x9785DF17, 0x5A709C12, 0x586CEF1B, 6] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0xE082EF81, 0x5A709C12, 0x586CEF1B, 7] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x703DF210, 0x5A709C12, 0x586CEF1B, 8] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x073AC286, 0x5A709C12, 0x586CEF1B, 9] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x38DE49FE, 0x5A709C12, 0x586CEF1B, 10] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x4FD97968, 0x5A709C12, 0x586CEF1B, 11] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0xD6D028D2, 0x5A709C12, 0x586CEF1B, 12] },
+]
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_move_card_plate"
+from = "soccer11_09_formation_chara_skill"
+remove_block = ["CMenuAttachLocator", "MenuCollisionSetting"]
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_move_card_ypage"
+from = "team00_40_change_page_guide"
+
+[[VRFW.MenuRedirect]]
+object = "team02_02_skill_detail_info"
+to = "victoryroaddeluxe_move_card_card"
+menus = ["ability_list_menu"]
+
+[[VRFW.MenuPatch]]
+menu = "ability_list_menu"
+add_layer = { name = "victoryroaddeluxe_move_card_dots", object = "victoryroaddeluxe_move_card_dots", count = 8, align = [0, 0], scale = 1, after = "team00_40_change_page_guide", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "team00_40_change_page_guide" }] }
+resources = ["#/menu/00_soccer/soccer11/soccer11_05/<LG>/soccer11_05.g4tx"]
+
+[[VRFW.MenuPatch]]
+menu = "ability_list_menu"
+add_layer = { name = "victoryroaddeluxe_move_card_plate", object = "victoryroaddeluxe_move_card_plate", count = 13, align = [0, 0], scale = 1, after = "victoryroaddeluxe_move_card_dots", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "victoryroaddeluxe_move_card_dots" }] }
+resources = ["#/menu/00_soccer/soccer11/soccer11_09/<LG>/soccer11_09.g4tx", "#/menu/200_icon/15_icon_common/icon_common.g4tx", "#/menu/102_team/team02/victoryroaddeluxe_move_card_badges/victoryroaddeluxe_move_card_badges.g4tx"]
+
+[[VRFW.MenuPatch]]
+menu = "ability_list_menu"
+add_layer = { name = "victoryroaddeluxe_move_card_ypage", object = "victoryroaddeluxe_move_card_ypage", count = 1, align = [0, 0], scale = 1, after = "victoryroaddeluxe_move_card_dots", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "victoryroaddeluxe_move_card_dots" }] }

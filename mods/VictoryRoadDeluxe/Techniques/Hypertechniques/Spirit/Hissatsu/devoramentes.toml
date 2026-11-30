@@ -1,0 +1,286 @@
+type = "VRFW.Hissatsu"
+read_order = "Spirit"
+schema = 3
+# Devoramentes, a generic warrior spirit like Plasma Shadow (owner 2026-11-23): four variants FW / MF / DF / GK on the
+# game's unused keshin model me000010, each a copy of the Plasma Shadow variant of its position (wks00720 shot,
+# wko00721 dribble, wkd00722 block, wkk00723 catch: power, element, summon event) with its own darkness technique.
+# The techniques belong only to their variant: nobody learns them and they have no manual; the variant's command runs
+# its technique. Each technique keeps the numbers and element of the Plasma Shadow technique of its position (power
+# 120-720, 80 TP) and plays the cut-in of a dark keshin technique with Devoramentes as its keshin
+# (Animations/devoramentes.toml). Banners: Telops/devoramentes.toml. Summon and armour cut-in packs (Plasma Shadow's,
+# retargeted onto me000010), stand pack, menu picture and armour: GameFiles/{ev80_000N0,ev81_000N0,me000010,aura_fs},
+# Transforms/devoramentes_armour.toml.
+
+# The four commands and their armed forms (armour_commands.toml) share one name per language; the techniques keep their
+# own names (owner 2026-11-24). Each variant has its own description, its position and element told in the prose.
+
+# ---- Techniques
+
+[[add]]
+id = "devoramentes_abyss"
+base = "whs02390"  # Tiro sombrío, the technique of Plasma Shadow TI
+event = "VictoryRoadDeluxe.devoramentes_abyss"
+name.es = "Abismo devorador"
+name.en = "Devouring Abyss"
+name.fr = "Gouffre dévorant"
+name.de = "Verschlingender Abgrund"
+name.it = "Abisso divoratore"
+name.pt = "Abismo devorador"
+name.ja = "デヴォアリング・アビス"
+name.zh_hans = "吞噬深渊"
+name.zh_hant = "吞噬深淵"
+description.es = "Devoramentes abre un abismo de oscuridad\nque se traga el balón y lo escupe hacia la portería."
+description.en = "Devoramentes opens an abyss of darkness\nthat swallows the ball and spits it at the goal."
+description.fr = "Devoramentes ouvre un gouffre de ténèbres\nqui avale le ballon et le recrache vers le but."
+description.de = "Devoramentes öffnet einen Abgrund der Finsternis,\nder den Ball verschlingt und aufs Tor speit."
+description.it = "Devoramentes apre un abisso di tenebre\nche inghiotte il pallone e lo sputa verso la porta."
+description.pt = "Devoramentes abre um abismo de escuridão\nque engole a bola e a cospe rumo à baliza."
+description.ja = "デヴォラメンテが闇の深淵をひらき\nボールをのみこんでゴールへはきだす！"
+description.zh_hans = "噬心者打开黑暗深渊，\n吞下足球再将其射向球门。"
+description.zh_hant = "噬心者打開黑暗深淵，\n吞下足球再將其射向球門。"
+
+[[add]]
+id = "devoramentes_tendrils"
+base = "who01110"  # Espada sombría, the technique of Plasma Shadow RE
+event = "VictoryRoadDeluxe.devoramentes_tendrils"
+name.es = "Zarcillos devoramentes"
+name.en = "Mindeater Tendrils"
+name.fr = "Vrilles dévoreuses"
+name.de = "Fressende Ranken"
+name.it = "Viticci divoratori"
+name.pt = "Gavinhas devoradoras"
+name.ja = "マインドイーター・テンドリル"
+name.zh_hans = "噬心触须"
+name.zh_hant = "噬心觸鬚"
+description.es = "Zarcillos de sombra brotan del suelo\ny atrapan a los rivales mientras pasas."
+description.en = "Tendrils of shadow burst from the ground\nand seize the rivals as you pass."
+description.fr = "Des vrilles d'ombre jaillissent du sol\net saisissent les adversaires au passage."
+description.de = "Schattenranken brechen aus dem Boden\nund packen die Gegner im Vorbeilaufen."
+description.it = "Viticci d'ombra spuntano dal terreno\ne afferrano gli avversari al tuo passaggio."
+description.pt = "Gavinhas de sombra brotam do chão\ne prendem os rivais enquanto passas."
+description.ja = "地面から影のツルがのび\nすれちがう相手をからめとる！"
+description.zh_hans = "暗影触须破土而出，\n缠住擦身而过的对手。"
+description.zh_hant = "暗影觸鬚破土而出，\n纏住擦身而過的對手。"
+
+[[add]]
+id = "devoramentes_eclipse"
+base = "whd01190"  # Guardia sombría, the technique of Plasma Shadow DF
+event = "VictoryRoadDeluxe.devoramentes_eclipse"
+name.es = "Eclipse devorador"
+name.en = "Devouring Eclipse"
+name.fr = "Éclipse dévorante"
+name.de = "Verschlingende Finsternis"
+name.it = "Eclissi divoratrice"
+name.pt = "Eclipse devorador"
+name.ja = "デヴォアリング・エクリプス"
+name.zh_hans = "吞噬之蚀"
+name.zh_hant = "吞噬之蝕"
+description.es = "Un eclipse de oscuridad cubre el campo\ny devora el balón del rival."
+description.en = "An eclipse of darkness covers the pitch\nand devours the rival's ball."
+description.fr = "Une éclipse de ténèbres couvre le terrain\net dévore le ballon de l'adversaire."
+description.de = "Eine Finsternis legt sich über das Feld\nund verschlingt den Ball des Gegners."
+description.it = "Un'eclissi di tenebre copre il campo\ne divora il pallone dell'avversario."
+description.pt = "Um eclipse de escuridão cobre o campo\ne devora a bola do rival."
+description.ja = "闇の日食がフィールドをおおい\n相手のボールをくらいつくす！"
+description.zh_hans = "黑暗日蚀笼罩球场，\n吞噬对手脚下的足球。"
+description.zh_hant = "黑暗日蝕籠罩球場，\n吞噬對手腳下的足球。"
+
+[[add]]
+id = "devoramentes_jaws"
+base = "whk01140"  # Mano sombría, the technique of Plasma Shadow PA
+event = "VictoryRoadDeluxe.devoramentes_jaws"
+fail_event = "VictoryRoadDeluxe.devoramentes_jaws_fail"
+name.es = "Fauces de las tinieblas"
+name.en = "Jaws of Darkness"
+name.fr = "Mâchoires des ténèbres"
+name.de = "Rachen der Finsternis"
+name.it = "Fauci delle tenebre"
+name.pt = "Mandíbulas das trevas"
+name.ja = "ジョーズ・オブ・ダークネス"
+name.zh_hans = "黑暗之颚"
+name.zh_hant = "黑暗之顎"
+description.es = "Unas fauces de tinieblas se cierran\nsobre el tiro y no lo dejan escapar."
+description.en = "Jaws of darkness snap shut on the shot\nand never let it go."
+description.fr = "Des mâchoires de ténèbres se referment\nsur le tir et ne le lâchent plus."
+description.de = "Ein Rachen der Finsternis schnappt zu\nund lässt den Schuss nicht mehr los."
+description.it = "Fauci di tenebre si chiudono sul tiro\ne non lo lasciano più andare."
+description.pt = "Mandíbulas de trevas fecham-se sobre o remate\ne não o deixam escapar."
+description.ja = "闇のアギトがシュートにかみつき\nけっしてはなさない！"
+description.zh_hans = "黑暗巨颚咬住射门，\n绝不松口。"
+description.zh_hant = "黑暗巨顎咬住射門，\n絕不鬆口。"
+
+# ---- The four warrior spirits
+# aura_chara = me000010 (its chara_base and chara_model rows are the game's); no owner: each gets a manual item.
+
+[[VRFW.HissatsuAuraCommand]]
+id = "wks_devoramentes_fw"
+from = "wks00720"  # Plasma Shadow TI
+manual = true
+technique = "devoramentes_abyss"
+name.es = "Gula del olvido, Devoramentes"
+name.en = "Gluttony of Oblivion, Devoramentes"
+name.fr = "Gloutonnerie de l'oubli, Devoramentes"
+name.de = "Gefräßigkeit des Vergessens, Devoramentes"
+name.it = "Gola dell'oblio, Devoramentes"
+name.pt = "Gula do esquecimento, Devoramentes"
+name.ja = "忘却の暴食、デヴォラメンテ"
+name.zh_hans = "遗忘的暴食，噬心者"
+name.zh_hant = "遺忘的暴食，噬心者"
+description.es = "Un espíritu de tinieblas con hambre de goles.\nSus llamas devoran el camino hasta la portería."
+description.en = "A spirit of darkness hungry for goals.\nIts flames devour the path to the net."
+description.fr = "Un esprit des ténèbres affamé de buts.\nSes flammes dévorent le chemin du but."
+description.de = "Ein Geist der Finsternis, hungrig nach Toren.\nSeine Flammen verschlingen den Weg zum Tor."
+description.it = "Uno spirito delle tenebre affamato di gol.\nLe sue fiamme divorano la strada verso la porta."
+description.pt = "Um espírito das trevas faminto de golos.\nAs suas chamas devoram o caminho até à baliza."
+description.ja = "ゴールに飢えた　闇の化身。\nほのおでゴールへの道をくらいつくす。"
+description.zh_hans = "渴求进球的黑暗化身。\n以烈焰吞噬通往球门的道路。"
+description.zh_hant = "渴求進球的黑暗化身。\n以烈焰吞噬通往球門的道路。"
+cells = { aura_chara = { crc = "me000010" }, order = 108 }
+charas = []
+
+[[VRFW.HissatsuAuraCommand]]
+id = "wko_devoramentes_mf"
+from = "wko00721"  # Plasma Shadow RE
+manual = true
+technique = "devoramentes_tendrils"
+name.es = "Gula del olvido, Devoramentes"
+name.en = "Gluttony of Oblivion, Devoramentes"
+name.fr = "Gloutonnerie de l'oubli, Devoramentes"
+name.de = "Gefräßigkeit des Vergessens, Devoramentes"
+name.it = "Gola dell'oblio, Devoramentes"
+name.pt = "Gula do esquecimento, Devoramentes"
+name.ja = "忘却の暴食、デヴォラメンテ"
+name.zh_hans = "遗忘的暴食，噬心者"
+name.zh_hant = "遺忘的暴食，噬心者"
+description.es = "Un espíritu de tinieblas dueño del centro del campo.\nFirme como una montaña, devora a quien le corta el paso."
+description.en = "A spirit of darkness that rules the midfield.\nFirm as a mountain, it devours all who block its way."
+description.fr = "Un esprit des ténèbres maître du milieu de terrain.\nInébranlable comme la montagne, il dévore ses rivaux."
+description.de = "Ein Geist der Finsternis, Herr des Mittelfelds.\nFest wie ein Berg verschlingt er jeden Gegner."
+description.it = "Uno spirito delle tenebre che domina il centrocampo.\nSaldo come la montagna, divora chi gli sbarra la strada."
+description.pt = "Um espírito das trevas que domina o meio-campo.\nFirme como a montanha, devora quem lhe barra o caminho."
+description.ja = "中盤を支配する　闇の化身。\n山のようにゆるがず　行く手をはばむ者をくらう。"
+description.zh_hans = "支配中场的黑暗化身。\n稳如山岳，吞噬一切拦路之人。"
+description.zh_hant = "支配中場的黑暗化身。\n穩如山岳，吞噬一切攔路之人。"
+cells = { aura_chara = { crc = "me000010" }, order = 109 }
+charas = []
+
+[[VRFW.HissatsuAuraCommand]]
+id = "wkd_devoramentes_df"
+from = "wkd00722"  # Plasma Shadow DF
+manual = true
+technique = "devoramentes_eclipse"
+name.es = "Gula del olvido, Devoramentes"
+name.en = "Gluttony of Oblivion, Devoramentes"
+name.fr = "Gloutonnerie de l'oubli, Devoramentes"
+name.de = "Gefräßigkeit des Vergessens, Devoramentes"
+name.it = "Gola dell'oblio, Devoramentes"
+name.pt = "Gula do esquecimento, Devoramentes"
+name.ja = "忘却の暴食、デヴォラメンテ"
+name.zh_hans = "遗忘的暴食，噬心者"
+name.zh_hant = "遺忘的暴食，噬心者"
+description.es = "Un espíritu de tinieblas que guarda la defensa.\nComo un viento voraz, devora los ataques rivales."
+description.en = "A spirit of darkness that guards the back line.\nLike a ravenous wind, it devours rival attacks."
+description.fr = "Un esprit des ténèbres qui garde la défense.\nTel un vent vorace, il dévore les attaques adverses."
+description.de = "Ein Geist der Finsternis, der die Abwehr hütet.\nWie ein gieriger Wind verschlingt er jeden Angriff."
+description.it = "Uno spirito delle tenebre che custodisce la difesa.\nCome un vento vorace, divora gli attacchi avversari."
+description.pt = "Um espírito das trevas que guarda a defesa.\nComo um vento voraz, devora os ataques rivais."
+description.ja = "守備をかためる　闇の化身。\nどんよくな風が　相手の攻撃をくらいつくす。"
+description.zh_hans = "镇守后防的黑暗化身。\n如贪婪之风，吞噬对手的进攻。"
+description.zh_hant = "鎮守後防的黑暗化身。\n如貪婪之風，吞噬對手的進攻。"
+cells = { aura_chara = { crc = "me000010" }, order = 110 }
+charas = []
+
+[[VRFW.HissatsuAuraCommand]]
+id = "wkk_devoramentes_gk"
+from = "wkk00723"  # Plasma Shadow PA
+manual = true
+technique = "devoramentes_jaws"
+name.es = "Gula del olvido, Devoramentes"
+name.en = "Gluttony of Oblivion, Devoramentes"
+name.fr = "Gloutonnerie de l'oubli, Devoramentes"
+name.de = "Gefräßigkeit des Vergessens, Devoramentes"
+name.it = "Gola dell'oblio, Devoramentes"
+name.pt = "Gula do esquecimento, Devoramentes"
+name.ja = "忘却の暴食、デヴォラメンテ"
+name.zh_hans = "遗忘的暴食，噬心者"
+name.zh_hant = "遺忘的暴食，噬心者"
+description.es = "Un espíritu de tinieblas que vigila la portería.\nComo la espesura de un bosque, se traga cada tiro."
+description.en = "A spirit of darkness that watches over the goal.\nLike a deep forest, it swallows every shot."
+description.fr = "Un esprit des ténèbres qui veille sur le but.\nTelle une forêt profonde, il engloutit chaque tir."
+description.de = "Ein Geist der Finsternis, der über das Tor wacht.\nWie ein tiefer Wald verschluckt er jeden Schuss."
+description.it = "Uno spirito delle tenebre che veglia sulla porta.\nCome una foresta profonda, inghiotte ogni tiro."
+description.pt = "Um espírito das trevas que vigia a baliza.\nComo uma floresta densa, engole cada remate."
+description.ja = "ゴールを守る　闇の化身。\n深い森のように　どんなシュートものみこむ。"
+description.zh_hans = "守护球门的黑暗化身。\n如幽深森林，吞没每一记射门。"
+description.zh_hant = "守護球門的黑暗化身。\n如幽深森林，吞沒每一記射門。"
+cells = { aura_chara = { crc = "me000010" }, order = 111 }
+charas = []
+
+# ---- Events: the summons and cut-ins name me000010's packs by its tag word; its sounds are Plasma Shadow's (the
+# game's sound groups name a sound set per keshin model, and me000010 has none of its own).
+
+# The summon of the DF variant, ev80_00020, is in Hissatsu/warrior_spirits.toml (one entry per event).
+
+[[VRFW.HissatsuEventEnv]]
+event = "ev80_00030"  # the summon of the GK variant (GameFiles/ev80_00030)
+tag_words = { set = { me000010 = "me000010" } }
+snd_tag_words = { set = { me000010 = "k000720" } }
+
+[[VRFW.HissatsuEventEnv]]
+event = "ev80_00040"  # the summon of the FW variant (Techniques/Hypertechniques/Spirit/Devoramentes/ev80_00040)
+tag_words = { set = { me000010 = "me000010" } }
+snd_tag_words = { set = { me000010 = "k000720" } }
+
+[[VRFW.HissatsuEventEnv]]
+event = "ev80_00050"  # the summon of the MF variant (Techniques/Hypertechniques/Spirit/Devoramentes/ev80_00050)
+tag_words = { set = { me000010 = "me000010" } }
+snd_tag_words = { set = { me000010 = "k000720" } }
+
+# The armour cut-ins of Plasma Shadow (was/wao/wad/wak00720), which the armed commands of Hissatsu/armour_commands.toml
+# keep: the scenes ship no me000010 pack, so GameFiles/ev81_000N0 adds them, retargeted from Plasma Shadow's (owner
+# 2026-11-24); without them Devoramentes would stand in its bind pose.
+
+[[VRFW.HissatsuEventEnv]]
+event = "ev81_00020"  # the armour cut-in of the DF variant (GameFiles/ev81_00020)
+tag_words = { set = { me000010 = "me000010" } }
+snd_tag_words = { set = { me000010 = "k000720" } }
+
+[[VRFW.HissatsuEventEnv]]
+event = "ev81_00030"  # the armour cut-in of the GK variant (GameFiles/ev81_00030)
+tag_words = { set = { me000010 = "me000010" } }
+snd_tag_words = { set = { me000010 = "k000720" } }
+
+[[VRFW.HissatsuEventEnv]]
+event = "ev81_00040"  # the armour cut-in of the FW variant (GameFiles/ev81_00040)
+tag_words = { set = { me000010 = "me000010" } }
+snd_tag_words = { set = { me000010 = "k000720" } }
+
+[[VRFW.HissatsuEventEnv]]
+event = "ev81_00050"  # the armour cut-in of the MF variant (GameFiles/ev81_00050)
+tag_words = { set = { me000010 = "me000010" } }
+snd_tag_words = { set = { me000010 = "k000720" } }
+
+[[VRFW.HissatsuEventEnv]]
+event = "VictoryRoadDeluxe.devoramentes_abyss"
+tag_words = { set = { me000010 = "me000010" } }
+snd_tag_words = { from = "ev80_00020", set = { me000010 = "k000540" } }
+
+[[VRFW.HissatsuEventEnv]]
+event = "VictoryRoadDeluxe.devoramentes_tendrils"
+tag_words = { set = { me000010 = "me000010" } }
+snd_tag_words = { from = "ev80_00020", set = { me000010 = "k000150" } }
+
+[[VRFW.HissatsuEventEnv]]
+event = "VictoryRoadDeluxe.devoramentes_eclipse"
+tag_words = { set = { me000010 = "me000010" } }
+snd_tag_words = { from = "ev80_00020", set = { me000010 = "k000200" } }
+
+[[VRFW.HissatsuEventEnv]]
+event = "VictoryRoadDeluxe.devoramentes_jaws"
+tag_words = { set = { me000010 = "me000010" } }
+snd_tag_words = { from = "ev80_00020", set = { me000010 = "k000260" } }
+
+[[VRFW.HissatsuEventEnv]]
+event = "VictoryRoadDeluxe.devoramentes_jaws_fail"
+tag_words = { set = { me000010 = "me000010" } }
+snd_tag_words = { from = "ev80_00020", set = { me000010 = "k000260" } }
